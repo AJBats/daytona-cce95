@@ -1,0 +1,15 @@
+# Test build only (make disc AUTOTEST=1): every read of the player's place
+# (06051F54, 1-based) gets 1st, so the self-playing test (src/autotest.c)
+# wins without driving. Assembled into patches/probe/place_first.patch by
+# tools/mkpatch.py probe/place_first.
+#
+# The six reads: the race's exit (06028520), the goal and the results
+# (060320AA, 06032EB6, 06033434), the staff roll's test (06033660) and the
+# HUD (06044890), each a byte load from the literal's address, here a load
+# of 1 into the same register.
+DAYTONA/RACE.BIN 06028520 06028000 6320 e301
+DAYTONA/RACE.BIN 060320AA 06028000 6320 e301
+DAYTONA/RACE.BIN 06032EB6 06028000 6cb0 ec01
+DAYTONA/RACE.BIN 06033434 06028000 6630 e601
+DAYTONA/RACE.BIN 06033660 06028000 6010 e001
+DAYTONA/RACE.BIN 06044890 06028000 6000 e001

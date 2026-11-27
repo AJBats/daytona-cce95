@@ -61,6 +61,15 @@ PATCHES += patches/probe/staff_roll.patch
 FILES := build/cce_files_staffroll
 DISC_OUT := build/disc_staffroll
 endif
+# make disc AUTOTEST=1 builds a disc that plays itself, in build/disc_autotest,
+# for a Saturn nobody holds: src/autotest.c in the crash screen's place wins a
+# Desert City race, sees the staff roll, and races again (GitHub #13).
+ifdef AUTOTEST
+PATCHES += patches/probe/staff_roll.patch patches/probe/place_first.patch
+FILES := build/cce_files_autotest
+DISC_OUT := build/disc_autotest
+endif
+export AUTOTEST
 # make disc CRASH_TEST=illegal (or freeze) builds a disc that crashes itself a
 # minute after boot, in build/disc_crashtest, to see the crash screen on a
 # Saturn: an illegal instruction, or the main loop standing still (src/crash.c).

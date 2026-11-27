@@ -52,10 +52,14 @@ def build(work):
     run = lambda *cmd: subprocess.run(cmd, env=env, check=True)
     test = os.environ.get('CRASH_TEST')
     tests = [f'-DCRASH_TEST={TESTS[test]:#x}'] if test else []
+    if os.environ.get('AUTOTEST'):
+        entry, sources = '_autotest_init', [os.path.join(src, 'autotest.c')]
+    else:
+        entry, sources = '_crash_init', [os.path.join(src, 'crash.c'), os.path.join(src, 'crash_entry.s')]
     run(os.path.join(GCC, 'sh2eb-elf-gcc'), *tests, '-m2', '-mb', '-Os', '-fomit-frame-pointer', '-ffreestanding',
         '-nostdlib', '-I', work, '-T', os.path.join(src, 'crash.ld'), f'-Wl,--defsym,crash_at={CRASH_AT:#x}',
-        '-Wl,-e,_crash_init', '-Wl,--no-warn-rwx-segments', '-Wl,-Map,' + os.path.join(work, 'crash.map'),
-        '-o', elf, os.path.join(src, 'crash.c'), os.path.join(src, 'crash_entry.s'), '-lgcc')
+        f'-Wl,-e,{entry}', '-Wl,--no-warn-rwx-segments', '-Wl,-Map,' + os.path.join(work, 'crash.map'),
+        '-o', elf, *sources, '-lgcc')
     run(os.path.join(GCC, 'sh2eb-elf-objcopy'), '-O', 'binary', '-j', '.blob', elf, binf)
     syms = subprocess.run([os.path.join(GCC, 'sh2eb-elf-nm'), elf], env=env, check=True, capture_output=True,
                           text=True).stdout
@@ -67,7 +71,8 @@ def main():
     dst = sys.argv[1]
     blob, syms, v = build(os.path.join(dst, '..', 'crash'))
     assert struct.unpack_from('>I', blob)[0] == MAGIC and len(blob) % 4 == 0
-    assert struct.unpack_from('>I', blob, 4)[0] == syms['_crash_init']
+    autotest = os.environ.get('AUTOTEST')
+    assert struct.unpack_from('>I', blob, 4)[0] == syms['_autotest_init' if autotest else '_crash_init']
     assert CRASH_AT + len(blob) <= CRASH_END, f'{len(blob)} bytes, room for {CRASH_END - CRASH_AT}'
     os.makedirs(os.path.join(dst, 'DAYTONA'), exist_ok=True)
     open(os.path.join(dst, 'DAYTONA', 'CRASH.BIN'), 'wb').write(blob)
@@ -75,6 +80,10 @@ def main():
     have = open(listing).read().split() if os.path.exists(listing) else []
     have += [n for n in ['DAYTONA/CRASH.BIN'] if n not in have]
     open(listing, 'w').write(''.join(n + '\n' for n in sorted(have)))
+    if autotest:
+        print(f'self-playing test (src/autotest.c) in the crash screen\'s place: {len(blob)} bytes at {CRASH_AT:08X}, '
+              f'autotest_tick at {syms["_autotest_tick"]:08X}')
+        return
     test = os.environ.get('CRASH_TEST')
     print(f'crash screen{" (crashes a minute after boot: " + test + ")" if test else ""}: '
           f'{len(blob)} bytes at {CRASH_AT:08X} (room to {CRASH_END:08X}), "{v}"; '
