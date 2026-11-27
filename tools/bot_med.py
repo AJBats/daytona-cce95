@@ -1,0 +1,90 @@
+"""A private Mednafen for the driving bot's tools (tools/bot_lines.py, tools/bot_run.py): its own home
+(build/mednafen_bot_home, a copy of ~/.mednafen's cfg and firmware) and automation folder, started with
+--automation and driven through tools/record_replay.py. With cart=True it has the 4 MB extended RAM
+cart, and runs tools/mednafen/mednafen_cart.exe, whose debugger reads and writes reach the cartridge
+slot (02000000-04FFFFFF).
+
+Sound is off, so Mednafen runs as fast as it can; pass sound_to=<wav> to record it silently (it then
+runs at the Saturn's speed)."""
+import os
+import shutil
+import subprocess
+import sys
+import time
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(ROOT, 'tools'))
+import record_replay  # noqa: E402
+
+PLAIN_EXE = os.path.join(ROOT, 'tools', 'mednafen', 'mednafen_gcc494.exe')
+CART_EXE = os.path.join(ROOT, 'tools', 'mednafen', 'mednafen_cart.exe')
+HOME = os.path.join(ROOT, 'build', 'mednafen_bot_home')
+
+
+def make_home():
+    if os.path.exists(HOME):
+        return
+    src = os.environ.get('MEDNAFEN_HOME') or os.path.expanduser('~/.mednafen')
+    os.makedirs(os.path.join(HOME, 'firmware'))
+    shutil.copyfile(os.path.join(src, 'mednafen.cfg'), os.path.join(HOME, 'mednafen.cfg'))
+    for n in os.listdir(os.path.join(src, 'firmware')):
+        shutil.copyfile(os.path.join(src, 'firmware', n), os.path.join(HOME, 'firmware', n))
+
+
+class Mednafen:
+    def __init__(self, cue, out, cart=False, sound_to=None):
+        self.out = out
+        self.ipc = os.path.join(out, 'ipc')
+        os.makedirs(self.ipc, exist_ok=True)
+        for n in ('mednafen_action.txt', 'mednafen_ack.txt'):
+            p = os.path.join(self.ipc, n)
+            if os.path.exists(p):
+                os.remove(p)
+        make_home()
+        args = [CART_EXE if cart else PLAIN_EXE, '-video.frameskip', '0', '-cd.image_memcache', '1',
+                '-ss.input.port1', 'gamepad', '-ss.cart', 'extram4' if cart else 'none']
+        if sound_to:
+            args += ['--sound', '1', '-sound.volume', '0', '-soundrecord', sound_to]
+        else:
+            args += ['--sound', '0']
+        args += ['--automation', self.ipc, os.path.abspath(cue)]
+        env = dict(os.environ, MEDNAFEN_HOME=HOME, MEDNAFEN_ALLOWMULTI='1')
+        self.err = open(os.path.join(out, 'stderr.txt'), 'w')
+        self.proc = subprocess.Popen(args, stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=self.err,
+                                     env=env)
+        record_replay.seq = int.from_bytes(os.urandom(3), 'big')
+        time.sleep(4)
+        self.send('hide_window', 'hide')
+        self.send('deterministic', 'deterministic')
+
+    def send(self, cmd, key, timeout=900):
+        if self.proc.poll() is not None:
+            sys.exit(f'Mednafen exited: see {self.err.name}')
+        return record_replay.send(self.ipc, cmd, key, timeout)
+
+    def frames(self, n):
+        self.send(f'frame_advance {n}', 'done frame_advance')
+
+    def hold(self, key, n=6, after=60):
+        self.send(f'input {key}', 'input')
+        self.frames(n)
+        self.send(f'input_release {key}', 'input_release')
+        self.frames(after)
+
+    def read(self, addr, n):
+        path = os.path.join(self.ipc, 'mem.bin')
+        self.send(f'dump_mem_bin {addr:08X} {n:X} {path}', 'dump_mem_bin')
+        return open(path, 'rb').read()
+
+    def poke(self, addr, data):
+        self.send(f'poke {addr:08X} ' + ' '.join(f'{b:02X}' for b in data), 'ok poke')
+
+    def shot(self, name):
+        self.send(f'screenshot {os.path.join(self.out, name)}.png', 'screenshot')
+
+    def quit(self):
+        try:
+            self.send('quit', 'quit', 30)
+            self.proc.wait(timeout=30)
+        except Exception:
+            pass

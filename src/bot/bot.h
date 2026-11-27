@@ -1,0 +1,85 @@
+/* The driving bot (docs/bot.md): what it reads of the game, and what its parts share. */
+#ifndef BOT_H
+#define BOT_H
+
+#define U8(a)  (*(volatile unsigned char *)(a))
+#define S8(a)  (*(volatile signed char *)(a))
+#define U16(a) (*(volatile unsigned short *)(a))
+#define S16(a) (*(volatile short *)(a))
+#define U32(a) (*(volatile unsigned int *)(a))
+#define S32(a) (*(volatile int *)(a))
+
+/* the pad: the kernel reads it once a frame through the literal at 0600573C; player 1's record is
+   held, pressed, repeat, held last frame */
+#define PAD_READ     ((void (*)(void))0x060063FC)
+#define PAD_CALL_LIT 0x0600573C
+#define PAD          ((volatile unsigned short *)0x060072C4)
+
+/* where the game is */
+#define PROGRAM      U8(0x06019A21)     /* 1 logos, 2 attract and title, 3 menus, 4 race, 5 records,
+                                           7 staff roll */
+#define TITLE_STATE  U8(0x060418A2)     /* the menu's title: 7 once the main menu is up */
+#define SCREEN       U8(0x0604236A)     /* the menu's screen: 0 main, 17 course, 19 car */
+#define COURSE       U8(0x002FC22F)     /* follows the course cursor; the race's course */
+#define GAME_TYPE    U8(0x002FC233)     /* 0 Arcade */
+#define GAME_MODE    U8(0x002FC234)     /* 0 NORMAL, 1 GRANDPRIX, 2 ENDURANCE */
+#define RACE_STATE   U8(0x06054926)     /* 0 rolling start, 1 racing, 3 goal, 6 results, 8 ending */
+#define PLACE        U8(0x06051F54)     /* 1-based */
+#define PLAYER_REC   U32(0x06051CB0)    /* laps: the word at +8 */
+#define RACE_LAPS    U16(0x06051CB4)
+#define PROMPT_YES   U8(0x0603C3D2)     /* REPLAY?: 1 YES, 0 NO */
+#define TRACK_ASKED  U8(0x06013364)     /* the CD track the music last asked for */
+#define TRACK_LOOPED U8(0x06013365)
+
+/* the player's car: x, z (16.16) at +0, +8, yaw at +0xE (65536 a turn, the heading is -yaw),
+   km/h at +0x34 */
+#define CAR          0x0605224C
+#define CAR_X        S32(CAR + 0x00)
+#define CAR_Z        S32(CAR + 0x08)
+#define CAR_YAW      U16(CAR + 0x0E)
+#define CAR_KMH      S32(CAR + 0x34)
+
+/* pad buttons, as the record holds them (TYPE A: B gas, C brake) */
+#define B_B     0x0100
+#define B_C     0x0200
+#define B_A     0x0400
+#define B_START 0x0800
+#define B_UP    0x1000
+#define B_DOWN  0x2000
+#define B_LEFT  0x4000
+#define B_RIGHT 0x8000
+#define B_GAS   B_B
+#define B_BRAKE B_C
+
+/* a racing line: a point a tick of a CPU car's lap (tools/bot_lines.py) */
+struct line {
+    const int *x, *z;
+    const short *kmh;
+    int n;
+    int top;                            /* the CPU car's cruising speed: its 90th percentile */
+};
+extern const struct line lines[5];
+extern const unsigned short atan_table[65];   /* atan(i / 64) in 65536ths of a turn */
+
+/* telemetry: a ring in the cart that tools/bot_run.py reads */
+#define TLM_AT    0x02700000
+#define TLM_MAGIC 0x544C4D31            /* 'TLM1' */
+struct tlm_head {
+    unsigned int magic, count, cap, size;
+};
+struct tlm_rec {
+    unsigned int frame;
+    unsigned char program, race, place, lap;
+    int x, z;
+    unsigned short kmh, idx;
+    unsigned short buttons;
+    short err;
+    unsigned char track, looped, step, note;
+    unsigned short target, spare;
+};
+
+/* drive.c */
+void drive_reset(void);
+unsigned short drive(int course, struct tlm_rec *r);
+
+#endif

@@ -1,0 +1,85 @@
+"""Run the driving bot (make disc BOT=1, docs/bot.md) in Mednafen with the 4 MB cart, with no input
+from here, and read its telemetry from the cart.
+
+usage: bot_run.py <disc cue> <out dir> <frames> [--sound] [--step N]
+  Boots, runs <frames> in steps of N (default 3600) with a screenshot after each, then reads the
+  telemetry ring (TLM_AT in src/bot/bot.h) into <out dir>/tlm.npy and prints each race: its laps
+  with their times, the place at each lap, the slowest stretches and the time spent braking.
+  --sound records the sound silently to <out dir>/run.wav (Mednafen then runs at the Saturn's speed).
+"""
+import os
+import struct
+import sys
+
+import numpy as np
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(ROOT, 'tools'))
+from bot_med import Mednafen  # noqa: E402
+
+TLM_AT = 0x02700000
+REC = np.dtype([('frame', '>u4'), ('program', 'u1'), ('race', 'u1'), ('place', 'u1'), ('lap', 'u1'),
+                ('x', '>i4'), ('z', '>i4'), ('kmh', '>u2'), ('idx', '>u2'), ('buttons', '>u2'), ('err', '>i2'),
+                ('track', 'u1'), ('looped', 'u1'), ('step', 'u1'), ('note', 'u1'), ('target', '>u2'),
+                ('spare', '>u2')])
+
+
+def read_tlm(m):
+    magic, count, cap, size = struct.unpack('>4I', m.read(TLM_AT, 16))
+    if magic != 0x544C4D31:
+        sys.exit(f'no telemetry at {TLM_AT:08X} (magic {magic:08X}): no cart, or the bot never ran')
+    assert size == REC.itemsize, (size, REC.itemsize)
+    n = min(count, cap)
+    raw = b''
+    first = count - n
+    # read in 1 MB pieces, oldest first
+    start = first % cap
+    for lo, hi in ((start, min(cap, start + n)), (0, max(0, start + n - cap))):
+        if hi > lo:
+            raw += m.read(TLM_AT + 16 + lo * size, (hi - lo) * size)
+    return np.frombuffer(raw, REC)
+
+
+def report(t):
+    race = t[t['program'] == 4]
+    if not len(race):
+        print('no race in the telemetry')
+        return
+    print(f'{len(t)} records, frames {t["frame"][0]}-{t["frame"][-1]}; {len(race)} in races')
+    laps = race['lap'].astype(int)
+    for lap in sorted(set(laps)):
+        r = race[laps == lap]
+        moving = r[r['race'] == 1]
+        if not len(moving):
+            continue
+        secs = (moving["frame"][-1] - moving["frame"][0]) / 30     # the bot ticks with the pad read, 30 a second
+        brake = np.mean((moving['buttons'] & 0x0200) != 0) * 100
+        print(f'  lap {lap}: {secs:6.2f} s, place {moving["place"][0]} -> {moving["place"][-1]}, '
+              f'{moving["kmh"].min()}-{moving["kmh"].max()} km/h (mean {moving["kmh"].mean():.0f}), '
+              f'braking {brake:.0f}% of frames, |err| mean {np.abs(moving["err"]).mean():.0f}')
+
+
+def main():
+    cue, out, frames = sys.argv[1], sys.argv[2], int(sys.argv[3])
+    step = int(sys.argv[sys.argv.index('--step') + 1]) if '--step' in sys.argv else 3600
+    os.makedirs(out, exist_ok=True)
+    m = Mednafen(cue, out, cart=True, sound_to=os.path.join(out, 'run.wav') if '--sound' in sys.argv else None)
+    try:
+        print('cart id', m.read(0x24FFFFFF, 1).hex(), 'bot', m.read(0x02400000, 4), flush=True)
+        done = 0
+        while done < frames:
+            n = min(step, frames - done)
+            m.frames(n)
+            done += n
+            m.shot(f'f{done:06d}')
+            p = m.read(0x06019A21, 1)[0]
+            print(f'{done}: program {p}', flush=True)
+        t = read_tlm(m)
+    finally:
+        m.quit()
+    np.save(os.path.join(out, 'tlm.npy'), t)
+    report(t)
+
+
+if __name__ == '__main__':
+    main()

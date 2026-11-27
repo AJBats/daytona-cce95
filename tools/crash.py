@@ -52,7 +52,9 @@ def build(work):
     run = lambda *cmd: subprocess.run(cmd, env=env, check=True)
     test = os.environ.get('CRASH_TEST')
     tests = [f'-DCRASH_TEST={TESTS[test]:#x}'] if test else []
-    if os.environ.get('AUTOTEST'):
+    if os.environ.get('BOT'):
+        entry, sources = '_loader_init', [os.path.join(src, 'bot', 'loader.c')]
+    elif os.environ.get('AUTOTEST'):
         entry, sources = '_autotest_init', [os.path.join(src, 'autotest.c')]
     else:
         entry, sources = '_crash_init', [os.path.join(src, 'crash.c'), os.path.join(src, 'crash_entry.s')]
@@ -71,8 +73,9 @@ def main():
     dst = sys.argv[1]
     blob, syms, v = build(os.path.join(dst, '..', 'crash'))
     assert struct.unpack_from('>I', blob)[0] == MAGIC and len(blob) % 4 == 0
-    autotest = os.environ.get('AUTOTEST')
-    assert struct.unpack_from('>I', blob, 4)[0] == syms['_autotest_init' if autotest else '_crash_init']
+    bot, autotest = os.environ.get('BOT'), os.environ.get('AUTOTEST')
+    init = '_loader_init' if bot else '_autotest_init' if autotest else '_crash_init'
+    assert struct.unpack_from('>I', blob, 4)[0] == syms[init]
     assert CRASH_AT + len(blob) <= CRASH_END, f'{len(blob)} bytes, room for {CRASH_END - CRASH_AT}'
     os.makedirs(os.path.join(dst, 'DAYTONA'), exist_ok=True)
     open(os.path.join(dst, 'DAYTONA', 'CRASH.BIN'), 'wb').write(blob)
@@ -80,6 +83,9 @@ def main():
     have = open(listing).read().split() if os.path.exists(listing) else []
     have += [n for n in ['DAYTONA/CRASH.BIN'] if n not in have]
     open(listing, 'w').write(''.join(n + '\n' for n in sorted(have)))
+    if bot:
+        print(f'the bot\'s loader (src/bot/loader.c) in the crash screen\'s place: {len(blob)} bytes at {CRASH_AT:08X}')
+        return
     if autotest:
         print(f'self-playing test (src/autotest.c) in the crash screen\'s place: {len(blob)} bytes at {CRASH_AT:08X}, '
               f'autotest_tick at {syms["_autotest_tick"]:08X}')

@@ -70,6 +70,14 @@ FILES := build/cce_files_autotest
 DISC_OUT := build/disc_autotest
 endif
 export AUTOTEST
+# make disc BOT=1 builds a disc for the driving bot (docs/bot.md), in build/disc_bot:
+# src/bot/loader.c in the crash screen's place loads DAYTONA/BOT.BIN (tools/bot_build.py)
+# into the 4 MB extended RAM cart, which plays the game from the pad.
+ifdef BOT
+FILES := build/cce_files_bot
+DISC_OUT := build/disc_bot
+endif
+export BOT
 # make disc CRASH_TEST=illegal (or freeze) builds a disc that crashes itself a
 # minute after boot, in build/disc_crashtest, to see the crash screen on a
 # Saturn: an illegal instruction, or the main loop standing still (src/crash.c).
@@ -114,6 +122,7 @@ disc: extract build/attract/dusa_cars.npz
 	$(PY) tools/vdp1x.py extracted/cce $(FILES)
 	$(PY) tools/race_block.py extracted/cce $(FILES)
 	$(PY) tools/crash.py $(FILES)
+	$(if $(BOT),$(PY) tools/bot_build.py $(FILES))
 	$(PY) tools/cached.py tools/car_convert.py extracted/dusa extracted/cce $(FILES)
 	$(PY) tools/cached.py tools/car_pictures.py extracted/dusa extracted/cce $(FILES)
 	$(PY) tools/engine_convert.py extracted/dusa extracted/cce $(FILES)
