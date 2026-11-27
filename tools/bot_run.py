@@ -1,11 +1,14 @@
 """Run the driving bot (make disc BOT=1, docs/bot.md) in Mednafen with the 4 MB cart, with no input
 from here, and read its telemetry from the cart.
 
-usage: bot_run.py <disc cue> <out dir> <frames> [--sound] [--step N]
+usage: bot_run.py <disc cue> <out dir> <frames> [--sound] [--step N] [--replay tlm.npy] [--delay N]
   Boots, runs <frames> in steps of N (default 3600) with a screenshot after each, then reads the
   telemetry ring (TLM_AT in src/bot/bot.h) into <out dir>/tlm.npy and prints each race: its laps
   with their times, the place at each lap, the slowest stretches and the time spent braking.
   --sound records the sound silently to <out dir>/run.wav (Mednafen then runs at the Saturn's speed).
+  --replay plays the buttons another run's telemetry recorded for each tick of its first race,
+  blind, instead of driving (struct replay in src/bot/bot.h); --delay N stands N ticks on the menus
+  first, so the race starts later against the console's clocks.
 """
 import os
 import struct
@@ -21,7 +24,9 @@ TLM_AT = 0x02700000
 REC = np.dtype([('frame', '>u4'), ('program', 'u1'), ('race', 'u1'), ('place', 'u1'), ('lap', 'u1'),
                 ('x', '>i4'), ('z', '>i4'), ('kmh', '>u2'), ('idx', '>u2'), ('buttons', '>u2'), ('err', '>i2'),
                 ('track', 'u1'), ('looped', 'u1'), ('step', 'u1'), ('note', 'u1'), ('target', '>u2'),
-                ('spare', '>u2')])
+                ('lat', '>i2'), ('drones', '>u4'), ('rtick', '>u4'), ('yaw', '>u2'), ('spare', '>u2'),
+                ('gtick', '>u4')])
+REPLAY_AT = 0x02600000
 
 
 def read_tlm(m):
@@ -65,7 +70,19 @@ def main():
     os.makedirs(out, exist_ok=True)
     m = Mednafen(cue, out, cart=True, sound_to=os.path.join(out, 'run.wav') if '--sound' in sys.argv else None)
     try:
-        print('cart id', m.read(0x24FFFFFF, 1).hex(), 'bot', m.read(0x02400000, 4), flush=True)
+        print('cart id', m.read(0x24FFFFFF, 1).hex(), flush=True)
+        if '--replay' in sys.argv:
+            src = np.load(sys.argv[sys.argv.index('--replay') + 1])
+            race = src[src['program'] == 4]
+            race = race[:np.argmax(np.diff(race['rtick'].astype(np.int64)) < 0) or len(race)]   # the first race
+            race = race[race['gtick'] > 0]
+            buttons = np.zeros(int(race['gtick'].max()) + 1, '>u2')
+            buttons[race['gtick'].astype(int)] = race['buttons']
+            delay = int(sys.argv[sys.argv.index('--delay') + 1]) if '--delay' in sys.argv else 0
+            data = struct.pack('>4I', 0x52504C31, len(buttons), delay, 0) + buttons.tobytes()
+            for k in range(0, len(data), 128):
+                m.poke(REPLAY_AT + k, data[k:k + 128])
+            print(f'replay: {len(buttons)} ticks, {delay} ticks late', flush=True)
         done = 0
         while done < frames:
             n = min(step, frames - done)

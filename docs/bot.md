@@ -45,11 +45,36 @@ and in Mednafen the same way. It wins by driving: no memory writes to laps, plac
 - `tools/bot_run.py <cue> <out> <frames>` runs it in Mednafen with the cart. It reads the telemetry
   back and prints each lap: its time, places, speeds and braking.
   - It needs tools/mednafen/mednafen_cart.exe: the fork with debugger reads and writes of the
-    cartridge slot. That is branch cart-peek, e350b4a on 7c1f8b9, built in WSL as
-    windows-setup says, and not pushed.
+    cartridge slot. That is e350b4a, on the fork's master since 2026-11-27, built in WSL as
+    windows-setup says.
   - Mednafen's own debugger reads stop at 02000000 without it.
+- `--replay <run>/tlm.npy` makes the bot play another run's buttons blind instead of driving.
+  The buttons are pushed into the cart before boot (struct replay in src/bot/bot.h) and counted
+  from the tick racing begins (the race state's first 1; the rolling start takes no input).
+  `--delay N` stands N ticks on the menus first. `BOT_MDFN_ARGS` passes Mednafen settings, such as
+  the calibrated timing in tools/vdp1_lap.py. `BOT_HOME` gives a run a fresh home, so two runs start
+  from the same save.
 - On the Saturn, with the cart in: deploy and record with tools/hw_selftest.py. The screen and the
   sound are the readout there; the telemetry can't be read back yet.
+
+## Determinism (2026-11-27)
+
+A race is a fixed function of the buttons pressed on each of its ticks, counted from the moment
+racing begins. On Three Seven, a driven race's buttons were replayed blind:
+
+| Replay | Player's car | The 39 CPU cars |
+|---|---|---|
+| the same timing | the same on all 2278 ticks | the same on all 2278 ticks |
+| the race starting 37 ticks later | the same | the same |
+| Mednafen's timing calibrated to a real Saturn (tools/vdp1_lap.py's costs, both caches) | the same on all 2271 ticks | differ on 1 tick (88), then the same |
+
+So nothing in the race takes a seed from the clock. It isn't thrown off by how long the loads take,
+or by the CPUs' and VDP1's timing either, at least in Mednafen. Blind replay of a whole race is in
+reach. That means a race's buttons can be worked out offline, in Mednafen, and played on the Saturn
+from the cart.
+
+The test that settles it for the real Saturn: replay a race recorded in Mednafen and compare the
+results screen. It prints the total time and best lap to the hundredth.
 
 ## Status (2026-11-27)
 

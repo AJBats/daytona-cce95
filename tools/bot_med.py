@@ -18,7 +18,8 @@ import record_replay  # noqa: E402
 
 PLAIN_EXE = os.path.join(ROOT, 'tools', 'mednafen', 'mednafen_gcc494.exe')
 CART_EXE = os.path.join(ROOT, 'tools', 'mednafen', 'mednafen_cart.exe')
-HOME = os.path.join(ROOT, 'build', 'mednafen_bot_home')
+HOME = os.environ.get('BOT_HOME') or os.path.join(ROOT, 'build', 'mednafen_bot_home')   # BOT_HOME: a fresh
+                                                                          # one for runs that must start alike
 
 
 def make_home():
@@ -47,6 +48,7 @@ class Mednafen:
             args += ['--sound', '1', '-sound.volume', '0', '-soundrecord', sound_to]
         else:
             args += ['--sound', '0']
+        args += os.environ.get('BOT_MDFN_ARGS', '').split()      # e.g. calibrated timing, tools/vdp1_lap.py
         args += ['--automation', self.ipc, os.path.abspath(cue)]
         env = dict(os.environ, MEDNAFEN_HOME=HOME, MEDNAFEN_ALLOWMULTI='1')
         self.err = open(os.path.join(out, 'stderr.txt'), 'w')

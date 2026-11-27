@@ -75,7 +75,23 @@ struct tlm_rec {
     unsigned short buttons;
     short err;
     unsigned char track, looped, step, note;
-    unsigned short target, spare;
+    unsigned short target;
+    short lat;                          /* 16ths of a unit right of the line */
+    unsigned int drones;                /* a checksum of the CPU cars' positions */
+    unsigned int rtick;                 /* ticks since the race program started */
+    unsigned short yaw, spare;
+    unsigned int gtick;                 /* 1 + ticks since racing began (the race state's first 1), 0 before */
+};
+
+/* a replay (tools/bot_run.py --replay pokes it in before the race): the buttons for each tick from
+   the moment racing begins, played instead of the driver (the gas alone through the rolling start,
+   as the driver does); pre_wait ticks of standing still on the menus first move the race's start
+   against the console's clocks */
+#define REPLAY_AT    0x02600000
+#define REPLAY_MAGIC 0x52504C31         /* 'RPL1' */
+struct replay {
+    unsigned int magic, count, pre_wait, spare;
+    unsigned short buttons[1];
 };
 
 /* drive.c */

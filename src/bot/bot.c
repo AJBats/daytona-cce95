@@ -41,7 +41,8 @@ void *memcpy(void *d, const void *s, unsigned int n)
 
 static unsigned short held, last, hold, gap, t;
 static unsigned char program, step, raced;
-static unsigned int frame;
+static unsigned int frame, rtick, gtick, waited;
+static unsigned char started;
 
 static void press(unsigned short b)
 {
@@ -69,6 +70,16 @@ static void log_rec(struct tlm_rec *r)
     r->track = TRACK_ASKED;
     r->looped = TRACK_LOOPED;
     r->step = step;
+    r->rtick = rtick;
+    r->gtick = started ? gtick + 1 : 0;   /* 0 before racing begins */
+    r->yaw = CAR_YAW;
+    {
+        unsigned int sum = 0;
+        int k;
+        for (k = 10; k < 30; k++)
+            sum = (sum << 1 | sum >> 31) ^ U32(0x060FC000 + k * 0x200) ^ U32(0x060FC008 + k * 0x200);
+        r->drones = sum;
+    }
     p = &ring[h->count % h->cap];
     *(struct tlm_rec *)p = *r;
     h->count = h->count + 1;
@@ -102,6 +113,7 @@ static void to_race(int course)
 
 void bot_tick(void)
 {
+    const volatile struct replay *replay = (const volatile struct replay *)REPLAY_AT;
     const struct step *s = &script[step];
     struct tlm_rec r = { 0 };
     unsigned char p;
@@ -115,10 +127,17 @@ void bot_tick(void)
             step++, s = &script[step], raced = 0;
         program = p;
         t = 0;
+        rtick = gtick = 0;
+        started = 0;
         r.note = 1;
-    } else if (t != 0xFFFF) {
-        t++;
+    } else {
+        if (t != 0xFFFF)
+            t++;
+        rtick++;
+        gtick++;
     }
+    if (p == 4 && !started && RACE_STATE == 1)
+        started = 1, gtick = 0;
     if (hold) {
         if (!--hold) {
             held = 0;
@@ -130,12 +149,19 @@ void bot_tick(void)
 
     switch (s->op) {
     case S_RACE:
-        if (p == 4 && GAME_TYPE == 0 && RACE_STATE <= 1) {
+        if (replay->magic == REPLAY_MAGIC && p == 4 && GAME_TYPE == 0) {
+            raced = 1;
+            held = !started ? B_GAS : gtick + 1 < replay->count ? replay->buttons[gtick + 1] : 0;
+            hold = gap = 0;
+        } else if (replay->magic == REPLAY_MAGIC && p == 3 && waited < replay->pre_wait) {
+            waited++;
+            held = 0;
+        } else if (p == 4 && GAME_TYPE == 0 && RACE_STATE <= 1) {
             if (!raced)
                 drive_reset();
             raced = 1;
             b = drive(s->arg, &r);
-            held = b;
+            held = started ? b : B_GAS;     /* the rolling start: the gas alone */
             hold = gap = 0;
         } else if (p == 4) {
             held = 0;                   /* the goal, results and ending play out */

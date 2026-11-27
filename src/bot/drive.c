@@ -224,6 +224,6 @@ unsigned short drive(int course, struct tlm_rec *r)
     r->idx = idx;
     r->err = err;
     r->target = target;
-    r->spare = (unsigned short)lat;
+    r->lat = lat;
     return b;
 }
