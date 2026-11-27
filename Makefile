@@ -53,6 +53,14 @@ PATCHES := $(filter-out patches/attract_choice.patch patches/attract_load.patch,
 FILES := build/cce_files_probe
 DISC_OUT := build/disc_probe
 endif
+# make disc STAFF_ROLL=1 builds a test disc in build/disc_staffroll: any 1st
+# place in a 1P Arcade race goes on to CCE's staff roll, as the win that
+# completes all five courses does (patches/probe/staff_roll.s, GitHub #13).
+ifdef STAFF_ROLL
+PATCHES += patches/probe/staff_roll.patch
+FILES := build/cce_files_staffroll
+DISC_OUT := build/disc_staffroll
+endif
 # make disc CRASH_TEST=illegal (or freeze) builds a disc that crashes itself a
 # minute after boot, in build/disc_crashtest, to see the crash screen on a
 # Saturn: an illegal instruction, or the main loop standing still (src/crash.c).
