@@ -23,7 +23,6 @@
 #define COAST_OVER  5                   /* km/h over the target: no gas */
 #define BRAKE_OVER  20                  /* km/h over the target: brake */
 
-#define SECTIONS    64
 #define CAP_START   400                 /* km/h: no cap */
 #define WIDE        (5 * UNIT)
 #define LEARN_BACK  20                  /* points: about 0.7 s */
@@ -200,13 +199,18 @@ static int blocked(int x, int z, int tx, int tz, int len)
 unsigned short drive(int course, struct tlm_rec *r)
 {
     const struct line *l = &lines[course];
+    const volatile struct settings *set = (const volatile struct settings *)SETTINGS_AT;
     int x = CAR_X, z = CAR_Z, kmh = CAR_KMH, t, err, target, tx, tz, len, px, pz, lat = 0, cap, right;
+    int set_on, sec, aim;
     unsigned short b = 0;
 
     if (l->n == 0)
         return B_GAS;
+    set_on = set->magic == SETTINGS_MAGIC && set->course == course;
     idx = nearest(l, x, z);
-    t = (idx + LOOK_BASE + kmh / LOOK_KMH) % l->n;
+    sec = section(l, idx);
+    t = idx + LOOK_BASE + kmh / LOOK_KMH + (set_on ? set->at[sec].ahead : 0);
+    t = (t % l->n + l->n) % l->n;
 
     tx = (l->x[(idx + 4) % l->n] - l->x[idx]) >> 12;
     tz = (l->z[(idx + 4) % l->n] - l->z[idx]) >> 12;
@@ -222,22 +226,24 @@ unsigned short drive(int course, struct tlm_rec *r)
                 offset -= offset > 0 ? PASS_EASE : -PASS_EASE;
         }
     }
-    /* running wide, to the outside of the bend, at speed: the stretch before it gets a lower cap.
-       The line bends right when its direction further on, (ux, uz), points right of (tx, tz) */
+    aim = offset + (set_on ? set->at[sec].across * UNIT / 4 : 0);
+    /* running wide, to the outside of the bend, at speed: the stretch before it gets a lower cap
+       (not with settings from the optimizer, which decide the speeds themselves). The line bends
+       right when its direction further on, (ux, uz), points right of (tx, tz) */
     {
         int ux = (l->x[(idx + 12) % l->n] - l->x[(idx + 8) % l->n]) >> 12;
         int uz = (l->z[(idx + 12) % l->n] - l->z[(idx + 8) % l->n]) >> 12;
         right = ux * tz - uz * tx > 0;
     }
-    if (kmh > 150 && (right ? lat - offset < -WIDE : lat - offset > WIDE)) {
+    if (!set_on && kmh > 150 && (right ? lat - aim < -WIDE : lat - aim > WIDE)) {
         short *c = &caps[course][section(l, idx - LEARN_BACK)];
         if (*c > kmh - 10)
             *c = kmh - 10;
         *c -= LEARN_STEP;
     }
-    /* the point steered at, moved sideways by the offset (right of the line is (tz, -tx)) */
-    px = l->x[t] + (len ? ((tz * offset / len) << 12) : 0);
-    pz = l->z[t] - (len ? ((tx * offset / len) << 12) : 0);
+    /* the point steered at, moved across by the aim (right of the line is (tz, -tx)) */
+    px = l->x[t] + (len ? ((tz * aim / len) << 12) : 0);
+    pz = l->z[t] - (len ? ((tx * aim / len) << 12) : 0);
 
     err = (short)(angle16(px - x, pz - z) + CAR_YAW);
     if (err > DEAD)
@@ -245,10 +251,12 @@ unsigned short drive(int course, struct tlm_rec *r)
     else if (err < -DEAD)
         b |= B_LEFT;
     t = idx + 10 + kmh / 20;
-    /* the CPU car's speed where it slows for a corner; flat out where it cruises */
+    /* the CPU car's speed where it slows for a corner; flat out where it cruises; or the setting */
     target = l->kmh[t % l->n] < l->top * 93 / 100 ? l->kmh[t % l->n] * SPEED_PCT / 100 : CAP_START;
+    if (set_on && set->at[section(l, t)].kmh > 0)
+        target = set->at[section(l, t)].kmh;
     cap = caps[course][section(l, t)];
-    if (target > cap)
+    if (!set_on && target > cap)
         target = cap;
     if (kmh > target + BRAKE_OVER)
         b |= B_BRAKE;

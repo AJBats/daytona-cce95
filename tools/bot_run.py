@@ -2,7 +2,7 @@
 from here, and read its telemetry from the cart.
 
 usage: bot_run.py <disc cue> <out dir> <frames> [--sound] [--step N] [--replay tlm.npy] [--delay N]
-                  [--script STEPS] [--recording FILE]
+                  [--script STEPS] [--recording FILE] [--settings settings.json]
   Boots, runs <frames> in steps of N (default 3600) with a screenshot after each, then reads the
   telemetry ring (TLM_AT in src/bot/bot.h) into <out dir>/tlm.npy and prints each race: its laps
   with their times, the place at each lap, the slowest stretches and the time spent braking.
@@ -14,6 +14,7 @@ usage: bot_run.py <disc cue> <out dir> <frames> [--sound] [--step N] [--replay t
   steps race:<course>:<type 0 Arcade, 1 Time Attack>, wait:<frames>, mode:<game mode>, stop.
   --recording saves the race's replay recording (12,288 bytes at 00200000) at the end: after a
   Time Attack race, a ghost for tools/ghost_put.py.
+  --settings gives the driver the stretch settings tools/bot_opt.py found.
 """
 import os
 import struct
@@ -93,6 +94,11 @@ def main():
     m = Mednafen(cue, out, cart=True, sound_to=os.path.join(out, 'run.wav') if '--sound' in sys.argv else None)
     try:
         print('cart id', m.read(0x24FFFFFF, 1).hex(), flush=True)
+        if '--settings' in sys.argv:
+            import json
+            import bot_opt
+            st = json.load(open(sys.argv[sys.argv.index('--settings') + 1]))
+            bot_opt.poke_settings(m, st['course'], [tuple(x) for x in st['table']])
         if '--script' in sys.argv:
             data = script_bytes(sys.argv[sys.argv.index('--script') + 1])
             for k in range(0, len(data), 128):

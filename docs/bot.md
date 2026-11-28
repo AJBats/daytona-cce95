@@ -95,6 +95,24 @@ So a new ghost is the bot's own run. The steps:
 Checked on Three Seven: the bot's run put on the disc this way plays as the developers' replay at
 248-313 km/h, its own laps. Sega's file falls to 60-145 km/h there.
 
+## The optimizer (2026-11-28)
+
+tools/bot_opt.py searches the driver's settings for each of a course's 64 stretches in Time Attack:
+the speed to aim for, the aim moved across the line, and the aim further on or nearer (struct
+stretch in src/bot/bot.h, written into the cart at 02620000).
+
+- It works stretch by stretch, from a saved state. Each try loads the state, writes its settings
+  and runs until the car is two stretches on. It scores the ticks taken, plus a penalty for each
+  knock (a drop of 12 km/h or more in a tick) and for each tick far off the line.
+- The tries: where the line bends, target speeds from 85% to 120% of the CPU car's speed there.
+  Elsewhere the driver goes flat out. Then the aim moved across and along. Then random mixes.
+- The settings it finds drive the same lap from a fresh boot (`tools/bot_run.py --settings`), and
+  that race's recording becomes the ghost.
+- About 45 seconds a stretch with 14 tries: an hour or two a lap, one Mednafen per course.
+
+First pass on Dinosaur Canyon, five random tries a stretch: the defaults won everywhere. The lap
+ran clean in 62.5 s, against Sega's 50.0.
+
 ## Determinism (2026-11-27)
 
 A race is a fixed function of the buttons pressed on each of its ticks, counted from the moment

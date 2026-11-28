@@ -97,6 +97,23 @@ struct replay {
     unsigned short buttons[1];
 };
 
+/* the driver's settings for each stretch of a course (tools/bot_opt.py writes them into the cart):
+   for each of SECTIONS stretches of the line, a speed to aim for in km/h (0: the driver's own
+   choice), the point steered at moved across the line (4ths of a unit, + right), and the point
+   steered at further on or nearer (points of the line) */
+#define SECTIONS       64
+#define SETTINGS_AT    0x02620000
+#define SETTINGS_MAGIC 0x53455431       /* 'SET1' */
+struct stretch {
+    short kmh;
+    signed char across, ahead;
+};
+struct settings {
+    unsigned int magic;
+    unsigned char course, spare[3];
+    struct stretch at[SECTIONS];
+};
+
 /* drive.c */
 void drive_reset(void);
 unsigned short drive(int course, struct tlm_rec *r);
