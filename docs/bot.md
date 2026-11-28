@@ -13,9 +13,17 @@ and in Mednafen the same way. It wins by driving: no memory writes to laps, plac
   patches/crash.s loads CRASH.BIN at boot and calls it. It checks the cart's ID (04FFFFFF reads
   0x5C for the 4 MB cart), loads DAYTONA/BOT.BIN into the cart through the kernel's file load
   (060058B4) and calls the bot's init. Without the cart the game runs as it is.
-- **The bot** (src/bot/bot.c) repoints the kernel's pad read (the literal at 0600573C, called
-  30 times a second) to its tick, which lets the pad be read and then writes player 1's buttons
-  over the record at 060072C4 (held, pressed, repeat, held last frame).
+- **The bot** (src/bot/bot.c) repoints the kernel's raw controller refresh (its call of 0600BBC4,
+  through the literal at 06006528, once a game tick). It lets the refresh happen, then writes
+  player 1's buttons into the raw data, as SMPC reports a digital pad: port 1's 8 bytes at the
+  pointer in 060131D0, `00 02` then the buttons active-low. The kernel turns those into the pad
+  record at 060072C4 (held, pressed, repeat, held last frame), with its own repeat timing. So the
+  game gets the bot's buttons exactly as a real pad's. (Writing the record over afterwards worked
+  in a race, but not through a standing start.)
+- **The tick must stay short.** It runs in the kernel's VBlank work. The first whole-line search, done
+  every tick while the car waited to be placed, made the race setup read player 2's port as empty.
+  The car then took the analog pad's inputs (+0x16A = 2), and sat on the grid with the gas held.
+  Work that can be long is spread over ticks.
 
 ## What it does
 
@@ -56,6 +64,36 @@ and in Mednafen the same way. It wins by driving: no memory writes to laps, plac
   from the same save.
 - On the Saturn, with the cart in: deploy and record with tools/hw_selftest.py. The screen and the
   sound are the readout there; the telemetry can't be read back yet.
+
+## Ghosts (2026-11-28)
+
+CCE ships a recorded run per course, DAYTONA/CS0-4_GST.PAD (12,288 bytes each). Two hidden
+features play it:
+
+- **The developers' ghost:** in Time Attack, hold X+Y+Z and press C at SELECT LAPS.
+- **The developers' replay:** in RECORDS, pick Time Attack, then a course, then hold START and
+  press C.
+
+The file is the race's own replay recording: pad input, which the race feeds through a player's
+input path. Under our handling, Sega's runs crash. tools/ghost_check.py plays the replay and prints
+its speed.
+
+The race writes the same recording for every race, at 00200000. It starts with a header:
+
+- +0: 1
+- +4: the stream's length
+- +8 and +14: six bytes each of the car setup (the car, the gearbox)
+- +20: the run-length pad stream begins
+
+So a new ghost is the bot's own run. The steps:
+
+1. The bot drives an 8-lap Time Attack race. Its script step's type is 1.
+2. Take the 12,288 bytes at 00200000 once the race has reached the goal.
+3. `tools/ghost_put.py <disc> <out> <course> <recording>` writes them over a disc copy's
+   CS<course>_GST.PAD.
+
+Checked on Three Seven: the bot's run put on the disc this way plays as the developers' replay at
+248-313 km/h, its own laps. Sega's file falls to 60-145 km/h there.
 
 ## Determinism (2026-11-27)
 

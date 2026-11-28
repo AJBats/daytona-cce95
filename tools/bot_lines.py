@@ -12,7 +12,8 @@ hold cars, as a list ranked by progress, so a car changes slots as it passes or 
 is the car with the most progress once the rolling start is over, followed by position from tick to
 tick; its lap ends where it comes back within 3 units of where it started, more than 300 units on.
 km/h is the distance a tick over 608 (the car's internal speed per km/h, docs/findings.md).
-Three Seven's leader laps in 614 ticks over 1546 units.
+Three Seven's leader laps in 614 ticks over 1546 units. The race's clock (06051CB8) is kept at 99
+throughout: the player's car stands at the start, and Sea-Side's lap outlasts the time it starts with.
 """
 import csv
 import math
@@ -29,8 +30,9 @@ from bot_med import Mednafen  # noqa: E402
 COURSES = ['t7', 'dino', 'sea', 'np', 'desert']
 DRONES, SLOT, SLOTS = 0x060FC000, 0x200, 32
 CARS = slice(10, 30)                        # the slots that hold cars
+COUNTDOWN = 0x06051CB8                      # the race's time left, a word in seconds
 OUT = os.path.join(ROOT, 'build', 'bot', 'lines')
-SAMPLES = 3600
+SAMPLES = int(os.environ.get("BOT_LINES_SAMPLES", 3600))     # ticks recorded; Sea-Side needs more
 SKIP = 450                                  # ticks of rolling start and getting away
 
 
@@ -50,7 +52,9 @@ def record(cue, course):
         m.frames(600)
         m.shot('start')
         rows = []
-        for _ in range(SAMPLES):
+        for i in range(SAMPLES):
+            if i % 300 == 0:                # the clock kept up, so a long lap isn't cut by TIME UP
+                m.poke(COUNTDOWN, [0, 99])
             d = m.read(DRONES, SLOT * SLOTS)
             rows.append([struct.unpack_from('>3i', d, k * SLOT)[::2] + struct.unpack_from('>i', d, k * SLOT + 0x2C)
                          for k in range(SLOTS)])
@@ -68,15 +72,20 @@ def lap(a):
     cars = a[:, CARS, :]
     k = int(np.argmax(cars[SKIP, :, 2]))
     pos = cars[SKIP, k, :2].astype(np.float64)
+    vel = np.zeros(2)
     track = [cars[SKIP, k, :2]]
     run = 0.0
     for t in range(SKIP + 1, len(cars)):
-        d = np.hypot(*(cars[t, :, :2] - pos).T) / 65536
+        # the slot nearest where the car should be by now, so a car standing by (the player's, on
+        # the grid) doesn't take its place as it goes past
+        d = np.hypot(*(cars[t, :, :2] - (pos + vel)).T) / 65536
         k = int(np.argmin(d))
         if d[k] > 8:
             sys.exit(f'lost the leader at tick {t}, {run:.0f} units on')
-        run += d[k]
-        pos = cars[t, k, :2].astype(np.float64)
+        new = cars[t, k, :2].astype(np.float64)
+        vel = new - pos
+        run += np.hypot(*vel) / 65536
+        pos = new
         if run > 300 and math.dist(pos / 65536, track[0] / 65536) < 3:
             return k, np.array(track)
         track.append(cars[t, k, :2])

@@ -9,10 +9,12 @@
 #define U32(a) (*(volatile unsigned int *)(a))
 #define S32(a) (*(volatile int *)(a))
 
-/* the pad: the kernel reads it once a frame through the literal at 0600573C; player 1's record is
-   held, pressed, repeat, held last frame */
-#define PAD_READ     ((void (*)(void))0x060063FC)
-#define PAD_CALL_LIT 0x0600573C
+/* the pad: once a frame the kernel refreshes the raw controller data from SMPC (0600BBC4, called
+   through the literal at 06006528, with the pointer at RAW_PADS: 8 bytes a port) and turns it into
+   each player's record (player 1's at 060072C4: held, pressed, repeat, held last frame) */
+#define RAW_REFRESH  ((void (*)(void *, void *))0x0600BBC4)
+#define RAW_CALL_LIT 0x06006528
+#define RAW_PADS     0x060131D0
 #define PAD          ((volatile unsigned short *)0x060072C4)
 
 /* where the game is */
@@ -20,6 +22,7 @@
                                            7 staff roll */
 #define TITLE_STATE  U8(0x060418A2)     /* the menu's title: 7 once the main menu is up */
 #define SCREEN       U8(0x0604236A)     /* the menu's screen: 0 main, 17 course, 19 car */
+#define MENU_CURSOR  U8(0x06052CA4)     /* the main menu's: 10 ARCADE, 11 TIME ATTACK, 12 2PLAYER... */
 #define COURSE       U8(0x002FC22F)     /* follows the course cursor; the race's course */
 #define GAME_TYPE    U8(0x002FC233)     /* 0 Arcade */
 #define GAME_MODE    U8(0x002FC234)     /* 0 NORMAL, 1 GRANDPRIX, 2 ENDURANCE */

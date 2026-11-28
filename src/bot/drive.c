@@ -41,6 +41,7 @@
 #define PASS_EASE   (UNIT / 4)          /* a tick */
 
 static int idx = -1, offset, side;
+static int scan_at, scan_best, scan_bd = 0x7FFFFFFF;     /* the whole-line search, below */
 static short caps[5][SECTIONS];
 static unsigned char caps_set;
 
@@ -50,6 +51,8 @@ void drive_reset(void)
 
     idx = -1;
     offset = side = 0;
+    scan_at = 0;
+    scan_bd = 0x7FFFFFFF;
     if (!caps_set) {
         for (c = 0; c < 5; c++)
             for (k = 0; k < SECTIONS; k++)
@@ -114,26 +117,56 @@ static int dist2(const struct line *l, int k, int x, int z)
     return dx * dx + dz * dz;
 }
 
-static int nearest(const struct line *l, int x, int z)
-{
-    int best = 0, bd = 0x7FFFFFFF, k, from, to, d;
+/* the line's point nearest the car: searched a little behind and ahead of the last one, or the
+   whole line when there's no last one or that search finds nothing within LOST (the car placed
+   anew, or off the line far enough to lose it) */
+#define LOST (12 * 8)                   /* in the 8ths of a unit dist2 works in */
 
-    if (idx < 0) {
-        from = 0;
-        to = l->n;
-    } else {
-        from = idx - 8;
-        to = idx + 48;
-    }
+static int nearest_in(const struct line *l, int x, int z, int from, int to, int *bd)
+{
+    int best = 0, k, d;
+
+    *bd = 0x7FFFFFFF;
     for (k = from; k < to; k++) {
         int j = (k + l->n) % l->n;
         d = dist2(l, j, x, z);
-        if (d < bd) {
-            bd = d;
+        if (d < *bd) {
+            *bd = d;
             best = j;
         }
     }
     return best;
+}
+
+/* the whole line, a slice a tick: the bot runs in the kernel's VBlank work, where a long tick
+   upsets the game (a whole-line search every tick while the car waited to be placed left the race
+   setup reading player 2's port as empty, and the car took the analog pad's inputs) */
+#define SLICE 128
+
+static int nearest(const struct line *l, int x, int z)
+{
+    int bd, best = -1, b;
+
+    if (idx >= 0) {
+        best = nearest_in(l, x, z, idx - 8, idx + 48, &bd);
+        if (bd <= LOST * LOST) {
+            scan_at = 0;
+            scan_bd = 0x7FFFFFFF;
+            return best;
+        }
+    }
+    b = nearest_in(l, x, z, scan_at, scan_at + SLICE, &bd);
+    if (bd < scan_bd) {
+        scan_bd = bd;
+        scan_best = b;
+    }
+    scan_at += SLICE;
+    if (scan_at >= l->n) {              /* a whole pass: take the best it found */
+        best = scan_best;
+        scan_at = 0;
+        scan_bd = 0x7FFFFFFF;
+    }
+    return best >= 0 ? best : (idx >= 0 ? idx : scan_best);
 }
 
 /* the side to pass on: -1 left, 1 right, 0 the way is clear. (tx, tz) is the line's direction, len

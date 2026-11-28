@@ -2,6 +2,7 @@
 from here, and read its telemetry from the cart.
 
 usage: bot_run.py <disc cue> <out dir> <frames> [--sound] [--step N] [--replay tlm.npy] [--delay N]
+                  [--script STEPS] [--recording FILE]
   Boots, runs <frames> in steps of N (default 3600) with a screenshot after each, then reads the
   telemetry ring (TLM_AT in src/bot/bot.h) into <out dir>/tlm.npy and prints each race: its laps
   with their times, the place at each lap, the slowest stretches and the time spent braking.
@@ -9,6 +10,10 @@ usage: bot_run.py <disc cue> <out dir> <frames> [--sound] [--step N] [--replay t
   --replay plays the buttons another run's telemetry recorded for each tick of its first race,
   blind, instead of driving (struct replay in src/bot/bot.h); --delay N stands N ticks on the menus
   first, so the race starts later against the console's clocks.
+  --script replaces the bot's script, e.g. race:4:1,stop (Desert City in Time Attack, then stand):
+  steps race:<course>:<type 0 Arcade, 1 Time Attack>, wait:<frames>, mode:<game mode>, stop.
+  --recording saves the race's replay recording (12,288 bytes at 00200000) at the end: after a
+  Time Attack race, a ghost for tools/ghost_put.py.
 """
 import os
 import struct
@@ -27,6 +32,23 @@ REC = np.dtype([('frame', '>u4'), ('program', 'u1'), ('race', 'u1'), ('place', '
                 ('lat', '>i2'), ('drones', '>u4'), ('rtick', '>u4'), ('yaw', '>u2'), ('spare', '>u2'),
                 ('gtick', '>u4')])
 REPLAY_AT = 0x02600000
+SCRIPT_AT = 0x02610000
+OPS = {'race': 0, 'wait': 1, 'mode': 2, 'stop': 3}
+
+
+def script_bytes(text):
+    data = struct.pack('>I', 0x53435231)
+    for step in text.split(','):
+        op, *args = step.split(':')
+        if op == 'race':
+            data += struct.pack('>BBBxH', OPS[op], int(args[0]), int(args[1]), 0)
+        elif op == 'wait':
+            data += struct.pack('>BBBxH', OPS[op], 0, 0, int(args[0]))
+        elif op == 'mode':
+            data += struct.pack('>BBBxH', OPS[op], int(args[0]), 0, 0)
+        else:
+            data += struct.pack('>BBBxH', OPS[op], 0, 0, 0)
+    return data
 
 
 def read_tlm(m):
@@ -71,6 +93,10 @@ def main():
     m = Mednafen(cue, out, cart=True, sound_to=os.path.join(out, 'run.wav') if '--sound' in sys.argv else None)
     try:
         print('cart id', m.read(0x24FFFFFF, 1).hex(), flush=True)
+        if '--script' in sys.argv:
+            data = script_bytes(sys.argv[sys.argv.index('--script') + 1])
+            for k in range(0, len(data), 128):
+                m.poke(SCRIPT_AT + k, data[k:k + 128])
         if '--replay' in sys.argv:
             src = np.load(sys.argv[sys.argv.index('--replay') + 1])
             race = src[src['program'] == 4]
@@ -92,6 +118,8 @@ def main():
             p = m.read(0x06019A21, 1)[0]
             print(f'{done}: program {p}', flush=True)
         t = read_tlm(m)
+        if '--recording' in sys.argv:
+            open(sys.argv[sys.argv.index('--recording') + 1], 'wb').write(m.read(0x00200000, 12288))
     finally:
         m.quit()
     np.save(os.path.join(out, 'tlm.npy'), t)
