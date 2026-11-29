@@ -65,6 +65,7 @@ CAR = 0x0605224C
 DRONES, DRONE_SLOT, CAR_SLOTS = 0x060FC000, 0x200, range(10, 30)   # the cars near the player: x, z at +0, +8
 TICK, TICK_WIDTH = 0x06019182, 2            # a word the game's loop counts up once a pass: a race tick
 RECORDING, RECORDING_SIZE = 0x00200000, 12288
+COUNTDOWN = 0x060520BA                      # the standing start: ticks to GO (a word)
 
 GAS, BRAKE = B, C                           # TYPE A
 SHIFT_UP, SHIFT_DOWN = fastmed.R, fastmed.L  # TYPE A, the manual gearbox
@@ -82,6 +83,15 @@ SLIP_WILD = 4000                            # a slip angle (+0x68) past any slid
 # horizon: on Dinosaur Canyon the slip went past 4,500 just before each crash. Its score loses
 # SLIP_RISK_COST units for each unit of slip over (5,000 costs 30 units, about 0.4 s).
 SLIP_RISK, SLIP_RISK_COST = 3500, 0.02
+# Learnt speed caps (Plan.learn_cap): a crash is a drop of KNOCK km/h or more in a tick with no car
+# close; the APPROACH ticks before it get caps CAP_STEP under the speed the car had, never under
+# CAP_FLOOR. The driver slows for a cap ahead braking BRAKING km/h squared a unit (the user's turn 3
+# slide shed 323 -> 276 in about 30 units, 940).
+KNOCK, APPROACH, CAP_STEP, CAP_FLOOR, BRAKING = 12, 45, 10, 100, 800
+# Under SLOW_KMH (a standing start, or stopped by a crash) it always searches, and the plan's pedals
+# other than the gas don't apply: on Dinosaur Canyon a car stopped against a wall sat in a bin
+# whose plan held the brake, and drove on there with no search until the time ran out.
+SLOW_KMH = 80
 
 
 # --- the car ------------------------------------------------------------------------------------
@@ -191,8 +201,8 @@ FULL_MOVES = {
 class Plan:
     """Overrides of the driver's steering, pedals and gearbox, by place: bins of BIN units along the
     line, the same bins on every lap. With them, what the search knows of each bin: how many times
-    in a row a search there kept the plan (settled), and the best lap's time to reach it (ticks into
-    the lap, best_profile)."""
+    in a row a search there kept the plan (settled), the best lap's time to reach it (ticks into the
+    lap, best_profile), and a speed cap learnt from crashes (caps, km/h; see learn_cap)."""
     BIN = 4.0
 
     def __init__(self, total):
@@ -202,6 +212,32 @@ class Plan:
         self.settled = [0] * self.n
         self.best_profile = [None] * self.n
         self.best_lap = None
+        self.caps = [None] * self.n
+
+    def learn_cap(self, approach):
+        """A crash: the car came in too fast. approach is [(s, km/h)] for the ticks before it; each bin
+        it crossed gets a cap CAP_STEP under the speed it had there, if that's lower than its cap."""
+        for sv, kv in approach:
+            k = self.bin(sv)
+            cap = int(kv) - CAP_STEP
+            if self.caps[k] is None or cap < self.caps[k]:
+                self.caps[k] = max(CAP_FLOOR, cap)
+
+    def cap_ahead(self, s, kmh):
+        """The fastest the car may go now and still slow to every cap ahead, braking BRAKING
+        (km/h squared a unit of distance)."""
+        best = 999
+        reach = kmh * kmh / BRAKING + self.BIN
+        k0 = self.bin(s)
+        d = -((s % self.total) - k0 * self.BIN)
+        k = k0
+        while d <= reach:
+            cap = self.caps[k]
+            if cap is not None:
+                best = min(best, math.sqrt(cap * cap + BRAKING * max(0.0, d)))
+            k = (k + 1) % self.n
+            d += self.BIN
+        return best
 
     def bin(self, s):
         return int((s % self.total) // self.BIN) % self.n
@@ -230,7 +266,8 @@ class Plan:
 
     def save(self, path):
         json.dump({'total': self.total, 'bin': self.BIN, 'parts': self.parts, 'settled': self.settled,
-                   'best_profile': self.best_profile, 'best_lap': self.best_lap}, open(path, 'w'))
+                   'best_profile': self.best_profile, 'best_lap': self.best_lap, 'caps': self.caps},
+                  open(path, 'w'))
 
     @classmethod
     def load(cls, path):
@@ -240,6 +277,7 @@ class Plan:
         p.settled = d.get('settled', p.settled)
         p.best_profile = d.get('best_profile', p.best_profile)
         p.best_lap = d.get('best_lap')
+        p.caps = d.get('caps', p.caps)
         return p
 
 
@@ -289,6 +327,7 @@ class Driver:
             b |= LEFT
         t = ln.at(self.s + 25 + car.kmh / 8)
         target = ln.kmh[t] * self.SPEED_PCT if ln.kmh[t] < ln.top * 0.93 else 999
+        target = min(target, self.plan.cap_ahead(self.s, car.kmh))
         if car.kmh > target + self.BRAKE_OVER:
             b |= BRAKE
         elif car.kmh <= target + self.COAST_OVER:
@@ -311,8 +350,8 @@ class Driver:
         steer, pedal, gear = parts
         if steer is not None:
             b = (b & ~STEER) | steer
-        if pedal is not None:
-            b = (b & ~PEDALS) | pedal
+        if pedal is not None and (car.kmh >= SLOW_KMH or pedal == GAS):
+            b = (b & ~PEDALS) | pedal       # (a brake learnt at speed would hold a stopped car there)
         if gear is not None and self.mt:
             b &= ~(SHIFT_UP | SHIFT_DOWN)
             if self.since_shift >= self.SHIFT_GAP:
@@ -413,11 +452,15 @@ def parallel(fn, items):
 
 # --- setting up the race ------------------------------------------------------------------------
 
-def to_race(k, course, gearbox, mode, boot=True):
+def to_race(k, course, gearbox, mode, boot=True, launch=0):
     """Boot (or let a race that has ended play out) and go through the menus to an Arcade or Time
     Attack race on the course, with the gearbox and the rest as they come (Arcade: NORMAL); stop at
     its first tick of racing. The records' name entry takes A's letters, and REPLAY? gets NO, as the
-    cart bot answers them (src/bot/bot.c). Returns the frame count."""
+    cart bot answers them (src/bot/bot.c). Before racing begins the gas is held throughout, or with
+    launch, while the car stands only once the standing start's COUNTDOWN is down to launch ticks
+    (a rolling start keeps the gas): as the cart bot does it, so
+    the race starts the same (Mednafen's pad reaches the game a tick later than the bot's buttons, so
+    here it goes down a tick sooner). Returns the frame count."""
     entry = 10 if mode == 'arcade' else 11  # the main menu's ARCADE, TIME ATTACK
 
     def press(b, hold=4, gap=10):
@@ -458,7 +501,12 @@ def to_race(k, course, gearbox, mode, boot=True):
             k.frames(10)
     frames = 0
     while k.u8(RACE_STATE) != 1:
-        frames = k.frames(1, GAS)
+        if launch:
+            standing = struct.unpack('>i', k.read(CAR + 0x34, 4))[0] == 0
+            frames += k.tick(GAS if not standing or k.u16(COUNTDOWN) <= launch + 1 else 0,
+                             TICK, TICK_WIDTH, 8, [])[0]
+        else:
+            frames = k.frames(1, GAS)
     return frames
 
 
@@ -474,7 +522,8 @@ def learn(args):
             boot = True
             for spec in args.before:        # the races won first, played blind
                 course, path = spec.split(':', 1)
-                to_race(k, int(course), args.gearbox, args.mode, boot)
+                course, launch = (int(x) for x in (course.split('@') + ['0'])[:2])
+                to_race(k, course, args.gearbox, args.mode, boot, launch)
                 boot = False
                 for b in np.load(path):
                     k.tick(int(b), TICK, TICK_WIDTH, 8, [])
@@ -482,19 +531,21 @@ def learn(args):
                 print(f'played {path}: race state {race}, place {place}', flush=True)
                 if race != GOAL or place != 1:
                     sys.exit(f'{path} did not win from here')
-            to_race(k, args.course, args.gearbox, args.mode, boot)
+            to_race(k, args.course, args.gearbox, args.mode, boot, args.launch)
             laps_at = k.u32(PLAYER_REC) + 8
             k.save(0)
             open(start_path, 'wb').write(k.get(0))
-            open(meta_path, 'w').write(f'{laps_at:08X} {k.u16(RACE_LAPS)} {args.gearbox} {args.mode}\n')
+            open(meta_path, 'w').write(f'{laps_at:08X} {k.u16(RACE_LAPS)} {args.gearbox} {args.mode} '
+                                       f'{args.launch}\n')
         finally:
             k.quit()
     if args.setup_only:
         return
     start = open(start_path, 'rb').read()
-    laps_at, race_laps, gearbox, *mode = open(meta_path).read().split()
-    if gearbox != args.gearbox or (mode or ['ta'])[0] != args.mode:
-        sys.exit(f'{start_path} is for {gearbox} {(mode or ["ta"])[0]}')
+    laps_at, race_laps, gearbox, *rest = open(meta_path).read().split()
+    mode, launch = (rest + ['ta', '0'])[0], int((rest + ['ta', '0'])[1])
+    if (gearbox, mode, launch) != (args.gearbox, args.mode, args.launch):
+        sys.exit(f'{start_path} is for {gearbox} {mode} launch {launch}')
     laps_at, race_laps = int(laps_at, 16), int(race_laps)
     stop_lap = min(race_laps, args.laps) if args.laps else 99     # 99: on to the goal
     print(f'race of {race_laps} laps; driving ' + (f'to lap {stop_lap}' if args.laps else 'to the goal'), flush=True)
@@ -549,6 +600,8 @@ def drive_race(args, workers, line, plan, n, stop_lap, start):
         idle.put(w)
     say(f'pass {n}: plan {plan.used()} of {plan.n} bins, {sum(1 for v in plan.settled if v >= SETTLE)} settled')
 
+    recent = []                             # (s, km/h) of the last APPROACH ticks
+
     def record(b, c, s):
         """Keep a tick: its buttons, the car, the laps, and the time this lap took to reach each bin.
         Returns True when the lap has lost LOSS ticks or more on the best lap over the last WINDOW
@@ -556,6 +609,12 @@ def drive_race(args, workers, line, plan, n, stop_lap, start):
         nonlocal profile, best_parts
         buttons.append(b)
         trace.append((c.x, c.z, c.yaw, c.kmh, c.slip, c.steer, c.rpm, c.gear, c.lap, b))
+        if recent and recent[-1][1] - c.kmh >= KNOCK and not c.in_traffic():
+            plan.learn_cap(recent)
+            say(f'crash at tick {len(buttons)}, s {s:.0f}, {recent[-1][1]} -> {c.kmh} km/h: caps from '
+                f'{recent[0][1]} km/h back', show=False)
+        recent.append((s, c.kmh))
+        del recent[:-APPROACH]
         if c.lap not in lap_ticks:
             lap_ticks[c.lap] = len(buttons)
             msg = f'lap {c.lap} at tick {len(buttons)}'
@@ -606,7 +665,7 @@ def drive_race(args, workers, line, plan, n, stop_lap, start):
         it's this lap's turn to check this stretch again (a CHUNK of bins in every RECHECK, a
         different one each lap)."""
         return (at['forced'] > 0 or plan.settled[k] < SETTLE or (k // CHUNK + at['lap']) % RECHECK == 0
-                or c.in_traffic() or abs(c.slip) > SLIP_WILD)
+                or c.in_traffic() or abs(c.slip) > SLIP_WILD or c.kmh < SLOW_KMH)
 
     def go_on(b, c, d):
         losing = record(b, c, d.s)
@@ -707,9 +766,11 @@ def main():
     ap.add_argument('--gearbox', default='mt')
     ap.add_argument('--mode', default='ta', choices=['ta', 'arcade'])
     ap.add_argument('--setup-only', action='store_true', help='make start.state and stop')
-    ap.add_argument('--before', nargs='*', default=[], metavar='COURSE:BUTTONS',
-                    help='races to win first, in order, by playing their buttons.npy (Arcade gives more '
-                         'time after a win)')
+    ap.add_argument('--launch', type=int, default=0,
+                    help='a standing start: the gas from this many ticks before GO (0: held throughout; '
+                         'Dinosaur Canyon is fastest at 38, rpm about 6,400 at GO, wheelspin past 7,400)')
+    ap.add_argument('--before', nargs='*', default=[], metavar='COURSE[@LAUNCH]:BUTTONS',
+                    help='races to win first, in order, by playing their buttons.npy, each with its launch')
     ap.add_argument('--full', action='store_true', help='more moves: steering and pedals together')
     ap.add_argument('--line', help='the racing line (default: the CPU car\'s, build/bot/lines)')
     learn(ap.parse_args())

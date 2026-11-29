@@ -87,15 +87,17 @@ struct tlm_rec {
 };
 
 /* a replay (tools/bot_run.py --replay pokes it in before the race): the buttons for each tick from
-   the moment racing begins, played instead of the driver (the gas alone through the rolling start,
-   as the driver does); pre_wait ticks of standing still on the menus first move the race's start
-   against the console's clocks */
+   the moment racing begins, played instead of the driver; pre_wait ticks of standing still on the
+   menus first move the race's start against the console's clocks. Before racing begins the gas is
+   held throughout, or with launch set, while the car stands only once the standing start's
+   COUNTDOWN is down to launch ticks: full revs at GO spin the wheels (tools/race_ml.py --launch) */
 #define REPLAY_AT    0x02600000
 #define REPLAY_MAGIC 0x52504C31         /* 'RPL1' */
 struct replay {
-    unsigned int magic, count, pre_wait, spare;
+    unsigned int magic, count, pre_wait, launch;
     unsigned short buttons[1];
 };
+#define COUNTDOWN    U16(0x060520BA)    /* the standing start: ticks to GO */
 
 /* the driver's settings for each stretch of a course (tools/bot_opt.py writes them into the cart):
    for each of SECTIONS stretches of the line, a speed to aim for in km/h (0: the driver's own

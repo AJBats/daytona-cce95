@@ -15,7 +15,8 @@ usage: bot_run.py <disc cue> <out dir> <frames> [--sound] [--step N] [--replay t
   (from 0) goes in at the bot's tick i + 2 (from 1): Mednafen's pad reaches the game a tick later
   than the bot's raw data, since a pad held over a tick is in the SMPC data the next tick's refresh
   reads. The bot's first tick gets the gas. --offset N shifts that (default -1; each 1 lower is a
-  tick later). Checked on a whole Arcade race: every tick the same.
+  tick later). Checked on a whole Arcade race: every tick the same. --launch L holds the gas
+  before GO only from the countdown's L (race_ml.py --launch; 0, the default, holds it throughout).
   --script replaces the bot's script, e.g. race:4:1,stop (Desert City in Time Attack, then stand):
   steps race:<course>:<type 0 Arcade, 1 Time Attack>, wait:<frames>, mode:<game mode>, stop.
   --recording saves the race's replay recording (12,288 bytes at 00200000) at the end: after a
@@ -129,7 +130,8 @@ def main():
                     buttons[k] = fastmed.to_game(int(src[k - 1 + offset]))
         if buttons is not None:
             delay = int(sys.argv[sys.argv.index('--delay') + 1]) if '--delay' in sys.argv else 0
-            data = struct.pack('>4I', 0x52504C31, len(buttons), delay, 0) + buttons.tobytes()
+            launch = int(sys.argv[sys.argv.index('--launch') + 1]) if '--launch' in sys.argv else 0
+            data = struct.pack('>4I', 0x52504C31, len(buttons), delay, launch) + buttons.tobytes()
             for k in range(0, len(data), 128):
                 m.poke(REPLAY_AT + k, data[k:k + 128])
             print(f'replay: {len(buttons)} ticks, {delay} ticks late', flush=True)

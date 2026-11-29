@@ -177,7 +177,10 @@ static void tick(void)
     case S_RACE:
         if (replay->magic == REPLAY_MAGIC && p == 4 && GAME_TYPE == s->type) {
             raced = 1;
-            held = !started ? B_GAS : gtick + 1 < replay->count ? replay->buttons[gtick + 1] : 0;
+            if (!started)
+                held = !replay->launch || CAR_KMH || COUNTDOWN <= replay->launch ? B_GAS : 0;
+            else
+                held = gtick + 1 < replay->count ? replay->buttons[gtick + 1] : 0;
             hold = gap = 0;
         } else if (replay->magic == REPLAY_MAGIC && p == 3 && waited < replay->pre_wait) {
             waited++;
