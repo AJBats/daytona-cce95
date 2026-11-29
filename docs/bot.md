@@ -113,6 +113,33 @@ stretch in src/bot/bot.h, written into the cart at 02620000).
 First pass on Dinosaur Canyon, five random tries a stretch: the defaults won everywhere. The lap
 ran clean in 62.5 s, against Sega's 50.0.
 
+## A player's lap: the power slide (2026-11-29)
+
+The user drove 8 laps of Three Seven in Mednafen, Time Attack, manual gearbox, on the G29 in its
+digital setup. The race's recording was taken from 00200000 while the game sat in the menus. Then
+tools/ghost_trace.py played it as the developers' replay and logged the car every tick.
+
+A replay feeds back buttons, so it needs the player's own KEY CONFIG. With a fresh save (TYPE A,
+B the gas) the car coasted with no throttle. The trace runs with a copy of the player's home, save
+included (`BOT_HOME`, `BOT_MDFN_ARGS="-ss.cart backup"`); the disc copy keeps the same save name.
+
+Laps of 17.93-18.07 s, against Sega's ghost at 19.00 s and the bot at about 19.1. Turn 3, lap 2
+(lap ticks; gear 3 is 4th):
+
+| ticks | what the car does |
+|---|---|
+| to 382 | 4th, flat out at 324 km/h, straight |
+| 385-403 | down to 3rd, steering full left, the gas held; brake and gas together for 4 samples (about 0.4 s); the slip angle grows to about -7,700 (+0x68) and the speed falls 323 -> 276 |
+| 406-421 | brake off; a short countersteer right while the slip angle eases to about -4,300 |
+| 424-466 | full gas in 3rd at 272-275 km/h, steering left again, the slip angle running down to 0 |
+| 469 | up to 4th on the exit, 268 km/h |
+
+So the slide is: downshift, tap the brake with the gas held and the wheel turned in, countersteer as
+it rotates, then hold it on the gas through the corner. The car carries about 274 km/h through
+turn 3, where the bot drops to about 245-260. The manual gearbox also tops out at 324 km/h against
+the automatic's 313. The lap is saved as a line, build/bot/lines/t7_user.csv: 541 points, 1,528
+units, 268-324 km/h.
+
 ## Determinism (2026-11-27)
 
 A race is a fixed function of the buttons pressed on each of its ticks, counted from the moment
