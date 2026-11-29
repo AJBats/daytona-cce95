@@ -146,10 +146,11 @@ tools/race_ml.py works out a Time Attack race on this PC and keeps the race's ow
 course's ghost. The search runs in Python on the PC, and the Saturn's part is the recording. Its
 output plays on a Saturn with no cart, as the developers' ghost or replay.
 
-**The fast link.** The fork's `ml` branch adds `fast_link <port>` to Mednafen's automation: binary
-requests on a TCP connection from 127.0.0.1, in place of the action file
-(tools/mednafen/src/drivers/automation.cpp, "Fast link"; the client is tools/fastmed.py, and the
-exe is tools/mednafen/mednafen_ml.exe).
+**The fast link.** The fork's `ml` branch (6e77402, pushed 2026-11-29) adds `fast_link <port>`
+to Mednafen's automation: binary requests on a TCP connection from 127.0.0.1, in place of the action
+file (tools/mednafen/src/drivers/automation.cpp, "Fast link"; the client is tools/fastmed.py). Nothing
+in it knows the game. The exe is tools/mednafen/mednafen_ml.exe, built in WSL from a separate clone
+of that branch (~/builds/mednafen-ml, `build_with_gcc494.sh`).
 
 - Memory reads and writes.
 - States saved to and loaded from memory slots: 4.7 MB, about 2 ms to save and 0.5 ms to load.
@@ -175,8 +176,17 @@ exe is tools/mednafen/mednafen_ml.exe).
   a unit or more over the plan: its buttons are played, and it is written into the plan where the
   car went during it.
 - **Laps.** The next lap at the same place starts from what this one learnt. A lap slower than the
-  best so far puts the plan back to the one the best lap left.
-- **Passes** (`--passes`) drive the race again from its start, with the plan the last pass left.
+  best so far by more than 0.1 s puts the plan back to the one the best lap left. The race's first
+  lap starts from the grid, so it isn't compared.
+- **Searching only where it's needed.** A bin is settled once a search there kept the plan. The
+  policy then drives through settled bins on one Mednafen with no search, and the others take its
+  state when it stops. It searches again where:
+  - the plan just changed;
+  - the lap lost 0.1 s or more on the best lap over the last 100 units (those bins next lap, and the
+    next 10 steps now);
+  - or it's that stretch's turn to be checked: 32 units in every 128, a different stretch each lap.
+- **Passes** (`--passes`) drive the race again from its start, with the plan the last pass left,
+  what is settled, and the best lap's times.
 
 Nothing in it knows a course. Several Mednafens (`--workers`, 8 by default) try the moves side by
 side. They stay in step by playing the kept buttons from the same state, and the run stops if any
@@ -190,8 +200,10 @@ the race's first three laps; `--laps 0` drives on to the goal. Use `BOT_MDFN_ARG
   start.state.
 - Each pass writes pass<N>/: buttons.npy, trace.npz, plan.json and log.txt. A pass that reaches
   the goal also writes ghost.bin, the 12,288 bytes from 00200000.
-- With 8 workers it ran about 2.5 race ticks a second on a busy PC, so about 30 minutes for Three
-  Seven's 8 laps.
+- Time, with 8 workers on a busy PC (other projects' Mednafens and a game running): searching
+  every step, Three Seven's 8 laps took 33 minutes. Searching only where it's needed, 15 minutes,
+  for the same race time (2'24"33). The first lap is searched throughout (4.5 minutes); later laps
+  took about a minute each, half their ticks driven with no search.
 
 **Three Seven, manual gearbox.**
 

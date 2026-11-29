@@ -66,6 +66,12 @@ SHIFT_UP, SHIFT_DOWN = fastmed.R, fastmed.L  # TYPE A, the manual gearbox
 GEARBOX = 0x002FC3A7                        # the car screen's AT / MT choice: 1 MT
 STEER, PEDALS = LEFT | RIGHT, GAS | BRAKE
 
+# Where to search (drive_race): a bin is settled once SETTLE searches in a row there kept the plan,
+# and the policy then drives through it with no search, unless the lap loses LOSS ticks or more on the
+# best lap over WINDOW bins (those bins are searched again, and the next FORCE steps), or it's the
+# lap's turn to check it again: one CHUNK of bins in every RECHECK, a different one each lap.
+SETTLE, LOSS, WINDOW, FORCE, CHUNK, RECHECK = 1, 3, 25, 10, 8, 4
+
 
 # --- the car ------------------------------------------------------------------------------------
 
@@ -154,16 +160,25 @@ FULL_MOVES = {
 
 class Plan:
     """Overrides of the driver's steering, pedals and gearbox, by place: bins of BIN units along the
-    line, the same bins on every lap."""
+    line, the same bins on every lap. With them, what the search knows of each bin: how many times
+    in a row a search there kept the plan (settled), and the best lap's time to reach it (ticks into
+    the lap, best_profile)."""
     BIN = 4.0
 
     def __init__(self, total):
         self.total = total
         self.n = int(math.ceil(total / self.BIN))
         self.parts = [[None] * self.n for _ in range(3)]
+        self.settled = [0] * self.n
+        self.best_profile = [None] * self.n
+        self.best_lap = None
 
     def bin(self, s):
         return int((s % self.total) // self.BIN) % self.n
+
+    def bins(self, s0, s1):
+        k0, k1 = self.bin(s0), self.bin(s1)
+        return list(range(k0, k1 + 1)) if k1 >= k0 else list(range(k0, self.n)) + list(range(0, k1 + 1))
 
     def get(self, s):
         k = self.bin(s)
@@ -171,29 +186,30 @@ class Plan:
 
     def write(self, move, s0, s1):
         """Put the move into the bins the car crossed from s0 to s1."""
-        k0, k1 = self.bin(s0), self.bin(s1)
-        bins = range(k0, k1 + 1) if k1 >= k0 else list(range(k0, self.n)) + list(range(0, k1 + 1))
+        bins = self.bins(s0, s1)
         for part, value in zip(self.parts, MOVES.get(move) or FULL_MOVES[move]):
             if value != KEEP:
                 for k in bins:
                     part[k] = value
 
     def empty(self, s0, s1):
-        k0, k1 = self.bin(s0), self.bin(s1)
-        bins = range(k0, k1 + 1) if k1 >= k0 else list(range(k0, self.n)) + list(range(0, k1 + 1))
-        return all(p[k] is None for p in self.parts for k in bins)
+        return all(p[k] is None for p in self.parts for k in self.bins(s0, s1))
 
     def used(self):
         return sum(1 for k in range(self.n) if any(p[k] is not None for p in self.parts))
 
     def save(self, path):
-        json.dump({'total': self.total, 'bin': self.BIN, 'parts': self.parts}, open(path, 'w'))
+        json.dump({'total': self.total, 'bin': self.BIN, 'parts': self.parts, 'settled': self.settled,
+                   'best_profile': self.best_profile, 'best_lap': self.best_lap}, open(path, 'w'))
 
     @classmethod
     def load(cls, path):
         d = json.load(open(path))
         p = cls(d['total'])
         p.parts = d['parts']
+        p.settled = d.get('settled', p.settled)
+        p.best_profile = d.get('best_profile', p.best_profile)
+        p.best_lap = d.get('best_lap')
         return p
 
 
@@ -315,13 +331,30 @@ class Worker:
         """Play the kept buttons from the step's state and make where they lead the new step."""
         self.link.load(self.SLOT)
         drv = copy.copy(driver)
-        cars = []
+        cars, ss = [], []
         for b in buttons:
             car = self.step(b)
             drv.observe(car, b)
             cars.append(car)
+            ss.append(drv.s)
         self.link.save(self.SLOT)
-        return drv, cars
+        return drv, cars, ss
+
+    def cruise(self, driver, car, go_on):
+        """From the step's state, the policy drives with no search while go_on(buttons, car) says so.
+        Returns the driver and [(buttons, car)] for each tick; the end is the new step."""
+        self.link.load(self.SLOT)
+        drv = copy.copy(driver)
+        ticks = []
+        while True:
+            b = drv.act(car)
+            car = self.step(b)
+            drv.observe(car, b)
+            ticks.append((b, car))
+            if not go_on(b, car, drv):
+                break
+        self.link.save(self.SLOT)
+        return drv, ticks
 
 
 def parallel(fn, items):
@@ -444,13 +477,83 @@ def drive_race(args, workers, line, plan, n, stop_lap, start):
     drv.observe(car, 0)
     buttons, trace, kept_moves = [], [], {}
     lap_ticks = {car.lap: 0}
-    best_lap, best_parts = None, copy.deepcopy(plan.parts)
+    best_parts = copy.deepcopy(plan.parts)
+    profile = [None] * plan.n               # this lap: ticks into it on first reaching each bin
+    at = {'bin': plan.bin(drv.s), 'forced': 0, 'lap': n * 100 + car.lap, 'searched': 0, 'cruised': 0}
     t0 = time.time()
     idle = queue.Queue()
     for w in workers:
         idle.put(w)
-    say(f'pass {n}: plan {plan.used()} of {plan.n} bins')
+    say(f'pass {n}: plan {plan.used()} of {plan.n} bins, {sum(1 for v in plan.settled if v >= SETTLE)} settled')
+
+    def record(b, c, s):
+        """Keep a tick: its buttons, the car, the laps, and the time this lap took to reach each bin.
+        Returns True when the lap has lost LOSS ticks or more on the best lap over the last WINDOW
+        bins; those bins are then searched again next lap, and the next FORCE steps now."""
+        nonlocal profile, best_parts
+        buttons.append(b)
+        trace.append((c.x, c.z, c.yaw, c.kmh, c.slip, c.steer, c.rpm, c.gear, c.lap, b))
+        if c.lap not in lap_ticks:
+            lap_ticks[c.lap] = len(buttons)
+            msg = f'lap {c.lap} at tick {len(buttons)}'
+            if c.lap - 1 in lap_ticks:
+                took = (len(buttons) - lap_ticks[c.lap - 1]) / 30
+                msg += f': lap {c.lap - 1} took {took:.2f} s'
+                # the plan goes on from its best lap: the changes of a lap slower by more than LOSS
+                # ticks are dropped. The race's first lap starts from the grid, unlike the rest, so
+                # it isn't compared.
+                if c.lap - 1 == 0:
+                    pass
+                elif plan.best_lap is None or took <= plan.best_lap:
+                    plan.best_lap, best_parts = took, copy.deepcopy(plan.parts)
+                    plan.best_profile = list(profile)
+                elif took * 30 <= plan.best_lap * 30 + LOSS:
+                    best_parts = copy.deepcopy(plan.parts)
+                else:
+                    plan.parts = copy.deepcopy(best_parts)
+                    msg += f', slower than {plan.best_lap:.2f}: back to that lap\'s plan'
+            say(msg + f' ({time.time() - t0:.0f} s, plan {plan.used()} bins, searched {at["searched"]} '
+                f'ticks, cruised {at["cruised"]})')
+            profile = [None] * plan.n
+            at['lap'] += 1
+        k = plan.bin(s)
+        if k == at['bin']:
+            return False
+        at['bin'] = k
+        if profile[k] is not None:
+            return False
+        profile[k] = len(buttons) - lap_ticks[max(lap_ticks)]
+        kb = (k - WINDOW) % plan.n
+        best = plan.best_profile
+        if best[k] is None or best[kb] is None or profile[kb] is None:
+            return False
+        if (profile[k] - best[k]) - (profile[kb] - best[kb]) < LOSS:
+            return False
+        for j in range(WINDOW + 1):
+            plan.settled[(kb + j) % plan.n] = 0
+        at['forced'] = FORCE
+        return True
+
+    def need_search(k):
+        """Search here: the bin isn't settled, the lap has just lost time, or it's this lap's turn to
+        check this stretch again (a CHUNK of bins in every RECHECK, a different one each lap)."""
+        return at['forced'] > 0 or plan.settled[k] < SETTLE or (k // CHUNK + at['lap']) % RECHECK == 0
+
+    def go_on(b, c, d):
+        losing = record(b, c, d.s)
+        return not losing and c.race == 1 and c.lap < stop_lap and not need_search(plan.bin(d.s))
+
     while car.race == 1 and car.lap < stop_lap:
+        if not need_search(plan.bin(drv.s)):
+            # known ground: the policy drives on one Mednafen, the others take its state after
+            drv, ticks = workers[0].cruise(drv, car, go_on)
+            car = ticks[-1][1]
+            at['cruised'] += len(ticks)
+            state = workers[0].link.get(Worker.SLOT)
+            parallel(lambda w: w.link.put(w.SLOT, state), workers[1:])
+            say(f'tick {len(buttons):5d} s {drv.s:8.1f} {car.kmh:3d} km/h gear {car.gear} cruise {len(ticks)} ticks '
+                f'{time.time() - t0:6.0f} s', show=False)
+            continue
         # the moves worth a try: not those whose first tick is the plan's own, nor dropping a plan
         # that is empty here
         here = drv.act(car)
@@ -480,38 +583,36 @@ def drive_race(args, workers, line, plan, n, stop_lap, start):
         kept = results[best][1]
         commits = parallel(lambda w: w.commit(drv, kept), workers)
         s0 = drv.s
-        drv, cars = commits[0]
+        drv, cars, ss = commits[0]
         for c in commits[1:]:
             if (c[1][-1].x, c[1][-1].z, c[1][-1].kmh) != (cars[-1].x, cars[-1].z, cars[-1].kmh):
                 sys.exit('the Mednafens went different ways: the race is not the same in each')
-        if best != 'plan':
+        bins = plan.bins(s0, drv.s)
+        if len(bins) > 1:
+            bins = bins[:-1]                # the car's bin now is the next step's to search
+        if best == 'plan':
+            for k in bins:
+                plan.settled[k] += 1
+        else:
             plan.write(best, s0, drv.s)
+            for k in bins:
+                plan.settled[k] = 0
+        if at['forced']:
+            at['forced'] -= 1
         kept_moves[best] = kept_moves.get(best, 0) + 1
-        for b, c in zip(kept, cars):
-            buttons.append(b)
-            trace.append((c.x, c.z, c.yaw, c.kmh, c.slip, c.steer, c.rpm, c.gear, c.lap, b))
-            if c.lap not in lap_ticks:
-                lap_ticks[c.lap] = len(buttons)
-                msg = f'lap {c.lap} at tick {len(buttons)}'
-                if c.lap - 1 in lap_ticks:
-                    took = (len(buttons) - lap_ticks[c.lap - 1]) / 30
-                    msg += f': lap {c.lap - 1} took {took:.2f} s'
-                    # the plan goes on from its best lap: a slower lap's changes are dropped
-                    if best_lap is None or took <= best_lap:
-                        best_lap, best_parts = took, copy.deepcopy(plan.parts)
-                    else:
-                        plan.parts = copy.deepcopy(best_parts)
-                        msg += f', slower than {best_lap:.2f}: back to that lap\'s plan'
-                say(msg + f' ({time.time() - t0:.0f} s, plan {plan.used()} bins)')
+        at['searched'] += len(kept)
+        for b, c, sv in zip(kept, cars, ss):
+            record(b, c, sv)
         car = cars[-1]
         say(f'tick {len(buttons):5d} s {drv.s:8.1f} {car.kmh:3d} km/h gear {car.gear} {best:6s} '
             f'{results[best][0]:9.1f} (plan {results["plan"][0]:9.1f}, {len(tries)} tries) {time.time() - t0:6.0f} s',
             show=False)
-    if best_lap is not None:
+    if plan.best_lap is not None:
         plan.parts = copy.deepcopy(best_parts)
     plan.save(os.path.join(out, 'plan.json'))
     np.save(os.path.join(out, 'buttons.npy'), np.array(buttons, np.uint16))
     np.savez(os.path.join(out, 'trace.npz'), trace=np.array(trace), laps=np.array(sorted(lap_ticks.items())))
+    say(f'searched {at["searched"]} ticks, cruised {at["cruised"]}, in {time.time() - t0:.0f} s')
     say(f'pass {n} done: {len(buttons)} ticks, moves kept {kept_moves}')
     if car.race != 1:                       # the goal: the race's recording is the course's ghost
         w = workers[0]
