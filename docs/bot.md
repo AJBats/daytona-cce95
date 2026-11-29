@@ -232,6 +232,37 @@ The game drove the same race: laps of 17.97, 17.93, 18.00, 18.20, 18.33, 17.97 a
 the learner's own. The replay maps the buttons through the save's KEY CONFIG, and this ghost was
 made with TYPE A.
 
+**Arcade (`--mode arcade`).** The same learner, from 40th on the grid, with three changes:
+
+- It reads the cars near the player too (the drone table, slots 10-29), and searches, rather than
+  drives on, whenever one is within 45 units ahead, 8 behind or beside, and 12 across.
+- A race that ends other than at the goal (race state 3) means the time ran out, and a try that
+  gets there scores worst.
+- Laps aren't compared for going back to an earlier plan, since the traffic makes them differ.
+
+In both modes it also searches when the car slides past 4,000 on the slip angle: the first Arcade
+pass drove on through a spin into the wall at a settled stretch.
+
+**Three Seven, Arcade NORMAL, automatic (the defaults, as #13's reporter played).**
+
+| Pass | Laps (s) | Place after each lap | Finish |
+|---|---|---|---|
+| 1 | 18.53, 20.00, 18.40, 19.17, 18.77, 25.50 (the spin), 18.73, 18.30 | 23, 15, 8, 5, 2, 5, 3, 3 | 3rd |
+| 2, with pass 1's plan | 18.03, 18.13, 18.47, 17.97, 18.00, 18.23, 18.57, 18.57 | 23, 11, 5, 2, 1, 1, 1, 1 | **1st**, 2'25"97 |
+
+Each pass took about 24 minutes. The traffic keeps it searching: about four fifths of the ticks.
+
+**The cart plays it.** `tools/bot_run.py build/disc_bot/cce.cue <out> 16200 --script race:0:0,stop
+--buttons build/ml/t7_arcade/pass1/buttons.npy` has the cart bot play the race's buttons blind.
+
+- It ran on the bot disc and mednafen_cart.exe, with the bot's code in the cart.
+- The car was in the same place as in the learner's race on all 4,379 ticks, and won the same way.
+- The bot puts its buttons straight into the raw pad data, and they reach the game a tick earlier
+  than Mednafen's pad does. So the learner's word for its tick i goes in at the bot's tick i + 2 (the
+  bot counts from 1), which is bot_run's default.
+- The race's tick counter at 06019182 is the plain disc's. The bot disc's kernel is laid out
+  differently, and the learner's ticks there ran 8 frames each.
+
 ## Determinism (2026-11-27)
 
 A race is a fixed function of the buttons pressed on each of its ticks, counted from the moment

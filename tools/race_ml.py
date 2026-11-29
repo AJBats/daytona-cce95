@@ -57,7 +57,10 @@ COURSES = ['t7', 'dino', 'sea', 'np', 'desert']
 PROGRAM, TITLE_STATE, SCREEN = 0x06019A21, 0x060418A2, 0x0604236A
 MENU_CURSOR, COURSE = 0x06052CA4, 0x002FC22F
 RACE_STATE, PLAYER_REC, RACE_LAPS = 0x06054926, 0x06051CB0, 0x06051CB4
+RACING, GOAL = 1, 3                         # race states; any other end of racing is the time running out
+PLACE = 0x06051F54                          # 1-based
 CAR = 0x0605224C
+DRONES, DRONE_SLOT, CAR_SLOTS = 0x060FC000, 0x200, range(10, 30)   # the cars near the player: x, z at +0, +8
 TICK, TICK_WIDTH = 0x06019182, 2            # a word the game's loop counts up once a pass: a race tick
 RECORDING, RECORDING_SIZE = 0x00200000, 12288
 
@@ -68,17 +71,19 @@ STEER, PEDALS = LEFT | RIGHT, GAS | BRAKE
 
 # Where to search (drive_race): a bin is settled once SETTLE searches in a row there kept the plan,
 # and the policy then drives through it with no search, unless the lap loses LOSS ticks or more on the
-# best lap over WINDOW bins (those bins are searched again, and the next FORCE steps), or it's the
-# lap's turn to check it again: one CHUNK of bins in every RECHECK, a different one each lap.
+# best lap over WINDOW bins (those bins are searched again, and the next FORCE steps), it's the
+# lap's turn to check it again (one CHUNK of bins in every RECHECK, a different one each lap), another
+# car is close (Car.in_traffic), or the car is sliding wider than SLIP_WILD.
 SETTLE, LOSS, WINDOW, FORCE, CHUNK, RECHECK = 1, 3, 25, 10, 8, 4
+SLIP_WILD = 4000                            # a slip angle (+0x68) past any slide the laps use: search
 
 
 # --- the car ------------------------------------------------------------------------------------
 
 class Car:
-    __slots__ = ('x', 'z', 'yaw', 'kmh', 'slip', 'steer', 'rpm', 'gear', 'race', 'lap')
+    __slots__ = ('x', 'z', 'yaw', 'kmh', 'slip', 'steer', 'rpm', 'gear', 'race', 'lap', 'place', 'others')
 
-    def __init__(self, block, race, lap):
+    def __init__(self, block, race, lap, place=0, others=()):
         self.x = struct.unpack_from('>i', block, 0)[0] / 65536
         self.z = struct.unpack_from('>i', block, 8)[0] / 65536
         self.yaw = struct.unpack_from('>H', block, 0x0E)[0]
@@ -89,6 +94,25 @@ class Car:
         self.gear = struct.unpack_from('>h', block, 0x17A)[0]
         self.race = race
         self.lap = lap
+        self.place = place
+        self.others = others        # (x, z) of the other cars nearby
+
+    def in_traffic(self):
+        """Another car within TRAFFIC_AHEAD units ahead or TRAFFIC_BESIDE beside or behind, inside
+        TRAFFIC_WIDE across."""
+        h = -self.yaw * math.pi / 32768
+        fx, fz = math.sin(h), math.cos(h)
+        for x, z in self.others:
+            dx, dz = x - self.x, z - self.z
+            along, across = dx * fx + dz * fz, dx * fz - dz * fx
+            if dx * dx + dz * dz < 1:
+                continue                # the player's own car, listed with the rest
+            if -TRAFFIC_BESIDE < along < TRAFFIC_AHEAD and abs(across) < TRAFFIC_WIDE:
+                return True
+        return False
+
+
+TRAFFIC_AHEAD, TRAFFIC_BESIDE, TRAFFIC_WIDE = 45, 8, 12
 
 
 # --- the racing line ----------------------------------------------------------------------------
@@ -298,18 +322,26 @@ class Driver:
 class Worker:
     SLOT = 1                    # the race's state at the current step
 
-    def __init__(self, cue, out, start, laps_at):
+    def __init__(self, cue, out, start, laps_at, arcade):
         self.link = Link(cue, out)
         self.link.put(self.SLOT, start)
-        self.reads = [(CAR, 0x200), (RACE_STATE, 1), (laps_at, 2)]
+        self.reads = [(CAR, 0x200), (RACE_STATE, 1), (laps_at, 2), (PLACE, 1)]
+        if arcade:
+            self.reads += [(DRONES + k * DRONE_SLOT, 12) for k in CAR_SLOTS]
+
+    @staticmethod
+    def _car(data):
+        block, race, lap, place = data[:4]
+        others = [(struct.unpack_from('>i', d, 0)[0] / 65536, struct.unpack_from('>i', d, 8)[0] / 65536)
+                  for d in data[4:]]
+        return Car(block, race[0], struct.unpack('>H', lap)[0], place[0], others)
 
     def step(self, buttons):
-        frames, (block, race, lap) = self.link.tick(buttons, TICK, TICK_WIDTH, 8, self.reads)
-        return Car(block, race[0], struct.unpack('>H', lap)[0])
+        frames, data = self.link.tick(buttons, TICK, TICK_WIDTH, 8, self.reads)
+        return self._car(data)
 
     def car(self):
-        block, race, lap = (self.link.read(a, n) for a, n in self.reads)
-        return Car(block, race[0], struct.unpack('>H', lap)[0])
+        return self._car([self.link.read(a, n) for a, n in self.reads])
 
     def rollout(self, driver, car, move, length, horizon, stop_lap):
         """From the step's state: the move for length ticks, then the policy for horizon ticks.
@@ -323,7 +355,9 @@ class Worker:
                 pressed.append(b)
             car = self.step(b)
             drv.observe(car, b)
-            if car.race != 1 or car.lap >= stop_lap:
+            if car.race != RACING or car.lap >= stop_lap:
+                if car.race not in (RACING, GOAL):
+                    return -1e6 + i, pressed        # the time ran out
                 return 1e6 - i + drv.s * 1e-3, pressed
         return drv.s + 0.3 * car.kmh, pressed
 
@@ -373,9 +407,11 @@ def parallel(fn, items):
 
 # --- setting up the race ------------------------------------------------------------------------
 
-def to_race(k, course, gearbox):
-    """Boot and go through the menus to a Time Attack race on the course, with the gearbox; stop at
-    its first tick of racing. Returns the frame count."""
+def to_race(k, course, gearbox, mode):
+    """Boot and go through the menus to an Arcade or Time Attack race on the course, with the gearbox
+    and the rest as they come (Arcade: NORMAL); stop at its first tick of racing. Returns the frame
+    count."""
+    entry = 10 if mode == 'arcade' else 11  # the main menu's ARCADE, TIME ATTACK
     def press(b, hold=4, gap=10):
         k.frames(hold, b)
         k.frames(gap, 0)
@@ -388,8 +424,8 @@ def to_race(k, course, gearbox):
             press(START)
         elif p == 3 and ts != 7:
             press(START)
-        elif p == 3 and sc == 0 and k.u8(MENU_CURSOR) != 11:
-            press(DOWN if k.u8(MENU_CURSOR) < 11 else UP)
+        elif p == 3 and sc == 0 and k.u8(MENU_CURSOR) != entry:
+            press(DOWN if k.u8(MENU_CURSOR) < entry else UP)
         elif p == 3 and sc == 17 and k.u8(COURSE) != course:
             press(DOWN if k.u8(COURSE) < course else UP)
         elif p == 3 and sc == 19 and not car_done:  # the car, then AT or MT
@@ -421,17 +457,17 @@ def learn(args):
     if not os.path.exists(start_path):
         k = Link(args.cue, os.path.join(args.out, 'setup'))
         try:
-            to_race(k, args.course, args.gearbox)
+            to_race(k, args.course, args.gearbox, args.mode)
             laps_at = k.u32(PLAYER_REC) + 8
             k.save(0)
             open(start_path, 'wb').write(k.get(0))
-            open(meta_path, 'w').write(f'{laps_at:08X} {k.u16(RACE_LAPS)} {args.gearbox}\n')
+            open(meta_path, 'w').write(f'{laps_at:08X} {k.u16(RACE_LAPS)} {args.gearbox} {args.mode}\n')
         finally:
             k.quit()
     start = open(start_path, 'rb').read()
-    laps_at, race_laps, gearbox = open(meta_path).read().split()
-    if gearbox != args.gearbox:
-        sys.exit(f'{start_path} has the {gearbox} gearbox')
+    laps_at, race_laps, gearbox, *mode = open(meta_path).read().split()
+    if gearbox != args.gearbox or (mode or ['ta'])[0] != args.mode:
+        sys.exit(f'{start_path} is for {gearbox} {(mode or ["ta"])[0]}')
     laps_at, race_laps = int(laps_at, 16), int(race_laps)
     stop_lap = min(race_laps, args.laps) if args.laps else 99     # 99: on to the goal
     print(f'race of {race_laps} laps; driving ' + (f'to lap {stop_lap}' if args.laps else 'to the goal'), flush=True)
@@ -445,8 +481,8 @@ def learn(args):
         path = os.path.join(args.out, f'pass{first - 1}', 'plan.json')
         plan = Plan.load(path)
         print(f'plan from {path}: {plan.used()} of {plan.n} bins', flush=True)
-    workers = parallel(lambda n: Worker(args.cue, os.path.join(args.out, f'w{n}'), start, laps_at),
-                       list(range(args.workers)))
+    workers = parallel(lambda n: Worker(args.cue, os.path.join(args.out, f'w{n}'), start, laps_at,
+                                        args.mode == 'arcade'), list(range(args.workers)))
     try:
         for p in range(first, first + args.passes):
             drive_race(args, workers, line, plan, p, stop_lap, start)
@@ -504,6 +540,10 @@ def drive_race(args, workers, line, plan, n, stop_lap, start):
                 # it isn't compared.
                 if c.lap - 1 == 0:
                     pass
+                elif args.mode == 'arcade':  # laps differ by the traffic in them: no going back
+                    if plan.best_lap is None or took <= plan.best_lap:
+                        plan.best_lap, plan.best_profile = took, list(profile)
+                    best_parts = copy.deepcopy(plan.parts)
                 elif plan.best_lap is None or took <= plan.best_lap:
                     plan.best_lap, best_parts = took, copy.deepcopy(plan.parts)
                     plan.best_profile = list(profile)
@@ -512,7 +552,7 @@ def drive_race(args, workers, line, plan, n, stop_lap, start):
                 else:
                     plan.parts = copy.deepcopy(best_parts)
                     msg += f', slower than {plan.best_lap:.2f}: back to that lap\'s plan'
-            say(msg + f' ({time.time() - t0:.0f} s, plan {plan.used()} bins, searched {at["searched"]} '
+            say(msg + f', place {c.place} ({time.time() - t0:.0f} s, plan {plan.used()} bins, searched {at["searched"]} '
                 f'ticks, cruised {at["cruised"]})')
             profile = [None] * plan.n
             at['lap'] += 1
@@ -534,17 +574,19 @@ def drive_race(args, workers, line, plan, n, stop_lap, start):
         at['forced'] = FORCE
         return True
 
-    def need_search(k):
-        """Search here: the bin isn't settled, the lap has just lost time, or it's this lap's turn to
-        check this stretch again (a CHUNK of bins in every RECHECK, a different one each lap)."""
-        return at['forced'] > 0 or plan.settled[k] < SETTLE or (k // CHUNK + at['lap']) % RECHECK == 0
+    def need_search(k, c):
+        """Search here: the bin isn't settled, the lap has just lost time, another car is close, or
+        it's this lap's turn to check this stretch again (a CHUNK of bins in every RECHECK, a
+        different one each lap)."""
+        return (at['forced'] > 0 or plan.settled[k] < SETTLE or (k // CHUNK + at['lap']) % RECHECK == 0
+                or c.in_traffic() or abs(c.slip) > SLIP_WILD)
 
     def go_on(b, c, d):
         losing = record(b, c, d.s)
-        return not losing and c.race == 1 and c.lap < stop_lap and not need_search(plan.bin(d.s))
+        return not losing and c.race == RACING and c.lap < stop_lap and not need_search(plan.bin(d.s), c)
 
-    while car.race == 1 and car.lap < stop_lap:
-        if not need_search(plan.bin(drv.s)):
+    while car.race == RACING and car.lap < stop_lap:
+        if not need_search(plan.bin(drv.s), car):
             # known ground: the policy drives on one Mednafen, the others take its state after
             drv, ticks = workers[0].cruise(drv, car, go_on)
             car = ticks[-1][1]
@@ -612,9 +654,10 @@ def drive_race(args, workers, line, plan, n, stop_lap, start):
     plan.save(os.path.join(out, 'plan.json'))
     np.save(os.path.join(out, 'buttons.npy'), np.array(buttons, np.uint16))
     np.savez(os.path.join(out, 'trace.npz'), trace=np.array(trace), laps=np.array(sorted(lap_ticks.items())))
-    say(f'searched {at["searched"]} ticks, cruised {at["cruised"]}, in {time.time() - t0:.0f} s')
+    say(f'searched {at["searched"]} ticks, cruised {at["cruised"]}, in {time.time() - t0:.0f} s; '
+        f'race state {car.race}, place {car.place}')
     say(f'pass {n} done: {len(buttons)} ticks, moves kept {kept_moves}')
-    if car.race != 1:                       # the goal: the race's recording is the course's ghost
+    if car.race == GOAL and args.mode == 'ta':     # the race's recording is the course's ghost
         w = workers[0]
         w.link.load(w.SLOT)
         for _ in range(60):
@@ -635,6 +678,7 @@ def main():
     ap.add_argument('--step', type=int, default=3)
     ap.add_argument('--margin', type=float, default=1.0, help='units a move must gain over the plan to be kept')
     ap.add_argument('--gearbox', default='mt')
+    ap.add_argument('--mode', default='ta', choices=['ta', 'arcade'])
     ap.add_argument('--full', action='store_true', help='more moves: steering and pedals together')
     ap.add_argument('--line', help='the racing line (default: the CPU car\'s, build/bot/lines)')
     learn(ap.parse_args())

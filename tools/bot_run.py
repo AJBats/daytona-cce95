@@ -2,7 +2,8 @@
 from here, and read its telemetry from the cart.
 
 usage: bot_run.py <disc cue> <out dir> <frames> [--sound] [--step N] [--replay tlm.npy] [--delay N]
-                  [--script STEPS] [--recording FILE] [--settings settings.json]
+                  [--buttons buttons.npy] [--offset N] [--script STEPS] [--recording FILE]
+                  [--settings settings.json]
   Boots, runs <frames> in steps of N (default 3600) with a screenshot after each, then reads the
   telemetry ring (TLM_AT in src/bot/bot.h) into <out dir>/tlm.npy and prints each race: its laps
   with their times, the place at each lap, the slowest stretches and the time spent braking.
@@ -10,6 +11,11 @@ usage: bot_run.py <disc cue> <out dir> <frames> [--sound] [--step N] [--replay t
   --replay plays the buttons another run's telemetry recorded for each tick of its first race,
   blind, instead of driving (struct replay in src/bot/bot.h); --delay N stands N ticks on the menus
   first, so the race starts later against the console's clocks.
+  --buttons plays tools/race_ml.py's buttons.npy the same way. The learner's word for its tick i
+  (from 0) goes in at the bot's tick i + 2 (from 1): Mednafen's pad reaches the game a tick later
+  than the bot's raw data, since a pad held over a tick is in the SMPC data the next tick's refresh
+  reads. The bot's first tick gets the gas. --offset N shifts that (default -1; each 1 lower is a
+  tick later). Checked on a whole Arcade race: every tick the same.
   --script replaces the bot's script, e.g. race:4:1,stop (Desert City in Time Attack, then stand):
   steps race:<course>:<type 0 Arcade, 1 Time Attack>, wait:<frames>, mode:<game mode>, stop.
   --recording saves the race's replay recording (12,288 bytes at 00200000) at the end: after a
@@ -103,6 +109,7 @@ def main():
             data = script_bytes(sys.argv[sys.argv.index('--script') + 1])
             for k in range(0, len(data), 128):
                 m.poke(SCRIPT_AT + k, data[k:k + 128])
+        buttons = None
         if '--replay' in sys.argv:
             src = np.load(sys.argv[sys.argv.index('--replay') + 1])
             race = src[src['program'] == 4]
@@ -110,6 +117,17 @@ def main():
             race = race[race['gtick'] > 0]
             buttons = np.zeros(int(race['gtick'].max()) + 1, '>u2')
             buttons[race['gtick'].astype(int)] = race['buttons']
+        if '--buttons' in sys.argv:         # tools/race_ml.py's: a word a tick from its first tick of racing
+            import fastmed
+            src = np.load(sys.argv[sys.argv.index('--buttons') + 1])
+            offset = int(sys.argv[sys.argv.index('--offset') + 1]) if '--offset' in sys.argv else -1
+            buttons = np.zeros(len(src) + 2, '>u2')
+            for k in range(1, len(buttons)):
+                if k - 1 + offset < 0:
+                    buttons[k] = 0x0100     # the gas, held into racing as tools/race_ml.py's to_race does
+                elif k - 1 + offset < len(src):
+                    buttons[k] = fastmed.to_game(int(src[k - 1 + offset]))
+        if buttons is not None:
             delay = int(sys.argv[sys.argv.index('--delay') + 1]) if '--delay' in sys.argv else 0
             data = struct.pack('>4I', 0x52504C31, len(buttons), delay, 0) + buttons.tobytes()
             for k in range(0, len(data), 128):
