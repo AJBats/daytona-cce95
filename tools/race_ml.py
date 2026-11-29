@@ -2,7 +2,8 @@
 on this PC, and keeps the race's own recording as the course's ghost (docs/bot.md, The learner).
 
 usage: race_ml.py <disc cue> <course 0-4> <out dir> [--workers N] [--laps N] [--passes N]
-                  [--horizon TICKS] [--step TICKS] [--gearbox at|mt] [--full] [--line FILE]
+                  [--horizon TICKS] [--step TICKS] [--gearbox at|mt] [--mode ta|arcade]
+                  [--before COURSE:BUTTONS ...] [--full] [--line FILE]
 
 How it learns. The race is a fixed function of the buttons pressed on each tick (docs/bot.md,
 Determinism), so it can be searched from saved states:
@@ -50,7 +51,7 @@ import numpy as np
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, 'tools'))
 import fastmed  # noqa: E402
-from fastmed import Link, START, DOWN, UP, C, B, LEFT, RIGHT  # noqa: E402
+from fastmed import Link, START, DOWN, UP, A, C, B, LEFT, RIGHT  # noqa: E402
 
 COURSES = ['t7', 'dino', 'sea', 'np', 'desert']
 
@@ -58,6 +59,7 @@ PROGRAM, TITLE_STATE, SCREEN = 0x06019A21, 0x060418A2, 0x0604236A
 MENU_CURSOR, COURSE = 0x06052CA4, 0x002FC22F
 RACE_STATE, PLAYER_REC, RACE_LAPS = 0x06054926, 0x06051CB0, 0x06051CB4
 RACING, GOAL = 1, 3                         # race states; any other end of racing is the time running out
+PROMPT_YES = 0x0603C3D2                     # the records' REPLAY?: 1 YES, 0 NO
 PLACE = 0x06051F54                          # 1-based
 CAR = 0x0605224C
 DRONES, DRONE_SLOT, CAR_SLOTS = 0x060FC000, 0x200, range(10, 30)   # the cars near the player: x, z at +0, +8
@@ -76,6 +78,10 @@ STEER, PEDALS = LEFT | RIGHT, GAS | BRAKE
 # car is close (Car.in_traffic), or the car is sliding wider than SLIP_WILD.
 SETTLE, LOSS, WINDOW, FORCE, CHUNK, RECHECK = 1, 3, 25, 10, 8, 4
 SLIP_WILD = 4000                            # a slip angle (+0x68) past any slide the laps use: search
+# A try that ends with the car sliding past SLIP_RISK is about to spin or hit the wall after its
+# horizon: on Dinosaur Canyon the slip went past 4,500 just before each crash. Its score loses
+# SLIP_RISK_COST units for each unit of slip over (5,000 costs 30 units, about 0.4 s).
+SLIP_RISK, SLIP_RISK_COST = 3500, 0.02
 
 
 # --- the car ------------------------------------------------------------------------------------
@@ -359,7 +365,7 @@ class Worker:
                 if car.race not in (RACING, GOAL):
                     return -1e6 + i, pressed        # the time ran out
                 return 1e6 - i + drv.s * 1e-3, pressed
-        return drv.s + 0.3 * car.kmh, pressed
+        return drv.s + 0.3 * car.kmh - SLIP_RISK_COST * max(0, abs(car.slip) - SLIP_RISK), pressed
 
     def commit(self, driver, buttons):
         """Play the kept buttons from the step's state and make where they lead the new step."""
@@ -407,20 +413,28 @@ def parallel(fn, items):
 
 # --- setting up the race ------------------------------------------------------------------------
 
-def to_race(k, course, gearbox, mode):
-    """Boot and go through the menus to an Arcade or Time Attack race on the course, with the gearbox
-    and the rest as they come (Arcade: NORMAL); stop at its first tick of racing. Returns the frame
-    count."""
+def to_race(k, course, gearbox, mode, boot=True):
+    """Boot (or let a race that has ended play out) and go through the menus to an Arcade or Time
+    Attack race on the course, with the gearbox and the rest as they come (Arcade: NORMAL); stop at
+    its first tick of racing. The records' name entry takes A's letters, and REPLAY? gets NO, as the
+    cart bot answers them (src/bot/bot.c). Returns the frame count."""
     entry = 10 if mode == 'arcade' else 11  # the main menu's ARCADE, TIME ATTACK
+
     def press(b, hold=4, gap=10):
         k.frames(hold, b)
         k.frames(gap, 0)
 
-    k.frames(3000)
+    if boot:
+        k.frames(3000)
+    while k.u8(PROGRAM) == 4:               # the goal, the results
+        k.frames(10)
     car_done = False
     while k.u8(PROGRAM) != 4:
         p, ts, sc = k.u8(PROGRAM), k.u8(TITLE_STATE), k.u8(SCREEN)
-        if p == 2:
+        if p == 5:                          # records: the name, then NO at REPLAY?
+            k.frames(30)
+            press(RIGHT if k.u8(PROMPT_YES) == 1 else A, gap=30)
+        elif p == 2:
             press(START)
         elif p == 3 and ts != 7:
             press(START)
@@ -457,13 +471,26 @@ def learn(args):
     if not os.path.exists(start_path):
         k = Link(args.cue, os.path.join(args.out, 'setup'))
         try:
-            to_race(k, args.course, args.gearbox, args.mode)
+            boot = True
+            for spec in args.before:        # the races won first, played blind
+                course, path = spec.split(':', 1)
+                to_race(k, int(course), args.gearbox, args.mode, boot)
+                boot = False
+                for b in np.load(path):
+                    k.tick(int(b), TICK, TICK_WIDTH, 8, [])
+                place, race = k.u8(PLACE), k.u8(RACE_STATE)
+                print(f'played {path}: race state {race}, place {place}', flush=True)
+                if race != GOAL or place != 1:
+                    sys.exit(f'{path} did not win from here')
+            to_race(k, args.course, args.gearbox, args.mode, boot)
             laps_at = k.u32(PLAYER_REC) + 8
             k.save(0)
             open(start_path, 'wb').write(k.get(0))
             open(meta_path, 'w').write(f'{laps_at:08X} {k.u16(RACE_LAPS)} {args.gearbox} {args.mode}\n')
         finally:
             k.quit()
+    if args.setup_only:
+        return
     start = open(start_path, 'rb').read()
     laps_at, race_laps, gearbox, *mode = open(meta_path).read().split()
     if gearbox != args.gearbox or (mode or ['ta'])[0] != args.mode:
@@ -679,6 +706,10 @@ def main():
     ap.add_argument('--margin', type=float, default=1.0, help='units a move must gain over the plan to be kept')
     ap.add_argument('--gearbox', default='mt')
     ap.add_argument('--mode', default='ta', choices=['ta', 'arcade'])
+    ap.add_argument('--setup-only', action='store_true', help='make start.state and stop')
+    ap.add_argument('--before', nargs='*', default=[], metavar='COURSE:BUTTONS',
+                    help='races to win first, in order, by playing their buttons.npy (Arcade gives more '
+                         'time after a win)')
     ap.add_argument('--full', action='store_true', help='more moves: steering and pedals together')
     ap.add_argument('--line', help='the racing line (default: the CPU car\'s, build/bot/lines)')
     learn(ap.parse_args())
