@@ -33,7 +33,7 @@ def make_home():
 
 
 class Mednafen:
-    def __init__(self, cue, out, cart=False, sound_to=None):
+    def __init__(self, cue, out, cart=False, sound_to=None, exe=None):
         self.out = out
         self.ipc = os.path.join(out, 'ipc')
         os.makedirs(self.ipc, exist_ok=True)
@@ -42,7 +42,7 @@ class Mednafen:
             if os.path.exists(p):
                 os.remove(p)
         make_home()
-        args = [CART_EXE if cart else PLAIN_EXE, '-video.frameskip', '0', '-cd.image_memcache', '1',
+        args = [exe or (CART_EXE if cart else PLAIN_EXE), '-video.frameskip', '0', '-cd.image_memcache', '1',
                 '-ss.input.port1', 'gamepad', '-ss.cart', 'extram4' if cart else 'none']
         if sound_to:
             args += ['--sound', '1', '-sound.volume', '0', '-soundrecord', sound_to]

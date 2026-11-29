@@ -140,6 +140,82 @@ turn 3, where the bot drops to about 245-260. The manual gearbox also tops out a
 the automatic's 313. The lap is saved as a line, build/bot/lines/t7_user.csv: 541 points, 1,528
 units, 268-324 km/h.
 
+## The learner (2026-11-29)
+
+tools/race_ml.py works out a Time Attack race on this PC and keeps the race's own recording as the
+course's ghost. The search runs in Python on the PC, and the Saturn's part is the recording. Its
+output plays on a Saturn with no cart, as the developers' ghost or replay.
+
+**The fast link.** The fork's `ml` branch adds `fast_link <port>` to Mednafen's automation: binary
+requests on a TCP connection from 127.0.0.1, in place of the action file
+(tools/mednafen/src/drivers/automation.cpp, "Fast link"; the client is tools/fastmed.py, and the
+exe is tools/mednafen/mednafen_ml.exe).
+
+- Memory reads and writes.
+- States saved to and loaded from memory slots: 4.7 MB, about 2 ms to save and 0.5 ms to load.
+- Runs of frames with port 1's buttons held: a count of frames, or until a watched word changes,
+  with memory read back in the same reply. The race tick is the word at 06019182, which the game's
+  loop counts up once a pass.
+- Nothing touches the machine between requests (frame_advance lowers SR.I when it pauses; this
+  doesn't), so the same requests from the same state give the same race. A blind replay of 1,300
+  ticks matched on every one.
+- Mednafen exits when the connection closes, so a tool that dies leaves no emulator behind.
+
+**How it learns.**
+
+- **The driver** follows the CPU car's line (build/bot/lines), as src/bot/drive.c does: it steers
+  at a point further on, holds the gas unless the line slows for a corner, and shifts on the revs.
+- **The plan** is what has been learnt, by place on the course: bins of 4 units along the line,
+  each with overrides of the steering (left, right), the pedals (coast, brake, brake with the gas
+  held, gas) and the gearbox (down, up, stay). The driver plus the plan is the policy. The bins are
+  the same on every lap.
+- **Rollouts.** Every 3 ticks, from the race's state, each move is tried for 3 ticks: keep the
+  plan, drop it, or override one of its parts. The policy then drives on for 45 ticks. A try
+  scores the distance along the line plus 0.3 a km/h at the end. The best move is kept if it gains
+  a unit or more over the plan: its buttons are played, and it is written into the plan where the
+  car went during it.
+- **Laps.** The next lap at the same place starts from what this one learnt. A lap slower than the
+  best so far puts the plan back to the one the best lap left.
+- **Passes** (`--passes`) drive the race again from its start, with the plan the last pass left.
+
+Nothing in it knows a course. Several Mednafens (`--workers`, 8 by default) try the moves side by
+side. They stay in step by playing the kept buttons from the same state, and the run stops if any
+of them ends up somewhere else.
+
+**Running it.** `tools/race_ml.py build/disc/cce.cue <course> build/ml/<name> --laps 3` learns
+the race's first three laps; `--laps 0` drives on to the goal. Use `BOT_MDFN_ARGS="-nothrottle 1"`.
+
+- The first run goes through the menus to Time Attack with the manual gearbox (the car screen's
+  choice is 002FC3A7; TYPE A shifts on R up and L down). It saves the first tick of racing as
+  start.state.
+- Each pass writes pass<N>/: buttons.npy, trace.npz, plan.json and log.txt. A pass that reaches
+  the goal also writes ghost.bin, the 12,288 bytes from 00200000.
+- With 8 workers it ran about 2.5 race ticks a second on a busy PC, so about 30 minutes for Three
+  Seven's 8 laps.
+
+**Three Seven, manual gearbox.**
+
+| Run | Laps |
+|---|---|
+| The driver alone | 20.0 s |
+| Rollouts, no plan | 18.20 s, then 20.90 s (the driver never left 3rd: its upshift was set above what 3rd reaches, since fixed) |
+| Rollouts with the plan, 3 laps | 18.00, 17.93, 17.83 s |
+| A second pass (pass1), the whole race | 17.83, 17.97, 17.93, 18.00, 18.20, 18.33, 17.97, 18.13 s: 2'24"37 for the 8 laps |
+
+For comparison: the user's laps were 17.93-18.07 s, Sega's ghost 19.00 s, and the cart bot about
+19.1 s. The plan kept growing over the whole-race pass, and the laps in the middle got slower; the
+best-lap rule and the margin were added after it.
+
+Without being shown, the first run found the user's turn 3 technique: brake, then down two gears
+to 1st while turned in, then back up. The user's lap (above) goes from 4th to 1st and back to 3rd
+there.
+
+**The ghost plays.** pass1/ghost.bin (2,725 bytes of recording) went onto a disc copy as
+CS0_GST.PAD (tools/ghost_put.py), and tools/ghost_trace.py played it as the developers' replay.
+The game drove the same race: laps of 17.97, 17.93, 18.00, 18.20, 18.33, 17.97 and 18.13 s, each
+the learner's own. The replay maps the buttons through the save's KEY CONFIG, and this ghost was
+made with TYPE A.
+
 ## Determinism (2026-11-27)
 
 A race is a fixed function of the buttons pressed on each of its ticks, counted from the moment
