@@ -210,6 +210,10 @@ Without being shown, the first run found the user's turn 3 technique: brake, the
 to 1st while turned in, then back up. The user's lap (above) goes from 4th to 1st and back to 3rd
 there.
 
+**Dinosaur Canyon, manual gearbox, first run (3 laps learnt to 2).** The same command with no
+change for the course: a first lap of 61.80 s from the standing start, then a flying lap of 53.60 s.
+The cart bot managed 58.1 s and its optimizer 62.5 s; Sega's ghost does 50.0 s.
+
 **The ghost plays.** pass1/ghost.bin (2,725 bytes of recording) went onto a disc copy as
 CS0_GST.PAD (tools/ghost_put.py), and tools/ghost_trace.py played it as the developers' replay.
 The game drove the same race: laps of 17.97, 17.93, 18.00, 18.20, 18.33, 17.97 and 18.13 s, each
