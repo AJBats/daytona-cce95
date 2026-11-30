@@ -92,6 +92,7 @@ KNOCK, APPROACH, CAP_STEP, CAP_FLOOR, BRAKING = 12, 45, 10, 100, 800
 # other than the gas don't apply: on Dinosaur Canyon a car stopped against a wall sat in a bin
 # whose plan held the brake, and drove on there with no search until the time ran out.
 SLOW_KMH = 80
+SMOOTH = 5                                  # ticks a learnt line is smoothed over (lap_line)
 
 
 # --- the car ------------------------------------------------------------------------------------
@@ -272,6 +273,21 @@ class Plan:
 
     def used(self):
         return sum(1 for k in range(self.n) if any(p[k] is not None for p in self.parts))
+
+    def moved(self, old, new):
+        """This plan for a new line: each of its bins takes what the old bin at the same place held.
+        Nothing is settled on the new line, and its best lap's times are unknown."""
+        p = Plan(new.total)
+        p.best_lap = self.best_lap
+        hint = None
+        for k in range(p.n):
+            i = new.at((k + 0.5) * self.BIN)
+            hint = old.nearest(new.x[i], new.z[i], hint)
+            j = self.bin(old.cum[hint])
+            for n_part in range(3):
+                p.parts[n_part][k] = self.parts[n_part][j]
+            p.caps[k] = self.caps[j]
+        return p
 
     def save(self, path):
         json.dump({'total': self.total, 'bin': self.BIN, 'parts': self.parts, 'settled': self.settled,
@@ -559,20 +575,41 @@ def learn(args):
     stop_lap = min(race_laps, args.laps) if args.laps else 99     # 99: on to the goal
     print(f'race of {race_laps} laps; driving ' + (f'to lap {stop_lap}' if args.laps else 'to the goal'), flush=True)
 
-    line = Line(args.line or os.path.join(ROOT, 'build', 'bot', 'lines', COURSES[args.course] + '.csv'))
+    line_path = args.line or os.path.join(ROOT, 'build', 'bot', 'lines', COURSES[args.course] + '.csv')
+    line = Line(line_path)
     plan = Plan(line.total)
-    first = 0                               # carry on from the last pass's plan
+    first = 0                               # carry on from the last pass's line and plan
     while os.path.exists(os.path.join(args.out, f'pass{first}', 'plan.json')):
         first += 1
     if first:
-        path = os.path.join(args.out, f'pass{first - 1}', 'plan.json')
-        plan = Plan.load(path)
-        print(f'plan from {path}: {plan.used()} of {plan.n} bins', flush=True)
+        last = os.path.join(args.out, f'pass{first - 1}')
+        for line_name, plan_name in (('line_next.csv', 'plan_next.json'), ('line.csv', 'plan.json')):
+            if os.path.exists(os.path.join(last, plan_name)) and (
+                    os.path.exists(os.path.join(last, line_name)) or plan_name == 'plan.json'):
+                if os.path.exists(os.path.join(last, line_name)):
+                    line_path = os.path.join(last, line_name)
+                    line = Line(line_path)
+                plan = Plan.load(os.path.join(last, plan_name))
+                print(f'line {line_path}; plan {os.path.join(last, plan_name)}: {plan.used()} of {plan.n} bins',
+                      flush=True)
+                break
     workers = parallel(lambda n: Worker(args.cue, os.path.join(args.out, f'w{n}'), start, laps_at,
                                         args.mode == 'arcade'), list(range(args.workers)))
     try:
         for p in range(first, first + args.passes):
-            drive_race(args, workers, line, plan, p, stop_lap, start)
+            out = os.path.join(args.out, f'pass{p}')
+            os.makedirs(out, exist_ok=True)
+            with open(line_path) as f, open(os.path.join(out, 'line.csv'), 'w') as g:
+                g.write(f.read())
+            trace, laps = drive_race(args, workers, line, plan, p, stop_lap, start)
+            if args.relearn_line:
+                new = lap_line(trace, laps, os.path.join(out, 'line_next.csv'))
+                if new:
+                    line_path, old = new, line
+                    line = Line(line_path)
+                    plan = plan.moved(old, line)
+                    plan.save(os.path.join(out, 'plan_next.json'))
+                    print(f'next line {line_path}: {line.total:.0f} units', flush=True)
     finally:
         for w in workers:
             w.link.quit()
@@ -763,6 +800,28 @@ def drive_race(args, workers, line, plan, n, stop_lap, start):
             w.step(0)
         open(os.path.join(out, 'ghost.bin'), 'wb').write(w.link.read(RECORDING, RECORDING_SIZE))
         say(f'ghost: {os.path.join(out, "ghost.bin")}')
+    return np.array(trace), sorted(lap_ticks.items())
+
+
+def lap_line(trace, laps, path):
+    """The fastest full lap after the first (which starts from the grid), as a racing line: the car's
+    path, a point a tick, smoothed over SMOOTH ticks, with its speed. Returns the path written, or
+    None with no such lap."""
+    full = [(laps[i + 1][1] - laps[i][1], laps[i][1], laps[i + 1][1]) for i in range(len(laps) - 1)
+            if laps[i][0] >= 1]
+    if not full:
+        return None
+    _, a, b = min(full)
+    xz = trace[a:b, :2]
+    n = len(xz)
+    k = np.arange(-(SMOOTH // 2), SMOOTH // 2 + 1)
+    sm = np.array([xz[(i + k) % n].mean(axis=0) for i in range(n)])
+    with open(path, 'w', newline='') as f:
+        w = csv.writer(f)
+        w.writerow(['x', 'z', 'kmh'])
+        for (x, z), kmh in zip(sm, trace[a:b, 3]):
+            w.writerow([int(x * 65536), int(z * 65536), int(kmh)])
+    return path
 
 
 def main():
@@ -786,6 +845,9 @@ def main():
                     help='races to win first, in order, by playing their buttons.npy, each with its launch')
     ap.add_argument('--full', action='store_true', help='more moves: steering and pedals together')
     ap.add_argument('--line', help='the racing line (default: the CPU car\'s, build/bot/lines)')
+    ap.add_argument('--relearn-line', action='store_true',
+                    help='after each pass, its fastest flying lap becomes the line (and its speeds the '
+                         'driver\'s targets), the plan moved onto it')
     learn(ap.parse_args())
 
 
