@@ -187,7 +187,13 @@ MOVES = {
     'down': (KEEP, KEEP, 'down'),
     'hold': (KEEP, KEEP, 'hold'),
     'up': (KEEP, KEEP, 'up'),
+    'brake-long': (KEEP, BRAKE, KEEP),
+    'coast-long': (KEEP, 0, KEEP),
 }
+# Moves tried for longer than a step (ticks); only a step's worth is kept, the rest is the try's
+# look at where it leads. A step of brake followed by the policy's gas tells nothing about a corner
+# that needs braking for half a second: on Dinosaur Canyon every try spun in the same corners.
+LONG = {'brake-long': 12, 'coast-long': 12}
 FULL_MOVES = {
     'straight': (0, KEEP, KEEP),
     'free': (CLEAR, KEEP, KEEP),
@@ -391,14 +397,14 @@ class Worker:
     def car(self):
         return self._car([self.link.read(a, n) for a, n in self.reads])
 
-    def rollout(self, driver, car, move, length, horizon, stop_lap):
-        """From the step's state: the move for length ticks, then the policy for horizon ticks.
-        Returns (score, the move's buttons)."""
+    def rollout(self, driver, car, move, length, horizon, stop_lap, hold=0):
+        """From the step's state: the move for hold ticks (at least length), then the policy, for
+        length + horizon ticks in all. Returns (score, the move's first length ticks of buttons)."""
         self.link.load(self.SLOT)
         drv = copy.copy(driver)
         pressed = []
         for i in range(length + horizon):
-            b = drv.act(car, move if i < length else None)
+            b = drv.act(car, move if i < max(length, hold) else None)
             if i < length:
                 pressed.append(b)
             car = self.step(b)
@@ -697,13 +703,17 @@ def drive_race(args, workers, line, plan, n, stop_lap, start):
             elif m == 'hold':
                 if car.gear < 3:            # it keeps a lower gear
                     tries.append(m)
+            elif m in LONG:
+                if car.kmh >= SLOW_KMH:
+                    tries.append(m)
             elif drv.act(car, MOVES.get(m) or FULL_MOVES[m]) != here:
                 tries.append(m)
 
         def job(m):
             w = idle.get()
             try:
-                return w.rollout(drv, car, MOVES.get(m) or FULL_MOVES[m], args.step, args.horizon, stop_lap)
+                return w.rollout(drv, car, MOVES.get(m) or FULL_MOVES[m], args.step, args.horizon, stop_lap,
+                                 LONG.get(m, 0))
             finally:
                 idle.put(w)
 
