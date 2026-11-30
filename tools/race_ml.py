@@ -253,6 +253,11 @@ class Plan:
         return int((s % self.total) // self.BIN) % self.n
 
     def bins(self, s0, s1):
+        """The bins the car crossed going from s0 to s1 (distances along the line, unwrapped). When
+        the car's nearest point on the line went back (wide in a corner, or knocked back), only the
+        bin it's in."""
+        if s1 <= s0:
+            return [self.bin(s1)]
         k0, k1 = self.bin(s0), self.bin(s1)
         return list(range(k0, k1 + 1)) if k1 >= k0 else list(range(k0, self.n)) + list(range(0, k1 + 1))
 
