@@ -263,6 +263,38 @@ Each pass took about 24 minutes. The traffic keeps it searching: about four fift
 - The race's tick counter at 06019182 is the plain disc's. The bot disc's kernel is laid out
   differently, and the learner's ticks there ran 8 frames each.
 
+**The other courses, in order, as #13 (in progress, 2026-11-29).** `--before 0:<Three Seven's
+buttons> 1@38:<Dinosaur Canyon's> ...` plays the earlier wins from boot, through the results, name
+entry and REPLAY?, and learns the next race from where they leave the game. After the Three Seven
+win, Dinosaur Canyon starts with the same clock (73 s) and the course-won bit 002FC087 set.
+
+Dinosaur Canyon, Arcade, automatic: not won yet. What it showed:
+
+- **The clock decides it.** A standing start from 20th, 73 s on the clock, and 13 s at each of three
+  checkpoints a lap. Four laps must fit in about 216 s. The best runs timed out in the last lap, in
+  5th or 6th place, with laps of about 53 s after a first lap of 57-61 s.
+- **The standing start.** With the gas held through the countdown the car leaves at 8,160 rpm and
+  spins its wheels: 6 km/h a second in. The countdown is a word at 060520BA, the ticks to GO. The
+  gas from 38 ticks out (about 6,400 rpm at GO) was best, 61 units further on 10 s later, and up to
+  3.5 s better over the first lap with the learning. Past about 7,400 rpm the wheels spin again.
+  `--launch 38` does it, and so does the cart bot from its replay's launch word. On Dinosaur Canyon
+  the two matched on all of 300 ticks.
+- **Crashes.** The CPU car's line here was recorded at about 210 km/h, so the driver had no corners
+  to slow for, and the rollouts' policy spun where a corner needed braking. Since then:
+  - a crash with no car close caps the speed of the bins the car came in through, 10 km/h under
+    what it did, and drops the plan's pedals there;
+  - tries of 12 ticks of brake or coast are made, of which a step is kept;
+  - a wide slide at a try's end costs it;
+  - under 80 km/h it always searches, and the plan's brake doesn't apply. Before that, a car
+    stopped against a wall sat in a bin whose plan held the brake until the time ran out.
+- **Learnt lines** (`--relearn-line`): after a pass, its fastest flying lap becomes the line and
+  its speeds the driver's targets.
+- **Time Attack** with the automatic, as training for Arcade:
+  - The first pass ran 57.97, 52.37, 56.07 and 52.27 s.
+  - The second pass, on its learnt line, ran 58.43, then 52.03 s.
+  - The slow part is the canyon, 45-80% of the lap at 177-245 km/h, after a scrape on the wall
+    going in at 313 km/h.
+
 ## Determinism (2026-11-27)
 
 A race is a fixed function of the buttons pressed on each of its ticks, counted from the moment
