@@ -3,7 +3,7 @@ on this PC, and keeps the race's own recording as the course's ghost (docs/bot.m
 
 usage: race_ml.py <disc cue> <course 0-4> <out dir> [--workers N] [--laps N] [--passes N]
                   [--horizon TICKS] [--step TICKS] [--gearbox at|mt] [--mode ta|arcade]
-                  [--before COURSE:BUTTONS ...] [--full] [--line FILE]
+                  [--before COURSE[@LAUNCH[@GEARBOX]]:BUTTONS ...] [--full] [--line FILE]
 
 How it learns. The race is a fixed function of the buttons pressed on each tick (docs/bot.md,
 Determinism), so it can be searched from saved states:
@@ -546,9 +546,10 @@ def learn(args):
         try:
             boot = True
             for spec in args.before:        # the races won first, played blind
-                course, path = spec.split(':', 1)
-                course, launch = (int(x) for x in (course.split('@') + ['0'])[:2])
-                to_race(k, course, args.gearbox, args.mode, boot, launch)
+                race, path = spec.split(':', 1)
+                race = race.split('@')
+                course, launch = int(race[0]), int(race[1]) if len(race) > 1 else 0
+                to_race(k, course, race[2] if len(race) > 2 else args.gearbox, args.mode, boot, launch)
                 boot = False
                 for b in np.load(path):
                     k.tick(int(b), TICK, TICK_WIDTH, 8, [])
@@ -841,8 +842,9 @@ def main():
     ap.add_argument('--launch', type=int, default=0,
                     help='a standing start: the gas from this many ticks before GO (0: held throughout; '
                          'Dinosaur Canyon is fastest at 38, rpm about 6,400 at GO, wheelspin past 7,400)')
-    ap.add_argument('--before', nargs='*', default=[], metavar='COURSE[@LAUNCH]:BUTTONS',
-                    help='races to win first, in order, by playing their buttons.npy, each with its launch')
+    ap.add_argument('--before', nargs='*', default=[], metavar='COURSE[@LAUNCH[@GEARBOX]]:BUTTONS',
+                    help='races to win first, in order, by playing their buttons.npy, each with its launch '
+                         'and gearbox (default: --gearbox)')
     ap.add_argument('--full', action='store_true', help='more moves: steering and pedals together')
     ap.add_argument('--line', help='the racing line (default: the CPU car\'s, build/bot/lines)')
     ap.add_argument('--relearn-line', action='store_true',
