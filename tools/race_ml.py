@@ -2,15 +2,18 @@
 on this PC, and keeps the race's own recording as the course's ghost (docs/bot.md, The learner).
 
 usage: race_ml.py <disc cue> <course 0-4> <out dir> [--workers N] [--laps N] [--passes N]
-                  [--horizon TICKS] [--step TICKS] [--gearbox at|mt] [--mode ta|arcade]
+                  [--horizon TICKS] [--step TICKS] [--gearbox at|mt|h] [--mode ta|arcade]
                   [--before COURSE[@LAUNCH[@GEARBOX]]:BUTTONS ...] [--full] [--line FILE]
+                  [--seed FILE] [--no-search]
 
 How it learns. The race is a fixed function of the buttons pressed on each tick (docs/bot.md,
 Determinism), so it can be searched from saved states:
 
 - A driver (class Driver) follows a racing line with the pad: it steers at a point further along
   the line, holds the gas unless the line slows for a corner, and shifts on the revs. Decent
-  everywhere, good nowhere.
+  everywhere, good nowhere. Or, from a seed (--seed, a player's lap from tools/human_seed.py), it
+  presses the buttons the player pressed at the point of their lap nearest the car, steering and
+  using the pedals itself only where the car is well off what the player's car did there.
 - A plan (class Plan) is what has been learnt, by place on the course: in bins of a few units along
   the line, overrides of the driver's steering (left, right), pedals (coast, brake, brake with the
   gas held, gas) and gearbox (down a gear, stay in it). The driver with the plan is the policy.
@@ -71,6 +74,14 @@ GAS, BRAKE = B, C                           # TYPE A
 SHIFT_UP, SHIFT_DOWN = fastmed.R, fastmed.L  # TYPE A, the manual gearbox
 GEARBOX = 0x002FC3A7                        # the car screen's AT / MT choice: 1 MT
 STEER, PEDALS = LEFT | RIGHT, GAS | BRAKE
+# --gearbox h: the manual gearbox with an H gate, a button for each gear (1st to 4th on X, Y, Z and R),
+# TYPE A's pedals and steering otherwise. The race takes it from P1's KEY CONFIG, put in at the race's
+# first tick (H_GATE_CONFIG over +0x14: shift up, shift down (none: an H gate), gas, brake, gears 1-4,
+# right, left, as game pad word masks). The user drops from 4th to 1st in a tick to start a slide on
+# Dinosaur Canyon; TYPE A's shifts take four ticks for it, and the car slows on the way.
+KEY_CONFIG = 0x0605273C
+H_GATE = [fastmed.X, fastmed.Y, fastmed.Z, fastmed.R]
+H_GATE_CONFIG = struct.pack('>10H', 0, 0, 0x0100, 0x0600, 0x0040, 0x0020, 0x0010, 0x0080, 0x8000, 0x4000)
 
 # Where to search (drive_race): a bin is settled once SETTLE searches in a row there kept the plan,
 # and the policy then drives through it with no search, unless the lap loses LOSS ticks or more on the
@@ -93,6 +104,11 @@ KNOCK, APPROACH, CAP_STEP, CAP_FLOOR, BRAKING = 12, 45, 10, 100, 800
 # whose plan held the brake, and drove on there with no search until the time ran out.
 SLOW_KMH = 80
 SMOOTH = 5                                  # ticks a learnt line is smoothed over (lap_line)
+# A seeded driver (Driver.seeded) presses the seed's buttons, and its own where the car points more
+# than SEED_STEER (65536ths of a turn) off the seed's car, is SEED_KMH off its speed (the pedals) or
+# SEED_GEAR_KMH (the gears). A shift shows in the car a tick after it's pressed, so a pick two gears away
+# is two shifts SEED_SHIFT_GAP ticks apart.
+SEED_STEER, SEED_KMH, SEED_GEAR_KMH, SEED_SHIFT_GAP = 1200, 25, 40, 2
 
 
 # --- the car ------------------------------------------------------------------------------------
@@ -135,10 +151,13 @@ TRAFFIC_AHEAD, TRAFFIC_BESIDE, TRAFFIC_WIDE = 45, 8, 12
 # --- the racing line ----------------------------------------------------------------------------
 
 class Line:
-    """A lap as points (x, z in units) with a speed at each, and the distance along it."""
+    """A lap as points (x, z in units) with a speed at each, and the distance along it. A seed
+    (tools/human_seed.py) also has, at each point, the buttons the lap pressed there (the pedals and
+    steering, link bits), the gear picked, and the car's yaw."""
 
     def __init__(self, path):
-        rows = list(csv.reader(open(path)))[1:]
+        rows = list(csv.reader(open(path)))
+        head, rows = rows[0], rows[1:]
         a = np.array([[float(r[0]), float(r[1]), float(r[2])] for r in rows])
         self.x, self.z, self.kmh = a[:, 0] / 65536, a[:, 1] / 65536, a[:, 2]
         self.n = len(a)
@@ -146,6 +165,17 @@ class Line:
         self.cum = np.concatenate([[0], np.cumsum(seg[:-1])])
         self.total = float(seg.sum())
         self.top = float(np.percentile(self.kmh, 90))
+        self.seeded = 'buttons' in head
+        if self.seeded:
+            col = {name: n for n, name in enumerate(head)}
+            self.buttons = [int(r[col['buttons']]) for r in rows]
+            self.gear = [int(r[col['gear']]) for r in rows]
+            self.yaw = [int(r[col['yaw']]) for r in rows]
+            # where the lap's car pointed against the driver's aim at each point (Driver.seeded)
+            self.aim = []
+            for i in range(self.n):
+                t = self.at(self.cum[i] + Driver.LOOK + self.kmh[i] / Driver.LOOK_KMH)
+                self.aim.append(signed16(angle16(self.x[t] - self.x[i], self.z[t] - self.z[i]) + self.yaw[i]))
 
     def nearest(self, x, z, hint):
         if hint is not None:
@@ -325,7 +355,9 @@ class Driver:
     def __init__(self, line, plan, gearbox):
         self.line = line
         self.plan = plan
-        self.mt = gearbox == 'mt'
+        self.mt = gearbox in ('mt', 'h')
+        self.h_gate = gearbox == 'h'
+        self.shifts = sum(H_GATE) if self.h_gate else SHIFT_UP | SHIFT_DOWN
         self.idx = None         # the line point nearest the car
         self.s = 0.0            # the distance along the line, unwrapped over laps
         self.since_shift = 99
@@ -343,10 +375,20 @@ class Driver:
                 d -= self.line.total
             self.s += d
         self.idx = i
-        self.since_shift = 0 if buttons & (SHIFT_UP | SHIFT_DOWN) else self.since_shift + 1
+        self.since_shift = 0 if buttons & self.shifts else self.since_shift + 1
+
+    def shift(self, car, gear):
+        """The buttons that take the car from its gear towards gear (0-3)."""
+        if gear == car.gear or not 0 <= gear <= 3:
+            return 0
+        if self.h_gate:
+            return H_GATE[gear]
+        return SHIFT_UP if gear > car.gear else SHIFT_DOWN
 
     def base(self, car):
         """The driver's own buttons."""
+        if self.line.seeded:
+            return self.seeded(car)
         ln = self.line
         b = 0
         t = ln.at(self.s + self.LOOK + car.kmh / self.LOOK_KMH)
@@ -362,11 +404,42 @@ class Driver:
             b |= BRAKE
         elif car.kmh <= target + self.COAST_OVER:
             b |= GAS
+        return b | self.on_revs(car)
+
+    def on_revs(self, car):
+        """A shift up or down on the revs, if one is due."""
         if self.mt and self.since_shift >= self.SHIFT_GAP:
-            if car.rpm > self.UP_RPM and car.gear < 3:
-                b |= SHIFT_UP
-            elif car.rpm < self.DOWN_RPM and car.gear > 0:
-                b |= SHIFT_DOWN
+            if car.rpm > self.UP_RPM:
+                return self.shift(car, car.gear + 1)
+            if car.rpm < self.DOWN_RPM:
+                return self.shift(car, car.gear - 1)
+        return 0
+
+    def seeded(self, car):
+        """The seed's buttons at the line point nearest the car: its pedals and steering, and shifts
+        to its gear. Where the car is off the seed, the driver's own: steering towards the line while
+        the car points more than SEED_STEER off where the seed's car pointed here (against the same
+        aim, so a slide the seed made is no error); the gas or the brake while it is more than
+        SEED_KMH slower or faster than the seed here; and the gears on the revs while it is more than
+        SEED_GEAR_KMH off its speed (the grid, or after a crash)."""
+        ln, i = self.line, self.idx
+        b = ln.buttons[i] & (STEER | PEDALS)
+        t = ln.at(self.s + self.LOOK + car.kmh / self.LOOK_KMH)
+        off = signed16(angle16(ln.x[t] - car.x, ln.z[t] - car.z) + car.yaw - ln.aim[i])
+        if off > SEED_STEER:
+            b = (b & ~STEER) | RIGHT
+        elif off < -SEED_STEER:
+            b = (b & ~STEER) | LEFT
+        if car.kmh < ln.kmh[i] - SEED_KMH:
+            b = (b & ~PEDALS) | GAS
+        elif car.kmh > ln.kmh[i] + SEED_KMH:
+            b = (b & ~PEDALS) | BRAKE
+        if not self.mt:
+            return b
+        if abs(car.kmh - ln.kmh[i]) > SEED_GEAR_KMH:
+            return b | self.on_revs(car)
+        if self.since_shift >= SEED_SHIFT_GAP:
+            b |= self.shift(car, ln.gear[i])
         return b
 
     def act(self, car, move=None):
@@ -383,12 +456,12 @@ class Driver:
         if pedal is not None and (car.kmh >= SLOW_KMH or pedal == GAS):
             b = (b & ~PEDALS) | pedal       # (a brake learnt at speed would hold a stopped car there)
         if gear is not None and self.mt:
-            b &= ~(SHIFT_UP | SHIFT_DOWN)
+            b &= ~self.shifts
             if self.since_shift >= self.SHIFT_GAP:
-                if gear == 'down' and car.gear > 0:
-                    b |= SHIFT_DOWN
-                elif gear == 'up' and car.gear < 3:
-                    b |= SHIFT_UP
+                if gear == 'down':
+                    b |= self.shift(car, car.gear - 1)
+                elif gear == 'up':
+                    b |= self.shift(car, car.gear + 1)
         return b
 
 
@@ -482,13 +555,15 @@ def parallel(fn, items):
 
 # --- setting up the race ------------------------------------------------------------------------
 
-def to_race(k, course, gearbox, mode, boot=True, launch=0):
+def to_race(k, course, gearbox, mode, boot=True, launch=0, menus_only=False):
     """Boot (or let a race that has ended play out) and go through the menus to an Arcade or Time
-    Attack race on the course, with the gearbox and the rest as they come (Arcade: NORMAL); stop at
-    its first tick of racing. The records' name entry takes A's letters, and REPLAY? gets NO, as the
+    Attack race on the course, with the gearbox (at, mt, or h: mt with H_GATE_CONFIG put in at the
+    first tick of racing) and the rest as they come (Arcade: NORMAL); stop at its first tick of
+    racing (menus_only: as soon as the race program starts). The records' name
+    entry takes A's letters, and REPLAY? gets NO, as the
     cart bot answers them (src/bot/bot.c). Before racing begins the gas is held throughout, or with
-    launch, while the car stands only once the standing start's COUNTDOWN is down to launch ticks
-    (a rolling start keeps the gas): as the cart bot does it, so
+    launch (parse_launch), while the car stands only once the standing start's COUNTDOWN is down to
+    launch ticks (a rolling start keeps the gas): as the cart bot does it, so
     the race starts the same (Mednafen's pad reaches the game a tick later than the bot's buttons, so
     here it goes down a tick sooner). Returns the frame count."""
     entry = 10 if mode == 'arcade' else 11  # the main menu's ARCADE, TIME ATTACK
@@ -519,7 +594,7 @@ def to_race(k, course, gearbox, mode, boot=True, launch=0):
             k.frames(60)
             press(C)
             k.frames(40)
-            if gearbox == 'mt':
+            if gearbox in ('mt', 'h'):
                 press(DOWN)
                 k.frames(40)
                 assert k.u8(GEARBOX) == 1, 'MT not chosen'
@@ -530,14 +605,28 @@ def to_race(k, course, gearbox, mode, boot=True, launch=0):
         else:
             k.frames(10)
     frames = 0
-    while k.u8(RACE_STATE) != 1:
-        if launch:
+    ticks, brake = parse_launch(launch)
+    while not menus_only and k.u8(RACE_STATE) != 1:
+        if ticks:
             standing = struct.unpack('>i', k.read(CAR + 0x34, 4))[0] == 0
-            frames += k.tick(GAS if not standing or k.u16(COUNTDOWN) <= launch + 1 else 0,
-                             TICK, TICK_WIDTH, 8, [])[0]
+            cd = k.u16(COUNTDOWN)
+            b = GAS if not standing or cd <= ticks + 1 else 0
+            if brake and standing and 2 <= cd <= ticks + 1:
+                b |= BRAKE
+            frames += k.tick(b, TICK, TICK_WIDTH, 8, [])[0]
         else:
             frames = k.frames(1, GAS)
+    if gearbox == 'h' and not menus_only:
+        k.write(KEY_CONFIG + 0x14, H_GATE_CONFIG)
     return frames
+
+
+def parse_launch(launch):
+    """A launch (--launch): the ticks before GO the gas goes down (0: held throughout), and with a b
+    after them, the brake goes down with it and is let go on GO, as the user started Dinosaur Canyon.
+    On its Arcade grid, 38b had the car at 110 km/h a second after GO, 38 at 35."""
+    s = str(launch)
+    return int(s.rstrip('b') or 0), s.endswith('b')
 
 
 # --- the search ---------------------------------------------------------------------------------
@@ -553,7 +642,7 @@ def learn(args):
             for spec in args.before:        # the races won first, played blind
                 race, path = spec.split(':', 1)
                 race = race.split('@')
-                course, launch = int(race[0]), int(race[1]) if len(race) > 1 else 0
+                course, launch = int(race[0]), race[1] if len(race) > 1 else '0'
                 to_race(k, course, race[2] if len(race) > 2 else args.gearbox, args.mode, boot, launch)
                 boot = False
                 for b in np.load(path):
@@ -574,15 +663,17 @@ def learn(args):
         return
     start = open(start_path, 'rb').read()
     laps_at, race_laps, gearbox, *rest = open(meta_path).read().split()
-    mode, launch = (rest + ['ta', '0'])[0], int((rest + ['ta', '0'])[1])
+    mode, launch = (rest + ['ta', '0'])[0], (rest + ['ta', '0'])[1]
     if (gearbox, mode, launch) != (args.gearbox, args.mode, args.launch):
         sys.exit(f'{start_path} is for {gearbox} {mode} launch {launch}')
     laps_at, race_laps = int(laps_at, 16), int(race_laps)
     stop_lap = min(race_laps, args.laps) if args.laps else 99     # 99: on to the goal
     print(f'race of {race_laps} laps; driving ' + (f'to lap {stop_lap}' if args.laps else 'to the goal'), flush=True)
 
-    line_path = args.line or os.path.join(ROOT, 'build', 'bot', 'lines', COURSES[args.course] + '.csv')
+    line_path = args.seed or args.line or os.path.join(ROOT, 'build', 'bot', 'lines', COURSES[args.course] + '.csv')
     line = Line(line_path)
+    if args.seed and not line.seeded:
+        sys.exit(f'{args.seed} has no buttons: not a seed (tools/human_seed.py)')
     plan = Plan(line.total)
     first = 0                               # carry on from the last pass's line and plan
     while os.path.exists(os.path.join(args.out, f'pass{first}', 'plan.json')):
@@ -609,7 +700,7 @@ def learn(args):
                 g.write(f.read())
             trace, laps = drive_race(args, workers, line, plan, p, stop_lap, start)
             if args.relearn_line:
-                new = lap_line(trace, laps, os.path.join(out, 'line_next.csv'))
+                new = lap_line(trace, laps, os.path.join(out, 'line_next.csv'), line.seeded)
                 if new:
                     line_path, old = new, line
                     line = Line(line_path)
@@ -633,7 +724,7 @@ def drive_race(args, workers, line, plan, n, stop_lap, start):
             print(msg, flush=True)
 
     names = list(MOVES) + (list(FULL_MOVES) if args.full else [])
-    if args.gearbox != 'mt':
+    if args.gearbox == 'at':
         names = [m for m in names if m not in ('down', 'hold', 'up')]
     for w in workers:
         w.link.put(w.SLOT, start)
@@ -716,6 +807,8 @@ def drive_race(args, workers, line, plan, n, stop_lap, start):
         """Search here: the bin isn't settled, the lap has just lost time, another car is close, or
         it's this lap's turn to check this stretch again (a CHUNK of bins in every RECHECK, a
         different one each lap)."""
+        if args.no_search:
+            return False
         return (at['forced'] > 0 or plan.settled[k] < SETTLE or (k // CHUNK + at['lap']) % RECHECK == 0
                 or c.in_traffic() or abs(c.slip) > SLIP_WILD or c.kmh < SLOW_KMH)
 
@@ -809,16 +902,28 @@ def drive_race(args, workers, line, plan, n, stop_lap, start):
     return np.array(trace), sorted(lap_ticks.items())
 
 
-def lap_line(trace, laps, path):
+def lap_line(trace, laps, path, seed=False):
     """The fastest full lap after the first (which starts from the grid), as a racing line: the car's
-    path, a point a tick, smoothed over SMOOTH ticks, with its speed. Returns the path written, or
-    None with no such lap."""
+    path, a point a tick, smoothed over SMOOTH ticks, with its speed; or, for a seeded line (seed),
+    as a seed of its own buttons. Returns the path written, or None with no such lap."""
     full = [(laps[i + 1][1] - laps[i][1], laps[i][1], laps[i + 1][1]) for i in range(len(laps) - 1)
             if laps[i][0] >= 1]
     if not full:
         return None
     _, a, b = min(full)
     xz = trace[a:b, :2]
+    if seed:
+        # a seed as tools/human_seed.py writes one, unsmoothed: on each tick, the buttons of the next
+        # and the gear they leave the car in (it shows a tick after the press)
+        with open(path, 'w', newline='') as f:
+            w = csv.writer(f)
+            w.writerow(['x', 'z', 'kmh', 'buttons', 'gear', 'yaw'])
+            for t in range(a, b):
+                nxt = trace[min(t + 1, len(trace) - 1)]
+                gear = trace[min(t + 2, len(trace) - 1), 7]
+                w.writerow([int(round(trace[t, 0] * 65536)), int(round(trace[t, 1] * 65536)), int(trace[t, 3]),
+                            int(nxt[9]) & (STEER | PEDALS), int(gear), int(trace[t, 2])])
+        return path
     n = len(xz)
     k = np.arange(-(SMOOTH // 2), SMOOTH // 2 + 1)
     sm = np.array([xz[(i + k) % n].mean(axis=0) for i in range(n)])
@@ -841,17 +946,23 @@ def main():
     ap.add_argument('--horizon', type=int, default=45)
     ap.add_argument('--step', type=int, default=3)
     ap.add_argument('--margin', type=float, default=1.0, help='units a move must gain over the plan to be kept')
-    ap.add_argument('--gearbox', default='mt')
+    ap.add_argument('--gearbox', default='mt', choices=['at', 'mt', 'h'],
+                    help='h: the manual gearbox with an H gate, a button for each gear (H_GATE)')
     ap.add_argument('--mode', default='ta', choices=['ta', 'arcade'])
     ap.add_argument('--setup-only', action='store_true', help='make start.state and stop')
-    ap.add_argument('--launch', type=int, default=0,
+    ap.add_argument('--launch', default='0',
                     help='a standing start: the gas from this many ticks before GO (0: held throughout; '
-                         'Dinosaur Canyon is fastest at 38, rpm about 6,400 at GO, wheelspin past 7,400)')
+                         'with the gas alone, Dinosaur Canyon is fastest at 38, rpm about 6,400 at GO, '
+                         'wheelspin past 7,400); with a b after (30b), the brake with it until GO')
     ap.add_argument('--before', nargs='*', default=[], metavar='COURSE[@LAUNCH[@GEARBOX]]:BUTTONS',
                     help='races to win first, in order, by playing their buttons.npy, each with its launch '
                          'and gearbox (default: --gearbox)')
     ap.add_argument('--full', action='store_true', help='more moves: steering and pedals together')
     ap.add_argument('--line', help='the racing line (default: the CPU car\'s, build/bot/lines)')
+    ap.add_argument('--seed', help='a lap with its buttons (tools/human_seed.py) as the racing line: the '
+                                   'driver presses its buttons at each point of it, and the search '
+                                   'improves on them')
+    ap.add_argument('--no-search', action='store_true', help='drive the race with the plan as it is')
     ap.add_argument('--relearn-line', action='store_true',
                     help='after each pass, its fastest flying lap becomes the line (and its speeds the '
                          'driver\'s targets), the plan moved onto it')

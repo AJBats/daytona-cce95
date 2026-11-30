@@ -295,6 +295,81 @@ Dinosaur Canyon, Arcade, automatic: not won yet. What it showed:
   - The slow part is the canyon, 45-80% of the lap at 177-245 km/h, after a scrape on the wall
     going in at 313 km/h.
 
+## Seeded from a player's lap (2026-11-30)
+
+The learner corrects a driver written by hand. A player's lap, given as `--line`, told it only
+where to drive and how fast. On Dinosaur Canyon, Arcade, it then finished 2nd at best, losing 2-3 s
+a lap in two corners late in the lap (78% and 92%). The user starts a slide there about a second
+before the corner, and a 2 s search never finds that. Now the player's buttons are the driver.
+
+**tools/human_seed.py** turns a player's Time Attack race into a seed:
+
+1. It puts the race's recording on a disc copy as the course's developer ghost and plays it as the
+   developers' replay on a fast link, with the player's home: their save holds the KEY CONFIG the
+   buttons go through. On each tick it logs the car and the pad word the replay gives the race
+   (060540F4). Those words match the recording's own stream on every tick.
+2. It drives the race again from the learner's own start (`to_race`), the buttons put in the
+   learner's layout, and compares.
+3. It writes `<course>_seed.csv`: the player's fastest flying lap, a point a tick, with the racing
+   line's columns, then the buttons in the learner's layout, the gear picked and the car's yaw.
+
+The recording's pad stream, from +20: an entry is a tag byte (bit 7 clear) whose bits say which of
+the tick's input bytes change. One byte follows for each set bit, in order from bit 0: bit 4 is the
+pad word's high byte (A, B, C, START and the d-pad), bit 5 its low byte (R, X, Y, Z, L). Then come
+count bytes (bit 7 set) if the input holds for more ticks: the entry lasts 2 ticks plus the sum of
+their low 7 bits, each 0xFF counting 128.
+
+The player's buttons go to the race two ticks after the car state the driver sees. Mednafen's pad
+reaches the race a tick late (LAG in human_seed.py).
+
+**The seeded driver** (`--seed`, Driver.seeded). At the point of the seed nearest the car it
+presses the seed's pedals and steering, and shifts to the seed's gear. Where the car is well off
+what the seed's car did, it drives itself:
+
+- It steers towards the line while the car points more than 1,200 (65536ths of a turn) off where
+  the seed's car pointed, both measured against the same aim, so the seed's own slides aren't
+  errors.
+- It holds the gas or the brake while the car is 25 km/h slower or faster than the seed there.
+- It shifts on the revs while the car is 40 km/h off the seed's speed: the grid, or after a crash.
+
+The search and the plan work as before, on top of the seed. Dropping the plan goes back to the
+seed. Speed caps from crashes don't slow a seeded driver.
+
+**What it took to drive the player's race exactly.** On Dinosaur Canyon the user drove manual on
+an H gate (gear buttons Y, B, Z, C), the gas on R and the brake on L. From the learner's start, the
+player's buttons now drive the player's race tick for tick: 51.90, 45.97 and 45.43 s, the car
+within 0.0 units on all 5,677 ticks. Two things stood in the way:
+
+- **The launch.** The user holds the gas and the brake together from 30 ticks before GO and lets the
+  brake go on GO: 40 km/h 13 ticks after GO. The learner's start with the gas alone from 29 ticks
+  out reached 14. `--launch 30b` does it (`b`: the brake with the gas). On Dinosaur Canyon's
+  Arcade grid after Three Seven, 38b gave 52 km/h 15 ticks after GO and 110 km/h after 30,
+  against 19 and 35 with the old `--launch 38`. 34b to 42b all came within 2 km/h of each other;
+  45b and up bog down.
+- **The gears.** The user drops from 4th to 1st in one tick to start a slide. TYPE A's shift
+  buttons take four ticks for that, and the car slows more on the way: from the learner's start
+  in TYPE A, the race parted from the player's at that first drop (tick 838) and crashed later.
+  `--gearbox h` is manual with an H gate in the learner's layout: TYPE A's pedals and steering,
+  1st to 4th on X, Y, Z and R. It's put into P1's KEY CONFIG (0605273C, from +0x14) at the race's
+  first tick (race_ml.H_GATE_CONFIG).
+
+A race reached through the menus with no button held gets a longer countdown in recorded ticks:
+GO at the recording's tick 191, against 171 in the player's race and in its replay. The learner's
+start, with the gas held from the race's start, gives 171.
+
+**Results, Dinosaur Canyon.**
+
+- Time Attack, the seed alone with no search (`--no-search`), H gate, launch 30b: 51.60 s, then
+  45.97, 46.10 and 46.30 s. The player did 45.43-45.97. Every tenth of the lap came within 0.4 s of
+  the player's. The search alone had managed 53.6 s laps with the manual gearbox.
+- Arcade after the Three Seven win, the seed alone, H gate, launch 38b: **1st**, 193.0 s. It was
+  2nd after the first lap from 20th on the grid and led from lap 2: laps of 51.20, 46.27, 47.87 and
+  47.70 s, four crashes, no search (build/ml/campaign/dino_seed_h_plain).
+
+**For the Saturn.** Buttons learnt with `--gearbox h` need H_GATE_CONFIG in P1's KEY CONFIG when
+the race starts, so the cart bot must put it there before playing them. A race recording made with
+it replays only with that layout in the save.
+
 ## Determinism (2026-11-27)
 
 A race is a fixed function of the buttons pressed on each of its ticks, counted from the moment
