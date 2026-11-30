@@ -216,12 +216,15 @@ class Plan:
 
     def learn_cap(self, approach):
         """A crash: the car came in too fast. approach is [(s, km/h)] for the ticks before it; each bin
-        it crossed gets a cap CAP_STEP under the speed it had there, if that's lower than its cap."""
+        it crossed gets a cap CAP_STEP under the speed it had there, if that's lower than its cap, and
+        loses the plan's pedals."""
         for sv, kv in approach:
             k = self.bin(sv)
             cap = int(kv) - CAP_STEP
             if self.caps[k] is None or cap < self.caps[k]:
                 self.caps[k] = max(CAP_FLOOR, cap)
+            self.parts[1][k] = None         # the cap decides the pedals here now, and the search
+            self.settled[k] = 0             # looks again (a learnt gas had the car crash on past it)
 
     def cap_ahead(self, s, kmh):
         """The fastest the car may go now and still slow to every cap ahead, braking BRAKING
