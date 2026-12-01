@@ -73,6 +73,7 @@ COUNTDOWN = 0x060520BA                      # the standing start: ticks to GO (a
 GAS, BRAKE = B, C                           # TYPE A
 SHIFT_UP, SHIFT_DOWN = fastmed.R, fastmed.L  # TYPE A, the manual gearbox
 GEARBOX = 0x002FC3A7                        # the car screen's AT / MT choice: 1 MT
+CAR_CURSOR = 0x002FC230                     # the car screen's cursor, DOWN from 0 Hornet to 7 Balance
 STEER, PEDALS = LEFT | RIGHT, GAS | BRAKE
 # --gearbox h: the manual gearbox with an H gate, a button for each gear (1st to 4th on X, Y, Z and R),
 # TYPE A's pedals and steering otherwise. The race takes it from P1's KEY CONFIG, put in at the race's
@@ -555,9 +556,9 @@ def parallel(fn, items):
 
 # --- setting up the race ------------------------------------------------------------------------
 
-def to_race(k, course, gearbox, mode, boot=True, launch=0, menus_only=False):
+def to_race(k, course, gearbox, mode, boot=True, launch=0, menus_only=False, car=0):
     """Boot (or let a race that has ended play out) and go through the menus to an Arcade or Time
-    Attack race on the course, with the gearbox (at, mt, or h: mt with H_GATE_CONFIG put in at the
+    Attack race on the course, with the car (car screen order) and the gearbox (at, mt, or h: mt with H_GATE_CONFIG put in at the
     first tick of racing) and the rest as they come (Arcade: NORMAL); stop at its first tick of
     racing (menus_only: as soon as the race program starts). The records' name
     entry takes A's letters, and REPLAY? gets NO, as the
@@ -592,6 +593,11 @@ def to_race(k, course, gearbox, mode, boot=True, launch=0, menus_only=False):
             press(DOWN if k.u8(COURSE) < course else UP)
         elif p == 3 and sc == 19 and not car_done:  # the car, then AT or MT
             k.frames(60)
+            for _ in range(12):
+                if k.u8(CAR_CURSOR) == car:
+                    break
+                press(DOWN if k.u8(CAR_CURSOR) < car else UP, gap=20)
+            assert k.u8(CAR_CURSOR) == car, f'car {car} not reached'
             press(C)
             k.frames(40)
             if gearbox in ('mt', 'h'):
