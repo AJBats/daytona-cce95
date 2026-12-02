@@ -17,6 +17,7 @@ which in the disc builder.
 **Known issue:**
 - **On a Saroo, a soft reset (A+B+C+Start) freezes on a blue screen.** Please turn
   the Saturn off and on instead.
+- **Wolf and MAX cars on Automatic Transmission cannot shift into 4th gear** For now, avoid this car selection until Beta 3 which will contain the planned fix.
 
 No game data is included. You build the disc yourself from your own copies
 of both games, using the disc builder described under
