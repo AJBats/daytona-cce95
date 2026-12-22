@@ -69,7 +69,7 @@
     .set CAR_SPEED, 0x24  /* l: distance per tick */
     .set CAR_DISTANCE, 0x2C  /* l: sum of km/h, tick by tick */
     .set CAR_EVENTS, 0x30  /* l: event flags, for sounds and effects */
-    .set CAR_KMH, 0x34  /* l */
+    .set CAR_KMH, 0x34  /* l: CAR_SPEED x 108 / 65536, 344 at most */
     .set CAR_TRAVEL, 0x38  /* l: direction of travel */
     .set CAR_HEADING, 0x3C  /* l: direction the body points */
     .set CAR_TRAVEL_OFFSET, 0x40  /* l: CAR_TRAVEL less CAR_HEADING, as turn_car sets it: the slide */
@@ -92,7 +92,7 @@
     .set CAR_GAS_PRESSED, 0x84  /* l */
     .set CAR_THROTTLE_RAW, 0x88  /* l: 56 at rest, 184 full */
     .set CAR_THROTTLE_SCALED, 0x8C  /* l */
-    .set CAR_BRAKE, 0x90  /* l: 0..255 */
+    .set CAR_BRAKE, 0x90  /* l: 0..255; the gearbox puts it at 255 when the engine is at its rpm limit */
     .set CAR_BRAKE_PRESSED, 0x94  /* l */
     .set CAR_BRAKE_RAW, 0x98  /* l: 56 at rest */
     .set CAR_BRAKE_SCALED, 0x9C  /* l */
@@ -108,8 +108,8 @@
     .set CAR_FRONT_BRAKE, 0xC8  /* l: brake force */
     .set CAR_REAR_BRAKE, 0xCC  /* l */
     .set CAR_RPM, 0xD0  /* l: from the speed and the gear */
-    .set CAR_ENGINE_RPM, 0xD4  /* l: the rpm shown and heard; follows CAR_RPM */
-    .set CAR_SLOPE_FORCE, 0xD8  /* l */
+    .set CAR_ENGINE_RPM, 0xD4  /* l: the rpm shown and heard: moves toward CAR_RPM + CAR_WHEELSPIN_RPM in steps by the gear */
+    .set CAR_SLOPE_FORCE, 0xD8  /* l: by the sine of the pitch, twice as much downhill as uphill */
     .set CAR_DRAG, 0xDC  /* l: air, slipstream and off-road */
     .set CAR_ROLL_SIN, 0xE0  /* l: of CAR_ROLL */
     .set CAR_ROLL_COS, 0xE4  /* l */
@@ -173,7 +173,7 @@
     .set CAR_ACCEL_KIND, 0x1C7  /* b: which factor makes CAR_ACCEL of the force; conformance.md calls it scrub */
     .set CAR_NO_LOW_SPIN, 0x1C8  /* b: set: no wheelspin starts below 4th */
     .set CAR_HANDLING, 0x1C9  /* b: HANDLING: 0 SLOW, 1 NORMAL, 2 QUICK */
-    .set CAR_PLACE, 0x1CA  /* b: as RACE_PLACE */
+    .set CAR_PLACE, 0x1CA  /* b: place in the race, from 1; in two-player too, where RACE_PLACE stays 0 */
     .set CAR_SLIDE_KIND, 0x1CB  /* b: 2 DUSA's; 1 slow grip limits; 0 also a lagged slide */
 
 /* A player's camera: 0x74 bytes, the first at CAMERAS */

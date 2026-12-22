@@ -1,8 +1,14 @@
 """Test the names in src/race/names.s against races recorded from the running game: each name says
-something about how its value must behave, written here before the recordings were seen.
+something about how its value must behave.
+
+The first 57 were written before any recording was seen: 37 held, 9 went unseen and 11 failed on
+the first four races. None of the 11 showed a wrong name; each said too little (a floor of -1, a
+limit, a tick's delay), was worked out from the code and those races, and is written here as
+restated, with 15 more. So those four races prove nothing about the restated ones or the 15: only
+races recorded afterwards do.
 
 usage: name_test.py <recording.npz> [...]
-  A recording has a row a race tick, read late in the tick: 'race' the bytes from 06051600 to
+  A recording has a row a race tick, read late in the tick: 'vars' the bytes from 06051600 to
   060529C0. Several are tested one by one, then a name's verdict is taken over all of them:
     holds    the prediction held in every recording that exercised it
     FAILS    it didn't in at least one: the name, or what we think of it, is wrong
@@ -123,13 +129,10 @@ def _(c, r):
     return bool(k.std() / k.mean() < .02), f'spread {k.std() / k.mean():.4f} (needs < .02), {k.mean():.4f}'
 
 
-@test('CAR_KMH', 'CAR_KMH is CAR_SPEED times one constant, to a unit')
+@test('CAR_KMH CAR_SPEED CAR_ACCEL', 'is the speed before this tick\'s CAR_ACCEL, x 108 / 65536, cut to a whole number')
 def _(c, r):
-    on = c.KMH > 30
-    if on.sum() < 60:
-        return None, 'hardly moved'
-    k = (c.KMH[on] / c.SPEED[on]).mean()
-    return share(np.abs(c.SPEED[on] * k - c.KMH[on]) <= 1.5, .97)
+    on = free(c) & (c.KMH > 5) & (c.KMH < 344)
+    return share((((c.SPEED - c.ACCEL) * 108 >> 16) == c.KMH)[on], .99)
 
 
 @test('CAR_DISTANCE', 'grows by CAR_KMH each tick')
@@ -147,9 +150,11 @@ def _(c, r):
     return share(turn(c.HEADING - c.YAW)[free(c) & (c.KMH > 5)] == 0, .95)
 
 
-@test('CAR_HEADING_STEP CAR_HEADING', 'the heading changes by it')
+@test('CAR_HEADING_STEP CAR_HEADING CAR_STRAIGHT_TICKS', 'the heading changes by it, and by up to 0x28 more once the car '
+      'has gone straight for 3 ticks')
 def _(c, r):
-    return best(turn(step(c.HEADING)), turn(c.HEADING_STEP), free(c) & (c.HEADING_STEP != 0), .9, 1)
+    d = np.abs(turn(turn(step(c.HEADING)) - turn(c.HEADING_STEP)))
+    return share((d <= np.where(c.STRAIGHT_TICKS >= 3, 0x28, 0))[free(c) & (c.HEADING_STEP != 0)], .99)
 
 
 @test('CAR_TRAVEL_OFFSET CAR_TRAVEL CAR_HEADING', 'the direction of travel is the heading and it (turn_car then moves '
@@ -172,13 +177,13 @@ def _(c, r):
     return like(a, b, .9)
 
 
-@test('CAR_ROAD_DIR', 'the car travels along it, most of the time')
+@test('CAR_ROAD_DIR', 'a car that isn\'t steered or sliding travels along it')
 def _(c, r):
-    on = free(c) & (c.KMH > 60)
+    on = free(c) & (c.KMH > 60) & (np.abs(c.STEER) < 20) & (np.abs(c.TRAVEL_OFFSET) < 0x100) & (c.STRAIGHT_TICKS > 0)
     if on.sum() < 60:
         return None, 'hardly moved'
     d = turn(c.ROAD_DIR - c.TRAVEL)[on]
-    return share(np.minimum(np.abs(d), 0x8000 - np.abs(d)) < 0x1000, .9)
+    return share(np.minimum(np.abs(d), 0x8000 - np.abs(d)) < 0x1000, .95)
 
 
 @test('CAR_BLOCK_DIR CAR_ROAD_DIR', 'the block\'s direction is near the road\'s')
@@ -207,9 +212,10 @@ def _(c, r):
     return max(out, key=lambda v: str(v[0]))
 
 
-@test('CAR_PITCH CAR_Y', 'the pitch goes with the climb')
+@test('CAR_PITCH CAR_Y', 'on the road, the pitch goes with the climb')
 def _(c, r):
-    on = free(c) & (c.KMH > 60)
+    grass = (c.SURFACE_1 | c.SURFACE_2 | c.SURFACE_3 | c.SURFACE_4) & 4
+    on = free(c) & (c.KMH > 60) & (grass == 0)
     if on.sum() < 60:
         return None, 'hardly moved'
     climb = (step(c.Y) / np.hypot(step(c.X), step(c.Z)).clip(1))[on]
@@ -257,10 +263,12 @@ def _(c, r):
     return (s[0] if s[0] is None else s[0] and lo >= 0 and hi <= 255), f'{s[1]}, {lo} to {hi}'
 
 
-@test('CAR_BRAKE CAR_BRAKE_PRESSED', '0 to 255, up while the brake is pressed and down while it isn\'t')
+@test('CAR_BRAKE CAR_BRAKE_PRESSED CAR_RPM', '0 to 255, up while the brake is pressed and down while it isn\'t; and 255 when '
+      'the engine is at its limit of 8500 rpm')
 def _(c, r):
     d, g = step(c.BRAKE), c.BRAKE_PRESSED != 0
-    moved = d != 0
+    limit = (c.BRAKE == 255) & ~g
+    moved = (d != 0) & ~limit & ~np.roll(limit, 1)
     lo, hi = c.BRAKE.min(), c.BRAKE.max()
     s = share(((d > 0) == g)[moved], .9, 10)
     return (s[0] if s[0] is None else s[0] and lo >= 0 and hi <= 255), f'{s[1]}, {lo} to {hi}'
@@ -301,10 +309,13 @@ def _(c, r):
         ', '.join(f'{g + 1}: {v[0]:.5f} ({v[1]:.3f})' for g, v in k.items())
 
 
-@test('CAR_ENGINE_RPM CAR_RPM', 'follows CAR_RPM')
+@test('CAR_ENGINE_RPM CAR_RPM CAR_WHEELSPIN_RPM CAR_GEAR', 'outside a gear change: moves toward the last tick\'s CAR_RPM + '
+      'CAR_WHEELSPIN_RPM by at most 800, 400, 200, 200 a tick in 1st to 4th, 0 to 8500')
 def _(c, r):
-    on = free(c) & (c.KMH > 40)
-    return like(c.ENGINE_RPM[on], c.RPM[on], .9)
+    was, goal = np.roll(c.ENGINE_RPM, 1), np.roll(c.RPM + c.WHEELSPIN_RPM, 1)
+    most = np.array([800, 400, 200, 200])[np.clip(c.GEAR, 0, 3)]
+    on = free(c) & (c.KMH > 40) & (c.SHIFT_TIMER == 0) & (np.roll(c.SHIFT_TIMER, 1) == 0)
+    return share(((was + np.clip(goal - was, -most, most)).clip(0, 8500) == c.ENGINE_RPM)[on], .99)
 
 
 @test('CAR_SHIFT_TIMER CAR_GEAR', 'above 0 after a shift up, below 0 after one down')
@@ -366,18 +377,36 @@ def _(c, r):
 # ---- timers: once set, down by one a tick (towards 0)
 
 def counts_down(name):
-    @test('CAR_' + name, 'a timer: once set it goes down by one a tick')
+    @test('CAR_' + name, 'a timer: goes down by one a tick to where it rests, unless what set it sets it again')
     def _(c, r):
-        v = np.abs(getattr(c, name))
-        d = np.diff(v)
-        run = (v[:-1] > 0) & (d <= 0)
-        return share(d[run] == -1, .85, 10)
+        v = getattr(c, name)
+        v = np.abs(v) if name == 'SHIFT_TIMER' else v
+        rest = v.min() if (v == v.min()).mean() > .2 else 0
+        a, b = v[:-1], v[1:]
+        run = a > rest
+        if run.sum() < 10 or v.max() == rest:
+            return None, 'never set'
+        again = (b >= a)
+        tops = np.unique(b[run & again])
+        good = b[run & ~again] == a[run & ~again] - 1
+        # set again only ever to a few values, and it does run down somewhere
+        ok = len(good) and good.mean() >= .95 and (len(tops) <= 3 or again[run].mean() < .1)
+        return bool(ok), f'{good.mean() if len(good) else 0:.3f} of {len(good)}; set again {int(again[run].sum())} times to {tops[:4]}'
 
 
-for n in ('SPIN_OUT FLIP SHIFT_TIMER IMPACT_TICKS WHEELSPIN_TIMER BRAKE_LOCK_TIMER SLIP_CAP_TICKS TOW_TIMER '
+for n in ('SPIN_OUT FLIP SHIFT_TIMER IMPACT_TICKS WHEELSPIN_TIMER BRAKE_LOCK_TIMER TOW_TIMER SCRAPE_TICKS '
           'GRIP_TIMER_1 GRIP_TIMER_2 GRIP_TIMER_3 GRIP_TIMER_4 BOG_TIMER FAST_START_TIMER SNAP_TICKS '
           'SOUND_TIMER').split():
     counts_down(n)
+
+
+@test('CAR_SLIP_CAP_TICKS CAR_REAR_SLIP', 'running only when the rear slip has just been at its limit, 0x3400')
+def _(c, r):
+    run = c.SLIP_CAP_TICKS > 0
+    near = np.abs(c.REAR_SLIP) == 0x3400
+    for k in range(1, 9):
+        near |= np.roll(np.abs(c.REAR_SLIP) == 0x3400, k)
+    return share(near[run], .99, 5)
 
 
 @test('CAR_IMPACT_TICKS_WAS CAR_IMPACT_TICKS', 'is the tick before\'s CAR_IMPACT_TICKS')
@@ -411,7 +440,7 @@ def _(c, r):
 
 @test('RACE_CLOCK', 'goes down by one about every 30 ticks')
 def _(c, r):
-    v = variable(r, 'RACE_CLOCK', 4)
+    v = variable(r, 'RACE_CLOCK', 2)
     at = np.flatnonzero(np.diff(v) == -1)
     if len(at) < 5:
         return None, f'{len(at)} seconds'
@@ -429,11 +458,13 @@ def _(c, r):
     return bool(s[0] and c.KMH[:-1][run][:-5].max() <= 1), f'{s[1]}, {c.KMH[:-1][run].max()} km/h at most'
 
 
-@test('CAR_PLACE RACE_PLACE', 'the same place, from 1, never above the number of cars')
+@test('CAR_PLACE RACE_PLACE', 'the same place, 1 to 40, in a race against the computer')
 def _(c, r):
     v = variable(r, 'RACE_PLACE', 1)
-    s = share((v == c.PLACE)[c.KMH > 5], .95)
-    return (s[0] if s[0] is None else s[0] and 1 <= v[c.KMH > 5].min() and v.max() <= 40), f'{s[1]}, {v.min()} to {v.max()}'
+    if not v.any():
+        return None, 'not such a race'
+    s = share(v == c.PLACE, .95)
+    return bool(s[0] and v.min() >= 1 and v.max() <= 40), f'{s[1]}, {v.min()} to {v.max()}'
 
 
 @test('CAR_FLIPS CAR_FLIP', 'goes up by one when a flip starts')
@@ -468,8 +499,116 @@ def _(c, r):
     return bool((c.PLAYER == 0).all() and (v == 1).mean() > .9), ''
 
 
+# ---- added after the first recordings
+
+@test('CAR_FRONT_SLIP CAR_REAR_SLIP CAR_WHEEL_STEER CAR_HEADING_STEP',
+      'the front end goes the way the wheels point plus the front slip, the rear end by the rear slip, and the car turns by '
+      'speed x the difference (slips under 11 degrees; past that the code\'s arctangents bend it)')
+def _(c, r):
+    on = free(c) & (c.KMH > 60) & (c.SPIN_OUT == 0) & (np.abs(c.FRONT_SLIP) < 0x800) & (np.abs(c.REAR_SLIP) < 0x800)
+    a = 2 * np.pi / 65536
+    way = c.SPEED * (np.sin((c.WHEEL_STEER + c.FRONT_SLIP) * a) - np.sin(c.REAR_SLIP * a))
+    return like(way[on], turn(c.HEADING_STEP)[on], .98)
+
+
+@test('CAR_THROTTLE CAR_THROTTLE_SCALED CAR_THROTTLE_RAW', 'the pedal in use is the scaled one, and that goes with the raw one')
+def _(c, r):
+    on = free(c) & (c.SPIN_OUT == 0)
+    x = like(c.THROTTLE_SCALED[on], c.THROTTLE_RAW[on], .97)
+    return (None if x[0] is None else x[0] and (c.THROTTLE == c.THROTTLE_SCALED)[on].mean() > .95), x[1]
+
+
+@test('CAR_BRAKE_SCALED CAR_BRAKE_RAW', 'goes with the raw brake, 56 at rest')
+def _(c, r):
+    x = like(c.BRAKE_SCALED, c.BRAKE_RAW, .97)
+    return (None if x[0] is None else x[0] and c.BRAKE_RAW.min() == 56), x[1]
+
+
+@test('CAR_FRONT_WHEEL_TURN CAR_KMH', 'turns with the speed')
+def _(c, r):
+    on = free(c) & (c.KMH > 5) & (c.BRAKE == 0)
+    if on.sum() < 60:
+        return None, 'hardly moved'
+    return share((step(c.FRONT_WHEEL_TURN) != 0)[on], .95)
+
+
+@test('CAR_REAR_WHEEL_TURN CAR_FRONT_WHEEL_TURN CAR_WHEELSPIN_TIMER', 'turns as the front does unless the wheels spin')
+def _(c, r):
+    on = free(c) & (c.KMH > 5) & (c.WHEELSPIN_TIMER == 0) & (c.BRAKE_LOCK_TIMER == 0) & (c.SPIN_OUT == 0)
+    on &= np.roll(on, 1)
+    return share(np.abs(turn(step(c.REAR_WHEEL_TURN) - step(c.FRONT_WHEEL_TURN)))[on] <= 1, .95)
+
+
+@test('CAR_WHEELSPIN_RPM CAR_WHEELSPIN_TIMER', 'extra rpm only while the wheels spin')
+def _(c, r):
+    on = c.WHEELSPIN_RPM > 0
+    return share((c.WHEELSPIN_TIMER > 0)[on], .9)
+
+
+@test('CAR_RPM_OVER CAR_RPM', 'above 0 only at the rpm limit')
+def _(c, r):
+    return share((c.RPM == 8500)[c.RPM_OVER > 0], .9, 5)
+
+
+@test('CAR_DRIVE_FORCE CAR_THROTTLE', 'pushes only with the gas on')
+def _(c, r):
+    on = free(c) & (c.KMH > 60) & (c.THROTTLE == 0) & (np.roll(c.THROTTLE, 1) == 0) & (np.roll(c.THROTTLE, 2) == 0)
+    return share(c.DRIVE_FORCE[on] <= 0, .95)
+
+
+@test('CAR_DRAG CAR_KMH', 'on the road and out of the slipstream one speed has one drag, and a higher speed more')
+def _(c, r):
+    grass = (c.SURFACE_1 | c.SURFACE_2 | c.SURFACE_3 | c.SURFACE_4) & 4
+    calm = (grass == 0) & (c.TOW_TIMER == 0)
+    on = free(c) & (c.KMH > 10) & calm & np.roll(calm, 1)
+    if on.sum() < 60:
+        return None, 'hardly moved'
+    pairs = np.unique(np.stack([c.KMH[on], c.DRAG[on]]), axis=1)
+    speeds = np.unique(pairs[0])
+    return bool(len(speeds) == pairs.shape[1] and (np.diff(pairs[1]) >= 0).all()), \
+        f'{len(speeds)} speeds, {pairs.shape[1]} drags'
+
+
+@test('CAR_SLOPE_FORCE CAR_PITCH', 'the sine of the last tick\'s pitch x one constant uphill, twice that downhill')
+def _(c, r):
+    on = free(c) & (c.KMH > 60) & (c.BOG_TIMER == 0) & (c.FAST_START_TIMER == 0)
+    s = np.roll(np.sin(c.PITCH * 2 * np.pi / 65536), 1)
+    up, down = on & (s > .02), on & (s < -.02)
+    if up.sum() < 20 or down.sum() < 20:
+        return None, 'no hills'
+    a, b = np.median(c.SLOPE_FORCE[up] / s[up]), np.median(c.SLOPE_FORCE[down] / s[down])
+    x, y = like(s[up], c.SLOPE_FORCE[up], .99, 20), like(s[down], c.SLOPE_FORCE[down], .99, 20)
+    return bool(x[0] and y[0] and abs(b / a - 2) < .1), f'up {x[1]}, down {y[1]}, {b / a:.2f} times'
+
+
+@test('CAR_BLOCK_NUMBER', 'goes from block to block, one or two on at a time')
+def _(c, r):
+    d = step(c.BLOCK_NUMBER)[free(c) & (c.KMH > 5)]
+    d = d[d != 0]
+    return share((np.abs(d) <= 3) | (np.abs(d) > 60), .95)
+
+
+@test('CAR_GEAR_WANTED CAR_GEAR CAR_MANUAL', 'with manual gears the gear is the one asked for')
+def _(c, r):
+    if not c.MANUAL.all():
+        return None, 'automatic'
+    return share((c.GEAR == c.GEAR_WANTED) | (c.GEAR == np.roll(c.GEAR_WANTED, 1)), .97)
+
+
+@test('CAR_IMPACT_DIR CAR_IMPACT_TICKS CAR_TRAVEL', 'the car travels that way during an impact')
+def _(c, r):
+    on = (c.IMPACT_TICKS > 2)
+    return share(np.abs(turn(c.IMPACT_DIR - c.TRAVEL))[on] <= 2, .9)
+
+
+@test('CAR_CAMERA_YAW CAR_HEADING', 'stays near the heading')
+def _(c, r):
+    on = free(c) & (c.KMH > 60)
+    return share(np.abs(turn(c.CAMERA_YAW - c.HEADING))[on] < 0x1800, .95)
+
+
 def main():
-    recordings = {os.path.basename(p): np.load(p)['race'] for p in sys.argv[1:]}
+    recordings = {os.path.basename(p): np.load(p)['vars'] for p in sys.argv[1:]}
     verdicts, bad = {}, 0
     for names, says, f in TESTS:
         found = []

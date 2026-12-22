@@ -45,8 +45,8 @@ PATCHES := $(sort $(wildcard patches/*.patch))
 # The disc and the files it is built from. make disc PROBE=1 builds a test disc
 # instead, in build/disc_probe: patches/probe/vdp1_late.s tints the picture red
 # while the frame on screen was cut short (VDP1 out of time), in the cave
-# attract_load uses, so that one stays out and attract_plain has the race load
-# the attract as CCE did.
+# attract_load uses, so that one stays out (with the word of it tools/race_syms.py
+# sees to) and attract_plain has the race load the attract as CCE did: CCE's own.
 FILES := build/cce_files
 DISC_OUT := build/disc
 ifdef PROBE
@@ -130,7 +130,7 @@ endif
 disc: extract build/attract/dusa_cars.npz $(RACE)
 	$(PY) tools/disk_cap.py --check
 	$(PY) tools/apply_patches.py extracted/cce $(FILES) --base DAYTONA/RACE.BIN=$(RACE) $(PATCHES)
-	$(PY) tools/race_syms.py $(FILES)
+	$(if $(PROBE),,$(PY) tools/race_syms.py $(FILES))
 	$(PY) tools/turn_quads.py extracted/cce $(FILES)
 	$(PY) tools/vdp1x.py extracted/cce $(FILES)
 	$(PY) tools/race_block.py extracted/cce $(FILES)
