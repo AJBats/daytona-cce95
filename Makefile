@@ -28,7 +28,7 @@ DUSA_TRACKS += 23=6 24=7 25=8 26=10 27=11 28=12 29=14 30=15 31=16
 endif
 CCE     := $(ER)/Daytona USA - Circuit Edition (Japan)/Daytona USA - Circuit Edition (Japan) (Track 01).bin
 
-.PHONY: all extract disc test clean-disc attract-vis release-patch release release-zip stickviz probe-cce
+.PHONY: all extract disc race test clean-disc attract-vis release-patch release release-zip stickviz probe-cce
 
 all: disc
 
@@ -86,14 +86,14 @@ FILES := build/cce_files_crashtest
 DISC_OUT := build/disc_crashtest
 endif
 export CRASH_TEST
-# make disc RACE=<race.bin> takes the race program from a build of saturn-daytona-cce-re's
-# src/race (tools/build_race.py there; its .elf beside it) instead of patching CCE's, in
-# build/disc_race. Its functions can sit at other addresses: tools/race_syms.py has the ones
-# named outside it.
+# The race program (DAYTONA/RACE.BIN) is built from src/race (docs/race_source.md).
+# make disc RACE=<race.bin> takes another build of it (tools/check_moves.py's, with its
+# .elf beside it), in build/disc_race.
 ifdef RACE
 FILES := build/cce_files_race
 DISC_OUT := build/disc_race
 endif
+RACE ?= build/race/race.bin
 export RACE
 ifneq ($(MUSIC),95)
 PATCHES += patches/options/music_$(MUSIC).patch
@@ -101,8 +101,8 @@ FILES := $(FILES)_music_$(MUSIC)
 DISC_OUT := $(DISC_OUT)_music_$(MUSIC)
 endif
 
-# Patched CCE image: byte patches from patches/*.patch applied to extracted
-# files, course quads turned for VDP1 (tools/turn_quads.py) and turned or cut
+# Our image: the race program from src/race, byte patches from patches/*.patch
+# applied to the other extracted files, course quads turned for VDP1 (tools/turn_quads.py) and turned or cut
 # as the race draws them (tools/vdp1x.py, a block of SCREEN.BIN), the
 # two-player window reflection in another (tools/race_block.py), the player car
 # rebuilt from DUSA's (tools/car_convert.py), its
@@ -126,10 +126,10 @@ endif
 # their inputs rarely change: tools/cached.py writes back what they made last
 # time while nothing they read has changed.
 # First, tools/disk_cap.py stops the build when Daytona is near its 50 GB on this PC.
-disc: extract build/attract/dusa_cars.npz
+disc: extract build/attract/dusa_cars.npz $(RACE)
 	$(PY) tools/disk_cap.py --check
-	$(PY) tools/apply_patches.py extracted/cce $(FILES) $(PATCHES)
-	$(if $(RACE),$(PY) tools/race_syms.py $(FILES))
+	$(PY) tools/apply_patches.py extracted/cce $(FILES) --base DAYTONA/RACE.BIN=$(RACE) $(PATCHES)
+	$(PY) tools/race_syms.py $(FILES)
 	$(PY) tools/turn_quads.py extracted/cce $(FILES)
 	$(PY) tools/vdp1x.py extracted/cce $(FILES)
 	$(PY) tools/race_block.py extracted/cce $(FILES)
@@ -151,6 +151,11 @@ disc: extract build/attract/dusa_cars.npz
 	$(PY) tools/save_name.py $(FILES)
 	$(PY) tools/cave_check.py check extracted/cce $(FILES)
 	$(PY) tools/mkdisc.py "$(CCE_CUE)" $(FILES) $(DISC_OUT) --from "$(DUSA_CUE)" $(DUSA_TRACKS)
+
+race: build/race/race.bin
+
+build/race/race.bin: tools/build_race.py $(wildcard src/race/race.* src/race/asm/*.c)
+	$(PY) tools/build_race.py
 
 # DUSA's attract cars, recorded once from DUSA running in the debugger (about a minute)
 build/attract/dusa_cars.npz:

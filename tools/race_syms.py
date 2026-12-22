@@ -1,23 +1,24 @@
 """Where things are in the race program, for the code outside it that names them.
 
-Normally RACE.BIN is CCE's file with patches/*.patch applied, and everything in it
-stays where it was: the addresses below. With RACE=<race.bin> (make disc RACE=, the
-build of saturn-daytona-cce-re's src/race, whose functions can move), each address
-comes from the labels of the .elf beside that file instead. 06028000-0602980F never
-moves: the main program enters the race there.
+The race program is built from src/race (tools/build_race.py), and its functions can
+move. What the rest of the disc's code and tools know by the addresses below, where the
+first build from source had them, is looked up by label in the .elf beside the build:
+build/race/race.bin's, or make disc RACE=<race.bin>'s. 06028000-0602980F never moves: the
+main program enters the race there.
 
 usage: race_syms.py <files dir>
-  With RACE set: puts that race program into <files dir> in place of the patched
-  one, and its addresses into the main program (DAYTONA/0).
+  Puts the race's addresses into the main program (DAYTONA/0) there.
 """
 import functools
 import os
 import struct
 import sys
 
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+RACE = os.environ.get('RACE') or os.path.join(ROOT, 'build', 'race', 'race.bin')
 RACE_AT, PINNED_END = 0x06028000, 0x06029810
 KERNEL_AT = 0x06005200
-# address in the patched RACE.BIN: (its name in src/, its label in saturn-daytona-cce-re)
+# address in the first build from source: (its name in src/, its label in src/race)
 NAMES = {
     0x06030B7C: ('RACE_SONG_START', 'FUN_06030B7C'),
     0x06031DFA: ('RACE_CCE_DEMO', 'FUN_06031DFA'),
@@ -66,16 +67,17 @@ def elf_labels(path):
 
 @functools.lru_cache(None)
 def labels():
-    race = os.environ.get('RACE')
-    return elf_labels(os.path.splitext(race)[0] + '.elf') if race else None
+    elf = os.path.splitext(RACE)[0] + '.elf'
+    if not os.path.exists(elf):
+        sys.exit(f'{elf} is missing: make race')
+    return elf_labels(elf)
 
 
 def at(address):
-    """Where what the patched RACE.BIN has at address is in the race program being built."""
+    """Where what the first build from source had at address is now."""
     if RACE_AT <= address < PINNED_END:
         return address
-    _, label = NAMES[address]
-    return labels()[label] if labels() else address
+    return labels()[NAMES[address][1]]
 
 
 def defines():
@@ -92,12 +94,7 @@ def named(asm):
 
 
 def main():
-    out, race = sys.argv[1], os.environ['RACE']
-    data = open(race, 'rb').read()
-    path = os.path.join(out, 'DAYTONA', 'RACE.BIN')
-    patched = open(path, 'rb').read()
-    assert len(data) == len(patched), f'{race} is {len(data)} bytes, RACE.BIN {len(patched)}'
-    open(path, 'wb').write(data)
+    out = sys.argv[1]
     path = os.path.join(out, 'DAYTONA', '0')
     kernel = bytearray(open(path, 'rb').read())
     for word, address in KERNEL_WORDS.items():
@@ -106,8 +103,7 @@ def main():
         struct.pack_into('>I', kernel, word - KERNEL_AT, at(address))
     open(path, 'wb').write(kernel)
     moved = sum(at(a) != a for a in NAMES)
-    print(f'race program: {race}, {"the patched one byte for byte" if data == patched else "not the patched one"}; '
-          f'{moved} of the {len(NAMES)} addresses named outside it have moved')
+    print(f'race program: {RACE}, {moved} of the {len(NAMES)} addresses named outside it have moved')
 
 
 if __name__ == '__main__':
