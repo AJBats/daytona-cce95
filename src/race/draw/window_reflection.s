@@ -179,4 +179,45 @@ reflection_no_block_2p:
     .balign 4
 .L_pool_reflection_block_2p_at:
     .4byte 0x06018700
+    /* == Ultimate: reflection == */
+    /* The window copied by the slave (the attract before the first race): the */
+    /* master leaves the source, the window and the count in the job's words */
+    /* (06005104-0600510C, which the slave's job loop purges before it reads) and */
+    /* starts slave_copy (06007500 returns to reflect_tick's caller). The slave */
+    /* purges its cache first, as its car job does: it may hold whatever was */
+    /* there before PLCAR09.MDL was loaded. */
+reflection_win_copy:
+    mov.l .L_pool_reflection_job_args_at, r1
+    mov.l r3, @(4, r1)
+    mov.l r4, @(8, r1)
+    mov.l r6, @(12, r1)
+    mov.l .L_pool_reflection_slave_copy_at, r4
+    mov.l .L_pool_reflection_job_start2_at, r0
+    jmp @r0
+    nop
+reflection_slave_copy:
+    mov.l .L_pool_reflection_job_args_at, r1
+    mov.l @(4, r1), r3
+    mov.l @(8, r1), r4
+    mov.l @(12, r1), r6
+    mov.l .L_pool_reflection_ccr_at2, r1
+    mov #17, r0
+    mov.b r0, @r1  /* cache on, purged */
+reflection_slave_copy_byte:
+    mov.b @r3+, r1
+    mov.b r1, @r4
+    dt r6
+    bf/s reflection_slave_copy_byte
+    add #1, r4
+    rts
+    nop
+    .balign 4
+.L_pool_reflection_job_args_at:
+    .4byte 0x06005100
+.L_pool_reflection_slave_copy_at:
+    .4byte reflection_slave_copy
+.L_pool_reflection_job_start2_at:
+    .4byte 0x06007500
+.L_pool_reflection_ccr_at2:
+    .4byte 0xFFFFFE92
     .balign 4

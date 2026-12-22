@@ -252,3 +252,12 @@ car_job_cars_body:
     mov.l @r15+, r5
     bra .L_0603E51C
     ldc.l @r15+, gbr
+    .balign 4
+.L_PAUSED_0603E64C:
+    .4byte PAUSED
+.L_pool_0603E650:
+    .4byte 0x0605161B
+.L_ai_wheels_turn_0603E654:
+    .4byte ai_wheels_turn
+.L_draw_ai_car_0603E658:
+    .4byte draw_ai_car
