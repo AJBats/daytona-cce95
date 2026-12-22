@@ -45,6 +45,8 @@ PROGRAM, ATTRACT, ATTRACT_TICK = 0x06019A21, 0x0601335C, 0x060520D6
 CAMERA = 0x06052094
 DEMO_COURSE = 0x06054920
 CCE_ATTRACT = 0x002FC3AB
+MUSIC = 0x06013364                          # the CD track asked for: 32 in DUSA's attract, 18 in CCE's
+DEMO_TICK, CCE_DEMO_TICK = 0x060285AC, 0x06031DFA   # the demo's tick (a literal in the race program): CCE's own
 READS = [('player 1', CAR, CAR_SIZE), ('player 2', CAR + CAR_SIZE, CAR_SIZE), ('other cars', DRONES, DRONES_SIZE),
          ('race state', RACE_STATE, 4), ('place', PLACE, 4), ('camera', CAMERA, 0x20)]
 SHOT_EVERY = 600
@@ -224,9 +226,17 @@ def races(discs, moves, out, arcade, courses):
     return good
 
 
-def attract(discs, moves, out, cce, demos=3):
+def attract(discs, moves, out, cce, demos):
     links = [Link(cue, os.path.join(out, f'med_{d}')) for d, cue in zip('AB', discs)]
     scene = 'attract_cce' if cce else 'attract_dusa'
+    here = [lambda a: a, lambda a: int(moves.follow(np.array([a], np.uint32))[0])]
+
+    def which(i):
+        """What the attract running is, from what DEMOTTL.BIN's half put in the race program."""
+        k = links[i]
+        own = k.u32(here[i](DEMO_TICK)) == here[i](CCE_DEMO_TICK)
+        return k.u8(CCE_ATTRACT), k.u8(MUSIC), "CCE's tick" if own else "DUSA's tick"
+
 
     def run(i):
         k, demo_ticks = links[i], []
@@ -241,7 +251,7 @@ def attract(discs, moves, out, cce, demos=3):
                 assert frames < 60000, f'{"AB"[i]}: no demo {demo + 1}; program {k.u8(PROGRAM)}'
             assert k.u8(CCE_ATTRACT) == cce, 'the attract is not the one asked for'
             old = k.u16(ATTRACT_TICK)       # the demo before's, until this one starts
-            seen, shots, still = {}, 0, False
+            seen, shots, still, courses, kinds = {}, 0, False, [], []
             while k.u8(PROGRAM) == 2 and k.u8(ATTRACT) == demo + 1:
                 f, t, data = tick(k, 0, ATTRACT_TICK)
                 frames += f
@@ -254,21 +264,25 @@ def attract(discs, moves, out, cce, demos=3):
                     still |= t > 1000
                     continue
                 seen[t] = data
-                course = k.u8(DEMO_COURSE)
+                if len(seen) % 100 == 50:
+                    courses.append(k.u8(DEMO_COURSE))
+                    kinds.append(which(i))
                 if t % 200 == 100 and t // 200 == shots:
                     k.shot(os.path.join(out, f'{scene}{demo}_{t:05d}_{"AB"[i]}.png'))
                     shots += 1
-            demo_ticks.append((course, seen, frames))
+            demo_ticks.append((sorted(set(courses)), sorted(set(kinds)), seen, frames))
         return demo_ticks
 
     good = True
     try:
         a, b = race_ml.parallel(run, [0, 1])
-        for n, ((ca, sa, fa), (cb, sb, fb)) in enumerate(zip(a, b)):
+        for n, ((ca, ka, sa, fa), (cb, kb, sb, fb)) in enumerate(zip(a, b)):
             both = sorted(set(sa) & set(sb))
             good &= compare(f'{scene} demo {n}', moves, [sa[t] for t in both], [sb[t] for t in both], out=out) and len(both) > 1000
             good &= ca == cb and set(sa) == set(sb)
-            print(f'  course {ca} and {cb}; ticks {min(sa)} to {max(sa)} and {min(sb)} to {max(sb)}; '
+            good &= ka == kb == [(1, 18, "CCE's tick") if cce else (0, 32, "DUSA's tick")]
+            print(f'  course {ca} and {cb}; choice, CD track and tick {ka} and {kb}; '
+                  f'ticks {min(sa)} to {max(sa)} and {min(sb)} to {max(sb)}; '
                   f'ended {fa} and {fb} frames in', flush=True)
     finally:
         for k in links:
@@ -354,9 +368,9 @@ def main():
     if 'arcade' in scenes or courses:
         good &= races(discs, moves, out, 'arcade' in scenes, courses)
     if 'attract' in scenes or 'attract_dusa' in scenes:
-        good &= attract(discs, moves, out, False)
+        good &= attract(discs, moves, out, False, 3)
     if 'attract' in scenes or 'attract_cce' in scenes:
-        good &= attract(discs, moves, out, True, 2)
+        good &= attract(discs, moves, out, True, 5)
     if 'two' in scenes:
         good &= two(discs, moves, out)
     print('the same on both discs' if good else 'NOT the same on both discs')
