@@ -26,7 +26,7 @@ FUN_0603E14C:
     mov.b @r2, r2
     mov.l @(CAR_EVENTS, r10), r1
     tst r2, r2
-    mov.w .L_CAR_LAP_PROGRESS_0603E2DE, r3
+    mov.w .L_CAR_SECTOR_0603E2DE, r3
     add r10, r3
     mov #0x7F, r4
     mov.w @r3, r0
@@ -222,8 +222,8 @@ FUN_0603E14C:
     lds.l @r15+, pr
     rts
     nop
-.L_CAR_LAP_PROGRESS_0603E2DE:
-    .2byte CAR_LAP_PROGRESS
+.L_CAR_SECTOR_0603E2DE:
+    .2byte CAR_SECTOR
 .L_CAR_BLOCK_NUMBER_0603E2E0:
     .2byte CAR_BLOCK_NUMBER
 .L_wpool_0603E2E2:

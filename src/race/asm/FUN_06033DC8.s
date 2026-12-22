@@ -127,7 +127,7 @@ FUN_06033DC8:
     mov r11, r2
     mov.l .L_ENGINE_SOUND_ON_06033F98, r10
     mov r2, r1
-    mov.l .L_RACE_HUD_ON_06033F90, r3
+    mov.l .L_COURSE_OBJECTS_ON_06033F90, r3
     add #0x1, r1
     mov.b r13, @r3
     mov.l r2, @(4, r15)
@@ -251,8 +251,8 @@ FUN_06033DC8:
     .4byte 0x0600751C
 .L_pool_06033F8C:
     .4byte FUN_0602B21C
-.L_RACE_HUD_ON_06033F90:
-    .4byte RACE_HUD_ON
+.L_COURSE_OBJECTS_ON_06033F90:
+    .4byte COURSE_OBJECTS_ON
 .L_pool_06033F94:
     .4byte 0x0605161D
 .L_ENGINE_SOUND_ON_06033F98:
@@ -525,7 +525,7 @@ FUN_06033DC8:
     bra .L_06034244
     mov.b r13, @r3
 .L_0603417C:
-    mov.l .L_RACE_HUD_ON_060341FC, r1
+    mov.l .L_COURSE_OBJECTS_ON_060341FC, r1
     mov.b r12, @r1
     bsr FUN_06034904
     mov.b r12, @r10
@@ -553,7 +553,7 @@ FUN_06033DC8:
     bra .L_06034244
     mov.b r3, @(r0, r11)
 .L_060341B0:
-    mov.l .L_RACE_HUD_ON_060341FC, r1
+    mov.l .L_COURSE_OBJECTS_ON_060341FC, r1
     mov.b r12, @r1
     bra .L_06034244
     mov.b r12, @r10
@@ -592,8 +592,8 @@ FUN_06033DC8:
     .4byte RACE_DRAW_OFF
 .L_pool_060341F8:
     .4byte FUN_0603164A
-.L_RACE_HUD_ON_060341FC:
-    .4byte RACE_HUD_ON
+.L_COURSE_OBJECTS_ON_060341FC:
+    .4byte COURSE_OBJECTS_ON
 .L_pool_06034200:
     .4byte 0x06007FEE
 .L_goal_step_06034204:
@@ -601,7 +601,7 @@ FUN_06033DC8:
 .L_pool_06034208:
     .4byte 0x060520CD
 .L_0603420C:
-    mov.l .L_RACE_HUD_ON_06034230, r2
+    mov.l .L_COURSE_OBJECTS_ON_06034230, r2
     mov.b r12, @r2
     mov.b r12, @r10
     bsr FUN_060348AE
@@ -621,8 +621,8 @@ FUN_06033DC8:
     bra .L_06034244
     nop
     .balign 4
-.L_RACE_HUD_ON_06034230:
-    .4byte RACE_HUD_ON
+.L_COURSE_OBJECTS_ON_06034230:
+    .4byte COURSE_OBJECTS_ON
 .L_pool_06034234:
     .4byte 0x0601336C
 .L_06034238:
@@ -704,7 +704,7 @@ FUN_06033DC8:
     mov.b @r3, r0
     tst r0, r0
     bt .L_060342DA
-    mov.l .L_RACE_HUD_ON_06034340, r1
+    mov.l .L_COURSE_OBJECTS_ON_06034340, r1
     mov.b @r1, r0
     tst r0, r0
     bt .L_060342DA
@@ -766,8 +766,8 @@ FUN_06033DC8:
     .4byte engine_sound_step
 .L_pool_0603433C:
     .4byte 0x06054921
-.L_RACE_HUD_ON_06034340:
-    .4byte RACE_HUD_ON
+.L_COURSE_OBJECTS_ON_06034340:
+    .4byte COURSE_OBJECTS_ON
 .L_pool_06034344:
     .4byte FUN_0604177C
 .L_pool_06034348:

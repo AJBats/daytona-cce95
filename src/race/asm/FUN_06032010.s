@@ -38,11 +38,11 @@ FUN_06032010:
     mov.l @r5, r3
     mov.l @r4, r1
     mov.l @(4, r1), r0
-    mov.l r0, @(CAM_Y, r3)
+    mov.l r0, @(CAM_AT_Y, r3)
     mov.l @r5, r3
     mov.l @r4, r1
     mov.l @(8, r1), r0
-    mov.l r0, @(CAM_Z, r3)
+    mov.l r0, @(CAM_AT_Z, r3)
     mov.l @r5, r3
     mov.l @r4, r0
     mov.w @(12, r0), r0

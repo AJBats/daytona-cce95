@@ -4,14 +4,14 @@ FUN_0602A544:
     sts.l pr, @-r15
     mov.l .L_CAMERA_0602A62C, r14
     mov.l @r14, r14
-    mov.l @(CAM_X, r14), r5
+    mov.l @(CAM_AT_X, r14), r5
     mov.l .L_pool_0602A630, r2
     add r5, r2
     shlr16 r2
     mov #-0x20, r0
     and r0, r2
     shll r2
-    mov.l @(CAM_Z, r14), r5
+    mov.l @(CAM_AT_Z, r14), r5
     mov.l .L_pool_0602A630, r1
     sub r5, r1
     shlr16 r1

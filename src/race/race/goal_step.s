@@ -203,7 +203,7 @@ goal_step:
     mov #0x5A, r3
     cmp/ge r3, r1
     bf .L_060319C2
-    mov.l .L_RACE_HUD_ON_06031A44, r1
+    mov.l .L_COURSE_OBJECTS_ON_06031A44, r1
     bra .L_060319D2
     mov.b r13, @r1
 .L_060319C2:

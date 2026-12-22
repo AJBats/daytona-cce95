@@ -55,7 +55,7 @@ xref_0602D166:
     mov.b r0, @r13
     mov.l @r12, r3
     mov.b @r13, r2
-    mov.w .L_wpool_0602D1C6, r0
+    mov.w .L_CAR_PLACE_0602D1C6, r0
     mov.b r2, @(r0, r3)
     bsr FUN_0602DD50
     mov.b @r13, r4
@@ -78,8 +78,8 @@ xref_0602D166:
     nop
 .L_wpool_0602D1C4:
     .2byte 0x0080
-.L_wpool_0602D1C6:
-    .2byte 0x01CA
+.L_CAR_PLACE_0602D1C6:
+    .2byte CAR_PLACE
     .balign 4
 .L_pool_0602D1C8:
     .4byte 0x06051F92

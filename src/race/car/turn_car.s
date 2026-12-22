@@ -31,10 +31,10 @@ turn_car:
     mov.w .L_wpool_06035CE6, r7
     mov #0x0, r6
     mov.w .L_CAR_WHEEL_STEER_06035CE8, r1
-    mov.w .L_CAR_YAW_ANGLE_06035CEA, r2
+    mov.w .L_CAR_FRONT_SLIP_06035CEA, r2
     mov.w @(r0, r1), r3
     mov.l @(r0, r2), r4
-    mov.w .L_CAR_SLIP_06035CEC, r1
+    mov.w .L_CAR_REAR_SLIP_06035CEC, r1
     mov.l @(r0, r1), r5
     add r3, r4
     cmp/gt r5, r4
@@ -71,10 +71,10 @@ turn_car:
     .2byte 0x4000
 .L_CAR_WHEEL_STEER_06035CE8:
     .2byte CAR_WHEEL_STEER
-.L_CAR_YAW_ANGLE_06035CEA:
-    .2byte CAR_YAW_ANGLE
-.L_CAR_SLIP_06035CEC:
-    .2byte CAR_SLIP
+.L_CAR_FRONT_SLIP_06035CEA:
+    .2byte CAR_FRONT_SLIP
+.L_CAR_REAR_SLIP_06035CEC:
+    .2byte CAR_REAR_SLIP
 .L_wpool_06035CEE:
     .2byte 0x0000
     .balign 4
@@ -207,7 +207,7 @@ turn_car:
     mov #0x1, r4
     cmp/eq r4, r2
     bt .L_06035DE4
-    mov.l .L_CAR_TRAVEL_STEP_06035DE0, r3
+    mov.l .L_CAR_TRAVEL_OFFSET_06035DE0, r3
     bra .L_06035DE8
     mov.l r7, @(r0, r3)
 .L_CAR_IMPACT_TICKS_WAS_06035DD8:
@@ -217,10 +217,10 @@ turn_car:
     .balign 4
 .L_CAR_HEADING_STEP_06035DDC:
     .4byte CAR_HEADING_STEP
-.L_CAR_TRAVEL_STEP_06035DE0:
-    .4byte CAR_TRAVEL_STEP
+.L_CAR_TRAVEL_OFFSET_06035DE0:
+    .4byte CAR_TRAVEL_OFFSET
 .L_06035DE4:
-    mov.l .L_CAR_TRAVEL_STEP_06035E78, r3
+    mov.l .L_CAR_TRAVEL_OFFSET_06035E78, r3
     mov.l @(r0, r3), r7
 .L_06035DE8:
     mov.l @(CAR_HEADING, r0), r2
@@ -245,12 +245,12 @@ turn_car:
     sts macl, r5
     xtrct r2, r5
     mov r5, r6
-    mov.l @(CAR_FRONT_STIFFNESS, gbr), r0
+    mov.l @(CAR_FRONT_MASS, gbr), r0
     dmuls.l r0, r5
     sts mach, r3
     sts macl, r5
     xtrct r3, r5
-    mov.l @(CAR_REAR_STIFFNESS, gbr), r0
+    mov.l @(CAR_REAR_MASS, gbr), r0
     dmuls.l r0, r6
     sts mach, r3
     sts macl, r6
@@ -304,8 +304,8 @@ turn_car:
 .L_wpool_06035E76:
     .2byte 0x0000
     .balign 4
-.L_CAR_TRAVEL_STEP_06035E78:
-    .4byte CAR_TRAVEL_STEP
+.L_CAR_TRAVEL_OFFSET_06035E78:
+    .4byte CAR_TRAVEL_OFFSET
 .L_sine_06035E7C:
     .4byte sine
 .L_pool_06035E80:

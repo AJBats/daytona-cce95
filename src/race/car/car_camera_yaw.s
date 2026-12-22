@@ -44,9 +44,9 @@ car_contact_decay_done:
 .L_wpool_car_contact_timer:
     .2byte CAR_SCRAPE_TICKS
 .L_wpool_car_contact_yaw:
-    .2byte CAR_YAW_ANGLE
+    .2byte CAR_FRONT_SLIP
 .L_wpool_car_contact_slip:
-    .2byte CAR_SLIP
+    .2byte CAR_REAR_SLIP
 .L_wpool_car_contact_lateral:
     .2byte CAR_FRONT_LATERAL
     nop  /* align */

@@ -10,7 +10,7 @@ FUN_0603A650:
     mov.l .L_pool_0603A760, r3
     add #-0x4, r0
     mov.l r5, @(r0, r4)
-    mov.w .L_CAR_FLIP_KIND_0603A752, r0
+    mov.w .L_CAR_FLIPS_0603A752, r0
     mov.b r5, @(r0, r4)
     mov r5, r0
     jsr @r3

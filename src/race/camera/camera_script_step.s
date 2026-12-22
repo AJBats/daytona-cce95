@@ -125,11 +125,11 @@ DAT_060308CC:
     mov.l @(r0, r1), r0
     mov.l @(CAR_Y, r2), r2
     add r0, r2
-    mov.l r2, @(CAM_Y, r3)
+    mov.l r2, @(CAM_AT_Y, r3)
     mov.l @r14, r3
     mov.l @r13, r2
     mov.l @(CAR_Z, r2), r0
-    mov.l r0, @(CAM_Z, r3)
+    mov.l r0, @(CAM_AT_Z, r3)
     mov #CAM_SCRIPT_DONE, r0
     mov.l @r14, r3
     mov.w @(r0, r3), r2

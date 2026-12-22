@@ -1,6 +1,7 @@
 /* tyre_forces: CCE's 06035904-06035B0D
- * Tyre forces for the tick: the share of its limit each axle can use (CAR_FRONT_GRIP,
- * CAR_REAR_GRIP), what an impact takes off the slide, and the forward acceleration (CAR_ACCEL). */
+ * Tyre forces for the tick: how much of the force asked of each axle its tyres give
+ * (CAR_FRONT_GRIP, CAR_REAR_GRIP), what an impact takes off the slide, and the forward
+ * acceleration (CAR_ACCEL). */
 
 /* Ultimate, car_contact:
  * Impact slip decay in the tyre step (CCE 06035A68, DUSA 0602CBEA): touching
@@ -273,8 +274,8 @@ tyre_forces:
     tst r4, r4
     bt .L_06035ABA
     mov.w .L_CAR_WHEEL_STEER_06035BF2, r1
-    mov.w .L_CAR_YAW_ANGLE_06035BF6, r2
-    mov.w .L_CAR_SLIP_06035BF8, r3
+    mov.w .L_CAR_FRONT_SLIP_06035BF6, r2
+    mov.w .L_CAR_REAR_SLIP_06035BF8, r3
     mov.w r11, @(r0, r1)
     mov.l r11, @(r0, r2)
     mov.l r11, @(r0, r3)

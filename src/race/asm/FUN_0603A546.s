@@ -15,9 +15,9 @@ FUN_0603A546:
     mov.w r0, @(CAR_WHEEL_STEER, r14)
     mov.w .L_CAR_REAR_SIDE_FORCE_0603A5EE, r0
     mov.l r4, @(r0, r14)
-    mov #CAR_YAW_ANGLE, r0
+    mov #CAR_FRONT_SLIP, r0
     mov.l r4, @(r0, r14)
-    mov #CAR_SLIP, r0
+    mov #CAR_REAR_SLIP, r0
     mov.l r4, @(r0, r14)
     mov.w .L_CAR_IMPACT_TICKS_0603A5F0, r0
     mov.w r4, @(r0, r14)
@@ -83,8 +83,8 @@ FUN_0603A546:
     lds.l @r15+, pr
     rts
     mov.l @r15+, r14
-.L_CAR_MODE_TICKS_0603A5E8:
-    .2byte CAR_MODE_TICKS
+.L_CAR_MODE_STEP_0603A5E8:
+    .2byte CAR_MODE_STEP
 .L_CAR_CAMERA_YAW_0603A5EA:
     .2byte CAR_CAMERA_YAW
 .L_CAR_SLIP_CAP_LOSS_0603A5EC:

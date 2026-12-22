@@ -48,7 +48,7 @@ FUN_06034D90:
     shll2 r2
     exts.b r2, r2
     add r6, r2
-    mov.l r2, @(KEYS_PAD_PTR_2, r3)
+    mov.l r2, @(KEYS_HELD_PTR, r3)
     mov.w @(r0, r4), r3
     mov #0x1, r2
     extu.w r3, r3

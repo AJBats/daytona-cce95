@@ -435,7 +435,7 @@ xref_06037FD6:
     mov r14, r4
     mov #0x5, r3
     mov.l .L_pool_06038164, r2
-    mov.w .L_CAR_MODE_TICKS_06038146, r0
+    mov.w .L_CAR_MODE_STEP_06038146, r0
     mov.w r11, @(r0, r14)
     mov #CAR_MODE, r0
     mov.l r3, @(r0, r14)
@@ -453,8 +453,8 @@ xref_06037FD6:
     .2byte 0xFF7F
 .L_CAR_MOVED_BY_WALL_06038144:
     .2byte CAR_MOVED_BY_WALL
-.L_CAR_MODE_TICKS_06038146:
-    .2byte CAR_MODE_TICKS
+.L_CAR_MODE_STEP_06038146:
+    .2byte CAR_MODE_STEP
 .L_wpool_06038148:
     .2byte 0x0080
 .L_wpool_0603814A:
@@ -533,7 +533,7 @@ xref_06037FD6:
     jsr @r12
     mov.l @(12, r13), r4
     mov #0x4, r3
-    mov.w .L_CAR_MODE_TICKS_0603825C, r0
+    mov.w .L_CAR_MODE_STEP_0603825C, r0
     mov.w @(r0, r14), r2
     extu.w r2, r2
     cmp/ge r3, r2
@@ -612,8 +612,8 @@ xref_06038202:
     .2byte 0xFEFF
 .L_wpool_0603825A:
     .2byte 0xFF7F
-.L_CAR_MODE_TICKS_0603825C:
-    .2byte CAR_MODE_TICKS
+.L_CAR_MODE_STEP_0603825C:
+    .2byte CAR_MODE_STEP
 .L_wpool_0603825E:
     .2byte 0x0080
     .balign 4

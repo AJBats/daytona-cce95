@@ -56,7 +56,7 @@ FUN_06031B0C:
     mov.w r14, @r3
     mov.b r14, @r13
 .L_06031B74:
-    mov.l .L_RACE_HUD_ON_06031C68, r3
+    mov.l .L_COURSE_OBJECTS_ON_06031C68, r3
     mov r12, r0
     mov.b r14, @r3
     lds.l @r15+, pr

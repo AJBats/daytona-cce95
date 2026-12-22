@@ -27,7 +27,7 @@ FUN_06039110:
     tst r3, r3
     bf/s .L_0603916C
     mov #0x0, r12
-    mov.w .L_CAR_LAP_PROGRESS_06039164, r0
+    mov.w .L_CAR_SECTOR_06039164, r0
     mov.w @(r0, r14), r3
     mov.w .L_wpool_06039166, r1
     extu.w r3, r3
@@ -48,8 +48,8 @@ FUN_06039110:
     .2byte 0x0258
 .L_wpool_06039162:
     .2byte 0x01AE
-.L_CAR_LAP_PROGRESS_06039164:
-    .2byte CAR_LAP_PROGRESS
+.L_CAR_SECTOR_06039164:
+    .2byte CAR_SECTOR
 .L_wpool_06039166:
     .2byte 0x0080
     .balign 4

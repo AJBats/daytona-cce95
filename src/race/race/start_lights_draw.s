@@ -1,5 +1,6 @@
 /* start_lights_draw: CCE's 060431F8-06043383
- * Counts the start lights' record down, moves and turns them, and draws them. */
+ * Counts the start lights' record down, moves and turns them, and draws them. The name is a
+ * guess. */
     .global start_lights_draw
 start_lights_draw:
     mov.l r14, @-r15

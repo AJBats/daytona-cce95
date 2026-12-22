@@ -3,7 +3,7 @@
  * key shifts down. */
     .global gear_buttons
 gear_buttons:
-    mov.l .L_KEYS_PAD_PTR_06036F6C, r2
+    mov.l .L_KEYS_PRESSED_PTR_06036F6C, r2
     add r13, r2
     mov.l @r2, r1
     mov.w @r1, r1
@@ -29,8 +29,8 @@ gear_buttons:
 .L_grid_pedals_grid_abrake_06036F68:
     /* == Ultimate: grid_pedals == */
     .4byte grid_pedals_grid_abrake  /* was 06037442 */
-.L_KEYS_PAD_PTR_06036F6C:
-    .4byte KEYS_PAD_PTR
+.L_KEYS_PRESSED_PTR_06036F6C:
+    .4byte KEYS_PRESSED_PTR
 .L_KEYS_SHIFT_DOWN_06036F70:
     .4byte KEYS_SHIFT_DOWN
 .L_06036F74:

@@ -52,14 +52,14 @@ FUN_0602FEEE:
     mov.l @r13, r4
     mov r0, r5
     jsr @r11
-    mov.l @(CAM_Y, r4), r4
+    mov.l @(CAM_AT_Y, r4), r4
     mov r12, r5
     jsr @r14
     mov #0x18, r4
     mov r0, r5
     mov.l @r13, r4
     jsr @r11
-    mov.l @(CAM_Z, r4), r4
+    mov.l @(CAM_AT_Z, r4), r4
     mov r12, r5
     jsr @r14
     mov #0x22, r4

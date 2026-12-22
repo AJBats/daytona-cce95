@@ -1,5 +1,5 @@
 /* start_lights_init: CCE's 060431C6-060431F7
- * Sets up a player's start lights, a 56-byte record at 06054044 + 56 x r4. */
+ * Sets up a player's start lights, a 56-byte record at 06054044 + 56 x r4. The name is a guess. */
 
 /* Ultimate, start_signal:
  * The start signal (the lights and the countdown board) clear of the car,

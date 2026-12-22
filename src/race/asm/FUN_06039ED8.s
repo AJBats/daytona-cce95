@@ -74,13 +74,13 @@ FUN_06039ED8:
     and #0x1, r0
     jsr @r3
     add #CAR_EVENTS, r2
-    mov.w .L_CAR_FLIP_KIND_0603A02A, r0
+    mov.w .L_CAR_FLIPS_0603A02A, r0
     mov #0xF, r3
     mov.b @(r0, r14), r2
     extu.b r2, r2
     cmp/ge r3, r2
     bt .L_06039F7C
-    mov.w .L_CAR_FLIP_KIND_0603A02A, r0
+    mov.w .L_CAR_FLIPS_0603A02A, r0
     mov.b @(r0, r14), r1
     add #0x1, r1
     mov.b r1, @(r0, r14)
@@ -151,12 +151,12 @@ FUN_06039ED8:
     jsr @r3
     add #CAR_EVENTS, r2
     mov #0xF, r3
-    mov.w .L_CAR_FLIP_KIND_0603A02A, r0
+    mov.w .L_CAR_FLIPS_0603A02A, r0
     mov.b @(r0, r14), r2
     extu.b r2, r2
     cmp/ge r3, r2
     bt .L_0603A00E
-    mov.w .L_CAR_FLIP_KIND_0603A02A, r0
+    mov.w .L_CAR_FLIPS_0603A02A, r0
     mov.b @(r0, r14), r1
     add #0x1, r1
     mov.b r1, @(r0, r14)
@@ -184,8 +184,8 @@ xref_0603A014:
     .2byte 0x1001
 .L_wpool_0603A028:
     .2byte 0x1101
-.L_CAR_FLIP_KIND_0603A02A:
-    .2byte CAR_FLIP_KIND
+.L_CAR_FLIPS_0603A02A:
+    .2byte CAR_FLIPS
 .L_wpool_0603A02C:
     .2byte 0xEFFF
 .L_wpool_0603A02E:

@@ -19,7 +19,7 @@ FUN_060385CE:
     or #0x8, r0
     mov.l r0, @(CAR_EVENTS, r4)
     mov.b @r6, r2
-    mov.w .L_CAR_LAP_PROGRESS_06038616, r0
+    mov.w .L_CAR_SECTOR_06038616, r0
     extu.b r2, r2
     shll2 r2
     add r5, r2
@@ -46,8 +46,8 @@ FUN_060385CE:
     .2byte 0x4000
 .L_wpool_06038614:
     .2byte 0xC000
-.L_CAR_LAP_PROGRESS_06038616:
-    .2byte CAR_LAP_PROGRESS
+.L_CAR_SECTOR_06038616:
+    .2byte CAR_SECTOR
     .balign 4
 .L_pool_06038618:
     .4byte 0x00020581
@@ -70,7 +70,7 @@ FUN_060385CE:
 .L_0603863C:
     mov.b @r6, r1
     extu.b r1, r1
-    mov.w .L_CAR_LAP_PROGRESS_060386C2, r3
+    mov.w .L_CAR_SECTOR_060386C2, r3
     shll2 r1
     add r5, r1
     add r4, r3
@@ -85,7 +85,7 @@ FUN_060385CE:
 .L_06038658:
     mov.l @(CAR_EVENTS, r4), r1
     mov #-0x9, r2
-    mov.w .L_CAR_LAP_PROGRESS_060386C2, r0
+    mov.w .L_CAR_SECTOR_060386C2, r0
     and r2, r1
     mov.l r1, @(CAR_EVENTS, r4)
     mov.b @r6, r3
@@ -103,7 +103,7 @@ FUN_060385CE:
     mov.l r2, @(r0, r4)
 .L_0603867A:
     mov.b @r6, r1
-    mov.w .L_CAR_LAP_PROGRESS_060386C2, r3
+    mov.w .L_CAR_SECTOR_060386C2, r3
     extu.b r1, r1
     shll2 r1
     add r5, r1
@@ -142,8 +142,8 @@ FUN_060385CE:
 .L_060386BE:
     rts
     nop
-.L_CAR_LAP_PROGRESS_060386C2:
-    .2byte CAR_LAP_PROGRESS
+.L_CAR_SECTOR_060386C2:
+    .2byte CAR_SECTOR
 .L_wpool_060386C4:
     .2byte 0x012C
 .L_CAR_BLOCK_DIR_060386C6:

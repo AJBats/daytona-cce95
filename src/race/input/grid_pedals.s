@@ -4,7 +4,7 @@
 grid_pedals:
     /* == Ultimate: grid_pedals == */
 grid_pedals_grid_throttle:  /* the button */
-    mov.l @(KEYS_PAD_PTR_2, r13), r1
+    mov.l @(KEYS_HELD_PTR, r13), r1
     mov.w @r1, r1  /* the pad word (sign-extended, as the masks) */
     mov #KEYS_GAS, r2  /* key config: the throttle's mask at +0x18 */
     add r13, r2

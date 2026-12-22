@@ -64,7 +64,7 @@ wall_impact_all_corners:
     mov.l @(r0, r14), r5
     tst r5, r5
     bf .L_06037D04
-    mov.w .L_CAR_FLIP_KIND_06037CAE, r0
+    mov.w .L_CAR_FLIPS_06037CAE, r0
     mov.b @(r0, r14), r0
     and #0xF, r0
     shll r0
@@ -105,8 +105,8 @@ wall_impact_all_corners:
     .2byte CAR_IMPACT_TICKS
 .L_CAR_FLIP_06037CAC:
     .2byte CAR_FLIP
-.L_CAR_FLIP_KIND_06037CAE:
-    .2byte CAR_FLIP_KIND
+.L_CAR_FLIPS_06037CAE:
+    .2byte CAR_FLIPS
 .L_CAR_PLAYER_06037CB0:
     .2byte CAR_PLAYER
 .L_CAR_EVENTS_06037CB2:

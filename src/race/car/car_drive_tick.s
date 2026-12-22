@@ -148,7 +148,7 @@ DAT_0604D46C:
     sts.l pr, @-r15
     mov.w .L_CAR_KEYS_0604D496, r13
     mov.l @(r0, r13), r13
-    mov.l .L_KEYS_PAD_PTR_2_0604D4B0, r2
+    mov.l .L_KEYS_HELD_PTR_0604D4B0, r2
     add r13, r2
     mov.l @r2, r1
     mov.w @r1, r1
@@ -183,8 +183,8 @@ DAT_0604D46C:
     .4byte FUN_060366EC
 .L_move_car_0604D4AC:
     .4byte move_car
-.L_KEYS_PAD_PTR_2_0604D4B0:
-    .4byte KEYS_PAD_PTR_2
+.L_KEYS_HELD_PTR_0604D4B0:
+    .4byte KEYS_HELD_PTR
 .L_KEYS_GAS_0604D4B4:
     .4byte KEYS_GAS
 .L_CAR_GAS_PRESSED_0604D4B8:

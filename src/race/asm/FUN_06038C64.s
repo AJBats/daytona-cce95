@@ -26,8 +26,8 @@ FUN_06038C64:
     mov.w .L_wpool_06038CA2, r0
     bra .L_06038D1C
     mov.w r2, @(r0, r14)
-.L_CAR_LAP_PROGRESS_06038C96:
-    .2byte CAR_LAP_PROGRESS
+.L_CAR_SECTOR_06038C96:
+    .2byte CAR_SECTOR
 .L_wpool_06038C98:
     .2byte 0x025E
 .L_CAR_WHEEL_ANGLE_06038C9A:

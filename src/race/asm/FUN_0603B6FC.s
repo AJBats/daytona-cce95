@@ -72,10 +72,10 @@ xref_0603B702:
     add r0, r4
     mov.l @r14, r2
     mov.l @(CAR_Y, r13), r3
-    mov.l r3, @(CAM_Y, r2)
+    mov.l r3, @(CAM_AT_Y, r2)
     mov.l @r14, r2
     mov.l @(CAR_Z, r13), r3
-    mov.l r3, @(CAM_Z, r2)
+    mov.l r3, @(CAM_AT_Z, r2)
     mov.l @r14, r2
     mov.w @(4, r4), r0
     mov.w r0, @(CAM_PITCH, r2)
@@ -109,10 +109,10 @@ xref_0603B702:
     mov r12, r5
     mov.l @r14, r2
     mov.l @(4, r10), r3
-    mov.l r3, @(CAM_Y, r2)
+    mov.l r3, @(CAM_AT_Y, r2)
     mov.l @r14, r2
     mov.l @(8, r10), r3
-    mov.l r3, @(CAM_Z, r2)
+    mov.l r3, @(CAM_AT_Z, r2)
     mov.l @r14, r2
     mov.l r11, @(CAM_OFFSET_Z, r2)
     mov.l .L_pool_0603B848, r3
@@ -210,7 +210,7 @@ xref_0603B702:
     mov.b @r3, r2
     tst r2, r2
     bf .L_0603B904
-    mov.w .L_CAR_LAP_PROGRESS_0603B91A, r0
+    mov.w .L_CAR_SECTOR_0603B91A, r0
     mov.w @(r0, r12), r1
     mov.w .L_wpool_0603B91C, r2
     extu.w r1, r1
@@ -223,10 +223,10 @@ xref_0603B702:
     mov.l r3, @r1
     mov.l @r14, r1
     mov.l .L_pool_0603B928, r3
-    mov.l r3, @(CAM_Y, r1)
+    mov.l r3, @(CAM_AT_Y, r1)
     mov.l @r14, r1
     mov.l .L_pool_0603B92C, r3
-    mov.l r3, @(CAM_Z, r1)
+    mov.l r3, @(CAM_AT_Z, r1)
     mov.l @r14, r1
     mov.l .L_pool_0603B930, r3
     mov.l r11, @(CAM_OFFSET_Z, r1)
@@ -247,7 +247,7 @@ xref_0603B702:
     bra .L_0603B904
     nop
 .L_0603B8C2:
-    mov.w .L_CAR_LAP_PROGRESS_0603B91A, r0
+    mov.w .L_CAR_SECTOR_0603B91A, r0
     mov.w .L_wpool_0603B91E, r3
     mov.w @(r0, r12), r1
     extu.w r1, r1
@@ -260,10 +260,10 @@ xref_0603B702:
     mov.l r2, @r1
     mov.l @r14, r1
     mov.l .L_pool_0603B938, r2
-    mov.l r2, @(CAM_Y, r1)
+    mov.l r2, @(CAM_AT_Y, r1)
     mov.l @r14, r1
     mov.l .L_pool_0603B93C, r2
-    mov.l r2, @(CAM_Z, r1)
+    mov.l r2, @(CAM_AT_Z, r1)
     mov.l @r14, r1
     mov.l r11, @(CAM_OFFSET_Z, r1)
     mov.l .L_pool_0603B930, r2
@@ -293,8 +293,8 @@ xref_0603B702:
     mov.l @r15+, r14
 .L_wpool_0603B918:
     .2byte 0x03E0
-.L_CAR_LAP_PROGRESS_0603B91A:
-    .2byte CAR_LAP_PROGRESS
+.L_CAR_SECTOR_0603B91A:
+    .2byte CAR_SECTOR
 .L_wpool_0603B91C:
     .2byte 0x009E
 .L_wpool_0603B91E:

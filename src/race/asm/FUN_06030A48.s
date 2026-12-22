@@ -10,7 +10,7 @@ FUN_06030A48:
     mov.l @r5, r2
     sub r3, r2
     mov.l r2, @r15
-    mov.l @(CAM_Z, r5), r3
+    mov.l @(CAM_AT_Z, r5), r3
     mov.l @(CAR_Z, r4), r4
     sub r3, r4
     mov.l .L_atan2_06030AD0, r3

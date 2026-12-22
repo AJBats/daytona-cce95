@@ -184,7 +184,7 @@ wheel_hs_none:
 .L_wpool_wheel_hs_kmh:
     .2byte 0x0104
 .L_wpool_wheel_slip_angle:
-    .2byte CAR_SLIP
+    .2byte CAR_REAR_SLIP
 .L_wpool_wheel_hs_angle:
     .2byte 0x0300
 .L_wpool_wheel_hs_rate:

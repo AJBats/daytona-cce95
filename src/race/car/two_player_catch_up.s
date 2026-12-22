@@ -99,7 +99,7 @@ two_player_catch_up:
     mov.w .L_CAR_LAPS_0604DFAE, r5
     mov.w @(r0, r5), r4
     mulu.w r4, r2
-    mov.w .L_CAR_LAP_PROGRESS_0604DFB0, r5
+    mov.w .L_CAR_SECTOR_0604DFB0, r5
     sts macl, r4
     mov.w @(r0, r5), r2
     add r2, r4
@@ -109,8 +109,8 @@ two_player_catch_up:
     .2byte 0x01CA
 .L_CAR_LAPS_0604DFAE:
     .2byte CAR_LAPS
-.L_CAR_LAP_PROGRESS_0604DFB0:
-    .2byte CAR_LAP_PROGRESS
+.L_CAR_SECTOR_0604DFB0:
+    .2byte CAR_SECTOR
 .L_wpool_0604DFB2:
     .2byte 0x0000
     .balign 4
@@ -155,7 +155,7 @@ two_player_catch_up:
     mov.w .L_CAR_LAPS_0604E01A, r5
     mov.w @(r0, r5), r4
     mulu.w r4, r2
-    mov.w .L_CAR_LAP_PROGRESS_0604E01C, r5
+    mov.w .L_CAR_SECTOR_0604E01C, r5
     sts macl, r4
     mov.w @(r0, r5), r2
     add r2, r4
@@ -171,8 +171,8 @@ two_player_catch_up:
     .2byte 0x01D8
 .L_CAR_LAPS_0604E01A:
     .2byte CAR_LAPS
-.L_CAR_LAP_PROGRESS_0604E01C:
-    .2byte CAR_LAP_PROGRESS
+.L_CAR_SECTOR_0604E01C:
+    .2byte CAR_SECTOR
 .L_wpool_0604E01E:
     .2byte 0x0000
     .balign 4

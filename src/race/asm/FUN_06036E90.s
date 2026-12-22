@@ -5,7 +5,7 @@ FUN_06036E90:
     mov.l .L_grid_gear_buttons_06036EF0, r12
     jsr @r12
     nop
-    mov.l .L_KEYS_PAD_PTR_2_06036EF4, r3
+    mov.l .L_KEYS_HELD_PTR_06036EF4, r3
     add r13, r3
     mov.l @r3, r1
     mov.w @r1, r1

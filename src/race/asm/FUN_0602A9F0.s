@@ -20,7 +20,7 @@ FUN_0602A9F0:
     add #0x4, r1
     mov.l .L_CAMERA_0602AA6C, r3
     mov.l @r3, r3
-    mov.l @(CAM_Y, r3), r2
+    mov.l @(CAM_AT_Y, r3), r2
     mov.l r2, @r1
     mov #0x0, r9
     mov #0x4, r8

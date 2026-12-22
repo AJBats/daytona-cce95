@@ -1,7 +1,9 @@
-/* render_contexts_two_player: CCE's 060453B8-0604556B
- * Two players' views: fills both CPUs' render contexts from their templates. */
-    .global render_contexts_two_player
-render_contexts_two_player:
+/* render_context_slave: CCE's 060453B8-0604556B
+ * Fills the slave CPU's render context (06057C00) from its template. FUN_060453C8, after it, does
+ * the master's (06057800). Only CCE code nothing calls comes in by these two;
+ * render_setup_one_player uses render_context_init, below. */
+    .global render_context_slave
+render_context_slave:
     mov.l .L_pool_060453C0, r4
     mov.l .L_pool_060453C4, r14
     bra .L_060453CC

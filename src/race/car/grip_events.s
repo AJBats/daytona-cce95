@@ -23,7 +23,7 @@ grip_events:
     mov #0x0, r12
     mov #0x0, r6
     mov.w .L_CAR_WHEEL_STEER_0603584C, r1
-    mov.w .L_CAR_SLIP_0603584E, r2
+    mov.w .L_CAR_REAR_SLIP_0603584E, r2
     mov.w @(r0, r1), r3
     exts.w r3, r3
     mov.l @(r0, r2), r4
@@ -159,8 +159,8 @@ grip_events:
     nop
 .L_CAR_WHEEL_STEER_0603584C:
     .2byte CAR_WHEEL_STEER
-.L_CAR_SLIP_0603584E:
-    .2byte CAR_SLIP
+.L_CAR_REAR_SLIP_0603584E:
+    .2byte CAR_REAR_SLIP
 .L_CAR_FRONT_LATERAL_06035850:
     .2byte CAR_FRONT_LATERAL
 .L_CAR_REAR_LATERAL_06035852:

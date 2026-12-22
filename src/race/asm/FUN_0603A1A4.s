@@ -43,7 +43,7 @@ FUN_0603A1A4:
     mov #0x3, r4
     mov.l .L_pool_0603A2A8, r11
     mov r10, r9
-    mov.w .L_CAR_MODE_TICKS_0603A292, r0
+    mov.w .L_CAR_MODE_STEP_0603A292, r0
     mov #0x1, r8
     mov.l .L_pool_0603A2AC, r12
     mov.w @(r0, r14), r0
@@ -121,16 +121,16 @@ FUN_0603A1A4:
     mov.l @(CAR_SPEED, r14), r2
     cmp/gt r11, r2
     bf .L_0603A28A
-    mov.w .L_CAR_MODE_TICKS_0603A292, r0
+    mov.w .L_CAR_MODE_STEP_0603A292, r0
     bra .L_0603A532
     mov.w r8, @(r0, r14)
 .L_0603A28A:
     mov #0x2, r2
-    mov.w .L_CAR_MODE_TICKS_0603A292, r0
+    mov.w .L_CAR_MODE_STEP_0603A292, r0
     bra .L_0603A532
     mov.w r2, @(r0, r14)
-.L_CAR_MODE_TICKS_0603A292:
-    .2byte CAR_MODE_TICKS
+.L_CAR_MODE_STEP_0603A292:
+    .2byte CAR_MODE_STEP
 .L_CAR_ACCEL_0603A294:
     .2byte CAR_ACCEL
 .L_wpool_0603A296:
@@ -200,7 +200,7 @@ FUN_0603A1A4:
     bra .L_0603A532
     nop
 .L_0603A308:
-    mov.w .L_CAR_MODE_TICKS_0603A360, r0
+    mov.w .L_CAR_MODE_STEP_0603A360, r0
     bra .L_0603A532
     mov.w r4, @(r0, r14)
 .L_0603A30E:
@@ -245,15 +245,15 @@ FUN_0603A1A4:
     bra .L_0603A532
     nop
 .L_0603A356:
-    mov.w .L_CAR_MODE_TICKS_0603A360, r0
+    mov.w .L_CAR_MODE_STEP_0603A360, r0
     bra .L_0603A532
     mov.w r4, @(r0, r14)
 .L_wpool_0603A35C:
     .2byte 0x01AA
 .L_wpool_0603A35E:
     .2byte 0x01AC
-.L_CAR_MODE_TICKS_0603A360:
-    .2byte CAR_MODE_TICKS
+.L_CAR_MODE_STEP_0603A360:
+    .2byte CAR_MODE_STEP
 .L_0603A362:
     mov r14, r4
     mov.b @r13, r0
@@ -311,7 +311,7 @@ FUN_0603A1A4:
     mov.l r1, @(r0, r14)
     mov #0x4, r3
     mov.l .L_pool_0603A4B4, r12
-    mov.w .L_CAR_MODE_TICKS_0603A49C, r0
+    mov.w .L_CAR_MODE_STEP_0603A49C, r0
     mov.w r3, @(r0, r14)
     mov #CAR_PLAYER, r0
     mov.b @(r0, r14), r3
@@ -412,15 +412,15 @@ FUN_0603A1A4:
     mov.w .L_CAR_ACCEL_0603A49A, r0
     mov #0x5, r3
     mov.l r2, @(r0, r14)
-    mov.w .L_CAR_MODE_TICKS_0603A49C, r0
+    mov.w .L_CAR_MODE_STEP_0603A49C, r0
     bra .L_0603A532
     mov.w r3, @(r0, r14)
 .L_wpool_0603A498:
     .2byte 0xFC0E
 .L_CAR_ACCEL_0603A49A:
     .2byte CAR_ACCEL
-.L_CAR_MODE_TICKS_0603A49C:
-    .2byte CAR_MODE_TICKS
+.L_CAR_MODE_STEP_0603A49C:
+    .2byte CAR_MODE_STEP
 .L_wpool_0603A49E:
     .2byte 0x01C4
 .L_wpool_0603A4A0:
@@ -459,7 +459,7 @@ FUN_0603A1A4:
     mov #0x0, r5
     jsr @r2
     mov r14, r4
-    mov.w .L_CAR_MODE_TICKS_0603A5E8, r0
+    mov.w .L_CAR_MODE_STEP_0603A5E8, r0
     mov #0x0, r3
     mov.l r3, @(CAR_SPEED, r14)
     mov #0x6, r2

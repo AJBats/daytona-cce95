@@ -51,7 +51,7 @@ grid_input_analog_pad:
     mov.l .L_grid_gear_buttons_06036EF0, r12
     jsr @r12
     nop
-    mov.l .L_KEYS_PAD_PTR_2_06036EF4, r3
+    mov.l .L_KEYS_HELD_PTR_06036EF4, r3
     add r13, r3
     mov.l @r3, r1
     mov.w @r1, r1
@@ -84,8 +84,8 @@ grid_input_analog_pad:
     .4byte steering_choice_steer_dispatch  /* the stick's, was 06037364 */
 .L_grid_gear_buttons_06036EF0:
     .4byte grid_gear_buttons
-.L_KEYS_PAD_PTR_2_06036EF4:
-    .4byte KEYS_PAD_PTR_2
+.L_KEYS_HELD_PTR_06036EF4:
+    .4byte KEYS_HELD_PTR
 .L_grid_pedals_06036EF8:
     .4byte grid_pedals
 .L_grid_pedals_grid_brake_06036EFC:

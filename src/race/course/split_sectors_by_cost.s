@@ -1,6 +1,6 @@
 /* split_sectors_by_cost: CCE's 06029E90-06029F73
  * Finds where to split a run of course sectors between the two CPUs by the models' sizes. Ours,
- * sector_fallback, is in the space around it. The name is a guess. */
+ * sector_fallback, is in the space around it. */
 
 /* Ultimate, sector_fallback:
  * The course drawing's sector for a camera off the road.

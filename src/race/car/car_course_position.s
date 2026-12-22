@@ -1,7 +1,7 @@
 /* car_course_position: CCE's 06038A82-06038BC3
  * Where the car is on the course: remembers the last position, finds the block of course under
- * it, the road's direction there and the car's progress in the lap. On Three Seven it also plays
- * a passing sound at two places. */
+ * it, the road's direction there and the car's sector. On Three Seven it also plays a passing
+ * sound at two places. */
     .global car_course_position
 car_course_position:
     mov #CAR_PLAYER, r0
@@ -49,7 +49,7 @@ car_course_position:
     exts.b r4, r4
     jsr @r3
     add r13, r4
-    mov.w .L_CAR_LAP_PROGRESS_06038B5C, r1
+    mov.w .L_CAR_SECTOR_06038B5C, r1
     add r14, r1
     mov.w r0, @r1
     mov.w .L_CAR_COURSE_BLOCK_06038B5A, r0
@@ -90,7 +90,7 @@ car_course_position:
     mov.b @r0, r0
     tst #0x8, r0
     bf .L_06038B84
-    mov.w .L_CAR_LAP_PROGRESS_06038B5C, r0
+    mov.w .L_CAR_SECTOR_06038B5C, r0
     mov.w @(r0, r14), r0
     extu.w r0, r0
     cmp/eq #0x5, r0
@@ -101,7 +101,7 @@ car_course_position:
     tst #0x4, r0
     bt .L_06038B98
 .L_06038B42:
-    mov.w .L_CAR_LAP_PROGRESS_06038B5C, r0
+    mov.w .L_CAR_SECTOR_06038B5C, r0
     mov.w @(r0, r14), r0
     extu.w r0, r0
     cmp/eq #0x5, r0
@@ -117,8 +117,8 @@ car_course_position:
     .2byte 0x4000
 .L_CAR_COURSE_BLOCK_06038B5A:
     .2byte CAR_COURSE_BLOCK
-.L_CAR_LAP_PROGRESS_06038B5C:
-    .2byte CAR_LAP_PROGRESS
+.L_CAR_SECTOR_06038B5C:
+    .2byte CAR_SECTOR
 .L_CAR_BLOCK_NUMBER_06038B5E:
     .2byte CAR_BLOCK_NUMBER
 .L_CAR_BLOCK_DIR_06038B60:
@@ -146,7 +146,7 @@ car_course_position:
 .L_pool_06038B80:
     .4byte 0x002FC21C
 .L_06038B84:
-    mov.w .L_CAR_LAP_PROGRESS_06038C96, r0
+    mov.w .L_CAR_SECTOR_06038C96, r0
     mov.w @(r0, r14), r0
     extu.w r0, r0
     cmp/eq #0x23, r0
@@ -166,7 +166,7 @@ car_course_position:
     bra .L_06038BBA
     mov.l r0, @(CAR_EVENTS, r14)
 .L_06038BA8:
-    mov.w .L_CAR_LAP_PROGRESS_06038C96, r0
+    mov.w .L_CAR_SECTOR_06038C96, r0
     mov.w @(r0, r14), r0
     extu.w r0, r0
     cmp/eq #0x23, r0

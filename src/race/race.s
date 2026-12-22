@@ -579,7 +579,7 @@
     .include "src/race/asm/FUN_06045318.s"
     .include "src/race/asm/FUN_06045340.s"
     .include "src/race/draw/render_setup_one_player.s"
-    .include "src/race/draw/render_contexts_two_player.s"
+    .include "src/race/draw/render_context_slave.s"
     .include "src/race/asm/FUN_0604556C.s"
     .include "src/race/asm/FUN_0604559C.s"
     .include "src/race/asm/FUN_060455D0.s"

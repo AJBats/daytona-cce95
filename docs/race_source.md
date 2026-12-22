@@ -24,16 +24,17 @@ programs. The first build from source was the same, byte for byte, as the patche
 
 ## Names
 
-A name says what the code does, read from the code itself. Nothing was taken from older notes. The
+A name says what the code does, read from the code itself. Nothing was taken from older notes, and
+a second reader who saw only the bare code agreed or the two were settled from the assembly. The
 first line of a named file has the address CCE had it at, and the lines after it say what it does.
 
 - A file or a line of names.s that says "guess" has a name that fits but isn't proven. No name at all
   (FUN_, DAT_, a bare number) means nobody has worked it out. Leave it so until someone has.
 - `unused_0603C994` and the like are CCE functions nothing runs, whose space holds code of ours.
 - A constant a function loads from the list after it has a label that says what it is:
-  `mov.w .L_CAR_SLIP_06035BF8, r3` puts CAR_SLIP's offset in r3. `.L_pool_` and `.L_wpool_` labels
+  `mov.w .L_CAR_REAR_SLIP_06035BF8, r3` puts CAR_REAR_SLIP's offset in r3. `.L_pool_` and `.L_wpool_` labels
   hold plain numbers, or something with no name.
-- In the code, a car's offset is written as a name (`CAR_SLIP`) only where following the code shows
+- In the code, a car's offset is written as a name (`CAR_REAR_SLIP`) only where following the code shows
   that the register holds a player's car; the same for CAM_ and KEYS_. A bare offset next to them is
   one this couldn't show, or a field with no name yet. The computer's cars have a layout of their own.
 - A wrong name does harm, and the build can't catch one: the bytes are the same whatever it's called.
@@ -75,7 +76,7 @@ in src/race. The old files are in git before the commit that removed them.
 | bgm_tables | sound/play_goal_music, FUN_06030E44, race/goal_step, race/ending_tick, unused/unused_0603C994 |
 | brake_pedal | input/brake_button, car/scale_controls, car/kmh_and_wheel_turn |
 | bucket_scan | draw/unused_slave_ai_draw, draw/link_buckets, draw/link_buckets_slave |
-| camera | race/race_frame, camera/chase_camera_step, camera/rolling_start_camera, camera/camera_script_step, race/first_car_tick, car/car_camera_yaw, car/player_car_tick, unused/unused_0603C338, unused/unused_0603C796, unused/unused_0603C994, draw/render_setup_one_player, draw/render_contexts_two_player, draw/render_start_both, draw/vdp1_setup_one_player |
+| camera | race/race_frame, camera/chase_camera_step, camera/rolling_start_camera, camera/camera_script_step, race/first_car_tick, car/car_camera_yaw, car/player_car_tick, unused/unused_0603C338, unused/unused_0603C796, unused/unused_0603C994, draw/render_setup_one_player, draw/render_context_slave, draw/render_start_both, draw/vdp1_setup_one_player |
 | car_choice | draw/unused_0603344E, unused/unused_0603C6A0, unused/unused_0603C994, draw/load_player_car |
 | car_contact | car/tyre_forces, car/car_camera_yaw, car/car_contact_faster, car/car_contact_slower, car/car_contact_two_player |
 | car_job | draw/draw_view, draw/draw_ai_cars, draw/unused_slave_ai_draw |

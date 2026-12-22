@@ -14,7 +14,7 @@ tyre_sound_tyres:  /* r2 = the player's car; r4, r5 for 06007940 */
     shll2 r0
     mov.l @(r0, r6), r6
     add #0x10, r6
-    mov #CAR_SLIP, r0
+    mov #CAR_REAR_SLIP, r0
     mov.l @(r0, r2), r3  /* slip angle */
     cmp/pz r3
     bt tyre_sound_slip_abs

@@ -34,8 +34,8 @@ FUN_06031A08:
     .4byte 0x06013AF4
 .L_pool_06031A40:
     .4byte 0x0605161B
-.L_RACE_HUD_ON_06031A44:
-    .4byte RACE_HUD_ON
+.L_COURSE_OBJECTS_ON_06031A44:
+    .4byte COURSE_OBJECTS_ON
 .L_pool_06031A48:
     .4byte 0x002FC21C
 .L_pool_06031A4C:
@@ -129,7 +129,7 @@ FUN_06031A08:
     mov.w r13, @r11
     mov.b r13, @r14
 .L_06031AF8:
-    mov.l .L_RACE_HUD_ON_06031C68, r3
+    mov.l .L_COURSE_OBJECTS_ON_06031C68, r3
     mov r10, r0
     mov.b r13, @r3
     lds.l @r15+, pr

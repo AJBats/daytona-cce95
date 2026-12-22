@@ -5,7 +5,7 @@ FUN_06036D52:
     mov.l .L_gear_buttons_06036DE4, r12
     jsr @r12
     nop
-    mov.l .L_KEYS_PAD_PTR_2_06036DE8, r3
+    mov.l .L_KEYS_HELD_PTR_06036DE8, r3
     add r13, r3
     mov.l @r3, r1
     mov.w @r1, r1

@@ -695,7 +695,7 @@ xref_060379F6:
     mov.l @(r0, r14), r5
     tst r5, r5
     bf .L_06037B44
-    mov.w .L_CAR_FLIP_KIND_06037B0E, r0
+    mov.w .L_CAR_FLIPS_06037B0E, r0
     mov.b @(r0, r14), r0
     and #0xF, r0
     shll r0
@@ -734,8 +734,8 @@ xref_060379F6:
     .2byte CAR_IMPACT_TICKS
 .L_CAR_FLIP_06037B0C:
     .2byte CAR_FLIP
-.L_CAR_FLIP_KIND_06037B0E:
-    .2byte CAR_FLIP_KIND
+.L_CAR_FLIPS_06037B0E:
+    .2byte CAR_FLIPS
 .L_CAR_PLAYER_06037B10:
     .2byte CAR_PLAYER
 .L_CAR_EVENTS_06037B12:

@@ -71,7 +71,7 @@ DAT_0603533C:
     add #0x1, r2
 .L_0603535A:
     mov.l r2, @(r0, r1)
-    mov.w .L_CAR_SLIP_0603543E, r2
+    mov.w .L_CAR_REAR_SLIP_0603543E, r2
     mov #0x0, r3
     mov.l r3, @(r0, r2)
     mov.w .L_CAR_FRONT_GRIP_06035440, r1
@@ -167,7 +167,7 @@ DAT_060353EE:
     add #0x2, r3
     mov.w r4, @r3
     mov.l .L_pool_06035490, r1
-    mov.w .L_CAR_FRONT_STIFFNESS_06035460, r3
+    mov.w .L_CAR_FRONT_MASS_06035460, r3
     shll r2
     add r2, r1
     mov.l @r1+, r4
@@ -194,8 +194,8 @@ DAT_060353EE:
     mov.l .L_pool_0603549C, r1
     jmp @r1
     nop
-.L_CAR_SLIP_0603543E:
-    .2byte CAR_SLIP
+.L_CAR_REAR_SLIP_0603543E:
+    .2byte CAR_REAR_SLIP
 .L_CAR_FRONT_GRIP_06035440:
     .2byte CAR_FRONT_GRIP
 .L_CAR_REAR_GRIP_06035442:
@@ -228,8 +228,8 @@ DAT_060353EE:
     .2byte 0x016A
 .L_CAR_FRONT_GAIN_0603545E:
     .2byte CAR_FRONT_GAIN
-.L_CAR_FRONT_STIFFNESS_06035460:
-    .2byte CAR_FRONT_STIFFNESS
+.L_CAR_FRONT_MASS_06035460:
+    .2byte CAR_FRONT_MASS
 .L_wpool_06035462:
     .2byte 0x0000
     .balign 4

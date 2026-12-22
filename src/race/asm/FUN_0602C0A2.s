@@ -12,7 +12,7 @@ FUN_0602C0A2:
     add #-0x18, r15
     mov.l .L_CAMERA_CAR_0602C130, r3
     mov.l @r3, r4
-    mov.w .L_CAR_LAP_PROGRESS_0602C114, r0
+    mov.w .L_CAR_SECTOR_0602C114, r0
     mov.w @(r0, r4), r12
     mov.l .L_pool_0602C12C, r3
     mov.w @r3, r1
@@ -62,8 +62,8 @@ FUN_0602C0A2:
     nop
 .L_wpool_0602C112:
     .2byte 0x01D8
-.L_CAR_LAP_PROGRESS_0602C114:
-    .2byte CAR_LAP_PROGRESS
+.L_CAR_SECTOR_0602C114:
+    .2byte CAR_SECTOR
 .L_CAR_BLOCK_NUMBER_0602C116:
     .2byte CAR_BLOCK_NUMBER
 .L_wpool_0602C118:

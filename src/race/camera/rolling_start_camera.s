@@ -13,11 +13,11 @@ rolling_start_camera:
     mov.l @r4, r3
     mov.l @r5, r2
     mov.l @(CAR_Y, r2), r1
-    mov.l r1, @(CAM_Y, r3)
+    mov.l r1, @(CAM_AT_Y, r3)
     mov.l @r4, r3
     mov.l @r5, r2
     mov.l @(CAR_Z, r2), r1
-    mov.l r1, @(CAM_Z, r3)
+    mov.l r1, @(CAM_AT_Z, r3)
     mov #CAR_YAW, r1
     mov.l @r4, r3
     mov.l r7, @(CAM_OFFSET_X, r3)

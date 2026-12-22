@@ -30,14 +30,14 @@ FUN_0602DE5C:
     mov.l .L_CARS_0602DEDC, r4
     mov.b r14, @r2
     muls.w r1, r3
-    mov.w .L_wpool_0602DEC0, r2
+    mov.w .L_CAR_PLACE_0602DEC0, r2
     sts macl, r3
     exts.w r3, r3
     add r4, r3
     add r3, r2
     mov.b r0, @r2
     mov #0x2, r3
-    mov.w .L_wpool_0602DEC0, r2
+    mov.w .L_CAR_PLACE_0602DEC0, r2
     extu.b r14, r0
     xor #0x1, r0
     muls.w r1, r0
@@ -52,8 +52,8 @@ FUN_0602DE5C:
     mov.l @r15+, r14
 .L_wpool_0602DEBE:
     .2byte 0x01D8
-.L_wpool_0602DEC0:
-    .2byte 0x01CA
+.L_CAR_PLACE_0602DEC0:
+    .2byte CAR_PLACE
 .L_wpool_0602DEC2:
     .2byte 0xFFFF
     .balign 4

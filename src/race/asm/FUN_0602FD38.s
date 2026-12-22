@@ -165,9 +165,9 @@ xref_0602FD5A:
     tst r6, r2
     bt .L_0602FE68
     mov.l @r14, r3
-    mov.l @(CAM_Y, r3), r2
+    mov.l @(CAM_AT_Y, r3), r2
     add r12, r2
-    mov.l r2, @(CAM_Y, r3)
+    mov.l r2, @(CAM_AT_Y, r3)
 .L_0602FE68:
     mov r13, r3
     mov r13, r2
@@ -181,9 +181,9 @@ xref_0602FD5A:
     tst r7, r1
     bt .L_0602FE86
     mov.l @r14, r3
-    mov.l @(CAM_Y, r3), r2
+    mov.l @(CAM_AT_Y, r3), r2
     sub r12, r2
-    mov.l r2, @(CAM_Y, r3)
+    mov.l r2, @(CAM_AT_Y, r3)
 .L_0602FE86:
     mov r13, r1
     mov r13, r3
@@ -218,9 +218,9 @@ xref_0602FD5A:
     add r3, r1
     mov.l r1, @r2
     mov.l @r14, r2
-    mov.l @(CAM_Z, r2), r3
+    mov.l @(CAM_AT_Z, r2), r3
     add r4, r3
-    mov.l r3, @(CAM_Z, r2)
+    mov.l r3, @(CAM_AT_Z, r2)
 .L_0602FECE:
     extu.b r13, r13
     tst r13, r13

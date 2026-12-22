@@ -79,7 +79,7 @@ FUN_060332A4:
     extu.w r7, r3
     cmp/ge r9, r3
     bf .L_060332BC
-    mov.l .L_RACE_HUD_ON_060333CC, r3
+    mov.l .L_COURSE_OBJECTS_ON_060333CC, r3
     mov.b r14, @r3
     mov.l .L_RACE_LAPS_060333D0, r1
     mov.w @r1, r2

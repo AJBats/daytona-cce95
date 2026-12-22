@@ -7,7 +7,7 @@ FUN_0602C044:
     muls.w r3, r6
     mov.l .L_CARS_0602C128, r2
     sts macl, r6
-    mov.w .L_CAR_LAP_PROGRESS_0602C114, r0
+    mov.w .L_CAR_SECTOR_0602C114, r0
     exts.w r6, r6
     add r2, r6
     mov.w @(r0, r6), r5

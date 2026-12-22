@@ -191,7 +191,7 @@ rotation_atan_done:
 .L_wpool_rotation_atan_k2_3:
     .2byte 0x5556
 .L_wpool_rotation_atan_yaw:
-    .2byte CAR_YAW_ANGLE
+    .2byte CAR_FRONT_SLIP
     nop  /* align */
     .balign 4
 .L_pool_rotation_atan_table:

@@ -419,7 +419,7 @@ race_frame:
     mov.l .L_tunnel_echo_step_060282F0, r3
     jsr @r3
     mov #0x0, r4
-    mov.l .L_RACE_HUD_ON_060282F4, r2
+    mov.l .L_COURSE_OBJECTS_ON_060282F4, r2
     mov.l .L_ENGINE_SOUND_ON_060282F8, r3
     mov.b r14, @r2
     mov.b r14, @r3
@@ -466,8 +466,8 @@ race_frame:
     .4byte FUN_06030DA2
 .L_tunnel_echo_step_060282F0:
     .4byte tunnel_echo_step
-.L_RACE_HUD_ON_060282F4:
-    .4byte RACE_HUD_ON
+.L_COURSE_OBJECTS_ON_060282F4:
+    .4byte COURSE_OBJECTS_ON
 .L_ENGINE_SOUND_ON_060282F8:
     .4byte ENGINE_SOUND_ON
 .L_CAMERAS_060282FC:
@@ -667,7 +667,7 @@ race_frame:
     mov.l .L_pool_06028598, r3
     jsr @r3
     mov #0x14, r4
-    mov.l .L_RACE_HUD_ON_0602859C, r3
+    mov.l .L_COURSE_OBJECTS_ON_0602859C, r3
     mov #0x6, r2
     mov.b r2, @r11
     bra .L_06028620
@@ -699,7 +699,7 @@ race_frame:
     jsr @r2
     nop
     mov #0x6, r1
-    mov.l .L_RACE_HUD_ON_0602859C, r3
+    mov.l .L_COURSE_OBJECTS_ON_0602859C, r3
     mov.b r1, @r11
     mov.b r12, @r3
     mov.l .L_pool_06028598, r2
@@ -750,7 +750,7 @@ race_frame:
     bra .L_06028620
     mov.b r2, @r3
 .L_060284EC:
-    mov.l .L_RACE_HUD_ON_0602859C, r0
+    mov.l .L_COURSE_OBJECTS_ON_0602859C, r0
     mov.b r12, @r0
     mov.l .L_ENGINE_SOUND_ON_06028588, r3
     mov.l .L_pool_060285BC, r2
@@ -844,8 +844,8 @@ race_frame:
     .4byte FUN_06032E44
 .L_pool_06028598:
     .4byte FUN_06030C7C
-.L_RACE_HUD_ON_0602859C:
-    .4byte RACE_HUD_ON
+.L_COURSE_OBJECTS_ON_0602859C:
+    .4byte COURSE_OBJECTS_ON
 .L_pool_060285A0:
     .4byte FUN_06033110
 .L_pool_060285A4:
@@ -1100,7 +1100,7 @@ race_frame:
     mov.b @r3, r0
     tst r0, r0
     bt .L_0602875E
-    mov.l .L_RACE_HUD_ON_060287E4, r2
+    mov.l .L_COURSE_OBJECTS_ON_060287E4, r2
     mov.b @r2, r0
     tst r0, r0
     bt .L_0602875E
@@ -1179,8 +1179,8 @@ race_frame:
     .4byte FUN_0603976C
 .L_pool_060287E0:
     .4byte 0x06054921
-.L_RACE_HUD_ON_060287E4:
-    .4byte RACE_HUD_ON
+.L_COURSE_OBJECTS_ON_060287E4:
+    .4byte COURSE_OBJECTS_ON
 .L_pool_060287E8:
     .4byte FUN_0604177C
 .L_draw_view_060287EC:
@@ -1257,7 +1257,7 @@ race_frame:
     mov #0x74, r3
     mov.l .L_CAMERAS_060288DC, r1
     extu.b r13, r0
-    mov.l .L_RACE_HUD_ON_060288FC, r2
+    mov.l .L_COURSE_OBJECTS_ON_060288FC, r2
     mov.b r14, @r2
     mulu.w r3, r13
     mov.l .L_CAMERA_06028900, r2
@@ -1327,8 +1327,8 @@ race_frame:
     .4byte FUN_060351CC
 .L_pool_060288F8:
     .4byte 0x002FC236
-.L_RACE_HUD_ON_060288FC:
-    .4byte RACE_HUD_ON
+.L_COURSE_OBJECTS_ON_060288FC:
+    .4byte COURSE_OBJECTS_ON
 .L_CAMERA_06028900:
     .4byte CAMERA
 .L_CAMERA_CAR_06028904:
@@ -1545,11 +1545,11 @@ race_frame:
 .L_06028A84:
     mov.l .L_ENGINE_SOUND_ON_06028AF8, r1
     mov.b r12, @r1
-    mov.l .L_RACE_HUD_ON_06028B08, r3
+    mov.l .L_COURSE_OBJECTS_ON_06028B08, r3
     bra .L_06028B12
     mov.b r12, @r3
 .L_06028A8E:
-    mov.l .L_RACE_HUD_ON_06028B08, r1
+    mov.l .L_COURSE_OBJECTS_ON_06028B08, r1
     mov.l .L_ENGINE_SOUND_ON_06028AF8, r3
     mov.b r12, @r1
     mov.b r12, @r3
@@ -1612,8 +1612,8 @@ race_frame:
     .4byte FUN_060332A4
 .L_pool_06028B04:
     .4byte FUN_06030C9E
-.L_RACE_HUD_ON_06028B08:
-    .4byte RACE_HUD_ON
+.L_COURSE_OBJECTS_ON_06028B08:
+    .4byte COURSE_OBJECTS_ON
 .L_pool_06028B0C:
     .4byte FUN_060335B4
 .L_06028B10:
@@ -1720,7 +1720,7 @@ race_frame:
     mov.b @r3, r0
     tst r0, r0
     bt .L_06028BE2
-    mov.l .L_RACE_HUD_ON_06028C60, r1
+    mov.l .L_COURSE_OBJECTS_ON_06028C60, r1
     mov.b @r1, r0
     tst r0, r0
     bt .L_06028BE2
@@ -1794,8 +1794,8 @@ race_frame:
     .4byte FUN_0603976C
 .L_pool_06028C5C:
     .4byte 0x06054921
-.L_RACE_HUD_ON_06028C60:
-    .4byte RACE_HUD_ON
+.L_COURSE_OBJECTS_ON_06028C60:
+    .4byte COURSE_OBJECTS_ON
 .L_pool_06028C64:
     .4byte FUN_0604177C
 .L_RACE_DRAW_OFF_06028C68:

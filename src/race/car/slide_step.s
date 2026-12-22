@@ -1,6 +1,6 @@
 /* slide_step: CCE's 06035F48-0603631B
- * The core handling step: high-speed grip loss, the slide rate, the slip angle and its limits
- * (past them the car spins out), and the yaw. */
+ * The core handling step: high-speed grip loss, then the rear and front slip angles from the
+ * forces and the speed, with their limits; past them the car spins out. */
 
 /* Ultimate, high_speed_grip_loss:
  * High-speed grip loss in the core handling step (CCE 06035F48 pad variant,
@@ -210,7 +210,7 @@ DAT_06035FF4:
     bsr start_wheelspin_timer
     mov.l r5, @(r0, r1)
 .L_06036026:
-    mov.w .L_CAR_SLIP_06036080, r1
+    mov.w .L_CAR_REAR_SLIP_06036080, r1
     mov.l @(r0, r1), r4
     mov.l .L_cosine_06036090, r0
     jsr @r0
@@ -259,8 +259,8 @@ DAT_06035FF4:
     .2byte CAR_REAR_GRIP
 .L_wpool_0603607E:
     .2byte 0xFF00
-.L_CAR_SLIP_06036080:
-    .2byte CAR_SLIP
+.L_CAR_REAR_SLIP_06036080:
+    .2byte CAR_REAR_SLIP
 .L_CAR_REAR_LIMIT_06036082:
     .2byte CAR_REAR_LIMIT
 .L_CAR_REAR_GAIN_06036084:
@@ -305,7 +305,7 @@ DAT_06035FF4:
     bt .L_060360FA
     mov.w .L_CAR_WHEEL_STEER_06036116, r1
     mov.w @(r0, r1), r2
-    mov.w .L_CAR_SLIP_06036118, r3
+    mov.w .L_CAR_REAR_SLIP_06036118, r3
     mov.l @(r0, r3), r4
     xor r2, r4
     cmp/pz r4
@@ -329,7 +329,7 @@ DAT_06035FF4:
     bt .L_060360FA
     mov #0x0, r6
 .L_060360FA:
-    mov.w .L_CAR_SLIP_06036118, r3
+    mov.w .L_CAR_REAR_SLIP_06036118, r3
     mov r14, r0
     mov.l @(r0, r3), r5
     /* == Ultimate: rotation_clamp == */
@@ -348,8 +348,8 @@ DAT_06035FF4:
     .2byte CAR_WHEELSPIN_TIMER
 .L_CAR_WHEEL_STEER_06036116:
     .2byte CAR_WHEEL_STEER
-.L_CAR_SLIP_06036118:
-    .2byte CAR_SLIP
+.L_CAR_REAR_SLIP_06036118:
+    .2byte CAR_REAR_SLIP
 .L_wpool_0603611A:
     .2byte 0x0000
     .balign 4
@@ -399,7 +399,7 @@ DAT_06035FF4:
     mov r3, r5
 .L_06036160:
     mov.l r5, @(r0, r1)
-    mov.w .L_CAR_SLIP_0603617A, r2
+    mov.w .L_CAR_REAR_SLIP_0603617A, r2
     mov.l @(r0, r2), r3
     mov r3, r6
     add r3, r5
@@ -411,8 +411,8 @@ DAT_06035FF4:
     sub r6, r5
     bra .L_060361A2
     nop
-.L_CAR_SLIP_0603617A:
-    .2byte CAR_SLIP
+.L_CAR_REAR_SLIP_0603617A:
+    .2byte CAR_REAR_SLIP
 .L_0603617C:
     /* == Ultimate: car_traits == */
     bra car_traits_lag
@@ -435,7 +435,7 @@ DAT_06036180:
     mov r3, r5
 .L_06036198:
     mov.l r5, @(r0, r1)
-    mov.w .L_CAR_SLIP_060361D2, r2
+    mov.w .L_CAR_REAR_SLIP_060361D2, r2
     mov.l @(r0, r2), r3
     mov r3, r6
     add r3, r5
@@ -464,8 +464,8 @@ DAT_06036180:
     mov.l .L_pool_060361DC, r6
     bra .L_060361EC
     nop
-.L_CAR_SLIP_060361D2:
-    .2byte CAR_SLIP
+.L_CAR_REAR_SLIP_060361D2:
+    .2byte CAR_REAR_SLIP
 .L_CAR_FRONT_LIMIT_060361D4:
     .2byte CAR_FRONT_LIMIT
 .L_CAR_FRONT_GRIP_060361D6:
@@ -535,7 +535,7 @@ DAT_06036180:
     add r3, r7  /* k = 0x200 + slope x r1 */
     mov r14, r0
     mov #CAR_WHEEL_STEER, r1  /* 0x14 */
-    mov #CAR_SLIP, r2  /* 0x68 */
+    mov #CAR_REAR_SLIP, r2  /* 0x68 */
     mov.w @(r0, r1), r3
     mov.l @(r0, r2), r4
     mov r4, r13
@@ -599,12 +599,12 @@ DAT_06036180:
     mov r0, r6
     mov r14, r0
     sub r5, r6
-    mov.w .L_CAR_YAW_ANGLE_060362CA, r1
+    mov.w .L_CAR_FRONT_SLIP_060362CA, r1
     mov.l r6, @(r0, r1)
     mov.l @(CAR_KMH, r0), r3
     mov.w .L_wpool_060362CC, r4
     cmp/ge r3, r4
-    mov.w .L_CAR_SLIP_060362CE, r7
+    mov.w .L_CAR_REAR_SLIP_060362CE, r7
     bt .L_060362F8
     mov.l @(r0, r7), r6
     mov.l .L_pool_060362D4, r5
@@ -620,12 +620,12 @@ DAT_06036180:
     or r3, r2
     bra .L_060362F8
     mov.l r2, @(CAR_EVENTS, r0)
-.L_CAR_YAW_ANGLE_060362CA:
-    .2byte CAR_YAW_ANGLE
+.L_CAR_FRONT_SLIP_060362CA:
+    .2byte CAR_FRONT_SLIP
 .L_wpool_060362CC:
     .2byte 0x0041
-.L_CAR_SLIP_060362CE:
-    .2byte CAR_SLIP
+.L_CAR_REAR_SLIP_060362CE:
+    .2byte CAR_REAR_SLIP
     .balign 4
 .L_rotation_atan_yaw_div_060362D0:
     /* == Ultimate: rotation_atan == */

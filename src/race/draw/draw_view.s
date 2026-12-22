@@ -88,9 +88,9 @@ draw_view:
     mov.l .L_pool_06029C3C, r1
     jsr @r1
     neg r0, r0
-    mov.l @(CAM_X, r8), r5
-    mov.l @(CAM_Y, r8), r6
-    mov.l @(CAM_Z, r8), r7
+    mov.l @(CAM_AT_X, r8), r5
+    mov.l @(CAM_AT_Y, r8), r6
+    mov.l @(CAM_AT_Z, r8), r7
     neg r5, r5
     neg r6, r6
     neg r7, r7

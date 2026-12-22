@@ -5,12 +5,12 @@
     .set PADS, 0x060072C4  /* 12 bytes a pad: held, pressed */
     .set IS_ATTRACT, 0x0601335C
     .set SOUND_ON, 0x06013366  /* 0: engine_sound_step does nothing; so in the attract, in a replay and after the goal */
-    .set PAUSED, 0x06051608  /* 1 while the race is paused */
+    .set PAUSED, 0x06051608  /* not 0 while the race is paused: the pause menu's step, 1 to 6 */
     .set RESTART_ASKED, 0x06051609  /* 1: race_frame restarts the race */
     .set PAUSED_BY, 0x06051613  /* the player who paused */
     .set RACE_RESULT, 0x06051615  /* race_frame returns it; 0 goes on */
     .set START_PAUSES, 0x06051616  /* 1 while START pauses */
-    .set RACE_HUD_ON, 0x06051617  /* guess */
+    .set COURSE_OBJECTS_ON, 0x06051617  /* 1: race_frame runs FUN_0604177C, which moves the things along the course */
     .set ENGINE_SOUND_ON, 0x06051618  /* 1: race_frame runs engine_sound_step */
     .set RACE_DRAW_OFF, 0x06051619  /* 1: the race isn't drawn (the attract's still title) */
     .set ATTRACT_RESULT, 0x0605161A  /* how the attract demo ended */
@@ -18,10 +18,10 @@
     .set PLAYER_RECORDS, 0x06051BA8  /* lap records, 0x84 bytes a player */
     .set PLAYER_RECORD_2, 0x06051C2C
     .set PLAYER_RECORD, 0x06051CB0  /* pointer to the current player's */
-    .set RACE_LAPS, 0x06051CB4  /* laps in the race */
+    .set RACE_LAPS, 0x06051CB4  /* laps in the race; 0xFFFF when it has no end */
     .set RACE_CLOCK, 0x06051CB8  /* time left, seconds */
     .set RACE_PLACE, 0x06051F54  /* the player's place, from 1 */
-    .set FADE_STATE, 0x06051F55  /* 1 while a fade runs */
+    .set FADE_STATE, 0x06051F55  /* 0 none, 1 a fade runs, 2 set at once */
     .set FADE_OFFSETS, 0x06051F58  /* the colour offsets now */
     .set CAMERAS, 0x06051FAC  /* a camera per player, 0x74 bytes */
     .set CAMERA_2, 0x06052020
@@ -37,14 +37,14 @@
     .set CARS, 0x0605224C  /* the players' cars, 0x1D8 bytes each */
     .set CAR_2, 0x06052424
     .set MIRRORED, 0x060527D8  /* a byte per player: the course is mirrored */
-    .set LAST_POSITIONS, 0x060527DC  /* each car's position last tick, 20 bytes a player */
+    .set LAST_POSITIONS, 0x060527DC  /* each car's last position with a course under it, 20 bytes a player */
     .set CONTACT_CAR, 0x06052834  /* what a contact does to the other car */
     .set GROUND_FRONT_A, 0x06052888  /* ground under a wheel, 20 bytes a player */
     .set GROUND_REAR_A, 0x060528B0
     .set GROUND_FRONT_B, 0x060528D8
     .set GROUND_REAR_B, 0x06052900
     .set AI_CAR_COUNT, 0x060529AC
-    .set TWO_CARS, 0x060540B4  /* 1: a second player's car runs too */
+    .set TWO_CARS, 0x060540B4  /* 1: in one-player, a second car runs and is drawn. FUN_06038BC4 moves it from a recording: the ghost */
     .set PLAYER_CONFIG, 0x060540B5  /* 6 bytes a player: key type, car, handling, gearbox, mirrored, controller id */
     .set PAD_COPIES, 0x060540F4  /* 12 bytes a player: the pad the race reads */
     .set COURSE, 0x06054920  /* 0 Three Seven, 1 Dinosaur Canyon, 2 Seaside Galaxy, 3 and 4 CCE's */
@@ -72,7 +72,7 @@
     .set CAR_KMH, 0x34  /* l */
     .set CAR_TRAVEL, 0x38  /* l: direction of travel */
     .set CAR_HEADING, 0x3C  /* l: direction the body points */
-    .set CAR_TRAVEL_STEP, 0x40  /* l: what the tick turned CAR_TRAVEL by */
+    .set CAR_TRAVEL_OFFSET, 0x40  /* l: CAR_TRAVEL less CAR_HEADING, as turn_car sets it: the slide */
     .set CAR_HEADING_STEP, 0x44  /* l: what the tick turned CAR_HEADING by */
     .set CAR_ROAD_DIR, 0x48  /* l: direction of the road under the car */
     .set CAR_SURFACE_1, 0x4C  /* l: surface flags under each wheel; 1 and 2 front, 3 and 4 rear */
@@ -81,10 +81,10 @@
     .set CAR_SURFACE_4, 0x58  /* l */
     .set CAR_MODE, 0x5C  /* l: which tick runs (car_tick); 0 setup, 9 the starting grid */
     .set CAR_STRAIGHT_TICKS, 0x60  /* l: ticks spent along the road */
-    .set CAR_YAW_ANGLE, 0x64  /* l: guess. what the front wheels add to the turn; DUSA +0x58 */
-    .set CAR_SLIP, 0x68  /* l: slip angle */
-    .set CAR_FRONT_GRIP, 0x6C  /* l: share of the limit in use, 1.0 at most */
-    .set CAR_REAR_GRIP, 0x70  /* l */
+    .set CAR_FRONT_SLIP, 0x64  /* l: slip angle at the front wheels; DUSA +0x58 */
+    .set CAR_REAR_SLIP, 0x68  /* l: slip angle at the rear wheels */
+    .set CAR_FRONT_GRIP, 0x6C  /* l: how much of the force asked of the front tyres they give: 1.0 within CAR_FRONT_LIMIT, limit over force past it */
+    .set CAR_REAR_GRIP, 0x70  /* l: the same at the rear, less the wheelspin */
     .set CAR_TORQUE_CURVE, 0x74  /* l: pointer, by rpm / 128 */
     .set CAR_STEER_RAW, 0x78  /* l */
     .set CAR_STEER, 0x7C  /* l: -127..127 */
@@ -118,13 +118,13 @@
     .set CAR_ACCEL, 0xF0  /* l: added to CAR_SPEED each tick */
     .set CAR_FRONT_LIMIT, 0xF4  /* l: grip limit */
     .set CAR_REAR_LIMIT, 0xF8  /* l */
-    .set CAR_REAR_SIDE_FORCE, 0xFC  /* l: guess. lateral force and roll together, at the rear axle */
+    .set CAR_REAR_SIDE_FORCE, 0xFC  /* l: lateral force and roll together, at the rear axle; nothing reads it */
     .set CAR_WHEELSPIN, 0x100  /* l: taken off the rear grip; below 0 none */
-    .set CAR_SLIDE_RATE, 0x104  /* l: the slip angle's change per tick */
+    .set CAR_SLIDE_RATE, 0x104  /* l: what the tick changed CAR_REAR_SLIP by */
     .set CAR_MOVE_X, 0x108  /* l: what the tick moved it by */
     .set CAR_MOVE_Z, 0x10C  /* l */
     .set CAR_IMPACT_DIR, 0x110  /* l: direction of travel after an impact */
-    .set CAR_IMPACT_TURN, 0x114  /* l: guess. share of it turns the body each tick */
+    .set CAR_IMPACT_TURN, 0x114  /* l: how much the impact turns the body, 1/22 of it a tick */
     .set CAR_LEFT_PRESSED, 0x118  /* l */
     .set CAR_RIGHT_PRESSED, 0x11C  /* l */
     .set CAR_SCRAPE_SIDES, 0x124  /* l: which sides have scraped, bits 0x40 front 0x80 0x100 rear 0x200 */
@@ -132,26 +132,26 @@
     .set CAR_CAMERA_YAW, 0x134  /* l */
     .set CAR_SPIN_MARGIN, 0x144  /* l: the gear's threshold over drive / grip; below 1 the wheels spin */
     .set CAR_SNAP_LIMIT, 0x148  /* l: per car: the high-speed grip loss's threshold */
-    .set CAR_FRONT_STIFFNESS, 0x14C  /* l: per car: lateral force per slip */
-    .set CAR_REAR_STIFFNESS, 0x150  /* l */
+    .set CAR_FRONT_MASS, 0x14C  /* l: guess. per car: turn_car asks for lateral force = this x speed x change of direction */
+    .set CAR_REAR_MASS, 0x150  /* l: guess */
     .set CAR_COURSE_BLOCK, 0x154  /* l: pointer to the course record the car is on */
     .set CAR_MOVE_SCALE, 0x158  /* l: 1.0, more for the car behind in two-player */
     .set CAR_KEYS, 0x15C  /* l: pointer to the player's key config */
     .set CAR_CORNERS, 0x160  /* l: pointer to 8 pointers: each corner's contact record, then its other one (docs/two_player.md calls this the key config; the code uses 0x15C for that) */
-    .set CAR_TYPE, 0x168  /* w: 0 Hornet to 10 */
+    .set CAR_TYPE, 0x168  /* w: 0 Hornet; the tables have 14 */
     .set CAR_CONTROLLER, 0x16A  /* w: 0 pad, 1 wheel, 2 analog pad */
-    .set CAR_FRONT_GAIN, 0x16C  /* w: per car: how the grip turns the car */
+    .set CAR_FRONT_GAIN, 0x16C  /* w: per car: the front slip is the angle of grip x limit x this over speed squared */
     .set CAR_REAR_GAIN, 0x16E  /* w */
     .set CAR_IMPACT_TICKS, 0x170  /* w: ticks of wall impact left */
     .set CAR_IMPACT_TICKS_WAS, 0x172  /* w: the last tick's */
     .set CAR_MANUAL, 0x174  /* w: 0 automatic */
     .set CAR_WHEELSPIN_TIMER, 0x176  /* w */
-    .set CAR_BRAKE_LOCK_TIMER, 0x178  /* w: guess. started when braking takes most of the rear grip */
+    .set CAR_BRAKE_LOCK_TIMER, 0x178  /* w: started when braking takes most of the rear grip */
     .set CAR_GEAR, 0x17A  /* w: 0 to 3 */
     .set CAR_GEAR_WANTED, 0x17C  /* w */
-    .set CAR_SLIP_CAP_TICKS, 0x17E  /* w: started when slide_step holds CAR_SLIP at its limit; counts down */
+    .set CAR_SLIP_CAP_TICKS, 0x17E  /* w: started when slide_step holds CAR_REAR_SLIP at its limit; counts down */
     .set CAR_TOW_TIMER, 0x180  /* w: slipstream */
-    .set CAR_GRIP_TIMER_1, 0x182  /* w: guess. grip_events: caps the drive */
+    .set CAR_GRIP_TIMER_1, 0x182  /* w: grip_events: caps the drive */
     .set CAR_GRIP_TIMER_2, 0x184  /* w: grip_events: ends the snap */
     .set CAR_GRIP_TIMER_3, 0x186  /* w: grip_events: scales the rear limit by 1.067 */
     .set CAR_GRIP_TIMER_4, 0x188  /* w: grip_events: holds the rear limit at its most */
@@ -161,24 +161,25 @@
     .set CAR_SCRAPE_TICKS, 0x190  /* w: touching a wall or a car */
     .set CAR_BLOCK_NUMBER, 0x192  /* w: from CAR_COURSE_BLOCK */
     .set CAR_BLOCK_DIR, 0x194  /* w: the block's direction, 65536 to the turn */
-    .set CAR_LAP_PROGRESS, 0x1A4  /* w: how far round the lap, in blocks */
-    .set CAR_MODE_TICKS, 0x1A8  /* w: guess. zeroed when modes 5 and 7 start */
+    .set CAR_SECTOR, 0x1A4  /* w: which sector of the lap it is in, from 0 (coarser than CAR_BLOCK_NUMBER) */
+    .set CAR_MODE_STEP, 0x1A8  /* w: step of a mode that goes through some, 0 to 6 in FUN_0603A1A4 */
     .set CAR_SPIN_THRESHOLDS, 0x1B2  /* w: four words, by gear */
     .set CAR_LAPS, 0x1BA  /* w: laps done */
     .set CAR_SOUND_TIMER, 0x1BC  /* w: ticks before the event loop may sound again */
-    .set CAR_MOVED_BY_WALL, 0x1C0  /* b: guess. set when the wall contact moved the car, so its corners are looked up again */
-    .set CAR_FLIP_KIND, 0x1C2  /* b: guess. low 4 bits pick the flip speed thresholds */
+    .set CAR_MOVED_BY_WALL, 0x1C0  /* b: set when the wall contact moved the car, so its corners are looked up again */
+    .set CAR_FLIPS, 0x1C2  /* b: flips so far, 15 at most; the more, the slower an impact that flips it. FUN_0603A650 clears it */
     .set CAR_WALL_KIND, 0x1C5  /* b: which speed factor a wall impact has */
     .set CAR_GRASS_KIND, 0x1C6  /* b: which off-road drag */
     .set CAR_ACCEL_KIND, 0x1C7  /* b: which factor makes CAR_ACCEL of the force; conformance.md calls it scrub */
     .set CAR_NO_LOW_SPIN, 0x1C8  /* b: set: no wheelspin starts below 4th */
     .set CAR_HANDLING, 0x1C9  /* b: HANDLING: 0 SLOW, 1 NORMAL, 2 QUICK */
+    .set CAR_PLACE, 0x1CA  /* b: as RACE_PLACE */
     .set CAR_SLIDE_KIND, 0x1CB  /* b: 2 DUSA's; 1 slow grip limits; 0 also a lagged slide */
 
 /* A player's camera: 0x74 bytes, the first at CAMERAS */
-    .set CAM_X, 0x0  /* l */
-    .set CAM_Y, 0x4  /* l */
-    .set CAM_Z, 0x8  /* l */
+    .set CAM_AT_X, 0x0  /* l */
+    .set CAM_AT_Y, 0x4  /* l */
+    .set CAM_AT_Z, 0x8  /* l */
     .set CAM_PITCH, 0xC  /* w */
     .set CAM_YAW, 0xE  /* w */
     .set CAM_ROLL, 0x10  /* w */
@@ -196,8 +197,8 @@
     .set CAM_VIEW_KEYS, 0x4A  /* w */
 
 /* A player's key config, 40 bytes: where its pad's input is, then the bit of each action */
-    .set KEYS_PAD_PTR, 0x0
-    .set KEYS_PAD_PTR_2, 0x4
+    .set KEYS_PRESSED_PTR, 0x0
+    .set KEYS_HELD_PTR, 0x4
     .set KEYS_STICK_PTR, 0x8
     .set KEYS_GAS_TRIGGER_PTR, 0xC
     .set KEYS_BRAKE_TRIGGER_PTR, 0x10

@@ -1,5 +1,5 @@
 /* start_lights_place: CCE's 06030DEE-06030E31
- * Places the start lights for a player. */
+ * Places the start lights for a player. The name is a guess. */
     .global start_lights_place
 start_lights_place:
     /* == Ultimate: start_signal == */

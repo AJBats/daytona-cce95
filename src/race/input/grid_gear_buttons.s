@@ -2,7 +2,7 @@
  * gear_buttons for the starting grid. */
     .global grid_gear_buttons
 grid_gear_buttons:
-    mov.l .L_KEYS_PAD_PTR_06037520, r2
+    mov.l .L_KEYS_PRESSED_PTR_06037520, r2
     add r13, r2
     mov.l @r2, r1
     mov.w @r1, r1
@@ -29,8 +29,8 @@ grid_gear_buttons:
     .balign 4
 .L_grid_input_analog_pad_0603751C:
     .4byte grid_input_analog_pad
-.L_KEYS_PAD_PTR_06037520:
-    .4byte KEYS_PAD_PTR
+.L_KEYS_PRESSED_PTR_06037520:
+    .4byte KEYS_PRESSED_PTR
 .L_KEYS_SHIFT_DOWN_06037524:
     .4byte KEYS_SHIFT_DOWN
 .L_06037528:

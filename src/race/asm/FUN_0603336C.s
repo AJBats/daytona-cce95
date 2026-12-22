@@ -55,8 +55,8 @@ FUN_0603336C:
     .4byte 0x002FC008
 .L_pool_060333C8:
     .4byte 0x002FC080
-.L_RACE_HUD_ON_060333CC:
-    .4byte RACE_HUD_ON
+.L_COURSE_OBJECTS_ON_060333CC:
+    .4byte COURSE_OBJECTS_ON
 .L_RACE_LAPS_060333D0:
     .4byte RACE_LAPS
 .L_pool_060333D4:
@@ -117,7 +117,7 @@ FUN_0603336C:
     mov r5, r4
 .L_0603343E:
     mov #0x0, r2
-    mov.l .L_RACE_HUD_ON_06033594, r3
+    mov.l .L_COURSE_OBJECTS_ON_06033594, r3
     mov r13, r0
     mov.b r2, @r3
     lds.l @r15+, pr
