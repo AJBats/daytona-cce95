@@ -1,5 +1,6 @@
-"""Keeps everything Daytona under 50 GB on this PC: this repo, its worktrees, and the other Daytona
-folders beside them (Alan's rule, 2026-12-22). It only counts; it never deletes.
+"""Keeps everything Daytona under 50 GB on this PC: the folder that holds this repo, its worktrees and
+saturn-daytona-cce-re, C:\\Users\\albat\\Projects\\daytona (Alan's rule, 2026-12-22). It only counts; it
+never deletes.
 
     disk_cap.py               what each folder really uses, and the largest folders under build/
     disk_cap.py --check       before something that writes a lot (make disc and hw.py record run it):
@@ -13,7 +14,6 @@ and shows about double. A count is kept CACHE_S seconds in the main folder's bui
 --check, from any worktree; nothing is refused on a kept count, it is counted again first.
 """
 import argparse
-import glob
 import json
 import os
 import subprocess
@@ -47,14 +47,11 @@ def worktrees():
 
 
 def roots(trees):
-    """The folders and files to count: the checkouts and what is named for Daytona beside the main one."""
-    beside = os.path.dirname(trees[0])
-    found = list(trees)
-    for name in os.listdir(beside):
-        if 'daytona' in name.lower() or name.lower().startswith('ultimate-'):
-            found.append(os.path.join(beside, name))
-    unique = list({norm(p): p for p in found if os.path.exists(p)}.values())
-    return [p for p in unique if not any(inside(p, q) for q in unique)]
+    """The folders to count: the one the checkouts sit in, and any worktree put outside it."""
+    home = os.path.dirname(trees[0])
+    if os.path.basename(home).lower() != 'daytona':
+        sys.exit(f'disk_cap: {trees[0]} should sit in a folder called daytona, with all the rest of Daytona')
+    return [home] + [t for t in trees if not inside(t, home) and os.path.isdir(t)]
 
 
 def files_under(top):
@@ -82,42 +79,34 @@ def files_under(top):
 
 
 def count(trees):
-    """{'total': bytes, 'trees': {folder: bytes}, 'build': {folder under a build/: bytes}}"""
+    """{'total': bytes, 'trees': {folder or loose file: bytes}, 'build': {folder under a build/: bytes}}"""
+    tops = roots(trees)
+    owners = [e.path for e in os.scandir(tops[0])] + tops[1:]
+    # the main folder first, so a shared track counts there and not in the worktree that links it
+    owners.sort(key=lambda o: norm(o) != norm(trees[0]))
     parts = []
-    for r in roots(trees):
-        # the main checkout holds nearly all of it: its folders are walked side by side
-        if norm(r) == norm(trees[0]):
-            for e in os.scandir(r):
-                if e.is_dir() and e.name == 'build':
-                    parts += [p.path for p in os.scandir(e.path)]
-                else:
-                    parts.append(e.path)
-        else:
-            parts.append(r)
-    parts = [p for p in parts if not getattr(os.lstat(p), 'st_file_attributes', 0) & REPARSE]
+    for o in owners:
+        for e in os.scandir(o) if os.path.isdir(o) else ():
+            # build/ holds nearly all of it: its folders are walked side by side
+            parts += [(o, p.path) for p in os.scandir(e.path)] if e.is_dir() and e.name == 'build' else [(o, e.path)]
+        if os.path.isfile(o):
+            parts.append((o, o))
+    parts = [p for p in parts if not getattr(os.lstat(p[1]), 'st_file_attributes', 0) & REPARSE]
     with ThreadPoolExecutor(8) as pool:
-        walked = list(pool.map(files_under, parts))
-    owners = sorted(roots(trees) + [t for t in trees[1:] if inside(t, trees[0])], key=len, reverse=True)
-    owner_keys = [(norm(o), o) for o in owners]
-    seen, total, by_tree, by_build = set(), 0, {}, {}
-    # the main folder's own files first, so a shared track counts there and not in the worktree that links it
-    def order(pair):
-        return not inside(pair[0], trees[0]), any(inside(t, pair[0]) for t in trees[1:])
-    for part, files in sorted(zip(parts, walked), key=order):
+        walked = list(pool.map(lambda p: files_under(p[1]), parts))
+    seen, by_tree, by_build = set(), {}, {}
+    for (owner, _), files in zip(parts, walked):
         for path, size, identity in files:
             if identity:
                 if identity in seen:
                     continue
                 seen.add(identity)
-            total += size
-            key = os.path.normcase(path)
-            owner = next(o for k, o in owner_keys if key == k or key.startswith(k + os.sep))
             by_tree[owner] = by_tree.get(owner, 0) + size
             rel = os.path.relpath(path, owner).split(os.sep)
             if rel[0] == 'build' and len(rel) > 2:
                 folder = os.path.join(owner, 'build', rel[1])
                 by_build[folder] = by_build.get(folder, 0) + size
-    return {'total': total, 'trees': by_tree, 'build': by_build}
+    return {'total': sum(by_tree.values()), 'trees': by_tree, 'build': by_build}
 
 
 def kept(cache):
@@ -157,7 +146,7 @@ def check(trees, cache):
         state = fresh(trees, cache)
     used = state['total'] / GB
     for tree in trees[1:]:
-        own = state['trees'].get(tree, 0) / GB
+        own = next((v for k, v in state['trees'].items() if norm(k) == norm(tree)), 0) / GB
         if own > WORKTREE_GB:
             print(f'disk_cap: the worktree {tree} uses {own:.2f} GB of its own, over its {WORKTREE_GB} GB.')
     if used >= STOP_GB:
