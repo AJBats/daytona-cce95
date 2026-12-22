@@ -1,8 +1,7 @@
-/* unused_0603CD32: CCE's 0603CD32-0603CDD7
- * A CCE function nothing runs; its space holds the attract's hold on the computer's cars. */
-    .global unused_0603CD32
-unused_0603CD32:
-    mov.l r14, @-r15
+/* hold_ai_cars: ours, not in CCE
+ * Runs a computer's car's routine, and in the attract puts the car back where it was placed. */
+
+    .balign 4
     /* == Ultimate: attract == */
     .balign 4
 .L_pool_attract_ai_hold:
@@ -65,26 +64,4 @@ attract_ai_run:
     .4byte ai_car_close_step
     .4byte ai_car_near_step
     .4byte ai_car_near_step
-    /* == Ultimate: attract == */
-attract_slave_draw:
-    mov.l .L_pool_attract_ccr_at, r1
-    mov #17, r0  /* cache on, purge */
-    mov.b r0, @r1
-    mov.l .L_pool_attract_draw_at, r0
-    jmp @r0
-    nop
     .balign 4
-.L_pool_attract_ccr_at:
-    .4byte 0xFFFFFE92
-.L_pool_attract_draw_at:
-    .4byte car_job_slave_cars
-.L_AI_CAR_COUNT_0603CDC4:
-    .4byte AI_CAR_COUNT
-.L_unused_ai_car_near_step_call_0603CDC8:
-    .4byte unused_ai_car_near_step_call
-.L_unused_ai_car_close_step_call_0603CDCC:
-    .4byte unused_ai_car_close_step_call
-.L_ai_car_middle_step_call_0603CDD0:
-    .4byte ai_car_middle_step_call
-.L_unused_ai_car_far_step_call_0603CDD4:
-    .4byte unused_ai_car_far_step_call
