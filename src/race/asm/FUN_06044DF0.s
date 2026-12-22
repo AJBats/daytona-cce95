@@ -1,0 +1,5 @@
+/* FUN_06044DF0: CCE's 06044DF0-06044DF3 */
+    .global FUN_06044DF0
+FUN_06044DF0:
+    rts
+    add #-0x30, r4

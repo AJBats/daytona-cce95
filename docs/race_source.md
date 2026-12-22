@@ -5,10 +5,12 @@ changes written into it. `make disc` builds it (`make race` builds it alone, to 
 puts it on the disc; nothing of CCE's RACE.BIN is used. The other programs are still CCE's files with
 patches/*.patch applied.
 
-- `src/race/race.c` lists the files in the order they go into the program. A file holds a function or
+- `src/race/race.s` lists the files in the order they go into the program. A file holds a function or
   a block of data, named for the address it had in CCE.
-- Everything is SH-2 assembly in a C-like wrapper (tools/build_race.py says what it turns it into).
-  Addresses inside the program are labels, so code can grow, shrink and move.
+- Everything is plain SH-2 assembly for the GNU assembler. race.s includes the other files, so they
+  assemble as one and share their labels. Addresses inside the program are labels, so code can grow,
+  shrink and move.
+- A table of 16-bit jump offsets counts from the `.L_base_` label after the jump that uses it.
 - `== Ultimate: <change> ==` marks where one of our changes starts; code after it up to the function's
   end can be CCE's again. The change's notes are at the top of the first file it is in, and its labels
   start with its name (`reflection_reflect_tick`).

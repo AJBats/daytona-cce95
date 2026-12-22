@@ -78,10 +78,10 @@ def main():
     a = ap.parse_args()
     out = os.path.join(ROOT, 'build', 'moves')
     os.makedirs(out, exist_ok=True)
-    master = os.path.join(ROOT, 'src', 'race', 'race.c')
+    master = os.path.join(ROOT, 'src', 'race', 'race.s')
     text = open(master, encoding='utf-8').read().split('\n')
     old = build(master, os.path.join(out, 'unmoved.bin'), a.tools)
-    names = [m[1] for l in text if (m := re.match(r'#include "src/race/asm/(\w+)\.c"', l))]
+    names = [m[1] for l in text if (m := re.match(r'\s*\.include "src/race/asm/(\w+)\.s"', l))]
     old_at = symbols(os.path.join(out, 'unmoved.elf'), a.tools)
     starts = [old_at[n] for n in names]
 
@@ -96,26 +96,26 @@ def main():
     for phase in a.phases or range(8):
         lines, k, grown = [], 0, 0
         for l in text:
-            m = re.match(r'#include "src/race/asm/(\w+)\.c"', l)
+            m = re.match(r'\s*\.include "src/race/asm/(\w+)\.s"', l)
             if m:
                 k += 1
                 at = old_at[m[1]]
                 if (at >= PINNED and k % 8 == phase or a.fit and at == PINNED) and not TIGHT[0] < at <= TIGHT[1]:
-                    lines += [f'int moved_{k}(void) asm {{', '    .space 4', '}']
+                    lines += [f'moved_{k}:', '    .space 4']
                     grown += 4
                 if at in dropped:
                     # what follows keeps its place in the 4-byte word
                     size = ends[at] - at
                     grown -= size & ~3
-                    lines += [f'int {m[1]}(void) asm {{'] + ['    .space 2'] * (size % 4 // 2) + ['}']
+                    lines += [f'    .global {m[1]}', f'{m[1]}:'] + ['    .space 2'] * (size % 4 // 2)
                     continue
             lines.append(l)
         if a.fit:
             assert grown <= 0, f'{grown} bytes too long'
-            lines += ['int moved_end(void) asm {', f'    .space {-grown}', '}']
+            lines += ['moved_end:', f'    .space {-grown}']
         stem = f'{"fit" if a.fit else "moved"}{phase}'
-        moved = os.path.join(out, stem + '.c')
-        open(moved, 'w', encoding='utf-8').write('\n'.join(lines))
+        moved = os.path.join(out, stem + '.s')
+        open(moved, 'w', encoding='utf-8').write('\n'.join(lines) + '\n')
         new = build(moved, os.path.join(out, f'{stem}.bin'), a.tools)
         sym = symbols(os.path.join(out, f'{stem}.elf'), a.tools)
         now = [sym[n] for n in names]

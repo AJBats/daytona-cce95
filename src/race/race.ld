@@ -1,4 +1,4 @@
-/* The race program: one object at the address the main program loads it. */
+/* The race program: at the address the main program loads it. */
 OUTPUT_FORMAT("elf32-sh")
 OUTPUT_ARCH(sh)
 
@@ -10,7 +10,7 @@ SECTIONS
         *(.text*)
     }
 
-    /* C string literals / const data; empty for non-MOD, so free stays identical. */
+    /* Constants of C code, when there is some. */
     .rodata : {
         *(.rodata*)
     }
