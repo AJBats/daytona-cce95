@@ -9,7 +9,7 @@ FUN_0602C7C4:
     mov.b @r0, r0
     cmp/eq #0x2, r0
     bf .L_0602C84A
-    mov.l .L_pool_0602C9C0, r3
+    mov.l .L_PLAYER_RECORD_0602C9C0, r3
     mov.l @r3, r2
     mov.b @(3, r2), r0
     tst r0, r0
@@ -35,7 +35,7 @@ FUN_0602C7C4:
     mov.l .L_pool_0602C9D8, r1
     jsr @r1
     mov.b r14, @r5
-    mov.l .L_pool_0602C99C, r3
+    mov.l .L_TWO_PLAYER_0602C99C, r3
     mov r0, r4
     add #0x10, r4
     mov.b r14, @r4
@@ -60,7 +60,7 @@ FUN_0602C7C4:
     mov.b @r3, r2
     mov.l .L_pool_0602C9D0, r3
     mul.l r1, r2
-    mov.l .L_pool_0602C9E0, r1
+    mov.l .L_CURRENT_PLAYER_0602C9E0, r1
     sts macl, r2
     mov.l r2, @r0
     mov.b r14, @r3

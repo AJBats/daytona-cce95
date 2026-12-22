@@ -24,7 +24,7 @@ FUN_060446F4:
     mov r0, r13
     mov.l .L_pool_0604476C, r12
     mov.l @r12, r12
-    mov.l .L_pool_06044770, r11
+    mov.l .L_AI_CAR_COUNT_06044770, r11
     mov.b @r11, r11
     tst r11, r11
     bt .L_06044736
@@ -40,12 +40,12 @@ FUN_060446F4:
     mov.b @r0, r0
     cmp/eq #0x1, r0
     bt/s .L_0604474E
-    mov #0x12, r0
+    mov #CAR_PLAYER, r0
     mov.b @(r0, r14), r0
-    mov.l .L_pool_06044778, r4
+    mov.l .L_CARS_06044778, r4
     tst r0, r0
     bf .L_0604474A
-    mov.l .L_pool_0604477C, r4
+    mov.l .L_CAR_2_0604477C, r4
 .L_0604474A:
     bsr FUN_06044788
     nop
@@ -71,14 +71,14 @@ FUN_060446F4:
     .4byte 0x06054910
 .L_pool_0604476C:
     .4byte 0x060529A8
-.L_pool_06044770:
-    .4byte 0x060529AC
+.L_AI_CAR_COUNT_06044770:
+    .4byte AI_CAR_COUNT
 .L_pool_06044774:
     .4byte 0x06054922
-.L_pool_06044778:
-    .4byte 0x0605224C
-.L_pool_0604477C:
-    .4byte 0x06052424
+.L_CARS_06044778:
+    .4byte CARS
+.L_CAR_2_0604477C:
+    .4byte CAR_2
 .L_pool_06044780:
     .4byte 0x0117003B
 .L_pool_06044784:

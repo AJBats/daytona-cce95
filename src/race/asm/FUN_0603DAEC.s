@@ -1,7 +1,7 @@
 /* FUN_0603DAEC: CCE's 0603DAEC-0603DB11 */
     .global FUN_0603DAEC
 FUN_0603DAEC:
-    mov.l .L_pool_0603DC54, r2
+    mov.l .L_COURSE_0603DC54, r2
     mov.b @r2, r0
     mov.l .L_pool_0603DC5C, r1
     mov r0, r3

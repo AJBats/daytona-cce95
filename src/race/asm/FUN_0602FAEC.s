@@ -91,8 +91,8 @@ xref_0602FB2E:
     .balign 4
 .L_pool_0602FB80:
     .4byte 0x25F80110
-.L_pool_0602FB84:
-    .4byte 0x06051F55
+.L_FADE_STATE_0602FB84:
+    .4byte FADE_STATE
 .L_pool_0602FB88:
     .4byte 0x06051F64
 .L_pool_0602FB8C:

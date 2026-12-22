@@ -88,8 +88,8 @@ FUN_06040480:
     .4byte 0x060565C8
 .L_pool_06040520:
     .4byte 0x06054922
-.L_pool_06040524:
-    .4byte 0x060540B4
+.L_TWO_CARS_06040524:
+    .4byte TWO_CARS
 .L_pool_06040528:
     .4byte 0x060565CA
 .L_pool_0604052C:

@@ -8,10 +8,10 @@ FUN_060335E4:
     mov.l .L_pool_060336A8, r5
     mov.l r11, @-r15
     mov.l r10, @-r15
-    mov.l .L_pool_060336A0, r7
+    mov.l .L_COURSE_060336A0, r7
     mov.l .L_pool_060336A4, r2
     mov.b @r7, r12
-    mov.l .L_pool_060336AC, r10
+    mov.l .L_RACE_LAPS_060336AC, r10
     extu.b r12, r12
     mov.l .L_pool_060336B0, r11
     mov r12, r3

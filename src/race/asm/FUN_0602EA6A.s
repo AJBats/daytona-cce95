@@ -21,10 +21,10 @@ FUN_0602EA6A:
 .L_wpool_0602EA8A:
     .2byte 0x0088
     .balign 4
-.L_pool_0602EA8C:
-    .4byte 0x06052094
-.L_pool_0602EA90:
-    .4byte 0x06052098
+.L_CAMERA_0602EA8C:
+    .4byte CAMERA
+.L_CAMERA_CAR_0602EA90:
+    .4byte CAMERA_CAR
 .L_pool_0602EA94:
     .4byte 0x25E3FAB0
 .L_pool_0602EA98:
@@ -39,8 +39,8 @@ FUN_0602EA6A:
     .4byte 0x00AD0000
 .L_pool_0602EAAC:
     .4byte 0x00010000
-.L_pool_0602EAB0:
-    .4byte 0x0605161C
+.L_CURRENT_PLAYER_0602EAB0:
+    .4byte CURRENT_PLAYER
 .L_pool_0602EAB4:
     .4byte 0x060520AF
 .L_pool_0602EAB8:
@@ -51,7 +51,7 @@ FUN_0602EA6A:
     mov #0x0, r7
 .L_0602EAC2:
     mov r7, r6
-    mov.l .L_pool_0602EBBC, r12
+    mov.l .L_CAMERA_0602EBBC, r12
     mov #0x30, r0
     mov.l .L_pool_0602EBC0, r5
     mov.l @r12, r13
@@ -63,9 +63,9 @@ FUN_0602EA6A:
     bra .L_0602EC80
     nop
 .L_0602EADA:
-    mov.l .L_pool_0602EBC4, r11
+    mov.l .L_CAMERA_CAR_0602EBC4, r11
     mov.l @r11, r2
-    mov.w @(12, r2), r0
+    mov.w @(CAR_PITCH, r2), r0
     shll8 r0
     shll r0
     neg r0, r0
@@ -104,7 +104,7 @@ FUN_0602EA6A:
     jsr @r2
     mov.l r15, @-r15
     mov #0x0, r1
-    mov.l .L_pool_0602EBD4, r0
+    mov.l .L_double_multiply_0602EBD4, r0
     mov.l r1, @-r15
     mov.l .L_pool_0602EBD0, r1
     mov.l r1, @-r15
@@ -117,7 +117,7 @@ FUN_0602EA6A:
     nop
     mov r0, r6
     mov.l @r11, r13
-    mov.w @(12, r13), r0
+    mov.w @(CAR_PITCH, r13), r0
     mov.l .L_pool_0602EBDC, r2
     shll2 r0
     mov.l .L_pool_0602EBE0, r1
@@ -137,7 +137,7 @@ FUN_0602EA6A:
     add #-0x8, r15
     jsr @r3
     mov.l r15, @-r15
-    mov.l .L_pool_0602EBD4, r1
+    mov.l .L_double_multiply_0602EBD4, r1
     mov #0x0, r2
     mov.l r2, @-r15
     mov.l .L_pool_0602EBD0, r2
@@ -182,20 +182,20 @@ FUN_0602EA6A:
 .L_wpool_0602EBBA:
     .2byte 0xFFFF
     .balign 4
-.L_pool_0602EBBC:
-    .4byte 0x06052094
+.L_CAMERA_0602EBBC:
+    .4byte CAMERA
 .L_pool_0602EBC0:
     .4byte 0x00E00000
-.L_pool_0602EBC4:
-    .4byte 0x06052098
+.L_CAMERA_CAR_0602EBC4:
+    .4byte CAMERA_CAR
 .L_pool_0602EBC8:
     .4byte 0x25E3F958
 .L_pool_0602EBCC:
     .4byte FUN_0604CEF0
 .L_pool_0602EBD0:
     .4byte 0x40F00000
-.L_pool_0602EBD4:
-    .4byte FUN_0604CFE8
+.L_double_multiply_0602EBD4:
+    .4byte double_multiply
 .L_pool_0602EBD8:
     .4byte FUN_0604CE64
 .L_pool_0602EBDC:
@@ -229,7 +229,7 @@ FUN_0602EA6A:
     add #0x10, r2
     jsr @r0
     mov.l r2, @-r15
-    mov.l .L_pool_0602ECDC, r0
+    mov.l .L_double_multiply_0602ECDC, r0
     mov #0x0, r1
     mov.l r1, @-r15
     mov.l .L_pool_0602ECD8, r1
@@ -251,7 +251,7 @@ FUN_0602EA6A:
     jsr @r2
     mov.l r15, @-r15
     mov #0x0, r1
-    mov.l .L_pool_0602ECDC, r0
+    mov.l .L_double_multiply_0602ECDC, r0
     mov.l r1, @-r15
     mov.l .L_pool_0602ECD8, r1
     mov.l r1, @-r15

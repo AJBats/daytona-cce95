@@ -1,12 +1,12 @@
 /* FUN_06035B0E: CCE's 06035B0E-06035B2F */
     .global FUN_06035B0E
 FUN_06035B0E:
-    mov.w .L_wpool_06035C0A, r7
+    mov.w .L_CAR_BRAKE_LOCK_TIMER_06035C0A, r7
     mov.w @(r0, r7), r3
     mov #0x4, r4
     cmp/gt r4, r3
     bt .L_06035B2C
-    mov.l @(52, r0), r3
+    mov.l @(CAR_KMH, r0), r3
     mov #0x14, r4
     cmp/ge r3, r4
     bt .L_06035B2C

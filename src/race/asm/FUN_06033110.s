@@ -7,8 +7,8 @@ FUN_06033110:
     mov.l r11, @-r15
     mov.l r10, @-r15
     sts.l pr, @-r15
-    mov.l .L_pool_06033138, r12
-    mov.l .L_pool_06033148, r13
+    mov.l .L_PLAYER_RECORD_06033138, r12
+    mov.l .L_RACE_LAPS_06033148, r13
     mov.l @r12, r4
     mov.l .L_pool_06033134, r5
     mov.w @(8, r4), r0
@@ -22,16 +22,16 @@ FUN_06033110:
     .balign 4
 .L_pool_06033134:
     .4byte 0x002FC000
-.L_pool_06033138:
-    .4byte 0x06051CB0
+.L_PLAYER_RECORD_06033138:
+    .4byte PLAYER_RECORD
 .L_pool_0603313C:
     .4byte 0x002FC008
 .L_pool_06033140:
     .4byte 0x06051CCC
 .L_pool_06033144:
     .4byte 0x002FC080
-.L_pool_06033148:
-    .4byte 0x06051CB4
+.L_RACE_LAPS_06033148:
+    .4byte RACE_LAPS
 .L_pool_0603314C:
     .4byte 0x002FC084
 .L_pool_06033150:
@@ -96,7 +96,7 @@ FUN_06033110:
     mov.w .L_wpool_06033268, r2
     cmp/hs r2, r12
     bt .L_060331DE
-    mov.l .L_pool_06033288, r3
+    mov.l .L_COURSE_06033288, r3
     mov.b @r3, r1
     extu.b r1, r1
     mov r1, r0
@@ -110,7 +110,7 @@ FUN_06033110:
     tst r0, r0
     bt .L_060331EE
 .L_060331DE:
-    mov.l .L_pool_06033288, r2
+    mov.l .L_COURSE_06033288, r2
     mov.l .L_pool_06033290, r0
     mov.b @r2, r3
     extu.b r3, r3
@@ -124,7 +124,7 @@ FUN_06033110:
     nop
     tst r0, r0
     bt .L_0603325A
-    mov.l .L_pool_06033288, r6
+    mov.l .L_COURSE_06033288, r6
     mov.b @r6, r2
     mov.l .L_pool_06033290, r0
     extu.b r2, r2
@@ -204,8 +204,8 @@ FUN_06033110:
     .4byte 0x002FD729
 .L_pool_06033284:
     .4byte 0x002FC23C
-.L_pool_06033288:
-    .4byte 0x06054920
+.L_COURSE_06033288:
+    .4byte COURSE
 .L_pool_0603328C:
     .4byte 0x00210F00
 .L_pool_06033290:

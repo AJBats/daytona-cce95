@@ -11,7 +11,7 @@ FUN_060330B0:
     mov #0x8, r14
     mov.l .L_pool_06033140, r6
     mov r5, r4
-    mov.l .L_pool_06033138, r1
+    mov.l .L_PLAYER_RECORD_06033138, r1
     mov.l @r1, r3
     mov.l @(28, r3), r0
     mov.l r0, @r2
@@ -34,11 +34,11 @@ FUN_060330B0:
     bf/s .L_060330CC
     add #0x4, r4
     mov.l .L_pool_06033144, r3
-    mov.l .L_pool_06033138, r1
+    mov.l .L_PLAYER_RECORD_06033138, r1
     mov.l @r1, r2
     mov.w @(8, r2), r0
     mov.w r0, @r3
-    mov.l .L_pool_06033148, r0
+    mov.l .L_RACE_LAPS_06033148, r0
     mov.w @r0, r2
     mov.l .L_pool_0603314C, r3
     mov.w r2, @r3

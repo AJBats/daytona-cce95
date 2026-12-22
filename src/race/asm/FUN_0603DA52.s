@@ -6,7 +6,7 @@ FUN_0603DA52:
     mov r5, r6
     mov.w .L_wpool_0603DAA0, r7
     mov.l r13, @-r15
-    mov.l .L_pool_0603DAD8, r13
+    mov.l .L_AI_CAR_COUNT_0603DAD8, r13
     bra .L_0603DA6E
     mov r5, r4
 .L_0603DA62:

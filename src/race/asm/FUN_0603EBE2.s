@@ -41,11 +41,11 @@ FUN_0603EBE2:
     .4byte FUN_0604507E
 .L_pool_0603EC2C:
     .4byte FUN_0604002C
-.L_pool_0603EC30:
-    .4byte FUN_06047E0C
+.L_atan2_0603EC30:
+    .4byte atan2
 .L_pool_0603EC34:
     .4byte 0x00028000
-.L_pool_0603EC38:
-    .4byte FUN_06047D20
+.L_sine_0603EC38:
+    .4byte sine
 .L_pool_0603EC3C:
     .4byte FUN_0603FFD0

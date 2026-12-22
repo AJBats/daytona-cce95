@@ -12,7 +12,7 @@ FUN_060351CC:
     mov.l .L_pool_06035268, r11
     mov.l .L_pool_0603526C, r12
     mov.l .L_pool_06035270, r13
-    mov.l .L_pool_06035274, r14
+    mov.l .L_CARS_06035274, r14
     mov.l .L_pool_06035278, r2
     mov.b @r2, r0
     cmp/eq #0x0, r0
@@ -29,14 +29,14 @@ FUN_060351CC:
     bra .L_060352D6
     nop
 .L_06035202:
-    mov #0x5C, r0
+    mov #CAR_MODE, r0
     mov.l @(r0, r4), r0
     cmp/eq #0x6, r0
     bf .L_0603520E
     jsr @r12
     mov #0x0, r4
 .L_0603520E:
-    mov #0x5C, r0
+    mov #CAR_MODE, r0
     mov.l @(r0, r14), r0
     cmp/eq #0x2, r0
     bt/s .L_0603522A
@@ -56,14 +56,14 @@ FUN_060351CC:
     bra .L_060352D6
     nop
 .L_06035232:
-    mov #0x5C, r0
+    mov #CAR_MODE, r0
     mov.l @(r0, r4), r0
     cmp/eq #0x6, r0
     bf .L_0603523E
     jsr @r12
     mov #0x0, r4
 .L_0603523E:
-    mov #0x5C, r0
+    mov #CAR_MODE, r0
     mov.l @(r0, r14), r0
     cmp/eq #0x2, r0
     bt/s .L_0603525A
@@ -93,12 +93,12 @@ FUN_060351CC:
     .4byte FUN_0603D6E4
 .L_pool_06035270:
     .4byte FUN_0603CDD8
-.L_pool_06035274:
-    .4byte 0x0605224C
+.L_CARS_06035274:
+    .4byte CARS
 .L_pool_06035278:
     .4byte 0x002FC233
 .L_0603527C:
-    mov #0x5C, r0
+    mov #CAR_MODE, r0
     mov.l @(r0, r4), r0
     cmp/eq #0x6, r0
     bf .L_06035288
@@ -112,7 +112,7 @@ FUN_060351CC:
     jsr @r12
     mov #0x1, r4
 .L_06035294:
-    mov #0x5C, r0
+    mov #CAR_MODE, r0
     mov.l @(r0, r14), r0
     cmp/eq #0x2, r0
     bt/s .L_060352B0

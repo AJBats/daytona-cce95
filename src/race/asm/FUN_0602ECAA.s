@@ -3,12 +3,12 @@
 FUN_0602ECAA:
     mov.l r14, @-r15
     mov.l .L_pool_0602ECEC, r14
-    mov.l .L_pool_0602ECF0, r3
+    mov.l .L_TWO_PLAYER_0602ECF0, r3
     mov.b @r3, r0
     extu.b r0, r0
     cmp/eq #0x1, r0
     bf .L_0602ECF8
-    mov.l .L_pool_0602ECF4, r2
+    mov.l .L_CURRENT_PLAYER_0602ECF4, r2
     mov.b @r2, r0
     mov.b @r2, r4
     extu.b r0, r0
@@ -28,8 +28,8 @@ FUN_0602ECAA:
     .4byte FUN_0604CBA4
 .L_pool_0602ECD8:
     .4byte 0x40F00000
-.L_pool_0602ECDC:
-    .4byte FUN_0604CFE8
+.L_double_multiply_0602ECDC:
+    .4byte double_multiply
 .L_pool_0602ECE0:
     .4byte FUN_0604CE64
 .L_pool_0602ECE4:
@@ -38,10 +38,10 @@ FUN_0602ECAA:
     .4byte 0x25E3F800
 .L_pool_0602ECEC:
     .4byte 0x060520AB
-.L_pool_0602ECF0:
-    .4byte 0x0605492A
-.L_pool_0602ECF4:
-    .4byte 0x0605161C
+.L_TWO_PLAYER_0602ECF0:
+    .4byte TWO_PLAYER
+.L_CURRENT_PLAYER_0602ECF4:
+    .4byte CURRENT_PLAYER
 .L_0602ECF8:
     mov.l .L_pool_0602EE18, r4
     mov.l .L_pool_0602EE1C, r2

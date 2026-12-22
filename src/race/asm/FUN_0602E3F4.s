@@ -3,7 +3,7 @@
 FUN_0602E3F4:
     mov.l r14, @-r15
     sts.l pr, @-r15
-    mov.l .L_pool_0602E4D8, r3
+    mov.l .L_PAUSED_0602E4D8, r3
     mov.b @r3, r0
     tst r0, r0
     bf .L_0602E4D0
@@ -47,7 +47,7 @@ xref_0602E422:
     mov.l .L_pool_0602E4F4, r3
     jsr @r3
     mov #0x11, r6
-    mov.l .L_pool_0602E4F8, r3
+    mov.l .L_PLAYER_RECORD_0602E4F8, r3
     mov.l @r3, r2
     mov.b @(1, r2), r0
     tst r0, r0
@@ -125,8 +125,8 @@ xref_0602E422:
 .L_wpool_0602E4D6:
     .2byte 0x1770
     .balign 4
-.L_pool_0602E4D8:
-    .4byte 0x06051608
+.L_PAUSED_0602E4D8:
+    .4byte PAUSED
 .L_pool_0602E4DC:
     .4byte 0x06051CBB
 .L_pool_0602E4E0:
@@ -141,8 +141,8 @@ xref_0602E422:
     .4byte 0x002E1418
 .L_pool_0602E4F4:
     .4byte FUN_0602D052
-.L_pool_0602E4F8:
-    .4byte 0x06051CB0
+.L_PLAYER_RECORD_0602E4F8:
+    .4byte PLAYER_RECORD
 .L_pool_0602E4FC:
     .4byte 0x002E1470
 .L_pool_0602E500:

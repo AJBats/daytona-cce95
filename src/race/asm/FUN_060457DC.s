@@ -13,7 +13,7 @@ xref_060457E4:
     shlr16 r0
     cmp/hs r1, r0
     bt .L_06045820
-    bsr FUN_060463E4
+    bsr model_transform
     mov r5, r1
     bsr FUN_06046602
     mov.l @(48, r14), r1
@@ -34,7 +34,7 @@ xref_060457E4:
     mov.w @r8+, r0
     bf/s .L_0604582A
     mov.w r0, @(130, gbr)
-    bsr FUN_06045A2C
+    bsr model_quad
     mov.l r7, @-r15
     mov.l @r15+, r7
 .L_0604581C:
@@ -47,7 +47,7 @@ xref_060457E4:
     rts
     ldc.l @r15+, gbr
 .L_0604582A:
-    bsr FUN_06045A7E
+    bsr model_triangle
     mov.l r7, @-r15
     bra .L_0604581C
     mov.l @r15+, r7

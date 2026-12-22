@@ -45,8 +45,8 @@ FUN_060425DC:
 .L_wpool_06042626:
     .2byte 0xFFFF
     .balign 4
-.L_pool_06042628:
-    .4byte 0x06054920
+.L_COURSE_06042628:
+    .4byte COURSE
 .L_pool_0604262C:
     .4byte DAT_0604EC6C
 .L_pool_06042630:

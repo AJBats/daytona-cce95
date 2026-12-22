@@ -6,7 +6,7 @@ FUN_060312E0:
     mov.l r12, @-r15
     mov.l r11, @-r15
     sts.l pr, @-r15
-    mov.l .L_pool_060313C8, r3
+    mov.l .L_TWO_CARS_060313C8, r3
     mov.b @r3, r0
     tst r0, r0
     bt/s .L_060312FA
@@ -16,15 +16,15 @@ FUN_060312E0:
     bt .L_060313BA
 .L_060312FA:
     extu.b r14, r0
-    mov.l .L_pool_060313CC, r11
+    mov.l .L_START_COUNTDOWN_060313CC, r11
     mov #0x5A, r2
     shll r0
     mov.w @(r0, r11), r3
     cmp/gt r2, r3
     bf/s .L_06031394
     extu.b r14, r13
-    mov.l .L_pool_060313D0, r3
-    mov.w .L_wpool_060313C6, r0
+    mov.l .L_CAMERA_CAR_060313D0, r3
+    mov.w .L_CAR_GAS_PRESSED_060313C6, r0
     mov.l @r3, r1
     mov.l @(r0, r1), r0
     tst r0, r0
@@ -34,7 +34,7 @@ FUN_060312E0:
 .L_0603131A:
     mov #0x0, r4
 .L_0603131C:
-    mov.l .L_pool_060313D4, r2
+    mov.l .L_TWO_PLAYER_060313D4, r2
     mov.b @r2, r3
     tst r3, r3
     bf/s .L_0603133A
@@ -60,7 +60,7 @@ FUN_060312E0:
     mov.w @(r0, r11), r0
     cmp/eq #0x5B, r0
     bf .L_06031364
-    mov.l .L_pool_060313D4, r3
+    mov.l .L_TWO_PLAYER_060313D4, r3
     mov.b @r3, r0
     tst r0, r0
     bf .L_0603135E
@@ -74,7 +74,7 @@ FUN_060312E0:
     jsr @r3
     nop
 .L_06031364:
-    mov.l .L_pool_060313E8, r3
+    mov.l .L_IS_REPLAY_060313E8, r3
     mov.b @r3, r0
     tst r0, r0
     bt .L_06031376
@@ -101,7 +101,7 @@ FUN_060312E0:
     jmp @r2
     mov.l @r15+, r14
 .L_06031394:
-    mov.l .L_pool_060313E8, r3
+    mov.l .L_IS_REPLAY_060313E8, r3
     mov.b @r3, r0
     tst r0, r0
     bt .L_060313AA
@@ -128,17 +128,17 @@ FUN_060312E0:
     mov.l @r15+, r13
     rts
     mov.l @r15+, r14
-.L_wpool_060313C6:
-    .2byte 0x0084
+.L_CAR_GAS_PRESSED_060313C6:
+    .2byte CAR_GAS_PRESSED
     .balign 4
-.L_pool_060313C8:
-    .4byte 0x060540B4
-.L_pool_060313CC:
-    .4byte 0x060520BA
-.L_pool_060313D0:
-    .4byte 0x06052098
-.L_pool_060313D4:
-    .4byte 0x0605492A
+.L_TWO_CARS_060313C8:
+    .4byte TWO_CARS
+.L_START_COUNTDOWN_060313CC:
+    .4byte START_COUNTDOWN
+.L_CAMERA_CAR_060313D0:
+    .4byte CAMERA_CAR
+.L_TWO_PLAYER_060313D4:
+    .4byte TWO_PLAYER
 .L_pool_060313D8:
     .4byte 0x002FC21C
 .L_pool_060313DC:
@@ -147,8 +147,8 @@ FUN_060312E0:
     .4byte FUN_0602EDDA
 .L_pool_060313E4:
     .4byte FUN_0602EEA4
-.L_pool_060313E8:
-    .4byte 0x06054923
+.L_IS_REPLAY_060313E8:
+    .4byte IS_REPLAY
 .L_pool_060313EC:
     .4byte FUN_06033718
 .L_pool_060313F0:

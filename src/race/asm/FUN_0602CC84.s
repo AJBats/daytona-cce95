@@ -109,7 +109,7 @@ FUN_0602CC84:
     extu.w r3, r3
     cmp/eq r5, r3
     bf .L_0602CD3C
-    mov.l .L_pool_0602CD88, r2
+    mov.l .L_COURSE_0602CD88, r2
     mov.b @r2, r3
     mov.l .L_pool_0602CD8C, r0
     extu.b r3, r3

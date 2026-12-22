@@ -27,7 +27,7 @@ xref_0603ED00:
     neg r11, r11
     bt .L_0603ED24
 .L_0603ED1C:
-    mov.l .L_pool_0603F07C, r0
+    mov.l .L_atan2_0603F07C, r0
     jsr @r0
     nop
     neg r0, r11

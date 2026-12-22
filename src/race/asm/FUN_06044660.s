@@ -1,7 +1,7 @@
 /* FUN_06044660: CCE's 06044660-0604469D */
     .global FUN_06044660
 FUN_06044660:
-    mov.l .L_pool_060446DC, r3
+    mov.l .L_COURSE_060446DC, r3
     mov.b @r3, r6
     mov.l .L_pool_060446E0, r1
     extu.b r6, r6

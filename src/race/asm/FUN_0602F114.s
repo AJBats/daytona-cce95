@@ -3,7 +3,7 @@
 FUN_0602F114:
     mov.l r14, @-r15
     add #-0x4, r15
-    mov.l .L_pool_0602F374, r3
+    mov.l .L_COURSE_0602F374, r3
     mov.b @r3, r14
     mov.l .L_pool_0602F378, r2
     extu.b r14, r14

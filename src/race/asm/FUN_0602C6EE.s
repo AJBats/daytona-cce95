@@ -33,16 +33,16 @@ FUN_0602C6EE:
 .L_wpool_0602C726:
     .2byte 0x1770
     .balign 4
-.L_pool_0602C728:
-    .4byte 0x06051BA8
-.L_pool_0602C72C:
-    .4byte 0x06051CB4
+.L_PLAYER_RECORDS_0602C728:
+    .4byte PLAYER_RECORDS
+.L_RACE_LAPS_0602C72C:
+    .4byte RACE_LAPS
 .L_pool_0602C730:
     .4byte 0x002FC21C
 .L_pool_0602C734:
     .4byte 0x06051F30
-.L_pool_0602C738:
-    .4byte 0x0605161C
+.L_CURRENT_PLAYER_0602C738:
+    .4byte CURRENT_PLAYER
 .L_pool_0602C73C:
     .4byte 0x06051CC0
 .L_pool_0602C740:

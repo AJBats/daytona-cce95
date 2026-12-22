@@ -5,7 +5,7 @@ FUN_06033718:
     mov.l r13, @-r15
     mov.l r12, @-r15
     sts.l pr, @-r15
-    mov.l .L_pool_060337F4, r13
+    mov.l .L_PADS_060337F4, r13
     mov.w @(2, r13), r0
     extu.w r0, r0
     tst #0x20, r0
@@ -106,10 +106,10 @@ FUN_06033718:
     .4byte FUN_06030C9E
 .L_pool_060337CC:
     .4byte 0x06051F92
-.L_pool_060337D0:
-    .4byte 0x0605224C
-.L_pool_060337D4:
-    .4byte 0x06052098
+.L_CARS_060337D0:
+    .4byte CARS
+.L_CAMERA_CAR_060337D4:
+    .4byte CAMERA_CAR
 .L_pool_060337D8:
     .4byte FUN_0602E770
 .L_pool_060337DC:
@@ -120,12 +120,12 @@ FUN_06033718:
     .4byte 0x0605223C
 .L_pool_060337E8:
     .4byte 0x0605223D
-.L_pool_060337EC:
-    .4byte 0x06051FAC
+.L_CAMERAS_060337EC:
+    .4byte CAMERAS
 .L_pool_060337F0:
     .4byte FUN_0602FAEC
-.L_pool_060337F4:
-    .4byte 0x060072C4
+.L_PADS_060337F4:
+    .4byte PADS
 .L_pool_060337F8:
     .4byte FUN_0602D4D0
 .L_pool_060337FC:

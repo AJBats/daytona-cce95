@@ -3,7 +3,7 @@
 FUN_0604DAD8:
     mov r14, r0
     mov #0x0, r5
-    mov.w .L_wpool_0604DB40, r1
+    mov.w .L_CAR_SLIP_CAP_TICKS_0604DB40, r1
     mov.w @(r0, r1), r3
     tst r3, r3
     bt .L_0604DB00
@@ -29,7 +29,7 @@ FUN_0604DAD8:
     shll2 r5
     add r5, r6
     mov.l @r6, r3
-    mov.w .L_wpool_0604DB42, r1
+    mov.w .L_CAR_SLIP_CAP_LOSS_0604DB42, r1
     rts
     mov.l r3, @(r0, r1)
 .L_wpool_0604DB0E:

@@ -8,7 +8,7 @@ FUN_0602A9F0:
     mov.l .L_pool_0602AA60, r4
     mov #0x30, r3
     mulu.w r0, r3
-    mov.l .L_pool_0602AA64, r1
+    mov.l .L_SECTOR_MAP_0602AA64, r1
     mov.l @r1, r1
     mov.l @r1, r11
     add r1, r11
@@ -18,9 +18,9 @@ FUN_0602A9F0:
     mov.l .L_pool_0602AA68, r10
     mov r10, r1
     add #0x4, r1
-    mov.l .L_pool_0602AA6C, r3
+    mov.l .L_CAMERA_0602AA6C, r3
     mov.l @r3, r3
-    mov.l @(4, r3), r2
+    mov.l @(CAM_Y, r3), r2
     mov.l r2, @r1
     mov #0x0, r9
     mov #0x4, r8
@@ -64,12 +64,12 @@ FUN_0602A9F0:
     .balign 4
 .L_pool_0602AA60:
     .4byte 0x060516D8
-.L_pool_0602AA64:
-    .4byte 0x06054934
+.L_SECTOR_MAP_0602AA64:
+    .4byte SECTOR_MAP
 .L_pool_0602AA68:
     .4byte 0x0605166C
-.L_pool_0602AA6C:
-    .4byte 0x06052094
+.L_CAMERA_0602AA6C:
+    .4byte CAMERA
 .L_pool_0602AA70:
     .4byte FUN_06044DB8
 .L_pool_0602AA74:

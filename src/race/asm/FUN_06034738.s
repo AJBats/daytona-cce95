@@ -99,7 +99,7 @@ FUN_06034738:
     exts.b r0, r0
     mov.w .L_wpool_060348D8, r3
     mov.b @(r0, r1), r0
-    mov.l .L_pool_060348E8, r1
+    mov.l .L_COURSE_060348E8, r1
     mov.b r0, @(8, r4)
     mov.b @r12, r0
     extu.b r0, r0
@@ -127,7 +127,7 @@ FUN_06034738:
     jsr @r2
     mov.l r3, @(12, r4)
 .L_06034822:
-    mov.l .L_pool_060348F4, r1
+    mov.l .L_SCENE_TICKS_060348F4, r1
     mov.w r14, @r1
     lds.l @r15+, macl
     lds.l @r15+, pr

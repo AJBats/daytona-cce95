@@ -65,7 +65,7 @@ xref_0602D4EE:
     mov #0x3, r5
     bsr FUN_0602DEE0
     mov r7, r4
-    mov.l .L_pool_0602D698, r12
+    mov.l .L_COURSE_0602D698, r12
     mov.l .L_pool_0602D69C, r14
     mov.b @r14, r0
     cmp/eq #0x0, r0
@@ -79,7 +79,7 @@ xref_0602D4EE:
     bra .L_0602D640
     nop
 .L_0602D564:
-    mov.l .L_pool_0602D6A0, r2
+    mov.l .L_RACE_CLOCK_0602D6A0, r2
     bsr FUN_0602DAAE
     mov.w @r2, r4
 .L_0602D56A:
@@ -242,12 +242,12 @@ xref_0602D4EE:
     .4byte 0x25E6A32A
 .L_pool_0602D694:
     .4byte 0x002E11F6
-.L_pool_0602D698:
-    .4byte 0x06054920
+.L_COURSE_0602D698:
+    .4byte COURSE
 .L_pool_0602D69C:
     .4byte 0x002FC233
-.L_pool_0602D6A0:
-    .4byte 0x06051CB8
+.L_RACE_CLOCK_0602D6A0:
+    .4byte RACE_CLOCK
 .L_pool_0602D6A4:
     .4byte 0x25E6A0C4
 .L_pool_0602D6A8:

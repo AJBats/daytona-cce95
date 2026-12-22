@@ -18,7 +18,7 @@ FUN_06044344:
     mov r4, r6
     mov.l .L_pool_060443E8, r2
     mov #0x1, r13
-    mov.l .L_pool_060443F0, r1
+    mov.l .L_IS_REPLAY_060443F0, r1
     mov r4, r3
     shll r6
     add r3, r6
@@ -65,10 +65,10 @@ FUN_06044344:
     .4byte 0x060540D0
 .L_pool_060443B8:
     .4byte 0x060540E8
-.L_pool_060443BC:
-    .4byte 0x060540F4
-.L_pool_060443C0:
-    .4byte 0x060540B4
+.L_PAD_COPIES_060443BC:
+    .4byte PAD_COPIES
+.L_TWO_CARS_060443C0:
+    .4byte TWO_CARS
 .L_pool_060443C4:
     .4byte 0x060131C4
 .L_pool_060443C8:
@@ -79,10 +79,10 @@ FUN_06044344:
     .4byte 0x002FC237
 .L_pool_060443D4:
     .4byte 0x002FC230
-.L_pool_060443D8:
-    .4byte 0x06054925
-.L_pool_060443DC:
-    .4byte 0x060540B5
+.L_VIEW_MIRRORED_060443D8:
+    .4byte VIEW_MIRRORED
+.L_PLAYER_CONFIG_060443DC:
+    .4byte PLAYER_CONFIG
 .L_pool_060443E0:
     .4byte 0x06054924
 .L_pool_060443E4:
@@ -91,8 +91,8 @@ FUN_06044344:
     .4byte 0x060540C4
 .L_pool_060443EC:
     .4byte 0x00200000
-.L_pool_060443F0:
-    .4byte 0x06054923
+.L_IS_REPLAY_060443F0:
+    .4byte IS_REPLAY
 .L_pool_060443F4:
     .4byte 0x002FC233
 .L_pool_060443F8:
@@ -103,8 +103,8 @@ FUN_06044344:
     .4byte 0x060540C8
 .L_pool_06044404:
     .4byte 0x002FC21F
-.L_pool_06044408:
-    .4byte 0x06054920
+.L_COURSE_06044408:
+    .4byte COURSE
 .L_pool_0604440C:
     .4byte 0x00210F00
 .L_pool_06044410:
@@ -138,7 +138,7 @@ FUN_06044344:
     bra .L_06044460
     nop
 .L_06044448:
-    mov.l .L_pool_06044624, r2
+    mov.l .L_PADS_06044624, r2
     mov.l @(4, r15), r7
     add r2, r7
     mov.w @r7, r0
@@ -277,7 +277,7 @@ FUN_06044344:
     mov.b r0, @(8, r6)
 .L_0604453A:
     mov.l .L_pool_0604463C, r3
-    mov.l .L_pool_06044640, r2
+    mov.l .L_PAD_COPIES_06044640, r2
     mov.l r5, @r3
     mov.l @(4, r15), r5
     add r2, r5

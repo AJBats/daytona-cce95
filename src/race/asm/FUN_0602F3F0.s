@@ -10,7 +10,7 @@ xref_0602F3F6:
     mov.b @r3, r4
     jsr @r2
     add #0x1, r4
-    mov.l .L_pool_0602F530, r3
+    mov.l .L_PLAYER_RECORD_0602F530, r3
     mov #0x0, r5
     mov.l .L_pool_0602F52C, r2
     mov.l @r3, r4
@@ -24,7 +24,7 @@ xref_0602F3F6:
     mov #0x0, r3
     mov.b r3, @r2
     add #0x4, r6
-    mov.l .L_pool_0602F530, r3
+    mov.l .L_PLAYER_RECORD_0602F530, r3
     mov r15, r5
     jsr @r1
     mov.l @r3, r4

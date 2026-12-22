@@ -28,19 +28,19 @@ FUN_0604DD34:
     ldc.l @r15+, gbr
     rts
     nop
-.L_wpool_0604DD6A:
-    .2byte 0x0010
-.L_wpool_0604DD6C:
-    .2byte 0x00E0
-.L_wpool_0604DD6E:
-    .2byte 0x00E4
+.L_CAR_ROLL_0604DD6A:
+    .2byte CAR_ROLL
+.L_CAR_ROLL_SIN_0604DD6C:
+    .2byte CAR_ROLL_SIN
+.L_CAR_ROLL_COS_0604DD6E:
+    .2byte CAR_ROLL_COS
     .balign 4
 .L_pool_0604DD70:
     .4byte 0x002DC620
-.L_pool_0604DD74:
-    .4byte FUN_06047D20
-.L_pool_0604DD78:
-    .4byte FUN_06047D3C
+.L_sine_0604DD74:
+    .4byte sine
+.L_cosine_0604DD78:
+    .4byte cosine
 .L_0604DD7C:
     mov #0x1, r6
     mov.w .L_wpool_0604DDB6, r1
@@ -55,7 +55,7 @@ FUN_0604DD34:
     mov.b @r5, r5
     cmp/eq r6, r5
     bt .L_0604DDFC
-    mov.l .L_pool_0604DDC0, r5
+    mov.l .L_AI_CAR_COUNT_0604DDC0, r5
     mov.b @r5, r5
     tst r5, r5
     bt .L_0604DDD6
@@ -82,8 +82,8 @@ FUN_0604DD34:
     .balign 4
 .L_pool_0604DDBC:
     .4byte 0x002FC233
-.L_pool_0604DDC0:
-    .4byte 0x060529AC
+.L_AI_CAR_COUNT_0604DDC0:
+    .4byte AI_CAR_COUNT
 .L_pool_0604DDC4:
     .4byte 0x060529A8
 .L_pool_0604DDC8:

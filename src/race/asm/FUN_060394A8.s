@@ -13,8 +13,8 @@ FUN_060394A8:
     add #-0x4, r15
     jsr @r3
     nop
-    mov.l .L_pool_06039554, r14
-    mov #0x5C, r0
+    mov.l .L_CARS_06039554, r14
+    mov #CAR_MODE, r0
     mov r14, r4
     mov.l @(r0, r4), r5
     tst r5, r5
@@ -23,14 +23,14 @@ FUN_060394A8:
     cmp/eq #0x1, r0
     bf .L_060394D8
 .L_060394D2:
-    mov.l .L_pool_06039558, r2
+    mov.l .L_two_player_catch_up_06039558, r2
     jsr @r2
     nop
 .L_060394D8:
     mov.w .L_wpool_0603954A, r13
     mov r14, r4
     add r13, r4
-    mov #0x5C, r0
+    mov #CAR_MODE, r0
     mov.l @(r0, r4), r5
     tst r5, r5
     bt .L_060394EC
@@ -38,11 +38,11 @@ FUN_060394A8:
     cmp/eq #0x1, r0
     bf .L_060394F2
 .L_060394EC:
-    mov.l .L_pool_06039558, r2
+    mov.l .L_two_player_catch_up_06039558, r2
     jsr @r2
     nop
 .L_060394F2:
-    mov #0x5C, r0
+    mov #CAR_MODE, r0
     mov.l @(r0, r14), r0
     cmp/eq #0x4, r0
     bf/s .L_06039500
@@ -77,8 +77,8 @@ FUN_060394A8:
     mov.l @r4, r3
     sub r3, r12
     cmp/pz r12
-    mov.l @(8, r4), r3
-    mov.l @(8, r5), r4
+    mov.l @(CAR_Z, r4), r3
+    mov.l @(CAR_Z, r5), r4
     bt/s .L_0603953A
     sub r3, r4
     neg r12, r12
@@ -101,10 +101,10 @@ FUN_060394A8:
     .balign 4
 .L_pool_06039550:
     .4byte FUN_0602B21C
-.L_pool_06039554:
-    .4byte 0x0605224C
-.L_pool_06039558:
-    .4byte FUN_0604DEEC
+.L_CARS_06039554:
+    .4byte CARS
+.L_two_player_catch_up_06039558:
+    .4byte two_player_catch_up
 .L_0603955C:
     mov r12, r2
     shar r2
@@ -116,18 +116,18 @@ FUN_060394A8:
     cmp/ge r3, r12
     bt/s .L_060395EC
     mov #0x0, r10
-    mov.l .L_pool_0603967C, r1
+    mov.l .L_CARS_0603967C, r1
     mov.l .L_pool_06039680, r2
     mov.l @(40, r1), r0
     cmp/ge r2, r0
     bt .L_060395EC
-    mov.l .L_pool_06039684, r3
+    mov.l .L_CAR_2_06039684, r3
     mov.l .L_pool_06039680, r2
     mov.l @(40, r3), r0
     cmp/ge r2, r0
     bt .L_060395EC
     mov r12, r6
-    mov.l .L_pool_06039688, r3
+    mov.l .L_car_contact_two_player_06039688, r3
     mov r14, r5
     mov r14, r4
     mov.l r4, @r15
@@ -137,13 +137,13 @@ FUN_060394A8:
     mov.l @(36, r2), r1
     tst r1, r1
     bf .L_060395BC
-    mov.w .L_wpool_06039670, r0
+    mov.w .L_CAR_IMPACT_TICKS_06039670, r0
     mov #-0x41, r2
     mov r14, r4
     mov.w r10, @(r0, r4)
     add #0x20, r0
     mov.w r10, @(r0, r4)
-    mov.l @(48, r4), r3
+    mov.l @(CAR_EVENTS, r4), r3
     and r2, r3
     mov r3, r1
     mov.w .L_wpool_06039672, r3
@@ -154,21 +154,21 @@ FUN_060394A8:
     mov.w .L_wpool_06039674, r3
     mov r2, r1
     and r3, r1
-    mov.l r1, @(48, r4)
+    mov.l r1, @(CAR_EVENTS, r4)
 .L_060395BC:
     mov r14, r2
     add r13, r2
-    mov.l @(36, r2), r0
+    mov.l @(CAR_SPEED, r2), r0
     tst r0, r0
     bf .L_060395EC
     mov r14, r4
-    mov.w .L_wpool_06039670, r0
+    mov.w .L_CAR_IMPACT_TICKS_06039670, r0
     mov #-0x41, r2
     add r13, r4
     mov.w r10, @(r0, r4)
     add #0x20, r0
     mov.w r10, @(r0, r4)
-    mov.l @(48, r4), r3
+    mov.l @(CAR_EVENTS, r4), r3
     and r2, r3
     mov r3, r1
     mov.w .L_wpool_06039672, r3
@@ -179,7 +179,7 @@ FUN_060394A8:
     mov.w .L_wpool_06039674, r3
     mov r2, r1
     and r3, r1
-    mov.l r1, @(48, r4)
+    mov.l r1, @(CAR_EVENTS, r4)
 .L_060395EC:
     mov r14, r0
     add #0x33, r0
@@ -199,21 +199,21 @@ FUN_060394A8:
     cmp/eq #0x1, r0
     bf .L_06039630
     mov r14, r2
-    mov.l @(52, r14), r1
+    mov.l @(CAR_KMH, r14), r1
     add r13, r2
-    mov.l @(52, r2), r3
+    mov.l @(CAR_KMH, r2), r3
     cmp/hi r3, r1
     bf .L_06039624
     mov r14, r0
     add r13, r0
-    mov.l @(52, r0), r3
+    mov.l @(CAR_KMH, r0), r3
     bra .L_0603962C
-    mov.l @(52, r14), r11
+    mov.l @(CAR_KMH, r14), r11
 .L_06039624:
-    mov.l @(52, r14), r3
+    mov.l @(CAR_KMH, r14), r3
     mov r14, r11
     add r13, r11
-    mov.l @(52, r11), r11
+    mov.l @(CAR_KMH, r11), r11
 .L_0603962C:
     bra .L_060396AC
     sub r3, r11
@@ -248,12 +248,12 @@ FUN_060394A8:
 .L_06039664:
     mov r14, r11
     add r13, r11
-    mov.l @(52, r11), r3
-    mov.l @(52, r14), r11
+    mov.l @(CAR_KMH, r11), r3
+    mov.l @(CAR_KMH, r14), r11
     bra .L_060396AC
     add r3, r11
-.L_wpool_06039670:
-    .2byte 0x0170
+.L_CAR_IMPACT_TICKS_06039670:
+    .2byte CAR_IMPACT_TICKS
 .L_wpool_06039672:
     .2byte 0xFF7F
 .L_wpool_06039674:
@@ -263,31 +263,31 @@ FUN_060394A8:
     .balign 4
 .L_pool_06039678:
     .4byte 0x0004B333
-.L_pool_0603967C:
-    .4byte 0x0605224C
+.L_CARS_0603967C:
+    .4byte CARS
 .L_pool_06039680:
     .4byte 0x00010000
-.L_pool_06039684:
-    .4byte 0x06052424
-.L_pool_06039688:
-    .4byte FUN_0603AF00
+.L_CAR_2_06039684:
+    .4byte CAR_2
+.L_car_contact_two_player_06039688:
+    .4byte car_contact_two_player
 .L_0603968C:
-    mov.l @(52, r14), r2
+    mov.l @(CAR_KMH, r14), r2
     mov r14, r1
     add r13, r1
-    mov.l @(52, r1), r3
+    mov.l @(CAR_KMH, r1), r3
     cmp/hi r3, r2
     bf .L_060396A2
     mov r14, r0
     add r13, r0
-    mov.l @(52, r0), r3
+    mov.l @(CAR_KMH, r0), r3
     bra .L_060396AA
-    mov.l @(52, r14), r11
+    mov.l @(CAR_KMH, r14), r11
 .L_060396A2:
     mov r14, r11
-    mov.l @(52, r14), r3
+    mov.l @(CAR_KMH, r14), r3
     add r13, r11
-    mov.l @(52, r11), r11
+    mov.l @(CAR_KMH, r11), r11
 .L_060396AA:
     sub r3, r11
 .L_060396AC:

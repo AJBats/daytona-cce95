@@ -9,7 +9,7 @@ FUN_0603F6F8:
     neg r11, r11
     bt .L_0603F70E
 .L_0603F706:
-    mov.l .L_pool_0603F758, r0
+    mov.l .L_atan2_0603F758, r0
     jsr @r0
     nop
     neg r0, r11
@@ -55,5 +55,5 @@ FUN_0603F6F8:
     .4byte FUN_060400F8
 .L_pool_0603F754:
     .4byte 0x00004000
-.L_pool_0603F758:
-    .4byte FUN_06047E0C
+.L_atan2_0603F758:
+    .4byte atan2

@@ -5,7 +5,7 @@ FUN_0603209C:
     mov.l r13, @-r15
     mov.l r12, @-r15
     mov #0x1, r12
-    mov.l .L_pool_060321B8, r2
+    mov.l .L_RACE_PLACE_060321B8, r2
     mov.l r11, @-r15
     sts.l pr, @-r15
     mov.b @r2, r3
@@ -29,7 +29,7 @@ FUN_0603209C:
     jsr @r2
     nop
 .L_060320CE:
-    mov.l .L_pool_060321CC, r11
+    mov.l .L_COURSE_060321CC, r11
     mov.l .L_pool_060321D0, r3
     mov.b @r11, r4
     jsr @r3
@@ -56,10 +56,10 @@ FUN_0603209C:
     mov.l .L_pool_060321F0, r3
     jsr @r3
     nop
-    mov.l .L_pool_060321F4, r1
+    mov.l .L_first_car_tick_060321F4, r1
     jsr @r1
     nop
-    mov.l .L_pool_060321F8, r3
+    mov.l .L_camera_setup_060321F8, r3
     jsr @r3
     mov #0x0, r4
     mov.l .L_pool_060321FC, r2
@@ -76,10 +76,10 @@ FUN_0603209C:
     mov.l .L_pool_06032208, r2
     jsr @r2
     nop
-    mov.l .L_pool_0603220C, r2
+    mov.l .L_CAMERA_CAR_0603220C, r2
     mov #0x8, r1
     mov.l .L_pool_060321A4, r6
-    mov #0x5C, r0
+    mov #CAR_MODE, r0
     mov.l .L_pool_060321AC, r5
     mov.l @r2, r3
     mov.l .L_pool_06032214, r2
@@ -143,16 +143,16 @@ FUN_0603209C:
     .4byte 0x060520E8
 .L_pool_060321A4:
     .4byte 0x060520EC
-.L_pool_060321A8:
-    .4byte 0x06052094
+.L_CAMERA_060321A8:
+    .4byte CAMERA
 .L_pool_060321AC:
     .4byte 0x060520E4
 .L_pool_060321B0:
     .4byte 0x060520E0
 .L_pool_060321B4:
     .4byte FUN_06030824
-.L_pool_060321B8:
-    .4byte 0x06051F54
+.L_RACE_PLACE_060321B8:
+    .4byte RACE_PLACE
 .L_pool_060321BC:
     .4byte 0x06054924
 .L_pool_060321C0:
@@ -161,8 +161,8 @@ FUN_0603209C:
     .4byte DAT_0604F4C8
 .L_pool_060321C8:
     .4byte 0x06007D94
-.L_pool_060321CC:
-    .4byte 0x06054920
+.L_COURSE_060321CC:
+    .4byte COURSE
 .L_pool_060321D0:
     .4byte FUN_06033AAC
 .L_pool_060321D4:
@@ -181,10 +181,10 @@ FUN_0603209C:
     .4byte 0x06013C78
 .L_pool_060321F0:
     .4byte FUN_06034CEC
-.L_pool_060321F4:
-    .4byte FUN_06034D32
-.L_pool_060321F8:
-    .4byte FUN_0602FB94
+.L_first_car_tick_060321F4:
+    .4byte first_car_tick
+.L_camera_setup_060321F8:
+    .4byte camera_setup
 .L_pool_060321FC:
     .4byte FUN_0602FFC0
 .L_pool_06032200:
@@ -193,8 +193,8 @@ FUN_0603209C:
     .4byte FUN_0603D980
 .L_pool_06032208:
     .4byte FUN_06030C9E
-.L_pool_0603220C:
-    .4byte 0x06052098
+.L_CAMERA_CAR_0603220C:
+    .4byte CAMERA_CAR
 .L_pool_06032210:
     .4byte 0x060520D0
 .L_pool_06032214:
@@ -235,11 +235,11 @@ FUN_0603209C:
     mov.l .L_pool_0603231C, r2
     bsr FUN_06032010
     mov.b r14, @r2
-    mov.l .L_pool_06032320, r2
-    mov.l .L_pool_06032324, r1
+    mov.l .L_SCENE_TICKS_06032320, r2
+    mov.l .L_CAMERA_CAR_06032324, r1
     mov.w r14, @r2
     mov.l @r1, r3
-    mov.w .L_wpool_0603230C, r0
+    mov.w .L_CAR_BLOCK_NUMBER_0603230C, r0
     mov.l .L_pool_06032328, r2
     mov.w @(r0, r3), r0
     mov.l .L_pool_0603232C, r3
@@ -252,7 +252,7 @@ FUN_0603209C:
     mov.b @(r0, r1), r3
     mov.l .L_pool_06032334, r0
     shll r3
-    mov.l .L_pool_06032338, r1
+    mov.l .L_ATTRACT_TICKS_06032338, r1
     tst r13, r13
     mov.w @(r0, r3), r2
     bt/s .L_06032294

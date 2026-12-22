@@ -9,9 +9,9 @@ FUN_0602FD38:
     mov r13, r3
     sts.l pr, @-r15
     mov r13, r2
-    mov.l .L_pool_0602FE00, r4
+    mov.l .L_PADS_0602FE00, r4
     shll r3
-    mov.l .L_pool_0602FDF8, r14
+    mov.l .L_CAMERA_0602FDF8, r14
     add #-0x4, r15
     add r2, r3
     shll2 r3
@@ -24,9 +24,9 @@ xref_0602FD5A:
     tst r3, r1
     bt .L_0602FD6A
     mov.l @r14, r2
-    mov.w @(14, r2), r0
+    mov.w @(CAM_YAW, r2), r0
     add r5, r0
-    mov.w r0, @(14, r2)
+    mov.w r0, @(CAM_YAW, r2)
 .L_0602FD6A:
     mov r13, r3
     mov.l .L_pool_0602FE04, r12
@@ -41,9 +41,9 @@ xref_0602FD5A:
     tst r12, r1
     bt .L_0602FD8A
     mov.l @r14, r3
-    mov.w @(14, r3), r0
+    mov.w @(CAM_YAW, r3), r0
     sub r5, r0
-    mov.w r0, @(14, r3)
+    mov.w r0, @(CAM_YAW, r3)
 .L_0602FD8A:
     mov r13, r0
     mov.w .L_wpool_0602FDF2, r7
@@ -75,9 +75,9 @@ xref_0602FD5A:
     tst r6, r1
     bt .L_0602FDCA
     mov.l @r14, r3
-    mov.w @(12, r3), r0
+    mov.w @(CAM_PITCH, r3), r0
     add r5, r0
-    mov.w r0, @(12, r3)
+    mov.w r0, @(CAM_PITCH, r3)
 .L_0602FDCA:
     mov r13, r3
     mov r13, r2
@@ -91,13 +91,13 @@ xref_0602FD5A:
     tst r7, r1
     bt .L_0602FE86
     mov.l @r14, r3
-    mov.w @(12, r3), r0
+    mov.w @(CAM_PITCH, r3), r0
     sub r5, r0
-    mov.w r0, @(12, r3)
+    mov.w r0, @(CAM_PITCH, r3)
     bra .L_0602FE86
     nop
-.L_wpool_0602FDEC:
-    .2byte 0x00B4
+.L_CAR_FLIP_0602FDEC:
+    .2byte CAR_FLIP
 .L_wpool_0602FDEE:
     .2byte 0x016C
 .L_wpool_0602FDF0:
@@ -109,12 +109,12 @@ xref_0602FD5A:
 .L_wpool_0602FDF6:
     .2byte 0xFFFF
     .balign 4
-.L_pool_0602FDF8:
-    .4byte 0x06052094
-.L_pool_0602FDFC:
-    .4byte 0x06052098
-.L_pool_0602FE00:
-    .4byte 0x060072C4
+.L_CAMERA_0602FDF8:
+    .4byte CAMERA
+.L_CAMERA_CAR_0602FDFC:
+    .4byte CAMERA_CAR
+.L_PADS_0602FE00:
+    .4byte PADS
 .L_pool_0602FE04:
     .4byte 0x00008000
 .L_0602FE08:
@@ -131,9 +131,9 @@ xref_0602FD5A:
     tst r6, r1
     bt .L_0602FE28
     mov.l @r14, r3
-    mov.l @(28, r3), r2
+    mov.l @(CAM_OFFSET_Z, r3), r2
     add r5, r2
-    mov.l r2, @(28, r3)
+    mov.l r2, @(CAM_OFFSET_Z, r3)
 .L_0602FE28:
     mov r13, r3
     mov r13, r2
@@ -147,9 +147,9 @@ xref_0602FD5A:
     tst r7, r1
     bt .L_0602FE86
     mov.l @r14, r3
-    mov.l @(28, r3), r2
+    mov.l @(CAM_OFFSET_Z, r3), r2
     sub r5, r2
-    mov.l r2, @(28, r3)
+    mov.l r2, @(CAM_OFFSET_Z, r3)
     bra .L_0602FE86
     nop
 .L_0602FE4A:
@@ -165,9 +165,9 @@ xref_0602FD5A:
     tst r6, r2
     bt .L_0602FE68
     mov.l @r14, r3
-    mov.l @(4, r3), r2
+    mov.l @(CAM_Y, r3), r2
     add r12, r2
-    mov.l r2, @(4, r3)
+    mov.l r2, @(CAM_Y, r3)
 .L_0602FE68:
     mov r13, r3
     mov r13, r2
@@ -181,9 +181,9 @@ xref_0602FD5A:
     tst r7, r1
     bt .L_0602FE86
     mov.l @r14, r3
-    mov.l @(4, r3), r2
+    mov.l @(CAM_Y, r3), r2
     sub r12, r2
-    mov.l r2, @(4, r3)
+    mov.l r2, @(CAM_Y, r3)
 .L_0602FE86:
     mov r13, r1
     mov r13, r3
@@ -198,16 +198,16 @@ xref_0602FD5A:
     tst r3, r2
     bt .L_0602FECE
     mov.l @r14, r4
-    mov.l .L_pool_0602FF0C, r2
-    mov.w @(14, r4), r0
+    mov.l .L_sine_0602FF0C, r2
+    mov.w @(CAM_YAW, r4), r0
     jsr @r2
     mov r0, r4
-    mov.l .L_pool_0602FF10, r3
+    mov.l .L_cosine_0602FF10, r3
     shll r0
     neg r0, r0
     mov.l r0, @r15
     mov.l @r14, r4
-    mov.w @(14, r4), r0
+    mov.w @(CAM_YAW, r4), r0
     jsr @r3
     mov r0, r4
     mov.l @r14, r2
@@ -218,9 +218,9 @@ xref_0602FD5A:
     add r3, r1
     mov.l r1, @r2
     mov.l @r14, r2
-    mov.l @(8, r2), r3
+    mov.l @(CAM_Z, r2), r3
     add r4, r3
-    mov.l r3, @(8, r2)
+    mov.l r3, @(CAM_Z, r2)
 .L_0602FECE:
     extu.b r13, r13
     tst r13, r13

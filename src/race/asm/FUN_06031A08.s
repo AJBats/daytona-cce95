@@ -5,12 +5,12 @@ FUN_06031A08:
     mov.l r13, @-r15
     mov.l r12, @-r15
     mov #0x0, r13
-    mov.l .L_pool_06031A5C, r14
+    mov.l .L_GOAL_STEP_06031A5C, r14
     mov.l r11, @-r15
     mov.l r10, @-r15
     sts.l pr, @-r15
-    mov.l .L_pool_06031A54, r11
-    mov.l .L_pool_06031A58, r12
+    mov.l .L_SCENE_TICKS_06031A54, r11
+    mov.l .L_CURRENT_PLAYER_06031A58, r12
     mov.b @r14, r0
     cmp/eq #0x0, r0
     bt/s .L_06031A60
@@ -34,22 +34,22 @@ FUN_06031A08:
     .4byte 0x06013AF4
 .L_pool_06031A40:
     .4byte 0x0605161B
-.L_pool_06031A44:
-    .4byte 0x06051617
+.L_RACE_HUD_ON_06031A44:
+    .4byte RACE_HUD_ON
 .L_pool_06031A48:
     .4byte 0x002FC21C
 .L_pool_06031A4C:
     .4byte FUN_06032674
-.L_pool_06031A50:
-    .4byte 0x060072C4
-.L_pool_06031A54:
-    .4byte 0x060520C8
-.L_pool_06031A58:
-    .4byte 0x0605161C
-.L_pool_06031A5C:
-    .4byte 0x060520CC
+.L_PADS_06031A50:
+    .4byte PADS
+.L_SCENE_TICKS_06031A54:
+    .4byte SCENE_TICKS
+.L_CURRENT_PLAYER_06031A58:
+    .4byte CURRENT_PLAYER
+.L_GOAL_STEP_06031A5C:
+    .4byte GOAL_STEP
 .L_06031A60:
-    mov.l .L_pool_06031C38, r3
+    mov.l .L_play_goal_music_06031C38, r3
     jsr @r3
     nop
     mov.l .L_pool_06031C3C, r2
@@ -64,8 +64,8 @@ FUN_06031A08:
     mov.l .L_pool_06031C44, r0
     extu.b r2, r2
     mov.b r13, @(r0, r2)
-    mov #0x5C, r0
-    mov.l .L_pool_06031C48, r2
+    mov #CAR_MODE, r0
+    mov.l .L_CAMERA_CAR_06031C48, r2
     mov.l @r2, r3
     mov.l r1, @(r0, r3)
     mov.b @r12, r3
@@ -83,8 +83,8 @@ FUN_06031A08:
     mov.l .L_pool_06031C54, r3
     jsr @r3
     extu.b r4, r4
-    mov #0x2E, r0
-    mov.l .L_pool_06031C58, r3
+    mov #CAM_CHANGING, r0
+    mov.l .L_CAMERA_06031C58, r3
     mov.l @r3, r2
     mov.b @(r0, r2), r1
     tst r1, r1
@@ -101,8 +101,8 @@ FUN_06031A08:
     mov.l .L_pool_06031C54, r3
     jsr @r3
     extu.b r4, r4
-    mov.l .L_pool_06031C58, r3
-    mov #0x2E, r0
+    mov.l .L_CAMERA_06031C58, r3
+    mov #CAM_CHANGING, r0
     mov.l @r3, r2
     mov.b @(r0, r2), r1
     tst r1, r1
@@ -129,7 +129,7 @@ FUN_06031A08:
     mov.w r13, @r11
     mov.b r13, @r14
 .L_06031AF8:
-    mov.l .L_pool_06031C68, r3
+    mov.l .L_RACE_HUD_ON_06031C68, r3
     mov r10, r0
     mov.b r13, @r3
     lds.l @r15+, pr

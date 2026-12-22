@@ -20,7 +20,7 @@ FUN_060405CC:
     .2byte .L_06040622 - .L_base_060405DC
     .2byte .L_06040602 - .L_base_060405DC
 .L_060405EA:
-    bra FUN_06040634
+    bra draw_player_car
     mov #0x4, r6
 .L_wpool_060405EE:
     .2byte 0x0000

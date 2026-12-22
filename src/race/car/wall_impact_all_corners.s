@@ -1,0 +1,206 @@
+/* wall_impact_all_corners: CCE's 06037BF8-06037D57
+ * car_hits_wall's case with every corner past the wall: the same impact, with its own flip
+ * thresholds. */
+    .global wall_impact_all_corners
+wall_impact_all_corners:
+    mov.l r8, @-r15
+    mov.l r9, @-r15
+    mov.l r10, @-r15
+    exts.w r4, r4
+    mov.l @(CAR_TRAVEL, r14), r5
+    sub r4, r5
+    cmp/pz r5
+    bt .L_06037C0A
+    neg r5, r5
+.L_06037C0A:
+    mov.w .L_wpool_06037CA2, r6
+    cmp/gt r5, r6
+    bt .L_06037C1C
+    mov r6, r3
+    shll r6
+    add r6, r3
+    cmp/gt r3, r5
+    bt .L_06037C1C
+    add r6, r4
+.L_06037C1C:
+    exts.w r4, r4
+    mov.l @(CAR_TRAVEL, r14), r0
+    mov r0, r8
+    sub r4, r0
+    shll r0
+    sub r0, r8
+    mov r4, r6
+    mov.l @(CAR_TRAVEL, r14), r5
+    mov r5, r4
+    sub r6, r4
+    mov #0x1, r1
+    shll16 r1
+    exts.w r4, r4
+    shlr r1
+    cmp/pz r4
+    bt .L_06037C3E
+    add r1, r4
+.L_06037C3E:
+    shlr r1
+    cmp/ge r4, r1
+    bt .L_06037C48
+    shll r1
+    sub r1, r4
+.L_06037C48:
+    mov r4, r1
+    shar r1
+    shar r1
+    add r1, r4
+    mov.w .L_CAR_IMPACT_TURN_06037CA4, r0
+    mov.l r4, @(r0, r14)
+    sub r4, r5
+    mov.w .L_CAR_IMPACT_DIR_06037CA6, r0
+    mov.l r5, @(r0, r14)
+    mov.w .L_wpool_06037CA8, r4
+    mov.w .L_CAR_IMPACT_TICKS_06037CAA, r0
+    mov.w r4, @(r0, r14)
+    mov.w .L_CAR_FLIP_06037CAC, r0
+    mov #0x0, r13
+    mov.l @(r0, r14), r5
+    tst r5, r5
+    bf .L_06037D04
+    mov.w .L_CAR_FLIP_KIND_06037CAE, r0
+    mov.b @(r0, r14), r0
+    and #0xF, r0
+    shll r0
+    mov.l .L_pool_06037CD4, r1
+    mov.w @(r0, r1), r4
+    mov.l .L_pool_06037CD8, r1
+    mov.w @(r0, r1), r5
+    mov.l @(CAR_KMH, r14), r0
+    cmp/ge r4, r0
+    bf .L_06037CE4
+    mov.w .L_CAR_PLAYER_06037CB0, r3
+    add r14, r3
+    mov.b @r3, r3
+    shll r3
+    mov.l .L_pool_06037CDC, r0
+    add r3, r0
+    mov.w @r0, r0
+    tst r0, r0
+    bf .L_06037D04
+    mov.l .L_pool_06037CE0, r4
+    mov.w .L_CAR_EVENTS_06037CB2, r0
+    mov.l @(r0, r14), r3
+    or r4, r3
+    mov.l r3, @(r0, r14)
+    bra .L_06037D04
+    nop
+.L_CAR_KMH_06037CA0:
+    .2byte CAR_KMH
+.L_wpool_06037CA2:
+    .2byte 0x4000
+.L_CAR_IMPACT_TURN_06037CA4:
+    .2byte CAR_IMPACT_TURN
+.L_CAR_IMPACT_DIR_06037CA6:
+    .2byte CAR_IMPACT_DIR
+.L_wpool_06037CA8:
+    .2byte 0x000F
+.L_CAR_IMPACT_TICKS_06037CAA:
+    .2byte CAR_IMPACT_TICKS
+.L_CAR_FLIP_06037CAC:
+    .2byte CAR_FLIP
+.L_CAR_FLIP_KIND_06037CAE:
+    .2byte CAR_FLIP_KIND
+.L_CAR_PLAYER_06037CB0:
+    .2byte CAR_PLAYER
+.L_CAR_EVENTS_06037CB2:
+    .2byte CAR_EVENTS
+    .balign 4
+.L_pool_06037CB4:
+    /* == Ultimate: wall == */
+    .4byte 0x0000C000
+.L_pool_06037CB8:
+    .4byte FUN_06037B98
+.L_CAR_MOVED_BY_WALL_06037CBC:
+    .4byte CAR_MOVED_BY_WALL
+.L_pool_06037CC0:
+    .4byte 0x00000001
+.L_atan2_06037CC4:
+    .4byte atan2
+.L_sine_06037CC8:
+    .4byte sine
+.L_cosine_06037CCC:
+    .4byte cosine
+.L_pool_06037CD0:
+    .4byte FUN_06048180
+.L_pool_06037CD4:
+    .4byte DAT_06037DDC
+.L_pool_06037CD8:
+    .4byte DAT_06037E00
+.L_pool_06037CDC:
+    .4byte DAT_06037E24
+.L_pool_06037CE0:
+    .4byte 0x00000800
+.L_06037CE4:
+    cmp/ge r0, r5
+    bt .L_06037D04
+    mov.w .L_CAR_PLAYER_06037D1E, r3
+    add r14, r3
+    mov.b @r3, r3
+    shll r3
+    mov.l .L_pool_06037D24, r0
+    add r3, r0
+    mov.w @r0, r0
+    tst r0, r0
+    bf .L_06037D04
+    mov.l .L_pool_06037D28, r4
+    mov.w .L_CAR_EVENTS_06037D20, r0
+    mov.l @(r0, r14), r3
+    or r4, r3
+    mov.l r3, @(r0, r14)
+.L_06037D04:
+    mov.l @(CAR_SPEED, r14), r3
+    mov.w .L_CAR_WALL_KIND_06037D22, r10
+    mov.l .L_pool_06037D2C, r4
+    add r14, r10
+    mov.b @r10, r9
+    tst r9, r9
+    bt .L_06037D36
+    mov #0x1, r8
+    cmp/eq r8, r9
+    bf .L_06037D34
+    mov.l .L_pool_06037D30, r4
+    bra .L_06037D36
+    nop
+.L_CAR_PLAYER_06037D1E:
+    .2byte CAR_PLAYER
+.L_CAR_EVENTS_06037D20:
+    .2byte CAR_EVENTS
+.L_CAR_WALL_KIND_06037D22:
+    .2byte CAR_WALL_KIND
+    .balign 4
+.L_pool_06037D24:
+    .4byte DAT_06037E24
+.L_pool_06037D28:
+    .4byte 0x00001000
+.L_pool_06037D2C:
+    /* == Ultimate: wall == */
+    .4byte 0x0000DEB8
+.L_pool_06037D30:
+    .4byte 0x0000FAE1
+.L_06037D34:
+    mov.l .L_pool_06037D8C, r4
+.L_06037D36:
+    dmuls.l r3, r4
+    sts mach, r3
+    sts macl, r4
+    xtrct r3, r4
+    mov.l r4, @(CAR_SPEED, r14)
+    mov.l .L_pool_06037D90, r12
+    jsr @r12
+    nop
+    mov.l @r15+, r10
+    mov.l @r15+, r9
+    mov.l @r15+, r8
+    lds.l @r15+, pr
+    mov.l @r15+, r14
+    mov.l @r15+, r13
+    mov.l @r15+, r12
+    rts
+    nop

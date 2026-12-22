@@ -5,8 +5,8 @@ FUN_06034904:
     mov.l r13, @-r15
     mov.l r12, @-r15
     sts.l pr, @-r15
-    mov.l .L_pool_060349E8, r13
-    mov.l .L_pool_060349EC, r14
+    mov.l .L_SCENE_TICKS_060349E8, r13
+    mov.l .L_GOAL_STEP_060349EC, r14
     mov.b @r14, r0
     cmp/eq #0x0, r0
     bt/s .L_0603495A
@@ -67,7 +67,7 @@ FUN_06034904:
     mov.w @r13, r4
     cmp/gt r3, r4
     bf .L_060349A2
-    mov.l .L_pool_06034A10, r1
+    mov.l .L_PADS_06034A10, r1
     mov.w .L_wpool_060349E2, r2
     mov.w @(2, r1), r0
     extu.w r0, r0
@@ -96,7 +96,7 @@ FUN_06034904:
     mov.l .L_pool_06034A1C, r3
     jsr @r3
     nop
-    mov.l .L_pool_06034A20, r3
+    mov.l .L_FADE_STATE_06034A20, r3
     mov.b @r3, r2
     tst r2, r2
     bf .L_060349BC

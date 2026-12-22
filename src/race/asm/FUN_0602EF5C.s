@@ -3,7 +3,7 @@
 FUN_0602EF5C:
     mov.l r14, @-r15
     sts.l pr, @-r15
-    mov.l .L_pool_0602F0F4, r3
+    mov.l .L_PAUSED_0602F0F4, r3
     add #-0x4, r15
     mov.l r4, @r15
     mov.b @r3, r1

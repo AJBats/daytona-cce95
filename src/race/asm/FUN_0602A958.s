@@ -9,7 +9,7 @@ FUN_0602A958:
     mov.l .L_pool_0602A9D0, r1
     add r10, r1
     mov.l @r1, r4
-    mov.l .L_pool_0602A9D4, r0
+    mov.l .L_atan2_0602A9D4, r0
     jsr @r0
     nop
     mov.l .L_pool_0602A9D8, r1
@@ -67,8 +67,8 @@ FUN_0602A958:
     .4byte 0x00000058
 .L_pool_0602A9D0:
     .4byte 0x0000005C
-.L_pool_0602A9D4:
-    .4byte FUN_06047E0C
+.L_atan2_0602A9D4:
+    .4byte atan2
 .L_pool_0602A9D8:
     .4byte 0x00000056
 .L_pool_0602A9DC:

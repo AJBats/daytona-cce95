@@ -3,7 +3,7 @@
 FUN_06042454:
     mov.l r13, @-r15
     mov.l r12, @-r15
-    mov.l .L_pool_060424B0, r13
+    mov.l .L_CARS_060424B0, r13
     mov.l .L_pool_060424B4, r3
     mov.b @r3, r12
     extu.b r12, r12
@@ -57,7 +57,7 @@ FUN_06042454:
 .L_wpool_060424AE:
     .2byte 0x01D8
     .balign 4
-.L_pool_060424B0:
-    .4byte 0x0605224C
+.L_CARS_060424B0:
+    .4byte CARS
 .L_pool_060424B4:
     .4byte 0x06054922

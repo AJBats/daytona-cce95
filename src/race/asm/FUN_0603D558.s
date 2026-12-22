@@ -23,7 +23,7 @@ FUN_0603D558:
     add r14, r1
     mov.w r0, @r1
     mov.l .L_pool_0603D5F4, r7
-    mov.l .L_pool_0603D5F8, r6
+    mov.l .L_COURSE_0603D5F8, r6
     mov.b @r6, r2
     extu.b r2, r2
     mov r2, r1
@@ -85,8 +85,8 @@ FUN_0603D558:
     .4byte 0x06008A5C
 .L_pool_0603D5F4:
     .4byte DAT_06050160
-.L_pool_0603D5F8:
-    .4byte 0x06054920
+.L_COURSE_0603D5F8:
+    .4byte COURSE
 .L_pool_0603D5FC:
     .4byte 0x002FC233
 .L_pool_0603D600:
@@ -131,7 +131,7 @@ FUN_0603D558:
     jsr @r3
     mov.l r15, @-r15
     mov #0x0, r2
-    mov.l .L_pool_0603D6D0, r1
+    mov.l .L_double_multiply_0603D6D0, r1
     mov.l r2, @-r15
     mov.l .L_pool_0603D6CC, r2
     mov.l r2, @-r15
@@ -200,8 +200,8 @@ FUN_0603D558:
     .4byte FUN_0604CEF0
 .L_pool_0603D6CC:
     .4byte 0x40F00000
-.L_pool_0603D6D0:
-    .4byte FUN_0604CFE8
+.L_double_multiply_0603D6D0:
+    .4byte double_multiply
 .L_pool_0603D6D4:
     .4byte FUN_0604CE64
 .L_pool_0603D6D8:

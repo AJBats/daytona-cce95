@@ -19,7 +19,7 @@ FUN_06033AAC:
     mov #0x0, r3
     mov.b r3, @r6
     mov r4, r0
-    mov.l .L_pool_06033C40, r3
+    mov.l .L_TWO_PLAYER_06033C40, r3
     add #0x30, r0
     mov.b r0, @(2, r14)
     mov.b @r3, r0

@@ -31,7 +31,7 @@ FUN_060458D8:
     mov.w @r8+, r0
     bf/s .L_06045926
     mov.w r0, @(130, gbr)
-    bsr FUN_06045A2C
+    bsr model_quad
     mov.l r7, @-r15
     mov.l @r15+, r7
     dt r7
@@ -43,7 +43,7 @@ FUN_060458D8:
     rts
     ldc.l @r15+, gbr
 .L_06045926:
-    bsr FUN_06045A7E
+    bsr model_triangle
     mov.l r7, @-r15
     mov.l @r15+, r7
     dt r7

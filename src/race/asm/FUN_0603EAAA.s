@@ -128,19 +128,19 @@ FUN_0603EAAA:
     mov r1, r10
     mov r2, r11
     mov r3, r12
-    mov.l .L_pool_0603EC30, r0
+    mov.l .L_atan2_0603EC30, r0
     jsr @r0
     mov r1, r5
     mov r11, r4
     mov.w r0, @(16, gbr)
-    mov.l .L_pool_0603EC30, r0
+    mov.l .L_atan2_0603EC30, r0
     jsr @r0
     mov r12, r5
     neg r0, r0
     mov.w r0, @(12, gbr)
     mov r0, r2
     mov.l .L_pool_0603EC34, r5
-    mov.l .L_pool_0603EC38, r1
+    mov.l .L_sine_0603EC38, r1
     jsr @r1
     mov r0, r4
     dmuls.l r0, r5

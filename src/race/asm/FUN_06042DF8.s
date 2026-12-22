@@ -2,7 +2,7 @@
     .global FUN_06042DF8
 FUN_06042DF8:
     mov.l r14, @-r15
-    mov #0x12, r0
+    mov #CAR_PLAYER, r0
     mov.l .L_pool_06042F14, r2
     mov.l r13, @-r15
     mov.l r12, @-r15
@@ -65,7 +65,7 @@ FUN_06042DF8:
     mov.l .L_pool_06042F20, r2
     mov #0x3, r9
     mov.l .L_pool_06042F24, r8
-    mov #0x12, r0
+    mov #CAR_PLAYER, r0
     mov.l .L_pool_06042F28, r10
     mov r11, r13
     mov.b @(r0, r12), r14
@@ -74,7 +74,7 @@ FUN_06042DF8:
     exts.w r14, r14
     add r2, r14
 .L_06042E86:
-    mov #0x12, r0
+    mov #CAR_PLAYER, r0
     mov.b @(r0, r12), r3
     tst r13, r13
     mov #0x52, r0

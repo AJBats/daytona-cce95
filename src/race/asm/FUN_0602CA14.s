@@ -3,9 +3,9 @@
 FUN_0602CA14:
     mov.l r14, @-r15
     mov.l r12, @-r15
-    mov.l .L_pool_0602CAE4, r4
-    mov.l .L_pool_0602CAE8, r3
-    mov.w .L_wpool_0602CADE, r0
+    mov.l .L_PLAYER_RECORD_2_0602CAE4, r4
+    mov.l .L_CAMERA_CAR_0602CAE8, r3
+    mov.w .L_CAR_COURSE_BLOCK_0602CADE, r0
     mov.l @r3, r5
     mov.l @(r0, r5), r5
     mov.b @r5, r2
@@ -114,17 +114,17 @@ FUN_0602CA14:
     mov r14, r0
     bra .L_0602CAFA
     mov.b r0, @(4, r4)
-.L_wpool_0602CADE:
-    .2byte 0x0154
+.L_CAR_COURSE_BLOCK_0602CADE:
+    .2byte CAR_COURSE_BLOCK
 .L_wpool_0602CAE0:
     .2byte 0x00FF
 .L_wpool_0602CAE2:
     .2byte 0xFFFF
     .balign 4
-.L_pool_0602CAE4:
-    .4byte 0x06051C2C
-.L_pool_0602CAE8:
-    .4byte 0x06052098
+.L_PLAYER_RECORD_2_0602CAE4:
+    .4byte PLAYER_RECORD_2
+.L_CAMERA_CAR_0602CAE8:
+    .4byte CAMERA_CAR
 .L_pool_0602CAEC:
     .4byte 0x0000FFFF
 .L_0602CAF0:

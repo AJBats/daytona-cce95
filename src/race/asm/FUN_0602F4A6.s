@@ -3,7 +3,7 @@
 FUN_0602F4A6:
     mov.l r14, @-r15
     sts.l macl, @-r15
-    mov.l .L_pool_0602F53C, r2
+    mov.l .L_TWO_PLAYER_0602F53C, r2
     mov.b @r2, r3
     tst r3, r3
     bf/s .L_0602F4B8

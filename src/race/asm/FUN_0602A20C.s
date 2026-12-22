@@ -12,7 +12,7 @@ FUN_0602A20C:
     mov.l @(4, r1), r4
     mov.l @(8, r1), r7
     mov.l @(12, r1), r8
-    mov.l .L_pool_0602A294, r2
+    mov.l .L_SECTOR_MAP_0602A294, r2
     mov.l @r2, r2
     mov.l @r2, r0
     add r2, r0
@@ -75,8 +75,8 @@ FUN_0602A20C:
     .4byte FUN_06045698
 .L_pool_0602A290:
     .4byte 0x06005100
-.L_pool_0602A294:
-    .4byte 0x06054934
+.L_SECTOR_MAP_0602A294:
+    .4byte SECTOR_MAP
 .L_pool_0602A298:
     .4byte 0x0605173C
 .L_pool_0602A29C:

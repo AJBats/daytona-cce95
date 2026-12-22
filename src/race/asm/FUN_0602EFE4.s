@@ -5,7 +5,7 @@ FUN_0602EFE4:
     extu.b r5, r14
     mov.l .L_pool_0602F104, r3
     shll2 r14
-    mov.l .L_pool_0602F0C0, r1
+    mov.l .L_TWO_PLAYER_0602F0C0, r1
     sts.l macl, @-r15
     add #-0x4, r15
     mov.b r4, @r15

@@ -19,8 +19,8 @@ FUN_0602D13A:
 .L_0602D158:
     mov.l .L_pool_0602D1CC, r8
     mov #0xA, r5
-    mov.l .L_pool_0602D1D0, r12
-    mov.l .L_pool_0602D1D4, r13
+    mov.l .L_CAMERA_CAR_0602D1D0, r12
+    mov.l .L_RACE_PLACE_0602D1D4, r13
     mov.l .L_pool_0602D1D8, r4
     mov.l .L_pool_0602D1DC, r3
     mov.b @r3, r0
@@ -85,10 +85,10 @@ xref_0602D166:
     .4byte 0x06051F92
 .L_pool_0602D1CC:
     .4byte FUN_0602C0A2
-.L_pool_0602D1D0:
-    .4byte 0x06052098
-.L_pool_0602D1D4:
-    .4byte 0x06051F54
+.L_CAMERA_CAR_0602D1D0:
+    .4byte CAMERA_CAR
+.L_RACE_PLACE_0602D1D4:
+    .4byte RACE_PLACE
 .L_pool_0602D1D8:
     .4byte 0x06051F94
 .L_pool_0602D1DC:

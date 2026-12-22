@@ -17,9 +17,9 @@ FUN_0602CB26:
     nop
 .L_0602CB42:
     mov r15, r5
-    mov.l .L_pool_0602CC60, r13
+    mov.l .L_CAMERA_CAR_0602CC60, r13
     add #0x20, r5
-    mov.w .L_wpool_0602CC54, r0
+    mov.w .L_CAR_COURSE_BLOCK_0602CC54, r0
     mov r5, r3
     mov.l @r13, r4
     mov r3, r6
@@ -71,7 +71,7 @@ FUN_0602CB26:
     mov.l r3, @(12, r15)
     mov.l @r13, r2
     mov.l @r6, r1
-    mov.l @(8, r2), r0
+    mov.l @(CAR_Z, r2), r0
     sts macl, r6
     mov.l .L_pool_0602CC64, r2
     sub r1, r0
@@ -128,7 +128,7 @@ FUN_0602CB26:
     mov.l @r13, r1
     mov r0, r4
     mov.l .L_pool_0602CC70, r3
-    mov.l @(52, r1), r1
+    mov.l @(CAR_KMH, r1), r1
     shll8 r1
     jsr @r3
     mov #0x6C, r0
@@ -154,8 +154,8 @@ FUN_0602CB26:
     mov.l @r15+, r13
     rts
     mov.l @r15+, r14
-.L_wpool_0602CC54:
-    .2byte 0x0154
+.L_CAR_COURSE_BLOCK_0602CC54:
+    .2byte CAR_COURSE_BLOCK
 .L_wpool_0602CC56:
     .2byte 0x0100
 .L_wpool_0602CC58:
@@ -165,8 +165,8 @@ FUN_0602CB26:
     .balign 4
 .L_pool_0602CC5C:
     .4byte 0x002FC233
-.L_pool_0602CC60:
-    .4byte 0x06052098
+.L_CAMERA_CAR_0602CC60:
+    .4byte CAMERA_CAR
 .L_pool_0602CC64:
     .4byte 0x06008A5C
 .L_pool_0602CC68:

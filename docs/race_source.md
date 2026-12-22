@@ -6,7 +6,10 @@ puts it on the disc; nothing of CCE's RACE.BIN is used. The other programs are s
 patches/*.patch applied.
 
 - `src/race/race.s` lists the files in the order they go into the program. A file holds a function or
-  a block of data, named for the address it had in CCE.
+  a block of data.
+- What our changes touch is named, and filed by subject: `src/race/car/slide_step.s`. The rest is in
+  `src/race/asm`, named for the address it had in CCE (FUN_ code, DAT_ data).
+- `src/race/names.s` has the names of variables and of the fields of a car, a camera and a key config.
 - Everything is plain SH-2 assembly for the GNU assembler. race.s includes the other files, so they
   assemble as one and share their labels. Addresses inside the program are labels, so code can grow,
   shrink and move.
@@ -19,11 +22,28 @@ The disassembly comes from saturn-daytona-cce-re, which stays the reference for 
 programs. The first build from source was the same, byte for byte, as the patched RACE.BIN before it
 (SHA-1 c3647619c06915914f847f4e2285cd0a2d9cbc16).
 
+## Names
+
+A name says what the code does, read from the code itself. Nothing was taken from older notes. The
+first line of a named file has the address CCE had it at, and the lines after it say what it does.
+
+- A file or a line of names.s that says "guess" has a name that fits but isn't proven. No name at all
+  (FUN_, DAT_, a bare number) means nobody has worked it out. Leave it so until someone has.
+- `unused_0603C994` and the like are CCE functions nothing runs, whose space holds code of ours.
+- A constant a function loads from the list after it has a label that says what it is:
+  `mov.w .L_CAR_SLIP_06035BF8, r3` puts CAR_SLIP's offset in r3. `.L_pool_` and `.L_wpool_` labels
+  hold plain numbers, or something with no name.
+- In the code, a car's offset is written as a name (`CAR_SLIP`) only where following the code shows
+  that the register holds a player's car; the same for CAM_ and KEYS_. A bare offset next to them is
+  one this couldn't show, or a field with no name yet. The computer's cars have a layout of their own.
+- A wrong name does harm, and the build can't catch one: the bytes are the same whatever it's called.
+  To change one, read the code first, and change names.s or the file's name, label and first lines.
+
 ## Limits
 
 - **06028000-0602980F stays put.** The main program enters it by address.
-- **The program can't grow past 06051608.** CCE's variables start there, and the source still names
-  them by number. CCE's dead code and the caves our patches lived in are still there: room for about
+- **The program can't grow past 06051608.** CCE's variables start there, at fixed
+  addresses (src/race/names.s has the ones with names). CCE's dead code and the caves our patches lived in are still there: room for about
   4 KB.
 - **060353EA's branch to `steering_choice_gains_hook`** is 4 bytes from its limit. The assembler stops
   with an error if they move further apart.
@@ -47,64 +67,64 @@ tools/cave_check.py checks the patched programs, not this one.
 Elsewhere in docs/, src/ and tools/, `patches/<change>.s` or `.patch` for one of these means the change
 in src/race. The old files are in git before the commit that removed them.
 
-| Change | Files in src/race/asm |
+| Change | Files under src/race |
 |---|---|
-| ai_split | FUN_06028000, FUN_0603E340, FUN_0603E394, FUN_0603E60C |
-| attract | FUN_06028000, FUN_06028DCA, FUN_060291E0, FUN_0603C796, FUN_0603C96C, FUN_0603CD32, FUN_0603E340, FUN_0603E394, FUN_0603E4A4 |
-| attract_choice | FUN_060291E0 |
-| bgm_tables | FUN_06030BA4, FUN_06030E44, FUN_06031848, FUN_060322A0, FUN_0603C994 |
-| brake_pedal | FUN_0603704A, FUN_0604D580, FUN_0604D6B8 |
-| bucket_scan | FUN_0603E60C, FUN_06047748, FUN_06047866 |
-| camera | FUN_06028000, FUN_06030090, FUN_0603043A, FUN_060308C0, FUN_06034D32, FUN_06035EE8, FUN_06037E28, FUN_0603C338, FUN_0603C796, FUN_0603C994, FUN_06045368, FUN_060453B8, FUN_060455E2, FUN_060479D6 |
-| car_choice | FUN_0603344E, FUN_0603C6A0, FUN_0603C994, FUN_06040280 |
-| car_contact | FUN_06035904, FUN_06035EE8, FUN_0603A784, FUN_0603AB66, FUN_0603AF00 |
-| car_job | FUN_06029A78, FUN_0603E4A4, FUN_0603E60C |
-| car_rescale | FUN_0604CF44 |
-| car_traits | FUN_06035B30, FUN_06035EE8, FUN_06035F48 |
-| course_list | FUN_06029A78, FUN_0602A118, FUN_0603E3E8, FUN_06043C20 |
-| course_split | FUN_0602A2FC |
-| crash_inputs | FUN_06037E28 |
-| edit_keys | FUN_0602FB94, FUN_06034F3C, FUN_0603631C |
-| endurance | FUN_060291E0, FUN_0603C994 |
-| gearbox | FUN_06039952, FUN_0604D83C, FUN_0604D94C |
-| grid_pedals | FUN_06036EB4, FUN_06036F40, FUN_060374F2, FUN_06037592 |
-| grip_filter | FUN_060354A0, FUN_06035624, FUN_06036FDE |
-| grip_recovery | FUN_06035750 |
-| ground_pitch | FUN_060386D8, FUN_06038A82, FUN_0603C304 |
-| high_speed_grip_loss | FUN_06035F48 |
-| hoods | FUN_06033B62, FUN_06033BD6 |
-| hornet_rear_stiffness | FUN_0604CF44 |
-| hornet_yaw_gain | FUN_0604CF44 |
-| kmh_cap | FUN_0604D6B8 |
-| lateral_force_filter | FUN_06035C98 |
-| line_direction | FUN_06046E0E, FUN_06047588 |
-| livery | FUN_0603C994, FUN_06040280 |
-| music_tracks | FUN_060291E0 |
-| near_clip | FUN_0603344E, FUN_060463E4 |
-| reflection | FUN_06028000, FUN_0603C46C, FUN_0603C796, FUN_0603C994, FUN_0603E60C |
-| road_direction | FUN_06036BB8, FUN_0603C338, FUN_0603C46C |
-| rotation_atan | FUN_06032918, FUN_06035F48 |
-| rotation_clamp | FUN_06035F48, FUN_0603C46C |
-| sector_fallback | FUN_06029E90, FUN_0603C6A0 |
-| slide_rate | FUN_06035F48 |
-| slip_limit | FUN_06035F48 |
-| slipstream | FUN_0604DC40, FUN_0604DEEC |
-| spin_rates | FUN_06039DCC, FUN_0604D6B8, FUN_0604D780 |
-| start_signal | FUN_0602F036, FUN_0602F054, FUN_0602F072, FUN_06030DEE, FUN_060431C6, FUN_060431F8 |
-| steer_deadzone | FUN_0604D580 |
-| steer_hold | FUN_06032918, FUN_06036DA6, FUN_0603C46C |
-| steering | FUN_060370A0 |
-| steering_choice | FUN_060352E8, FUN_0603631C, FUN_06036DA6, FUN_06036EB4 |
-| stick | FUN_06037364 |
-| straightening | FUN_06035C98 |
-| surfaces | FUN_06030D20, FUN_06035624, FUN_06036BB8, FUN_060405F8, FUN_0604DC40 |
-| throttle | FUN_06032918 |
-| title | FUN_06028DCA, FUN_0602F564, FUN_0602F7C0, FUN_06031DFA |
-| trigger_pedals | FUN_0603631C, FUN_0603740E, FUN_06037442 |
-| tyre_sound | FUN_06030AFA, FUN_06030BA4, FUN_06039014 |
-| vdp1x | FUN_06028DCA, FUN_06036FDE, FUN_0603E3E8, FUN_06045A2C, FUN_06045A7E, FUN_06045B74 |
-| wall | FUN_06036790, FUN_06037654, FUN_06037BF8, FUN_06037D74, DAT_0604E114 |
-| wheel | FUN_060352E8, FUN_06035F48, FUN_0603631C, FUN_06037200, FUN_0604D380, FUN_0604D780 |
-| wheel_filter | FUN_06032918, FUN_0604D780 |
-| wheelspin | FUN_06035B30, FUN_06035C58 |
-| wheelspin_thresholds | FUN_0604CF44 |
+| ai_split | race/race_frame, ai/ai_cars_master, ai/ai_cars_slave, draw/unused_slave_ai_draw |
+| attract | race/race_frame, race/race_load, race/race_start, unused/unused_0603C796, unused/unused_0603C96C, unused/unused_0603CD32, ai/ai_cars_master, ai/ai_cars_slave, draw/draw_ai_cars |
+| attract_choice | race/race_start |
+| bgm_tables | sound/play_goal_music, FUN_06030E44, race/goal_step, race/ending_tick, unused/unused_0603C994 |
+| brake_pedal | input/brake_button, car/scale_controls, car/kmh_and_wheel_turn |
+| bucket_scan | draw/unused_slave_ai_draw, draw/link_buckets, draw/link_buckets_slave |
+| camera | race/race_frame, camera/chase_camera_step, camera/rolling_start_camera, camera/camera_script_step, race/first_car_tick, car/car_camera_yaw, car/player_car_tick, unused/unused_0603C338, unused/unused_0603C796, unused/unused_0603C994, draw/render_setup_one_player, draw/render_contexts_two_player, draw/render_start_both, draw/vdp1_setup_one_player |
+| car_choice | draw/unused_0603344E, unused/unused_0603C6A0, unused/unused_0603C994, draw/load_player_car |
+| car_contact | car/tyre_forces, car/car_camera_yaw, car/car_contact_faster, car/car_contact_slower, car/car_contact_two_player |
+| car_job | draw/draw_view, draw/draw_ai_cars, draw/unused_slave_ai_draw |
+| car_rescale | math/double_multiply_special |
+| car_traits | car/wheelspin_step, car/car_camera_yaw, car/slide_step |
+| course_list | draw/draw_view, course/draw_sector_list, unused/unused_0603E3E8, unused/unused_06043C20 |
+| course_split | course/split_sector_list |
+| crash_inputs | car/player_car_tick |
+| edit_keys | camera/camera_setup, car/car_setup, car/unused_analog_slide_step |
+| endurance | race/race_start, unused/unused_0603C994 |
+| gearbox | car/grid_revs, car/gearbox_automatic, car/gearbox_manual |
+| grid_pedals | input/grid_input_analog_pad, input/gear_buttons, input/grid_gear_buttons, input/grid_pedals |
+| grip_filter | car/tyre_grip_limits, car/surface_grip, input/unused_throttle_button |
+| grip_recovery | car/grip_events |
+| ground_pitch | car/car_on_ground, car/car_course_position, unused/unused_0603C304 |
+| high_speed_grip_loss | car/slide_step |
+| hoods | draw/load_hood_picture, draw/load_hood_picture_two_player |
+| hornet_rear_stiffness | math/double_multiply_special |
+| hornet_yaw_gain | math/double_multiply_special |
+| kmh_cap | car/kmh_and_wheel_turn |
+| lateral_force_filter | car/turn_car |
+| line_direction | draw/guard_band_clip, draw/polygon_first_corner |
+| livery | unused/unused_0603C994, draw/load_player_car |
+| music_tracks | race/race_start |
+| near_clip | draw/unused_0603344E, draw/model_transform |
+| reflection | race/race_frame, unused/unused_0603C46C, unused/unused_0603C796, unused/unused_0603C994, draw/unused_slave_ai_draw |
+| road_direction | car/corner_contact, unused/unused_0603C338, unused/unused_0603C46C |
+| rotation_atan | input/unused_06032918, car/slide_step |
+| rotation_clamp | car/slide_step, unused/unused_0603C46C |
+| sector_fallback | course/split_sectors_by_cost, unused/unused_0603C6A0 |
+| slide_rate | car/slide_step |
+| slip_limit | car/slide_step |
+| slipstream | car/offroad_drag, car/two_player_catch_up |
+| spin_rates | car/spin_out_step, car/kmh_and_wheel_turn, car/front_wheel_angle_step |
+| start_signal | hud/start_board_task_a, hud/start_board_task_b, hud/start_board_wait, hud/start_lights_place, race/start_lights_init, race/start_lights_draw |
+| steer_deadzone | car/scale_controls |
+| steer_hold | input/unused_06032918, input/input_analog_pad, unused/unused_0603C46C |
+| steering | input/steer_dpad |
+| steering_choice | car/car_tick, car/unused_analog_slide_step, input/input_analog_pad, input/grid_input_analog_pad |
+| stick | input/steer_stick |
+| straightening | car/turn_car |
+| surfaces | sound/tunnel_echo_step, car/surface_grip, car/corner_contact, draw/draw_player_car, car/offroad_drag |
+| throttle | input/unused_06032918 |
+| title | race/race_load, attract/unused_cce_title_start, attract/unused_cce_title_blink, attract/cce_attract_tick |
+| trigger_pedals | car/unused_analog_slide_step, input/gas_trigger, input/brake_trigger |
+| tyre_sound | sound/engine_sound_step, sound/play_goal_music, sound/car_tyre_sound |
+| vdp1x | race/race_load, input/unused_throttle_button, unused/unused_0603E3E8, draw/model_quad, draw/model_triangle, draw/polygon_quad |
+| wall | car/move_car, car/car_hits_wall, car/wall_impact_all_corners, car/count_scrape_ticks, DAT_0604E114 |
+| wheel | car/car_tick, car/slide_step, car/unused_analog_slide_step, input/steer_wheel, car/car_drive_tick, car/front_wheel_angle_step |
+| wheel_filter | input/unused_06032918, car/front_wheel_angle_step |
+| wheelspin | car/wheelspin_step, car/start_wheelspin_timer |
+| wheelspin_thresholds | math/double_multiply_special |

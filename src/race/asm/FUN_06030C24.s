@@ -6,10 +6,10 @@ FUN_06030C24:
     mov.l .L_pool_06030E50, r3
     jsr @r3
     mov #0x1, r4
-    mov.l .L_pool_06030E54, r2
+    mov.l .L_COURSE_06030E54, r2
     mov.l .L_pool_06030E58, r0
     mov.b @r2, r4
-    mov.l .L_pool_06030E5C, r5
+    mov.l .L_bgm_tables_bgm_endings_06030E5C, r5
     extu.b r4, r4
     mov.b @(r0, r4), r0
     mov.b @(r0, r5), r14

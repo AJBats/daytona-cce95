@@ -2,7 +2,7 @@
     .global FUN_060348AE
 FUN_060348AE:
     mov #0x3C, r2
-    mov.l .L_pool_060348F4, r6
+    mov.l .L_SCENE_TICKS_060348F4, r6
     mov.w @r6, r3
     add #0x1, r3
     mov.w r3, @r6
@@ -10,7 +10,7 @@ FUN_060348AE:
     cmp/gt r2, r4
     bf/s .L_060348D4
     mov #0x0, r5
-    mov.l .L_pool_06034900, r1
+    mov.l .L_PADS_06034900, r1
     mov.w @(2, r1), r0
     mov.w .L_wpool_060348DA, r3
     extu.w r0, r0
@@ -37,17 +37,17 @@ FUN_060348AE:
     .4byte 0x060540B6
 .L_pool_060348E4:
     .4byte 0x060523C1
-.L_pool_060348E8:
-    .4byte 0x06054920
+.L_COURSE_060348E8:
+    .4byte COURSE
 .L_pool_060348EC:
     .4byte 0x06051BC4
 .L_pool_060348F0:
     .4byte 0x06007FE4
-.L_pool_060348F4:
-    .4byte 0x060520C8
+.L_SCENE_TICKS_060348F4:
+    .4byte SCENE_TICKS
 .L_pool_060348F8:
     .4byte 0x06013374
 .L_pool_060348FC:
     .4byte 0x002FC21C
-.L_pool_06034900:
-    .4byte 0x060072C4
+.L_PADS_06034900:
+    .4byte PADS

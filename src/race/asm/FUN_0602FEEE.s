@@ -8,7 +8,7 @@ FUN_0602FEEE:
     mov.l r10, @-r15
     sts.l pr, @-r15
     sts.l macl, @-r15
-    mov.l .L_pool_0602FF18, r2
+    mov.l .L_TWO_PLAYER_0602FF18, r2
     mov.b @r2, r3
     tst r3, r3
     bf .L_0602FF1C
@@ -19,16 +19,16 @@ FUN_0602FEEE:
 .L_wpool_0602FF0A:
     .2byte 0x0600
     .balign 4
-.L_pool_0602FF0C:
-    .4byte FUN_06047D20
-.L_pool_0602FF10:
-    .4byte FUN_06047D3C
+.L_sine_0602FF0C:
+    .4byte sine
+.L_cosine_0602FF10:
+    .4byte cosine
 .L_pool_0602FF14:
     .4byte FUN_06029588
-.L_pool_0602FF18:
-    .4byte 0x0605492A
+.L_TWO_PLAYER_0602FF18:
+    .4byte TWO_PLAYER
 .L_0602FF1C:
-    mov.l .L_pool_06030068, r3
+    mov.l .L_CURRENT_PLAYER_06030068, r3
     mov #0xE, r1
     mov.b @r3, r12
     extu.b r12, r12
@@ -38,7 +38,7 @@ FUN_0602FEEE:
 .L_0602FF2A:
     mov r12, r5
     mov.l .L_pool_0603006C, r11
-    mov.l .L_pool_06030070, r13
+    mov.l .L_CAMERA_06030070, r13
     mov.l .L_pool_06030074, r14
     jsr @r14
     mov #0x4, r4
@@ -52,21 +52,21 @@ FUN_0602FEEE:
     mov.l @r13, r4
     mov r0, r5
     jsr @r11
-    mov.l @(4, r4), r4
+    mov.l @(CAM_Y, r4), r4
     mov r12, r5
     jsr @r14
     mov #0x18, r4
     mov r0, r5
     mov.l @r13, r4
     jsr @r11
-    mov.l @(8, r4), r4
+    mov.l @(CAM_Z, r4), r4
     mov r12, r5
     jsr @r14
     mov #0x22, r4
     mov.l @r13, r4
     mov r0, r5
     jsr @r11
-    mov.l @(28, r4), r4
+    mov.l @(CAM_OFFSET_Z, r4), r4
     mov.l .L_pool_06030078, r10
     mov r12, r11
     add #0x1, r11
@@ -75,7 +75,7 @@ FUN_0602FEEE:
     mov #0x4, r4
     mov.l @r13, r4
     mov r0, r5
-    mov.w @(12, r4), r0
+    mov.w @(CAM_PITCH, r4), r0
     jsr @r10
     mov r0, r4
     mov r11, r5
@@ -83,7 +83,7 @@ FUN_0602FEEE:
     mov #0xE, r4
     mov.l @r13, r4
     mov r0, r5
-    mov.w @(14, r4), r0
+    mov.w @(CAM_YAW, r4), r0
     jsr @r10
     mov r0, r4
     mov r11, r5
@@ -91,7 +91,7 @@ FUN_0602FEEE:
     mov #0x18, r4
     mov.l @r13, r4
     mov r0, r5
-    mov.w @(16, r4), r0
+    mov.w @(CAM_ROLL, r4), r0
     jsr @r10
     mov r0, r4
     mov r11, r5

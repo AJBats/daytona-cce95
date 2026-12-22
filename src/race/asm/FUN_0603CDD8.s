@@ -3,7 +3,7 @@
 FUN_0603CDD8:
     mov.l r14, @-r15
     mov r4, r14
-    mov.l .L_pool_0603CE6C, r3
+    mov.l .L_COURSE_0603CE6C, r3
     sts.l pr, @-r15
     mov.l .L_pool_0603CE70, r2
     add #-0x18, r15
@@ -83,8 +83,8 @@ FUN_0603CDD8:
 .L_wpool_0603CE6A:
     .2byte 0xFFFF
     .balign 4
-.L_pool_0603CE6C:
-    .4byte 0x06054920
+.L_COURSE_0603CE6C:
+    .4byte COURSE
 .L_pool_0603CE70:
     .4byte DAT_0604F9BC
 .L_pool_0603CE74:

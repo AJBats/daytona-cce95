@@ -3,7 +3,7 @@
 FUN_0602F42C:
     sts.l macl, @-r15
     add #-0x4, r15
-    mov.l .L_pool_0602F53C, r1
+    mov.l .L_TWO_PLAYER_0602F53C, r1
     mov.b @r1, r2
     tst r2, r2
     bf .L_0602F43C

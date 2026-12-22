@@ -11,19 +11,19 @@ FUN_06034CEC:
     mov.l .L_pool_06034D74, r6
     mov.w r4, @r6
     mov.w r0, @(2, r5)
-    bsr FUN_06034F3C
+    bsr car_setup
     mov.w r0, @(2, r6)
     mov.l .L_pool_06034D78, r2
     mov #0x2, r1
     mov.b @r2, r3
     cmp/ge r1, r3
     bt .L_06034D16
-    mov.l .L_pool_06034D7C, r3
+    mov.l .L_TWO_CARS_06034D7C, r3
     mov.b @r3, r0
     cmp/eq #0x1, r0
     bf .L_06034D1A
 .L_06034D16:
-    bsr FUN_06034F3C
+    bsr car_setup
     mov #0x1, r4
 .L_06034D1A:
     mov.l .L_pool_06034D78, r3

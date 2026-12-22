@@ -3,7 +3,7 @@
 FUN_0602E372:
     mov.l r14, @-r15
     sts.l macl, @-r15
-    mov.l .L_pool_0602E3E0, r2
+    mov.l .L_TWO_PLAYER_0602E3E0, r2
     mov.b @r2, r3
     tst r3, r3
     bf .L_0602E382
@@ -11,8 +11,8 @@ FUN_0602E372:
     mov #0xC, r14
 .L_0602E382:
     extu.b r4, r14
-    mov.l .L_pool_0602E3E4, r1
-    mov #0x5C, r2
+    mov.l .L_CAMERA_CAR_0602E3E4, r1
+    mov #CAR_MODE, r2
     mov.l @r1, r0
     mov #0xE, r3
     mov.l @(r0, r2), r0
@@ -61,10 +61,10 @@ FUN_0602E372:
     .4byte 0x002E13C0
 .L_pool_0602E3DC:
     .4byte 0x002E13EC
-.L_pool_0602E3E0:
-    .4byte 0x0605492A
-.L_pool_0602E3E4:
-    .4byte 0x06052098
+.L_TWO_PLAYER_0602E3E0:
+    .4byte TWO_PLAYER
+.L_CAMERA_CAR_0602E3E4:
+    .4byte CAMERA_CAR
 .L_pool_0602E3E8:
     .4byte 0x25F800FA
 .L_pool_0602E3EC:

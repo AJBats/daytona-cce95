@@ -29,7 +29,7 @@ FUN_06044B20:
     mov.l .L_pool_06044BB0, r3
     jsr @r3
     neg r13, r4
-    mov.l .L_pool_06044BB4, r0
+    mov.l .L_VIEW_MIRRORED_06044BB4, r0
     mov.b @r0, r0
     tst r0, r0
     bt/s .L_06044B62
@@ -82,8 +82,8 @@ FUN_06044B20:
     .4byte 0x00320000
 .L_pool_06044BB0:
     .4byte FUN_060481FC
-.L_pool_06044BB4:
-    .4byte 0x06054925
+.L_VIEW_MIRRORED_06044BB4:
+    .4byte VIEW_MIRRORED
 .L_pool_06044BB8:
     .4byte 0x0C804700
 .L_pool_06044BBC:

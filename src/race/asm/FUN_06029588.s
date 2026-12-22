@@ -3,7 +3,7 @@
 FUN_06029588:
     mov.l r14, @-r15
     sts.l pr, @-r15
-    mov.l .L_pool_0602963C, r4
+    mov.l .L_PADS_0602963C, r4
     mov.l .L_pool_06029640, r14
     mov.w @(2, r4), r0
     extu.w r0, r0

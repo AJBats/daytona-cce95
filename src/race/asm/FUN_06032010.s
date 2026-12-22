@@ -21,7 +21,7 @@ FUN_06032010:
 .L_06032030:
     mov.l .L_pool_060321A0, r4
     mov.w @(4, r5), r0
-    mov.l .L_pool_060321A8, r5
+    mov.l .L_CAMERA_060321A8, r5
     mov r0, r2
     shll r0
     add r2, r0
@@ -38,27 +38,27 @@ FUN_06032010:
     mov.l @r5, r3
     mov.l @r4, r1
     mov.l @(4, r1), r0
-    mov.l r0, @(4, r3)
+    mov.l r0, @(CAM_Y, r3)
     mov.l @r5, r3
     mov.l @r4, r1
     mov.l @(8, r1), r0
-    mov.l r0, @(8, r3)
+    mov.l r0, @(CAM_Z, r3)
     mov.l @r5, r3
     mov.l @r4, r0
     mov.w @(12, r0), r0
-    mov.w r0, @(12, r3)
+    mov.w r0, @(CAM_PITCH, r3)
     mov.l @r5, r3
     mov.l @r4, r0
     mov.w @(14, r0), r0
-    mov.w r0, @(14, r3)
+    mov.w r0, @(CAM_YAW, r3)
     mov.l @r5, r3
     mov.l @r4, r0
     mov.w @(16, r0), r0
-    mov.w r0, @(16, r3)
+    mov.w r0, @(CAM_ROLL, r3)
     mov.l @r5, r3
     mov.l @r4, r1
     mov.l @(20, r1), r0
-    mov.l r0, @(28, r3)
+    mov.l r0, @(CAM_OFFSET_Z, r3)
     bra .L_06032098
     nop
 .L_06032084:

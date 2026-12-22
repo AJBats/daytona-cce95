@@ -18,12 +18,12 @@ FUN_06044A9A:
     mov.l r0, @(12, r9)
     mov.l r1, @(20, r9)
     add #0x20, r9
-    mov.l .L_pool_06044B08, r14
+    mov.l .L_CARS_06044B08, r14
     bsr FUN_06044834
     mov r14, r4
     mov r0, r13
     mov.w .L_wpool_06044B00, r12
-    mov.l .L_pool_06044B0C, r4
+    mov.l .L_CAR_2_06044B0C, r4
     bsr FUN_06044B20
     nop
     mov.w .L_wpool_06044AFE, r0
@@ -34,12 +34,12 @@ FUN_06044A9A:
     mov.l r1, @(20, r9)
     add #0x20, r9
 xref_06044ADA:
-    mov.l .L_pool_06044B0C, r14
+    mov.l .L_CAR_2_06044B0C, r14
     bsr FUN_06044834
     mov r14, r4
     mov r0, r13
     mov.w .L_wpool_06044B02, r12
-    mov.l .L_pool_06044B08, r4
+    mov.l .L_CARS_06044B08, r4
     bsr FUN_06044B20
     nop
     mov.l r9, @r8
@@ -61,10 +61,10 @@ xref_06044ADA:
     .balign 4
 .L_pool_06044B04:
     .4byte 0x06054910
-.L_pool_06044B08:
-    .4byte 0x0605224C
-.L_pool_06044B0C:
-    .4byte 0x06052424
+.L_CARS_06044B08:
+    .4byte CARS
+.L_CAR_2_06044B0C:
+    .4byte CAR_2
 .L_pool_06044B10:
     .4byte 0x01320032
 .L_pool_06044B14:

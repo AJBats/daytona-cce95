@@ -41,5 +41,5 @@ FUN_0603F99C:
     .4byte 0x00008000
 .L_pool_0603F9E0:
     .4byte 0xFFFFFFBC
-.L_pool_0603F9E4:
-    .4byte FUN_06047E0C
+.L_atan2_0603F9E4:
+    .4byte atan2

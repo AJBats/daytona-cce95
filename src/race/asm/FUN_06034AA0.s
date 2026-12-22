@@ -103,12 +103,12 @@ FUN_06034AA0:
 .L_wpool_06034B5E:
     .2byte 0x00F0
     .balign 4
-.L_pool_06034B60:
-    .4byte 0x060072C4
-.L_pool_06034B64:
-    .4byte FUN_06030090
-.L_pool_06034B68:
-    .4byte 0x06052094
+.L_PADS_06034B60:
+    .4byte PADS
+.L_chase_camera_step_06034B64:
+    .4byte chase_camera_step
+.L_CAMERA_06034B68:
+    .4byte CAMERA
 .L_pool_06034B6C:
     .4byte 0x0601336C
 .L_pool_06034B70:

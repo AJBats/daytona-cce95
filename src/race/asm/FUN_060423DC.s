@@ -5,7 +5,7 @@ FUN_060423DC:
     mov.l r13, @-r15
     mov.l r12, @-r15
     mov.l r11, @-r15
-    mov.l .L_pool_060424B0, r7
+    mov.l .L_CARS_060424B0, r7
     mov.l @r4, r14
     mov.l @(4, r4), r13
     mov.l .L_pool_060424B4, r3

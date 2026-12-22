@@ -2,7 +2,7 @@
     .global FUN_06042F2C
 FUN_06042F2C:
     mov.l r14, @-r15
-    mov #0x12, r0
+    mov #CAR_PLAYER, r0
     mov.w .L_wpool_06042F58, r3
     mov.l r13, @-r15
     mov.l r12, @-r15
@@ -128,11 +128,11 @@ FUN_06042F2C:
     bra .L_06043086
     mov.b r3, @(r0, r14)
 .L_06043004:
-    mov #0x12, r0
+    mov #CAR_PLAYER, r0
     mov.b @(r0, r13), r1
     tst r1, r1
     bt .L_06043014
-    mov.l .L_pool_06043068, r2
+    mov.l .L_TWO_CARS_06043068, r2
     mov.b @r2, r3
     tst r3, r3
     bf .L_06043086
@@ -142,7 +142,7 @@ FUN_06042F2C:
     mov.b @r2, r3
     cmp/ge r1, r3
     bf .L_0604302C
-    mov #0x12, r0
+    mov #CAR_PLAYER, r0
     mov.l .L_pool_06043070, r2
     mov.b @(r0, r13), r0
     mov.b @r2, r3
@@ -188,8 +188,8 @@ FUN_06042F2C:
 .L_wpool_06043066:
     .2byte 0xFFFF
     .balign 4
-.L_pool_06043068:
-    .4byte 0x060540B4
+.L_TWO_CARS_06043068:
+    .4byte TWO_CARS
 .L_pool_0604306C:
     .4byte 0x002FC233
 .L_pool_06043070:

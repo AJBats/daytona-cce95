@@ -1,0 +1,34 @@
+/* render_start_both: CCE's 060455E2-06045613
+ * Starts a tick's drawing on both CPUs: each one's render context at its first command slot. */
+    .global render_start_both
+render_start_both:
+    sts.l pr, @-r15
+    bsr FUN_0604562C
+    nop
+    lds.l @r15+, pr
+    rts
+    nop
+.L_wpool_060455EE:
+    .2byte 0x0038
+.L_wpool_060455F0:
+    .2byte 0x0080
+.L_wpool_060455F2:
+    .2byte 0x0000
+    .balign 4
+.L_pool_060455F4:
+    .4byte FUN_060477B4
+.L_camera_view_2p_060455F8:
+    /* == Ultimate: camera == */
+    .4byte camera_view_2p  /* was 06047A08, the 2P VDP1 setup */
+.L_pool_060455FC:
+    .4byte 0x0605781A
+.L_pool_06045600:
+    .4byte 0x06057C1A
+.L_pool_06045604:
+    .4byte FUN_060455D0
+.L_pool_06045608:
+    .4byte 0x06007500
+.L_pool_0604560C:
+    .4byte 0x06057800
+.L_pool_06045610:
+    .4byte 0x06057C00

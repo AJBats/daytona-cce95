@@ -7,10 +7,10 @@ FUN_06030A80:
     mov.l r12, @-r15
     mov.l r11, @-r15
     mov #0x2, r11
-    mov.l .L_pool_06030AD4, r12
+    mov.l .L_CAMERAS_06030AD4, r12
     sts.l pr, @-r15
     sts.l macl, @-r15
-    mov.l .L_pool_06030ACC, r13
+    mov.l .L_CAMERA_06030ACC, r13
 .L_06030A94:
     mov #0x74, r3
     mulu.w r3, r14
@@ -41,9 +41,9 @@ FUN_06030A80:
     rts
     mov.l @r15+, r14
     .balign 4
-.L_pool_06030ACC:
-    .4byte 0x06052094
-.L_pool_06030AD0:
-    .4byte FUN_06047E0C
-.L_pool_06030AD4:
-    .4byte 0x06051FAC
+.L_CAMERA_06030ACC:
+    .4byte CAMERA
+.L_atan2_06030AD0:
+    .4byte atan2
+.L_CAMERAS_06030AD4:
+    .4byte CAMERAS

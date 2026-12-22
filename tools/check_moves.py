@@ -81,7 +81,7 @@ def main():
     master = os.path.join(ROOT, 'src', 'race', 'race.s')
     text = open(master, encoding='utf-8').read().split('\n')
     old = build(master, os.path.join(out, 'unmoved.bin'), a.tools)
-    names = [m[1] for l in text if (m := re.match(r'\s*\.include "src/race/asm/(\w+)\.s"', l))]
+    names = [m[1] for l in text if (m := re.match(r'\s*\.include "src/race/\w+/(\w+)\.s"', l))]
     old_at = symbols(os.path.join(out, 'unmoved.elf'), a.tools)
     starts = [old_at[n] for n in names]
 
@@ -96,7 +96,7 @@ def main():
     for phase in a.phases or range(8):
         lines, k, grown = [], 0, 0
         for l in text:
-            m = re.match(r'\s*\.include "src/race/asm/(\w+)\.s"', l)
+            m = re.match(r'\s*\.include "src/race/\w+/(\w+)\.s"', l)
             if m:
                 k += 1
                 at = old_at[m[1]]

@@ -3,7 +3,7 @@
 FUN_0603DC9C:
     mov.l r14, @-r15
     mov r4, r14
-    mov.l .L_pool_0603DD4C, r5
+    mov.l .L_CARS_0603DD4C, r5
     sts.l pr, @-r15
     mov.w .L_wpool_0603DD40, r0
     add #-0x4, r15
@@ -47,12 +47,12 @@ FUN_0603DC9C:
     bf .L_0603DD10
     mov.l .L_pool_0603DD50, r3
     mov.b @r3, r2
-    mov.l .L_pool_0603DD4C, r1
+    mov.l .L_CARS_0603DD4C, r1
     mov.w .L_wpool_0603DD44, r0
     mov.b @(r0, r1), r0
     cmp/eq r0, r2
     bt .L_0603DD10
-    mov.l .L_pool_0603DD4C, r5
+    mov.l .L_CARS_0603DD4C, r5
     mov.l r5, @r15
     bsr FUN_0603DEBC
     mov r14, r4

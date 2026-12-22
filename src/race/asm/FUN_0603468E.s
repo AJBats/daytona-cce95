@@ -28,8 +28,8 @@ FUN_0603468E:
     .4byte 0x060133F6
 .L_pool_060346B8:
     .4byte 0x06052248
-.L_pool_060346BC:
-    .4byte 0x060072C4
+.L_PADS_060346BC:
+    .4byte PADS
 .L_pool_060346C0:
     .4byte 0x06007F80
 .L_pool_060346C4:

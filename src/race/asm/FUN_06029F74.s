@@ -28,7 +28,7 @@ FUN_06029F74:
     mov.l r1, @r0
     add #0x4, r0
     mov.w r1, @r0
-    mov.l .L_pool_06029FDC, r0
+    mov.l .L_COURSE_06029FDC, r0
     mov.b @r0, r0
     mov.l .L_pool_06029FE0, r1
     mov.b @(r0, r1), r1
@@ -55,8 +55,8 @@ FUN_06029F74:
     .4byte 0x002FC233
 .L_pool_06029FD8:
     .4byte 0x06052A10
-.L_pool_06029FDC:
-    .4byte 0x06054920
+.L_COURSE_06029FDC:
+    .4byte COURSE
 .L_pool_06029FE0:
     .4byte DAT_06029F6D
 .L_pool_06029FE4:

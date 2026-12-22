@@ -27,7 +27,7 @@ FUN_0602A6EC:
     mov.l r0, @-r15
     mov.l r1, @-r15
     mov.l r13, @-r15
-    mov.l .L_pool_0602A7B0, r0
+    mov.l .L_SECTOR_MAP_0602A7B0, r0
     mov.l @r0, r13
     mov.l @(4, r13), r6
     add r13, r6
@@ -66,7 +66,7 @@ FUN_0602A6EC:
     add r13, r1
     mov.w @r1, r0
     shll2 r0
-    mov.l .L_pool_0602A7B0, r1
+    mov.l .L_SECTOR_MAP_0602A7B0, r1
     mov.l @r1, r13
     mov.l @(12, r13), r6
     add r13, r6
@@ -103,8 +103,8 @@ FUN_0602A6EC:
     .4byte 0x04000000
 .L_pool_0602A7AC:
     .4byte 0x0000006C
-.L_pool_0602A7B0:
-    .4byte 0x06054934
+.L_SECTOR_MAP_0602A7B0:
+    .4byte SECTOR_MAP
 .L_pool_0602A7B4:
     .4byte 0x06051664
 .L_pool_0602A7B8:

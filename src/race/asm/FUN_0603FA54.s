@@ -7,7 +7,7 @@ FUN_0603FA54:
     mov.l r11, @-r15
     mov.l r14, @-r15
     mov.l .L_pool_0603FC40, r7
-    mov.l .L_pool_0603FC44, r0
+    mov.l .L_AI_CAR_COUNT_0603FC44, r0
     mov.b @r7, r7
     mov.l .L_pool_0603FC48, r14
     add r7, r4

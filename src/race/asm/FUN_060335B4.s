@@ -1,7 +1,7 @@
 /* FUN_060335B4: CCE's 060335B4-060335E3 */
     .global FUN_060335B4
 FUN_060335B4:
-    mov.l .L_pool_06033698, r5
+    mov.l .L_SCENE_TICKS_06033698, r5
     mov #0x3C, r2
     mov.w @r5, r3
     add #0x1, r3
@@ -10,7 +10,7 @@ FUN_060335B4:
     cmp/gt r2, r4
     bf/s .L_060335E0
     mov #0x0, r6
-    mov.l .L_pool_0603369C, r5
+    mov.l .L_PADS_0603369C, r5
     mov.w .L_wpool_06033694, r1
     mov.w @(2, r5), r0
     extu.w r0, r3

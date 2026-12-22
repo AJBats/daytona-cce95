@@ -11,7 +11,7 @@ FUN_06029CA0:
     bt .L_06029CB2
     mov.l .L_pool_06029CCC, r5
 .L_06029CB2:
-    mov.l .L_pool_06029CD0, r0
+    mov.l .L_VIEW_MIRRORED_06029CD0, r0
     mov.b @r0, r0
     tst r0, r0
     bf/s .L_06029CD8
@@ -28,8 +28,8 @@ FUN_06029CA0:
     .4byte 0x06051B40
 .L_pool_06029CCC:
     .4byte 0x06051B70
-.L_pool_06029CD0:
-    .4byte 0x06054925
+.L_VIEW_MIRRORED_06029CD0:
+    .4byte VIEW_MIRRORED
 .L_pool_06029CD4:
     .4byte FUN_06044DF4
 .L_06029CD8:

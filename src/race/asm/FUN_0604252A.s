@@ -1,7 +1,7 @@
 /* FUN_0604252A: CCE's 0604252A-0604256B */
     .global FUN_0604252A
 FUN_0604252A:
-    mov.l .L_pool_06042564, r6
+    mov.l .L_CARS_06042564, r6
     mov.l .L_pool_06042568, r3
     mov.b @r3, r7
     extu.b r7, r7
@@ -32,11 +32,11 @@ FUN_0604252A:
     .balign 4
 .L_pool_06042558:
     .4byte 0x002FC21C
-.L_pool_0604255C:
-    .4byte 0x06051FAC
+.L_CAMERAS_0604255C:
+    .4byte CAMERAS
 .L_pool_06042560:
     .4byte 0x002FC233
-.L_pool_06042564:
-    .4byte 0x0605224C
+.L_CARS_06042564:
+    .4byte CARS
 .L_pool_06042568:
     .4byte 0x06054922

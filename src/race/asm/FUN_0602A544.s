@@ -2,16 +2,16 @@
     .global FUN_0602A544
 FUN_0602A544:
     sts.l pr, @-r15
-    mov.l .L_pool_0602A62C, r14
+    mov.l .L_CAMERA_0602A62C, r14
     mov.l @r14, r14
-    mov.l @(0, r14), r5
+    mov.l @(CAM_X, r14), r5
     mov.l .L_pool_0602A630, r2
     add r5, r2
     shlr16 r2
     mov #-0x20, r0
     and r0, r2
     shll r2
-    mov.l @(8, r14), r5
+    mov.l @(CAM_Z, r14), r5
     mov.l .L_pool_0602A630, r1
     sub r5, r1
     shlr16 r1
@@ -20,12 +20,12 @@ FUN_0602A544:
     shlr r1
     add r2, r1
     shll2 r1
-    mov.l .L_pool_0602A634, r0
+    mov.l .L_SECTOR_MAP_0602A634, r0
     mov.l @r0, r13
     mov.l @(4, r13), r6
     add r13, r6
     add r1, r6
-    mov.w @(14, r14), r0
+    mov.w @(CAM_YAW, r14), r0
     shlr8 r0
     add #0x10, r0
     and #0xE0, r0
@@ -38,7 +38,7 @@ FUN_0602A544:
     add r1, r10
     mov #0xD, r7
     mov.l .L_pool_0602A63C, r0
-    mov.l .L_pool_0602A640, r2
+    mov.l .L_CURRENT_PLAYER_0602A640, r2
     mov.b @r2, r2
     add r2, r0
     mov.b @r0, r0
@@ -122,18 +122,18 @@ FUN_0602A544:
     rts
     nop
     .balign 4
-.L_pool_0602A62C:
-    .4byte 0x06052094
+.L_CAMERA_0602A62C:
+    .4byte CAMERA
 .L_pool_0602A630:
     .4byte 0x04000000
-.L_pool_0602A634:
-    .4byte 0x06054934
+.L_SECTOR_MAP_0602A634:
+    .4byte SECTOR_MAP
 .L_pool_0602A638:
     .4byte DAT_0602A3A4
 .L_pool_0602A63C:
     .4byte 0x060520C6
-.L_pool_0602A640:
-    .4byte 0x0605161C
+.L_CURRENT_PLAYER_0602A640:
+    .4byte CURRENT_PLAYER
 .L_pool_0602A644:
     .4byte 0x0600751C
 .L_pool_0602A648:

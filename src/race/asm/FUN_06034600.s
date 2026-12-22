@@ -26,7 +26,7 @@ FUN_06034600:
     extu.w r4, r4
     cmp/ge r2, r4
     bf .L_06034644
-    mov.l .L_pool_060346BC, r1
+    mov.l .L_PADS_060346BC, r1
     mov.w @(2, r1), r0
     tst r0, r0
     bf .L_0603463E

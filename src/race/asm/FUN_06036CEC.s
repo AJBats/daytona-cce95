@@ -11,10 +11,10 @@ FUN_06036CEC:
     sts.l pr, @-r15
     mov #0x0, r9
     mov r0, r6
-    mov.w .L_wpool_06036D20, r13
+    mov.w .L_CAR_KEYS_06036D20, r13
     mov r14, r0
     mov.l @(r0, r13), r13
-    mov.w .L_wpool_06036D22, r4
+    mov.w .L_CAR_CONTROLLER_06036D22, r4
     mov.w @(r0, r4), r3
     mov #0x1, r4
     cmp/eq r4, r3
@@ -27,10 +27,10 @@ FUN_06036CEC:
     nop
     bra .L_06036D3E
     nop
-.L_wpool_06036D20:
-    .2byte 0x015C
-.L_wpool_06036D22:
-    .2byte 0x016A
+.L_CAR_KEYS_06036D20:
+    .2byte CAR_KEYS
+.L_CAR_CONTROLLER_06036D22:
+    .2byte CAR_CONTROLLER
     .balign 4
 .L_pool_06036D24:
     .4byte FUN_06036D52
@@ -46,7 +46,7 @@ FUN_06036CEC:
 .L_pool_06036D34:
     .4byte FUN_06036D7C
 .L_06036D38:
-    mov.l .L_pool_06036DE0, r12
+    mov.l .L_input_analog_pad_06036DE0, r12
     jsr @r12
     nop
 .L_06036D3E:

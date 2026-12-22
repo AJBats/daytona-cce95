@@ -52,8 +52,8 @@ FUN_06043384:
     .4byte FUN_0604CEF0
 .L_pool_060433D8:
     .4byte 0x40F00000
-.L_pool_060433DC:
-    .4byte FUN_0604CFE8
+.L_double_multiply_060433DC:
+    .4byte double_multiply
 .L_pool_060433E0:
     .4byte FUN_0604CE64
 .L_pool_060433E4:

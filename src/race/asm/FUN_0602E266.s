@@ -6,7 +6,7 @@ FUN_0602E266:
     mov.l r12, @-r15
     sts.l pr, @-r15
     sts.l macl, @-r15
-    mov.l .L_pool_0602E2B8, r2
+    mov.l .L_TWO_PLAYER_0602E2B8, r2
     mov.b @r2, r3
     tst r3, r3
     bf .L_0602E2BC
@@ -48,8 +48,8 @@ FUN_0602E266:
 .L_0602E2B6:
     .2byte 0x13EC
     .balign 4
-.L_pool_0602E2B8:
-    .4byte 0x0605492A
+.L_TWO_PLAYER_0602E2B8:
+    .4byte TWO_PLAYER
 .L_0602E2BC:
     extu.b r4, r6
     mov #0xE, r3

@@ -3,5 +3,5 @@
 FUN_06030488:
     mov.l .L_pool_060304F0, r5
     mov.l .L_pool_060304EC, r4
-    bra FUN_060308C0
+    bra camera_script_step
     nop

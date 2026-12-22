@@ -15,7 +15,7 @@ FUN_0604669C:
     shlr16 r0
     cmp/hs r1, r0
     bt .L_060466EC
-    mov.l .L_pool_06046704, r0
+    mov.l .L_model_transform_06046704, r0
     jsr @r0
     mov r5, r1
     mov.l .L_pool_06046708, r0
@@ -59,7 +59,7 @@ FUN_0604669C:
     .balign 4
 .L_pool_06046700:
     .4byte 0x00008000
-.L_pool_06046704:
-    .4byte FUN_060463E4
+.L_model_transform_06046704:
+    .4byte model_transform
 .L_pool_06046708:
     .4byte FUN_06046602

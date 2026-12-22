@@ -4,7 +4,7 @@ FUN_0603336C:
     mov.l r14, @-r15
     mov.l r13, @-r15
     sts.l pr, @-r15
-    mov.l .L_pool_060333E8, r14
+    mov.l .L_SCENE_TICKS_060333E8, r14
     mov.l .L_pool_060333EC, r3
     mov.b @r3, r0
     extu.b r0, r0
@@ -19,7 +19,7 @@ FUN_0603336C:
     mov.w @r14, r2
     add #0x1, r2
     mov.w r2, @r14
-    mov.l .L_pool_060333F0, r1
+    mov.l .L_PADS_060333F0, r1
     mov.w .L_wpool_060333B6, r2
     mov.w @(2, r1), r0
     extu.w r0, r0
@@ -49,16 +49,16 @@ FUN_0603336C:
     .balign 4
 .L_pool_060333BC:
     .4byte 0x002FC000
-.L_pool_060333C0:
-    .4byte 0x06051BA8
+.L_PLAYER_RECORDS_060333C0:
+    .4byte PLAYER_RECORDS
 .L_pool_060333C4:
     .4byte 0x002FC008
 .L_pool_060333C8:
     .4byte 0x002FC080
-.L_pool_060333CC:
-    .4byte 0x06051617
-.L_pool_060333D0:
-    .4byte 0x06051CB4
+.L_RACE_HUD_ON_060333CC:
+    .4byte RACE_HUD_ON
+.L_RACE_LAPS_060333D0:
+    .4byte RACE_LAPS
 .L_pool_060333D4:
     .4byte 0x002FC084
 .L_pool_060333D8:
@@ -69,18 +69,18 @@ FUN_0603336C:
     .4byte 0x06051BA5
 .L_pool_060333E4:
     .4byte 0x002FD729
-.L_pool_060333E8:
-    .4byte 0x060520C8
+.L_SCENE_TICKS_060333E8:
+    .4byte SCENE_TICKS
 .L_pool_060333EC:
     .4byte 0x06052238
-.L_pool_060333F0:
-    .4byte 0x060072C4
+.L_PADS_060333F0:
+    .4byte PADS
 .L_pool_060333F4:
     .4byte FUN_06032DC8
 .L_pool_060333F8:
     .4byte FUN_0602FACC
 .L_060333FC:
-    mov.l .L_pool_06033580, r1
+    mov.l .L_FADE_STATE_06033580, r1
     mov.b @r1, r0
     tst r0, r0
     bf .L_06033406
@@ -109,7 +109,7 @@ FUN_0603336C:
     bf .L_0603343E
     mov #0x0, r5
     mov.l .L_pool_06033590, r2
-    mov.l .L_pool_0603358C, r3
+    mov.l .L_RACE_PLACE_0603358C, r3
     mov.b @r3, r6
     extu.b r6, r6
     add #0x4, r6
@@ -117,7 +117,7 @@ FUN_0603336C:
     mov r5, r4
 .L_0603343E:
     mov #0x0, r2
-    mov.l .L_pool_06033594, r3
+    mov.l .L_RACE_HUD_ON_06033594, r3
     mov r13, r0
     mov.b r2, @r3
     lds.l @r15+, pr

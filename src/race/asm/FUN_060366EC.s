@@ -2,19 +2,19 @@
     .global FUN_060366EC
 FUN_060366EC:
     mov r14, r0
-    mov.l @(36, r0), r4
-    mov.w .L_wpool_0603673A, r2
+    mov.l @(CAR_SPEED, r0), r4
+    mov.w .L_CAR_ACCEL_0603673A, r2
     mov.l @(r0, r2), r3
     add r3, r4
-    mov.l r4, @(36, r0)
+    mov.l r4, @(CAR_SPEED, r0)
     cmp/pz r4
     bt .L_06036702
     mov #0x0, r3
-    mov.l r3, @(36, r0)
+    mov.l r3, @(CAR_SPEED, r0)
     mov.l r3, @(r0, r2)
 .L_06036702:
-    mov.w .L_wpool_0603673C, r2
-    mov.l @(36, r0), r3
+    mov.w .L_CAR_GEAR_0603673C, r2
+    mov.l @(CAR_SPEED, r0), r3
     mov.w @(r0, r2), r4
     mov.l .L_pool_06036740, r5
     shll2 r4
@@ -28,7 +28,7 @@ FUN_060366EC:
     sts macl, r4
     xtrct r3, r4
     dmuls.l r4, r5
-    mov.w .L_wpool_0603673E, r1
+    mov.w .L_CAR_RPM_0603673E, r1
     mov #0x0, r3
     sts mach, r4
     sts macl, r5
@@ -41,12 +41,12 @@ FUN_060366EC:
     mov r3, r5
     bra .L_06036752
     nop
-.L_wpool_0603673A:
-    .2byte 0x00F0
-.L_wpool_0603673C:
-    .2byte 0x017A
-.L_wpool_0603673E:
-    .2byte 0x00D0
+.L_CAR_ACCEL_0603673A:
+    .2byte CAR_ACCEL
+.L_CAR_GEAR_0603673C:
+    .2byte CAR_GEAR
+.L_CAR_RPM_0603673E:
+    .2byte CAR_RPM
     .balign 4
 .L_pool_06036740:
     .4byte 0x002DD640
@@ -65,7 +65,7 @@ FUN_060366EC:
     bt .L_0603675C
     mov #0x0, r6
 .L_0603675C:
-    mov.w .L_wpool_0603678E, r1
+    mov.w .L_CAR_RPM_OVER_0603678E, r1
     mov.l r6, @(r0, r1)
     rts
     nop

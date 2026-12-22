@@ -2,7 +2,7 @@
     .global FUN_0602C3F8
 FUN_0602C3F8:
     sts.l pr, @-r15
-    mov.l .L_pool_0602C4D8, r3
+    mov.l .L_PLAYER_RECORD_0602C4D8, r3
     mov.l @r3, r5
     mov.b @(6, r5), r0
     tst r0, r0

@@ -9,7 +9,7 @@ FUN_060452F0:
     mov.l r9, @-r15
     mov.l r8, @-r15
     sts.l pr, @-r15
-    bsr FUN_06045368
+    bsr render_setup_one_player
     nop
     lds.l @r15+, pr
     mov.l @r15+, r8

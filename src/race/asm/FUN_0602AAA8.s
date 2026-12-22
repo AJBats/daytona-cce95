@@ -28,7 +28,7 @@ FUN_0602AAA8:
     add r2, r1
     shll2 r1
     mov.l .L_pool_0602AB2C, r0
-    mov.l .L_pool_0602AB30, r6
+    mov.l .L_COURSE_0602AB30, r6
     mov.b @r6, r6
     shll2 r6
     mov.l @(r0, r6), r13
@@ -71,8 +71,8 @@ FUN_0602AAA8:
     .4byte 0x04000000
 .L_pool_0602AB2C:
     .4byte DAT_0604E1DC
-.L_pool_0602AB30:
-    .4byte 0x06054920
+.L_COURSE_0602AB30:
+    .4byte COURSE
 .L_pool_0602AB34:
     .4byte DAT_0604ED78
 .L_0602AB38:
@@ -81,7 +81,7 @@ FUN_0602AAA8:
     nop
     mov #0x2, r14
 .L_0602AB40:
-    mov.l .L_pool_0602AB8C, r0
+    mov.l .L_SECTOR_MAP_0602AB8C, r0
     mov.l @r0, r13
     mov.l @(4, r13), r6
     add r13, r6
@@ -95,7 +95,7 @@ FUN_0602AAA8:
     bt .L_0602AB72
     mov r13, r0
     shll2 r0
-    mov.l .L_pool_0602AB8C, r1
+    mov.l .L_SECTOR_MAP_0602AB8C, r1
     mov.l @r1, r13
     mov.l @(12, r13), r6
     add r13, r6
@@ -121,5 +121,5 @@ FUN_0602AAA8:
     rts
     nop
     .balign 4
-.L_pool_0602AB8C:
-    .4byte 0x06054934
+.L_SECTOR_MAP_0602AB8C:
+    .4byte SECTOR_MAP

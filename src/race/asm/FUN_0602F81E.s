@@ -10,9 +10,9 @@ FUN_0602F81E:
     mov.l .L_pool_0602F8D4, r4
     bsr FUN_0602F34A
     nop
-    mov.l .L_pool_0602F8D8, r2
+    mov.l .L_FADE_STATE_0602F8D8, r2
     mov #0x2, r8
-    mov.l .L_pool_0602F8E0, r13
+    mov.l .L_FADE_OFFSETS_0602F8E0, r13
     mov #0x0, r12
     mov.l .L_pool_0602F8DC, r3
     mov #0x3, r9
@@ -99,11 +99,11 @@ FUN_0602F81E:
     .4byte 0x25E6AB86
 .L_pool_0602F8D4:
     .4byte 0x0000FF01
-.L_pool_0602F8D8:
-    .4byte 0x06051F55
+.L_FADE_STATE_0602F8D8:
+    .4byte FADE_STATE
 .L_pool_0602F8DC:
     .4byte 0x06051F56
-.L_pool_0602F8E0:
-    .4byte 0x06051F58
+.L_FADE_OFFSETS_0602F8E0:
+    .4byte FADE_OFFSETS
 .L_pool_0602F8E4:
     .4byte 0x06051F64

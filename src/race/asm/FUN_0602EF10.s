@@ -1,7 +1,7 @@
 /* FUN_0602EF10: CCE's 0602EF10-0602EF35 */
     .global FUN_0602EF10
 FUN_0602EF10:
-    mov.l .L_pool_0602F0C0, r2
+    mov.l .L_TWO_PLAYER_0602F0C0, r2
     mov r4, r5
     add #0x10, r5
     mov #0x3, r3

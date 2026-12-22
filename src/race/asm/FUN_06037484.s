@@ -12,9 +12,9 @@ FUN_06037484:
     mov #0x0, r9
     mov r0, r6
     mov r14, r0
-    mov.w .L_wpool_060374BC, r13
+    mov.w .L_CAR_KEYS_060374BC, r13
     mov.l @(r0, r13), r13
-    mov.w .L_wpool_060374BE, r4
+    mov.w .L_CAR_CONTROLLER_060374BE, r4
     mov.w @(r0, r4), r3
     mov #0x1, r4
     cmp/eq r4, r3
@@ -31,10 +31,10 @@ FUN_06037484:
     .2byte 0x0094
 .L_wpool_060374BA:
     .2byte 0x0098
-.L_wpool_060374BC:
-    .2byte 0x015C
-.L_wpool_060374BE:
-    .2byte 0x016A
+.L_CAR_KEYS_060374BC:
+    .2byte CAR_KEYS
+.L_CAR_CONTROLLER_060374BE:
+    .2byte CAR_CONTROLLER
     .balign 4
 .L_pool_060374C0:
     .4byte 0x00000038
@@ -52,7 +52,7 @@ FUN_06037484:
 .L_pool_060374D4:
     .4byte FUN_06036E90
 .L_060374D8:
-    mov.l .L_pool_0603751C, r12
+    mov.l .L_grid_input_analog_pad_0603751C, r12
     jsr @r12
     nop
 .L_060374DE:

@@ -40,7 +40,7 @@ FUN_060468AC:
     cmp/hs r1, r0
     bt .L_060468FC
     mov.l @r8+, r0
-    bsr FUN_06045A2C
+    bsr model_quad
     mov.l r0, @(128, gbr)
 .L_060468FC:
     mov.l @(44, r14), r4

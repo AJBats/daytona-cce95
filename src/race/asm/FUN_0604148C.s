@@ -27,7 +27,7 @@ FUN_0604148C:
     mov.l .L_pool_060415FC, r11
     mov.l .L_pool_06041600, r14
     mov.l .L_pool_06041538, r3
-    mov.l .L_pool_06041604, r2
+    mov.l .L_COURSE_06041604, r2
     mov.b @r2, r0
     extu.b r0, r0
     cmp/eq #0x0, r0
@@ -197,8 +197,8 @@ FUN_0604148C:
     .4byte 0x06008E48
 .L_pool_06041600:
     .4byte FUN_0602AAA8
-.L_pool_06041604:
-    .4byte 0x06054920
+.L_COURSE_06041604:
+    .4byte COURSE
 .L_pool_06041608:
     .4byte DAT_06050C08
 .L_pool_0604160C:

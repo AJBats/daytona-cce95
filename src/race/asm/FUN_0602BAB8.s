@@ -9,7 +9,7 @@ FUN_0602BAB8:
     mov.l r11, @-r15
     mov.l r10, @-r15
     mov #0x1, r10
-    mov.l .L_pool_0602BBB0, r11
+    mov.l .L_COURSE_0602BBB0, r11
     mov.l r9, @-r15
     mov.l r8, @-r15
     mov r5, r8
@@ -23,7 +23,7 @@ FUN_0602BAB8:
     add r3, r2
     mov.l r2, @(32, r14)
     mov.l @(20, r14), r1
-    mov.l .L_pool_0602BB98, r2
+    mov.l .L_TWO_PLAYER_0602BB98, r2
     mov.l r1, @r0
     mov.b @r2, r3
     tst r3, r3
@@ -32,7 +32,7 @@ FUN_0602BAB8:
     mov.b @r9, r3
     cmp/gt r10, r3
     bt .L_0602BB60
-    mov.l .L_pool_0602BBB8, r1
+    mov.l .L_IS_REPLAY_0602BBB8, r1
     mov.b @r1, r3
     tst r3, r3
     bf .L_0602BB60
@@ -113,14 +113,14 @@ FUN_0602BAB8:
     .4byte FUN_0602DAAE
 .L_pool_0602BB88:
     .4byte 0x06051CBD
-.L_pool_0602BB8C:
-    .4byte 0x06051CB4
+.L_RACE_LAPS_0602BB8C:
+    .4byte RACE_LAPS
 .L_pool_0602BB90:
     .4byte 0x0605223D
 .L_pool_0602BB94:
     .4byte FUN_0602DEE0
-.L_pool_0602BB98:
-    .4byte 0x0605492A
+.L_TWO_PLAYER_0602BB98:
+    .4byte TWO_PLAYER
 .L_pool_0602BB9C:
     .4byte 0x06051F42
 .L_pool_0602BBA0:
@@ -131,12 +131,12 @@ FUN_0602BAB8:
     .4byte 0x06051CC8
 .L_pool_0602BBAC:
     .4byte 0x002FC233
-.L_pool_0602BBB0:
-    .4byte 0x06054920
+.L_COURSE_0602BBB0:
+    .4byte COURSE
 .L_pool_0602BBB4:
     .4byte DAT_0604EF08
-.L_pool_0602BBB8:
-    .4byte 0x06054923
+.L_IS_REPLAY_0602BBB8:
+    .4byte IS_REPLAY
 .L_pool_0602BBBC:
     .4byte 0x06051D0C
 .L_pool_0602BBC0:
@@ -175,8 +175,8 @@ FUN_0602BAB8:
     cmp/ge r0, r2
     bf .L_0602BBD0
 .L_0602BC02:
-    mov.l .L_pool_0602BC80, r12
-    mov.l .L_pool_0602BC84, r3
+    mov.l .L_RACE_LAPS_0602BC80, r12
+    mov.l .L_TWO_PLAYER_0602BC84, r3
     mov.b @r3, r2
     tst r2, r2
     bf/s .L_0602BC9C
@@ -242,10 +242,10 @@ FUN_0602BAB8:
 .L_wpool_0602BC7E:
     .2byte 0xFFFF
     .balign 4
-.L_pool_0602BC80:
-    .4byte 0x06051CB4
-.L_pool_0602BC84:
-    .4byte 0x0605492A
+.L_RACE_LAPS_0602BC80:
+    .4byte RACE_LAPS
+.L_TWO_PLAYER_0602BC84:
+    .4byte TWO_PLAYER
 .L_pool_0602BC88:
     .4byte 0x06051F40
 .L_pool_0602BC8C:
@@ -319,10 +319,10 @@ FUN_0602BAB8:
     jsr @r3
     mov.l @(20, r14), r4
 .L_0602BD10:
-    mov.l .L_pool_0602BDC8, r3
+    mov.l .L_CAMERA_CAR_0602BDC8, r3
     mov.l @r3, r2
     mov.w @(8, r14), r0
-    mov.w .L_wpool_0602BDB6, r1
+    mov.w .L_CAR_LAPS_0602BDB6, r1
     mov.l .L_pool_0602BDCC, r4
     add r2, r1
     mov.w r0, @r1
@@ -383,7 +383,7 @@ FUN_0602BAB8:
     tst r3, r3
     bf .L_0602BDA0
     mov.w @(8, r14), r0
-    mov.l .L_pool_0602BDD4, r2
+    mov.l .L_RACE_LAPS_0602BDD4, r2
     mov.w @r2, r3
     cmp/hs r3, r0
     bt .L_0602BDA0
@@ -408,8 +408,8 @@ FUN_0602BAB8:
     mov.l @r15+, r13
     rts
     mov.l @r15+, r14
-.L_wpool_0602BDB6:
-    .2byte 0x01BA
+.L_CAR_LAPS_0602BDB6:
+    .2byte CAR_LAPS
     .balign 4
 .L_pool_0602BDB8:
     .4byte 0x06051F40
@@ -419,13 +419,13 @@ FUN_0602BAB8:
     .4byte FUN_0602D9F0
 .L_pool_0602BDC4:
     .4byte 0x06051F42
-.L_pool_0602BDC8:
-    .4byte 0x06052098
+.L_CAMERA_CAR_0602BDC8:
+    .4byte CAMERA_CAR
 .L_pool_0602BDCC:
     .4byte 0x06051CC0
 .L_pool_0602BDD0:
     .4byte 0x0605223D
-.L_pool_0602BDD4:
-    .4byte 0x06051CB4
+.L_RACE_LAPS_0602BDD4:
+    .4byte RACE_LAPS
 .L_pool_0602BDD8:
     .4byte FUN_06030CE6

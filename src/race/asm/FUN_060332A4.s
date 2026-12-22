@@ -14,7 +14,7 @@ FUN_060332A4:
     sts.l macl, @-r15
     mov.l .L_pool_060333BC, r8
 .L_060332BC:
-    mov.l .L_pool_060333C0, r2
+    mov.l .L_PLAYER_RECORDS_060333C0, r2
     extu.w r7, r0
     mov.l .L_pool_060333C8, r1
     mov r7, r5
@@ -79,9 +79,9 @@ FUN_060332A4:
     extu.w r7, r3
     cmp/ge r9, r3
     bf .L_060332BC
-    mov.l .L_pool_060333CC, r3
+    mov.l .L_RACE_HUD_ON_060333CC, r3
     mov.b r14, @r3
-    mov.l .L_pool_060333D0, r1
+    mov.l .L_RACE_LAPS_060333D0, r1
     mov.w @r1, r2
     mov.l .L_pool_060333D4, r0
     mov.w r2, @r0
@@ -93,7 +93,7 @@ FUN_060332A4:
     mov.b @r3, r0
     mov.l .L_pool_060333E4, r2
     mov.b r0, @r2
-    mov.l .L_pool_060333E8, r1
+    mov.l .L_SCENE_TICKS_060333E8, r1
     mov.w r14, @r1
     lds.l @r15+, macl
     mov.l @r15+, r8

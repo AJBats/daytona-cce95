@@ -27,14 +27,14 @@ FUN_0603F458:
     .4byte 0x00020581
 .L_pool_0603F480:
     .4byte DAT_0603F33C
-.L_pool_0603F484:
-    .4byte FUN_06047D3C
-.L_pool_0603F488:
-    .4byte FUN_06047D20
+.L_cosine_0603F484:
+    .4byte cosine
+.L_sine_0603F488:
+    .4byte sine
 .L_pool_0603F48C:
     .4byte FUN_06036AA8
-.L_pool_0603F490:
-    .4byte FUN_06047E0C
+.L_atan2_0603F490:
+    .4byte atan2
 .L_pool_0603F494:
     .4byte 0x0001FA5E
 .L_pool_0603F498:

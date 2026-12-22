@@ -13,7 +13,7 @@ FUN_0604208C:
     mov.l r9, @-r15
     mov.l r8, @-r15
     sts.l pr, @-r15
-    mov.l .L_pool_06042178, r1
+    mov.l .L_COURSE_06042178, r1
     add #-0x4, r15
     mov.b @r3, r4
     mov.b @r1, r0
@@ -130,8 +130,8 @@ FUN_0604208C:
     .4byte 0x002FC233
 .L_pool_06042174:
     .4byte 0x06052E90
-.L_pool_06042178:
-    .4byte 0x06054920
+.L_COURSE_06042178:
+    .4byte COURSE
 .L_pool_0604217C:
     .4byte 0x06052E66
 .L_pool_06042180:

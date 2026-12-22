@@ -1,7 +1,7 @@
 /* FUN_06030742: CCE's 06030742-0603079F */
     .global FUN_06030742
 FUN_06030742:
-    mov.l .L_pool_0603078C, r2
+    mov.l .L_COURSE_0603078C, r2
     mov.b @r2, r0
     extu.b r0, r0
     cmp/eq #0x0, r0
@@ -25,7 +25,7 @@ FUN_06030742:
     mov.l .L_pool_06030798, r5
     mov.l .L_pool_0603079C, r4
 .L_0603076C:
-    bra FUN_060308C0
+    bra camera_script_step
     nop
 .L_06030770:
     rts
@@ -39,14 +39,14 @@ FUN_06030742:
     .4byte 0x00080000
 .L_pool_0603077C:
     .4byte DAT_0604F0C0
-.L_pool_06030780:
-    .4byte 0x0605161C
-.L_pool_06030784:
-    .4byte 0x06052094
+.L_CURRENT_PLAYER_06030780:
+    .4byte CURRENT_PLAYER
+.L_CAMERA_06030784:
+    .4byte CAMERA
 .L_pool_06030788:
     .4byte 0xFFFE6667
-.L_pool_0603078C:
-    .4byte 0x06054920
+.L_COURSE_0603078C:
+    .4byte COURSE
 .L_pool_06030790:
     .4byte DAT_0604F238
 .L_pool_06030794:

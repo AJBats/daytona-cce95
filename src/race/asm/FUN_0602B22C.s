@@ -19,9 +19,9 @@ FUN_0602B22C:
     mov r4, r0
     mov.b r0, @(1, r5)
 .L_0602B24E:
-    mov.l .L_pool_0602B304, r6
+    mov.l .L_RACE_CLOCK_0602B304, r6
     mov.l .L_pool_0602B308, r10
-    mov.l .L_pool_0602B30C, r13
+    mov.l .L_COURSE_0602B30C, r13
     mov.b @r10, r3
     tst r3, r3
     bf .L_0602B284
@@ -122,12 +122,12 @@ FUN_0602B22C:
     .4byte 0x002FC234
 .L_pool_0602B300:
     .4byte 0x06013362
-.L_pool_0602B304:
-    .4byte 0x06051CB8
+.L_RACE_CLOCK_0602B304:
+    .4byte RACE_CLOCK
 .L_pool_0602B308:
     .4byte 0x002FC233
-.L_pool_0602B30C:
-    .4byte 0x06054920
+.L_COURSE_0602B30C:
+    .4byte COURSE
 .L_pool_0602B310:
     .4byte 0x002FC39A
 .L_pool_0602B314:
@@ -160,7 +160,7 @@ FUN_0602B22C:
     add r0, r3
     add r3, r2
     mov.b @r2, r1
-    mov.l .L_pool_0602B44C, r3
+    mov.l .L_RACE_LAPS_0602B44C, r3
     extu.b r1, r1
     mov.w r1, @r3
     mov.b @r7, r0
@@ -168,10 +168,10 @@ FUN_0602B22C:
     bt/s .L_0602B360
     mov r4, r8
     mov.l .L_pool_0602B450, r2
-    mov.l .L_pool_0602B44C, r0
+    mov.l .L_RACE_LAPS_0602B44C, r0
     mov.w r2, @r0
 .L_0602B360:
-    mov.l .L_pool_0602B454, r12
+    mov.l .L_PLAYER_RECORDS_0602B454, r12
     mov #0xF, r11
     mov #0x4, r7
 .L_0602B366:
@@ -296,12 +296,12 @@ FUN_0602B22C:
     .balign 4
 .L_pool_0602B448:
     .4byte DAT_0604EF2B
-.L_pool_0602B44C:
-    .4byte 0x06051CB4
+.L_RACE_LAPS_0602B44C:
+    .4byte RACE_LAPS
 .L_pool_0602B450:
     .4byte 0x0000FFFF
-.L_pool_0602B454:
-    .4byte 0x06051BA8
+.L_PLAYER_RECORDS_0602B454:
+    .4byte PLAYER_RECORDS
 .L_pool_0602B458:
     .4byte 0x06051CBE
 .L_pool_0602B45C:
@@ -462,7 +462,7 @@ FUN_0602B22C:
     add #0x1, r12
     add #0x10, r14
 .L_0602B57C:
-    mov.l .L_pool_0602B688, r1
+    mov.l .L_RACE_LAPS_0602B688, r1
     extu.w r12, r2
     mov.w @r1, r3
     extu.w r3, r3
@@ -514,8 +514,8 @@ FUN_0602B22C:
 .L_0602B5D8:
     mov.b r0, @(1, r5)
 .L_0602B5DA:
-    mov.l .L_pool_0602B6AC, r3
-    mov.l .L_pool_0602B6B0, r2
+    mov.l .L_PLAYER_RECORDS_0602B6AC, r3
+    mov.l .L_PLAYER_RECORD_0602B6B0, r2
     mov.l r3, @r2
     mov.l .L_pool_0602B6B4, r1
     mov.b r4, @r1
@@ -608,8 +608,8 @@ FUN_0602B22C:
     .4byte 0x002FD5C0
 .L_pool_0602B684:
     .4byte DAT_0604EF08
-.L_pool_0602B688:
-    .4byte 0x06051CB4
+.L_RACE_LAPS_0602B688:
+    .4byte RACE_LAPS
 .L_pool_0602B68C:
     .4byte 0x002FC23C
 .L_pool_0602B690:
@@ -626,10 +626,10 @@ FUN_0602B22C:
     .4byte 0x002FD5B9
 .L_pool_0602B6A8:
     .4byte 0x06051CC3
-.L_pool_0602B6AC:
-    .4byte 0x06051BA8
-.L_pool_0602B6B0:
-    .4byte 0x06051CB0
+.L_PLAYER_RECORDS_0602B6AC:
+    .4byte PLAYER_RECORDS
+.L_PLAYER_RECORD_0602B6B0:
+    .4byte PLAYER_RECORD
 .L_pool_0602B6B4:
     .4byte 0x06051BA4
 .L_pool_0602B6B8:

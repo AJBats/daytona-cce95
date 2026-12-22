@@ -99,9 +99,9 @@ title_vbl_done:
 .L_pool_title_page1_to:
     .4byte 0x25E7E000
 .L_pool_title_xfade_at:
-    .4byte 0x060520D8
+    .4byte TITLE_FADE
 .L_pool_title_still_at:
-    .4byte 0x06051619
+    .4byte RACE_DRAW_OFF
 .L_pool_title_vec_at:
     .4byte 0x06000100
 .L_pool_title_vbl_at:
@@ -115,7 +115,7 @@ title_vbl_done:
 .L_pool_title_clofen_at:
     .4byte 0x25F80110
 .L_pool_title_fade_cur:
-    .4byte 0x06051F58
+    .4byte FADE_OFFSETS
 .L_pool_title_vdp1_mode:
     .4byte 0x06005530
 .L_pool_title_teardown_at:

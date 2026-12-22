@@ -24,8 +24,8 @@ FUN_0602E928:
     .2byte 0x1000
 .L_wpool_0602E94A:
     .2byte 0x0134
-.L_wpool_0602E94C:
-    .2byte 0x0128
+.L_CAR_IMPACT_SIDES_0602E94C:
+    .2byte CAR_IMPACT_SIDES
 .L_wpool_0602E94E:
     .2byte 0x00E0
     .balign 4
@@ -39,10 +39,10 @@ FUN_0602E928:
     .4byte FUN_0602D090
 .L_pool_0602E960:
     .4byte 0x06051F84
-.L_pool_0602E964:
-    .4byte 0x06052098
-.L_pool_0602E968:
-    .4byte 0x0605492A
+.L_CAMERA_CAR_0602E964:
+    .4byte CAMERA_CAR
+.L_TWO_PLAYER_0602E968:
+    .4byte TWO_PLAYER
 .L_pool_0602E96C:
     .4byte 0x002FC21C
 .L_pool_0602E970:

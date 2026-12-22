@@ -21,7 +21,7 @@ FUN_060477FC:
     mov.w .L_wpool_06047886, r8
     mov.l .L_pool_0604789C, r1
     mov.l r8, @(4, r1)
-    mov.l .L_pool_060478A0, r4
+    mov.l .L_link_buckets_slave_060478A0, r4
     mov.l .L_pool_060478A4, r0
     jsr @r0
     nop
@@ -33,7 +33,7 @@ FUN_060477FC:
     mov.w .L_wpool_06047888, r4
     mov.l .L_pool_060478A8, r5
     mov.l .L_pool_060478AC, r6
-    bsr FUN_06047748
+    bsr link_buckets
     nop
     mov.l .L_pool_060478B0, r1
     shll2 r4

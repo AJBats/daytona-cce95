@@ -12,7 +12,7 @@ FUN_0604264C:
     mov.l .L_pool_06042774, r4
     add #-0x34, r15
     mov.l .L_pool_06042778, r9
-    mov.l .L_pool_0604277C, r11
+    mov.l .L_atan2_0604277C, r11
     mov.b @r4, r0
     tst r0, r0
     bf .L_0604269E
@@ -163,8 +163,8 @@ FUN_0604264C:
     .4byte 0x06053640
 .L_pool_06042778:
     .4byte FUN_06036B60
-.L_pool_0604277C:
-    .4byte FUN_06047E0C
+.L_atan2_0604277C:
+    .4byte atan2
 .L_pool_06042780:
     .4byte 0x060530C4
 .L_pool_06042784:
@@ -209,7 +209,7 @@ FUN_0604264C:
     mov.w @(r0, r14), r3
     mov r12, r4
     sub r3, r4
-    mov.l .L_pool_060428F4, r3
+    mov.l .L_cosine_060428F4, r3
     jsr @r3
     shll2 r4
     mov r0, r4
@@ -365,8 +365,8 @@ FUN_0604264C:
     .balign 4
 .L_pool_060428F0:
     .4byte 0x0600795A
-.L_pool_060428F4:
-    .4byte FUN_06047D3C
+.L_cosine_060428F4:
+    .4byte cosine
 .L_pool_060428F8:
     .4byte FUN_06048180
 .L_pool_060428FC:

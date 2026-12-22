@@ -24,8 +24,8 @@ xref_0602F350:
     rts
     mov.w r4, @r2
     .balign 4
-.L_pool_0602F374:
-    .4byte 0x06054920
+.L_COURSE_0602F374:
+    .4byte COURSE
 .L_pool_0602F378:
     .4byte DAT_0604F000
 .L_pool_0602F37C:
@@ -53,10 +53,10 @@ xref_0602F350:
     .4byte 0x002E151C
 .L_pool_0602F3A4:
     .4byte 0x25E6A004
-.L_pool_0602F3A8:
-    .4byte 0x0605492A
-.L_pool_0602F3AC:
-    .4byte 0x0605161C
+.L_TWO_PLAYER_0602F3A8:
+    .4byte TWO_PLAYER
+.L_CURRENT_PLAYER_0602F3AC:
+    .4byte CURRENT_PLAYER
 .L_pool_0602F3B0:
     .2byte 0x0605
 .L_0602F3B2:

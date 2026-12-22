@@ -1,7 +1,7 @@
 /* FUN_0603DA78: CCE's 0603DA78-0603DAEB */
     .global FUN_0603DA78
 FUN_0603DA78:
-    mov.l .L_pool_0603DAAC, r3
+    mov.l .L_COURSE_0603DAAC, r3
     mov.b @r3, r0
     extu.b r0, r0
     cmp/eq #0x0, r0
@@ -35,8 +35,8 @@ FUN_0603DA78:
     .4byte 0x060FD400
 .L_pool_0603DAA8:
     .4byte 0x060529E0
-.L_pool_0603DAAC:
-    .4byte 0x06054920
+.L_COURSE_0603DAAC:
+    .4byte COURSE
 .L_pool_0603DAB0:
     .4byte DAT_06050160
 .L_pool_0603DAB4:
@@ -49,16 +49,16 @@ FUN_0603DA78:
     .4byte FUN_0604CEF0
 .L_pool_0603DAC4:
     .4byte 0x40F00000
-.L_pool_0603DAC8:
-    .4byte FUN_0604CFE8
+.L_double_multiply_0603DAC8:
+    .4byte double_multiply
 .L_pool_0603DACC:
     .4byte FUN_0604CE64
 .L_pool_0603DAD0:
     .4byte 0x00010000
 .L_pool_0603DAD4:
     .4byte 0x00C90000
-.L_pool_0603DAD8:
-    .4byte 0x060529AC
+.L_AI_CAR_COUNT_0603DAD8:
+    .4byte AI_CAR_COUNT
 .L_pool_0603DADC:
     .4byte 0x060529A8
 .L_0603DAE0:

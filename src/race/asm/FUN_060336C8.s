@@ -9,8 +9,8 @@ FUN_060336C8:
     mov #0x1, r2
     mov.l .L_pool_060337CC, r3
     mov.b r2, @r3
-    mov.l .L_pool_060337D0, r1
-    mov.l .L_pool_060337D4, r0
+    mov.l .L_CARS_060337D0, r1
+    mov.l .L_CAMERA_CAR_060337D4, r0
     mov.l .L_pool_060337D8, r3
     jsr @r3
     mov.l r1, @r0

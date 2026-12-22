@@ -6,7 +6,7 @@ FUN_0602C222:
     mov.l r12, @-r15
     mov.l r11, @-r15
     mov #0x0, r12
-    mov.l .L_pool_0602C270, r13
+    mov.l .L_CARS_0602C270, r13
     mov r12, r4
     mov.l r10, @-r15
     mov r12, r6
@@ -29,8 +29,8 @@ FUN_0602C222:
     mov #0x2, r8
 .L_wpool_0602C256:
     .2byte 0x0080
-.L_wpool_0602C258:
-    .2byte 0x0154
+.L_CAR_COURSE_BLOCK_0602C258:
+    .2byte CAR_COURSE_BLOCK
 .L_wpool_0602C25A:
     .2byte 0x0100
 .L_wpool_0602C25C:
@@ -38,16 +38,16 @@ FUN_0602C222:
 .L_wpool_0602C25E:
     .2byte 0xFFFF
     .balign 4
-.L_pool_0602C260:
-    .4byte 0x06052098
-.L_pool_0602C264:
-    .4byte FUN_0604818C
+.L_CAMERA_CAR_0602C260:
+    .4byte CAMERA_CAR
+.L_divide_fixed_0602C264:
+    .4byte divide_fixed
 .L_pool_0602C268:
     .4byte FUN_06048180
 .L_pool_0602C26C:
     .4byte 0x06051CC2
-.L_pool_0602C270:
-    .4byte 0x0605224C
+.L_CARS_0602C270:
+    .4byte CARS
 .L_0602C274:
     mov.w .L_wpool_0602C354, r3
     exts.w r4, r9
@@ -67,7 +67,7 @@ FUN_0602C222:
     cmp/gt r2, r3
     bf/s .L_0602C2A8
     mov r6, r9
-    mov.w .L_wpool_0602C358, r0
+    mov.w .L_CAR_BLOCK_NUMBER_0602C358, r0
     mov #0x0, r3
     mov.w @(r0, r7), r2
     extu.w r2, r2
@@ -127,11 +127,11 @@ FUN_0602C222:
     bra .L_0602C39E
     mov #0x1, r0
 .L_0602C304:
-    mov.w .L_wpool_0602C35A, r0
+    mov.w .L_CAR_COURSE_BLOCK_0602C35A, r0
     mov r13, r6
     mov.l @r6, r11
     mov r13, r4
-    mov.l @(8, r6), r9
+    mov.l @(CAR_Z, r6), r9
     mov.l @(r0, r4), r5
     mov r5, r6
     add #0x24, r6
@@ -163,7 +163,7 @@ FUN_0602C222:
 .L_0602C342:
     mov.l r12, @r15
 .L_0602C344:
-    mov.l .L_pool_0602C364, r3
+    mov.l .L_divide_fixed_0602C364, r3
     jsr @r3
     mov r14, r5
     cmp/pl r14
@@ -175,17 +175,17 @@ FUN_0602C222:
     .2byte 0x01D8
 .L_wpool_0602C356:
     .2byte 0x01A4
-.L_wpool_0602C358:
-    .2byte 0x0192
-.L_wpool_0602C35A:
-    .2byte 0x0154
+.L_CAR_BLOCK_NUMBER_0602C358:
+    .2byte CAR_BLOCK_NUMBER
+.L_CAR_COURSE_BLOCK_0602C35A:
+    .2byte CAR_COURSE_BLOCK
     .balign 4
 .L_pool_0602C35C:
     .4byte 0x06054930
 .L_pool_0602C360:
     .4byte 0x06051F4A
-.L_pool_0602C364:
-    .4byte FUN_0604818C
+.L_divide_fixed_0602C364:
+    .4byte divide_fixed
 .L_0602C368:
     mov #0x1, r8
 .L_0602C36A:
@@ -196,7 +196,7 @@ FUN_0602C222:
     tst r0, r0
     mov.l @r6, r5
     bt/s .L_0602C380
-    mov.l @(8, r6), r14
+    mov.l @(CAR_Z, r6), r14
     mov r5, r6
     mov r14, r5
     mov r6, r14

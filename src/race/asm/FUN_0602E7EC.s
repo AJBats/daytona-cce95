@@ -3,9 +3,9 @@
 FUN_0602E7EC:
     mov.l r14, @-r15
     extu.b r4, r3
-    mov.l .L_pool_0602E850, r7
+    mov.l .L_VIEW_MIRRORED_0602E850, r7
     mov #0xE, r2
-    mov.l .L_pool_0602E84C, r1
+    mov.l .L_CAMERA_CAR_0602E84C, r1
     sts.l pr, @-r15
     sts.l macl, @-r15
     add #-0x4, r15
@@ -14,7 +14,7 @@ FUN_0602E7EC:
     add #0x7, r3
     mov.w r3, @r15
     mov.l @r1, r0
-    mov.w .L_wpool_0602E840, r3
+    mov.w .L_CAR_IMPACT_SIDES_0602E840, r3
     mov.l @(r0, r3), r0
     and #0xC0, r0
     cmp/eq #0x40, r0
@@ -46,10 +46,10 @@ FUN_0602E7EC:
 .L_0602E83A:
     bra .L_0602E862
     mov #0x2, r6
-.L_wpool_0602E83E:
-    .2byte 0x0168
-.L_wpool_0602E840:
-    .2byte 0x0128
+.L_CAR_TYPE_0602E83E:
+    .2byte CAR_TYPE
+.L_CAR_IMPACT_SIDES_0602E840:
+    .2byte CAR_IMPACT_SIDES
 .L_wpool_0602E842:
     .2byte 0x0080
 .L_wpool_0602E844:
@@ -61,10 +61,10 @@ FUN_0602E7EC:
 .L_wpool_0602E84A:
     .2byte 0xFFFF
     .balign 4
-.L_pool_0602E84C:
-    .4byte 0x06052098
-.L_pool_0602E850:
-    .4byte 0x06054925
+.L_CAMERA_CAR_0602E84C:
+    .4byte CAMERA_CAR
+.L_VIEW_MIRRORED_0602E850:
+    .4byte VIEW_MIRRORED
 .L_pool_0602E854:
     .4byte 0x002F2CC0
 .L_pool_0602E858:

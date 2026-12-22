@@ -54,8 +54,8 @@ FUN_06033970:
     rts
     mov.l @r15+, r14
     .balign 4
-.L_pool_060339CC:
-    .4byte 0x0605492A
+.L_TWO_PLAYER_060339CC:
+    .4byte TWO_PLAYER
 .L_pool_060339D0:
     .4byte DAT_0604F518
 .L_pool_060339D4:

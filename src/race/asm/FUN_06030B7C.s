@@ -2,13 +2,13 @@
     .global FUN_06030B7C
 FUN_06030B7C:
     sts.l pr, @-r15
-    mov.l .L_pool_06030BFC, r3
+    mov.l .L_COURSE_06030BFC, r3
     mov.l .L_pool_06030C00, r0
     mov.b @r3, r4
     mov.l .L_pool_06030C08, r2
     extu.b r4, r4
     mov.b @(r0, r4), r4
-    mov.l .L_pool_06030C04, r0
+    mov.l .L_bgm_tables_bgm_songs_06030C04, r0
     mov.b @(r0, r4), r4
     jsr @r2
     extu.b r4, r4

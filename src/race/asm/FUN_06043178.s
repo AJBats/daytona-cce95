@@ -17,10 +17,10 @@ FUN_06043178:
     shar r5
     add r5, r2
     mov.l r2, @(r0, r4)
-    mov.l @(4, r4), r3
+    mov.l @(CAR_Y, r4), r3
     add r2, r3
     rts
-    mov.l r3, @(4, r4)
+    mov.l r3, @(CAR_Y, r4)
 .L_wpool_0604319E:
     .2byte 0x01D0
 .L_wpool_060431A0:

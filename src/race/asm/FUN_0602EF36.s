@@ -1,7 +1,7 @@
 /* FUN_0602EF36: CCE's 0602EF36-0602EF5B */
     .global FUN_0602EF36
 FUN_0602EF36:
-    mov.l .L_pool_0602F0F4, r3
+    mov.l .L_PAUSED_0602F0F4, r3
     mov.b @r3, r0
     tst r0, r0
     bf .L_0602EF58

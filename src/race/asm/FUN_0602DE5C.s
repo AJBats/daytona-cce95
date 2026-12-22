@@ -27,7 +27,7 @@ FUN_0602DE5C:
     extu.b r14, r3
     mov.w .L_wpool_0602DEBE, r1
     mov #0x1, r0
-    mov.l .L_pool_0602DEDC, r4
+    mov.l .L_CARS_0602DEDC, r4
     mov.b r14, @r2
     muls.w r1, r3
     mov.w .L_wpool_0602DEC0, r2
@@ -72,5 +72,5 @@ FUN_0602DE5C:
     .4byte FUN_0602C222
 .L_pool_0602DED8:
     .4byte 0x060520CD
-.L_pool_0602DEDC:
-    .4byte 0x0605224C
+.L_CARS_0602DEDC:
+    .4byte CARS

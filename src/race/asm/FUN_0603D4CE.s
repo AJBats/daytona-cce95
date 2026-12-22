@@ -65,8 +65,8 @@ FUN_0603D4CE:
     .4byte 0x00C90000
 .L_pool_0603D540:
     .4byte 0x00C60000
-.L_pool_0603D544:
-    .4byte 0x060529AC
+.L_AI_CAR_COUNT_0603D544:
+    .4byte AI_CAR_COUNT
 .L_pool_0603D548:
     .4byte FUN_0603F99C
 .L_pool_0603D54C:

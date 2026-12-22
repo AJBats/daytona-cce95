@@ -8,15 +8,15 @@ FUN_0602D392:
     mov.l r10, @-r15
     mov.l r9, @-r15
     mov.l r8, @-r15
-    mov.l .L_pool_0602D494, r10
+    mov.l .L_VIEW_MIRRORED_0602D494, r10
     mov.l .L_pool_0602D498, r12
-    mov.l .L_pool_0602D480, r2
+    mov.l .L_TWO_PLAYER_0602D480, r2
     mov.b @r2, r3
     tst r3, r3
     bf .L_0602D3F2
-    mov.l .L_pool_0602D49C, r7
+    mov.l .L_CAMERA_0602D49C, r7
     mov.l @r7, r4
-    mov.w @(14, r4), r0
+    mov.w @(CAM_YAW, r4), r0
     mov r0, r4
     mov.b @r10, r0
     shll8 r4
@@ -37,7 +37,7 @@ FUN_0602D392:
     mov r5, r4
     mov.l @r7, r3
     add #0x4, r4
-    mov.w @(12, r3), r0
+    mov.w @(CAM_PITCH, r3), r0
     shll8 r0
     mov.l .L_pool_0602D4A8, r3
     shll r0
@@ -52,7 +52,7 @@ FUN_0602D392:
     mov.w r1, @r0
 .L_0602D3F2:
     mov #0x0, r8
-    mov.l .L_pool_0602D4B4, r13
+    mov.l .L_CAMERAS_0602D4B4, r13
     mov #0x70, r9
     mov.l .L_pool_0602D4B8, r14
     mov r8, r11
@@ -74,7 +74,7 @@ FUN_0602D392:
     shll8 r0
     mov.l .L_pool_0602D4BC, r4
     shll r0
-    mov.l .L_pool_0602D4C0, r3
+    mov.l .L_COURSE_0602D4C0, r3
     neg r0, r0
     add r0, r4
     mov.b @r3, r0
@@ -121,14 +121,14 @@ FUN_0602D392:
     .balign 4
 .L_pool_0602D470:
     .4byte 0x06051F82
-.L_pool_0602D474:
-    .4byte 0x06054923
+.L_IS_REPLAY_0602D474:
+    .4byte IS_REPLAY
 .L_pool_0602D478:
     .4byte 0x25E6A038
 .L_pool_0602D47C:
     .4byte 0x002E1644
-.L_pool_0602D480:
-    .4byte 0x0605492A
+.L_TWO_PLAYER_0602D480:
+    .4byte TWO_PLAYER
 .L_pool_0602D484:
     .4byte FUN_0602F114
 .L_pool_0602D488:
@@ -140,12 +140,12 @@ FUN_0602D392:
 .L_0602D492:
     .2byte 0xC000
     .balign 4
-.L_pool_0602D494:
-    .4byte 0x06054925
+.L_VIEW_MIRRORED_0602D494:
+    .4byte VIEW_MIRRORED
 .L_pool_0602D498:
     .4byte 0x01A00000
-.L_pool_0602D49C:
-    .4byte 0x06052094
+.L_CAMERA_0602D49C:
+    .4byte CAMERA
 .L_pool_0602D4A0:
     .4byte 0x06051F70
 .L_pool_0602D4A4:
@@ -156,14 +156,14 @@ FUN_0602D392:
     .4byte 0x25F80074
 .L_pool_0602D4B0:
     .4byte 0x25E3F000
-.L_pool_0602D4B4:
-    .4byte 0x06051FAC
+.L_CAMERAS_0602D4B4:
+    .4byte CAMERAS
 .L_pool_0602D4B8:
     .4byte 0x00010000
 .L_pool_0602D4BC:
     .4byte 0x00680000
-.L_pool_0602D4C0:
-    .4byte 0x06054920
+.L_COURSE_0602D4C0:
+    .4byte COURSE
 .L_pool_0602D4C4:
     .4byte 0x00100000
 .L_pool_0602D4C8:

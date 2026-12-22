@@ -15,7 +15,7 @@ FUN_0603D980:
     add r3, r14
     sts.l pr, @-r15
     mov.l @r1, r2
-    mov.l .L_pool_0603DAAC, r12
+    mov.l .L_COURSE_0603DAAC, r12
     mov.l r2, @(r0, r14)
     mov.b @r12, r1
     extu.b r1, r1
@@ -59,7 +59,7 @@ FUN_0603D980:
     add #-0x8, r15
     jsr @r1
     mov.l r15, @-r15
-    mov.l .L_pool_0603DAC8, r0
+    mov.l .L_double_multiply_0603DAC8, r0
     mov #0x0, r3
     mov.l r3, @-r15
     mov.l .L_pool_0603DAC4, r3

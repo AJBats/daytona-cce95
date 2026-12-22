@@ -5,7 +5,7 @@ FUN_0602EE64:
     sts.l pr, @-r15
     .balign 4
 .L_pool_0602EE68:
-    mov.l .L_pool_0602F0C0, r2
+    mov.l .L_TWO_PLAYER_0602F0C0, r2
     add #-0x4, r15
     mov.b @r2, r3
     tst r3, r3

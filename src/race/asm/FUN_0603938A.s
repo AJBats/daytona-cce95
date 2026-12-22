@@ -22,17 +22,17 @@ FUN_0603938A:
 .L_060393AE:
     mov #0x0, r9
     mov.l .L_pool_060393C8, r11
-    mov.l .L_pool_060393CC, r12
+    mov.l .L_CONTACT_CAR_060393CC, r12
     bra .L_0603946E
     mov r9, r8
-.L_wpool_060393B8:
-    .2byte 0x01A4
+.L_CAR_LAP_PROGRESS_060393B8:
+    .2byte CAR_LAP_PROGRESS
 .L_wpool_060393BA:
     .2byte 0x0138
 .L_wpool_060393BC:
     .2byte 0x013C
-.L_wpool_060393BE:
-    .2byte 0x0194
+.L_CAR_BLOCK_DIR_060393BE:
+    .2byte CAR_BLOCK_DIR
     .balign 4
 .L_pool_060393C0:
     .4byte 0x06008A5C
@@ -40,8 +40,8 @@ FUN_0603938A:
     .4byte 0x060529A8
 .L_pool_060393C8:
     .4byte FUN_06048180
-.L_pool_060393CC:
-    .4byte 0x06052834
+.L_CONTACT_CAR_060393CC:
+    .4byte CONTACT_CAR
 .L_060393D0:
     mov.w .L_wpool_06039488, r0
     mov #0x4, r3
@@ -96,7 +96,7 @@ FUN_0603938A:
     mov.w @(14, r14), r0
     mov.l r0, @(4, r12)
     mov.w @(14, r14), r0
-    mov.l .L_pool_06039498, r3
+    mov.l .L_sine_06039498, r3
     jsr @r3
     mov r0, r4
     mov r0, r5
@@ -104,7 +104,7 @@ FUN_0603938A:
     mov.l @(36, r14), r4
     mov.l r0, @(8, r12)
     mov.w @(14, r14), r0
-    mov.l .L_pool_0603949C, r3
+    mov.l .L_cosine_0603949C, r3
     jsr @r3
     mov r0, r4
     mov r0, r5
@@ -119,7 +119,7 @@ FUN_0603938A:
     mov.l @(r0, r14), r3
     mov.l r3, @(20, r12)
     mov.l r9, @(24, r12)
-    mov.l .L_pool_060394A0, r3
+    mov.l .L_car_contact_faster_060394A0, r3
     jsr @r3
     mov r10, r4
 .L_06039466:
@@ -128,7 +128,7 @@ FUN_0603938A:
     mov.l @(r0, r14), r4
     mov r4, r14
 .L_0603946E:
-    mov.l .L_pool_060394A4, r2
+    mov.l .L_AI_CAR_COUNT_060394A4, r2
     mov.b @r2, r3
     cmp/ge r3, r8
     bf .L_060393D0
@@ -155,11 +155,11 @@ FUN_0603938A:
     .4byte 0x0004B333
 .L_pool_06039494:
     .4byte 0x00010000
-.L_pool_06039498:
-    .4byte FUN_06047D20
-.L_pool_0603949C:
-    .4byte FUN_06047D3C
-.L_pool_060394A0:
-    .4byte FUN_0603A784
-.L_pool_060394A4:
-    .4byte 0x060529AC
+.L_sine_06039498:
+    .4byte sine
+.L_cosine_0603949C:
+    .4byte cosine
+.L_car_contact_faster_060394A0:
+    .4byte car_contact_faster
+.L_AI_CAR_COUNT_060394A4:
+    .4byte AI_CAR_COUNT

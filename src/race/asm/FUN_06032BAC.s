@@ -15,10 +15,10 @@ FUN_06032BAC:
     sts.l macl, @-r15
     mov.l .L_pool_06032C9C, r11
     add #-0xC, r15
-    mov.l .L_pool_06032CA0, r9
+    mov.l .L_cosine_06032CA0, r9
     mov.w r0, @(8, r15)
     mov.w r4, @r15
-    mov.l .L_pool_06032CA4, r10
+    mov.l .L_sine_06032CA4, r10
     mov.l .L_pool_06032CA8, r12
     mov.w .L_wpool_06032C94, r13
 .L_06032BD4:
@@ -132,10 +132,10 @@ FUN_06032BAC:
     .4byte 0x06052146
 .L_pool_06032C9C:
     .4byte 0x25C0D100
-.L_pool_06032CA0:
-    .4byte FUN_06047D3C
-.L_pool_06032CA4:
-    .4byte FUN_06047D20
+.L_cosine_06032CA0:
+    .4byte cosine
+.L_sine_06032CA4:
+    .4byte sine
 .L_pool_06032CA8:
     .4byte 0x0000C000
 .L_06032CAC:

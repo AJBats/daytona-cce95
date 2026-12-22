@@ -30,7 +30,7 @@ FUN_0604698C:
     bsr FUN_06046B3C
     mov r13, r4
     lds.l @r15+, pr
-    bra FUN_06046E0E
+    bra guard_band_clip
     mov #0x4, r4
     nop
 .L_060469CC:
@@ -49,7 +49,7 @@ FUN_0604698C:
     mov.l @(0, r11), r2
     mov.l @(0, r12), r3
     mov.l @(0, r13), r4
-    bra FUN_06047588
+    bra polygon_first_corner
     lds.l @r15+, pr
     lds.l @r15+, pr
     rts

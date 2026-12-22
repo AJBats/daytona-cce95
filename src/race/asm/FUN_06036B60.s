@@ -9,7 +9,7 @@ FUN_06036B60:
     mov.l r12, @-r15
     mov.l r13, @-r15
     mov.l r14, @-r15
-    mov.l .L_pool_06036B88, r1
+    mov.l .L_COURSE_06036B88, r1
     mov.b @r1, r1
     shll2 r1
     mov.l .L_pool_06036B8C, r2
@@ -23,8 +23,8 @@ FUN_06036B60:
 .L_wpool_06036B86:
     .2byte 0x0000
     .balign 4
-.L_pool_06036B88:
-    .4byte 0x06054920
+.L_COURSE_06036B88:
+    .4byte COURSE
 .L_pool_06036B8C:
     .4byte DAT_0604E1DC
 .L_pool_06036B90:

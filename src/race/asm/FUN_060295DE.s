@@ -6,11 +6,11 @@ FUN_060295DE:
     mov.l r12, @-r15
     mov.l r11, @-r15
     mov #0x0, r12
-    mov.l .L_pool_06029650, r13
+    mov.l .L_PAUSED_06029650, r13
     mov.l r10, @-r15
     mov.l r9, @-r15
     mov r4, r10
-    mov.l .L_pool_0602964C, r3
+    mov.l .L_PAUSED_BY_0602964C, r3
     mov #0x1, r9
     mov.l .L_pool_06029654, r14
     mov.l r8, @-r15
@@ -53,18 +53,18 @@ FUN_060295DE:
     bra .L_060297CC
     mov.b r3, @r13
     .balign 4
-.L_pool_0602963C:
-    .4byte 0x060072C4
+.L_PADS_0602963C:
+    .4byte PADS
 .L_pool_06029640:
     .4byte 0x06051610
 .L_pool_06029644:
     .4byte 0x06006888
 .L_pool_06029648:
     .4byte 0x06006E58
-.L_pool_0602964C:
-    .4byte 0x06051613
-.L_pool_06029650:
-    .4byte 0x06051608
+.L_PAUSED_BY_0602964C:
+    .4byte PAUSED_BY
+.L_PAUSED_06029650:
+    .4byte PAUSED
 .L_pool_06029654:
     .4byte 0x06051612
 .L_pool_06029658:
@@ -160,7 +160,7 @@ FUN_060295DE:
     mov.l .L_pool_0602974C, r2
     jsr @r2
     nop
-    mov.l .L_pool_06029750, r3
+    mov.l .L_RACE_STATE_06029750, r3
     mov.b r12, @r3
     mov.l .L_pool_06029754, r2
     mov.b r12, @r2
@@ -179,11 +179,11 @@ FUN_060295DE:
     bra .L_060297CC
     nop
 .L_06029728:
-    mov.l .L_pool_0602975C, r3
+    mov.l .L_RACE_PHASE_0602975C, r3
     bra .L_060297CC
     mov.b r8, @r3
 .L_0602972E:
-    mov.l .L_pool_0602975C, r0
+    mov.l .L_RACE_PHASE_0602975C, r0
     bra .L_060297CC
     mov.b r8, @r0
 .L_wpool_06029734:
@@ -205,14 +205,14 @@ FUN_060295DE:
     .4byte FUN_0602E100
 .L_pool_0602974C:
     .4byte FUN_0602FACC
-.L_pool_06029750:
-    .4byte 0x06054926
+.L_RACE_STATE_06029750:
+    .4byte RACE_STATE
 .L_pool_06029754:
     .4byte 0x06054927
 .L_pool_06029758:
     .4byte 0x002FC233
-.L_pool_0602975C:
-    .4byte 0x06054929
+.L_RACE_PHASE_0602975C:
+    .4byte RACE_PHASE
 .L_06029760:
     mov.b r12, @r13
     mov.l .L_pool_060297E4, r1
@@ -237,13 +237,13 @@ FUN_060295DE:
     mov.b @r2, r0
     tst r0, r0
     bt .L_06029796
-    mov.l .L_pool_060297F0, r1
+    mov.l .L_RACE_PHASE_060297F0, r1
     mov.b r8, @r1
     mov.l .L_pool_060297F4, r3
     bra .L_060297A6
     mov.b r9, @r3
 .L_06029796:
-    mov.l .L_pool_060297F8, r1
+    mov.l .L_RESTART_ASKED_060297F8, r1
     mov.l .L_pool_060297FC, r3
     jsr @r3
     mov.b r9, @r1
@@ -266,12 +266,12 @@ FUN_060295DE:
     mov.l .L_pool_06029808, r1
     jsr @r1
     nop
-    mov.l .L_pool_0602980C, r3
+    mov.l .L_RACE_STATE_0602980C, r3
     bra .L_060297CC
     mov.b r9, @r3
 .L_060297C6:
     mov #0xB, r2
-    mov.l .L_pool_0602980C, r1
+    mov.l .L_RACE_STATE_0602980C, r1
     mov.b r2, @r1
 .L_060297CC:
     add #0x4, r15
@@ -295,12 +295,12 @@ FUN_060295DE:
     .4byte 0x0600795A
 .L_pool_060297EC:
     .4byte 0x06051F41
-.L_pool_060297F0:
-    .4byte 0x06054929
+.L_RACE_PHASE_060297F0:
+    .4byte RACE_PHASE
 .L_pool_060297F4:
     .4byte 0x0601335F
-.L_pool_060297F8:
-    .4byte 0x06051609
+.L_RESTART_ASKED_060297F8:
+    .4byte RESTART_ASKED
 .L_pool_060297FC:
     .4byte FUN_0602FAEC
 .L_pool_06029800:
@@ -309,5 +309,5 @@ FUN_060295DE:
     .4byte 0x06051614
 .L_pool_06029808:
     .4byte FUN_0602FFC0
-.L_pool_0602980C:
-    .4byte 0x06054926
+.L_RACE_STATE_0602980C:
+    .4byte RACE_STATE

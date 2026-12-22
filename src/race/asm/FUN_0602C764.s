@@ -1,7 +1,7 @@
 /* FUN_0602C764: CCE's 0602C764-0602C7C3 */
     .global FUN_0602C764
 FUN_0602C764:
-    mov.l .L_pool_0602C99C, r3
+    mov.l .L_TWO_PLAYER_0602C99C, r3
     mov.b @r3, r0
     extu.b r0, r0
     cmp/eq #0x1, r0
@@ -33,7 +33,7 @@ FUN_0602C764:
     mov #0x1, r6
     mov.l .L_pool_0602C9B4, r0
     extu.b r4, r4
-    mov.l .L_pool_0602C9B8, r3
+    mov.l .L_RACE_LAPS_0602C9B8, r3
     mov r4, r2
     shll2 r4
     shll2 r4

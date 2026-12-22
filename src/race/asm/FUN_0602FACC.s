@@ -3,7 +3,7 @@
 FUN_0602FACC:
     mov.l .L_pool_0602FB80, r2
     mov #0x1, r1
-    mov.l .L_pool_0602FB84, r0
+    mov.l .L_FADE_STATE_0602FB84, r0
     mov #0x7F, r3
     mov.l .L_pool_0602FB88, r4
     mov.w r3, @r2

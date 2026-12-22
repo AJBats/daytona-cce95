@@ -15,13 +15,13 @@ FUN_0603DF84:
     mov.l .L_pool_0603E10C, r0
     jsr @r0
     nop
-    mov.l .L_pool_0603E110, r0
+    mov.l .L_AI_CAR_COUNT_0603E110, r0
     mov.l .L_pool_0603E114, r10
     mov.b @r0, r12
     mov.l @r10, r14
     tst r12, r12
     bt .L_0603DFFE
-    mov.l .L_pool_0603E118, r10
+    mov.l .L_CARS_0603E118, r10
     bsr FUN_0603DF28
     mov.l r13, @-r15
     mov.w .L_wpool_0603E0EC, r5
@@ -129,7 +129,7 @@ FUN_0603DF84:
     mov.l r0, @r4
 .L_0603E06C:
     mov.l .L_pool_0603E114, r4
-    mov.l .L_pool_0603E110, r5
+    mov.l .L_AI_CAR_COUNT_0603E110, r5
     mov.l @r4, r0
     mov.b @r5, r1
     dt r1
@@ -139,7 +139,7 @@ FUN_0603DF84:
     add r1, r0
     mov.l r0, @r4
 .L_0603E080:
-    mov.l .L_pool_0603E110, r4
+    mov.l .L_AI_CAR_COUNT_0603E110, r4
     mov.l .L_pool_0603E134, r5
     mov.l .L_pool_0603E108, r6
     mov.b @r4, r0
@@ -159,11 +159,11 @@ FUN_0603DF84:
     dt r12
     bf/s .L_0603DFBC
     mov r0, r14
-    mov.l .L_pool_0603E138, r4
+    mov.l .L_ai_cars_slave_0603E138, r4
     mov.l .L_pool_0603E13C, r0
     jsr @r0
     nop
-    bsr FUN_0603E340
+    bsr ai_cars_master
     nop
     mov.l @r15+, r0
     sub r0, r15

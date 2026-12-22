@@ -31,7 +31,7 @@ FUN_0603B248:
     sub r6, r5
     mov r9, r4
     sub r7, r4
-    mov.l .L_pool_0603B2E4, r0
+    mov.l .L_atan2_0603B2E4, r0
     sts.l pr, @-r15
     jsr @r0
     nop
@@ -85,8 +85,8 @@ FUN_0603B248:
 .L_wpool_0603B2E2:
     .2byte 0x0000
     .balign 4
-.L_pool_0603B2E4:
-    .4byte FUN_06047E0C
+.L_atan2_0603B2E4:
+    .4byte atan2
 .L_pool_0603B2E8:
     .4byte 0x002DD670
 .L_0603B2EC:
@@ -195,7 +195,7 @@ FUN_0603B248:
     mov.l r0, @(4, r4)
     mov.l @r15+, r0
     mov r3, r4
-    mov.l .L_pool_0603B504, r0
+    mov.l .L_cosine_0603B504, r0
     jsr @r0
     nop
     mov.l @(36, r14), r1
@@ -239,12 +239,12 @@ FUN_0603B248:
     mov r3, r9
     mov.l @(0, r13), r5
     mov.l @(8, r13), r6
-    mov.l .L_pool_0603B504, r0
+    mov.l .L_cosine_0603B504, r0
     jsr @r0
     nop
     mov r0, r8
     neg r10, r4
-    mov.l .L_pool_0603B514, r0
+    mov.l .L_sine_0603B514, r0
     jsr @r0
     nop
     dmuls.l r0, r3
@@ -272,12 +272,12 @@ FUN_0603B248:
     mov r3, r9
     mov.l @(0, r14), r5
     mov.l @(8, r14), r6
-    mov.l .L_pool_0603B504, r0
+    mov.l .L_cosine_0603B504, r0
     jsr @r0
     nop
     mov r0, r8
     neg r10, r4
-    mov.l .L_pool_0603B514, r0
+    mov.l .L_sine_0603B514, r0
     jsr @r0
     nop
     dmuls.l r0, r3
@@ -323,7 +323,7 @@ FUN_0603B248:
     sub r6, r5
     mov r9, r4
     sub r7, r4
-    mov.l .L_pool_0603B51C, r0
+    mov.l .L_atan2_0603B51C, r0
     sts.l pr, @-r15
     jsr @r0
     nop
@@ -378,20 +378,20 @@ xref_0603B4E2:
     .balign 4
 .L_pool_0603B500:
     .4byte 0x06052850
-.L_pool_0603B504:
-    .4byte FUN_06047D3C
+.L_cosine_0603B504:
+    .4byte cosine
 .L_pool_0603B508:
     .4byte 0x006C0000
 .L_pool_0603B50C:
     .4byte 0x0605286C
 .L_pool_0603B510:
     .4byte 0x00008000
-.L_pool_0603B514:
-    .4byte FUN_06047D20
+.L_sine_0603B514:
+    .4byte sine
 .L_pool_0603B518:
     .4byte FUN_0603F4BE
-.L_pool_0603B51C:
-    .4byte FUN_06047E0C
+.L_atan2_0603B51C:
+    .4byte atan2
 .L_pool_0603B520:
     .4byte 0x002DD670
 .L_0603B524:
@@ -514,7 +514,7 @@ xref_0603B4E2:
     mov.l r0, @(4, r4)
     mov.l @r15+, r0
     mov r3, r4
-    mov.l .L_pool_0603B6E0, r0
+    mov.l .L_cosine_0603B6E0, r0
     jsr @r0
     nop
     mov.l @(36, r13), r1
@@ -558,12 +558,12 @@ xref_0603B4E2:
     mov r3, r9
     mov.l @(0, r14), r5
     mov.l @(8, r14), r6
-    mov.l .L_pool_0603B6E0, r0
+    mov.l .L_cosine_0603B6E0, r0
     jsr @r0
     nop
     mov r0, r8
     neg r10, r4
-    mov.l .L_pool_0603B6F0, r0
+    mov.l .L_sine_0603B6F0, r0
     jsr @r0
     nop
     dmuls.l r0, r3
@@ -591,12 +591,12 @@ xref_0603B4E2:
     mov r3, r9
     mov.l @(0, r13), r5
     mov.l @(8, r13), r6
-    mov.l .L_pool_0603B6E0, r0
+    mov.l .L_cosine_0603B6E0, r0
     jsr @r0
     nop
     mov r0, r8
     neg r10, r4
-    mov.l .L_pool_0603B6F0, r0
+    mov.l .L_sine_0603B6F0, r0
     jsr @r0
     nop
     dmuls.l r0, r3
@@ -630,16 +630,16 @@ xref_0603B4E2:
     .balign 4
 .L_pool_0603B6DC:
     .4byte 0x0605286C
-.L_pool_0603B6E0:
-    .4byte FUN_06047D3C
+.L_cosine_0603B6E0:
+    .4byte cosine
 .L_pool_0603B6E4:
     .4byte 0x006C0000
 .L_pool_0603B6E8:
     .4byte 0x06052850
 .L_pool_0603B6EC:
     .4byte 0x00008000
-.L_pool_0603B6F0:
-    .4byte FUN_06047D20
+.L_sine_0603B6F0:
+    .4byte sine
 .L_pool_0603B6F4:
     .4byte FUN_0603F4BE
 .L_wpool_0603B6F8:

@@ -49,7 +49,7 @@ FUN_06044588:
     bra .L_060445E8
     nop
 .L_060445DC:
-    mov.l .L_pool_06044654, r2
+    mov.l .L_TWO_CARS_06044654, r2
     mov #0x0, r4
     mov r4, r0
     mov.w r0, @(4, r15)
@@ -88,8 +88,8 @@ FUN_06044588:
     .balign 4
 .L_pool_06044620:
     .4byte 0x060133B4
-.L_pool_06044624:
-    .4byte 0x060072C4
+.L_PADS_06044624:
+    .4byte PADS
 .L_pool_06044628:
     .4byte 0x060131C4
 .L_pool_0604462C:
@@ -102,8 +102,8 @@ FUN_06044588:
     .4byte 0x00200000
 .L_pool_0604463C:
     .4byte 0x060540C4
-.L_pool_06044640:
-    .4byte 0x060540F4
+.L_PAD_COPIES_06044640:
+    .4byte PAD_COPIES
 .L_pool_06044644:
     .4byte 0x060540BA
 .L_pool_06044648:
@@ -112,8 +112,8 @@ FUN_06044588:
     .4byte 0x060540CC
 .L_pool_06044650:
     .4byte 0x060540C8
-.L_pool_06044654:
-    .4byte 0x060540B4
+.L_TWO_CARS_06044654:
+    .4byte TWO_CARS
 .L_pool_06044658:
     .4byte 0x06054100
 .L_pool_0604465C:

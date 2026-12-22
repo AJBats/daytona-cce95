@@ -5,7 +5,7 @@ FUN_0604559C:
     mov.l .L_pool_060455F4, r0
     jsr @r0
     nop
-    mov.l .L_pool_060455F8, r0
+    mov.l .L_camera_view_2p_060455F8, r0
     jsr @r0
     nop
     bsr FUN_06045378

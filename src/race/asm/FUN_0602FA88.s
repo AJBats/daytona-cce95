@@ -3,7 +3,7 @@
 FUN_0602FA88:
     mov.l .L_pool_0602FAC8, r1
     mov #0x1, r3
-    mov.l .L_pool_0602FAC4, r0
+    mov.l .L_FADE_STATE_0602FAC4, r0
     add #-0x4, r15
     mov #0x7F, r2
     mov.w r2, @r1
@@ -31,9 +31,9 @@ FUN_0602FA88:
     .4byte 0x25F80114
 .L_pool_0602FABC:
     .4byte 0x06051F64
-.L_pool_0602FAC0:
-    .4byte 0x06051F58
-.L_pool_0602FAC4:
-    .4byte 0x06051F55
+.L_FADE_OFFSETS_0602FAC0:
+    .4byte FADE_OFFSETS
+.L_FADE_STATE_0602FAC4:
+    .4byte FADE_STATE
 .L_pool_0602FAC8:
     .4byte 0x25F80110

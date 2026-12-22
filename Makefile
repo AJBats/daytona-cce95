@@ -154,7 +154,7 @@ disc: extract build/attract/dusa_cars.npz $(RACE)
 
 race: build/race/race.bin
 
-build/race/race.bin: tools/build_race.py $(wildcard src/race/race.* src/race/asm/*.s)
+build/race/race.bin: tools/build_race.py $(wildcard src/race/*.* src/race/*/*.s)
 	$(PY) tools/build_race.py
 
 # DUSA's attract cars, recorded once from DUSA running in the debugger (about a minute)

@@ -3,7 +3,7 @@
 FUN_06039ED8:
     mov.l r14, @-r15
     mov r4, r14
-    mov.w .L_wpool_0603A01A, r0
+    mov.w .L_CAR_TYPE_0603A01A, r0
     mov.l r13, @-r15
     mov.l r12, @-r15
     mov.l r11, @-r15
@@ -22,13 +22,13 @@ FUN_06039ED8:
     neg r0, r0
     cmp/eq #0x1, r0
     bf .L_06039F10
-    mov.l @(48, r14), r2
+    mov.l @(CAR_EVENTS, r14), r2
     mov.w .L_wpool_0603A01C, r3
     and r3, r2
     mov.w .L_wpool_0603A01E, r0
     mov r2, r1
     or r0, r1
-    mov.l r1, @(48, r14)
+    mov.l r1, @(CAR_EVENTS, r14)
 .L_06039F10:
     mov.l .L_pool_0603A030, r12
     mov r14, r0
@@ -41,16 +41,16 @@ FUN_06039ED8:
     neg r0, r0
     cmp/eq #0x1, r0
     bf .L_06039F9E
-    mov.w .L_wpool_0603A020, r0
+    mov.w .L_CAR_FLIP_0603A020, r0
     mov.l @(r0, r14), r0
     tst r0, r0
     bf .L_06039F9E
-    mov.l @(48, r14), r3
+    mov.l @(CAR_EVENTS, r14), r3
     mov.l .L_pool_0603A038, r2
     or r2, r3
-    mov.l r3, @(48, r14)
+    mov.l r3, @(CAR_EVENTS, r14)
     mov.w .L_wpool_0603A022, r1
-    mov.w .L_wpool_0603A024, r0
+    mov.w .L_CAR_IMPACT_SIDES_0603A024, r0
     mov.l r1, @(r0, r14)
     mov.l .L_pool_0603A03C, r4
     add #-0x74, r0
@@ -65,7 +65,7 @@ FUN_06039ED8:
     mov.l @r12, r0
     and #0x1, r0
     jsr @r3
-    add #0x30, r2
+    add #CAR_EVENTS, r2
     mov.l @r12, r0
     mov r14, r2
     mov.w .L_wpool_0603A028, r1
@@ -73,19 +73,19 @@ FUN_06039ED8:
     mov.l .L_pool_0603A040, r3
     and #0x1, r0
     jsr @r3
-    add #0x30, r2
-    mov.w .L_wpool_0603A02A, r0
+    add #CAR_EVENTS, r2
+    mov.w .L_CAR_FLIP_KIND_0603A02A, r0
     mov #0xF, r3
     mov.b @(r0, r14), r2
     extu.b r2, r2
     cmp/ge r3, r2
     bt .L_06039F7C
-    mov.w .L_wpool_0603A02A, r0
+    mov.w .L_CAR_FLIP_KIND_0603A02A, r0
     mov.b @(r0, r14), r1
     add #0x1, r1
     mov.b r1, @(r0, r14)
 .L_06039F7C:
-    mov.w .L_wpool_0603A01A, r0
+    mov.w .L_CAR_TYPE_0603A01A, r0
     mov.w @(r0, r14), r3
     extu.w r3, r3
     cmp/ge r11, r3
@@ -100,14 +100,14 @@ FUN_06039ED8:
     jsr @r13
     mov r14, r4
     mov #-0x11, r3
-    mov.l @(48, r14), r2
+    mov.l @(CAR_EVENTS, r14), r2
     and r3, r2
-    mov.l r2, @(48, r14)
+    mov.l r2, @(CAR_EVENTS, r14)
 .L_06039F9E:
-    mov.l @(48, r14), r1
+    mov.l @(CAR_EVENTS, r14), r1
     mov.w .L_wpool_0603A02C, r0
     and r0, r1
-    mov.l r1, @(48, r14)
+    mov.l r1, @(CAR_EVENTS, r14)
     mov r14, r0
     add #0x32, r0
     mov.b @r0, r0
@@ -117,16 +117,16 @@ FUN_06039ED8:
     neg r0, r0
     cmp/eq #0x1, r0
     bf .L_0603A060
-    mov.w .L_wpool_0603A020, r0
+    mov.w .L_CAR_FLIP_0603A020, r0
     mov.l @(r0, r14), r0
     tst r0, r0
     bf .L_0603A060
-    mov.l @(48, r14), r3
+    mov.l @(CAR_EVENTS, r14), r3
     mov.l .L_pool_0603A038, r2
     mov.w .L_wpool_0603A022, r1
     or r2, r3
-    mov.w .L_wpool_0603A024, r0
-    mov.l r3, @(48, r14)
+    mov.w .L_CAR_IMPACT_SIDES_0603A024, r0
+    mov.l r3, @(CAR_EVENTS, r14)
     mov.l r1, @(r0, r14)
     add #-0x74, r0
     mov.w .L_wpool_0603A026, r1
@@ -141,7 +141,7 @@ FUN_06039ED8:
     mov r14, r2
     and #0x1, r0
     jsr @r3
-    add #0x30, r2
+    add #CAR_EVENTS, r2
     mov r14, r2
     mov.w .L_wpool_0603A028, r1
     mov.l @r12, r0
@@ -149,43 +149,43 @@ FUN_06039ED8:
     shlr r0
     and #0x1, r0
     jsr @r3
-    add #0x30, r2
+    add #CAR_EVENTS, r2
     mov #0xF, r3
-    mov.w .L_wpool_0603A02A, r0
+    mov.w .L_CAR_FLIP_KIND_0603A02A, r0
     mov.b @(r0, r14), r2
     extu.b r2, r2
     cmp/ge r3, r2
     bt .L_0603A00E
-    mov.w .L_wpool_0603A02A, r0
+    mov.w .L_CAR_FLIP_KIND_0603A02A, r0
     mov.b @(r0, r14), r1
     add #0x1, r1
     mov.b r1, @(r0, r14)
 .L_0603A00E:
-    mov.w .L_wpool_0603A01A, r0
+    mov.w .L_CAR_TYPE_0603A01A, r0
     mov.w @(r0, r14), r3
     extu.w r3, r3
 xref_0603A014:
     cmp/ge r11, r3
     bra .L_0603A048
     nop
-.L_wpool_0603A01A:
-    .2byte 0x0168
+.L_CAR_TYPE_0603A01A:
+    .2byte CAR_TYPE
 .L_wpool_0603A01C:
     .2byte 0xF7FF
 .L_wpool_0603A01E:
     .2byte 0x1000
-.L_wpool_0603A020:
-    .2byte 0x00B4
+.L_CAR_FLIP_0603A020:
+    .2byte CAR_FLIP
 .L_wpool_0603A022:
     .2byte 0x03C0
-.L_wpool_0603A024:
-    .2byte 0x0128
+.L_CAR_IMPACT_SIDES_0603A024:
+    .2byte CAR_IMPACT_SIDES
 .L_wpool_0603A026:
     .2byte 0x1001
 .L_wpool_0603A028:
     .2byte 0x1101
-.L_wpool_0603A02A:
-    .2byte 0x01C2
+.L_CAR_FLIP_KIND_0603A02A:
+    .2byte CAR_FLIP_KIND
 .L_wpool_0603A02C:
     .2byte 0xEFFF
 .L_wpool_0603A02E:
@@ -214,20 +214,20 @@ xref_0603A014:
     mov #0x0, r5
     jsr @r13
     mov r14, r4
-    mov.l @(48, r14), r0
+    mov.l @(CAR_EVENTS, r14), r0
     or #0x10, r0
-    mov.l r0, @(48, r14)
+    mov.l r0, @(CAR_EVENTS, r14)
 .L_0603A060:
-    mov.l @(48, r14), r2
+    mov.l @(CAR_EVENTS, r14), r2
     mov.w .L_wpool_0603A138, r3
     mov.l .L_pool_0603A144, r4
     and r3, r2
-    mov.l r2, @(48, r14)
+    mov.l r2, @(CAR_EVENTS, r14)
     mov.b @r4, r0
     extu.b r0, r0
     cmp/eq #0x1, r0
     bf .L_0603A082
-    mov.l @(52, r14), r1
+    mov.l @(CAR_KMH, r14), r1
     mov.w .L_wpool_0603A13A, r0
     mov.l .L_pool_0603A148, r3
     jsr @r3
@@ -237,11 +237,11 @@ xref_0603A014:
     mov.l r0, @r1
 .L_0603A082:
     mov #0x0, r3
-    mov.w .L_wpool_0603A13E, r0
+    mov.w .L_CAR_FLIP_0603A13E, r0
     mov.l @(r0, r14), r2
     cmp/hi r3, r2
     bf .L_0603A14C
-    mov.w .L_wpool_0603A13E, r0
+    mov.w .L_CAR_FLIP_0603A13E, r0
     mov.l @(r0, r14), r2
     add #-0x1, r2
     mov.l r2, @(r0, r14)
@@ -304,7 +304,7 @@ xref_0603A014:
     add r14, r1
     mov.w r0, @r1
 .L_0603A102:
-    mov.w .L_wpool_0603A13E, r0
+    mov.w .L_CAR_FLIP_0603A13E, r0
     mov.l @(r0, r14), r2
     tst r2, r2
     bf .L_0603A194
@@ -327,22 +327,22 @@ xref_0603A014:
     mov r14, r4
     mov.w .L_wpool_0603A13A, r3
     mov #-0x11, r1
-    mov.w .L_wpool_0603A140, r0
+    mov.w .L_CAR_SOUND_TIMER_0603A140, r0
     mov.w r3, @(r0, r14)
-    mov.l @(48, r14), r2
+    mov.l @(CAR_EVENTS, r14), r2
     and r1, r2
     bra .L_0603A194
-    mov.l r2, @(48, r14)
+    mov.l r2, @(CAR_EVENTS, r14)
 .L_wpool_0603A138:
     .2byte 0xF7FF
 .L_wpool_0603A13A:
     .2byte 0x0258
 .L_wpool_0603A13C:
     .2byte 0x0164
-.L_wpool_0603A13E:
-    .2byte 0x00B4
-.L_wpool_0603A140:
-    .2byte 0x01BC
+.L_CAR_FLIP_0603A13E:
+    .2byte CAR_FLIP
+.L_CAR_SOUND_TIMER_0603A140:
+    .2byte CAR_SOUND_TIMER
 .L_wpool_0603A142:
     .2byte 0xFFFF
     .balign 4
@@ -366,15 +366,15 @@ xref_0603A014:
     extu.b r0, r0
     cmp/eq #0x1, r0
     bf .L_0603A190
-    mov #0x5C, r0
+    mov #CAR_MODE, r0
     mov.l @(r0, r14), r0
     cmp/eq #0x4, r0
     bt .L_0603A190
-    mov #0x5C, r0
+    mov #CAR_MODE, r0
     mov.l @(r0, r14), r0
     cmp/eq #0x5, r0
     bt .L_0603A190
-    mov.w .L_wpool_0603A1A2, r0
+    mov.w .L_CAR_WHEEL_ANGLE_0603A1A2, r0
     mov.l @(r0, r14), r3
     mov #0x42, r0
     mov.w @(r0, r14), r2
@@ -397,5 +397,5 @@ xref_0603A014:
     mov.l @r15+, r14
 .L_wpool_0603A1A0:
     .2byte 0x0164
-.L_wpool_0603A1A2:
-    .2byte 0x00AC
+.L_CAR_WHEEL_ANGLE_0603A1A2:
+    .2byte CAR_WHEEL_ANGLE

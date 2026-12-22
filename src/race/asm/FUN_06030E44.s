@@ -11,11 +11,11 @@ FUN_06030E44:
     .balign 4
 .L_pool_06030E50:
     .4byte 0x06007BA0
-.L_pool_06030E54:
-    .4byte 0x06054920
+.L_COURSE_06030E54:
+    .4byte COURSE
 .L_pool_06030E58:
     .4byte 0x002FC3A2
-.L_pool_06030E5C:
+.L_bgm_tables_bgm_endings_06030E5C:
     /* == Ultimate: bgm_tables == */
     .4byte bgm_tables_bgm_endings  /* was 0604F3CE */
 .L_pool_06030E60:
@@ -28,16 +28,16 @@ FUN_06030E44:
     .4byte 0x06007926
 .L_pool_06030E70:
     .4byte 0x06007940
-.L_pool_06030E74:
-    .4byte 0x0605492A
+.L_TWO_PLAYER_06030E74:
+    .4byte TWO_PLAYER
 .L_pool_06030E78:
     .4byte 0x060520A4
 .L_pool_06030E7C:
     .4byte 0x0600795A
 .L_pool_06030E80:
     .4byte 0x060520AF
-.L_pool_06030E84:
-    .4byte 0x06052098
+.L_CAMERA_CAR_06030E84:
+    .4byte CAMERA_CAR
 .L_pool_06030E88:
     .4byte 0x060520AB
 .L_pool_06030E8C:
@@ -48,8 +48,8 @@ FUN_06030E44:
     .4byte FUN_06030DAA
 .L_pool_06030E98:
     .4byte 0x06007500
-.L_pool_06030E9C:
-    .4byte FUN_06037E28
+.L_player_car_tick_06030E9C:
+    .4byte player_car_tick
 .L_pool_06030EA0:
     .4byte DAT_0603EA0A
 .L_pool_06030EA4:

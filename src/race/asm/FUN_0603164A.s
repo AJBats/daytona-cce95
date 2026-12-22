@@ -16,7 +16,7 @@ FUN_0603164A:
     sts.l pr, @-r15
     mov.l .L_pool_060316F4, r8
     add #-0x4, r15
-    mov.l .L_pool_060316F8, r9
+    mov.l .L_CAMERA_CAR_060316F8, r9
     mov r8, r0
     mov.l r11, @r15
     mov.b @(r0, r13), r0
@@ -95,8 +95,8 @@ FUN_0603164A:
     .4byte 0x060520BE
 .L_pool_060316F4:
     .4byte 0x060520C0
-.L_pool_060316F8:
-    .4byte 0x06052098
+.L_CAMERA_CAR_060316F8:
+    .4byte CAMERA_CAR
 .L_pool_060316FC:
     .4byte 0x060520C2
 .L_pool_06031700:
@@ -153,7 +153,7 @@ FUN_0603164A:
     extu.b r1, r1
     cmp/eq r1, r10
     bt .L_06031770
-    mov.l .L_pool_0603181C, r1
+    mov.l .L_TWO_PLAYER_0603181C, r1
     mov.b @r1, r0
     extu.b r0, r0
     cmp/eq #0x1, r0
@@ -202,9 +202,9 @@ FUN_0603164A:
     mov.b r11, @(r0, r2)
     mov.l @r9, r3
     mov #0x1, r2
-    mov #0x5C, r0
+    mov #CAR_MODE, r0
     mov.l r2, @(r0, r3)
-    mov.l .L_pool_06031834, r3
+    mov.l .L_CAMERA_06031834, r3
     mov #0x48, r0
     mov.l .L_pool_06031838, r2
     mov.l @r3, r4
@@ -255,8 +255,8 @@ FUN_0603164A:
     .4byte FUN_060307A0
 .L_pool_06031818:
     .4byte 0x002FC21C
-.L_pool_0603181C:
-    .4byte 0x0605492A
+.L_TWO_PLAYER_0603181C:
+    .4byte TWO_PLAYER
 .L_pool_06031820:
     .4byte FUN_0602F42C
 .L_pool_06031824:
@@ -267,8 +267,8 @@ FUN_0603164A:
     .4byte FUN_0602F4A6
 .L_pool_06031830:
     .4byte FUN_0603004C
-.L_pool_06031834:
-    .4byte 0x06052094
+.L_CAMERA_06031834:
+    .4byte CAMERA
 .L_pool_06031838:
     .4byte FUN_06030A1C
 .L_pool_0603183C:

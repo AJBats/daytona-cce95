@@ -13,14 +13,14 @@ FUN_0603976C:
     add #-0x8, r15
     jsr @r3
     nop
-    mov.l .L_pool_06039848, r14
+    mov.l .L_CARS_06039848, r14
     mov r14, r13
     mov.l .L_pool_0603984C, r2
     jsr @r2
     mov r14, r4
     bsr FUN_0603938A
     mov r13, r4
-    mov #0x5C, r0
+    mov #CAR_MODE, r0
     mov.l @(r0, r13), r4
     tst r4, r4
     bt .L_060397A0
@@ -44,7 +44,7 @@ FUN_0603976C:
     mov r13, r4
     bsr FUN_0603938A
     mov r13, r4
-    mov #0x5C, r0
+    mov #CAR_MODE, r0
     mov.l @(r0, r13), r4
     tst r4, r4
     bt .L_060397CC
@@ -57,7 +57,7 @@ FUN_0603976C:
     jsr @r2
     add r14, r4
 .L_060397D4:
-    mov.l .L_pool_06039858, r2
+    mov.l .L_AI_CAR_COUNT_06039858, r2
     mov #0x2, r1
     mov.b @r2, r3
     cmp/ge r1, r3
@@ -125,16 +125,16 @@ FUN_0603976C:
     .balign 4
 .L_pool_06039844:
     .4byte FUN_0602B21C
-.L_pool_06039848:
-    .4byte 0x0605224C
+.L_CARS_06039848:
+    .4byte CARS
 .L_pool_0603984C:
     .4byte FUN_06040E80
 .L_pool_06039850:
     .4byte FUN_0604DD34
 .L_pool_06039854:
     .4byte 0x002FC233
-.L_pool_06039858:
-    .4byte 0x060529AC
+.L_AI_CAR_COUNT_06039858:
+    .4byte AI_CAR_COUNT
 .L_pool_0603985C:
     .4byte 0x060529A8
 .L_pool_06039860:
@@ -173,7 +173,7 @@ FUN_0603976C:
     mov.l r13, @r11
     mov.l r14, @r10
     mov.w @(14, r13), r0
-    mov.l .L_pool_060399B0, r3
+    mov.l .L_sine_060399B0, r3
     mov.l r0, @(4, r11)
     mov.w @(14, r13), r0
     jsr @r3
@@ -183,7 +183,7 @@ FUN_0603976C:
     mov.l @(36, r13), r4
     mov.l r0, @(8, r11)
     mov.w @(14, r13), r0
-    mov.l .L_pool_060399B4, r3
+    mov.l .L_cosine_060399B4, r3
     jsr @r3
     mov r0, r4
     mov r0, r5
@@ -191,7 +191,7 @@ FUN_0603976C:
     mov.l @(36, r13), r4
     mov.l r0, @(12, r11)
     mov.w @(14, r14), r0
-    mov.l .L_pool_060399B0, r3
+    mov.l .L_sine_060399B0, r3
     mov.l r0, @(4, r10)
     mov.w @(14, r14), r0
     jsr @r3
@@ -201,7 +201,7 @@ FUN_0603976C:
     mov.l @(36, r14), r4
     mov.l r0, @(8, r10)
     mov.w @(14, r14), r0
-    mov.l .L_pool_060399B4, r3
+    mov.l .L_cosine_060399B4, r3
     jsr @r3
     mov r0, r4
     mov r0, r5
@@ -231,7 +231,7 @@ FUN_0603976C:
     mov r4, r14
 .L_06039912:
     add #0x1, r3
-    mov.l .L_pool_060399BC, r1
+    mov.l .L_AI_CAR_COUNT_060399BC, r1
     mov.l r3, @(4, r15)
     mov.b @r1, r2
     cmp/ge r2, r3
@@ -246,7 +246,7 @@ FUN_0603976C:
     add #0x1, r3
     mov.l r3, @r15
 .L_0603992E:
-    mov.l .L_pool_060399BC, r1
+    mov.l .L_AI_CAR_COUNT_060399BC, r1
     mov.l @r15, r3
     mov.b @r1, r2
     add #-0x1, r2

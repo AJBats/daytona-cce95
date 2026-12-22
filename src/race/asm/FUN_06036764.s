@@ -10,7 +10,7 @@ FUN_06036764:
     mov.l r14, @-r15
     sts.l pr, @-r15
     mov r14, r0
-    bsr FUN_06036790
+    bsr move_car
     nop
     lds.l @r15+, pr
     mov.l @r15+, r14
@@ -22,5 +22,5 @@ FUN_06036764:
     mov.l @r15+, r8
     rts
     nop
-.L_wpool_0603678E:
-    .2byte 0x00C0
+.L_CAR_RPM_OVER_0603678E:
+    .2byte CAR_RPM_OVER

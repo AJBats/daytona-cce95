@@ -12,10 +12,10 @@ FUN_060384C4:
     sts.l pr, @-r15
     add #-0x8, r15
     mov.l .L_pool_06038618, r8
-    mov.w @(14, r14), r0
-    mov.l .L_pool_0603861C, r11
+    mov.w @(CAR_YAW, r14), r0
+    mov.l .L_cosine_0603861C, r11
     mov.w r0, @(4, r15)
-    mov.w .L_wpool_06038606, r0
+    mov.w .L_CAR_CORNERS_06038606, r0
     mov.l @(r0, r14), r9
     mov.l .L_pool_06038620, r13
     mov.l @(4, r9), r9
@@ -33,7 +33,7 @@ FUN_060384C4:
     add r3, r0
     mov.l r0, @r9
     mov.w .L_wpool_0603860A, r0
-    mov.l .L_pool_06038624, r10
+    mov.l .L_sine_06038624, r10
     mov.l @(r0, r14), r2
     mov.l r2, @(4, r9)
     mov.l @r15, r4
@@ -42,12 +42,12 @@ FUN_060384C4:
     mov r0, r5
     jsr @r13
     mov r8, r4
-    mov.l @(8, r14), r3
+    mov.l @(CAR_Z, r14), r3
     mov.l .L_pool_06038628, r4
     add r3, r0
     mov.l r0, @(8, r9)
     add r12, r4
-    mov.w .L_wpool_06038606, r0
+    mov.w .L_CAR_CORNERS_06038606, r0
     mov.l @(r0, r14), r9
     mov.l @r9, r9
     mov.l r4, @r15
@@ -68,12 +68,12 @@ FUN_060384C4:
     mov r0, r5
     jsr @r13
     mov r8, r4
-    mov.l @(8, r14), r3
+    mov.l @(CAR_Z, r14), r3
     mov.w .L_wpool_0603860C, r4
     add r3, r0
     mov.l r0, @(8, r9)
     add r12, r4
-    mov.w .L_wpool_06038606, r0
+    mov.w .L_CAR_CORNERS_06038606, r0
     mov.l @(r0, r14), r8
     mov.l .L_pool_0603862C, r9
     mov.l @(12, r8), r8
@@ -95,10 +95,10 @@ FUN_060384C4:
     mov r0, r5
     jsr @r13
     mov r9, r4
-    mov.l @(8, r14), r3
+    mov.l @(CAR_Z, r14), r3
     add r3, r0
     mov.l r0, @(8, r8)
-    mov.w .L_wpool_06038606, r0
+    mov.w .L_CAR_CORNERS_06038606, r0
     mov.w .L_wpool_0603860E, r4
     mov.l @(r0, r14), r8
     mov.l @(8, r8), r8
@@ -121,7 +121,7 @@ FUN_060384C4:
     mov r0, r5
     jsr @r13
     mov r9, r4
-    mov.l @(8, r14), r3
+    mov.l @(CAR_Z, r14), r3
     add r3, r0
     mov.l r0, @(8, r8)
     add #0x8, r15

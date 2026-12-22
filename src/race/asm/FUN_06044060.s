@@ -15,7 +15,7 @@ FUN_06044060:
     mov.l .L_pool_060440C0, r0
     jsr @r0
     add #0x30, r4
-    mov.l .L_pool_060440C4, r0
+    mov.l .L_VIEW_MIRRORED_060440C4, r0
     mov.b @r0, r0
     tst r0, r0
     bt/s .L_06044090
@@ -54,8 +54,8 @@ FUN_06044060:
     .balign 4
 .L_pool_060440C0:
     .4byte FUN_06044D80
-.L_pool_060440C4:
-    .4byte 0x06054925
+.L_VIEW_MIRRORED_060440C4:
+    .4byte VIEW_MIRRORED
 .L_pool_060440C8:
     .4byte FUN_06044F30
 .L_pool_060440CC:

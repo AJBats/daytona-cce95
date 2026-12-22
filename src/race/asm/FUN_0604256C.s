@@ -6,7 +6,7 @@ FUN_0604256C:
     mov.l .L_pool_06042634, r2
     mov.l r13, @-r15
     sts.l pr, @-r15
-    mov.l .L_pool_06042628, r3
+    mov.l .L_COURSE_06042628, r3
     mov.l .L_pool_0604262C, r0
     mov.b @r3, r13
     mov.l .L_pool_06042630, r14
@@ -18,7 +18,7 @@ FUN_0604256C:
     jsr @r2
     mov r14, r4
     mov.l .L_pool_06042638, r4
-    mov.l .L_pool_06042628, r2
+    mov.l .L_COURSE_06042628, r2
     mov.l .L_pool_0604263C, r0
     mov.b @r2, r3
     extu.b r3, r3

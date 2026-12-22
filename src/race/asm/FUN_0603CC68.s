@@ -14,7 +14,7 @@ FUN_0603CC68:
     bt camera_sb_weight
     mov #0, r2
     mov.l r2, @(4, r7)
-    mov #44, r0
+    mov #CAM_VIEW, r0
     mov.b @(r0, r6), r0  /* view */
     add #-2, r0
     mov #2, r1
@@ -30,9 +30,9 @@ camera_sb_lead:
     mov.l r2, @r7
 camera_sb_weight:
     mov.w @r5, r1  /* steps */
-    mov #62, r0
+    mov #CAM_SCRIPT_TICKS, r0
     mov.w @(r0, r6), r2  /* step */
-    mov #60, r0
+    mov #CAM_SCRIPT_KEY, r0
     mov.w @(r0, r6), r0  /* keyframe */
     shll2 r0
     shll r0
@@ -72,9 +72,9 @@ camera_sb_bias:
     mov.l @r7, r0
     mov.l r3, @r7
     sub r0, r3
-    mov.l @(24, r6), r0  /* offset y */
+    mov.l @(CAM_OFFSET_Y, r6), r0  /* offset y */
     add r3, r0
-    mov.l r0, @(24, r6)
+    mov.l r0, @(CAM_OFFSET_Y, r6)
     mov.l .L_pool_camera_sb_framing_at, r0
     mov.l @(24, r0), r0  /* CCE's y */
     mov.l @r7, r3
@@ -87,7 +87,7 @@ camera_sb_bias:
 camera_sb_play:
     mov.l .L_pool_camera_sb_back_at, r1
     mov.l r14, @-r15
-    mov #60, r0
+    mov #CAM_SCRIPT_KEY, r0
     mov.l r13, @-r15
     mov.l r12, @-r15
     mov.l r11, @-r15
@@ -98,7 +98,7 @@ camera_sb_play:
 .L_pool_camera_sb_view2_at:
     .4byte .L_wpool_0604F0BC
 .L_pool_camera_sb_cam_at:
-    .4byte 0x06052094
+    .4byte CAMERA
 .L_pool_camera_sb_blend_at:
     .4byte .L_pool_camera_blend
 .L_pool_camera_sb_framing_at:

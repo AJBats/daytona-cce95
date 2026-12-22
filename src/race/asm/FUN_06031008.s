@@ -9,7 +9,7 @@ FUN_06031008:
     mov.l r10, @-r15
     mov.l r9, @-r15
     mov r4, r10
-    mov.l .L_pool_060310A0, r11
+    mov.l .L_START_COUNTDOWN_060310A0, r11
     extu.b r10, r12
     mov.l r8, @-r15
     shll r12
@@ -42,7 +42,7 @@ FUN_06031008:
     mov.l .L_pool_060310A4, r8
     mov.l r0, @(4, r15)
     extu.b r10, r0
-    mov.l .L_pool_060310A8, r2
+    mov.l .L_COURSE_060310A8, r2
     muls.w r3, r0
     sts macl, r0
     exts.w r0, r0
@@ -69,26 +69,26 @@ FUN_06031008:
     .balign 4
 .L_pool_06031080:
     .4byte FUN_06030824
-.L_pool_06031084:
-    .4byte 0x06052098
+.L_CAMERA_CAR_06031084:
+    .4byte CAMERA_CAR
 .L_pool_06031088:
     .4byte 0x002FC233
 .L_pool_0603108C:
     .4byte 0x002FD5B9
 .L_pool_06031090:
     .4byte 0x0605161D
-.L_pool_06031094:
-    .4byte 0x060520CC
+.L_GOAL_STEP_06031094:
+    .4byte GOAL_STEP
 .L_pool_06031098:
     .4byte 0x060520C6
 .L_pool_0603109C:
     .4byte 0x060520B8
-.L_pool_060310A0:
-    .4byte 0x060520BA
+.L_START_COUNTDOWN_060310A0:
+    .4byte START_COUNTDOWN
 .L_pool_060310A4:
     .4byte 0x06013B78
-.L_pool_060310A8:
-    .4byte 0x06054920
+.L_COURSE_060310A8:
+    .4byte COURSE
 .L_060310AC:
     tst r9, r9
     bf .L_06031130
@@ -101,7 +101,7 @@ FUN_06031008:
     cmp/eq #0x1, r0
     bf .L_060310EE
     mov.l .L_pool_06031198, r4
-    mov.l .L_pool_0603119C, r1
+    mov.l .L_TWO_PLAYER_0603119C, r1
     mov.b @r1, r0
     tst r0, r0
     bf .L_060310DA
@@ -174,7 +174,7 @@ FUN_06031008:
     extu.b r10, r2
     mov.l .L_pool_060311C4, r0
     mov.b r14, @(r0, r2)
-    mov.l .L_pool_060311C8, r3
+    mov.l .L_CARS_060311C8, r3
     mov #0x5C, r0
     mov.l @(8, r15), r2
     add r3, r2
@@ -193,7 +193,7 @@ FUN_06031008:
     mov.b @r15, r1
     tst r1, r1
     bt .L_06031170
-    mov.l .L_pool_060311CC, r3
+    mov.l .L_start_lights_init_060311CC, r3
     jsr @r3
     mov r9, r4
 .L_06031170:
@@ -204,7 +204,7 @@ FUN_06031008:
     mov.b @r15, r0
     tst r0, r0
     bt .L_060311F6
-    mov.l .L_pool_060311D0, r3
+    mov.l .L_IS_REPLAY_060311D0, r3
     mov.b @r3, r1
     tst r1, r1
     bt .L_060311D8
@@ -222,8 +222,8 @@ FUN_06031008:
     .4byte 0x06051F80
 .L_pool_06031198:
     .4byte FUN_0602EF10
-.L_pool_0603119C:
-    .4byte 0x0605492A
+.L_TWO_PLAYER_0603119C:
+    .4byte TWO_PLAYER
 .L_pool_060311A0:
     .4byte 0x06051F92
 .L_pool_060311A4:
@@ -244,12 +244,12 @@ FUN_06031008:
     .4byte 0x25F800FA
 .L_pool_060311C4:
     .4byte 0x06051F82
-.L_pool_060311C8:
-    .4byte 0x0605224C
-.L_pool_060311CC:
-    .4byte FUN_060431C6
-.L_pool_060311D0:
-    .4byte 0x06054923
+.L_CARS_060311C8:
+    .4byte CARS
+.L_start_lights_init_060311CC:
+    .4byte start_lights_init
+.L_IS_REPLAY_060311D0:
+    .4byte IS_REPLAY
 .L_pool_060311D4:
     .4byte FUN_06033718
 .L_060311D8:
@@ -264,7 +264,7 @@ FUN_06031008:
     bra .L_060311F6
     nop
 .L_060311EC:
-    mov.l .L_pool_060312A8, r2
+    mov.l .L_COURSE_060312A8, r2
     mov.b @r2, r4
     mov.l .L_pool_060312AC, r3
     jsr @r3
@@ -282,8 +282,8 @@ FUN_06031008:
     mov.w @r12, r3
     cmp/pl r3
     bt .L_06031252
-    mov.l .L_pool_060312B4, r4
-    mov.l .L_pool_060312B8, r2
+    mov.l .L_start_board_task_a_060312B4, r4
+    mov.l .L_TWO_PLAYER_060312B8, r2
     mov.b @r2, r3
     tst r3, r3
     bf/s .L_06031226
@@ -298,14 +298,14 @@ FUN_06031008:
 .L_06031226:
     tst r9, r9
     bt .L_0603122C
-    mov.l .L_pool_060312BC, r4
+    mov.l .L_start_board_task_b_060312BC, r4
 .L_0603122C:
     jsr @r8
     nop
 .L_06031230:
     mov.l .L_pool_060312C0, r0
     mov r9, r1
-    mov.l .L_pool_060312C4, r3
+    mov.l .L_CARS_060312C4, r3
     extu.b r10, r10
     mov.l .L_pool_060312C8, r4
     mov.b r14, @(r0, r10)
@@ -346,8 +346,8 @@ FUN_06031008:
     mov.l .L_pool_060312C0, r0
     mov.b r14, @(r0, r10)
     mov.l r14, @(12, r15)
-    mov #0x5C, r0
-    mov.l .L_pool_060312DC, r1
+    mov #CAR_MODE, r0
+    mov.l .L_CAMERA_CAR_060312DC, r1
     mov.l @r1, r3
     mov.l r14, @(r0, r3)
 .L_0603128A:
@@ -368,22 +368,22 @@ FUN_06031008:
     .balign 4
 .L_pool_060312A4:
     .4byte FUN_0603004C
-.L_pool_060312A8:
-    .4byte 0x06054920
+.L_COURSE_060312A8:
+    .4byte COURSE
 .L_pool_060312AC:
     .4byte FUN_06030490
 .L_pool_060312B0:
     .4byte FUN_0602E738
-.L_pool_060312B4:
-    .4byte FUN_0602F036
-.L_pool_060312B8:
-    .4byte 0x0605492A
-.L_pool_060312BC:
-    .4byte FUN_0602F054
+.L_start_board_task_a_060312B4:
+    .4byte start_board_task_a
+.L_TWO_PLAYER_060312B8:
+    .4byte TWO_PLAYER
+.L_start_board_task_b_060312BC:
+    .4byte start_board_task_b
 .L_pool_060312C0:
     .4byte 0x06051F82
-.L_pool_060312C4:
-    .4byte 0x0605224C
+.L_CARS_060312C4:
+    .4byte CARS
 .L_pool_060312C8:
     .4byte 0x0605161D
 .L_pool_060312CC:
@@ -394,5 +394,5 @@ FUN_06031008:
     .4byte DAT_0604F3F8
 .L_pool_060312D8:
     .4byte 0x0600795A
-.L_pool_060312DC:
-    .4byte 0x06052098
+.L_CAMERA_CAR_060312DC:
+    .4byte CAMERA_CAR

@@ -19,7 +19,7 @@ FUN_0602B100:
     tst r3, r3
     bt .L_0602B19C
     nop
-    mov.l .L_pool_0602B1AC, r0
+    mov.l .L_SECTOR_MAP_0602B1AC, r0
     mov.l @r0, r0
     add r0, r3
     mov.w @r3+, r7
@@ -30,7 +30,7 @@ FUN_0602B100:
     bt .L_0602B136
     mov.l .L_pool_0602B1B4, r2
 .L_0602B136:
-    mov.l .L_pool_0602B1AC, r8
+    mov.l .L_SECTOR_MAP_0602B1AC, r8
     mov.l @r8, r8
     mov.l @r8, r0
     add r8, r0
@@ -96,8 +96,8 @@ FUN_0602B100:
     .4byte 0x00000060
 .L_pool_0602B1A8:
     .4byte 0x0000006F
-.L_pool_0602B1AC:
-    .4byte 0x06054934
+.L_SECTOR_MAP_0602B1AC:
+    .4byte SECTOR_MAP
 .L_pool_0602B1B0:
     .4byte 0x0605173C
 .L_pool_0602B1B4:

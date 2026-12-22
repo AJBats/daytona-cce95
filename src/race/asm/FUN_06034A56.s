@@ -14,7 +14,7 @@ FUN_06034A56:
     mov #0x0, r7
     mov.l .L_pool_06034B78, r6
     mov #0x2, r1
-    mov.l .L_pool_06034B60, r5
+    mov.l .L_PADS_06034B60, r5
 .L_06034A6E:
     add #0x1, r7
     mov.w @r4, r3

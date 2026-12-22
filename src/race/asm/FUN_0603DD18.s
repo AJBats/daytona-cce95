@@ -34,8 +34,8 @@ FUN_0603DD18:
 .L_wpool_0603DD4A:
     .2byte 0xFFFF
     .balign 4
-.L_pool_0603DD4C:
-    .4byte 0x0605224C
+.L_CARS_0603DD4C:
+    .4byte CARS
 .L_pool_0603DD50:
     .4byte 0x06052A04
 .L_pool_0603DD54:

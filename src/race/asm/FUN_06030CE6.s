@@ -2,7 +2,7 @@
     .global FUN_06030CE6
 FUN_06030CE6:
     add #-0x4, r15
-    mov.l .L_pool_06030E74, r3
+    mov.l .L_TWO_PLAYER_06030E74, r3
     mov.b r4, @r15
     mov.b @r3, r0
     extu.b r0, r0

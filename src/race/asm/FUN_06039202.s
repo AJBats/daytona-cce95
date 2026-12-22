@@ -1,7 +1,7 @@
 /* FUN_06039202: CCE's 06039202-06039389 */
     .global FUN_06039202
 FUN_06039202:
-    mov #0x12, r0
+    mov #CAR_PLAYER, r0
     mov.l r14, @-r15
     mov r4, r14
     mov.l r13, @-r15
@@ -26,7 +26,7 @@ FUN_06039202:
     shll r3
     add r2, r3
     shll2 r3
-    mov.l @(4, r14), r2
+    mov.l @(CAR_Y, r14), r2
     shll r3
     exts.b r3, r3
     add r13, r3
@@ -38,9 +38,9 @@ FUN_06039202:
     shll r3
     mov.l .L_pool_060392AC, r7
     add r2, r3
-    mov.l .L_pool_060392B0, r6
+    mov.l .L_COURSE_060392B0, r6
     shll2 r3
-    mov.l @(8, r14), r2
+    mov.l @(CAR_Z, r14), r2
     shll r3
     mov.l .L_pool_060392B4, r11
     exts.b r3, r3
@@ -53,7 +53,7 @@ FUN_06039202:
     extu.b r4, r4
     mov.l @r10, r5
     shll2 r4
-    mov.w .L_wpool_0603929C, r0
+    mov.w .L_CAR_LAP_PROGRESS_0603929C, r0
     shll r4
     mov.w @(r0, r14), r2
     add r7, r4
@@ -67,7 +67,7 @@ FUN_06039202:
     extu.b r3, r3
     cmp/eq r3, r0
     bf .L_06039306
-    mov #0x12, r0
+    mov #CAR_PLAYER, r0
     mov.b @(r0, r14), r5
     mov r5, r3
     shll r5
@@ -82,10 +82,10 @@ FUN_06039202:
     .2byte 0x01AE
 .L_wpool_06039298:
     .2byte 0x01F4
-.L_wpool_0603929A:
-    .2byte 0x00D0
-.L_wpool_0603929C:
-    .2byte 0x01A4
+.L_CAR_RPM_0603929A:
+    .2byte CAR_RPM
+.L_CAR_LAP_PROGRESS_0603929C:
+    .2byte CAR_LAP_PROGRESS
 .L_wpool_0603929E:
     .2byte 0xFFFF
     .balign 4
@@ -97,13 +97,13 @@ FUN_06039202:
     .4byte 0x060529E4
 .L_pool_060392AC:
     .4byte DAT_0604F9D0
-.L_pool_060392B0:
-    .4byte 0x06054920
+.L_COURSE_060392B0:
+    .4byte COURSE
 .L_pool_060392B4:
     .4byte FUN_0603DB9C
 .L_060392B8:
     mov.w @(4, r4), r0
-    mov.w .L_wpool_060393B8, r3
+    mov.w .L_CAR_LAP_PROGRESS_060393B8, r3
     add r14, r3
     mov.w @r3, r3
     extu.w r3, r3
@@ -114,7 +114,7 @@ FUN_06039202:
     extu.b r3, r3
     cmp/eq r3, r0
     bf .L_06039306
-    mov #0x12, r0
+    mov #CAR_PLAYER, r0
     mov.b @(r0, r14), r5
     mov r5, r3
     shll r5
@@ -122,14 +122,14 @@ FUN_06039202:
     bra .L_060392F6
     nop
 .L_060392DE:
-    mov.w .L_wpool_060393B8, r0
+    mov.w .L_CAR_LAP_PROGRESS_060393B8, r0
     mov.b @r5, r2
     mov.w @(r0, r14), r3
     extu.w r3, r3
     extu.b r2, r2
     cmp/eq r2, r3
     bf .L_06039306
-    mov #0x12, r0
+    mov #CAR_PLAYER, r0
     mov.b @(r0, r14), r5
     mov r5, r3
     shll r5
@@ -160,7 +160,7 @@ FUN_06039202:
 .L_0603931E:
     mov #0x20, r4
     mov.l .L_pool_060393C0, r2
-    mov #0x12, r0
+    mov #CAR_PLAYER, r0
     mov.b @(r0, r14), r1
     mov r1, r3
     shll r1
@@ -178,12 +178,12 @@ FUN_06039202:
     mov.l .L_pool_060393C0, r2
     add r14, r1
     mov.l r0, @r1
-    mov #0x12, r0
+    mov #CAR_PLAYER, r0
     mov.b @(r0, r14), r1
     mov r1, r3
     shll r1
     add r3, r1
-    mov.l @(8, r14), r3
+    mov.l @(CAR_Z, r14), r3
     shll2 r1
     shll r1
     exts.b r1, r1
@@ -195,9 +195,9 @@ FUN_06039202:
     mov.w .L_wpool_060393BC, r1
     add r14, r1
     mov.l r0, @r1
-    mov.w .L_wpool_060393BE, r0
+    mov.w .L_CAR_BLOCK_DIR_060393BE, r0
     mov.w @(r0, r14), r3
-    mov.l @(60, r14), r2
+    mov.l @(CAR_HEADING, r14), r2
     add #0x12, r0
     sub r2, r3
     shlr2 r3

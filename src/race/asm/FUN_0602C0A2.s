@@ -10,9 +10,9 @@ FUN_0602C0A2:
     mov.l r8, @-r15
     sts.l pr, @-r15
     add #-0x18, r15
-    mov.l .L_pool_0602C130, r3
+    mov.l .L_CAMERA_CAR_0602C130, r3
     mov.l @r3, r4
-    mov.w .L_wpool_0602C114, r0
+    mov.w .L_CAR_LAP_PROGRESS_0602C114, r0
     mov.w @(r0, r4), r12
     mov.l .L_pool_0602C12C, r3
     mov.w @r3, r1
@@ -20,14 +20,14 @@ FUN_0602C0A2:
     cmp/gt r1, r12
     bf .L_0602C0D4
     mov #0x0, r2
-    mov.w .L_wpool_0602C116, r0
+    mov.w .L_CAR_BLOCK_NUMBER_0602C116, r0
     mov.w @(r0, r4), r12
     extu.w r12, r12
     cmp/gt r12, r2
     addc r2, r12
     shar r12
 .L_0602C0D4:
-    mov.l .L_pool_0602C134, r3
+    mov.l .L_CURRENT_PLAYER_0602C134, r3
     mov #0x1, r10
     mov.l .L_pool_0602C138, r14
     mov.b @r3, r0
@@ -50,7 +50,7 @@ FUN_0602C0A2:
     mov r0, r4
     cmp/ge r4, r13
     bf .L_0602C1F2
-    mov.l .L_pool_0602C13C, r3
+    mov.l .L_RACE_LAPS_0602C13C, r3
     mov.w @r3, r2
     extu.w r2, r2
     cmp/gt r2, r13
@@ -62,10 +62,10 @@ FUN_0602C0A2:
     nop
 .L_wpool_0602C112:
     .2byte 0x01D8
-.L_wpool_0602C114:
-    .2byte 0x01A4
-.L_wpool_0602C116:
-    .2byte 0x0192
+.L_CAR_LAP_PROGRESS_0602C114:
+    .2byte CAR_LAP_PROGRESS
+.L_CAR_BLOCK_NUMBER_0602C116:
+    .2byte CAR_BLOCK_NUMBER
 .L_wpool_0602C118:
     .2byte 0x0095
 .L_wpool_0602C11A:
@@ -77,18 +77,18 @@ FUN_0602C0A2:
     .4byte 0x06051F4E
 .L_pool_0602C124:
     .4byte 0x060523F0
-.L_pool_0602C128:
-    .4byte 0x0605224C
+.L_CARS_0602C128:
+    .4byte CARS
 .L_pool_0602C12C:
     .4byte 0x06054930
-.L_pool_0602C130:
-    .4byte 0x06052098
-.L_pool_0602C134:
-    .4byte 0x0605161C
+.L_CAMERA_CAR_0602C130:
+    .4byte CAMERA_CAR
+.L_CURRENT_PLAYER_0602C134:
+    .4byte CURRENT_PLAYER
 .L_pool_0602C138:
     .4byte 0x060FD400
-.L_pool_0602C13C:
-    .4byte 0x06051CB4
+.L_RACE_LAPS_0602C13C:
+    .4byte RACE_LAPS
 .L_0602C140:
     mov.w .L_wpool_0602C256, r0
     mov.w @(r0, r14), r5
@@ -111,14 +111,14 @@ FUN_0602C0A2:
     mov.b @(12, r15), r0
     tst r0, r0
     bf .L_0602C1C4
-    mov.l .L_pool_0602C260, r3
-    mov.w .L_wpool_0602C258, r0
+    mov.l .L_CAMERA_CAR_0602C260, r3
+    mov.w .L_CAR_COURSE_BLOCK_0602C258, r0
     mov.l @r3, r6
     mov.l @r3, r4
     mov.l @(r0, r6), r6
     mov.l @r4, r8
     mov r6, r5
-    mov.l @(8, r4), r9
+    mov.l @(CAR_Z, r4), r9
     add #0x24, r5
     mov.l @r5, r4
     mov.l @(4, r5), r13
@@ -148,7 +148,7 @@ FUN_0602C0A2:
     mov #0x0, r2
     mov.l r2, @(16, r15)
 .L_0602C1A8:
-    mov.l .L_pool_0602C264, r3
+    mov.l .L_divide_fixed_0602C264, r3
     jsr @r3
     mov r13, r5
     neg r0, r0

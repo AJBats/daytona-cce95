@@ -2,7 +2,7 @@
     .global FUN_06047DF0
 FUN_06047DF0:
     sts.l pr, @-r15
-    bsr FUN_06047E0C
+    bsr atan2
     nop
     mov.l .L_pool_06047E08, r1
     dmuls.l r0, r1

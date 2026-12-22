@@ -7,11 +7,11 @@ FUN_06031CC2:
     nop
     mov #0x8, r2
     mov.l .L_pool_06031D98, r6
-    mov #0x5C, r0
+    mov #CAR_MODE, r0
     mov.l .L_pool_06031D9C, r5
     mov #0x0, r7
     mov.l .L_pool_06031DA0, r4
-    mov.l .L_pool_06031D80, r3
+    mov.l .L_CAMERA_CAR_06031D80, r3
     mov.l @r3, r1
     mov.l r2, @(r0, r1)
     mov.l .L_pool_06031D84, r2
@@ -20,13 +20,13 @@ FUN_06031CC2:
     mov.b r1, @r2
     mov.b r7, @r3
     mov #0x1F, r2
-    mov.l .L_pool_06031D90, r0
+    mov.l .L_TITLE_FADE_06031D90, r0
     mov.l .L_pool_06031D8C, r1
-    mov.l .L_pool_06031D94, r3
+    mov.l .L_TITLE_FADE_WAIT_06031D94, r3
     mov.b r7, @r1
     mov.b r2, @r0
     mov.b r7, @r3
-    mov.l .L_pool_06031DA4, r2
+    mov.l .L_COURSE_06031DA4, r2
     mov.b @r2, r0
     extu.b r0, r0
     cmp/eq #0x0, r0
@@ -92,36 +92,36 @@ FUN_06031CC2:
     .4byte 0x002FC233
 .L_pool_06031D68:
     .4byte 0x060520F3
-.L_pool_06031D6C:
-    .4byte 0x0601335C
+.L_IS_ATTRACT_06031D6C:
+    .4byte IS_ATTRACT
 .L_pool_06031D70:
     .4byte DAT_0604F4B0
 .L_pool_06031D74:
     .4byte 0x06054924
-.L_pool_06031D78:
-    .4byte 0x060520D6
+.L_ATTRACT_TICKS_06031D78:
+    .4byte ATTRACT_TICKS
 .L_pool_06031D7C:
     .4byte FUN_06030C9E
-.L_pool_06031D80:
-    .4byte 0x06052098
+.L_CAMERA_CAR_06031D80:
+    .4byte CAMERA_CAR
 .L_pool_06031D84:
     .4byte 0x06051F92
 .L_pool_06031D88:
     .4byte 0x060520D0
 .L_pool_06031D8C:
     .4byte 0x060520D1
-.L_pool_06031D90:
-    .4byte 0x060520D8
-.L_pool_06031D94:
-    .4byte 0x060520D9
+.L_TITLE_FADE_06031D90:
+    .4byte TITLE_FADE
+.L_TITLE_FADE_WAIT_06031D94:
+    .4byte TITLE_FADE_WAIT
 .L_pool_06031D98:
     .4byte 0x060520DC
 .L_pool_06031D9C:
     .4byte 0x060520E4
 .L_pool_06031DA0:
     .4byte 0x060520EC
-.L_pool_06031DA4:
-    .4byte 0x06054920
+.L_COURSE_06031DA4:
+    .4byte COURSE
 .L_pool_06031DA8:
     .4byte 0x002E04F8
 .L_pool_06031DAC:
@@ -158,8 +158,8 @@ FUN_06031CC2:
     mov.l .L_pool_06031EC8, r2
     bsr FUN_06032010
     mov.b r7, @r2
-    mov.l .L_pool_06031ECC, r3
-    mov.w .L_wpool_06031EB4, r0
+    mov.l .L_CAMERA_CAR_06031ECC, r3
+    mov.w .L_CAR_BLOCK_NUMBER_06031EB4, r0
     mov.l @r3, r2
     lds.l @r15+, pr
     mov.w @(r0, r2), r1

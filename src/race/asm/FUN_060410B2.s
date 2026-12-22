@@ -6,7 +6,7 @@ FUN_060410B2:
     sts.l pr, @-r15
     mov.l .L_pool_06041174, r3
     mov.l .L_pool_06041178, r2
-    mov.l .L_pool_0604117C, r0
+    mov.l .L_COURSE_0604117C, r0
     mov.b @r0, r1
     mov.l .L_pool_06041180, r5
     add #0x30, r1
@@ -29,7 +29,7 @@ FUN_060410B2:
     mov.l .L_pool_060411A0, r3
     jsr @r3
     mov.l @r1, r4
-    mov.l .L_pool_0604117C, r2
+    mov.l .L_COURSE_0604117C, r2
     mov.b @r2, r0
     extu.b r0, r0
     cmp/eq #0x0, r0
@@ -107,8 +107,8 @@ FUN_060410B2:
     .4byte DAT_0604EC56
 .L_pool_06041178:
     .4byte DAT_0604EC61
-.L_pool_0604117C:
-    .4byte 0x06054920
+.L_COURSE_0604117C:
+    .4byte COURSE
 .L_pool_06041180:
     .4byte 0x06056990
 .L_pool_06041184:

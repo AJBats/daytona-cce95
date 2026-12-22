@@ -5,7 +5,7 @@ FUN_0603A6BC:
     mov r4, r5
     mov.l .L_pool_0603A76C, r7
     add #0x10, r5
-    mov.l .L_pool_0603A770, r6
+    mov.l .L_COURSE_0603A770, r6
     mov.b @r6, r14
     mov.l @r5, r2
     extu.b r14, r14
@@ -71,20 +71,20 @@ FUN_0603A6BC:
     mov.w .L_wpool_0603A75E, r0
     bra .L_0603A77A
     mov.l r2, @(r0, r1)
-.L_wpool_0603A746:
-    .2byte 0x00B4
-.L_wpool_0603A748:
-    .2byte 0x00B0
-.L_wpool_0603A74A:
-    .2byte 0x0190
-.L_wpool_0603A74C:
-    .2byte 0x0170
+.L_CAR_FLIP_0603A746:
+    .2byte CAR_FLIP
+.L_CAR_SPIN_OUT_0603A748:
+    .2byte CAR_SPIN_OUT
+.L_CAR_SCRAPE_TICKS_0603A74A:
+    .2byte CAR_SCRAPE_TICKS
+.L_CAR_IMPACT_TICKS_0603A74C:
+    .2byte CAR_IMPACT_TICKS
 .L_wpool_0603A74E:
     .2byte 0x01AE
-.L_wpool_0603A750:
-    .2byte 0x0128
-.L_wpool_0603A752:
-    .2byte 0x01C2
+.L_CAR_IMPACT_SIDES_0603A750:
+    .2byte CAR_IMPACT_SIDES
+.L_CAR_FLIP_KIND_0603A752:
+    .2byte CAR_FLIP_KIND
 .L_wpool_0603A754:
     .2byte 0x1901
 .L_wpool_0603A756:
@@ -93,8 +93,8 @@ FUN_0603A6BC:
     .2byte 0x1701
 .L_wpool_0603A75A:
     .2byte 0x1601
-.L_wpool_0603A75C:
-    .2byte 0x017A
+.L_CAR_GEAR_0603A75C:
+    .2byte CAR_GEAR
 .L_wpool_0603A75E:
     .2byte 0x0134
     .balign 4
@@ -106,8 +106,8 @@ FUN_0603A6BC:
     .4byte 0x06013B78
 .L_pool_0603A76C:
     .4byte DAT_0604FAD4
-.L_pool_0603A770:
-    .4byte 0x06054920
+.L_COURSE_0603A770:
+    .4byte COURSE
 .L_0603A774:
     mov.l .L_pool_0603A780, r2
     jmp @r2

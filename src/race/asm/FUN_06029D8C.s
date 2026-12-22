@@ -7,15 +7,15 @@ FUN_06029D8C:
     mov.l .L_pool_06029F10, r0
     jsr @r0
     nop
-    mov.l .L_pool_06029F14, r13
+    mov.l .L_CAMERA_06029F14, r13
     mov.l @r13, r0
     add #0x20, r0
     mov r0, r14
     mov.l @r13, r13
-    mov.l .L_pool_06029F18, r0
+    mov.l .L_sector_fallback_sector_lookup_06029F18, r0
     jsr @r0
     nop
-    mov.l .L_pool_06029F14, r10
+    mov.l .L_CAMERA_06029F14, r10
     mov.l @r10, r10
     mov.l .L_pool_06029F1C, r0
     jsr @r0
@@ -29,7 +29,7 @@ FUN_06029D8C:
     add r10, r1
     mov.w @r1, r0
     mov.l .L_pool_06029F2C, r1
-    mov.l .L_pool_06029F30, r3
+    mov.l .L_CURRENT_PLAYER_06029F30, r3
     mov.b @r3, r3
     add r3, r1
     mov.b @r1, r1
@@ -91,7 +91,7 @@ FUN_06029D8C:
     jsr @r0
     nop
     mov.l @r15+, r0
-    bsr FUN_06029E90
+    bsr split_sectors_by_cost
     nop
     tst r2, r2
     bt .L_06029E6A
@@ -121,7 +121,7 @@ FUN_06029D8C:
 .L_06029E6A:
     bsr FUN_06029FE8
     nop
-    bsr FUN_0602A118
+    bsr draw_sector_list
     nop
     bra .L_06029E7A
     nop

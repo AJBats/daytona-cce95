@@ -31,7 +31,7 @@ FUN_06046A20:
     or r0, r9
     mov r12, r13
     lds.l @r15+, pr
-    bra FUN_06046E0E
+    bra guard_band_clip
     mov #0x3, r4
 .L_06046A60:
     bra FUN_06046AE8
@@ -41,7 +41,7 @@ FUN_06046A20:
     mov.b r0, @(155, gbr)
     bsr FUN_06047548
     mov.b @(128, gbr), r0
-    bra FUN_06047588
+    bra polygon_first_corner
     lds.l @r15+, pr
 .L_06046A70:
     mov.b @(4, r7), r0

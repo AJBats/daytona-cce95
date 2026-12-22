@@ -19,7 +19,7 @@ FUN_0602CD98:
     mov.w r2, @r4
     mov.w r1, @r5
     mov #0x1, r4
-    mov.l .L_pool_0602CE70, r13
+    mov.l .L_TWO_PLAYER_0602CE70, r13
     mov.l .L_pool_0602CE64, r2
     mov.l .L_pool_0602CE6C, r5
     mov.w r2, @r0
@@ -73,7 +73,7 @@ FUN_0602CD98:
     mov.w r0, @r3
     mov.l .L_pool_0602CEB8, r0
     mov.w r2, @r0
-    mov.l .L_pool_0602CEBC, r2
+    mov.l .L_IS_ATTRACT_0602CEBC, r2
     mov.b @r2, r1
     tst r1, r1
     bf .L_0602CEC8
@@ -117,8 +117,8 @@ FUN_0602CD98:
     .4byte 0x25F80030
 .L_pool_0602CE6C:
     .4byte 0x25F8009A
-.L_pool_0602CE70:
-    .4byte 0x0605492A
+.L_TWO_PLAYER_0602CE70:
+    .4byte TWO_PLAYER
 .L_pool_0602CE74:
     .4byte 0x06051F70
 .L_pool_0602CE78:
@@ -155,15 +155,15 @@ FUN_0602CD98:
     .4byte 0x25F80020
 .L_pool_0602CEB8:
     .4byte 0x25F800F0
-.L_pool_0602CEBC:
-    .4byte 0x0601335C
+.L_IS_ATTRACT_0602CEBC:
+    .4byte IS_ATTRACT
 .L_pool_0602CEC0:
     .4byte 0x06051F92
 .L_0602CEC4:
     bsr FUN_0602D78C
     nop
 .L_0602CEC8:
-    mov.l .L_pool_0602CF84, r3
+    mov.l .L_IS_REPLAY_0602CF84, r3
     mov.b @r3, r0
     tst r0, r0
     bt .L_0602CEDE

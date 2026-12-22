@@ -35,7 +35,7 @@ FUN_06045958:
     bsr FUN_06045B10
     nop
     bf .L_0604599E
-    bsr FUN_06045B74
+    bsr polygon_quad
     cmp/eq #0x0, r0
 .L_0604599E:
     mov.l @r15+, r7
@@ -55,7 +55,7 @@ FUN_06045958:
     bsr FUN_06045B48
     nop
     bf .L_0604599E
-    bsr FUN_06045BA0
+    bsr polygon_triangle
     cmp/eq #0x0, r0
     bra .L_0604599E
     nop

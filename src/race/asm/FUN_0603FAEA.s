@@ -16,7 +16,7 @@ FUN_0603FAEA:
     mov.l @r0, r1
     add r1, r0
     add r6, r0
-    mov.l .L_pool_0603FC60, r3
+    mov.l .L_COURSE_0603FC60, r3
     mov.b @(r0, r7), r1
     mov.l .L_pool_0603FC64, r2
     mov.b @r3, r3

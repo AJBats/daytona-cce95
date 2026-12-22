@@ -26,12 +26,12 @@ FUN_0603AB14:
 .L_wpool_0603AB3E:
     .2byte 0x4000
     .balign 4
-.L_pool_0603AB40:
-    .4byte FUN_06047D3C
-.L_pool_0603AB44:
-    .4byte FUN_06047D20
-.L_pool_0603AB48:
-    .4byte 0x06052834
+.L_cosine_0603AB40:
+    .4byte cosine
+.L_sine_0603AB44:
+    .4byte sine
+.L_CONTACT_CAR_0603AB48:
+    .4byte CONTACT_CAR
 .L_pool_0603AB4C:
     .4byte 0x00008000
 .L_pool_0603AB50:

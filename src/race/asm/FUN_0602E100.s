@@ -6,7 +6,7 @@ FUN_0602E100:
     mov.l r12, @-r15
     sts.l pr, @-r15
     sts.l macl, @-r15
-    mov.l .L_pool_0602E144, r2
+    mov.l .L_TWO_PLAYER_0602E144, r2
     mov.b @r2, r3
     tst r3, r3
     bf .L_0602E158
@@ -20,8 +20,8 @@ FUN_0602E100:
     nop
 .L_wpool_0602E122:
     .2byte 0x01D8
-.L_wpool_0602E124:
-    .2byte 0x017A
+.L_CAR_GEAR_0602E124:
+    .2byte CAR_GEAR
 .L_wpool_0602E126:
     .2byte 0xFFFF
     .balign 4
@@ -37,10 +37,10 @@ FUN_0602E100:
     .4byte 0x002E120E
 .L_pool_0602E13C:
     .4byte FUN_0604C88C
-.L_pool_0602E140:
-    .4byte 0x0605224C
-.L_pool_0602E144:
-    .4byte 0x0605492A
+.L_CARS_0602E140:
+    .4byte CARS
+.L_TWO_PLAYER_0602E144:
+    .4byte TWO_PLAYER
 .L_pool_0602E148:
     .4byte 0x25E6A034
 .L_pool_0602E14C:

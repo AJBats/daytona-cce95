@@ -22,8 +22,8 @@ FUN_0602CD62:
     .4byte 0x25F80000
 .L_pool_0602CD84:
     .4byte 0x0000FFFF
-.L_pool_0602CD88:
-    .4byte 0x06054920
+.L_COURSE_0602CD88:
+    .4byte COURSE
 .L_pool_0602CD8C:
     .4byte DAT_0604EFF0
 .L_pool_0602CD90:

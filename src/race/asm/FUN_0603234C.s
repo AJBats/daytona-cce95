@@ -13,7 +13,7 @@ FUN_0603234C:
     sts.l macl, @-r15
     muls.w r3, r5
     mov.l .L_pool_060324C8, r0
-    mov.l .L_pool_060324CC, r1
+    mov.l .L_TWO_PLAYER_060324CC, r1
     add #-0xC, r15
     mov.b @r1, r2
     sts macl, r5
@@ -211,8 +211,8 @@ FUN_0603234C:
     .balign 4
 .L_pool_060324C8:
     .4byte 0x06052320
-.L_pool_060324CC:
-    .4byte 0x0605492A
+.L_TWO_PLAYER_060324CC:
+    .4byte TWO_PLAYER
 .L_pool_060324D0:
     .4byte 0x00010000
 .L_pool_060324D4:

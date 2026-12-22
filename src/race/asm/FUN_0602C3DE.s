@@ -5,7 +5,7 @@ FUN_0602C3DE:
     mov.b @r2, r3
     tst r3, r3
     bf .L_0602C3F2
-    mov.l .L_pool_0602C4E4, r0
+    mov.l .L_RACE_CLOCK_0602C4E4, r0
     mov.w @r0, r1
     tst r1, r1
     bf .L_0602C3F2

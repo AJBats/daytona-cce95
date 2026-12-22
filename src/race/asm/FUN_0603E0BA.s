@@ -33,14 +33,14 @@ FUN_0603E0BA:
 .L_wpool_0603E0EE:
     .2byte 0x0084
     .balign 4
-.L_pool_0603E0F0:
-    .4byte 0x06054920
+.L_COURSE_0603E0F0:
+    .4byte COURSE
 .L_pool_0603E0F4:
     .4byte 0x060529F8
 .L_pool_0603E0F8:
     .4byte 0x06054924
-.L_pool_0603E0FC:
-    .4byte 0x06051CB4
+.L_RACE_LAPS_0603E0FC:
+    .4byte RACE_LAPS
 .L_pool_0603E100:
     .4byte 0xFFFFFFD0
 .L_pool_0603E104:
@@ -49,12 +49,12 @@ FUN_0603E0BA:
     .4byte 0x060529AE
 .L_pool_0603E10C:
     .4byte FUN_0603FA54
-.L_pool_0603E110:
-    .4byte 0x060529AC
+.L_AI_CAR_COUNT_0603E110:
+    .4byte AI_CAR_COUNT
 .L_pool_0603E114:
     .4byte 0x060529A8
-.L_pool_0603E118:
-    .4byte 0x0605224C
+.L_CARS_0603E118:
+    .4byte CARS
 .L_pool_0603E11C:
     .4byte 0x002FC21C
 .L_pool_0603E120:
@@ -69,8 +69,8 @@ FUN_0603E0BA:
     .4byte FUN_0603DD18
 .L_pool_0603E134:
     .4byte 0x060529AD
-.L_pool_0603E138:
-    .4byte FUN_0603E394
+.L_ai_cars_slave_0603E138:
+    .4byte ai_cars_slave
 .L_pool_0603E13C:
     .4byte 0x06007500
 .L_pool_0603E140:

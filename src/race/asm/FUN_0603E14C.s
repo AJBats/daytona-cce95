@@ -15,18 +15,18 @@ FUN_0603E14C:
     mov.l .L_pool_0603E2F0, r0
     jsr @r0
     nop
-    mov.l .L_pool_0603E2F4, r0
+    mov.l .L_AI_CAR_COUNT_0603E2F4, r0
     mov.l .L_pool_0603E2F8, r10
     mov.b @r0, r12
     mov.l @r10, r14
     tst r12, r12
     bt .L_0603E214
-    mov.l .L_pool_0603E2FC, r2
-    mov.l .L_pool_0603E300, r10
+    mov.l .L_COURSE_0603E2FC, r2
+    mov.l .L_CARS_0603E300, r10
     mov.b @r2, r2
-    mov.l @(48, r10), r1
+    mov.l @(CAR_EVENTS, r10), r1
     tst r2, r2
-    mov.w .L_wpool_0603E2DE, r3
+    mov.w .L_CAR_LAP_PROGRESS_0603E2DE, r3
     add r10, r3
     mov #0x7F, r4
     mov.w @r3, r0
@@ -34,7 +34,7 @@ FUN_0603E14C:
     add #0x1, r4
     cmp/ge r4, r0
     bf .L_0603E198
-    mov.w .L_wpool_0603E2E0, r3
+    mov.w .L_CAR_BLOCK_NUMBER_0603E2E0, r3
     add r10, r3
     mov.w @r3, r4
     bra .L_0603E19A
@@ -61,10 +61,10 @@ FUN_0603E14C:
     sub r1, r4
 .L_0603E1B8:
     mov.l r4, @(12, r13)
-    mov.l @(0, r10), r1
-    mov.l @(8, r10), r2
+    mov.l @(CAR_X, r10), r1
+    mov.l @(CAR_Z, r10), r2
     mov.l .L_pool_0603E308, r0
-    mov.l .L_pool_0603E30C, r5
+    mov.l .L_RACE_LAPS_0603E30C, r5
     mov.l r1, @(4, r13)
     mov.b @r0, r1
     mov.l r2, @(8, r13)
@@ -181,7 +181,7 @@ FUN_0603E14C:
     mov.l r0, @r4
 .L_0603E290:
     mov.l .L_pool_0603E2F8, r4
-    mov.l .L_pool_0603E2F4, r5
+    mov.l .L_AI_CAR_COUNT_0603E2F4, r5
     mov.l @r4, r0
     mov.b @r5, r1
     dt r1
@@ -191,7 +191,7 @@ FUN_0603E14C:
     add r1, r0
     mov.l r0, @r4
 .L_0603E2A4:
-    mov.l .L_pool_0603E2F4, r4
+    mov.l .L_AI_CAR_COUNT_0603E2F4, r4
     mov.l .L_pool_0603E334, r5
     mov.l .L_pool_0603E2EC, r6
     mov.b @r4, r0
@@ -211,21 +211,21 @@ FUN_0603E14C:
     dt r12
     bf/s .L_0603E1D0
     mov r0, r14
-    mov.l .L_pool_0603E338, r4
+    mov.l .L_ai_cars_slave_0603E338, r4
     mov.l .L_pool_0603E33C, r0
     jsr @r0
     nop
-    bsr FUN_0603E340
+    bsr ai_cars_master
     nop
     mov.l @r15+, r0
     sub r0, r15
     lds.l @r15+, pr
     rts
     nop
-.L_wpool_0603E2DE:
-    .2byte 0x01A4
-.L_wpool_0603E2E0:
-    .2byte 0x0192
+.L_CAR_LAP_PROGRESS_0603E2DE:
+    .2byte CAR_LAP_PROGRESS
+.L_CAR_BLOCK_NUMBER_0603E2E0:
+    .2byte CAR_BLOCK_NUMBER
 .L_wpool_0603E2E2:
     .2byte 0x0084
     .balign 4
@@ -237,20 +237,20 @@ FUN_0603E14C:
     .4byte 0x060529AE
 .L_pool_0603E2F0:
     .4byte FUN_0603FA54
-.L_pool_0603E2F4:
-    .4byte 0x060529AC
+.L_AI_CAR_COUNT_0603E2F4:
+    .4byte AI_CAR_COUNT
 .L_pool_0603E2F8:
     .4byte 0x060529A8
-.L_pool_0603E2FC:
-    .4byte 0x06054920
-.L_pool_0603E300:
-    .4byte 0x0605224C
+.L_COURSE_0603E2FC:
+    .4byte COURSE
+.L_CARS_0603E300:
+    .4byte CARS
 .L_pool_0603E304:
     .4byte 0x060529F8
 .L_pool_0603E308:
     .4byte 0x06054924
-.L_pool_0603E30C:
-    .4byte 0x06051CB4
+.L_RACE_LAPS_0603E30C:
+    .4byte RACE_LAPS
 .L_pool_0603E310:
     .4byte FUN_0603FBD0
 .L_pool_0603E314:
@@ -271,7 +271,7 @@ FUN_0603E14C:
     .4byte FUN_0603DC9C
 .L_pool_0603E334:
     .4byte 0x060529AD
-.L_pool_0603E338:
-    .4byte FUN_0603E394
+.L_ai_cars_slave_0603E338:
+    .4byte ai_cars_slave
 .L_pool_0603E33C:
     .4byte 0x06007500

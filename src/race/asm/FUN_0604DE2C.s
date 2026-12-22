@@ -63,7 +63,7 @@ FUN_0604DE2C:
     sub r7, r5
     mov r10, r4
     sub r8, r4
-    mov.l .L_pool_0604DEC8, r0
+    mov.l .L_atan2_0604DEC8, r0
     sts.l pr, @-r15
     jsr @r0
     nop
@@ -89,8 +89,8 @@ FUN_0604DE2C:
     .balign 4
 .L_pool_0604DEC4:
     .4byte 0x001E0000
-.L_pool_0604DEC8:
-    .4byte FUN_06047E0C
+.L_atan2_0604DEC8:
+    .4byte atan2
 .L_pool_0604DECC:
     .4byte 0x00008000
 .L_pool_0604DED0:

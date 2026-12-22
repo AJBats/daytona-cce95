@@ -4,7 +4,7 @@ FUN_0603A546:
     mov #0x38, r5
     mov.l r14, @-r15
     mov r4, r14
-    mov.w .L_wpool_0603A5EC, r0
+    mov.w .L_CAR_SLIP_CAP_LOSS_0603A5EC, r0
     mov #0x0, r4
     sts.l pr, @-r15
     add #-0x4, r15
@@ -12,14 +12,14 @@ FUN_0603A546:
     add #-0x10, r0
     mov.l r4, @(r0, r14)
     mov r4, r0
-    mov.w r0, @(20, r14)
-    mov.w .L_wpool_0603A5EE, r0
+    mov.w r0, @(CAR_WHEEL_STEER, r14)
+    mov.w .L_CAR_REAR_SIDE_FORCE_0603A5EE, r0
     mov.l r4, @(r0, r14)
-    mov #0x64, r0
+    mov #CAR_YAW_ANGLE, r0
     mov.l r4, @(r0, r14)
-    mov #0x68, r0
+    mov #CAR_SLIP, r0
     mov.l r4, @(r0, r14)
-    mov.w .L_wpool_0603A5F0, r0
+    mov.w .L_CAR_IMPACT_TICKS_0603A5F0, r0
     mov.w r4, @(r0, r14)
     add #0x20, r0
     mov.w r4, @(r0, r14)
@@ -28,16 +28,16 @@ FUN_0603A546:
     mov.l r5, @(r0, r14)
     add #0x10, r0
     mov.l r5, @(r0, r14)
-    mov #0x78, r0
+    mov #CAR_STEER_RAW, r0
     mov.l r4, @(r0, r14)
-    mov #0x7C, r0
+    mov #CAR_STEER, r0
     mov.l r4, @(r0, r14)
     mov.l .L_pool_0603A604, r3
     add #0x8, r0
     mov.l r4, @(r0, r14)
     add #0x10, r0
     mov.l r4, @(r0, r14)
-    mov.w .L_wpool_0603A5F2, r0
+    mov.w .L_CAR_LEFT_PRESSED_0603A5F2, r0
     mov.l r4, @(r0, r14)
     add #0x4, r0
     mov.l r4, @(r0, r14)
@@ -53,9 +53,9 @@ FUN_0603A546:
     mov.w r4, @(r0, r14)
     add #0x2, r0
     mov.w r4, @(r0, r14)
-    mov.w .L_wpool_0603A5F4, r0
+    mov.w .L_CAR_WHEELSPIN_RPM_0603A5F4, r0
     mov.l r4, @(r0, r14)
-    mov.w .L_wpool_0603A5F6, r0
+    mov.w .L_CAR_MOVE_SCALE_0603A5F6, r0
     mov.l r3, @(r0, r14)
     add #0x6B, r0
     mov.b @(r0, r14), r2
@@ -83,22 +83,22 @@ FUN_0603A546:
     lds.l @r15+, pr
     rts
     mov.l @r15+, r14
-.L_wpool_0603A5E8:
-    .2byte 0x01A8
-.L_wpool_0603A5EA:
-    .2byte 0x0134
-.L_wpool_0603A5EC:
-    .2byte 0x00BC
-.L_wpool_0603A5EE:
-    .2byte 0x00FC
-.L_wpool_0603A5F0:
-    .2byte 0x0170
-.L_wpool_0603A5F2:
-    .2byte 0x0118
-.L_wpool_0603A5F4:
-    .2byte 0x00A0
-.L_wpool_0603A5F6:
-    .2byte 0x0158
+.L_CAR_MODE_TICKS_0603A5E8:
+    .2byte CAR_MODE_TICKS
+.L_CAR_CAMERA_YAW_0603A5EA:
+    .2byte CAR_CAMERA_YAW
+.L_CAR_SLIP_CAP_LOSS_0603A5EC:
+    .2byte CAR_SLIP_CAP_LOSS
+.L_CAR_REAR_SIDE_FORCE_0603A5EE:
+    .2byte CAR_REAR_SIDE_FORCE
+.L_CAR_IMPACT_TICKS_0603A5F0:
+    .2byte CAR_IMPACT_TICKS
+.L_CAR_LEFT_PRESSED_0603A5F2:
+    .2byte CAR_LEFT_PRESSED
+.L_CAR_WHEELSPIN_RPM_0603A5F4:
+    .2byte CAR_WHEELSPIN_RPM
+.L_CAR_MOVE_SCALE_0603A5F6:
+    .2byte CAR_MOVE_SCALE
 .L_wpool_0603A5F8:
     .2byte 0x01C3
 .L_wpool_0603A5FA:

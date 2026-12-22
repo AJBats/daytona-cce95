@@ -5,22 +5,22 @@ FUN_0602E8B0:
     mov r4, r14
     mov.l .L_pool_0602E960, r3
     extu.b r14, r4
-    mov.l .L_pool_0602E964, r2
+    mov.l .L_CAMERA_CAR_0602E964, r2
     shll2 r4
-    mov.l .L_pool_0602E968, r0
+    mov.l .L_TWO_PLAYER_0602E968, r0
     add r3, r4
     mov.b @r0, r1
     tst r1, r1
     bf/s .L_0602E8E8
     mov.l @r2, r5
-    mov.w .L_wpool_0602E94C, r0
+    mov.w .L_CAR_IMPACT_SIDES_0602E94C, r0
     mov.l @(r0, r5), r3
     mov.l @r4, r1
     cmp/eq r3, r1
     bt .L_0602E91A
     extu.b r14, r14
     mov.l .L_pool_0602E96C, r1
-    mov.w .L_wpool_0602E94C, r0
+    mov.w .L_CAR_IMPACT_SIDES_0602E94C, r0
     mov.l @(r0, r5), r3
     mov.l r3, @r4
     mov.b @r1, r3
@@ -30,13 +30,13 @@ FUN_0602E8B0:
     bra FUN_0602E770
     mov.l @r15+, r14
 .L_0602E8E8:
-    mov.w .L_wpool_0602E94C, r0
+    mov.w .L_CAR_IMPACT_SIDES_0602E94C, r0
     mov.l @(r0, r5), r1
     mov.l @r4, r3
     cmp/eq r1, r3
     bt/s .L_0602E8FC
     mov #0x0, r6
-    mov.w .L_wpool_0602E94C, r0
+    mov.w .L_CAR_IMPACT_SIDES_0602E94C, r0
     mov #0x1, r6
     mov.l @(r0, r5), r3
     mov.l r3, @r4

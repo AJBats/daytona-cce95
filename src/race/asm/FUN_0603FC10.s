@@ -33,8 +33,8 @@ FUN_0603FC10:
     .4byte FUN_0603DF84
 .L_pool_0603FC40:
     .4byte 0x060529AD
-.L_pool_0603FC44:
-    .4byte 0x060529AC
+.L_AI_CAR_COUNT_0603FC44:
+    .4byte AI_CAR_COUNT
 .L_pool_0603FC48:
     .4byte 0x060529A8
 .L_pool_0603FC4C:
@@ -47,8 +47,8 @@ FUN_0603FC10:
     .4byte 0x00000008
 .L_pool_0603FC5C:
     .4byte 0x060ED100
-.L_pool_0603FC60:
-    .4byte 0x06054920
+.L_COURSE_0603FC60:
+    .4byte COURSE
 .L_pool_0603FC64:
     .4byte DAT_06050230
 .L_pool_0603FC68:

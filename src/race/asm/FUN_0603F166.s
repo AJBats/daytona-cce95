@@ -25,7 +25,7 @@ FUN_0603F166:
     mov.l @(0, r14), r2
     mov.w @r13, r4
     add r1, r4
-    mov.l .L_pool_0603F484, r0
+    mov.l .L_cosine_0603F484, r0
     jsr @r0
     mov r4, r5
     dmuls.l r0, r3
@@ -36,7 +36,7 @@ FUN_0603F166:
     add r1, r2
     mov.l r2, @(0, r12)
     mov r2, r5
-    mov.l .L_pool_0603F488, r0
+    mov.l .L_sine_0603F488, r0
     jsr @r0
     mov.l @(8, r14), r2
     dmuls.l r0, r3
@@ -72,7 +72,7 @@ FUN_0603F166:
     tst r4, r4
     bt .L_0603F1F6
     mov.l @(8, r6), r4
-    mov.l .L_pool_0603F490, r0
+    mov.l .L_atan2_0603F490, r0
     jsr @r0
     mov.l @(0, r6), r5
     mov.l r0, @(12, r12)
@@ -96,7 +96,7 @@ FUN_0603F166:
     mov.l @(0, r14), r2
     mov.w @r13, r4
     add r1, r4
-    mov.l .L_pool_0603F484, r0
+    mov.l .L_cosine_0603F484, r0
     jsr @r0
     mov r4, r5
     dmuls.l r0, r3
@@ -107,7 +107,7 @@ FUN_0603F166:
     add r1, r2
     mov.l r2, @(0, r12)
     mov r2, r5
-    mov.l .L_pool_0603F488, r0
+    mov.l .L_sine_0603F488, r0
     jsr @r0
     mov.l @(8, r14), r2
     dmuls.l r0, r3
@@ -135,7 +135,7 @@ FUN_0603F166:
     tst r4, r4
     bt .L_0603F270
     mov.l @(8, r6), r4
-    mov.l .L_pool_0603F490, r0
+    mov.l .L_atan2_0603F490, r0
     jsr @r0
     mov.l @(0, r6), r5
     mov.l r0, @(12, r12)
@@ -185,7 +185,7 @@ FUN_0603F166:
     add r9, r4
     mov.l .L_pool_0603F498, r5
     sub r2, r4
-    mov.l .L_pool_0603F490, r0
+    mov.l .L_atan2_0603F490, r0
     jsr @r0
     shar r4
     mov.l .L_pool_0603F49C, r4
@@ -198,7 +198,7 @@ FUN_0603F166:
     sub r7, r8
     mov.l .L_pool_0603F4A0, r5
     shar r8
-    mov.l .L_pool_0603F490, r0
+    mov.l .L_atan2_0603F490, r0
     jsr @r0
     mov r8, r4
     extu.w r11, r10
@@ -222,7 +222,7 @@ FUN_0603F166:
     neg r11, r11
     bt .L_0603F316
 .L_0603F30E:
-    mov.l .L_pool_0603F490, r0
+    mov.l .L_atan2_0603F490, r0
     jsr @r0
     nop
     neg r0, r11

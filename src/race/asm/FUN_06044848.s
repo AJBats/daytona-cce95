@@ -12,7 +12,7 @@ FUN_06044848:
     mov r4, r14
     mov.l .L_pool_060448D0, r8
     mov.l @r8, r9
-    mov.l .L_pool_060448D4, r13
+    mov.l .L_COURSE_060448D4, r13
     mov.b @r13, r13
     shll2 r13
     shll2 r13
@@ -22,7 +22,7 @@ FUN_06044848:
     mov.b @r0, r0
     cmp/eq #0x1, r0
     bf .L_06044904
-    mov.l .L_pool_060448DC, r11
+    mov.l .L_AI_CAR_COUNT_060448DC, r11
     mov.b @r11, r11
     tst r11, r11
     bt .L_0604489C
@@ -36,7 +36,7 @@ FUN_06044848:
     mov.l .L_pool_060448E8, r4
     add r0, r4
     mov.l .L_pool_060448EC, r5
-    mov.l .L_pool_060448F0, r0
+    mov.l .L_RACE_PLACE_060448F0, r0
     mov.b @r0, r0
     cmp/eq #0x1, r0
     bf .L_06044898
@@ -45,16 +45,16 @@ FUN_06044848:
     bsr FUN_060449AC
     nop
 .L_0604489C:
-    mov.l .L_pool_060448F8, r0
+    mov.l .L_TWO_CARS_060448F8, r0
     mov.b @r0, r0
     tst r0, r0
     bt .L_060448AC
-    mov.l .L_pool_060448FC, r4
+    mov.l .L_CAR_2_060448FC, r4
     mov.l .L_pool_06044900, r5
     bsr FUN_060449AC
     nop
 .L_060448AC:
-    mov.w .L_wpool_060448CE, r0
+    mov.w .L_CAR_MANUAL_060448CE, r0
     mov.w @(r0, r14), r1
     shll2 r1
     mova .L_pool_06044948, r0
@@ -71,17 +71,17 @@ FUN_06044848:
     mov.l @r15+, r13
     rts
     mov.l @r15+, r14
-.L_wpool_060448CE:
-    .2byte 0x0174
+.L_CAR_MANUAL_060448CE:
+    .2byte CAR_MANUAL
     .balign 4
 .L_pool_060448D0:
     .4byte 0x06054910
-.L_pool_060448D4:
-    .4byte 0x06054920
+.L_COURSE_060448D4:
+    .4byte COURSE
 .L_pool_060448D8:
     .4byte 0x06054922
-.L_pool_060448DC:
-    .4byte 0x060529AC
+.L_AI_CAR_COUNT_060448DC:
+    .4byte AI_CAR_COUNT
 .L_pool_060448E0:
     .4byte 0x060529AD
 .L_pool_060448E4:
@@ -90,14 +90,14 @@ FUN_06044848:
     .4byte 0x060FD400
 .L_pool_060448EC:
     .4byte 0xFD140210
-.L_pool_060448F0:
-    .4byte 0x06051F54
+.L_RACE_PLACE_060448F0:
+    .4byte RACE_PLACE
 .L_pool_060448F4:
     .4byte 0xFD540210
-.L_pool_060448F8:
-    .4byte 0x060540B4
-.L_pool_060448FC:
-    .4byte 0x06052424
+.L_TWO_CARS_060448F8:
+    .4byte TWO_CARS
+.L_CAR_2_060448FC:
+    .4byte CAR_2
 .L_pool_06044900:
     .4byte 0xFE140210
 .L_06044904:
@@ -108,12 +108,12 @@ FUN_06044848:
     mova .L_pool_06044948, r0
     bsr FUN_060449AC
     mov.l @(r0, r1), r5
-    mov #0x12, r0
+    mov #CAR_PLAYER, r0
     mov.b @(r0, r14), r0
-    mov.l .L_pool_06044940, r4
+    mov.l .L_CARS_06044940, r4
     tst r0, r0
     bf .L_0604491E
-    mov.l .L_pool_06044944, r4
+    mov.l .L_CAR_2_06044944, r4
 .L_0604491E:
     mov.w .L_wpool_0604493E, r0
     mov.w @(r0, r4), r1
@@ -134,10 +134,10 @@ FUN_06044848:
 .L_wpool_0604493E:
     .2byte 0x0174
     .balign 4
-.L_pool_06044940:
-    .4byte 0x0605224C
-.L_pool_06044944:
-    .4byte 0x06052424
+.L_CARS_06044940:
+    .4byte CARS
+.L_CAR_2_06044944:
+    .4byte CAR_2
 .L_pool_06044948:
     .2byte 0xFD94
 .L_wpool_0604494A:

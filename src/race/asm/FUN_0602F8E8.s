@@ -13,8 +13,8 @@ FUN_0602F8E8:
     add #-0x10, r15
     mov.l .L_pool_0602FAB8, r6
     mov #0x2, r8
-    mov.l .L_pool_0602FAC0, r4
-    mov.l .L_pool_0602FAC4, r3
+    mov.l .L_FADE_OFFSETS_0602FAC0, r4
+    mov.l .L_FADE_STATE_0602FAC4, r3
     mov.b @r3, r0
     cmp/eq #0x0, r0
     bf/s .L_0602F910
@@ -145,7 +145,7 @@ xref_0602F98E:
     extu.w r0, r0
     cmp/eq #0x6, r0
     bf .L_0602FA76
-    mov.l .L_pool_0602FAC4, r2
+    mov.l .L_FADE_STATE_0602FAC4, r2
     bra .L_0602FA76
     mov.b r7, @r2
 .L_0602F9FA:
@@ -211,7 +211,7 @@ xref_0602F98E:
     extu.w r10, r3
     cmp/ge r8, r3
     bf .L_0602F9FE
-    mov.l .L_pool_0602FAC4, r3
+    mov.l .L_FADE_STATE_0602FAC4, r3
     mov.b r7, @r3
 .L_0602FA76:
     add #0x10, r15

@@ -3,7 +3,7 @@
 FUN_0602E988:
     mov.l r14, @-r15
     mov #48, r0
-    mov.l .L_pool_0602EA8C, r5
+    mov.l .L_CAMERA_0602EA8C, r5
     mov.l r13, @-r15
     mov.l r12, @-r15
     add #-0x4, r15
@@ -13,9 +13,9 @@ FUN_0602E988:
     cmp/eq #0x1, r0
     bf/s .L_0602EA48
     mov #0x0, r12
-    mov.l .L_pool_0602EA90, r6
+    mov.l .L_CAMERA_CAR_0602EA90, r6
     mov.l @r6, r2
-    mov.w @(12, r2), r0
+    mov.w @(CAR_PITCH, r2), r0
     shll8 r0
     shll r0
     neg r0, r0
@@ -44,7 +44,7 @@ FUN_0602E988:
     shll2 r13
     mov.l r13, @r15
     mov.l @r6, r4
-    mov.w @(12, r4), r0
+    mov.w @(CAR_PITCH, r4), r0
     mov.l .L_pool_0602EA9C, r2
     shll2 r0
     mov.l .L_pool_0602EAA0, r6
@@ -89,7 +89,7 @@ FUN_0602E988:
     bf/s .L_0602EA20
     add #0x4, r7
 .L_0602EA2E:
-    mov.l .L_pool_0602EAB0, r3
+    mov.l .L_CURRENT_PLAYER_0602EAB0, r3
     mov.l .L_pool_0602EAB4, r0
     mov.b @r3, r2
     extu.b r2, r2

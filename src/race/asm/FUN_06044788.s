@@ -3,9 +3,9 @@
 FUN_06044788:
     sts.l pr, @-r15
     mov.l @(0, r4), r5
-    mov.l @(0, r14), r0
+    mov.l @(CAR_X, r14), r0
     sub r0, r5
-    mov.l @(8, r14), r6
+    mov.l @(CAR_Z, r14), r6
     mov.l @(8, r4), r0
     sub r0, r6
     mov.l .L_pool_06044814, r1
@@ -29,7 +29,7 @@ FUN_06044788:
     mov.l .L_pool_06044818, r3
     jsr @r3
     neg r13, r4
-    mov.l .L_pool_0604481C, r0
+    mov.l .L_VIEW_MIRRORED_0604481C, r0
     mov.b @r0, r0
     tst r0, r0
     bt/s .L_060447CA
@@ -84,8 +84,8 @@ FUN_06044788:
     .4byte 0x00220000
 .L_pool_06044818:
     .4byte FUN_060481FC
-.L_pool_0604481C:
-    .4byte 0x06054925
+.L_VIEW_MIRRORED_0604481C:
+    .4byte VIEW_MIRRORED
 .L_pool_06044820:
     .4byte 0x0C804700
 .L_pool_06044824:

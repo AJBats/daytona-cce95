@@ -6,7 +6,7 @@ FUN_0604469E:
     mov.b @r3, r0
     tst r0, r0
     bf .L_060446C0
-    mov.l .L_pool_060446DC, r2
+    mov.l .L_COURSE_060446DC, r2
     mov.b @r2, r4
     mov.l .L_pool_060446E0, r0
     extu.b r4, r4
@@ -22,7 +22,7 @@ FUN_0604469E:
     mov.l .L_pool_060446EC, r4
 .L_060446C2:
     mov.b @(12, r4), r0
-    mov.l .L_pool_060446F0, r3
+    mov.l .L_VIEW_MIRRORED_060446F0, r3
     mov.b r0, @r3
     mov.w .L_wpool_060446DA, r6
 .L_060446CA:
@@ -38,8 +38,8 @@ FUN_0604469E:
 .L_wpool_060446DA:
     .2byte 0x0C00
     .balign 4
-.L_pool_060446DC:
-    .4byte 0x06054920
+.L_COURSE_060446DC:
+    .4byte COURSE
 .L_pool_060446E0:
     .4byte 0x00210F00
 .L_pool_060446E4:
@@ -48,5 +48,5 @@ FUN_0604469E:
     .4byte 0x002FC21F
 .L_pool_060446EC:
     .4byte 0x0020DF00
-.L_pool_060446F0:
-    .4byte 0x06054925
+.L_VIEW_MIRRORED_060446F0:
+    .4byte VIEW_MIRRORED

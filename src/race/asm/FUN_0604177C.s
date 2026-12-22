@@ -16,7 +16,7 @@ FUN_0604177C:
     mov.l .L_pool_06041864, r9
     mov.w .L_wpool_06041858, r10
     mov.l .L_pool_06041868, r11
-    mov.l .L_pool_06041870, r3
+    mov.l .L_COURSE_06041870, r3
     mov.b @r3, r0
     extu.b r0, r0
     cmp/eq #0x0, r0
@@ -66,8 +66,8 @@ FUN_0604177C:
     mov.w @(r0, r3), r0
     mov.w r0, @(4, r2)
 .L_060417F2:
-    mov.l .L_pool_06041888, r4
-    mov.l .L_pool_0604188C, r5
+    mov.l .L_PAD_COPIES_06041888, r4
+    mov.l .L_CARS_0604188C, r5
     mov.l .L_pool_06041890, r14
     mov.l .L_pool_06041894, r2
     mov.b @r2, r6
@@ -138,8 +138,8 @@ FUN_0604177C:
     .4byte 0x06052E58
 .L_pool_0604186C:
     .4byte 0x06053068
-.L_pool_06041870:
-    .4byte 0x06054920
+.L_COURSE_06041870:
+    .4byte COURSE
 .L_pool_06041874:
     .4byte 0x06054BF0
 .L_pool_06041878:
@@ -150,10 +150,10 @@ FUN_0604177C:
     .4byte 0x06054C00
 .L_pool_06041884:
     .4byte 0x06056900
-.L_pool_06041888:
-    .4byte 0x060540F4
-.L_pool_0604188C:
-    .4byte 0x0605224C
+.L_PAD_COPIES_06041888:
+    .4byte PAD_COPIES
+.L_CARS_0604188C:
+    .4byte CARS
 .L_pool_06041890:
     .4byte 0x06052E60
 .L_pool_06041894:
@@ -249,7 +249,7 @@ FUN_0604177C:
     mov.b @r3, r2
     tst r2, r2
     bf .L_0604195A
-    mov.l .L_pool_06041950, r4
+    mov.l .L_RACE_CLOCK_06041950, r4
     tst r9, r9
     bf/s .L_06041954
     mov.w @r4, r1
@@ -260,8 +260,8 @@ FUN_0604177C:
     .4byte 0x0600795A
 .L_pool_0604194C:
     .4byte 0x002FC233
-.L_pool_06041950:
-    .4byte 0x06051CB8
+.L_RACE_CLOCK_06041950:
+    .4byte RACE_CLOCK
 .L_06041954:
     mov #0x5, r2
 .L_06041956:
@@ -308,7 +308,7 @@ FUN_0604177C:
     bt/s .L_06041A80
     mov #0x5, r7
     mov.l .L_pool_06041A24, r0
-    mov.l .L_pool_06041A28, r8
+    mov.l .L_CARS_06041A28, r8
     mov.l r0, @(16, r15)
     mov.w .L_wpool_06041A08, r0
     mov.b @(r0, r8), r8
@@ -319,7 +319,7 @@ FUN_0604177C:
     cmp/eq #0x2, r0
     bf/s .L_060419C8
     mov r0, r5
-    mov.l .L_pool_06041A30, r2
+    mov.l .L_CAR_2_06041A30, r2
     mov.w .L_wpool_06041A08, r0
     mov.b @(r0, r2), r3
     bra .L_060419CA
@@ -335,7 +335,7 @@ FUN_0604177C:
     bf .L_060419D8
     mov r7, r12
 .L_060419D8:
-    mov.l .L_pool_06041A38, r5
+    mov.l .L_PLAYER_CONFIG_06041A38, r5
     cmp/gt r12, r4
     mov.l .L_pool_06041A3C, r9
     mov r5, r3
@@ -381,16 +381,16 @@ FUN_0604177C:
     .4byte 0x060568C4
 .L_pool_06041A24:
     .4byte 0x060529AE
-.L_pool_06041A28:
-    .4byte 0x0605224C
+.L_CARS_06041A28:
+    .4byte CARS
 .L_pool_06041A2C:
     .4byte 0x06054922
-.L_pool_06041A30:
-    .4byte 0x06052424
+.L_CAR_2_06041A30:
+    .4byte CAR_2
 .L_pool_06041A34:
     .4byte 0x06051CC2
-.L_pool_06041A38:
-    .4byte 0x060540B5
+.L_PLAYER_CONFIG_06041A38:
+    .4byte PLAYER_CONFIG
 .L_pool_06041A3C:
     .4byte 0x060568EC
 .L_pool_06041A40:
@@ -594,8 +594,8 @@ FUN_0604177C:
     nop
 .L_06041BB6:
     mov r13, r6
-    mov.l .L_pool_06041C8C, r5
-    mov.l .L_pool_06041C90, r4
+    mov.l .L_PAD_COPIES_06041C8C, r5
+    mov.l .L_CARS_06041C90, r4
     mov.l .L_pool_06041C94, r1
     mov.b @r1, r7
     extu.b r7, r7
@@ -721,10 +721,10 @@ FUN_0604177C:
     .4byte FUN_06042B74
 .L_pool_06041C88:
     .4byte 0x002FC233
-.L_pool_06041C8C:
-    .4byte 0x060540F4
-.L_pool_06041C90:
-    .4byte 0x0605224C
+.L_PAD_COPIES_06041C8C:
+    .4byte PAD_COPIES
+.L_CARS_06041C90:
+    .4byte CARS
 .L_pool_06041C94:
     .4byte 0x06054922
 .L_pool_06041C98:
@@ -780,8 +780,8 @@ FUN_0604177C:
 .L_06041CF4:
     bsr FUN_060416F2
     nop
-    mov.l .L_pool_06041DF8, r6
-    mov.l .L_pool_06041DFC, r4
+    mov.l .L_PAD_COPIES_06041DF8, r6
+    mov.l .L_CARS_06041DFC, r4
     mov.l .L_pool_06041E00, r5
     mov.l .L_pool_06041E04, r3
     mov.b @r3, r7
@@ -871,7 +871,7 @@ FUN_0604177C:
     mov.l @(4, r15), r3
     mov.l @(8, r3), r3
     sub r3, r4
-    mov.l .L_pool_06041E18, r3
+    mov.l .L_atan2_06041E18, r3
     jsr @r3
     nop
     mov.l @(4, r15), r2
@@ -923,10 +923,10 @@ FUN_0604177C:
 .L_wpool_06041DF6:
     .2byte 0x6000
     .balign 4
-.L_pool_06041DF8:
-    .4byte 0x060540F4
-.L_pool_06041DFC:
-    .4byte 0x0605224C
+.L_PAD_COPIES_06041DF8:
+    .4byte PAD_COPIES
+.L_CARS_06041DFC:
+    .4byte CARS
 .L_pool_06041E00:
     .4byte 0x06052E94
 .L_pool_06041E04:
@@ -939,8 +939,8 @@ FUN_0604177C:
     .4byte 0x06052E90
 .L_pool_06041E14:
     .4byte 0x06056A14
-.L_pool_06041E18:
-    .4byte FUN_06047E0C
+.L_atan2_06041E18:
+    .4byte atan2
 .L_pool_06041E1C:
     .4byte 0x002FD728
 .L_06041E20:
@@ -1174,7 +1174,7 @@ FUN_0604177C:
 .L_06041FC0:
     mov.l .L_pool_06042064, r14
     mov #0x7, r9
-    mov.l .L_pool_0604206C, r8
+    mov.l .L_sine_0604206C, r8
     mov.l .L_pool_06042068, r12
     mov.l .L_pool_06042070, r10
 .L_06041FCA:
@@ -1202,7 +1202,7 @@ FUN_0604177C:
     mov.l .L_pool_06042074, r2
     jsr @r2
     nop
-    mov.l .L_pool_06042078, r3
+    mov.l .L_start_lights_draw_06042078, r3
     jsr @r3
     nop
     mov.l .L_pool_0604207C, r4
@@ -1264,14 +1264,14 @@ FUN_0604177C:
     .4byte DAT_06050D2C
 .L_pool_06042068:
     .4byte 0x0605306C
-.L_pool_0604206C:
-    .4byte FUN_06047D20
+.L_sine_0604206C:
+    .4byte sine
 .L_pool_06042070:
     .4byte 0x00300000
 .L_pool_06042074:
     .4byte FUN_0604264C
-.L_pool_06042078:
-    .4byte FUN_060431F8
+.L_start_lights_draw_06042078:
+    .4byte start_lights_draw
 .L_pool_0604207C:
     .4byte 0x06052E5C
 .L_pool_06042080:

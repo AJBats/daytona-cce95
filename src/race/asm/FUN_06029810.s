@@ -7,11 +7,11 @@ FUN_06029810:
     mov.l r10, @-r15
     mov.l r9, @-r15
     sts.l pr, @-r15
-    mov.l .L_pool_06029924, r3
+    mov.l .L_SECTOR_MAP_06029924, r3
     mov.l .L_pool_06029928, r2
     jsr @r2
     mov.l r5, @r3
-    mov.l .L_pool_0602992C, r13
+    mov.l .L_COURSE_0602992C, r13
     mov.b @r13, r4
     mov.l .L_pool_06029930, r3
     extu.b r4, r4
@@ -151,12 +151,12 @@ FUN_06029810:
 .L_wpool_06029922:
     .2byte 0x3000
     .balign 4
-.L_pool_06029924:
-    .4byte 0x06054934
+.L_SECTOR_MAP_06029924:
+    .4byte SECTOR_MAP
 .L_pool_06029928:
     .4byte 0x060058B4
-.L_pool_0602992C:
-    .4byte 0x06054920
+.L_COURSE_0602992C:
+    .4byte COURSE
 .L_pool_06029930:
     .4byte DAT_0604ED20
 .L_pool_06029934:

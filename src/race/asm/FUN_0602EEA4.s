@@ -2,7 +2,7 @@
     .global FUN_0602EEA4
 FUN_0602EEA4:
     sts.l pr, @-r15
-    mov.l .L_pool_0602F0C0, r2
+    mov.l .L_TWO_PLAYER_0602F0C0, r2
     mov.b @r2, r3
     tst r3, r3
     bf .L_0602EEBA

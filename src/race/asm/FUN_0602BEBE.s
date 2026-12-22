@@ -10,9 +10,9 @@ FUN_0602BEBE:
     mov.l r9, @-r15
     mov.l r8, @-r15
     sts.l pr, @-r15
-    mov.l .L_pool_0602BFFC, r2
+    mov.l .L_COURSE_0602BFFC, r2
     mov.b @r2, r10
-    mov.l .L_pool_0602C004, r1
+    mov.l .L_PLAYER_RECORD_0602C004, r1
     mov r10, r3
     mov.l .L_pool_0602C008, r8
     shll2 r10
@@ -174,12 +174,12 @@ FUN_0602BEBE:
     .4byte 0x06051F40
 .L_pool_0602BFF8:
     .4byte FUN_0602E03C
-.L_pool_0602BFFC:
-    .4byte 0x06054920
+.L_COURSE_0602BFFC:
+    .4byte COURSE
 .L_pool_0602C000:
     .4byte DAT_0604EF08
-.L_pool_0602C004:
-    .4byte 0x06051CB0
+.L_PLAYER_RECORD_0602C004:
+    .4byte PLAYER_RECORD
 .L_pool_0602C008:
     .4byte 0x002FC20C
 .L_pool_0602C00C:

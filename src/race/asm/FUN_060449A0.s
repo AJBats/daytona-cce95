@@ -39,7 +39,7 @@ xref_060449AC:
     dmuls.l r6, r0
     sts mach, r6
     neg r5, r5
-    mov.l .L_pool_06044A74, r0
+    mov.l .L_VIEW_MIRRORED_06044A74, r0
     mov.b @r0, r0
     tst r0, r0
     bt/s .L_060449FC
@@ -117,8 +117,8 @@ xref_060449AC:
     .balign 4
 .L_pool_06044A70:
     .4byte FUN_060481FC
-.L_pool_06044A74:
-    .4byte 0x06054925
+.L_VIEW_MIRRORED_06044A74:
+    .4byte VIEW_MIRRORED
 .L_pool_06044A78:
     .4byte 0x08804710
 .L_pool_06044A7C:

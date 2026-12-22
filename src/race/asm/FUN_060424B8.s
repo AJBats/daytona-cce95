@@ -3,7 +3,7 @@
 FUN_060424B8:
     mov.l r13, @-r15
     mov #0x74, r2
-    mov.l .L_pool_0604255C, r1
+    mov.l .L_CAMERAS_0604255C, r1
     mov.l r12, @-r15
     sts.l macl, @-r15
     mov.l .L_pool_06042558, r3

@@ -27,11 +27,11 @@ FUN_0603DB9C:
     mov.l @r4, r3
     mov.l r3, @(12, r15)
     mov.l @(8, r4), r2
-    mov.l .L_pool_0603DC8C, r4
+    mov.l .L_CARS_0603DC8C, r4
     mov.l r2, @(16, r15)
     mov.l @r4, r3
     mov.l r3, @(8, r15)
-    mov.l @(8, r4), r2
+    mov.l @(CAR_Z, r4), r2
     mov.l r2, @(4, r15)
     mov.l .L_pool_0603DC64, r13
     mov.l @(12, r15), r9
@@ -57,7 +57,7 @@ FUN_0603DB9C:
     sub r12, r5
     jsr @r13
     mov r11, r4
-    mov.l .L_pool_0603DC90, r3
+    mov.l .L_divide_fixed_0603DC90, r3
     mov r8, r4
     add r0, r4
     jsr @r3
@@ -97,8 +97,8 @@ FUN_0603DB9C:
     .4byte 0x00220000
 .L_pool_0603DC50:
     .4byte 0x00224000
-.L_pool_0603DC54:
-    .4byte 0x06054920
+.L_COURSE_0603DC54:
+    .4byte COURSE
 .L_pool_0603DC58:
     .4byte 0x06052A0C
 .L_pool_0603DC5C:
@@ -125,10 +125,10 @@ FUN_0603DB9C:
     .4byte 0x060068B8
 .L_pool_0603DC88:
     .4byte 0x060529E0
-.L_pool_0603DC8C:
-    .4byte 0x0605224C
-.L_pool_0603DC90:
-    .4byte FUN_0604818C
+.L_CARS_0603DC8C:
+    .4byte CARS
+.L_divide_fixed_0603DC90:
+    .4byte divide_fixed
 .L_pool_0603DC94:
     .4byte 0x00010000
 .L_pool_0603DC98:

@@ -11,7 +11,7 @@ FUN_0603D6E4:
     mov.l r11, @-r15
     mov.l r10, @-r15
     mov r4, r11
-    mov.l .L_pool_0603D82C, r1
+    mov.l .L_CARS_0603D82C, r1
     sub r11, r14
     mov.l r9, @-r15
     shll8 r14
@@ -37,7 +37,7 @@ FUN_0603D6E4:
     mov #0x1, r12
     mov.l .L_pool_0603D83C, r8
     mov #0x30, r6
-    mov.l .L_pool_0603D840, r9
+    mov.l .L_COURSE_0603D840, r9
     mov #0x60, r0
     mov.l r13, @(r0, r14)
     mov #0x48, r0
@@ -171,8 +171,8 @@ FUN_0603D6E4:
     .balign 4
 .L_pool_0603D828:
     .4byte 0x060FD400
-.L_pool_0603D82C:
-    .4byte 0x0605224C
+.L_CARS_0603D82C:
+    .4byte CARS
 .L_pool_0603D830:
     .4byte 0x060529E0
 .L_pool_0603D834:
@@ -181,8 +181,8 @@ FUN_0603D6E4:
     .4byte 0x00C80000
 .L_pool_0603D83C:
     .4byte DAT_06050160
-.L_pool_0603D840:
-    .4byte 0x06054920
+.L_COURSE_0603D840:
+    .4byte COURSE
 .L_pool_0603D844:
     .4byte 0x06008F54
 .L_pool_0603D848:
@@ -311,7 +311,7 @@ FUN_0603D6E4:
     mov.l r3, @(r0, r14)
 .L_0603D92A:
     mov.l .L_pool_0603D974, r2
-    mov.l .L_pool_0603D978, r6
+    mov.l .L_AI_CAR_COUNT_0603D978, r6
     mov.l @r2, r4
     bra .L_0603D942
     mov r13, r5
@@ -353,7 +353,7 @@ FUN_0603D6E4:
     .4byte 0x060529F0
 .L_pool_0603D974:
     .4byte 0x060529A8
-.L_pool_0603D978:
-    .4byte 0x060529AC
+.L_AI_CAR_COUNT_0603D978:
+    .4byte AI_CAR_COUNT
 .L_pool_0603D97C:
     .4byte 0x06052A05

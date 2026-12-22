@@ -5,9 +5,9 @@ FUN_0602D270:
     mov r4, r5
     mov.l .L_pool_0602D2BC, r2
     extu.b r4, r6
-    mov.l .L_pool_0602D2C0, r1
+    mov.l .L_CAMERAS_0602D2C0, r1
     mov r4, r3
-    mov.l .L_pool_0602D2C8, r0
+    mov.l .L_TWO_PLAYER_0602D2C8, r0
     shll r5
     sts.l macl, @-r15
     add r3, r5
@@ -15,7 +15,7 @@ FUN_0602D270:
     add r2, r5
     mov #0x74, r3
     mul.l r3, r6
-    mov.l .L_pool_0602D2C4, r3
+    mov.l .L_CURRENT_PLAYER_0602D2C4, r3
     sts macl, r6
     mov.b r4, @r3
     add r1, r6
@@ -43,12 +43,12 @@ FUN_0602D270:
     .4byte FUN_06044848
 .L_pool_0602D2BC:
     .4byte 0x06051F97
-.L_pool_0602D2C0:
-    .4byte 0x06051FAC
-.L_pool_0602D2C4:
-    .4byte 0x0605161C
-.L_pool_0602D2C8:
-    .4byte 0x0605492A
+.L_CAMERAS_0602D2C0:
+    .4byte CAMERAS
+.L_CURRENT_PLAYER_0602D2C4:
+    .4byte CURRENT_PLAYER
+.L_TWO_PLAYER_0602D2C8:
+    .4byte TWO_PLAYER
 .L_0602D2CC:
     extu.b r4, r7
     mov #0xE, r2
@@ -61,7 +61,7 @@ FUN_0602D270:
     mov.b @(r0, r4), r3
     tst r3, r3
     bt .L_0602D376
-    mov.l .L_pool_0602D474, r1
+    mov.l .L_IS_REPLAY_0602D474, r1
     mov.b @r1, r2
     tst r2, r2
     bf .L_0602D376
@@ -119,7 +119,7 @@ FUN_0602D270:
     mov #0x3, r6
     bsr FUN_0602D102
     mov #0xE, r5
-    mov.l .L_pool_0602D480, r2
+    mov.l .L_TWO_PLAYER_0602D480, r2
     mov.b @r2, r3
     tst r3, r3
     bf .L_0602D376

@@ -25,19 +25,19 @@ FUN_06040418:
     mov.l @r3, r2
     mov.w @(4, r2), r0
     mov.w r0, @r1
-    bsr FUN_06040280
+    bsr load_player_car
     mov #0x0, r4
     mov.l .L_pool_06040520, r3
     mov.b @r3, r0
     extu.b r0, r0
     cmp/eq #0x2, r0
     bt .L_0604045E
-    mov.l .L_pool_06040524, r2
+    mov.l .L_TWO_CARS_06040524, r2
     mov.b @r2, r0
     tst r0, r0
     bt .L_06040462
 .L_0604045E:
-    bsr FUN_06040280
+    bsr load_player_car
     mov #0x1, r4
 .L_06040462:
     mov.l .L_pool_06040528, r4

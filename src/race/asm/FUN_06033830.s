@@ -5,7 +5,7 @@ FUN_06033830:
     mov.l r13, @-r15
     sts.l pr, @-r15
     add #-0x14, r15
-    mov.l .L_pool_060339CC, r13
+    mov.l .L_TWO_PLAYER_060339CC, r13
     mov.b r4, @r15
     mov.b @r13, r3
     tst r3, r3

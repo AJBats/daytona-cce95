@@ -24,7 +24,7 @@ FUN_0603D0CA:
     bf/s .L_0603D0E8
     add #-0x1, r4
     mov.l .L_pool_0603D1C8, r12
-    mov.l .L_pool_0603D1CC, r13
+    mov.l .L_COURSE_0603D1CC, r13
     mov.b @r13, r3
     tst r3, r3
     bf/s .L_0603D164
@@ -126,22 +126,22 @@ FUN_0603D0CA:
     .4byte 0x06052A04
 .L_pool_0603D1AC:
     .4byte 0x060529AD
-.L_pool_0603D1B0:
-    .4byte 0x06054923
+.L_IS_REPLAY_0603D1B0:
+    .4byte IS_REPLAY
 .L_pool_0603D1B4:
     .4byte 0x06052A05
 .L_pool_0603D1B8:
     .4byte 0x002FC21C
-.L_pool_0603D1BC:
-    .4byte 0x0605224C
+.L_CARS_0603D1BC:
+    .4byte CARS
 .L_pool_0603D1C0:
     .4byte 0x06052A08
 .L_pool_0603D1C4:
     .4byte 0x060529A8
 .L_pool_0603D1C8:
     .4byte DAT_06050160
-.L_pool_0603D1CC:
-    .4byte 0x06054920
+.L_COURSE_0603D1CC:
+    .4byte COURSE
 .L_pool_0603D1D0:
     .4byte 0x060529E0
 .L_pool_0603D1D4:
@@ -190,7 +190,7 @@ FUN_0603D0CA:
     mov.w .L_wpool_0603D28E, r3
     add r14, r3
     mov.b @r3, r3
-    mov.l .L_pool_0603D29C, r1
+    mov.l .L_AI_CAR_COUNT_0603D29C, r1
     mov.b @r1, r2
     sub r3, r2
     mov.w .L_wpool_0603D290, r3
@@ -254,8 +254,8 @@ FUN_0603D0CA:
     .4byte 0x002FC233
 .L_pool_0603D298:
     .4byte 0x060529AE
-.L_pool_0603D29C:
-    .4byte 0x060529AC
+.L_AI_CAR_COUNT_0603D29C:
+    .4byte AI_CAR_COUNT
 .L_pool_0603D2A0:
     .4byte 0x060529E0
 .L_pool_0603D2A4:
@@ -324,7 +324,7 @@ FUN_0603D0CA:
     add #0x2, r0
     jsr @r3
     mov.l r15, @-r15
-    mov.l .L_pool_0603D42C, r0
+    mov.l .L_double_multiply_0603D42C, r0
     mov #0x0, r2
     mov.l r2, @-r15
     mov.l .L_pool_0603D428, r2
@@ -362,7 +362,7 @@ FUN_0603D0CA:
     add #-0x8, r15
     jsr @r3
     mov.l r15, @-r15
-    mov.l .L_pool_0603D42C, r1
+    mov.l .L_double_multiply_0603D42C, r1
     mov #0x0, r2
     mov.l r2, @-r15
     mov.l .L_pool_0603D428, r2
@@ -463,8 +463,8 @@ FUN_0603D0CA:
     .4byte FUN_0604CEF0
 .L_pool_0603D428:
     .4byte 0x40F00000
-.L_pool_0603D42C:
-    .4byte FUN_0604CFE8
+.L_double_multiply_0603D42C:
+    .4byte double_multiply
 .L_pool_0603D430:
     .4byte FUN_0604CE64
 .L_pool_0603D434:
@@ -531,7 +531,7 @@ FUN_0603D0CA:
     mov.w .L_wpool_0603D52C, r3
     add r3, r14
 .L_0603D4A4:
-    mov.l .L_pool_0603D544, r1
+    mov.l .L_AI_CAR_COUNT_0603D544, r1
     mov.b @r1, r2
     cmp/ge r2, r11
     bt .L_0603D4B0

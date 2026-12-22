@@ -25,7 +25,7 @@ FUN_0602AC38:
     mov.l .L_pool_0602ADC4, r0
     jsr @r0
     nop
-    mov.l .L_pool_0602ADC8, r0
+    mov.l .L_VIEW_MIRRORED_0602ADC8, r0
     mov.b @r0, r0
     tst r0, r0
     bt/s .L_0602AC7E
@@ -94,7 +94,7 @@ FUN_0602AC38:
     nop
     mov #0x2, r6
 .L_0602ACEC:
-    mov.l .L_pool_0602ADE4, r0
+    mov.l .L_draw_player_car_0602ADE4, r0
     jsr @r0
     nop
     mov #-0x20, r1
@@ -108,7 +108,7 @@ xref_0602ACF6:
     mov.b @r0, r0
     tst r0, r0
     bf .L_0602AD1A
-    mov.l .L_pool_0602ADEC, r5
+    mov.l .L_CARS_0602ADEC, r5
     mov #-0x20, r1
     mov.w @(2, r1), r0
     cmp/pl r0
@@ -117,7 +117,7 @@ xref_0602ACF6:
     add r0, r5
 .L_0602AD12:
     mov #0x2, r6
-    mov.l .L_pool_0602ADE4, r0
+    mov.l .L_draw_player_car_0602ADE4, r0
     jsr @r0
     nop
 .L_0602AD1A:
@@ -213,8 +213,8 @@ xref_0602ACF6:
     .4byte FUN_06044D74
 .L_pool_0602ADC4:
     .4byte FUN_06044D80
-.L_pool_0602ADC8:
-    .4byte 0x06054925
+.L_VIEW_MIRRORED_0602ADC8:
+    .4byte VIEW_MIRRORED
 .L_pool_0602ADCC:
     .4byte FUN_06044F30
 .L_pool_0602ADD0:
@@ -227,12 +227,12 @@ xref_0602ACF6:
     .4byte FUN_0604507E
 .L_pool_0602ADE0:
     .4byte FUN_06029CA0
-.L_pool_0602ADE4:
-    .4byte FUN_06040634
+.L_draw_player_car_0602ADE4:
+    .4byte draw_player_car
 .L_pool_0602ADE8:
     .4byte 0x060520BE
-.L_pool_0602ADEC:
-    .4byte 0x0605224C
+.L_CARS_0602ADEC:
+    .4byte CARS
 .L_pool_0602ADF0:
     .4byte 0x000001D8
 .L_pool_0602ADF4:

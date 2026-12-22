@@ -19,7 +19,7 @@ FUN_0602B014:
     shlr r1
     add r2, r1
     shll2 r1
-    mov.l .L_pool_0602B0D8, r0
+    mov.l .L_SECTOR_MAP_0602B0D8, r0
     mov.l @r0, r13
     mov.l @(4, r13), r6
     add r13, r6
@@ -106,8 +106,8 @@ FUN_0602B014:
     .balign 4
 .L_pool_0602B0D4:
     .4byte 0x04000000
-.L_pool_0602B0D8:
-    .4byte 0x06054934
+.L_SECTOR_MAP_0602B0D8:
+    .4byte SECTOR_MAP
 .L_pool_0602B0DC:
     .4byte DAT_0602A3A4
 .L_pool_0602B0E0:

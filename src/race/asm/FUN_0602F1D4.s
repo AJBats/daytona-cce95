@@ -1,7 +1,7 @@
 /* FUN_0602F1D4: CCE's 0602F1D4-0602F20B */
     .global FUN_0602F1D4
 FUN_0602F1D4:
-    mov.l .L_pool_0602F3A8, r2
+    mov.l .L_TWO_PLAYER_0602F3A8, r2
     add #0x10, r4
     mov #0x0, r5
     mov #0x5, r0
@@ -18,7 +18,7 @@ FUN_0602F1D4:
     bra .L_0602F208
     mov.w r0, @(6, r4)
 .L_0602F1F4:
-    mov.l .L_pool_0602F3AC, r3
+    mov.l .L_CURRENT_PLAYER_0602F3AC, r3
     mov #0x1A, r0
     mov.w r0, @(4, r4)
     mov.b @r3, r1

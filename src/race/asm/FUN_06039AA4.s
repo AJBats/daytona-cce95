@@ -7,7 +7,7 @@ FUN_06039AA4:
     mov.b @(r0, r14), r3
     tst r3, r3
     bt .L_06039AB8
-    mov.l .L_pool_06039BCC, r1
+    mov.l .L_TWO_CARS_06039BCC, r1
     mov.b @r1, r2
     tst r2, r2
     bf .L_06039B8C
@@ -27,7 +27,7 @@ FUN_06039AA4:
 .L_06039AD0:
     mov #0x12, r0
     mov.b @(r0, r14), r3
-    mov.l .L_pool_06039BD8, r0
+    mov.l .L_MIRRORED_06039BD8, r0
     mov.b @(r0, r3), r1
     tst r1, r1
     bt .L_06039B82

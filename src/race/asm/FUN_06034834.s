@@ -39,7 +39,7 @@ FUN_06034834:
     mov.b @r6, r0
     extu.b r0, r0
     muls.w r3, r0
-    mov.l .L_pool_060348E8, r1
+    mov.l .L_COURSE_060348E8, r1
     sts macl, r0
     exts.w r0, r0
     mov.b @(r0, r2), r0

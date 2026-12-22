@@ -5,9 +5,9 @@ FUN_0602C044:
     extu.b r4, r6
     mov.w .L_wpool_0602C112, r3
     muls.w r3, r6
-    mov.l .L_pool_0602C128, r2
+    mov.l .L_CARS_0602C128, r2
     sts macl, r6
-    mov.w .L_wpool_0602C114, r0
+    mov.w .L_CAR_LAP_PROGRESS_0602C114, r0
     exts.w r6, r6
     add r2, r6
     mov.w @(r0, r6), r5
@@ -17,7 +17,7 @@ FUN_0602C044:
     cmp/gt r1, r5
     bf .L_0602C070
     mov #0x0, r3
-    mov.w .L_wpool_0602C116, r0
+    mov.w .L_CAR_BLOCK_NUMBER_0602C116, r0
     mov.w @(r0, r6), r5
     extu.w r5, r5
     cmp/gt r5, r3

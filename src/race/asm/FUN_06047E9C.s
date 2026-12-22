@@ -8,9 +8,9 @@ FUN_06047E9C:
     tst r5, r5
     bt .L_06047EE6
     sts.l pr, @-r15
-    bsr FUN_06047E0C
+    bsr atan2
     mov.l r4, @-r15
-    bsr FUN_06047D3C
+    bsr cosine
     mov r0, r4
     mov #-0x1, r3
     shll8 r3

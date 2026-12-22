@@ -3,16 +3,16 @@
 FUN_0602E770:
     sts.l pr, @-r15
     mov #0x9, r1
-    mov.l .L_pool_0602E84C, r3
+    mov.l .L_CAMERA_CAR_0602E84C, r3
     sts.l macl, @-r15
     mov.l @r3, r5
 xref_0602E77A:
-    mov.w .L_wpool_0602E83E, r0
+    mov.w .L_CAR_TYPE_0602E83E, r0
     mov.w @(r0, r5), r2
     extu.w r2, r2
     cmp/ge r1, r2
     bt .L_0602E7E4
-    mov.w .L_wpool_0602E840, r0
+    mov.w .L_CAR_IMPACT_SIDES_0602E840, r0
     mov #0x0, r4
     mov.l @(r0, r5), r0
     mov #0x3, r7
@@ -29,7 +29,7 @@ xref_0602E77A:
     bra .L_0602E7C6
     nop
 .L_0602E7A4:
-    mov.l .L_pool_0602E850, r3
+    mov.l .L_VIEW_MIRRORED_0602E850, r3
     mov.b @r3, r2
     tst r2, r2
     bf .L_0602E7B0
@@ -39,7 +39,7 @@ xref_0602E77A:
     bra .L_0602E7C6
     mov r7, r4
 .L_0602E7B4:
-    mov.l .L_pool_0602E850, r3
+    mov.l .L_VIEW_MIRRORED_0602E850, r3
     mov.b @r3, r2
     tst r2, r2
     bf .L_0602E7C0

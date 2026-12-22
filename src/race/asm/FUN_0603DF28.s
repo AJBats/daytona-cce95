@@ -1,7 +1,7 @@
 /* FUN_0603DF28: CCE's 0603DF28-0603DF83 */
     .global FUN_0603DF28
 FUN_0603DF28:
-    mov.l .L_pool_0603E0F0, r2
+    mov.l .L_COURSE_0603E0F0, r2
     mov.b @r2, r2
     mov.l @(48, r10), r1
     tst r2, r2
@@ -43,7 +43,7 @@ FUN_0603DF28:
     mov.l @(0, r10), r1
     mov.l @(8, r10), r2
     mov.l .L_pool_0603E0F8, r0
-    mov.l .L_pool_0603E0FC, r5
+    mov.l .L_RACE_LAPS_0603E0FC, r5
     mov.l r1, @(4, r13)
     mov.b @r0, r1
     mov.l r2, @(8, r13)

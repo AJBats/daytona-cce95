@@ -11,23 +11,23 @@ FUN_06039110:
     tst r3, r3
     bf/s .L_060391BE
     mov #0x1, r13
-    mov #0x50, r0
+    mov #CAR_SURFACE_2, r0
     mov.l @(r0, r14), r3
-    mov #0x4C, r0
+    mov #CAR_SURFACE_1, r0
     mov.l @(r0, r14), r4
     or r3, r4
-    mov #0x54, r0
+    mov #CAR_SURFACE_3, r0
     mov.l @(r0, r14), r2
-    mov #0x58, r0
+    mov #CAR_SURFACE_4, r0
     mov.l @(r0, r14), r3
     or r2, r4
-    mov.l .L_pool_06039168, r2
+    mov.l .L_COURSE_06039168, r2
     or r3, r4
     mov.b @r2, r3
     tst r3, r3
     bf/s .L_0603916C
     mov #0x0, r12
-    mov.w .L_wpool_06039164, r0
+    mov.w .L_CAR_LAP_PROGRESS_06039164, r0
     mov.w @(r0, r14), r3
     mov.w .L_wpool_06039166, r1
     extu.w r3, r3
@@ -42,19 +42,19 @@ FUN_06039110:
     .2byte 0x01C3
 .L_wpool_0603915C:
     .2byte 0xDFFF
-.L_wpool_0603915E:
-    .2byte 0x01BC
+.L_CAR_SOUND_TIMER_0603915E:
+    .2byte CAR_SOUND_TIMER
 .L_wpool_06039160:
     .2byte 0x0258
 .L_wpool_06039162:
     .2byte 0x01AE
-.L_wpool_06039164:
-    .2byte 0x01A4
+.L_CAR_LAP_PROGRESS_06039164:
+    .2byte CAR_LAP_PROGRESS
 .L_wpool_06039166:
     .2byte 0x0080
     .balign 4
-.L_pool_06039168:
-    .4byte 0x06054920
+.L_COURSE_06039168:
+    .4byte COURSE
 .L_0603916C:
     tst r13, r4
     bf .L_060391B4
@@ -74,22 +74,22 @@ FUN_06039110:
     bsr FUN_06039202
     mov r14, r4
     mov #0x3, r3
-    mov.l r12, @(36, r14)
-    mov.l r12, @(52, r14)
+    mov.l r12, @(CAR_SPEED, r14)
+    mov.l r12, @(CAR_KMH, r14)
     mov.w .L_wpool_06039298, r4
-    mov.w .L_wpool_0603929A, r0
+    mov.w .L_CAR_RPM_0603929A, r0
     mov.l r4, @(r0, r14)
     add #0x4, r0
     mov.l r4, @(r0, r14)
-    mov #0x4C, r0
+    mov #CAR_SURFACE_1, r0
     mov.l r13, @(r0, r14)
-    mov #0x50, r0
+    mov #CAR_SURFACE_2, r0
     mov.l r13, @(r0, r14)
-    mov #0x54, r0
+    mov #CAR_SURFACE_3, r0
     mov.l r13, @(r0, r14)
-    mov #0x58, r0
+    mov #CAR_SURFACE_4, r0
     mov.l r13, @(r0, r14)
-    mov #0x5C, r0
+    mov #CAR_MODE, r0
     bra .L_060391F8
     mov.l r3, @(r0, r14)
 .L_060391B4:
@@ -110,23 +110,23 @@ FUN_06039110:
     add #0x4, r0
     mov.l r1, @r14
     mov.l @(r0, r14), r3
-    mov.l @(8, r14), r2
+    mov.l @(CAR_Z, r14), r2
     add #0x6A, r0
     add r3, r2
-    mov.l r2, @(8, r14)
+    mov.l r2, @(CAR_Z, r14)
     mov.w @(r0, r14), r3
-    mov.w @(14, r14), r0
+    mov.w @(CAR_YAW, r14), r0
     add r3, r0
-    mov.w r0, @(14, r14)
-    mov.w @(14, r14), r0
-    mov.l r0, @(56, r14)
-    mov.w @(14, r14), r0
-    mov.l r0, @(60, r14)
+    mov.w r0, @(CAR_YAW, r14)
+    mov.w @(CAR_YAW, r14), r0
+    mov.l r0, @(CAR_TRAVEL, r14)
+    mov.w @(CAR_YAW, r14), r0
+    mov.l r0, @(CAR_HEADING, r14)
     mov.w .L_wpool_06039296, r0
     mov.w @(r0, r14), r3
     tst r3, r3
     bf .L_060391F8
-    mov #0x5C, r0
+    mov #CAR_MODE, r0
     mov.l r13, @(r0, r14)
 .L_060391F8:
     lds.l @r15+, pr

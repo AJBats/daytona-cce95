@@ -17,13 +17,13 @@ FUN_06044138:
     jsr @r14
     mov #0x0, r5
     mov #0x18, r6
-    mov.l .L_pool_060443BC, r4
+    mov.l .L_PAD_COPIES_060443BC, r4
     jsr @r14
     mov #0x0, r5
     mov #0x0, r3
-    mov.l .L_pool_060443C0, r2
+    mov.l .L_TWO_CARS_060443C0, r2
     mov #0x2, r12
-    mov.l .L_pool_060443DC, r5
+    mov.l .L_PLAYER_CONFIG_060443DC, r5
     mov r3, r4
     mov.l .L_pool_060443C4, r13
     mov.b r3, @r2
@@ -31,7 +31,7 @@ FUN_06044138:
     mov.l .L_pool_060443CC, r14
     mov.l .L_pool_060443D0, r9
     mov.l .L_pool_060443D4, r1
-    mov.l .L_pool_060443D8, r11
+    mov.l .L_VIEW_MIRRORED_060443D8, r11
 .L_06044176:
     mov r4, r6
     mov r4, r3
@@ -96,7 +96,7 @@ FUN_06044138:
     mov.l .L_pool_060443E8, r3
     mov.l r2, @r3
     mov.l .L_pool_060443EC, r13
-    mov.l .L_pool_060443F0, r2
+    mov.l .L_IS_REPLAY_060443F0, r2
     mov.b @r2, r0
     tst r0, r0
     bt .L_060441FE
@@ -185,7 +185,7 @@ FUN_06044138:
     mov.b @r3, r0
     tst r0, r0
     bf .L_060442B6
-    mov.l .L_pool_06044408, r1
+    mov.l .L_COURSE_06044408, r1
     mov.b @r1, r2
     extu.b r2, r2
     mov r2, r0
@@ -218,7 +218,7 @@ FUN_06044138:
     tst r3, r3
     bt .L_06044336
     mov.l @r4, r3
-    mov.l .L_pool_060443C0, r1
+    mov.l .L_TWO_CARS_060443C0, r1
     mov.b @(8, r3), r0
     mov.b r0, @(6, r5)
     mov.b @(9, r3), r0

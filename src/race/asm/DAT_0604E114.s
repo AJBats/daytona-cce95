@@ -16,14 +16,14 @@ DAT_0604E114:
     .balign 4
 .L_pool_0604E120:
     .4byte 0x000030A3
-.L_pool_0604E124:
-    .4byte FUN_0604818C
+.L_divide_fixed_0604E124:
+    .4byte divide_fixed
 .L_pool_0604E128:
     .4byte 0x000107AE
-.L_pool_0604E12C:
-    .4byte 0x06054934
-.L_pool_0604E130:
-    .4byte FUN_06047E0C
+.L_SECTOR_MAP_0604E12C:
+    .4byte SECTOR_MAP
+.L_atan2_0604E130:
+    .4byte atan2
 .L_pool_0604E134:
     .4byte 0x00010000
 .L_wpool_0604E138:

@@ -2,7 +2,7 @@
     .global FUN_06031BCE
 FUN_06031BCE:
     mov #0x0, r2
-    mov.l .L_pool_06031C58, r4
+    mov.l .L_CAMERA_06031C58, r4
     mov #0x30, r0
     mov.l @r4, r3
     mov.b r2, @(r0, r3)
