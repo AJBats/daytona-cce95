@@ -3,7 +3,11 @@ running game, and what that does (and what it leaves alone) must be what the nam
 
 usage: name_poke.py <poke.npz>        (tools/name_record.py's)
 
-The predictions were written from the code before the first recording. 'plain' is the same moment
+The predictions were written from the code before the first recording, on Dinosaur Canyon. 13 of the
+first 22 held and 8 failed: the notes of FRONT_GAIN, TOW_TIMER, GRIP_TIMER_3 and WHEELSPIN_TIMER were
+wrong and are corrected, REAR_GAIN had shown nothing, and three comparisons ran into a wall. Those
+are restated here, with 3 more; the first recording proves nothing about them, a later one does.
+'plain' is the same moment
 driven on with the same buttons and nothing changed; row 0 is the first tick after the change.
 """
 import struct
@@ -28,6 +32,9 @@ CHANGES = {
     'FLIP': lambda v: 30,
     'IMPACT_TICKS': lambda v: 12,
     'WHEELSPIN_TIMER': lambda v: 20,
+    'WHEELSPIN': lambda v: 0x3000,
+    'BOG_TIMER': lambda v: 10,
+    'FAST_START_TIMER': lambda v: 10,
     'GRIP_TIMER_1': lambda v: 10,
     'GRIP_TIMER_2': lambda v: 10,
     'GRIP_TIMER_3': lambda v: 10,
@@ -93,21 +100,31 @@ mass('FRONT', 'REAR')
 mass('REAR', 'FRONT')
 
 
-@test('FRONT_GAIN', 'the front slip grows, by up to 1.25 times, and nothing of the rear end changes in that tick')
+def front_turn(car, before):
+    """How far the front end's grip turns the car: CAR_FRONT_SLIP keeps 3/17 of its last value, so
+    that is taken out first."""
+    slip = (first(car.FRONT_SLIP) - 3 / 17 * first(before.FRONT_SLIP)) / (14 / 17)
+    return slip + first(car.WHEEL_STEER) - first(car.REAR_SLIP)
+
+
+@test('FRONT_GAIN', 'the front end turns the car 1.25 times as far (its angle comes in whole steps of 1/256 radian), and nothing of the '
+      'rear end changes in that tick')
 def _(p, c, b):
-    if abs(first(p.FRONT_SLIP)) < 40:
-        return None, 'no slip'
-    k = first(c.FRONT_SLIP) / first(p.FRONT_SLIP)
+    if abs(front_turn(p, b)) < 250:
+        return None, 'hardly turning'
+    k, w = (abs(front_turn(x, b)) * 2 * np.pi / 65536 * 256 for x in (p, c))     # in steps
     rear = apart(p, c, ['REAR_SLIP', 'REAR_GRIP', 'REAR_LIMIT', 'SLIDE_RATE'])
-    return 1.05 < k < 1.27 and not rear, f'{k:.3f} times; of the rear changed: {rear}'
+    return abs(w - 1.25 * k) < 1.2 and not rear, f'{k:.1f} to {w:.1f} steps; of the rear changed: {rear}'
 
 
-@test('REAR_GAIN', 'the rear slip changes and the front slip doesn\'t in that tick')
+@test('REAR_GAIN', 'in a slide the car is turned back faster: CAR_SLIDE_RATE changes against the slide, and nothing of the '
+      'front end but what follows from the rear slip')
 def _(p, c, b):
-    if abs(first(p.REAR_LATERAL)) < 0x8000:
-        return None, 'no lateral force'
-    return first(p.REAR_SLIP) != first(c.REAR_SLIP) and not apart(p, c, ['FRONT_SLIP']), \
-        f'rear {first(p.REAR_SLIP)} to {first(c.REAR_SLIP)}, front {first(p.FRONT_SLIP)} to {first(c.FRONT_SLIP)}'
+    if abs(first(b.REAR_SLIP)) < 0x1000:
+        return None, f'no slide; changed: {apart(p, c, ["SLIDE_RATE", "REAR_SLIP"], slice(0, 12))}'
+    d = (first(c.SLIDE_RATE) - first(p.SLIDE_RATE)) * np.sign(first(b.REAR_SLIP))
+    return d < 0 and not apart(p, c, ['FRONT_GRIP', 'FRONT_LIMIT', 'WHEEL_STEER']), \
+        f'slide rate {first(p.SLIDE_RATE)} to {first(c.SLIDE_RATE)} at slip {first(b.REAR_SLIP)}'
 
 
 @test('MOVE_SCALE', 'the car covers 1.5 times the distance at the same CAR_SPEED')
@@ -116,39 +133,64 @@ def _(p, c, b):
     return abs(k - 1.5) < .01 and not apart(p, c, ['SPEED']), f'{k:.4f} times'
 
 
-@test('TOW_TIMER', 'the drag is 0.90 of what it was, for 20 ticks, and the car gets faster')
+@test('TOW_TIMER', 'the drag is 0.45 of what it was, for 20 ticks, and the car gets faster')
 def _(p, c, b):
     k = c.DRAG / p.DRAG
     on = c.TOW_TIMER[:18] > 0
-    return .89 < k[0] < .91 and on.all() and c.SPEED[18] > p.SPEED[18], f'{k[0]:.4f} times; speed {p.SPEED[18]} to {c.SPEED[18]}'
+    return .44 < k[0] < .46 and on.all() and c.SPEED[18] > p.SPEED[18], f'{k[0]:.4f} times; speed {p.SPEED[18]} to {c.SPEED[18]}'
+
+
+def until_touch(p, c):
+    """The tick before either drive touches something (its impact or scrape ticks go up), 0 at least."""
+    ups = [np.flatnonzero(np.diff(v) > 0) for car in (p, c) for v in (car.SCRAPE_TICKS, car.IMPACT_TICKS)]
+    return min([int(u[0]) for u in ups if len(u)] + [len(p.KMH)])
+
+
+def slower(p, c, at):
+    """The changed car is slower at the tick, or at the last one before anything is touched."""
+    at = min(at, until_touch(p, c) - 1)
+    return at > 1 and c.SPEED[at] < p.SPEED[at], f'speed at tick {at} {p.SPEED[at]} to {c.SPEED[at]}'
 
 
 def runs_down(name, start, gone):
     @test(name, f'goes down by one a tick from {start}; {gone[1]}')
     def _(p, c, b):
         v = getattr(c, name)
-        ok = list(v[:start - 2]) in ([start - i for i in range(start - 2)], [start - 1 - i for i in range(start - 2)])
+        # a new impact starts CAR_IMPACT_TICKS again, and new spin CAR_WHEELSPIN_TIMER once it is down to 4
+        n = {'IMPACT_TICKS': min(start - 2, until_touch(p, c)), 'WHEELSPIN_TIMER': start - 5}.get(name, start - 2)
+        ok = n > 2 and list(v[:n]) in ([start - i for i in range(n)], [start - 1 - i for i in range(n)])
         good, how = gone[0](p, c)
-        return bool(ok and good), f'{list(map(int, v[:4]))}...; {how}'
+        return None if good is None else bool(ok and good), f'{list(map(int, v[:4]))}...; {how}'
 
 
-runs_down('SPIN_OUT', 30, (lambda p, c: (c.SPEED[20] < p.SPEED[20], f'speed {p.SPEED[20]} to {c.SPEED[20]}'), 'the car loses speed'))
+runs_down('SPIN_OUT', 30, (lambda p, c: slower(p, c, 20), 'the car loses speed'))
 runs_down('FLIP', 30, (lambda p, c: (abs(c.WHEEL_ANGLE[25]) <= abs(p.WHEEL_ANGLE[25]), f'wheels {p.WHEEL_ANGLE[25]} to {c.WHEEL_ANGLE[25]}'),
                        'the front wheels don\'t steer'))
-runs_down('IMPACT_TICKS', 12, (lambda p, c: (c.SPEED[8] < p.SPEED[8], f'speed {p.SPEED[8]} to {c.SPEED[8]}'), 'the car loses speed'))
-runs_down('GRIP_TIMER_1', 10, (lambda p, c: ((c.DRIVE_FORCE[:8] <= p.DRIVE_FORCE[:8]).all() and first(c.DRIVE_FORCE) >= 0,
-                                             f'drive {first(p.DRIVE_FORCE)} to {first(c.DRIVE_FORCE)}'), 'the drive is no higher'))
+runs_down('IMPACT_TICKS', 12, (lambda p, c: slower(p, c, 8), 'the car loses speed'))
+runs_down('GRIP_TIMER_1', 10, (lambda p, c: ((c.DRIVE_FORCE[:8] <= p.DRIVE_FORCE[:8].max() * 1.02).all() and first(c.DRIVE_FORCE) < first(p.DRIVE_FORCE),
+                                             f'drive {first(p.DRIVE_FORCE)} to {first(c.DRIVE_FORCE)}'), 'the drive is cut'))
 runs_down('GRIP_TIMER_2', 10, (lambda p, c: ((c.SNAP_TICKS[:8] == 0).all(), f'snap {c.SNAP_TICKS[:8].max()}'), 'no snap runs'))
-runs_down('GRIP_TIMER_3', 10, (lambda p, c: (abs(first(c.REAR_LIMIT) / first(p.REAR_LIMIT) - 1.067) < .01,
-                                             f'{first(c.REAR_LIMIT) / first(p.REAR_LIMIT):.4f} times'), 'the rear limit is 1.067 times'))
+runs_down('GRIP_TIMER_3', 10, (lambda p, c: ((first(c.REAR_LIMIT) ^ first(p.REAR_LIMIT)) & 0xFFFF == 0 and
+                                             (first(c.REAR_LIMIT) >> 16) % 65536 == (int(first(p.REAR_LIMIT) * 0x110CB) >> 16) % 65536,
+                                             f'{first(p.REAR_LIMIT):08X} to {first(c.REAR_LIMIT) % 2 ** 32:08X}'),
+                               'the rear limit is garbled: its high half is the low half of 1.067 times it'))
 runs_down('GRIP_TIMER_4', 10, (lambda p, c: ((c.REAR_LIMIT[:8] >= p.REAR_LIMIT[:8]).all() and len(set(c.REAR_LIMIT[:8])) == 1,
                                              f'{first(p.REAR_LIMIT)} to {first(c.REAR_LIMIT)}'), 'the rear limit stands at its most'))
 
 
-@test('WHEELSPIN_TIMER', 'the engine revs on without the car: extra rpm, less rear grip')
+runs_down('BOG_TIMER', 10, (lambda p, c: (abs(first(c.REAR_LIMIT) / first(p.REAR_LIMIT) - .5) < .01 and first(c.SLOPE_FORCE) == 0,
+                                          f'{first(c.REAR_LIMIT) / first(p.REAR_LIMIT):.4f} times'), 'the rear limit is halved'))
+runs_down('FAST_START_TIMER', 10, (lambda p, c: (None if first(c.DRIVE_FORCE) <= 0 else first(c.SLOPE_FORCE) == -first(c.DRIVE_FORCE) and c.SPEED[8] > p.SPEED[8],
+                                                 f'drive {first(c.DRIVE_FORCE)}, slope {first(c.SLOPE_FORCE)}, speed {p.SPEED[8]} to {c.SPEED[8]}'),
+                                   'the drive pushes twice, and the car gets faster'))
+runs_down('WHEELSPIN_TIMER', 20, (lambda p, c: (not apart(p, c, ['WHEELSPIN', 'WHEELSPIN_RPM', 'REAR_GRIP']), 'spin the same'),
+                                  'by itself it makes no spin'))
+
+
+@test('WHEELSPIN', 'it comes off the rear grip')
 def _(p, c, b):
-    return (c.WHEELSPIN_RPM[:8] > 0).any() and (c.REAR_GRIP[:8] < p.REAR_GRIP[:8]).any(), \
-        f'extra rpm {c.WHEELSPIN_RPM[:8].max()}, rear grip {p.REAR_GRIP[:8].min()} to {c.REAR_GRIP[:8].min()}'
+    lost = first(p.REAR_GRIP) - first(c.REAR_GRIP)
+    return lost > 0, f'rear grip {first(p.REAR_GRIP)} to {first(c.REAR_GRIP)}'
 
 
 @test('ACCEL_KIND', 'only CAR_ACCEL and what comes of it changes: the forces are the same in that tick')
@@ -201,6 +243,8 @@ def main():
     for change, says, f in TESTS:
         lines, results = [], []
         for m in moments:
+            if f'{m}/{change}' not in data:
+                continue
             r = [N.Car(data[f'{m}/{x}'], CAR) for x in ('plain', change, 'before')]
             ok, how = f(*r)
             results.append(ok)
@@ -210,6 +254,8 @@ def main():
         failed += verdict == 'FAILS'
         print(f'{verdict:6} {change}: {says}', *lines, sep='\n')
     for m in moments:
+        if f'{m}/UNKNOWN_1BE' not in data:
+            continue
         p, c = data[f'{m}/plain'], data[f'{m}/UNKNOWN_1BE']
         at = CAR - N.AT
         print(f'+1BE changed at {m}: car bytes that differ in 40 ticks:',

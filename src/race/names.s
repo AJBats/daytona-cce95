@@ -90,7 +90,7 @@
     .set CAR_STEER, 0x7C  /* l: -127..127 */
     .set CAR_THROTTLE, 0x80  /* l: 0..255 */
     .set CAR_GAS_PRESSED, 0x84  /* l */
-    .set CAR_THROTTLE_RAW, 0x88  /* l: 56 at rest, 184 full */
+    .set CAR_THROTTLE_RAW, 0x88  /* l: 56 at rest; full from 184 on, up to 188 */
     .set CAR_THROTTLE_SCALED, 0x8C  /* l */
     .set CAR_BRAKE, 0x90  /* l: 0..255; the gearbox puts it at 255 when the engine is at its rpm limit */
     .set CAR_BRAKE_PRESSED, 0x94  /* l */
@@ -132,31 +132,31 @@
     .set CAR_CAMERA_YAW, 0x134  /* l */
     .set CAR_SPIN_MARGIN, 0x144  /* l: the gear's threshold over drive / grip; below 1 the wheels spin */
     .set CAR_SNAP_LIMIT, 0x148  /* l: per car: the high-speed grip loss's threshold */
-    .set CAR_FRONT_MASS, 0x14C  /* l: guess. per car: turn_car asks for lateral force = this x speed x change of direction */
-    .set CAR_REAR_MASS, 0x150  /* l: guess */
+    .set CAR_FRONT_MASS, 0x14C  /* l: per car: turn_car asks for lateral force = this x speed x change of direction */
+    .set CAR_REAR_MASS, 0x150  /* l */
     .set CAR_COURSE_BLOCK, 0x154  /* l: pointer to the course record the car is on */
     .set CAR_MOVE_SCALE, 0x158  /* l: 1.0, more for the car behind in two-player */
     .set CAR_KEYS, 0x15C  /* l: pointer to the player's key config */
     .set CAR_CORNERS, 0x160  /* l: pointer to 8 pointers: each corner's contact record, then its other one (docs/two_player.md calls this the key config; the code uses 0x15C for that) */
     .set CAR_TYPE, 0x168  /* w: 0 Hornet; the tables have 14 */
     .set CAR_CONTROLLER, 0x16A  /* w: 0 pad, 1 wheel, 2 analog pad */
-    .set CAR_FRONT_GAIN, 0x16C  /* w: per car: the front slip is the angle of grip x limit x this over speed squared */
-    .set CAR_REAR_GAIN, 0x16E  /* w */
+    .set CAR_FRONT_GAIN, 0x16C  /* w: per car: the angle of front grip x limit x this over speed squared is how far the front end turns the car: CAR_WHEEL_STEER + CAR_FRONT_SLIP - CAR_REAR_SLIP */
+    .set CAR_REAR_GAIN, 0x16E  /* w: guess: the same for the rear end, which turns the slide back, by 2/3 of CAR_REAR_SLIP a tick at most */
     .set CAR_IMPACT_TICKS, 0x170  /* w: ticks of wall impact left */
     .set CAR_IMPACT_TICKS_WAS, 0x172  /* w: the last tick's */
     .set CAR_MANUAL, 0x174  /* w: 0 automatic */
-    .set CAR_WHEELSPIN_TIMER, 0x176  /* w */
+    .set CAR_WHEELSPIN_TIMER, 0x176  /* w: since the wheels last began to spin, 15 down; CAR_WHEELSPIN is the spin itself. For the sound and the high-speed grip loss */
     .set CAR_BRAKE_LOCK_TIMER, 0x178  /* w: started when braking takes most of the rear grip */
     .set CAR_GEAR, 0x17A  /* w: 0 to 3 */
     .set CAR_GEAR_WANTED, 0x17C  /* w */
     .set CAR_SLIP_CAP_TICKS, 0x17E  /* w: started when slide_step holds CAR_REAR_SLIP at its limit; counts down */
-    .set CAR_TOW_TIMER, 0x180  /* w: slipstream */
+    .set CAR_TOW_TIMER, 0x180  /* w: slipstream: 0.45 of the air drag while it runs */
     .set CAR_GRIP_TIMER_1, 0x182  /* w: grip_events: caps the drive */
     .set CAR_GRIP_TIMER_2, 0x184  /* w: grip_events: ends the snap */
-    .set CAR_GRIP_TIMER_3, 0x186  /* w: grip_events: scales the rear limit by 1.067 */
+    .set CAR_GRIP_TIMER_3, 0x186  /* w: grip_events: meant to scale the rear limit by 1.067, but stores half a long and garbles it; nothing starts it. The same in DUSA */
     .set CAR_GRIP_TIMER_4, 0x188  /* w: grip_events: holds the rear limit at its most */
-    .set CAR_BOG_TIMER, 0x18A  /* w: a start with too much gas */
-    .set CAR_FAST_START_TIMER, 0x18C  /* w */
+    .set CAR_BOG_TIMER, 0x18A  /* w: a start with too much gas: halves the rear limit */
+    .set CAR_FAST_START_TIMER, 0x18C  /* w: a start with the brake and middling gas: CAR_DRIVE_FORCE pushes twice */
     .set CAR_SNAP_TICKS, 0x18E  /* w: high-speed grip loss, counting down */
     .set CAR_SCRAPE_TICKS, 0x190  /* w: touching a wall or a car */
     .set CAR_BLOCK_NUMBER, 0x192  /* w: from CAR_COURSE_BLOCK */

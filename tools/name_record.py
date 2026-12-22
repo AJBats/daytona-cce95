@@ -5,14 +5,16 @@ usage: name_record.py <disc cue> <out dir> <run> [...]
   desert  Desert City, Arcade, automatic, the bot driving
   dino    Dinosaur Canyon, Time Attack, manual gears, the bot driving
   crash   National Park Speedway, Arcade: full gas and long random steering, so walls, grass and cars
-  start_gas, start_late, start_brake
+  start_gas, start_late, start_brake, start_fast
           Dinosaur Canyon's standing start: gas from the countdown's start; gas for its last 3 ticks;
-          brake and gas from its last 10, the brake let go on GO
+          brake and gas from its last 10, the brake let go on GO; the brake and
+          middling gas at GO, for the fast start
   poke    Dinosaur Canyon: from saved moments, one field changed and 40 ticks driven with the
           same buttons as without the change
+  poke_park  the same in National Park Speedway: straight, turning, and in a slide
 
 Each run's <out dir>/<run>.npz has a row a race tick: vars (06051600, 0x13C0 bytes), tick, buttons.
-poke.npz has <moment>/plain and <moment>/<change>, 40 rows each, and <moment>/before, the row they
+poke's file has <moment>/plain and <moment>/<change>, 40 rows each, and <moment>/before, the row they
 start from. Needs a built disc, and build/bot/lines (tools/race_ml.py's).
 """
 import os
@@ -28,6 +30,7 @@ cue, out, runs = os.path.abspath(sys.argv[1]), os.path.abspath(sys.argv[2]), sys
 os.makedirs(out, exist_ok=True)
 os.environ['BOT_HOME'] = os.path.join(out, f'home_{os.getpid()}')      # a fresh one: no saves
 sys.path.insert(0, HERE)
+import name_test  # noqa: E402
 import race_ml  # noqa: E402
 from fastmed import Link  # noqa: E402
 from name_poke import CHANGES, changed  # noqa: E402
@@ -105,9 +108,32 @@ def start(k, name):
     run = Run(k)
     while len(run.vars) < 400:
         left = k.u16(COUNTDOWN)
-        gas = {'start_gas': True, 'start_late': left <= 3, 'start_brake': left <= 10}[name]
-        run.step((GAS if gas else 0) | (BRAKE if name == 'start_brake' and 0 < left <= 10 else 0))
+        gas, brake = {'start_gas': (999, 0), 'start_late': (3, 0), 'start_brake': (10, 10), 'start_fast': (35, 22)}[name]
+        run.step((GAS if left <= gas else 0) | (BRAKE if 0 < left <= brake else 0))
     run.save(name)
+
+
+def change_all(k, run, data, moment, held):
+    """Every change at this moment, then back to it."""
+    before = run.vars[-1]
+    k.save(0)
+    data[f'{moment}/before'] = rows([before])
+    for change in ('plain', *CHANGES):
+        k.load(0)
+        if change != 'plain':
+            for at, new in changed(before, change):
+                k.write(at, new)
+                assert k.read(at, len(new)) == new, change
+        one = Run(k)
+        for _ in range(40):
+            one.step(held)
+        data[f'{moment}/{change}'] = rows(one.vars)
+    k.load(0)
+
+
+def save_changes(name, data):
+    np.savez_compressed(os.path.join(out, name + '.npz'), **data)
+    print(f'{name}: {len(CHANGES)} changes at {[m[:-7] for m in data if m.endswith("/before")]}', flush=True)
 
 
 def poke(k, name):
@@ -117,29 +143,38 @@ def poke(k, name):
         bot.drive(run, ticks)
         for _ in range(8 if held else 0):
             run.step(held)
-        before = run.vars[-1]
-        k.save(0)
-        data[f'{moment}/before'] = rows([before])
-        after = GAS if held is None else held
-        for change in ('plain', *CHANGES):
-            k.load(0)
-            if change != 'plain':
-                for at, new in changed(before, change):
-                    k.write(at, new)
-                    assert k.read(at, len(new)) == new, change
-            one = Run(k)
-            for _ in range(40):
-                one.step(after)
-            data[f'{moment}/{change}'] = rows(one.vars)
-        k.load(0)
-    np.savez_compressed(os.path.join(out, name + '.npz'), **data)
-    print(f'{name}: {len(CHANGES)} changes at {len(data) // (len(CHANGES) + 2)} moments', flush=True)
+        change_all(k, run, data, moment, GAS if held is None else held)
+    save_changes(name, data)
+
+
+def poke_park(k, name):
+    """As crash drives, at the first tick that is each of these."""
+    race_ml.to_race(k, PARK, 'at', 'arcade', True)
+    run, r, data = Run(k), random.Random(1), {}
+
+    def car(field):
+        return int(getattr(name_test.Car(rows(run.vars[-1:]), CAR), field)[0])
+    moments = {
+        'slide': lambda: abs(car('REAR_SLIP')) > 0x1000 and not car('SCRAPE_TICKS') and not car('IMPACT_TICKS'),
+        'straight': lambda: abs(car('WHEEL_STEER')) < 100 and car('KMH') > 100 and not car('SCRAPE_TICKS'),
+        'turn': lambda: abs(car('WHEEL_STEER')) > 2000 and car('KMH') > 90 and abs(car('REAR_SLIP')) < 0x600
+        and not car('SCRAPE_TICKS'),
+    }
+    while moments and len(run.vars) < 2500:
+        steer = r.choice((0, LEFT, RIGHT))
+        for _ in range(r.randrange(10, 70)):
+            run.step(GAS | steer)
+            for moment in [m for m, now in moments.items() if now()]:
+                del moments[moment]
+                change_all(k, run, data, moment, GAS | steer)
+    save_changes(name, data)
 
 
 RUNS = {
     'desert': lambda k, n: bot_race(k, n, DESERT, 'at', 'arcade', 2500),
     'dino': lambda k, n: bot_race(k, n, DINO, 'mt', 'ta', 2500),
-    'crash': crash, 'start_gas': start, 'start_late': start, 'start_brake': start, 'poke': poke,
+    'crash': crash, 'start_gas': start, 'start_late': start, 'start_brake': start, 'start_fast': start,
+    'poke': poke, 'poke_park': poke_park,
 }
 if __name__ == '__main__':
     for name in runs:

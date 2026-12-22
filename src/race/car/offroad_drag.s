@@ -8,8 +8,9 @@
  * 0602F5B6) while its tow timer runs; the timer starts when a car is
  * within 30 units ahead inside a window either side of straight ahead
  * (CCE 0604DE2C, DUSA 0602F4B4; the distance and the timer, 20 -> 30
- * ticks, are already converted). CCE retuned both: the drag x0.60 for
- * DUSA's x0.90 (a factor on the force, not per tick), and the window
+ * ticks, are already converted). CCE retuned both: the air drag x0.30
+ * for DUSA's x0.45 (0x4CCC and 0x7333 / 65536, measured in the running
+ * game; earlier notes read them as x0.60 and x0.90), and the window
  * +-5 degrees (0x38E) for DUSA's +-10 (0x71C), so CCE's tow pulled harder
  * and was half as easy to catch. Both are DUSA's now (driving_model.md
  * rows 10 and 30).
@@ -88,7 +89,7 @@ surfaces_d_c4:
     .2byte CAR_TOW_TIMER
 .L_wpool_0604DCA6:
     /* == Ultimate: slipstream == */
-    .2byte 0x7333  /* drag in the tow, 0.90 in 1.15; was 0x4CCC */
+    .2byte 0x7333  /* drag in the tow, 0.45 in 16.16; was 0x4CCC, 0.30 */
 .L_CAR_DRAG_0604DCA8:
     .2byte CAR_DRAG
 .L_wpool_0604DCAA:

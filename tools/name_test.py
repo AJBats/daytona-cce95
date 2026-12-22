@@ -274,12 +274,12 @@ def _(c, r):
     return (s[0] if s[0] is None else s[0] and lo >= 0 and hi <= 255), f'{s[1]}, {lo} to {hi}'
 
 
-@test('CAR_THROTTLE_RAW', '56 to 184')
+@test('CAR_THROTTLE_RAW', '56 to 188')
 def _(c, r):
     if np.ptp(c.THROTTLE_RAW) == 0:
         return None, 'never moved'
     lo, hi = c.THROTTLE_RAW.min(), c.THROTTLE_RAW.max()
-    return bool(lo >= 56 and hi <= 184), f'{lo} to {hi}'
+    return bool(lo >= 56 and hi <= 188), f'{lo} to {hi}'
 
 
 @test('CAR_FRONT_BRAKE CAR_REAR_BRAKE CAR_BRAKE', 'both only when braking, the front half as much again')
@@ -511,10 +511,10 @@ def _(c, r):
     return like(way[on], turn(c.HEADING_STEP)[on], .98)
 
 
-@test('CAR_THROTTLE CAR_THROTTLE_SCALED CAR_THROTTLE_RAW', 'the pedal in use is the scaled one, and that goes with the raw one')
+@test('CAR_THROTTLE CAR_THROTTLE_SCALED CAR_THROTTLE_RAW', 'the pedal in use is the scaled one, and that goes with the raw one, which is full from 184')
 def _(c, r):
     on = free(c) & (c.SPIN_OUT == 0)
-    x = like(c.THROTTLE_SCALED[on], c.THROTTLE_RAW[on], .97)
+    x = like(c.THROTTLE_SCALED[on], c.THROTTLE_RAW[on].clip(0, 184), .97)
     return (None if x[0] is None else x[0] and (c.THROTTLE == c.THROTTLE_SCALED)[on].mean() > .95), x[1]
 
 
