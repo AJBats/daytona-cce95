@@ -1,8 +1,9 @@
 /* wheel_grip_loss: ours, not in CCE
- * The high-speed grip loss, the wheel's kind and the way to the pad's. */
+ * The high-speed grip loss of a car with the wheel's steering: a part of slide_step, which comes here
+ * for it and goes on from there. */
 
     .balign 4
-    /* From the core step's start (r0 = r14 = car, r7 = the grip-loss timer */
+    /* From slide_step's start (r0 = r14 = car, r7 = the grip-loss timer */
     /* +0x176, r10 = slip rate +0x44, r11 = 0x18E, the countdown's field). */
     /* DUSA's analog grip loss (0602D08A), 20 Hz: if the timer is out, km/h >= */
     /* 260, |slip angle| <= 0x300 and |slip rate| > 0x2E0: n = clamp(excess, 4, */
@@ -13,19 +14,8 @@
     /* divisor x 3/2 (6 to 22, 22.5). Neither DUSA core floors n at 0, so a */
     /* countdown that ends below 0 gives a last tick over 1 (16/15 or 17/15, */
     /* 23.5/22.5 or 24.5/22.5 here). The flag in +0x30 is CCE's, as in the pad's. */
-wheel_hs_select:
-    bsr steering_choice_steer_model  /* steer_model (patches/steering_choice.s): T for the wheel's */
-    nop
-    bt/s wheel_hs_wheel
-    mov r14, r0  /* the car again */
-    cmp/pl r7
-    bf wheel_hs_pad_onset
-    bra .L_06035FD0  /* the pad's countdown */
-    nop
-wheel_hs_pad_onset:
-    bra DAT_06035F5A  /* the pad's onset */
-    nop
-wheel_hs_wheel:
+    .global wheel_grip_loss
+wheel_grip_loss:
     cmp/pl r7
     bt wheel_hs_count
     mov.l @(CAR_KMH, r0), r7  /* km/h */
@@ -83,7 +73,7 @@ wheel_hs_one:
     mov.l r2, @(CAR_EVENTS, r0)
     mov.w r3, @(r0, r11)
     mov.l .L_pool_wheel_hs_divisor, r4
-    bra DAT_06035FF4  /* the pad's grip scaling, with this divisor */
+    bra slide_step_scale_grip  /* the pad's grip scaling, with this divisor */
     nop
 wheel_hs_none:
     bra .L_06036026

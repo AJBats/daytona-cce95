@@ -78,10 +78,16 @@ slide_step:
     mov.w .L_CAR_WHEELSPIN_TIMER_06035FAC, r2
     mov.w @(r0, r2), r7
     /* == Ultimate: wheel == */
-    /* High-speed grip loss: the wheel's in the cave, the pad's in place. */
-    bra wheel_hs_select
+    /* High-speed grip loss: the wheel's kind (wheel_grip_loss) or the pad's, below. */
+    bsr steering_choice_steer_model  /* T for the wheel's steering */
+    nop
+    bf/s slide_step_pad_loss
+    mov r14, r0  /* the car again */
+    bra wheel_grip_loss
+    nop
+slide_step_pad_loss:
     cmp/pl r7
-DAT_06035F5A:
+    bt .L_06035FD0  /* the pad's countdown */
     mov.w .L_wpool_06035FAE, r3
     mov.l .L_pool_06035FBC, r5
     neg r3, r4
@@ -182,7 +188,7 @@ DAT_06035F5A:
     mov.l r2, @(CAR_EVENTS, r0)
     mov.w r3, @(r0, r11)
     mov.l .L_pool_0603608C, r4
-DAT_06035FF4:
+slide_step_scale_grip:
     mov r4, r2
     mov #0x0, r5
     shll16 r3
