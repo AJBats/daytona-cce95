@@ -37,6 +37,9 @@ The proof rests on these, which it doesn't prove:
   routine?" and one compares a pointer to the table it came from, and those are right wherever the
   program is. An address that went through memory or another function first isn't tracked this far.
 - **The stack is reached through the stack pointer** where a cleanup removes a call or a saved register.
+- **Leftovers a switch makes.** A switch leaves a distance from its table in r0, another number once the code
+  moves. 13 functions that the main program or a pointer may call can return with it there. The before does so
+  too, so nothing should use it. Any other register that differs when such a function returns is a failure.
 - **Switch tables have the length `tools/cave_check.py` reads from the before.**
 - **Leftover stack bytes.** 14 places in 5 functions of CCE's read stack they never wrote, and find what an
   earlier call left there: old return addresses, which differ when code has moved. An interrupt can change
@@ -85,6 +88,7 @@ A label from `tools/race_syms.py` that is gone fails too.
   constant off by one, a delay slot forgotten) has to fail.
 - Random bits are flipped in the patches' code. Each has to be caught, or make no difference (a bit in a
   filler, say), and then the drives have to agree that it doesn't.
+- Six flipped bits in code the drives never reach have to be caught by the proof alone.
 
 ## The drives' memory
 

@@ -95,6 +95,8 @@ class Steps:
             p = race.prove(data, race.before_labels(), stop=1)
         finally:
             prove.run = prove_run
+        if not p.failures and self.p.a_seen - p.a_seen:
+            return f'{min(self.p.a_seen - p.a_seen):08X} is never compared'
         return f'{p.failures[0][0]}: {p.failures[0][1]}' if p.failures else None
 
     def onward(self, data, key, pair, steps=400):
@@ -125,15 +127,18 @@ class Steps:
         try:
             for key, pair in steps:
                 k = p.contexts[key]
-                before = k.states[pair], set(k.out), set(k.outp), k.nexts[pair], k.steps.get(pair)
+                before = k.states[pair], set(k.out), set(k.outp), k.nexts[pair], k.steps.get(pair), \
+                    set(k.returns)
                 self.record.clear()
                 try:
                     p.step(key, pair)
                     if k.out != before[1] or k.outp != before[2] or k.nexts[pair] != before[3] or \
+                            k.returns != before[5] or \
                             [sorted(b.lits) for b in self.record[1:2]] != self.was[key, pair]:
                         raise Elsewhere
                 finally:
                     k.out, k.outp, k.nexts[pair] = before[1:4]
+                    k.returns = before[5]
                     if before[4] is not None:
                         k.steps[pair] = before[4]
                     while p.work:

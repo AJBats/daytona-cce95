@@ -506,15 +506,21 @@ class Context:
         self.key, self.states, self.out, self.outp, self.callers = key, {}, set(), set(), set()
         self.reads = set()                  # the longs it reads above its own stack: its arguments there
         self.steps, self.nexts = {}, {}     # what each place does to its own stack, and where it goes on to
+        self.loose = False                  # may be called from where the walk doesn't see it
+        self.returns = set()                # (place in a, register that differs when it returns from there)
+        self.leaks = set()                  # places in a that put an address on the stack anywhere but in r15
+        self.slots = set()                  # (place in a, offset of a long on the stack that differs after it)
 
 
 class Proof:
-    def __init__(self, a, b, is_code, lookalikes=(), data_end=None, max_failures=200, track=False):
+    def __init__(self, a, b, is_code, lookalikes=(), data_end=None, max_failures=200, track=False,
+                 usual=None):
         """a, b: Images. is_code(address in a): whether a's bytes there are code (a pointer to them has to be
         walked, not compared). lookalikes: a's data words that look like pointers and aren't. data_end(p):
-        where the data a pointer to p can reach ends, in a."""
+        where the data a pointer to p can reach ends, in a. usual: what leftovers() says of a against itself."""
         self.a, self.b, self.is_code, self.lookalikes = a, b, is_code, set(lookalikes)
         self.data_end = data_end
+        self.usual = usual
         self.track = track                  # note what the program does with addresses as numbers (audit)
         self.contexts, self.work = {}, collections.deque()
         self.map, self.back = {}, {}        # data: a's address -> b's, and back
@@ -589,6 +595,8 @@ class Proof:
             k = self.contexts[key] = Context(key)
         if caller:
             k.callers.add(caller)
+        else:
+            k.loose = True
         self.reach(k, (p, q), differ, ptrs - {'pr'}, None, 0)
         return k
 
@@ -756,6 +764,9 @@ class Proof:
             self.note_reads(k, {depth + o for e in x.events if e[0] == 'ld'
                                 for o in [offset(e[2], ra['r15'])] if o is not None})
         self.follow_written(k, pair, x, ra['r15'], depth)
+        if any(offset(n, ra['r15']) is not None for n in
+               [x.regs[r] for r in REGS if r != 'r15'] + [e[3] for e in x.events if e[0] == 'st']):
+            k.leaks.add(pa)
         sp = offset(x.regs['r15'], ra['r15'])
         now_depth = None if sp is None or depth is None else depth + sp
         slots = (bad - fixed) | wrote
@@ -764,6 +775,7 @@ class Proof:
                 return self.fail(frm, 'something on the stack differs, and where the stack is isn\'t known')
             self.assumed['stack garbage'].add(pa)
             now |= {o + depth for o in slots if o >= sp}     # under r15 is dead: interrupts write there
+            k.slots |= {(pa, o) for o in now if type(o) is int}
         self.follow(k, pair, x, y, frozenset(now), frozenset(nowp), kn, now_depth)
 
     def follow_written(self, k, pair, x, r15, depth):
@@ -929,12 +941,13 @@ class Proof:
             k.nexts[pair].append((t[-1], u[-1]))
             self.reach(k, (t[-1], u[-1]), frozenset(after), frozenset(afterp), None, depth)
         elif t[0] in ('return', 'jump', 'rte'):
-            if t[0] == 'jump' and now - {'pr'}:
+            if t[0] == 'jump' and now:      # (with pr: it comes back to somewhere else)
                 self.fail(f'{pair[0]:08X}/{pair[1]:08X}', f'jumps to {show(t[1])} with '
-                          f'{", ".join(sorted(map(place, now - {"pr"})))} not the same')
+                          f'{", ".join(sorted(map(place, now)))} not the same')
             if any(type(o) is int and o >= 0 for o in now):
                 self.fail(f'{pair[0]:08X}/{pair[1]:08X}', 'its caller\'s stack differs when it returns')
             now = {o for o in now if type(o) is not int}
+            k.returns |= {(pair[0], r) for r in now}
             if not now <= k.out or not nowp <= k.outp:
                 k.out |= now
                 k.outp |= nowp
@@ -951,7 +964,27 @@ class Proof:
             key, pair = self.work.popleft()
             self.step(key, pair)
         self.check_written_literals()
+        self.check_leftovers()
         return not self.failures
+
+    def leftovers(self):
+        """What differs where the walk can't see who might look: (place in a, register) when a function returns
+        that may be called through a pointer or by the main program, and (place in a, stack offset) in a function
+        that hands out addresses on its stack."""
+        out = set()
+        for k in self.contexts.values():
+            if k.loose:
+                out |= k.returns
+            if k.leaks:
+                out |= k.slots
+        return out
+
+    def check_leftovers(self):
+        """a against itself has some: a switch leaves a distance from its table in a register, which is another
+        number once the code moves. Nothing else may differ there."""
+        if self.usual is not None:
+            for where, what in sorted(self.leftovers() - self.usual, key=str):
+                self.fail(f'{where:08X}', f'{place(what)} differs, and code the proof can\'t see from here may use it')
 
     def check_written_literals(self):
         """A literal the program (or the rest of the game) also reaches by address may be written: the two

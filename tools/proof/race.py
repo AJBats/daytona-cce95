@@ -124,12 +124,25 @@ def words(data):
     return struct.unpack(f'>{len(data) // 4}I', data[:len(data) // 4 * 4])
 
 
+_usual = None
+
+
+def usual():
+    """What prove.py's leftovers() are in the before against itself."""
+    global _usual
+    if _usual is None:
+        _usual = frozenset()
+        _usual = frozenset(prove(before()[0], before_labels()).leftovers())
+    return _usual
+
+
 def prove(new, labels, track=False, stop=200):
     """A proof of the before against new (a race.bin's bytes and its labels), run to its end."""
     old, _ = before()
     b = Before(old)
+    itself = new == old and labels == before_labels()
     p = Proof(Image(old, BASE, tables(old)), Image(new, BASE, tables(new)), b.is_code, LOOKALIKES, b.data_end,
-              track=track, max_failures=stop)
+              track=track, max_failures=stop, usual=None if itself else usual())
     for v in OUTSIDE_PINNED + OUTSIDE_WRITES:
         p.pointer(v, v, 'outside')
     for v, (_, label) in race_syms.NAMES.items():

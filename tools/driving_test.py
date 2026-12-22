@@ -48,6 +48,10 @@ TICKS = 100
 # In the patches, read by nothing: two fillers between constants, and a pointer left over
 UNUSED = ((0x06035720, 0x06035722), (0x0604DCAC, 0x0604DCB0), (0x0603E4F0, 0x0603E4F4))
 
+# Flipped bits that do change something, where the drives don't go: a return to somewhere else, a value handed over
+# on the stack, a register a function returns
+UNDRIVEN = ((0x06029B78, 5), (0x0603CAF4, 12), (0x06045C22, 12), (0x0603C6FE, 7), (0x0603CB22, 10), (0x0602F7DE, 5))
+
 
 class Name:
     """An address of a build as label+offset."""
@@ -180,10 +184,14 @@ def check_breaks(count, jobs):
     words = sorted({a & ~1 for s, e, _, _ in lines for a in range(s, e)} & p.a_seen)
     rng = random.Random(count)
     todo = [(rng.choice(words), rng.randrange(16)) for _ in range(count)]
-    same = []
+    same, through = [], []
     with multiprocessing.Pool(jobs, breaks.start) as pool:
         for part in pool.imap_unordered(breaks.flips, [todo[i:i + 10] for i in range(0, count, 10)]):
             same += [(a, b) for a, b, why in part if why is None]
+        for part in pool.imap_unordered(breaks.flips, [[x] for x in UNDRIVEN]):
+            through += [f'{a:08X} bit {b}' for a, b, why in part if why is None]
+    ok &= say(not through, f'break: {len(UNDRIVEN)} flipped bits the drives can\'t notice are caught' if not through
+              else f'break: UNNOTICED: {", ".join(through)}')
     # A bit that makes no difference (in a filler instruction, say) can't be caught by anyone: the drives, which
     # know nothing of the proof, have to find it harmless too.
     unlike = []
