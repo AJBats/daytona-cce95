@@ -13,7 +13,6 @@ render_setup_one_player:
     lds.l @r15+, pr
     .global FUN_06045378
 FUN_06045378:
-xref_06045378:
     sts.l pr, @-r15
     mov.l .L_pool_060453A4, r4
     mov.l .L_pool_060453A8, r14

@@ -100,7 +100,6 @@ put_hood_two_player:
     mov.l r4, @-r15
     sts macl, r6
     mov.l .L_put_tiles_added_0602E95C, r1
-xref_0602E88E:
     shll r6
     mov.w @(4, r15), r0
     add r6, r14

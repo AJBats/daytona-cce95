@@ -359,7 +359,6 @@ ai_cars_contact:
     shlr r1
     shll2 r1
     shlr8 r2
-xref_0603B4E2:
     shlr r2
     shll2 r2
     mov.l .L_pool_0603B520, r3

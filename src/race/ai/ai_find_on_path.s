@@ -133,7 +133,6 @@ ai_find_on_path:
      * through three points of a path. */
     .global path_curve_at
 path_curve_at:
-xref_0603F8AC:
     sts.l pr, @-r15
     mov.l .L_pool_0603F9E0, r0
     add r0, r15

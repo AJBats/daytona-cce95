@@ -13,7 +13,6 @@ ai_aim_in_lane:
      * (r5, r6). */
     .global ai_aim_in_lane_along
 ai_aim_in_lane_along:
-xref_0603EC94:
     sts.l pr, @-r15
     mov.l .L_pool_0603F074, r0
     add r0, r15

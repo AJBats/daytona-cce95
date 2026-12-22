@@ -63,7 +63,6 @@ camera_setup:
     bra .L_0602FC22
     nop
 .L_0602FC0A:
-xref_0602FC0A:
     mov r13, r5
     mov.l .L_PLAYER_CONFIG_0602FCB8, r0
     mov r13, r1

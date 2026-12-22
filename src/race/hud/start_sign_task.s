@@ -72,5 +72,4 @@ start_sign_task:
     add #0x4, r15
     lds.l @r15+, pr
     rts
-xref_0602EFE2:
     mov.l @r15+, r14

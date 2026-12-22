@@ -56,7 +56,6 @@ grid_pedals_grid_abrake:  /* the analog trigger */
     extu.b r2, r2
     shlr r2
     mov #56, r4
-xref_060375F0:
     cmp/pl r2
     bf/s grid_pedals_b_common
     movt r5

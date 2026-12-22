@@ -23,7 +23,6 @@ matrix_rotate_x_radians_r0:
      * in steps of 16. */
     .global matrix_rotate_x
 matrix_rotate_x:
-xref_06045006:
     mov r0, r5
 .L_06045008:
     mov.l .L_pool_06045070, r0

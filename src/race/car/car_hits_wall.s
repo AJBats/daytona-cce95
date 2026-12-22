@@ -240,7 +240,6 @@ car_hits_wall:
     mov r4, r3
     shll r4
     add r4, r3
-xref_060377CC:
     cmp/gt r3, r2
     bt .L_060377D2
     add r4, r5
@@ -571,7 +570,6 @@ xref_060377CC:
     .2byte CAR_CORNERS
 .L_060379F4:
     mov.l @(CAR_EVENTS, r14), r0
-xref_060379F6:
     mov.w .L_wpool_06037A12, r4
     or r4, r0
     mov.l r0, @(CAR_EVENTS, r14)

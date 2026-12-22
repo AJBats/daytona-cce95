@@ -38,7 +38,6 @@ fade_in:
     mov.w r0, @(2, r14)
 .L_0602FB2C:
     mov.w .L_wpool_0602FB7A, r1
-xref_0602FB2E:
     mov.w r1, @r4
     mov.w .L_wpool_0602FB7C, r0
     mov.w r0, @(2, r14)

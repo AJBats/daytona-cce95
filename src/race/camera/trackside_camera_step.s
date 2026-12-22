@@ -6,7 +6,6 @@ trackside_camera_step:
     mov.l r14, @-r15
     exts.b r4, r7
     mov.l .L_COURSE_0603B834, r3
-xref_0603B702:
     mov.l r13, @-r15
     mov.l r12, @-r15
     mov.l r11, @-r15

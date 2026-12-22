@@ -7,7 +7,6 @@ unused_matrix_view:
     /* unused_matrix_view_at (CCE's 060451BE): The same into the matrix at r4. */
     .global unused_matrix_view_at
 unused_matrix_view_at:
-xref_060451BE:
     sts.l pr, @-r15
     bsr matrix_identity
     nop

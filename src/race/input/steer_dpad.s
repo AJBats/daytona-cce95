@@ -165,7 +165,6 @@ steer_dpad:
     /* == Ultimate: steering == */
     .4byte 0x00000006  /* right divisor, QUICK */
 .L_06037194:
-xref_06037194:
     mov.l .L_pool_0603719C, r0
     bra .L_060371A2
     nop

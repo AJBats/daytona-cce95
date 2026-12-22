@@ -223,7 +223,6 @@ car_contact_slower:
     bt .L_0603AD04
     not r3, r3
     and r3, r0
-xref_0603ACF2:
     bra .L_0603AD06
     nop
 .L_wpool_0603ACF6:

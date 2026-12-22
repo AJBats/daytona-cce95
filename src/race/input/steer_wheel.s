@@ -123,17 +123,28 @@ DAT_0603726C:
     .2byte 0x9A9C
 .L_wpool_0603727E:
     .2byte 0x9EA0
-    bra xref_060377CC
-    bra xref_06037FD6
-    bra xref_060367E0
-    bra xref_06036FEA
-    bsr xref_060375F0
-    bsr xref_060379F6
-    bsr .L_wpool_06037DFC
-    bsr xref_06038202
-    bsr xref_06036608
-    bsr xref_06036A0E
-    bsr xref_06036E14
+.L_wpool_06037280:
+    .2byte 0xA2A4
+.L_wpool_06037282:
+    .2byte 0xA6A8
+.L_wpool_06037284:
+    .2byte 0xAAAC
+.L_wpool_06037286:
+    .2byte 0xAEB0
+.L_wpool_06037288:
+    .2byte 0xB1B2
+.L_wpool_0603728A:
+    .2byte 0xB3B4
+.L_wpool_0603728C:
+    .2byte 0xB5B6
+.L_wpool_0603728E:
+    .2byte 0xB7B8
+.L_wpool_06037290:
+    .2byte 0xB9BA
+.L_wpool_06037292:
+    .2byte 0xBBBC
+.L_wpool_06037294:
+    .2byte 0xBDBE
 .L_wpool_06037296:
     .2byte 0xBFC0
 .L_wpool_06037298:

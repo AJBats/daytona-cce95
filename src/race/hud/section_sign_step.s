@@ -9,7 +9,6 @@ section_sign_step:
     tst r0, r0
     bf .L_0602E4D0
     mov.l .L_pool_0602E4DC, r5
-xref_0602E402:
     mov.b @r5, r0
     tst r0, r0
     bt .L_0602E4D0
@@ -27,7 +26,6 @@ xref_0602E402:
     xor #0x1, r0
     mov.b r0, @r4
 .L_0602E422:
-xref_0602E422:
     mov.b @r5, r3
     add #-0x1, r3
     mov.b r3, @r5

@@ -23,7 +23,6 @@ clear_tiles:
     bf/s .L_0602D11A
     add #0x2, r11
 .L_0602D126:
-xref_0602D126:
     add r10, r4
     add #0x1, r12
 .L_0602D12A:

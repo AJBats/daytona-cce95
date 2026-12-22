@@ -43,7 +43,6 @@ move_car:
     add r3, r5
     mov.l r5, @(CAR_X, r0)
     dmuls.l r8, r9
-xref_060367E0:
     mov.w .L_CAR_MOVE_Z_060367FC, r10
     sts mach, r8
     sts macl, r9

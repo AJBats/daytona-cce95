@@ -19,7 +19,6 @@ draw_course_picture:
     mov.w @(4, r14), r0
     extu.w r3, r3
     mov r0, r6
-xref_0602F136:
     mov.w @(2, r14), r0
     extu.w r0, r0
     mov r0, r5

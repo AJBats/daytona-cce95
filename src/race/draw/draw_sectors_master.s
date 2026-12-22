@@ -5,7 +5,6 @@ draw_sectors_master:
     sts.l pr, @-r15
     mov.l r0, @-r15
     mov.l .L_pool_0602A0D8, r0
-xref_06029FEE:
     jsr @r0
     nop
     mov.l .L_pool_0602A0DC, r1

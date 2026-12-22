@@ -3,7 +3,6 @@
     .global color_offset_on
 color_offset_on:
     mov.l .L_pool_0602E768, r4
-xref_0602E73A:
     mov.l .L_pool_0602E76C, r3
     mov.b @r3, r0
     cmp/eq #0x3, r0

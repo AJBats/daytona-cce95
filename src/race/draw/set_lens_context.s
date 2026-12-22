@@ -13,7 +13,6 @@ set_near_plane_context:
     .global FUN_060456CC
 FUN_060456CC:
 .L_060456CC:
-xref_060456CC:
     mov #-0x1, r1
     shll8 r1
     mov.l @(0, gbr), r0

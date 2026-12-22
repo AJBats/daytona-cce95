@@ -14,7 +14,6 @@ ai_place_in_lane:
      * r6). */
     .global ai_place_in_lane_along
 ai_place_in_lane_along:
-xref_0603ED00:
     sts.l pr, @-r15
     mov.l .L_pool_0603F074, r0
     add r0, r15

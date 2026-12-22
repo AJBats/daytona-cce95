@@ -166,7 +166,6 @@ flip_step:
     mov.w .L_CAR_TYPE_0603A01A, r0
     mov.w @(r0, r14), r3
     extu.w r3, r3
-xref_0603A014:
     cmp/ge r11, r3
     bra .L_0603A048
     nop

@@ -5,7 +5,6 @@ draw_lap_list_number:
     sts.l pr, @-r15
     add #-0x4, r15
     mov.l .L_pool_0602E128, r2
-xref_0602E042:
     mov.b @r2, r1
     tst r1, r1
     bf .L_0602E08C

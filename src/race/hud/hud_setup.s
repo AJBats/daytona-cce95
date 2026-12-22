@@ -17,7 +17,6 @@ hud_setup:
     bsr put_tiles
     mov #0x4, r6
     mov.l .L_pool_0602D66C, r5
-xref_0602D4EE:
     mov #0x2, r7
     mov.l .L_pool_0602D670, r4
     bsr put_tiles

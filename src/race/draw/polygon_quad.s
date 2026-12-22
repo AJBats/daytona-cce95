@@ -30,7 +30,6 @@ polygon_quad:
     /* polygon_triangle (CCE's 06045BA0): polygon_quad for three corners. */
     .global polygon_triangle
 polygon_triangle:
-xref_06045BA0:
     bt .L_06045C00
     mov r0, r1
     mova .L_pool_06045BAC, r0

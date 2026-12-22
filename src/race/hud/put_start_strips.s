@@ -10,7 +10,6 @@ put_start_strips:
     mov.l .L_pool_0602EE34, r4
     mov.l .L_put_tiles_added_0602EE38, r2
     jsr @r2
-xref_0602ED6A:
     mov #0x5, r6
     mov.w .L_wpool_0602EE14, r3
     mov #0x4, r7

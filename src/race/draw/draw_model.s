@@ -9,7 +9,6 @@ draw_model:
     mov.l r14, @-r15
     .global FUN_060457E4
 FUN_060457E4:
-xref_060457E4:
     mov.l @(136, gbr), r0
     extu.w r0, r1
     shlr16 r0

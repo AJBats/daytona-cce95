@@ -100,7 +100,6 @@ draw_view_two_player:
     nop
     mov #-0x20, r1
     mov.w @(2, r1), r0
-xref_0602ACF6:
     cmp/pl r0
     mov.l .L_pool_0602ADE8, r0
     bt .L_0602ACFE

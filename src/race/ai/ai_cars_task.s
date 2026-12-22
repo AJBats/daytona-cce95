@@ -56,7 +56,6 @@ ai_cars_task:
     add #0x1, r0
 .L_0603C62C:
     bra .L_0603C67C
-xref_0603C62E:
     mov.b r0, @(2, r14)
 .L_0603C630:
     cmp/ge r7, r6

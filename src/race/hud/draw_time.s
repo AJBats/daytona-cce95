@@ -5,14 +5,12 @@ draw_time:
     mov.l r14, @-r15
     mov r5, r14
     mov.l .L_pool_0602E000, r3
-xref_0602DEE6:
     mov.l r13, @-r15
     mov.l r12, @-r15
     mov.l r11, @-r15
     mov.l r10, @-r15
     mov r4, r10
     mov.l r9, @-r15
-xref_0602DEF2:
     sts.l pr, @-r15
     add #-0x4, r15
     mov.b @r3, r0
@@ -100,5 +98,4 @@ xref_0602DEF2:
     mov.l @r15+, r12
     mov.l @r15+, r13
     rts
-xref_0602DF9A:
     mov.l @r15+, r14

@@ -4,7 +4,6 @@
 replay_sign_task:
     mov.l .L_PAUSED_0602F558, r3
     mov.b @r3, r0
-xref_0602F4DE:
     tst r0, r0
     bf .L_0602F518
     add #0x10, r4

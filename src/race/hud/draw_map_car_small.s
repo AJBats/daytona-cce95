@@ -12,7 +12,6 @@ draw_map_car_small:
      * course's scale and place are at r13. */
     .global draw_map_car
 draw_map_car:
-xref_060449AC:
     mov.l r14, @-r15
     mov.l r12, @-r15
     mov.l r11, @-r15

@@ -5,7 +5,6 @@ draw_laps_again:
     sts.l pr, @-r15
     mov #0x1, r5
     mov.l .L_pool_0602F528, r3
-xref_0602F3F6:
     add #-0x8, r15
     mov.l .L_draw_lap_number_0602F52C, r2
     mov.b @r3, r4

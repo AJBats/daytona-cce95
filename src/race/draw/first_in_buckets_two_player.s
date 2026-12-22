@@ -6,7 +6,6 @@ first_in_buckets_two_player:
     mov r5, r7
     add #-0x4, r4
 .L_060479A6:
-xref_060479A6:
     mov.w @(0, r4), r0
     tst r0, r0
     bf .L_060479B8

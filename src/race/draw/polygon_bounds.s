@@ -12,7 +12,6 @@ polygon_bounds:
     /* quad_bounds (CCE's 06046B70): The box round a quad's screen corners. */
     .global quad_bounds
 quad_bounds:
-xref_06046B70:
     exts.w r1, r3
     mov r3, r4
     swap.w r1, r1

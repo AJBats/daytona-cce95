@@ -105,14 +105,16 @@ unused_sine_exact:
     .2byte 0xFB60
 .L_wpool_06047D0C:
     .2byte 0x0001
-    bra xref_06047D46
+.L_wpool_06047D0E:
+    .2byte 0xA01A
 .L_wpool_06047D10:
     .2byte 0xFFA4
 .L_wpool_06047D12:
     .2byte 0xFA50
 .L_wpool_06047D14:
     .2byte 0x0AAA
-    bra xref_06047270
+.L_wpool_06047D16:
+    .2byte 0xAAAB
 .L_wpool_06047D18:
     .2byte 0xD024
 .L_wpool_06047D1A:

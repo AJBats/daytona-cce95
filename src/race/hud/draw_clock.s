@@ -91,7 +91,6 @@ draw_clock:
     tst r0, r0
     bt .L_0602DB64
     mov #0x2, r7
-xref_0602DB52:
     mov r7, r6
     mov r10, r5
     extu.b r12, r4

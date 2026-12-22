@@ -298,7 +298,6 @@ hood_step_two_player:
     add #0x4, r6
     cmp/ge r14, r3
     mov.l r5, @r6
-xref_0602EC92:
     bf/s .L_0602EC86
     add #0x4, r6
 .L_0602EC96:

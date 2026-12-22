@@ -67,7 +67,6 @@ input_analog_pad:
     mov.l @r15+, r0
     mov.w .L_wpool_06036E26, r2
     and r2, r3
-xref_06036E14:
     tst r3, r3
     bf .L_06036E30
     mov.l .L_brake_button_06036E2C, r12

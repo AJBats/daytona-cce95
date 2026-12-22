@@ -9,7 +9,6 @@ cut_x_right_to_left:
     neg r8, r3
     mov.b @(154, gbr), r0
     add #0x2, r0
-xref_06047270:
     mov.b r0, @(154, gbr)
     lds.l @r15+, pr
     rts

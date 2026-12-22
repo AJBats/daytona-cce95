@@ -5,7 +5,6 @@ set_color_offsets:
     mov #0x7F, r2
     mov.l .L_pool_0602F3E4, r1
     mov #0x0, r0
-xref_0602F350:
     mov.l .L_pool_0602F3E0, r3
     mov.w r4, @r3
     mov.w r2, @r1

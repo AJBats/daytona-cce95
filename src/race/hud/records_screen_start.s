@@ -5,7 +5,6 @@ records_screen_start:
     mov.l r14, @-r15
     sts.l pr, @-r15
     mov.l .L_load_records_0603B9F4, r3
-xref_0603B946:
     jsr @r3
     nop
     mov.l .L_records_task_0603B9F8, r4

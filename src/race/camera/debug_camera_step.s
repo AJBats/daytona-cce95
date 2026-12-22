@@ -19,7 +19,6 @@ debug_camera_step:
     exts.b r3, r3
     add r4, r3
     mov.w @r3, r1
-xref_0602FD5A:
     extu.w r1, r1
     mov.w .L_wpool_0602FDF0, r3
     tst r3, r1

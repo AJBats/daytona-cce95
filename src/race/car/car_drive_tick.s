@@ -29,7 +29,6 @@ DAT_0604D388:
     tst r2, r2
     bt .L_0604D3D8
     mov.l .L_gearbox_manual_0604D3D4, r13
-xref_0604D3B2:
     jsr @r13
     nop
     bra .L_0604D3DE
@@ -55,45 +54,37 @@ xref_0604D3B2:
     .4byte gearbox_manual
 .L_0604D3D8:
     mov.l .L_gearbox_automatic_0604D418, r13
-xref_0604D3DA:
     jsr @r13
     nop
 .L_0604D3DE:
     mov.l .L_slip_cap_loss_step_0604D41C, r13
     jsr @r13
-xref_0604D3E2:
     nop
     mov.l .L_engine_and_brake_forces_0604D420, r13
     jsr @r13
     nop
-xref_0604D3EA:
     mov.l .L_roll_sines_0604D424, r13
     jsr @r13
     nop
     mov.l .L_tyre_grip_limits_0604D428, r13
-xref_0604D3F2:
     jsr @r13
     nop
     mov.l .L_grip_events_0604D42C, r13
     jsr @r13
-xref_0604D3FA:
     nop
     mov.l .L_tyre_forces_0604D430, r13
     jsr @r13
     nop
-xref_0604D402:
     mov.w .L_CAR_CONTROLLER_0604D414, r1
     mov.w @(r0, r1), r2
     /* == Ultimate: wheel == */
     /* The core step: the pad's for every car (CCE sent type 1 to 0603631C). */
     bra .L_0604D438
     nop
-xref_0604D40A:
     mov.l .L_unused_analog_slide_step_0604D434, r12
     jsr @r12
     nop
     bra .L_0604D43E
-xref_0604D412:
     nop
 .L_CAR_CONTROLLER_0604D414:
     .2byte CAR_CONTROLLER

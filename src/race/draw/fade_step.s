@@ -21,7 +21,6 @@ fade_step:
     bf/s .L_0602F910
     mov #0x0, r7
     bra .L_0602FA76
-xref_0602F90E:
     nop
 .L_0602F910:
     cmp/eq #0x1, r0
@@ -45,7 +44,6 @@ xref_0602F90E:
     shll2 r3
     add r3, r14
     exts.b r14, r14
-xref_0602F936:
     mov r14, r10
     add r4, r10
     mov #0x0, r9
@@ -92,7 +90,6 @@ xref_0602F936:
     mov.w @(r0, r13), r2
     cmp/ge r2, r3
     bt .L_0602F9C0
-xref_0602F98E:
     mov r14, r2
     add r4, r2
     mov r9, r13

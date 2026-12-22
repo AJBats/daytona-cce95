@@ -15,7 +15,6 @@ render_context_slave:
     .4byte 0x06057C00
     .global FUN_060453C8
 FUN_060453C8:
-xref_060453C8:
     mov.l .L_pool_06045594, r4
     mov.l .L_pool_06045598, r14
     /* render_context_init (CCE's 060453CC): Fills one render context: r4 = its template, r14 =
@@ -23,7 +22,6 @@ xref_060453C8:
     .global render_context_init
 render_context_init:
 .L_060453CC:
-xref_060453CC:
     sts.l pr, @-r15
     mov r14, r2
     mov #0x30, r7

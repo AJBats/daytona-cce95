@@ -513,7 +513,6 @@ edit_keys_ec_next:
 edit_keys_ec_cycle:
     mov r6, r0
     mov.w r0, @(4, r10)
-xref_06036608:
     mov r7, r0
     mov.w r0, @(6, r10)
 edit_keys_ec_done:

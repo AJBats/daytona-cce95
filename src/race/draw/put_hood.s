@@ -8,7 +8,6 @@ put_hood:
     mov.l .L_CAMERA_CAR_0602E84C, r3
     sts.l macl, @-r15
     mov.l @r3, r5
-xref_0602E77A:
     mov.w .L_CAR_TYPE_0602E83E, r0
     mov.w @(r0, r5), r2
     extu.w r2, r2

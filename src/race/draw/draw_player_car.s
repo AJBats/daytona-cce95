@@ -5,7 +5,6 @@
     .global draw_player_car
 draw_player_car:
 .L_06040634:
-xref_06040634:
     tst r6, r6
     bf/s .L_0604063E
     add #-0x1, r6

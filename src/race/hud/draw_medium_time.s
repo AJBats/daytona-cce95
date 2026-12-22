@@ -102,7 +102,6 @@ draw_medium_time:
     mov.l .L_put_tiles_0602E75C, r2
     mov #0x2, r7
     mov #0x1, r6
-xref_0602E6D6:
     mov r14, r5
     add #0x2, r14
     mov r13, r4
@@ -133,7 +132,6 @@ xref_0602E6D6:
     mov.l @r15+, r9
     mov #0x2, r7
     mov.l @r15+, r10
-xref_0602E712:
     shll2 r11
     add r3, r11
     shll r11

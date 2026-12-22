@@ -34,7 +34,6 @@ draw_radar_two_player:
     mov.l r0, @(12, r9)
     mov.l r1, @(20, r9)
     add #0x20, r9
-xref_06044ADA:
     mov.l .L_CAR_2_06044B0C, r14
     bsr minus_drawn_yaw
     mov r14, r4

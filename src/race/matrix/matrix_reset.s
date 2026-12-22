@@ -13,7 +13,6 @@ matrix_reset:
     .global matrix_identity
 matrix_identity:
 .L_06044D80:
-xref_06044D80:
     mov #0x1, r1
     shll16 r1
     mov.l r1, @(0, r4)

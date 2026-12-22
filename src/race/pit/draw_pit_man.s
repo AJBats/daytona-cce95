@@ -320,4 +320,5 @@ draw_pit_man:
     .2byte 0x0666
 .L_wpool_06043F0C:
     .2byte 0xFFFF
-    bra xref_06044ADA
+.L_wpool_06043F0E:
+    .2byte 0xA5E4

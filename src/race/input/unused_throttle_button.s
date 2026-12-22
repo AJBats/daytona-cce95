@@ -55,7 +55,6 @@ grip_filter_grip_filter:
     mov.l @(r0, r3), r4
     sub r2, r10
     sub r4, r11
-xref_06036FEA:
     mov.w .L_wpool_grip_filter_slide_path, r5
     mov.b @(r0, r5), r6
     mov #2, r5

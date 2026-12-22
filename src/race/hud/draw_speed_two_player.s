@@ -76,7 +76,6 @@ draw_speed_two_player:
     bra .L_0602DD16
     nop
 .L_0602DD0E:
-xref_0602DD0E:
     mov #0x2, r6
     mov r6, r5
     bsr clear_tiles

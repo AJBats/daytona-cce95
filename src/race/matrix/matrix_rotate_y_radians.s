@@ -27,7 +27,6 @@ matrix_rotate_y_radians_r0:
      * in steps of 16. */
     .global matrix_rotate_y
 matrix_rotate_y:
-xref_0604507E:
     mov r0, r5
     /* matrix_rotate_y_r5 (CCE's 06045080): The same with the angle in r5. */
     .global matrix_rotate_y_r5

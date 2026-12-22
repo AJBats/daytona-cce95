@@ -79,7 +79,6 @@ hud_setup_two_player:
     mov.l .L_pool_0602D9B0, r3
     mov #0x2, r7
     mov.l .L_pool_0602D9B4, r4
-xref_0602D822:
     mov r14, r5
     mov r7, r6
     add #0x2, r5

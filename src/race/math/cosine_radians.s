@@ -10,13 +10,11 @@ cosine_radians:
     /* cosine (CCE's 06047D3C): r0 = cos(r4), 16.16; r4 = an angle, 65536 to the turn. */
     .global cosine
 cosine:
-xref_06047D3C:
     mov.l .L_pool_06047DB0, r0
     add #0x8, r4
     and r0, r4
     mov.l .L_pool_06047DB8, r0
     shlr2 r4
-xref_06047D46:
     add r4, r0
     mov.w @r0+, r0
     rts

@@ -93,7 +93,6 @@ spin_out_step:
     mov.l @(CAR_KMH, r14), r2
     cmp/hs r1, r2
     bf .L_06039E94
-xref_06039E4E:
     mov.w .L_CAR_FLIP_06039EB8, r0
     mov.l @(r0, r14), r0
     tst r0, r0

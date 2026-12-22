@@ -67,7 +67,6 @@ ground_find_in_list:
     dmuls.l r2, r3
     mov.l @(4, r1), r2
     mov.l @(32, r1), r3
-xref_06036A0E:
     sub r4, r2
     neg r2, r2
     sub r5, r3

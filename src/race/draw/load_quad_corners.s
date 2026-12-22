@@ -21,7 +21,6 @@ load_quad_corners:
      * (r13 the third again); its normal too if it is lit. */
     .global load_triangle_corners
 load_triangle_corners:
-xref_06045ADC:
     mov.w @r8+, r10
     mov.w @r8+, r11
     mov.w @r8+, r12
@@ -38,7 +37,6 @@ xref_06045ADC:
     .global load_normal
 load_normal:
 .L_06045AF4:
-xref_06045AF4:
     mov #0x40, r0
     add r14, r0
     mov.w @r8+, r1

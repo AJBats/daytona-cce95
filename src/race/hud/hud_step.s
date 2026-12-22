@@ -25,7 +25,6 @@ hud_step:
     mov.l .L_pool_0602D1D8, r4
     mov.l .L_pool_0602D1DC, r3
     mov.b @r3, r0
-xref_0602D166:
     cmp/eq #0x0, r0
     bt/s .L_0602D184
     mov #0x0, r10

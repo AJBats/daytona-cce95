@@ -251,7 +251,6 @@ player_car_tick:
     jsr @r2
     mov r14, r4
     jsr @r8
-xref_06037FD6:
     mov r14, r4
     mov.l .L_trouble_event_step_06038020, r3
     jsr @r3
@@ -554,7 +553,6 @@ xref_06037FD6:
     mov.l @r13, r4
     mov #0x4, r7
     mov.l @(20, r13), r6
-xref_06038202:
     mov r14, r5
     jsr @r12
     mov.l @(4, r13), r4
@@ -741,7 +739,6 @@ xref_06038202:
     mov.l r1, @(CAR_EVENTS, r14)
     jsr @r3
     mov r14, r4
-xref_0603833C:
     mov.l .L_COURSE_0603839C, r5
     mov #CAR_PLAYER, r0
     mov.l .L_pool_060383A0, r6
