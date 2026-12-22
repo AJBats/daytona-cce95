@@ -86,6 +86,15 @@ FILES := build/cce_files_crashtest
 DISC_OUT := build/disc_crashtest
 endif
 export CRASH_TEST
+# make disc RACE=<race.bin> takes the race program from a build of saturn-daytona-cce-re's
+# src/race (tools/build_race.py there; its .elf beside it) instead of patching CCE's, in
+# build/disc_race. Its functions can sit at other addresses: tools/race_syms.py has the ones
+# named outside it.
+ifdef RACE
+FILES := build/cce_files_race
+DISC_OUT := build/disc_race
+endif
+export RACE
 ifneq ($(MUSIC),95)
 PATCHES += patches/options/music_$(MUSIC).patch
 FILES := $(FILES)_music_$(MUSIC)
@@ -118,6 +127,7 @@ endif
 # time while nothing they read has changed.
 disc: extract build/attract/dusa_cars.npz
 	$(PY) tools/apply_patches.py extracted/cce $(FILES) $(PATCHES)
+	$(if $(RACE),$(PY) tools/race_syms.py $(FILES))
 	$(PY) tools/turn_quads.py extracted/cce $(FILES)
 	$(PY) tools/vdp1x.py extracted/cce $(FILES)
 	$(PY) tools/race_block.py extracted/cce $(FILES)

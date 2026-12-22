@@ -50,6 +50,7 @@ import struct
 import sys
 
 sys.path.insert(0, os.path.dirname(__file__))
+import race_syms  # noqa: E402
 from dusa_lzss import decompress  # noqa: E402
 
 CHARS_AT, FONT_AT, LOGO_AT, BG_AT = 0x400, 0x7643, 0x8F84, 0x9374
@@ -116,7 +117,10 @@ def cce_half(original, vanilla, title):
             blocks.append((original[at:at + size], addr))
         at += size
     for addr, n in CCE_SWITCH:
-        blocks.append((race_bytes(vanilla, addr, n), addr))
+        data = race_bytes(vanilla, addr, n)
+        if addr == 0x060285AC:
+            data = struct.pack('>I', race_syms.at(struct.unpack('>I', data)[0]))
+        blocks.append((data, race_syms.at(addr)))
     out = block_file(blocks)
     assert len(out) <= CCE_SECTORS * 2048, f"CCE's half is {len(out)} bytes, more than {CCE_SECTORS} sectors"
     return out + bytes(CCE_SECTORS * 2048 - len(out))
@@ -141,7 +145,7 @@ def build(title, code, cars, ours):
     cars_at = struct.unpack_from('>I', cars, 0)[0]
     cars = cars[4:] + bytes(-len(cars[4:]) % 4)
     blocks = title + [(code, CODE), (cars, cars_at)]
-    blocks += [(race_bytes(ours, addr, n), addr) for addr, n in SWITCH]
+    blocks += [(race_bytes(ours, race_syms.at(addr), n), race_syms.at(addr)) for addr, n in SWITCH]
     return block_file(blocks)
 
 

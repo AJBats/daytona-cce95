@@ -639,6 +639,9 @@ def check(extracted, built):
     for path, base in SH2.items():
         if path not in shipped:
             continue
+        if path == 'DAYTONA/RACE.BIN' and os.environ.get('RACE'):
+            # built from source, its functions moved: check_moves.py there checks it
+            continue
         old = open(os.path.join(extracted, path), 'rb').read()
         new = open(os.path.join(built, path), 'rb').read()
         t = Traced([new] + runtime_variants(path, old, new), base, names[path])

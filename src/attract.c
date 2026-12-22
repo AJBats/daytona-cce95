@@ -49,18 +49,18 @@ typedef struct {
 #define FADE_R (*(volatile short *)0x06051F58)     /* colour offset, < 0 while the screen is dark */
 #define P1 ((unsigned char *)0x0605224C)
 #define AI0 ((unsigned char *)0x060FD400)           /* the AI cars, 0x100 apart */
-#define atan2_cce ((int (*)(int x, int y))0x06047E0C)
+#define atan2_cce ((int (*)(int x, int y))RACE_ATAN2)
 #define PRISA (*(volatile unsigned short *)0x25F800F0)   /* sprite priority: 0 hides VDP1 */
 #define RACE_PRISA 0x0604
 #define TILT_UP 0x2000                                  /* 45 degrees */
 #define AI_COUNT (*(volatile unsigned char *)0x060529AC)    /* CCE's AI cars, listed through +0x84 */
 #define VBL_VECTOR (*(void *volatile *)0x06000100)          /* VBlank-IN */
-#define DEMO_VBL ((void *)0x0603C970)   /* patches/attract.s: counts frames, then the handler before */
-#define VBL_COUNT (*(volatile int *)0x0603C984)
-#define VBL_SAVED (*(void *volatile *)0x0603C988)
+#define DEMO_VBL ((void *)RACE_DEMO_VBL)   /* patches/attract.s: counts frames, then the handler before */
+#define VBL_COUNT (*(volatile int *)RACE_VBL_COUNT)
+#define VBL_SAVED (*(void *volatile *)RACE_VBL_SAVED)
 #define CCE_TICK (*(volatile unsigned short *)0x060520D6)   /* CCE's attract tick: the title at 1407 */
-#define AI_HOLD (*(volatile int *)0x2603CD34)   /* patches/attract.s: CCE's AI update keeps the placed cars */
-#define COURSE_LIST (*(short *volatile *)0x26043C20)    /* patches/course_list.s: the course blocks to draw */
+#define AI_HOLD (*(volatile int *)(RACE_AI_HOLD | 0x20000000))   /* patches/attract.s: CCE's AI update keeps the placed cars */
+#define COURSE_LIST (*(short *volatile *)(RACE_COURSE_LIST | 0x20000000))    /* patches/course_list.s: the course blocks to draw */
 #define PAD_PRESSED (*(volatile unsigned short *)0x060072C6)  /* player 1's buttons pressed this frame */
 #define MUSIC_FADE (*(volatile unsigned char *)0x06013368)    /* the kernel's CD audio fade: 0 none */
 #define cd_volume ((void (*)(int level))0x06007C90)          /* CD audio volume, level 0 (silent) to 7 */
@@ -476,7 +476,7 @@ int attract_entry(void)
     if (ATTRACT && frames >= 0 && CCE_TICK < 1406
         && (start_pending || VBL_COUNT >= DEMO_END - (COURSE == 2 ? SEASIDE_SHORT : 0)))
         CCE_TICK = 1406;
-    answer = ((int (*)(void))0x06031DFA)();
+    answer = ((int (*)(void))RACE_CCE_DEMO)();
     camera();
     return answer;
 }

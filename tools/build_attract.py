@@ -68,6 +68,8 @@ import sys
 
 import numpy as np
 
+import race_syms
+
 APROG_AT = 0x06003000
 COURSE_SCENES = 0x0605F5EC  # a scene list per course
 LWRAM = 0x002E2780          # DEMOTTL.BIN's work RAM block, CCE's title data before
@@ -257,7 +259,7 @@ def main():
         cars_at.insert(0, at)
     open(os.path.join(out, 'cars.blk'), 'wb').write(struct.pack('>I', cars_at[0]) + b''.join(p for p, _ in pieces))
     counts = [n for _, cs in pieces for n in cs]
-    header = tables(aprog, [len(cs) for _, cs in pieces], cars_at) + '#define MAX_CARS %d\n' % max(counts)
+    header = tables(aprog, [len(cs) for _, cs in pieces], cars_at) + '#define MAX_CARS %d\n' % max(counts) + race_syms.defines()
     open(os.path.join(out, 'dusa_attract.h'), 'w').write(header)
     env = dict(os.environ, PATH=GCC + os.pathsep + os.environ['PATH'])
     src = os.path.join(os.path.dirname(__file__), '..', 'src', 'attract.c')

@@ -37,6 +37,7 @@ import subprocess
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import race_syms                        # noqa: E402
 import turn_quads                       # noqa: E402
 from vdp1x_eval import BAND, CHOICES, FREE, place, strip_width  # noqa: E402
 
@@ -154,7 +155,7 @@ def build(out):
     os.makedirs(work, exist_ok=True)
     choices = json.load(open(CHOICES))['courses']
     tables = [course_table(out, c, choices.get(str(c), [])) for c in range(5)]
-    open(os.path.join(work, 'vdp1x_data.h'), 'w').write(header(tables))
+    open(os.path.join(work, 'vdp1x_data.h'), 'w').write(header(tables) + race_syms.defines())
     env = dict(os.environ, PATH=GCC + os.pathsep + os.environ['PATH'])
     src = os.path.join(ROOT, 'src', 'vdp1x.c')
     elf, binf = os.path.join(work, 'vdp1x.elf'), os.path.join(work, 'vdp1x.bin')

@@ -104,7 +104,7 @@ wu_dsta:
 wu_mode:
     .long  0x002FC233       ; 2 in two-player races
 wu_copy:
-    .long  0x06047B90       ; CCE's list copy
+    .long  RACE_LIST_COPY   ; 06047B90, CCE's list copy
 
 ; Two-player: DUSA has no split screen. Each player's PLCAR29 holds the
 ; 40-row image once, plus its first byte again, after the scroll state
@@ -261,7 +261,7 @@ cars_2p:
 models_at:
     .long  0x06056578       ; per player, 8 model header pointers
 is_dusa_2p:
-    .long  0x060334FC       ; patches/car_choice.s: T = player r1's car is DUSA's
+    .long  RACE_IS_DUSA     ; 060334FC, patches/car_choice.s: T = player r1's car is DUSA's
 vram_2p:
     .long  0x25C00000
 slots_2p:
@@ -422,7 +422,7 @@ es_course_at:
 es_bgm_at:
     .long  0x002FC3A2
 es_songs_at:
-    .long  0x0603CB30       ; patches/bgm_tables.s, the songs by choice
+    .long  RACE_BGM_SONGS   ; 0603CB30, patches/bgm_tables.s, the songs by choice
 es_track_at:
     .long  0x06013364
 es_task_at:
@@ -434,7 +434,7 @@ es_volume_at:
 es_set_volume_at:
     .long  0x06007C90
 es_song_at:
-    .long  0x06030B7C
+    .long  RACE_SONG_START  ; 06030B7C
 es_status_at:
     .long  0x06009BD8
 es_seek_at:

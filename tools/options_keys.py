@@ -66,6 +66,7 @@ import sys
 import numpy as np
 
 sys.path.insert(0, os.path.dirname(__file__))
+import race_syms  # noqa: E402
 import sh2asm  # noqa: E402
 
 OPT_AT = 0x250000
@@ -248,8 +249,8 @@ def type_e_jobs(race):
     base = 0x06028000
     out = []
     for dev in range(3):
-        drive = struct.unpack_from('>8H', race, DRIVE_KEYS + dev * 100 + 4 * 20 - base)
-        cam = struct.unpack_from('>4H', race, CAMERA_KEYS[dev] + 4 * 8 - base)
+        drive = struct.unpack_from('>8H', race, race_syms.at(DRIVE_KEYS) + dev * 100 + 4 * 20 - base)
+        cam = struct.unpack_from('>4H', race, race_syms.at(CAMERA_KEYS[dev]) + 4 * 8 - base)
         jobs = []
         for mask in MASKS:
             job = 'NOT USED'
