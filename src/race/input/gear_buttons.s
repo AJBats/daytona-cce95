@@ -97,3 +97,6 @@ gear_buttons:
 .L_06036FDA:
     rts
     nop
+    .balign 4
+.L_KEYS_GEAR_1_06037014:
+    .4byte KEYS_GEAR_1
