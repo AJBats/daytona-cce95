@@ -35,7 +35,8 @@ TABLES = [(0x06035314, 0x0603533C), (0x0604D1CC, 0x0604D380), (0x0604D3C0, 0x060
 SPLITS = (0x06043C20, 0x0604F684,
           0x0603C5C8,       # steer_hold's words for two players end; a pointer nothing loads follows
           0x0603C7E0,       # the window reflection's three longs end; constants of CCE's nothing loads follow
-          0x0603CA8A)       # the word that says CCE's camera runs ends; the same
+          0x0603CA8A,       # the word that says CCE's camera runs ends; the same
+          0x0603E448)       # vdp1x's count and constants end; constants of the computer's cars follow
 # Real instructions nothing reaches, right behind data. Any other word there that the listing has as one is a
 # number that happens to read as one (06043F0E, 06043F88), and data runs on over it.
 LEFTOVER = ((0x0602F7F8, 0x0602F814), (0x06033C26, 0x06033C30), (0x06033C94, 0x06033CBE), (0x060356D2, 0x060356DA),

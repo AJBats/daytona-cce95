@@ -1,7 +1,7 @@
-/* unused_06043C20: CCE's 06043C20-06043CCB
- * CCE code nothing runs; its space holds the course draw that takes a list from the attract demo. */
-    .global unused_06043C20
-unused_06043C20:
+/* course_list_draw: ours, not in CCE
+ * The course draw that takes its list from the attract's demo. */
+
+    .balign 4
     /* == Ultimate: course_list == */
     .balign 4
 .L_pool_course_list_list_at:
@@ -88,15 +88,4 @@ course_list_own_draw:  /* 06029D8C's steps, with the list for the run */
     .4byte 0x0600751C
 .L_pool_course_list_k_8000:
     .4byte 0x00008000
-.L_wpool_06043CC0:
-    .2byte 0x0605
-.L_wpool_06043CC2:
-    .2byte 0x69C0
-.L_wpool_06043CC4:
-    .2byte 0x0605
-.L_wpool_06043CC6:
-    .2byte 0x69C0
-.L_wpool_06043CC8:
-    .2byte 0x0605
-.L_wpool_06043CCA:
-    .2byte 0x69C0
+    .balign 4
