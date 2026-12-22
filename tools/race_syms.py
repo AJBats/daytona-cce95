@@ -43,6 +43,18 @@ NAMES = {
     0x0604F078: ('RACE_PAD3D_CAMERA_KEYS', 'DAT_0604F078'),
     0x0604F870: ('RACE_DRIVE_KEYS', 'DAT_0604F870'),
 }
+# What patches/options and patches/probe change in the race program, by address in the first build
+# from source: (its label in src/race, how far past it). tools/apply_patches.py goes by these.
+PATCHED = {
+    0x060320AA: ('ending_start', 0xE),
+    0x06032EB6: ('results_screen_start', 0x72),
+    0x06033434: ('.L_06033422', 0x12),
+    0x06033660: ('check_all_courses_won', 0xA),
+    0x06033678: ('check_all_courses_won', 0x22),
+    0x06033682: ('check_all_courses_won', 0x2C),
+    0x06044890: ('draw_map_cars', 0x48),
+    0x0603CB7E: ('.L_wpool_bgm_tables_bgm_ending_ticks', 0xC),
+}
 # DAYTONA/0's words that hold one of them: patches/attract_load.s's name_at
 KERNEL_WORDS = {0x0600A934: 0x0604ECFC}
 
@@ -78,6 +90,16 @@ def at(address):
     if RACE_AT <= address < PINNED_END:
         return address
     return labels()[NAMES[address][1]]
+
+
+def patched_at(address):
+    """Where a patch that names address in the first build from source has to go now."""
+    if RACE_AT <= address < PINNED_END:
+        return address
+    if address not in PATCHED:
+        sys.exit(f'{address:08X} in the race program: tools/race_syms.py\'s PATCHED has no label for it')
+    label, past = PATCHED[address]
+    return labels()[label] + past
 
 
 def defines():

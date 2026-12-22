@@ -757,5 +757,10 @@
     .include "src/race/car/tow_check.s"
     .include "src/race/car/tow_check_car.s"
     .include "src/race/car/two_player_catch_up.s"
+
+/* The tables at the end stay where they are, 0604E114-06051607, right before CCE's variables. The
+ * room before them is what the code above can still grow by; the assembler stops with an error
+ * (attempt to move .org backwards) when it's used up. */
+    .org 0x26114
     .include "src/race/asm/DAT_0604E114.s"
     .include "src/race/asm/DAT_0604F684.s"

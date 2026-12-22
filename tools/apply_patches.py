@@ -9,18 +9,22 @@ from an earlier patch set are ignored rather than deleted.
 
 usage: apply_patches.py <extracted_dir> <outdir> [--base <disc path>=<file>] <patch> [...]
   --base starts that disc file from our own build of it (build/race/race.bin) instead of CCE's,
-  and writes it whether or not a patch touches it.
+  and writes it whether or not a patch touches it. The race program's functions can move: a patch
+  names an address of its first build from source, and tools/race_syms.py says where that is now.
 """
 import os
 import sys
 
+import race_syms
+
 
 def main():
     src, out = sys.argv[1], sys.argv[2]
-    files, patches = {}, sys.argv[3:]
+    files, own_builds, patches = {}, set(), sys.argv[3:]
     while patches and patches[0] == '--base':
         path, own = patches[1].split('=', 1)
         files[path] = bytearray(open(own, 'rb').read())
+        own_builds.add(path)
         patches = patches[2:]
     for patch in patches:
         for n, line in enumerate(open(patch), 1):
@@ -33,7 +37,10 @@ def main():
                 sys.exit(f'{patch}:{n}: old/new length differ')
             if path not in files:
                 files[path] = bytearray(open(os.path.join(src, path), 'rb').read())
-            off = int(addr, 16) - int(base, 16)
+            at = int(addr, 16)
+            if path in own_builds and path == 'DAYTONA/RACE.BIN':
+                at = race_syms.patched_at(at)
+            off = at - int(base, 16)
             have = bytes(files[path][off:off + len(old)])
             if have != old:
                 sys.exit(f'{patch}:{n}: expected {old.hex()} at {addr}, found {have.hex()}')
