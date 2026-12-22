@@ -44,60 +44,28 @@ draw_carried_wheel:
     .4byte 0x060565F0
 .L_draw_model_06043F6C:
     .4byte draw_model
-.L_pool_06043F70:
-    mov.w r0, @(r0, r6)
-.L_wpool_06043F72:
-    .2byte 0x65F8
-.L_wpool_06043F74:
-    .2byte 0x0605
-.L_wpool_06043F76:
-    .2byte 0x65FC
-.L_wpool_06043F78:
-    .2byte 0x0605
-.L_wpool_06043F7A:
-    .2byte 0x6600
-.L_wpool_06043F7C:
-    .2byte 0x0605
-.L_wpool_06043F7E:
-    .2byte 0x6604
-.L_wpool_06043F80:
-    .2byte 0x0605
-.L_wpool_06043F82:
-    .2byte 0x6608
-.L_wpool_06043F84:
-    .2byte 0x0605
-.L_wpool_06043F86:
-    .2byte 0x660C
-    mov.w r0, @(r0, r6)
-    mov.b @r1, r6
-    mov.w r0, @(r0, r6)
-    swap.b r1, r6
-    mov.w r0, @(r0, r6)
-    extu.b r1, r6
-    mov.w r0, @(r0, r6)
-    mov.b @r2+, r6
-    mov.w r0, @(r0, r6)
-    mov.b @r2, r6
-    mov.w r0, @(r0, r6)
-    mov.b @r3, r6
-    mov.w r0, @(r0, r6)
-    swap.b r2, r6
-    mov.w r0, @(r0, r6)
-    extu.b r2, r6
-    mov.w r0, @(r0, r6)
-    mov.b @r3+, r6
-    mov.w r0, @(r0, r6)
-    mov.b @r4, r6
-    mov.w r0, @(r0, r6)
-    swap.b r3, r6
-    mov.w r0, @(r0, r6)
-    extu.b r3, r6
-    mov.w r0, @(r0, r6)
-    mov.b @r4+, r6
-    mov.w r0, @(r0, r6)
-    swap.b r4, r6
-    mov.w r0, @(r0, r6)
-    extu.b r4, r6
+.L_pool_06043F70:  /* draw_pit_man_part: where each part's model is */
+    .4byte 0x060565F8
+    .4byte 0x060565FC
+    .4byte 0x06056600
+    .4byte 0x06056604
+    .4byte 0x06056608
+    .4byte 0x0605660C
+    .4byte 0x06056610
+    .4byte 0x06056618
+    .4byte 0x0605661C
+    .4byte 0x06056624
+    .4byte 0x06056620
+    .4byte 0x06056630
+    .4byte 0x06056628
+    .4byte 0x0605662C
+    .4byte 0x06056634
+    .4byte 0x06056640
+    .4byte 0x06056638
+    .4byte 0x0605663C
+    .4byte 0x06056644
+    .4byte 0x06056648
+    .4byte 0x0605664C
 .L_wpool_06043FC4:
     .2byte 0x0000
 .L_wpool_06043FC6:
