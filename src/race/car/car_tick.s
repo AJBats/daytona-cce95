@@ -144,14 +144,19 @@ DAT_0603533C:
     mov.l @r1, r1
     mov.l r1, @(r0, r3)
     /* == Ultimate: steering_choice == */
-    bra steering_choice_gains_hook  /* was the type's load */
+    mov.l r0, @-r15
+    sts.l pr, @-r15
+    mov.l .L_steering_choice_steer_model_at, r1
+    jsr @r1  /* the steering the car gets, in place of the type's load */
     nop
+    lds.l @r15+, pr
+    mov r0, r4
+    mov.l @r15+, r0
     /* == Ultimate: wheel == */
     /* Gains: the wheel's own table (car init 060353EA). CCE kept DUSA's branch */
     /* on the type but pointed both ways at the pad's table, and the 3D pad */
     /* (type 2) took that way too: now only the wheel's steering does (r4 = */
     /* steer_model, patches/steering_choice.s). */
-DAT_060353EE:
     dt r4  /* was tst: the wheel's steering only */
     mov.l .L_pool_06035488, r1
     /* == Ultimate: wheel == */
@@ -233,6 +238,8 @@ DAT_060353EE:
 .L_wpool_06035462:
     .2byte 0x0000
     .balign 4
+.L_steering_choice_steer_model_at:
+    .4byte steering_choice_steer_model
 .L_pool_06035464:
     .4byte DAT_0604D220
 .L_pool_06035468:

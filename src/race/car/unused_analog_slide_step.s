@@ -196,21 +196,6 @@ wheel_hs_none:
 .L_pool_wheel_hs_divisor:
     .4byte 0x00168000  /* 22.5 */
     /* == Ultimate: steering_choice == */
-steering_choice_gains_hook:
-    mov.l r0, @-r15
-    sts.l pr, @-r15
-    bsr steering_choice_steer_model
-    nop
-    lds.l @r15+, pr
-    mov r0, r4
-    mov.l @r15+, r0
-    mov.l .L_pool_steering_choice_gh_back, r1
-    jmp @r1
-    nop
-    .balign 4
-.L_pool_steering_choice_gh_back:
-    .4byte DAT_060353EE
-    /* == Ultimate: steering_choice == */
     /* GBR = car. r0: 1 the wheel's steering, 2 the stick's, 0 none (a pad); */
     /* T set for the wheel's. Everything else kept. */
 steering_choice_steer_model:
