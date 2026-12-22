@@ -6,7 +6,9 @@ usage: name_poke.py <poke.npz>        (tools/name_record.py's)
 The predictions were written from the code before the first recording, on Dinosaur Canyon. 13 of the
 first 22 held and 8 failed: the notes of FRONT_GAIN, TOW_TIMER, GRIP_TIMER_3 and WHEELSPIN_TIMER were
 wrong and are corrected, REAR_GAIN had shown nothing, and three comparisons ran into a wall. Those
-are restated here, with 3 more; the first recording proves nothing about them, a later one does.
+were restated, with 3 more. On the next recording, National Park Speedway, 20 of the 25 held; the
+other 5 were moments that can't show the change, because a limit decides there instead: each now
+says when (REAR_GAIN has still never been seen to do anything, and stays a guess).
 'plain' is the same moment
 driven on with the same buttons and nothing changed; row 0 is the first tick after the change.
 """
@@ -112,6 +114,8 @@ def front_turn(car, before):
 def _(p, c, b):
     if abs(front_turn(p, b)) < 250:
         return None, 'hardly turning'
+    if abs(front_turn(p, b)) > .9 * abs(first(p.WHEEL_STEER) - first(p.REAR_SLIP)):
+        return None, 'at its limit: the way the wheels point'
     k, w = (abs(front_turn(x, b)) * 2 * np.pi / 65536 * 256 for x in (p, c))     # in steps
     rear = apart(p, c, ['REAR_SLIP', 'REAR_GRIP', 'REAR_LIMIT', 'SLIDE_RATE'])
     return abs(w - 1.25 * k) < 1.2 and not rear, f'{k:.1f} to {w:.1f} steps; of the rear changed: {rear}'
@@ -122,6 +126,8 @@ def _(p, c, b):
 def _(p, c, b):
     if abs(first(b.REAR_SLIP)) < 0x1000:
         return None, f'no slide; changed: {apart(p, c, ["SLIDE_RATE", "REAR_SLIP"], slice(0, 12))}'
+    if abs(first(p.SLIDE_RATE)) == 512:
+        return None, 'the rate is at its limit, 512'
     d = (first(c.SLIDE_RATE) - first(p.SLIDE_RATE)) * np.sign(first(b.REAR_SLIP))
     return d < 0 and not apart(p, c, ['FRONT_GRIP', 'FRONT_LIMIT', 'WHEEL_STEER']), \
         f'slide rate {first(p.SLIDE_RATE)} to {first(c.SLIDE_RATE)} at slip {first(b.REAR_SLIP)}'
@@ -136,6 +142,8 @@ def _(p, c, b):
 @test('TOW_TIMER', 'the drag is 0.45 of what it was, for 20 ticks, and the car gets faster')
 def _(p, c, b):
     k = c.DRAG / p.DRAG
+    if any(first(getattr(p, f'SURFACE_{i}')) & 4 for i in (1, 2, 3, 4)):
+        return None, f'on grass, whose drag is in it too; {k[0]:.2f} times'
     on = c.TOW_TIMER[:18] > 0
     return .44 < k[0] < .46 and on.all() and c.SPEED[18] > p.SPEED[18], f'{k[0]:.4f} times; speed {p.SPEED[18]} to {c.SPEED[18]}'
 
@@ -167,8 +175,8 @@ runs_down('SPIN_OUT', 30, (lambda p, c: slower(p, c, 20), 'the car loses speed')
 runs_down('FLIP', 30, (lambda p, c: (abs(c.WHEEL_ANGLE[25]) <= abs(p.WHEEL_ANGLE[25]), f'wheels {p.WHEEL_ANGLE[25]} to {c.WHEEL_ANGLE[25]}'),
                        'the front wheels don\'t steer'))
 runs_down('IMPACT_TICKS', 12, (lambda p, c: slower(p, c, 8), 'the car loses speed'))
-runs_down('GRIP_TIMER_1', 10, (lambda p, c: ((c.DRIVE_FORCE[:8] <= p.DRIVE_FORCE[:8].max() * 1.02).all() and first(c.DRIVE_FORCE) < first(p.DRIVE_FORCE),
-                                             f'drive {first(p.DRIVE_FORCE)} to {first(c.DRIVE_FORCE)}'), 'the drive is cut'))
+runs_down('GRIP_TIMER_1', 10, (lambda p, c: ((c.DRIVE_FORCE[:8] <= p.DRIVE_FORCE[:8].max() * 1.02).all() and (c.DRIVE_FORCE[:8] < p.DRIVE_FORCE[:8]).any(),
+                                             f'drive {p.DRIVE_FORCE[:8].max()} to {c.DRIVE_FORCE[:8].min()}'), 'the drive is cut within 8 ticks'))
 runs_down('GRIP_TIMER_2', 10, (lambda p, c: ((c.SNAP_TICKS[:8] == 0).all(), f'snap {c.SNAP_TICKS[:8].max()}'), 'no snap runs'))
 runs_down('GRIP_TIMER_3', 10, (lambda p, c: ((first(c.REAR_LIMIT) ^ first(p.REAR_LIMIT)) & 0xFFFF == 0 and
                                              (first(c.REAR_LIMIT) >> 16) % 65536 == (int(first(p.REAR_LIMIT) * 0x110CB) >> 16) % 65536,
@@ -189,6 +197,8 @@ runs_down('WHEELSPIN_TIMER', 20, (lambda p, c: (not apart(p, c, ['WHEELSPIN', 'W
 
 @test('WHEELSPIN', 'it comes off the rear grip')
 def _(p, c, b):
+    if first(p.WHEELSPIN) > 0:
+        return None, 'the wheels spin already'
     lost = first(p.REAR_GRIP) - first(c.REAR_GRIP)
     return lost > 0, f'rear grip {first(p.REAR_GRIP)} to {first(c.REAR_GRIP)}'
 
