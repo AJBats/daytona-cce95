@@ -165,7 +165,7 @@ cce_attract_tick:
 .L_ATTRACT_TICKS_06031ED4:
     .4byte ATTRACT_TICKS
 .L_unused_cce_title_start_06031ED8:
-    .4byte unused_cce_title_start
+    .4byte title_title_start
 .L_pool_06031EDC:
     .4byte 0x06052940
 .L_pool_06031EE0:
@@ -181,13 +181,13 @@ cce_attract_tick:
 .L_pool_06031EF4:
     .4byte 0x25F80108
 .L_pool_06031EF8:
-    .4byte FUN_0602F65C
+    .4byte title_vbl_slide  /* CCE's still title was here */
 .L_RACE_DRAW_OFF_06031EFC:
     .4byte RACE_DRAW_OFF
 .L_pool_06031F00:
     .4byte 0x06007CCC
 .L_unused_cce_title_blink_06031F04:
-    .4byte unused_cce_title_blink
+    .4byte title_title_tick
 .L_06031F08:
     mov.w @(2, r12), r0
     extu.w r0, r0
