@@ -292,7 +292,6 @@
     .include "src/race/car/rotation_atan.s"
     .include "src/race/car/steering_choice.s"
     .include "src/race/car/wheel_grip_loss.s"
-    .include "src/race/car/rotation_clamp.s"
     .include "src/race/car/speed_step.s"
     .include "src/race/car/unused_move_car_call.s"
     .include "src/race/car/move_car.s"
@@ -782,9 +781,9 @@
     .include "src/race/car/tow_check_car.s"
     .include "src/race/car/two_player_catch_up.s"
 
-/* The tables at the end stay where they are, 0604E114-06051607, right before CCE's variables. The
+/* The tables at the end stay where they are, 0604E138-06051607, right before CCE's variables. The
  * room before them is what the code above can still grow by; the assembler stops with an error
  * (attempt to move .org backwards) when it's used up. */
-    .org 0x26114
-    .include "src/race/asm/DAT_0604E114.s"
+    .org 0x26138
+    .include "src/race/asm/DAT_0604E138.s"
     .include "src/race/asm/DAT_0604F684.s"

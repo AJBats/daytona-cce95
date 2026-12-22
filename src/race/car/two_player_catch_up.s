@@ -303,3 +303,29 @@ two_player_catch_up:
     mov r1, r0
     bra .L_0604DF12
     nop
+    .balign 4
+.L_wpool_0604E114:
+    .2byte 0x002C
+.L_wpool_0604E116:
+    .2byte 0x0024
+.L_wpool_0604E118:
+    .2byte 0x0028
+.L_wpool_0604E11A:
+    .2byte 0x0E00
+.L_wpool_0604E11C:
+    .2byte 0x1E00
+.L_wpool_0604E11E:
+    .2byte 0x0000
+    .balign 4
+.L_pool_0604E120:
+    .4byte 0x000030A3
+.L_divide_fixed_0604E124:
+    .4byte divide_fixed
+.L_pool_0604E128:
+    .4byte 0x000107AE
+.L_SECTOR_MAP_0604E12C:
+    .4byte SECTOR_MAP
+.L_atan2_0604E130:
+    .4byte atan2
+.L_pool_0604E134:
+    .4byte 0x00010000

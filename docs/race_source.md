@@ -128,7 +128,7 @@ in src/race. The old files are in git before the commit that removed them.
 | trigger_pedals | car/unused_analog_slide_step, input/gas_trigger, input/brake_trigger |
 | tyre_sound | sound/engine_sound_step, sound/play_goal_music, sound/car_tyre_sound |
 | vdp1x | race/race_load, input/unused_throttle_button, unused/unused_0603E3E8, draw/model_quad, draw/model_triangle, draw/polygon_quad |
-| wall | car/move_car, car/car_hits_wall, car/wall_impact_all_corners, car/count_scrape_ticks, DAT_0604E114 |
+| wall | car/move_car, car/car_hits_wall, car/wall_impact_all_corners, car/count_scrape_ticks, DAT_0604E138 |
 | wheel | car/car_tick, car/slide_step, car/unused_analog_slide_step, input/steer_wheel, car/car_drive_tick, car/front_wheel_angle_step |
 | wheel_filter | input/unused_06032918, car/front_wheel_angle_step |
 | wheelspin | car/wheelspin_step, car/start_wheelspin_timer |

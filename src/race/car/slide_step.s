@@ -333,17 +333,36 @@ DAT_06035FF4:
     mov r14, r0
     mov.l @(r0, r3), r5
     /* == Ultimate: rotation_clamp == */
-    mov.l .L_pool_rotation_clamp_clamp_at, r1
-    jsr @r1
-    nop
+    /* The limit on the rear end's turn, r6 (r5 = the slip angle): 2/3 of the slip a tick. */
+    mov #3, r4
+    muls.w r4, r6
+    neg r5, r5
+    sts macl, r6  /* r6 = 3 x rotation */
+    mov.w .L_wpool_rotation_clamp_third, r1
+    cmp/pz r5
+    bf rotation_clamp_negative
+    muls.w r1, r5  /* r5 = -slip x 2/3 as r5 - floor(r5 / 3): */
+    sts macl, r1  /* rounded away from 0, so a slip of one unit */
+    shlr16 r1  /* still straightens */
+    sub r1, r5
+    cmp/gt r5, r6
+    bf .L_06036130
     bra .L_06036130
-    nop
-    nop
-    .balign 4
-.L_pool_rotation_clamp_clamp_at:
-    .4byte rotation_clamp_clamp
+    mov r5, r6
+rotation_clamp_negative:
+    neg r5, r5
+    muls.w r1, r5
+    sts macl, r1
+    shlr16 r1
+    sub r1, r5
+    neg r5, r5
+    neg r6, r6
+    cmp/gt r6, r5
+    bf .L_06036130
     bra .L_06036130
-    nop
+    mov r5, r6
+.L_wpool_rotation_clamp_third:
+    .2byte 0x5556  /* 65536 / 3 rounded up: exact floor(x / 3) for x < 32768 */
 .L_CAR_WHEELSPIN_TIMER_06036114:
     .2byte CAR_WHEELSPIN_TIMER
 .L_CAR_WHEEL_STEER_06036116:
@@ -359,14 +378,6 @@ DAT_06035FF4:
     .4byte rotation_atan_atan_rear
 .L_cosine_06036120:
     .4byte cosine
-.L_06036124:
-    neg r6, r6
-    cmp/gt r6, r5
-    bt .L_0603612E
-    bra .L_06036130
-    mov #0x0, r7
-.L_0603612E:
-    mov r5, r6
 .L_06036130:
     neg r6, r11
     mov r14, r0
