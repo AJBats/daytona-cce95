@@ -426,9 +426,11 @@ rotation_clamp_negative:
     .2byte CAR_REAR_SLIP
 .L_0603617C:
     /* == Ultimate: car_traits == */
-    bra car_traits_lag
-    nop
-DAT_06036180:
+    mov.l .L_pool_car_traits_lag_share, r3  /* r10 = the target - the rate: this much of it a tick */
+    dmuls.l r3, r10
+    sts mach, r3
+    sts macl, r10
+    xtrct r3, r10
     add r10, r5
     mov.w .L_wpool_06036190, r3
     neg r3, r4
@@ -440,6 +442,9 @@ DAT_06036180:
 .L_wpool_06036190:
     /* == Ultimate: slide_rate == */
     .2byte 0x0200  /* clamp, +0x1CB clear path */
+    .balign 4
+.L_pool_car_traits_lag_share:
+    .4byte 0x00002CAD  /* 1 - (3/4)^(2/3), 16.16 */
 .L_06036192:
     cmp/gt r5, r3
     bt .L_06036198

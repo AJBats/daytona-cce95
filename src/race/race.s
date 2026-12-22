@@ -287,7 +287,7 @@
     .include "src/race/car/start_wheelspin_timer.s"
     .include "src/race/car/turn_car.s"
     .include "src/race/car/car_camera_yaw.s"
-    .include "src/race/camera/camera_yaw.s"
+    .include "src/race/car/contact_decay.s"
     .include "src/race/car/slide_step.s"
     .include "src/race/car/rotation_atan.s"
     .include "src/race/car/steering_choice.s"
