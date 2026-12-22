@@ -1,0 +1,82 @@
+/* matrix_rotate_z_radians: CCE's 060450D6-06045153
+ * Turns the matrix at r4 about z by r5, 16.16 radians. Nothing in the race program calls it. */
+    .global matrix_rotate_z_radians
+matrix_rotate_z_radians:
+    mov.l .L_pool_060450E0, r1
+    dmuls.l r5, r1
+    sts mach, r5
+    bra .L_060450F4
+    nop
+    .balign 4
+.L_pool_060450E0:
+    .4byte 0x28BE60DC
+.L_pool_060450E4:
+    .4byte 0x0000FFF0
+.L_pool_060450E8:
+    .4byte DAT_0604833C
+    /* matrix_rotate_z_radians_r0 (CCE's 060450EC): The same with the angle in r0. Nothing in the
+     * race program calls it. */
+    .global matrix_rotate_z_radians_r0
+matrix_rotate_z_radians_r0:
+    mov.l .L_pool_06045148, r1
+    dmuls.l r0, r1
+    sts mach, r0
+    /* matrix_rotate_z (CCE's 060450F2): Turns the matrix at r4 about z by r0, 65536 to the turn,
+     * in steps of 16. */
+    .global matrix_rotate_z
+matrix_rotate_z:
+xref_060450F2:
+    mov r0, r5
+.L_060450F4:
+    mov.l .L_pool_0604514C, r0
+    add #0x8, r5
+    and r0, r5
+    tst r5, r5
+    bt xref_0604505C
+    mov.l .L_pool_06045150, r0
+    shlr2 r5
+    add r5, r0
+    mov.w @r0+, r5
+    mov.w @r0+, r6
+    shll2 r5
+    shll2 r6
+xref_0604510C:
+    neg r5, r0
+    mov.l r6, @-r15
+    mov.l r5, @-r15
+    mov.l r0, @-r15
+    mov.l r6, @-r15
+    mov #0x3, r3
+.L_06045118:
+    clrmac
+    mov r4, r5
+    mov r15, r6
+    mac.l @r6+, @r5+
+    mac.l @r6+, @r5+
+    add #-0x8, r5
+    sts mach, r0
+    sts macl, r1
+    clrmac
+    mac.l @r6+, @r5+
+    xtrct r0, r1
+    mov.l r1, @(0, r4)
+    mac.l @r6+, @r5+
+    sts mach, r0
+    sts macl, r2
+    xtrct r0, r2
+    mov.l r2, @(4, r4)
+    dt r3
+    bf/s .L_06045118
+    add #0x10, r4
+    add #0x10, r15
+    rts
+    add #-0x30, r4
+.L_wpool_06045146:
+    .2byte 0x0000
+    .balign 4
+.L_pool_06045148:
+    .4byte 0x28BE60DC
+.L_pool_0604514C:
+    .4byte 0x0000FFF0
+.L_pool_06045150:
+    .4byte DAT_0604833C

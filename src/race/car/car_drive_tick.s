@@ -4,7 +4,7 @@
     .global car_drive_tick
 car_drive_tick:
     sts.l pr, @-r15
-    mov.l .L_pool_0604D3C0, r13
+    mov.l .L_input_step_0604D3C0, r13
     jsr @r13
     nop
 DAT_0604D388:
@@ -18,7 +18,7 @@ DAT_0604D388:
     mov.l .L_kmh_and_wheel_turn_0604D3C8, r13
     jsr @r13
     nop
-    mov.l .L_pool_0604D3CC, r13
+    mov.l .L_drive_timers_step_0604D3CC, r13
     jsr @r13
     nop
     mov.l .L_front_wheel_angle_step_0604D3D0, r13
@@ -41,14 +41,14 @@ xref_0604D3B2:
 .L_CAR_MANUAL_0604D3BE:
     .2byte CAR_MANUAL
     .balign 4
-.L_pool_0604D3C0:
-    .4byte FUN_06036CEC
+.L_input_step_0604D3C0:
+    .4byte input_step
 .L_scale_controls_0604D3C4:
     .4byte scale_controls
 .L_kmh_and_wheel_turn_0604D3C8:
     .4byte kmh_and_wheel_turn
-.L_pool_0604D3CC:
-    .4byte FUN_0604D758
+.L_drive_timers_step_0604D3CC:
+    .4byte drive_timers_step
 .L_front_wheel_angle_step_0604D3D0:
     .4byte front_wheel_angle_step
 .L_gearbox_manual_0604D3D4:
@@ -59,15 +59,15 @@ xref_0604D3DA:
     jsr @r13
     nop
 .L_0604D3DE:
-    mov.l .L_pool_0604D41C, r13
+    mov.l .L_slip_cap_loss_step_0604D41C, r13
     jsr @r13
 xref_0604D3E2:
     nop
-    mov.l .L_pool_0604D420, r13
+    mov.l .L_engine_and_brake_forces_0604D420, r13
     jsr @r13
     nop
 xref_0604D3EA:
-    mov.l .L_pool_0604D424, r13
+    mov.l .L_roll_sines_0604D424, r13
     jsr @r13
     nop
     mov.l .L_tyre_grip_limits_0604D428, r13
@@ -102,12 +102,12 @@ xref_0604D412:
     .balign 4
 .L_gearbox_automatic_0604D418:
     .4byte gearbox_automatic
-.L_pool_0604D41C:
-    .4byte FUN_0604DAD8
-.L_pool_0604D420:
-    .4byte FUN_0604DB10
-.L_pool_0604D424:
-    .4byte FUN_0604DD04
+.L_slip_cap_loss_step_0604D41C:
+    .4byte slip_cap_loss_step
+.L_engine_and_brake_forces_0604D420:
+    .4byte engine_and_brake_forces
+.L_roll_sines_0604D424:
+    .4byte roll_sines
 .L_tyre_grip_limits_0604D428:
     .4byte tyre_grip_limits
 .L_grip_events_0604D42C:
@@ -127,7 +127,7 @@ xref_0604D412:
     mov.l .L_car_camera_yaw_0604D4A4, r13
     jsr @r13
     nop
-    mov.l .L_pool_0604D4A8, r13
+    mov.l .L_speed_step_0604D4A8, r13
     jsr @r13
     nop
     mov.l .L_move_car_0604D4AC, r13
@@ -179,8 +179,8 @@ DAT_0604D46C:
     .4byte turn_car
 .L_car_camera_yaw_0604D4A4:
     .4byte car_camera_yaw
-.L_pool_0604D4A8:
-    .4byte FUN_060366EC
+.L_speed_step_0604D4A8:
+    .4byte speed_step
 .L_move_car_0604D4AC:
     .4byte move_car
 .L_KEYS_HELD_PTR_0604D4B0:
@@ -223,7 +223,7 @@ DAT_0604D46C:
     mov.l .L_front_wheel_angle_step_0604D5DC, r13
     jsr @r13
     nop
-    mov.l .L_pool_0604D5E0, r13
+    mov.l .L_engine_and_brake_forces_0604D5E0, r13
     jsr @r13
     nop
     mov.l .L_car_camera_yaw_0604D5E4, r13
@@ -268,7 +268,7 @@ DAT_0604D540:
     mov.l .L_gearbox_automatic_0604D5EC, r13
     jsr @r13
     nop
-    mov.l .L_pool_0604D5F0, r13
+    mov.l .L_speed_step_0604D5F0, r13
     jsr @r13
     nop
     mov.l .L_move_car_0604D5F4, r13
@@ -287,7 +287,7 @@ DAT_0604D540:
     nop
 DAT_0604D570:
     sts.l pr, @-r15
-    mov.l .L_pool_0604D5F8, r13
+    mov.l .L_grid_input_step_0604D5F8, r13
     jsr @r13
     nop
     mov.l .L_pool_0604D5FC, r1

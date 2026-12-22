@@ -122,7 +122,7 @@ camera_keyframe_next:
 .L_pool_camera_vdp1_1p_at:
     .4byte vdp1_setup_one_player
 .L_pool_camera_vdp1_2p_at:
-    .4byte FUN_06047A08
+    .4byte vdp1_setup_two_player
 .L_pool_camera_view2_offset_at:
     .4byte .L_wpool_0604F0BC
 .L_pool_camera_framing_at:
@@ -209,7 +209,7 @@ livery_livery_done:
     nop  /* align */
     .balign 4
 .L_pool_livery_relocate_at:
-    .4byte FUN_060482F8
+    .4byte move_texture_list
 .L_pool_livery_transmission_at:
     .4byte 0x060540B8
     /* == Ultimate: reflection == */
@@ -357,7 +357,7 @@ endurance_ee_plain:
 .L_pool_endurance_ee_block_at:
     .4byte 0x06018700
 .L_pool_endurance_ee_song_at:
-    .4byte FUN_06030B7C
+    .4byte play_course_song
     /* == Ultimate: camera == */
     /* Cave: the unreferenced function at 0603C994, after patches/endurance.s. */
 camera_ending_select:
@@ -380,7 +380,7 @@ camera_end_tail:
 .L_pool_camera_end_local_at:
     .4byte 0x0601BD2E
 .L_pool_camera_end_setup_at:
-    .4byte FUN_0603209C
+    .4byte ending_start
     /* == Ultimate: camera == */
     /* Cave: the unreferenced function at 0603C994, after ending_select. */
 camera_lens_select:
@@ -401,7 +401,7 @@ camera_ls_set:
 .L_pool_camera_ls_course_at:
     .4byte COURSE
 .L_pool_camera_ls_setter_at:
-    .4byte FUN_060456A8
+    .4byte set_lens
     /* == Ultimate: camera == */
     /* Each camera keeps its own blend state. In Link Battle (and XBAND) every */
     /* Saturn runs both players' cameras, its own player's on screen: the */

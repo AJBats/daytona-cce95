@@ -3,7 +3,7 @@
     .global render_start_both
 render_start_both:
     sts.l pr, @-r15
-    bsr FUN_0604562C
+    bsr render_start_each
     nop
     lds.l @r15+, pr
     rts
@@ -15,8 +15,8 @@ render_start_both:
 .L_wpool_060455F2:
     .2byte 0x0000
     .balign 4
-.L_pool_060455F4:
-    .4byte FUN_060477B4
+.L_clear_buckets_060455F4:
+    .4byte clear_buckets
 .L_camera_view_2p_060455F8:
     /* == Ultimate: camera == */
     .4byte camera_view_2p  /* was 06047A08, the 2P VDP1 setup */
@@ -24,8 +24,8 @@ render_start_both:
     .4byte 0x0605781A
 .L_pool_06045600:
     .4byte 0x06057C1A
-.L_pool_06045604:
-    .4byte FUN_060455D0
+.L_render_setup_two_player_slave_06045604:
+    .4byte render_setup_two_player_slave
 .L_pool_06045608:
     .4byte 0x06007500
 .L_pool_0604560C:

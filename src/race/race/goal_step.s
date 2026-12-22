@@ -41,10 +41,10 @@ goal_step:
     mov.l .L_play_goal_music_06031958, r3
     jsr @r3
     nop
-    mov.l .L_pool_0603195C, r2
+    mov.l .L_stop_sounds_0603195C, r2
     jsr @r2
     nop
-    mov.l .L_pool_06031960, r3
+    mov.l .L_hud_off_06031960, r3
     jsr @r3
     nop
     mov.w r13, @r14
@@ -71,7 +71,7 @@ goal_step:
     extu.b r3, r3
     mov.l .L_pool_06031974, r0
     mov.b r13, @(r0, r3)
-    mov.l .L_pool_06031978, r3
+    mov.l .L_goal_letters_start_06031978, r3
     jsr @r3
     nop
     mov #0x6, r3
@@ -82,7 +82,7 @@ goal_step:
     add #0x1, r2
     mov.b r2, @r12
 .L_060318DC:
-    mov.l .L_pool_0603197C, r3
+    mov.l .L_player_chase_camera_step_0603197C, r3
     jsr @r3
     mov r11, r4
     mov.w @r14, r2
@@ -96,7 +96,7 @@ goal_step:
     nop
 .L_060318F4:
     mov.w r13, @r14
-    mov.l .L_pool_06031980, r1
+    mov.l .L_change_view_06031980, r1
     jsr @r1
     mov #0x2, r4
     mov.b @r12, r3
@@ -104,7 +104,7 @@ goal_step:
     bra .L_060319F2
     mov.b r3, @r12
 .L_06031904:
-    mov.l .L_pool_0603197C, r3
+    mov.l .L_player_chase_camera_step_0603197C, r3
     jsr @r3
     mov r11, r4
     mov.w @r14, r2
@@ -114,7 +114,7 @@ goal_step:
     mov #0x12, r2
     cmp/gt r2, r3
     bf .L_060319F2
-    mov.l .L_pool_06031984, r1
+    mov.l .L_camera_script_reset_06031984, r1
     jsr @r1
     mov.w r13, @r14
     mov.b @r12, r3
@@ -122,7 +122,7 @@ goal_step:
     bra .L_060319F2
     mov.b r3, @r12
 .L_06031926:
-    mov.l .L_pool_06031988, r1
+    mov.l .L_goal_camera_step_06031988, r1
     jsr @r1
     nop
     mov.w @r14, r2
@@ -152,10 +152,10 @@ goal_step:
     .4byte SCENE_TICKS
 .L_play_goal_music_06031958:
     .4byte play_goal_music
-.L_pool_0603195C:
-    .4byte FUN_06030C9E
-.L_pool_06031960:
-    .4byte FUN_0602F168
+.L_stop_sounds_0603195C:
+    .4byte stop_sounds
+.L_hud_off_06031960:
+    .4byte hud_off
 .L_pool_06031964:
     .4byte 0x002FC233
 .L_COURSE_06031968:
@@ -167,18 +167,18 @@ goal_step:
     .4byte .L_wpool_bgm_tables_bgm_goal_words  /* was 0604F49C */
 .L_pool_06031974:
     .4byte 0x06051F82
-.L_pool_06031978:
-    .4byte FUN_0603252C
-.L_pool_0603197C:
-    .4byte FUN_0603004C
-.L_pool_06031980:
-    .4byte FUN_06030A1C
-.L_pool_06031984:
-    .4byte FUN_06030824
-.L_pool_06031988:
-    .4byte FUN_0603083C
+.L_goal_letters_start_06031978:
+    .4byte goal_letters_start
+.L_player_chase_camera_step_0603197C:
+    .4byte player_chase_camera_step
+.L_change_view_06031980:
+    .4byte change_view
+.L_camera_script_reset_06031984:
+    .4byte camera_script_reset
+.L_goal_camera_step_06031988:
+    .4byte goal_camera_step
 .L_0603198C:
-    mov.l .L_pool_06031A38, r2
+    mov.l .L_goal_camera_step_06031A38, r2
     jsr @r2
     nop
     mov.w @r14, r3
@@ -212,7 +212,7 @@ goal_step:
     extu.b r0, r0
     cmp/eq r0, r11
     bf .L_060319D2
-    mov.l .L_pool_06031A4C, r1
+    mov.l .L_goal_letters_step_06031A4C, r1
     jsr @r1
     nop
 .L_060319D2:

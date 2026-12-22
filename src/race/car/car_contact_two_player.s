@@ -72,7 +72,7 @@ car_contact_two_player:
 .L_0603AF80:
     mov.l @(60, r13), r2
     extu.w r1, r1
-    bsr FUN_0603AB14
+    bsr note_contact_side
     nop
     cmp/gt r1, r4
     bt .L_0603AF90

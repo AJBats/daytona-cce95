@@ -97,19 +97,19 @@ split_sectors_by_cost:
     .balign 4
 .L_pool_06029F0C:
     .4byte 0x0605173C
-.L_pool_06029F10:
-    .4byte FUN_0602AA84
+.L_clear_sectors_drawn_06029F10:
+    .4byte clear_sectors_drawn
 .L_CAMERA_06029F14:
     .4byte CAMERA
 .L_sector_fallback_sector_lookup_06029F18:
     /* == Ultimate: sector_fallback == */
     .4byte sector_fallback_sector_lookup  /* the view build's sector lookup, was 0602A6EC */
-.L_pool_06029F1C:
-    .4byte FUN_0602A958
+.L_camera_road_direction_06029F1C:
+    .4byte camera_road_direction
 .L_pool_06029F20:
     .4byte 0x00014000
-.L_pool_06029F24:
-    .4byte FUN_060456C8
+.L_set_near_plane_context_06029F24:
+    .4byte set_near_plane_context
 .L_pool_06029F28:
     .4byte 0x00000052
 .L_pool_06029F2C:
@@ -134,8 +134,8 @@ split_sectors_by_cost:
     .4byte 0x06005100
 .L_pool_06029F54:
     .4byte 0x0605450C
-.L_pool_06029F58:
-    .4byte FUN_0602A048
+.L_draw_sectors_slave_06029F58:
+    .4byte draw_sectors_slave
 .L_pool_06029F5C:
     .4byte 0x06007500
 .L_pool_06029F60:

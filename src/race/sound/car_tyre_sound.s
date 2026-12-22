@@ -115,7 +115,7 @@ tyre_sound_send:
     bf .L_060390D8
     mov #0x9, r6
     mov #0x1, r5
-    bsr FUN_06039AA4
+    bsr car_sound
     mov r14, r4
     mov.w .L_wpool_06039160, r2
     mov.w .L_CAR_SOUND_TIMER_0603915E, r0
@@ -141,7 +141,7 @@ tyre_sound_send:
     bt .L_06039102
     mov #0xC, r6
     mov #0x1, r5
-    bsr FUN_06039AA4
+    bsr car_sound
     mov r14, r4
 .L_06039102:
     mov #-0x2, r3

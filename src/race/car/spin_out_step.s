@@ -28,7 +28,7 @@ spin_out_step:
     mov.w .L_CAR_SPIN_OUT_06039EAA, r0
     mov.l r13, @-r15
     sts.l pr, @-r15
-    mov.l .L_pool_06039EBC, r13
+    mov.l .L_car_sound_06039EBC, r13
     mov.l @(r0, r14), r0
     tst r0, r0
     bt .L_06039E46
@@ -66,7 +66,7 @@ spin_out_step:
 .L_06039E16:
     mov.w .L_wpool_06039EB0, r5
     mov.w .L_wpool_06039EB2, r4
-    mov.l .L_pool_06039EC8, r2
+    mov.l .L_multiply_fixed_06039EC8, r2
     jsr @r2
     mov.w r0, @(26, r14)
     mov.l @(CAR_SPEED, r14), r3
@@ -162,14 +162,14 @@ xref_06039E4E:
 .L_wpool_06039EBA:
     .2byte 0xFFFF
     .balign 4
-.L_pool_06039EBC:
-    .4byte FUN_06039AA4
+.L_car_sound_06039EBC:
+    .4byte car_sound
 .L_pool_06039EC0:
     .4byte 0x002E0224
 .L_pool_06039EC4:
     .4byte 0x002E02B4
-.L_pool_06039EC8:
-    .4byte FUN_06048180
+.L_multiply_fixed_06039EC8:
+    .4byte multiply_fixed
 .L_pool_06039ECC:
     .4byte 0xBFFFFFFF
 .L_pool_06039ED0:

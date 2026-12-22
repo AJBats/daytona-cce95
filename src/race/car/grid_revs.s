@@ -63,8 +63,8 @@ grid_revs:
     .4byte sine
 .L_cosine_060399B4:
     .4byte cosine
-.L_pool_060399B8:
-    .4byte FUN_0603B248
+.L_ai_cars_contact_060399B8:
+    .4byte ai_cars_contact
 .L_AI_CAR_COUNT_060399BC:
     .4byte AI_CAR_COUNT
 .L_060399C0:

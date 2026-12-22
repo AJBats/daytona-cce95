@@ -49,10 +49,10 @@ draw_view:
     mov.l r1, @-r15
     mov.l r0, @-r15
     sts.l pr, @-r15
-    mov.l .L_pool_06029C1C, r0
+    mov.l .L_matrix_reset_06029C1C, r0
     jsr @r0
     nop
-    mov.l .L_pool_06029C20, r0
+    mov.l .L_matrix_identity_06029C20, r0
     jsr @r0
     nop
     mov.l .L_VIEW_MIRRORED_06029C24, r0
@@ -63,7 +63,7 @@ draw_view:
     mov #0x1, r6
     shll16 r6
     neg r6, r5
-    mov.l .L_pool_06029C28, r0
+    mov.l .L_matrix_scale_06029C28, r0
     jsr @r0
     mov r6, r7
 .L_06029ABA:
@@ -71,21 +71,21 @@ draw_view:
     mov.l @r0, r0
     add #CAM_OFFSET_X, r0
     mov r0, r5
-    mov.l .L_pool_06029C30, r0
+    mov.l .L_matrix_translate_by_06029C30, r0
     jsr @r0
     nop
     mov.l .L_CAMERA_06029C2C, r8
     mov.l @r8, r8
     mov.w @(CAM_ROLL, r8), r0
-    mov.l .L_pool_06029C34, r1
+    mov.l .L_matrix_rotate_z_06029C34, r1
     jsr @r1
     neg r0, r0
     mov.w @(CAM_PITCH, r8), r0
-    mov.l .L_pool_06029C38, r1
+    mov.l .L_matrix_rotate_x_06029C38, r1
     jsr @r1
     neg r0, r0
     mov.w @(CAM_YAW, r8), r0
-    mov.l .L_pool_06029C3C, r1
+    mov.l .L_matrix_rotate_y_06029C3C, r1
     jsr @r1
     neg r0, r0
     mov.l @(CAM_AT_X, r8), r5
@@ -97,25 +97,25 @@ draw_view:
     mov.l r7, @-r15
     mov.l r6, @-r15
     mov.l r5, @-r15
-    mov.l .L_pool_06029C30, r0
+    mov.l .L_matrix_translate_by_06029C30, r0
     jsr @r0
     mov r15, r5
     add #0xC, r15
     mov.l .L_CAMERA_06029C2C, r5
     mov.l @r5, r5
-    mov.l .L_pool_06029C40, r0
+    mov.l .L_view_matrix_inverse_06029C40, r0
     jsr @r0
     nop
     mov.l .L_pool_06029C44, r5
-    mov.l .L_pool_06029C48, r0
+    mov.l .L_matrix_store_06029C48, r0
     jsr @r0
     nop
     mov.l .L_pool_06029C4C, r5
-    mov.l .L_pool_06029C48, r0
+    mov.l .L_matrix_store_06029C48, r0
     jsr @r0
     nop
     mov.l .L_pool_06029C50, r5
-    mov.l .L_pool_06029C48, r0
+    mov.l .L_matrix_store_06029C48, r0
     jsr @r0
     nop
     mov.l r4, @-r15
@@ -124,7 +124,7 @@ draw_view:
     tst r0, r0
     bt .L_06029B32
     mov.l .L_CAR_2_06029C58, r5
-    mov.l .L_pool_06029C5C, r0
+    mov.l .L_draw_ghost_car_06029C5C, r0
     jsr @r0
     nop
 .L_06029B32:
@@ -185,12 +185,12 @@ car_job_view2:
     mov.l .L_CAMERA_CAR_06029C6C, r6
     mov.l @r6, r6
     mov.l r4, @-r15
-    mov.l .L_pool_06029C80, r0
+    mov.l .L_draw_course_objects_06029C80, r0
     jsr @r0
     nop
     mov.l @r15+, r4
     mov.l r4, @-r15
-    mov.l .L_pool_06029C84, r0
+    mov.l .L_draw_start_lights_06029C84, r0
     jsr @r0
     mov #0x0, r5
     mov.l @r15+, r4
@@ -200,7 +200,7 @@ car_job_view2:
     bt/s .L_06029BBC
     nop
     mov.l r4, @-r15
-    mov.l .L_pool_06029C84, r0
+    mov.l .L_draw_start_lights_06029C84, r0
     jsr @r0
     mov #0x1, r5
     mov.l @r15+, r4
@@ -216,7 +216,7 @@ car_job_view2:
     mov.l .L_CAMERA_CAR_06029C6C, r5
     mov.l @r5, r5
     mov.l r4, @-r15
-    mov.l .L_pool_06029C94, r0
+    mov.l .L_draw_pit_crew_06029C94, r0
     jsr @r0
     nop
     mov.l @r15+, r4
@@ -226,11 +226,11 @@ car_job_view2:
     mov r0, r5
     mov r0, r6
     mov r0, r7
-    mov.l .L_pool_06029C28, r0
+    mov.l .L_matrix_scale_06029C28, r0
     jsr @r0
     nop
     mov.l .L_pool_06029C50, r5
-    mov.l .L_pool_06029C48, r0
+    mov.l .L_matrix_store_06029C48, r0
     jsr @r0
     nop
     mov.l .L_course_list_course_draw_06029C9C, r0
@@ -255,34 +255,34 @@ car_job_view2:
     rts
     nop
     .balign 4
-.L_pool_06029C1C:
-    .4byte FUN_06044D74
-.L_pool_06029C20:
-    .4byte FUN_06044D80
+.L_matrix_reset_06029C1C:
+    .4byte matrix_reset
+.L_matrix_identity_06029C20:
+    .4byte matrix_identity
 .L_VIEW_MIRRORED_06029C24:
     .4byte VIEW_MIRRORED
-.L_pool_06029C28:
-    .4byte FUN_06044F30
+.L_matrix_scale_06029C28:
+    .4byte matrix_scale
 .L_CAMERA_06029C2C:
     /* == Ultimate: car_job == */
     /* The view's own literals, rewritten unchanged so the code above can name */
     /* them, and its call of 0603E488 pointed at car_start. */
 .L_pool_car_job_camera_at:
     .4byte CAMERA
-.L_pool_06029C30:
-    .4byte FUN_06044E3C
-.L_pool_06029C34:
-    .4byte FUN_060450F2
-.L_pool_06029C38:
-    .4byte FUN_06045006
-.L_pool_06029C3C:
-    .4byte FUN_0604507E
-.L_pool_06029C40:
-    .4byte FUN_06029CA0
+.L_matrix_translate_by_06029C30:
+    .4byte matrix_translate_by
+.L_matrix_rotate_z_06029C34:
+    .4byte matrix_rotate_z
+.L_matrix_rotate_x_06029C38:
+    .4byte matrix_rotate_x
+.L_matrix_rotate_y_06029C3C:
+    .4byte matrix_rotate_y
+.L_view_matrix_inverse_06029C40:
+    .4byte view_matrix_inverse
 .L_pool_06029C44:
     .4byte 0x06051678
-.L_pool_06029C48:
-    .4byte FUN_06044DF4
+.L_matrix_store_06029C48:
+    .4byte matrix_store
 .L_pool_06029C4C:
     .4byte 0x060516D8
 .L_pool_06029C50:
@@ -291,8 +291,8 @@ car_job_view2:
     .4byte TWO_CARS
 .L_CAR_2_06029C58:
     .4byte CAR_2
-.L_pool_06029C5C:
-    .4byte FUN_060405CC
+.L_draw_ghost_car_06029C5C:
+    .4byte draw_ghost_car
 .L_pool_06029C60:
     /* == Ultimate: car_job == */
 .L_pool_car_job_mode_at:
@@ -314,18 +314,18 @@ car_job_view2:
     .4byte 0x06054921
 .L_pool_06029C7C:
     .4byte 0x0605173C
-.L_pool_06029C80:
-    .4byte FUN_0604208C
-.L_pool_06029C84:
-    .4byte FUN_06043384
+.L_draw_course_objects_06029C80:
+    .4byte draw_course_objects
+.L_draw_start_lights_06029C84:
+    .4byte draw_start_lights
 .L_pool_06029C88:
     .4byte 0x06054922
 .L_pool_06029C8C:
     .4byte 0x060520C6
 .L_CURRENT_PLAYER_06029C90:
     .4byte CURRENT_PLAYER
-.L_pool_06029C94:
-    .4byte FUN_06043110
+.L_draw_pit_crew_06029C94:
+    .4byte draw_pit_crew
 .L_pool_06029C98:
     .4byte 0x00200000
 .L_course_list_course_draw_06029C9C:

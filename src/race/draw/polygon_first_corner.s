@@ -69,7 +69,7 @@ line_direction_past_out:
     /* pick. r10 is the cut's own, restored by its epilogue after this returns. */
 line_direction_guard_last:
     sts.l pr, @-r15
-    bsr FUN_060472CC
+    bsr cut_polygon_commands
     nop
     mov.w @(136, gbr), r0
     mov.l .L_pool_line_direction_list_at, r7

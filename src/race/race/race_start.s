@@ -84,11 +84,11 @@ race_start:
     sts.l pr, @-r15
     sts.l macl, @-r15
     add #-0x8, r15
-    mov.l .L_pool_060293A0, r1
+    mov.l .L_clear_screens_060293A0, r1
     mov.b r12, @r3
     jsr @r1
     mov.b r14, @r2
-    mov.l .L_pool_060293A4, r3
+    mov.l .L_screen_off_060293A4, r3
     jsr @r3
     nop
     mov.l .L_pool_060293A8, r13
@@ -113,7 +113,7 @@ race_start:
     bra .L_06029250
     mov.b r14, @r13
 .L_06029232:
-    mov.l .L_pool_060293B4, r1
+    mov.l .L_link_is_starting_060293B4, r1
     jsr @r1
     nop
     mov.l .L_pool_060293B8, r3
@@ -131,7 +131,7 @@ race_start:
 .L_0602924E:
     mov.b r14, @r13
 .L_06029250:
-    mov.l .L_pool_060293C0, r3
+    mov.l .L_draw_setup_060293C0, r3
     jsr @r3
     nop
     mov.l .L_TWO_PLAYER_060293C4, r8
@@ -160,7 +160,7 @@ race_start:
     nop
     mov.l .L_COURSE_060293E4, r2
     mov.b @r2, r4
-    mov.l .L_pool_060293E8, r3
+    mov.l .L_load_ground_060293E8, r3
     jsr @r3
     extu.b r4, r4
     mov.l .L_pool_060293EC, r5
@@ -168,7 +168,7 @@ race_start:
     mov.l .L_pool_060293F4, r2
     jsr @r2
     nop
-    mov.l .L_pool_060293F8, r3
+    mov.l .L_recording_start_060293F8, r3
     jsr @r3
     nop
     mov.l .L_pool_060293FC, r2
@@ -178,14 +178,14 @@ race_start:
     mov.b @r3, r0
     tst r0, r0
     bt .L_060292AE
-    mov.l .L_pool_06029404, r2
+    mov.l .L_replay_setup_06029404, r2
     jsr @r2
     nop
 .L_060292AE:
-    mov.l .L_pool_06029408, r3
+    mov.l .L_race_records_setup_06029408, r3
     jsr @r3
     nop
-    mov.l .L_pool_0602940C, r2
+    mov.l .L_screens_setup_0602940C, r2
     jsr @r2
     nop
     mov #0x74, r3
@@ -203,17 +203,17 @@ race_start:
     mov.b @r3, r1
     tst r1, r1
     bt .L_060292DE
-    mov.l .L_pool_0602941C, r2
+    mov.l .L_course_objects_setup_0602941C, r2
     jsr @r2
     nop
 .L_060292DE:
-    mov.l .L_pool_06029420, r3
+    mov.l .L_ai_cars_setup_06029420, r3
     jsr @r3
     nop
     mov.l .L_pool_06029424, r2
     jsr @r2
     nop
-    mov.l .L_pool_06029428, r3
+    mov.l .L_cars_setup_06029428, r3
     jsr @r3
     nop
     mov.l .L_first_car_tick_0602942C, r2
@@ -261,7 +261,7 @@ race_start:
     mov.b r13, @r1
     jsr @r3
     mov r13, r4
-    mov.l .L_pool_06029444, r2
+    mov.l .L_camera_to_car_06029444, r2
     jsr @r2
     nop
     mov.b @r8, r0
@@ -272,25 +272,25 @@ race_start:
     cmp/eq r2, r3
     bf .L_0602935A
 .L_06029354:
-    mov.l .L_pool_06029448, r2
+    mov.l .L_draw_gearbox_sign_06029448, r2
     jsr @r2
     extu.b r13, r4
 .L_0602935A:
-    mov.l .L_pool_0602944C, r3
+    mov.l .L_place_lap_setup_0602944C, r3
     jsr @r3
     extu.b r13, r4
     mov.b @r10, r0
     tst r0, r0
     bt .L_06029380
     mov #0x5, r3
-    mov.l .L_pool_06029450, r2
+    mov.l .L_autopilot_place_06029450, r2
     mov.b r3, @r9
     jsr @r2
     mov #0x0, r4
-    mov.l .L_pool_06029454, r3
+    mov.l .L_attract_cameras_start_06029454, r3
     jsr @r3
     nop
-    mov.l .L_pool_06029458, r2
+    mov.l .L_records_screen_start_06029458, r2
     jsr @r2
     nop
     bra .L_06029476
@@ -303,7 +303,7 @@ race_start:
     mov.b r14, @r9
     mov.l @r15, r2
     mov.b r14, @r2
-    mov.l .L_pool_06029460, r2
+    mov.l .L_start_setup_06029460, r2
     jsr @r2
     nop
     bra .L_0602946A
@@ -313,24 +313,24 @@ race_start:
     .4byte 0x0605223D
 .L_pool_0602939C:
     .4byte 0x06051F92
-.L_pool_060293A0:
-    .4byte FUN_0602CC84
-.L_pool_060293A4:
-    .4byte FUN_0602D046
+.L_clear_screens_060293A0:
+    .4byte clear_screens
+.L_screen_off_060293A4:
+    .4byte screen_off
 .L_pool_060293A8:
     .4byte 0x0605160A
 .L_pool_060293AC:
     .4byte 0x002FC233
 .L_pool_060293B0:
     .4byte 0x002FC21C
-.L_pool_060293B4:
-    .4byte FUN_0603468E
+.L_link_is_starting_060293B4:
+    .4byte link_is_starting
 .L_pool_060293B8:
     .4byte 0x002FC220
 .L_pool_060293BC:
     .4byte 0x002FC236
-.L_pool_060293C0:
-    .4byte FUN_06029998
+.L_draw_setup_060293C0:
+    .4byte draw_setup
 .L_TWO_PLAYER_060293C4:
     .4byte TWO_PLAYER
 .L_pool_060293C8:
@@ -351,40 +351,40 @@ race_start:
     .4byte DAT_0604ED08
 .L_COURSE_060293E4:
     .4byte COURSE
-.L_pool_060293E8:
-    .4byte FUN_06033AAC
+.L_load_ground_060293E8:
+    .4byte load_ground
 .L_pool_060293EC:
     .4byte 0x002DC000
 .L_pool_060293F0:
     .4byte DAT_0604ED14
 .L_pool_060293F4:
     .4byte 0x060058B4
-.L_pool_060293F8:
-    .4byte FUN_06044138
+.L_recording_start_060293F8:
+    .4byte recording_start
 .L_pool_060293FC:
     .4byte 0x06013AF4
 .L_IS_REPLAY_06029400:
     .4byte IS_REPLAY
-.L_pool_06029404:
-    .4byte FUN_060336C8
-.L_pool_06029408:
-    .4byte FUN_0602B22C
-.L_pool_0602940C:
-    .4byte FUN_0602CD98
+.L_replay_setup_06029404:
+    .4byte replay_setup
+.L_race_records_setup_06029408:
+    .4byte race_records_setup
+.L_screens_setup_0602940C:
+    .4byte screens_setup
 .L_CAMERA_06029410:
     .4byte CAMERA
 .L_CAMERAS_06029414:
     .4byte CAMERAS
 .L_pool_06029418:
     .4byte 0x06054921
-.L_pool_0602941C:
-    .4byte FUN_0604148C
-.L_pool_06029420:
-    .4byte FUN_0603CE88
+.L_course_objects_setup_0602941C:
+    .4byte course_objects_setup
+.L_ai_cars_setup_06029420:
+    .4byte ai_cars_setup
 .L_pool_06029424:
     .4byte 0x06013C78
-.L_pool_06029428:
-    .4byte FUN_06034CEC
+.L_cars_setup_06029428:
+    .4byte cars_setup
 .L_first_car_tick_0602942C:
     .4byte first_car_tick
 .L_pool_06029430:
@@ -397,22 +397,22 @@ race_start:
     .4byte CURRENT_PLAYER
 .L_camera_setup_06029440:
     .4byte camera_setup
-.L_pool_06029444:
-    .4byte FUN_0602FFC0
-.L_pool_06029448:
-    .4byte FUN_0602CF10
-.L_pool_0602944C:
-    .4byte FUN_0602C020
-.L_pool_06029450:
-    .4byte FUN_0603D980
-.L_pool_06029454:
-    .4byte FUN_06031CC2
-.L_pool_06029458:
-    .4byte FUN_0603B940
+.L_camera_to_car_06029444:
+    .4byte camera_to_car
+.L_draw_gearbox_sign_06029448:
+    .4byte draw_gearbox_sign
+.L_place_lap_setup_0602944C:
+    .4byte place_lap_setup
+.L_autopilot_place_06029450:
+    .4byte autopilot_place
+.L_attract_cameras_start_06029454:
+    .4byte attract_cameras_start
+.L_records_screen_start_06029458:
+    .4byte records_screen_start
 .L_pool_0602945C:
     .4byte 0x0605492E
-.L_pool_06029460:
-    .4byte FUN_06030EC8
+.L_start_setup_06029460:
+    .4byte start_setup
 .L_06029464:
     mov.b r12, @r9
     mov.l @r15, r2
@@ -437,7 +437,7 @@ race_start:
     mov.b @r3, r1
     tst r1, r1
     bt .L_06029492
-    mov.l .L_pool_06029550, r1
+    mov.l .L_replay_camera_setup_06029550, r1
     jsr @r1
     nop
 .L_06029492:
@@ -477,11 +477,11 @@ race_start:
     tst r0, r0
     bt .L_060294D6
     mov.w .L_wpool_0602953C, r4
-    mov.l .L_pool_06029570, r3
+    mov.l .L_set_color_offsets_06029570, r3
     jsr @r3
     nop
 .L_060294D6:
-    mov.l .L_pool_06029574, r2
+    mov.l .L_screen_on_06029574, r2
     jsr @r2
     nop
     mov.l .L_pool_06029578, r3
@@ -490,7 +490,7 @@ race_start:
     mov.b @r10, r0
     tst r0, r0
     bt .L_06029502
-    mov.l .L_pool_0602957C, r3
+    mov.l .L_play_song_other_way_0602957C, r3
     /* == Ultimate: attract == */
     mov #32, r4  /* attract demo: track 18 -> 32 */
     add #0x8, r15
@@ -511,7 +511,7 @@ race_start:
     bt .L_06029524
     /* == Ultimate: music_tracks == */
     mov #22, r4
-    mov.l .L_pool_06029580, r2
+    mov.l .L_play_song_06029580, r2
     add #0x8, r15
     lds.l @r15+, macl
     lds.l @r15+, pr
@@ -549,8 +549,8 @@ race_start:
     .4byte 0x06013361
 .L_IS_REPLAY_0602954C:
     .4byte IS_REPLAY
-.L_pool_06029550:
-    .4byte FUN_060336FA
+.L_replay_camera_setup_06029550:
+    .4byte replay_camera_setup
 .L_SOUND_ON_06029554:
     .4byte SOUND_ON
 .L_IS_ATTRACT_06029558:
@@ -565,16 +565,16 @@ race_start:
     .4byte START_PAUSES
 .L_pool_0602956C:
     .4byte 0x0601336C
-.L_pool_06029570:
-    .4byte FUN_0602F34A
-.L_pool_06029574:
-    .4byte FUN_0602D03A
+.L_set_color_offsets_06029570:
+    .4byte set_color_offsets
+.L_screen_on_06029574:
+    .4byte screen_on
 .L_pool_06029578:
     .4byte 0x060078BC
-.L_pool_0602957C:
-    .4byte FUN_06030C7C
-.L_pool_06029580:
-    .4byte FUN_06030C5A
+.L_play_song_other_way_0602957C:
+    .4byte play_song_other_way
+.L_play_song_06029580:
+    .4byte play_song
 .L_endurance_endurance_entry_06029584:
     /* == Ultimate: endurance == */
     .4byte endurance_endurance_entry  /* was 06030B7C */

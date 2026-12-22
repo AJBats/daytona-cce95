@@ -23,7 +23,7 @@ start_board_wait:
     mov r6, r5
     mov.l .L_pool_0602F10C, r3
     mov r0, r4
-    mov.l .L_pool_0602F0C8, r2
+    mov.l .L_clear_tiles_0602F0C8, r2
     /* == Ultimate: start_signal == */
     nop
     nop
@@ -51,8 +51,8 @@ start_board_wait:
     .4byte TWO_PLAYER
 .L_pool_0602F0C4:
     .4byte 0x25E6C000
-.L_pool_0602F0C8:
-    .4byte FUN_0602D102
+.L_clear_tiles_0602F0C8:
+    .4byte clear_tiles
 .L_pool_0602F0CC:
     .4byte 0x25E6C00A
 .L_pool_0602F0D0:
@@ -65,14 +65,14 @@ start_board_wait:
     .4byte DAT_0604D174
 .L_pool_0602F0E0:
     .4byte 0x25E6A524
-.L_pool_0602F0E4:
-    .4byte FUN_0602D052
+.L_put_tiles_0602F0E4:
+    .4byte put_tiles
 .L_pool_0602F0E8:
     .4byte 0x25E6A424
 .L_pool_0602F0EC:
     .4byte 0x25E6AB24
-.L_pool_0602F0F0:
-    .4byte FUN_0602EF5C
+.L_start_sign_task_0602F0F0:
+    .4byte start_sign_task
 .L_PAUSED_0602F0F4:
     .4byte PAUSED
 .L_pool_0602F0F8:

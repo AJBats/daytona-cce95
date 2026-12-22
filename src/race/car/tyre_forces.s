@@ -226,7 +226,7 @@ tyre_forces:
     mov.l @(r0, r1), r2
     cmp/pl r2
     bt .L_06035A50
-    bsr FUN_06035B0E
+    bsr start_brake_lock_timer
     nop
     mov r14, r0
 .L_06035A50:

@@ -101,7 +101,7 @@ load_player_car:
     jsr @r8
     mov r13, r0
     add #0x30, r0
-    mov.l .L_pool_06040390, r8
+    mov.l .L_divide_long_06040390, r8
     mov r4, r1
     mov.b r0, @r2
     mov.b r0, @r3
@@ -115,7 +115,7 @@ load_player_car:
     add #0x30, r0
     mov.b r0, @r2
     mov.b r0, @r3
-    mov.l .L_pool_06040398, r3
+    mov.l .L_load_models_06040398, r3
     jsr @r3
     mov.l @r10, r4
     mov.l .L_pool_06040394, r5
@@ -198,12 +198,12 @@ load_player_car:
     .4byte DAT_0604EC4C
 .L_pool_0604038C:
     .4byte 0x06008A5C
-.L_pool_06040390:
-    .4byte FUN_0604C88C
+.L_divide_long_06040390:
+    .4byte divide_long
 .L_pool_06040394:
     .4byte 0x060565D0
-.L_pool_06040398:
-    .4byte FUN_06048278
+.L_load_models_06040398:
+    .4byte load_models
 .L_car_choice_tex_load_0604039C:
     /* == Ultimate: car_choice == */
     .4byte car_choice_tex_load  /* was 0604828C, the TEX load */

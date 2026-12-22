@@ -33,5 +33,5 @@ attract_demo_vbl:
 .L_wpool_0603C98E:
     .2byte 0xFFFF
     .balign 4
-.L_pool_0603C990:
-    .4byte FUN_06048180
+.L_multiply_fixed_0603C990:
+    .4byte multiply_fixed

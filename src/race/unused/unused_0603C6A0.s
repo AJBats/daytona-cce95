@@ -78,7 +78,7 @@ sector_fallback_sector_done:
     nop
     .balign 4
 .L_pool_sector_fallback_lookup_at:
-    .4byte FUN_0602A6EC
+    .4byte camera_block
 .L_pool_sector_fallback_follow_at:
     .4byte CAMERA_CAR
 .L_pool_sector_fallback_blk_at:
@@ -129,7 +129,7 @@ car_choice_tex_go:
 .L_pool_car_choice_mode_at:
     .4byte 0x002FC233  /* 2 in two-player */
 .L_pool_car_choice_tex_loader:
-    .4byte FUN_0604828C
+    .4byte load_textures
     add #0x1, r14
     cmp/ge r10, r14
     bf/s .L_0603C714

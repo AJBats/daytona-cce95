@@ -22,8 +22,8 @@ count_scrape_ticks:
 .L_pool_06037D8C:
     /* == Ultimate: wall == */
     .4byte 0x0000C000
-.L_pool_06037D90:
-    .4byte FUN_06037B98
+.L_push_out_of_wall_06037D90:
+    .4byte push_out_of_wall
 .L_wpool_06037D94:
 DAT_06037D94:
     .2byte 0x011D

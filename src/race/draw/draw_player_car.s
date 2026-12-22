@@ -60,7 +60,7 @@ xref_06040634:
     mov #0x9, r1
     cmp/hs r1, r0
     bf .L_06040698
-    bra FUN_06040A7E
+    bra draw_player_horse
     nop
 .L_wpool_06040692:
     .2byte 0x0168
@@ -68,14 +68,14 @@ xref_06040634:
 .L_pool_06040694:
     .4byte DAT_06040B50
 .L_06040698:
-    mov.l .L_pool_060406B4, r0
+    mov.l .L_matrix_push_copy_060406B4, r0
     jsr @r0
     mov r4, r5
-    mov.l .L_pool_060406B8, r3
+    mov.l .L_matrix_translate_by_060406B8, r3
     jsr @r3
     stc gbr, r5
     mov.w .L_wpool_060406B2, r5
-    mov.l .L_pool_060406BC, r3
+    mov.l .L_in_view_060406BC, r3
     jsr @r3
     shll8 r5
     bt .L_060406C0
@@ -84,29 +84,29 @@ xref_06040634:
 .L_wpool_060406B2:
     .2byte 0x0575
     .balign 4
-.L_pool_060406B4:
-    .4byte FUN_06044DBA
-.L_pool_060406B8:
-    .4byte FUN_06044E3C
-.L_pool_060406BC:
-    .4byte FUN_06047670
+.L_matrix_push_copy_060406B4:
+    .4byte matrix_push_copy
+.L_matrix_translate_by_060406B8:
+    .4byte matrix_translate_by
+.L_in_view_060406BC:
+    .4byte in_view
 .L_060406C0:
     mov.w @(14, gbr), r0
     mov.w .L_wpool_06040764, r1
-    mov.l .L_pool_06040768, r3
+    mov.l .L_matrix_rotate_y_06040768, r3
     jsr @r3
     add r1, r0
     mov.w @(12, gbr), r0
     mov r0, r1
     mov.w @(410, gbr), r0
-    mov.l .L_pool_0604076C, r3
+    mov.l .L_matrix_rotate_x_0604076C, r3
     jsr @r3
     sub r1, r0
     mov.w @(16, gbr), r0
-    mov.l .L_pool_06040770, r3
+    mov.l .L_matrix_rotate_z_06040770, r3
     jsr @r3
     neg r0, r0
-    mov.l .L_pool_06040768, r3
+    mov.l .L_matrix_rotate_y_06040768, r3
     jsr @r3
     mov.w @(26, gbr), r0
     cmp/pl r8
@@ -115,35 +115,35 @@ xref_06040634:
     mov #0x1, r0
     cmp/eq r0, r8
     bf .L_06040706
-    mov.l .L_pool_06040774, r0
+    mov.l .L_matrix_push_copy_06040774, r0
     jsr @r0
     mov r4, r5
-    mov.l .L_pool_06040768, r3
+    mov.l .L_matrix_rotate_y_06040768, r3
     jsr @r3
     mov.w @(30, gbr), r0
     mov.l .L_pool_06040778, r5
-    mov.l .L_pool_0604077C, r3
+    mov.l .L_draw_model_0604077C, r3
     jsr @r3
     mov.l @r5, r5
     add #-0x30, r4
 .L_06040706:
     mov.l @(40, gbr), r0
-    mov.l .L_pool_06040780, r3
+    mov.l .L_matrix_translate_y_06040780, r3
     jsr @r3
     mov r0, r6
-    mov.l .L_pool_06040770, r3
+    mov.l .L_matrix_rotate_z_06040770, r3
     jsr @r3
     mov.w @(32, gbr), r0
-    mov.l .L_pool_06040768, r3
+    mov.l .L_matrix_rotate_y_06040768, r3
     jsr @r3
     mov.w @(30, gbr), r0
-    mov.l .L_pool_0604076C, r3
+    mov.l .L_matrix_rotate_x_0604076C, r3
     jsr @r3
     mov.w @(28, gbr), r0
     mov.w .L_wpool_06040766, r0
     tst.b #0x2, @(r0, gbr)
     bf .L_0604072A
-    bsr FUN_060407D4
+    bsr draw_player_car_wheels
     nop
 .L_0604072A:
     mov.b @(18, gbr), r0
@@ -180,20 +180,20 @@ xref_06040634:
 .L_wpool_06040766:
     .2byte 0x01D1
     .balign 4
-.L_pool_06040768:
-    .4byte FUN_0604507E
-.L_pool_0604076C:
-    .4byte FUN_06045006
-.L_pool_06040770:
-    .4byte FUN_060450F2
-.L_pool_06040774:
-    .4byte FUN_06044DBA
+.L_matrix_rotate_y_06040768:
+    .4byte matrix_rotate_y
+.L_matrix_rotate_x_0604076C:
+    .4byte matrix_rotate_x
+.L_matrix_rotate_z_06040770:
+    .4byte matrix_rotate_z
+.L_matrix_push_copy_06040774:
+    .4byte matrix_push_copy
 .L_pool_06040778:
     .4byte 0x060565E4
-.L_pool_0604077C:
-    .4byte FUN_060457DC
-.L_pool_06040780:
-    .4byte FUN_06044EF4
+.L_draw_model_0604077C:
+    .4byte draw_model
+.L_matrix_translate_y_06040780:
+    .4byte matrix_translate_y
 .L_pool_06040784:
     .4byte 0x060565BC
 .L_pool_06040788:
@@ -222,7 +222,7 @@ xref_06040634:
     jsr @r14
     mov.l @r5, r5
 .L_060407B2:
-    mov.l .L_pool_060407D0, r0
+    mov.l .L_draw_sparks_and_smoke_060407D0, r0
     jsr @r0
     mov.l @r15+, r14
 .L_060407B8:
@@ -240,5 +240,5 @@ xref_06040634:
 .L_wpool_060407CE:
     .2byte 0x0000
     .balign 4
-.L_pool_060407D0:
-    .4byte FUN_06040860
+.L_draw_sparks_and_smoke_060407D0:
+    .4byte draw_sparks_and_smoke

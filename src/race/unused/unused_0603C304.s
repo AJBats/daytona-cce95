@@ -88,9 +88,9 @@ ground_pitch_atan:
 .L_pool_ground_pitch_cos:
     .4byte cosine
 .L_pool_ground_pitch_mul:
-    .4byte FUN_06048180
+    .4byte multiply_fixed
 .L_pool_ground_pitch_ground:
-    .4byte FUN_06036AA8  /* ground at (r4, r5) in grid r7, into the record at r6 */
+    .4byte ground_at  /* ground at (r4, r5) in grid r7, into the record at r6 */
 .L_pool_ground_pitch_atan2:
     .4byte atan2
 .L_pool_ground_pitch_rec_at:
@@ -403,9 +403,9 @@ reflection_out:
 .L_pool_road_direction_cos:
     .4byte cosine
 .L_pool_road_direction_mul:
-    .4byte FUN_06048180
+    .4byte multiply_fixed
 .L_pool_road_direction_find:
-    .4byte FUN_060368D4  /* r4, r5 = x, z << 4, r7 = grid */
+    .4byte ground_find  /* r4, r5 = x, z << 4, r7 = grid */
     /* == Ultimate: steer_hold == */
 .L_pool_steer_hold_slots:
     .4byte 0x00000000

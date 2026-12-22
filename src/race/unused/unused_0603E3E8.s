@@ -58,7 +58,7 @@ vdp1x_list_go:
 .L_pool_vdp1x_race_block_at:
     .4byte 0x06018700
 .L_pool_vdp1x_copy_at:
-    .4byte FUN_06047B90
+    .4byte copy_commands_to_vram
 .L_pool_0603E448:
     .4byte 0x060529A8
 .L_AI_CAR_COUNT_0603E44C:

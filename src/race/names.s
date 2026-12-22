@@ -10,7 +10,7 @@
     .set PAUSED_BY, 0x06051613  /* the player who paused */
     .set RACE_RESULT, 0x06051615  /* race_frame returns it; 0 goes on */
     .set START_PAUSES, 0x06051616  /* 1 while START pauses */
-    .set COURSE_OBJECTS_ON, 0x06051617  /* 1: race_frame runs FUN_0604177C, which moves the things along the course */
+    .set COURSE_OBJECTS_ON, 0x06051617  /* 1: race_frame runs course_objects_step, which moves the things along the course */
     .set ENGINE_SOUND_ON, 0x06051618  /* 1: race_frame runs engine_sound_step */
     .set RACE_DRAW_OFF, 0x06051619  /* 1: the race isn't drawn (the attract's still title) */
     .set ATTRACT_RESULT, 0x0605161A  /* how the attract demo ended */
@@ -44,7 +44,7 @@
     .set GROUND_FRONT_B, 0x060528D8
     .set GROUND_REAR_B, 0x06052900
     .set AI_CAR_COUNT, 0x060529AC
-    .set TWO_CARS, 0x060540B4  /* 1: in one-player, a second car runs and is drawn. FUN_06038BC4 moves it from a recording: the ghost */
+    .set TWO_CARS, 0x060540B4  /* 1: in one-player, a second car runs and is drawn. car_from_autopilot moves it from a recording: the ghost */
     .set PLAYER_CONFIG, 0x060540B5  /* 6 bytes a player: key type, car, handling, gearbox, mirrored, controller id */
     .set PAD_COPIES, 0x060540F4  /* 12 bytes a player: the pad the race reads */
     .set COURSE, 0x06054920  /* 0 Three Seven, 1 Dinosaur Canyon, 2 Seaside Galaxy, 3 and 4 CCE's */
@@ -162,12 +162,12 @@
     .set CAR_BLOCK_NUMBER, 0x192  /* w: from CAR_COURSE_BLOCK */
     .set CAR_BLOCK_DIR, 0x194  /* w: the block's direction, 65536 to the turn */
     .set CAR_SECTOR, 0x1A4  /* w: which sector of the lap it is in, from 0 (coarser than CAR_BLOCK_NUMBER) */
-    .set CAR_MODE_STEP, 0x1A8  /* w: step of a mode that goes through some, 0 to 6 in FUN_0603A1A4 */
+    .set CAR_MODE_STEP, 0x1A8  /* w: step of a mode that goes through some, 0 to 6 in pit_in_step */
     .set CAR_SPIN_THRESHOLDS, 0x1B2  /* w: four words, by gear */
     .set CAR_LAPS, 0x1BA  /* w: laps done */
     .set CAR_SOUND_TIMER, 0x1BC  /* w: ticks before the event loop may sound again */
     .set CAR_MOVED_BY_WALL, 0x1C0  /* b: set when the wall contact moved the car, so its corners are looked up again */
-    .set CAR_FLIPS, 0x1C2  /* b: flips so far, 15 at most; the more, the slower an impact that flips it. FUN_0603A650 clears it */
+    .set CAR_FLIPS, 0x1C2  /* b: flips so far, 15 at most; the more, the slower an impact that flips it. repair_car clears it */
     .set CAR_WALL_KIND, 0x1C5  /* b: which speed factor a wall impact has */
     .set CAR_GRASS_KIND, 0x1C6  /* b: which off-road drag */
     .set CAR_ACCEL_KIND, 0x1C7  /* b: which factor makes CAR_ACCEL of the force; conformance.md calls it scrub */

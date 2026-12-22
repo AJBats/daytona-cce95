@@ -115,8 +115,8 @@ wall_impact_all_corners:
 .L_pool_06037CB4:
     /* == Ultimate: wall == */
     .4byte 0x0000C000
-.L_pool_06037CB8:
-    .4byte FUN_06037B98
+.L_push_out_of_wall_06037CB8:
+    .4byte push_out_of_wall
 .L_CAR_MOVED_BY_WALL_06037CBC:
     .4byte CAR_MOVED_BY_WALL
 .L_pool_06037CC0:
@@ -127,8 +127,8 @@ wall_impact_all_corners:
     .4byte sine
 .L_cosine_06037CCC:
     .4byte cosine
-.L_pool_06037CD0:
-    .4byte FUN_06048180
+.L_multiply_fixed_06037CD0:
+    .4byte multiply_fixed
 .L_pool_06037CD4:
     .4byte DAT_06037DDC
 .L_pool_06037CD8:
@@ -192,7 +192,7 @@ wall_impact_all_corners:
     sts macl, r4
     xtrct r3, r4
     mov.l r4, @(CAR_SPEED, r14)
-    mov.l .L_pool_06037D90, r12
+    mov.l .L_push_out_of_wall_06037D90, r12
     jsr @r12
     nop
     mov.l @r15+, r10

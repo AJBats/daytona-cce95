@@ -35,7 +35,7 @@ xref_060453CC:
     add #0x4, r2
     bsr FUN_060456CC
     ldc r14, gbr
-    bsr FUN_06045CCC
+    bsr facing_test_mirror
     mov #0x0, r4
     lds.l @r15+, pr
     rts

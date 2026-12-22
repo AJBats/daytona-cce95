@@ -74,7 +74,7 @@ car_job_cars_body:
     bf .L_0603E51C
     mov.l r7, @-r15
     mov.l r5, @-r15
-    mov.l .L_pool_0603E510, r0
+    mov.l .L_draw_ai_car_0603E510, r0
     jsr @r0
     nop
     mov.l @r15+, r5
@@ -89,10 +89,10 @@ car_job_cars_body:
     .balign 4
 .L_CARS_0603E4E4:
     .4byte CARS
-.L_pool_0603E4E8:
-    .4byte FUN_0603DDAE
-.L_pool_0603E4EC:
-    .4byte FUN_0603DEBC
+.L_ai_car_pass_sound_0603E4E8:
+    .4byte ai_car_pass_sound
+.L_ai_car_near_sound_0603E4EC:
+    .4byte ai_car_near_sound
 .L_attract_slave_draw_0603E4F0:
     /* == Ultimate: attract == */
     /* The slave draws its share of the cars (0603E60C, a job the master starts */
@@ -116,8 +116,8 @@ car_job_cars_body:
     .4byte AI_CAR_COUNT
 .L_pool_0603E50C:
     .4byte 0x060529A8
-.L_pool_0603E510:
-    .4byte FUN_06040B8C
+.L_draw_ai_car_0603E510:
+    .4byte draw_ai_car
 .L_0603E514:
     mov.l .L_pool_0603E530, r1
     mov.b @r1, r1
@@ -232,7 +232,7 @@ car_job_cars_body:
     bf .L_0603E5EC
     tst r2, r2
     bf .L_0603E5EC
-    mov.l .L_pool_0603E654, r0
+    mov.l .L_ai_wheels_turn_0603E654, r0
     jsr @r0
     nop
 .L_0603E5EC:
@@ -245,7 +245,7 @@ car_job_cars_body:
     mov.l @r15+, r4
     mov.l r5, @-r15
     mov.l r7, @-r15
-    mov.l .L_pool_0603E658, r0
+    mov.l .L_draw_ai_car_0603E658, r0
     jsr @r0
     mov r13, r5
     mov.l @r15+, r7

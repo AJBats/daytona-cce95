@@ -3,7 +3,7 @@
     .global model_triangle
 model_triangle:
     sts.l pr, @-r15
-    bsr FUN_06045ADC
+    bsr load_triangle_corners
     mov.l @(28, r14), r1
     mov.l @(4, r10), r0
     mov.l @(4, r11), r1
@@ -15,14 +15,14 @@ model_triangle:
     mov.w @(128, gbr), r0
     tst #0x10, r0
     bt .L_06045A9C
-    bsr FUN_06045C9C
+    bsr facing_test
     mov r15, r7
 .L_06045A9C:
-    bsr FUN_06045E44
+    bsr fill_command
     mov.w @(136, gbr), r0
-    bsr FUN_06045C3C
+    bsr store_corners
     mov.b @(128, gbr), r0
-    bsr FUN_06045D80
+    bsr triangle_depth
     mov.w @(128, gbr), r0
     /* == Ultimate: vdp1x == */
     mov #4, r0

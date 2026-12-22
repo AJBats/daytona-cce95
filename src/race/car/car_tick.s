@@ -188,7 +188,7 @@ DAT_060353EE:
     mov.w r0, @(440, gbr)
     mov.l @r15+, r0
     sts.l pr, @-r15
-    mov.l .L_pool_06035498, r13
+    mov.l .L_grid_input_step_06035498, r13
     jsr @r13
     nop
     mov.l .L_pool_0603549C, r1
@@ -260,7 +260,7 @@ DAT_060353EE:
     .4byte DAT_0604D2A0
 .L_pool_06035494:
     .4byte DAT_0604D310
-.L_pool_06035498:
-    .4byte FUN_06037484
+.L_grid_input_step_06035498:
+    .4byte grid_input_step
 .L_pool_0603549C:
     .4byte DAT_0604D388

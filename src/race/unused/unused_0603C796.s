@@ -278,4 +278,4 @@ attract_to_fade:
 .L_pool_attract_tvstat_at:
     .4byte 0x25F80004
 .L_pool_attract_fade_at:
-    .4byte FUN_0602F8E8
+    .4byte fade_step

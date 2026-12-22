@@ -4,7 +4,7 @@
     .global model_quad
 model_quad:
     sts.l pr, @-r15
-    bsr FUN_06045AC0
+    bsr load_quad_corners
     mov.l @(28, r14), r1
     mov.l @(4, r10), r0
     mov.l @(4, r11), r1
@@ -18,10 +18,10 @@ model_quad:
     mov.w @(128, gbr), r0
     tst #0x10, r0
     bt .L_06045A4E
-    bsr FUN_06045C9C
+    bsr facing_test
     mov r15, r7
 .L_06045A4E:
-    bsr FUN_06045E44
+    bsr fill_command
     mov.w @(136, gbr), r0
     mov.l @(0, r10), r0
     mov.l @(0, r11), r1
@@ -31,7 +31,7 @@ model_quad:
     mov.l r1, @(16, r7)
     mov.l r2, @(20, r7)
     mov.l r3, @(24, r7)
-    bsr FUN_06045D04
+    bsr quad_depth
     mov.w @(128, gbr), r0
     /* == Ultimate: vdp1x == */
     /* The player car's effects (06040860, from the car's draw at 060407B4): a */

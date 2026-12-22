@@ -31,7 +31,7 @@ player_car_tick:
     sts.l pr, @-r15
     sts.l macl, @-r15
     add #-0x4, r15
-    mov.l .L_pool_06037E98, r3
+    mov.l .L_cache_clear_06037E98, r3
     mov.b r4, @r15
     jsr @r3
     nop
@@ -71,7 +71,7 @@ player_car_tick:
     mov.b @r3, r0
     cmp/eq #0x1, r0
     bf .L_06037EA8
-    mov.l .L_pool_06037EA4, r3
+    mov.l .L_ghost_input_step_06037EA4, r3
     jsr @r3
     nop
     bra .L_06037EB0
@@ -81,21 +81,21 @@ player_car_tick:
 .L_CAR_CORNERS_06037E96:
     .2byte CAR_CORNERS
     .balign 4
-.L_pool_06037E98:
-    .4byte FUN_0602B21C
+.L_cache_clear_06037E98:
+    .4byte cache_clear
 .L_CARS_06037E9C:
     .4byte CARS
 .L_TWO_CARS_06037EA0:
     .4byte TWO_CARS
-.L_pool_06037EA4:
-    .4byte FUN_06044588
+.L_ghost_input_step_06037EA4:
+    .4byte ghost_input_step
 .L_06037EA8:
-    mov.l .L_pool_06037ED4, r3
+    mov.l .L_recording_step_06037ED4, r3
     mov #CAR_PLAYER, r0
     jsr @r3
     mov.b @(r0, r14), r4
 .L_06037EB0:
-    mov.l .L_pool_06037ED8, r8
+    mov.l .L_flip_step_06037ED8, r8
     mov #0x0, r11
     mov.l .L_corner_contact_06037EE4, r12
     mov #CAR_MODE, r0
@@ -116,10 +116,10 @@ player_car_tick:
     nop
 .L_base_06037EE8:  /* the table below counts from here */
     .balign 4
-.L_pool_06037ED4:
-    .4byte FUN_06044344
-.L_pool_06037ED8:
-    .4byte FUN_06039ED8
+.L_recording_step_06037ED4:
+    .4byte recording_step
+.L_flip_step_06037ED8:
+    .4byte flip_step
 .L_car_tick_06037EDC:
     .4byte car_tick
 .L_car_hits_wall_06037EE0:
@@ -165,7 +165,7 @@ player_car_tick:
     mov.b r11, @r3
 .L_06037F2A:
     mov.w .L_CAR_MOVED_BY_WALL_0603800A, r0
-    mov.l .L_pool_06038014, r3
+    mov.l .L_impact_ticks_step_06038014, r3
     mov.b r11, @(r0, r14)
     jsr @r3
     mov r14, r4
@@ -174,7 +174,7 @@ player_car_tick:
     mov r14, r4
     jsr @r9
     mov r14, r4
-    bsr FUN_06038DD8
+    bsr scrape_effects_step
     mov r14, r4
     mov.l @(CAR_EVENTS, r14), r2
     mov.w .L_wpool_0603800C, r3
@@ -189,11 +189,11 @@ player_car_tick:
     mov #-0x41, r0
     and r0, r1
     mov.l r1, @(CAR_EVENTS, r14)
-    bsr FUN_060384C4
+    bsr place_corners
     mov r14, r4
     bsr car_course_position
     mov r14, r4
-    bsr FUN_060385CE
+    bsr road_direction_step
     mov r14, r4
     mov.l @(16, r13), r6
     mov r14, r5
@@ -222,7 +222,7 @@ player_car_tick:
     mov.b @(r0, r14), r0
     cmp/eq #0x1, r0
     bf .L_06037FCA
-    bsr FUN_060384C4
+    bsr place_corners
     mov r14, r4
     mov #0x0, r7
     mov.l @(16, r13), r6
@@ -253,15 +253,15 @@ player_car_tick:
     jsr @r8
 xref_06037FD6:
     mov r14, r4
-    mov.l .L_pool_06038020, r3
+    mov.l .L_trouble_event_step_06038020, r3
     jsr @r3
     mov r14, r4
-    bsr FUN_06038C64
+    bsr body_pitch_step
     mov r14, r4
     mov.l .L_car_tyre_sound_06038024, r3
     jsr @r3
     mov r14, r4
-    mov.l .L_pool_06038028, r2
+    mov.l .L_off_course_step_06038028, r2
     jsr @r2
     mov r14, r4
     mov #0x20, r3
@@ -292,20 +292,20 @@ xref_06037FD6:
 .L_CAR_WHEELSPIN_TIMER_06038012:
     .2byte CAR_WHEELSPIN_TIMER
     .balign 4
-.L_pool_06038014:
-    .4byte FUN_06037D58
+.L_impact_ticks_step_06038014:
+    .4byte impact_ticks_step
 .L_count_scrape_ticks_06038018:
     .4byte count_scrape_ticks
 .L_spin_out_step_0603801C:
     .4byte spin_out_step
-.L_pool_06038020:
-    .4byte FUN_0603A614
+.L_trouble_event_step_06038020:
+    .4byte trouble_event_step
 .L_car_tyre_sound_06038024:
     .4byte car_tyre_sound
-.L_pool_06038028:
-    .4byte FUN_06039110
+.L_off_course_step_06038028:
+    .4byte off_course_step
 .L_0603802C:
-    bsr FUN_06038BC4
+    bsr car_from_autopilot
     mov r14, r4
     jsr @r9
     mov r14, r4
@@ -324,15 +324,15 @@ xref_06037FD6:
     mov.l r1, @(CAR_EVENTS, r14)
     bsr car_course_position
     mov r14, r4
-    bsr FUN_060385CE
+    bsr road_direction_step
     mov r14, r4
-    bsr FUN_06038C64
+    bsr body_pitch_step
     mov r14, r4
     bra .L_06038304
     nop
 .L_0603805E:
     mov.w .L_CAR_MOVED_BY_WALL_06038144, r0
-    mov.l .L_pool_0603814C, r3
+    mov.l .L_impact_ticks_step_0603814C, r3
     mov.b r11, @(r0, r14)
     jsr @r3
     mov r14, r4
@@ -341,7 +341,7 @@ xref_06037FD6:
     mov r14, r4
     jsr @r9
     mov r14, r4
-    bsr FUN_06038DD8
+    bsr scrape_effects_step
     mov r14, r4
     mov.l @(CAR_EVENTS, r14), r2
     mov.w .L_wpool_0603813E, r3
@@ -356,11 +356,11 @@ xref_06037FD6:
     mov #-0x41, r0
     and r0, r1
     mov.l r1, @(CAR_EVENTS, r14)
-    bsr FUN_060384C4
+    bsr place_corners
     mov r14, r4
     bsr car_course_position
     mov r14, r4
-    bsr FUN_060385CE
+    bsr road_direction_step
     mov r14, r4
     mov.l @(16, r13), r6
     mov r14, r5
@@ -389,7 +389,7 @@ xref_06037FD6:
     mov.b @(r0, r14), r0
     cmp/eq #0x1, r0
     bf .L_060380FE
-    bsr FUN_060384C4
+    bsr place_corners
     mov r14, r4
     mov #0x0, r7
     mov.l @(16, r13), r6
@@ -414,23 +414,23 @@ xref_06037FD6:
 .L_060380FE:
     bsr car_on_ground
     mov r14, r4
-    bsr FUN_06038C64
+    bsr body_pitch_step
     mov r14, r4
     mov.l .L_spin_out_step_06038154, r3
     jsr @r3
     mov r14, r4
     jsr @r8
     mov r14, r4
-    mov.l .L_pool_06038158, r2
+    mov.l .L_trouble_event_step_06038158, r2
     jsr @r2
     mov r14, r4
-    mov.l .L_pool_0603815C, r3
+    mov.l .L_off_course_step_0603815C, r3
     jsr @r3
     mov r14, r4
     bra .L_0603844C
     nop
 .L_06038120:
-    mov.l .L_pool_06038160, r3
+    mov.l .L_pit_stop_reset_06038160, r3
     jsr @r3
     mov r14, r4
     mov #0x5, r3
@@ -460,18 +460,18 @@ xref_06037FD6:
 .L_wpool_0603814A:
     .2byte 0xFFFF
     .balign 4
-.L_pool_0603814C:
-    .4byte FUN_06037D58
+.L_impact_ticks_step_0603814C:
+    .4byte impact_ticks_step
 .L_count_scrape_ticks_06038150:
     .4byte count_scrape_ticks
 .L_spin_out_step_06038154:
     .4byte spin_out_step
-.L_pool_06038158:
-    .4byte FUN_0603A614
-.L_pool_0603815C:
-    .4byte FUN_06039110
-.L_pool_06038160:
-    .4byte FUN_0603A546
+.L_trouble_event_step_06038158:
+    .4byte trouble_event_step
+.L_off_course_step_0603815C:
+    .4byte off_course_step
+.L_pit_stop_reset_06038160:
+    .4byte pit_stop_reset
 .L_pool_06038164:
     .4byte 0x002FC233
 .L_06038168:
@@ -483,7 +483,7 @@ xref_06037FD6:
 .L_06038170:
     mov.w .L_CAR_MOVED_BY_WALL_06038254, r0
     mov.b r11, @(r0, r14)
-    mov.l .L_pool_06038264, r3
+    mov.l .L_impact_ticks_step_06038264, r3
     jsr @r3
     mov r14, r4
     mov.l .L_count_scrape_ticks_06038268, r2
@@ -491,7 +491,7 @@ xref_06037FD6:
     mov r14, r4
     jsr @r9
     mov r14, r4
-    bsr FUN_06038DD8
+    bsr scrape_effects_step
     mov r14, r4
     mov.l @(CAR_EVENTS, r14), r2
     mov.w .L_wpool_06038256, r3
@@ -506,11 +506,11 @@ xref_06037FD6:
     mov #-0x41, r0
     and r0, r1
     mov.l r1, @(CAR_EVENTS, r14)
-    bsr FUN_060384C4
+    bsr place_corners
     mov r14, r4
     bsr car_course_position
     mov r14, r4
-    bsr FUN_060385CE
+    bsr road_direction_step
     mov r14, r4
     mov #0x0, r7
     mov.l @(16, r13), r6
@@ -545,7 +545,7 @@ xref_06037FD6:
     mov.b @(r0, r14), r0
     cmp/eq #0x1, r0
     bf .L_0603821C
-    bsr FUN_060384C4
+    bsr place_corners
     mov r14, r4
     mov.l @(16, r13), r6
     mov r14, r5
@@ -571,20 +571,20 @@ xref_06038202:
 .L_0603821C:
     bsr car_on_ground
     mov r14, r4
-    bsr FUN_06038C64
+    bsr body_pitch_step
     mov r14, r4
     mov.l .L_spin_out_step_0603826C, r3
     jsr @r3
     mov r14, r4
     jsr @r8
     mov r14, r4
-    mov.l .L_pool_06038270, r2
+    mov.l .L_pit_in_step_06038270, r2
     jsr @r2
     mov r14, r4
     bra .L_0603844C
     nop
 .L_06038238:
-    mov.l .L_pool_06038274, r2
+    mov.l .L_pit_stop_reset_06038274, r2
     jsr @r2
     mov r14, r4
     mov #0x7, r3
@@ -627,16 +627,16 @@ xref_06038202:
     /* lens_select, which gives a replay CCE's lens and leaves two-player's 0x80 */
     /* (bit 5 clear) alone. r4 = the lens; r0 and r1 are the setter's scratch. */
     .4byte camera_lens_select  /* was 060456A8 */
-.L_pool_06038264:
-    .4byte FUN_06037D58
+.L_impact_ticks_step_06038264:
+    .4byte impact_ticks_step
 .L_count_scrape_ticks_06038268:
     .4byte count_scrape_ticks
 .L_spin_out_step_0603826C:
     .4byte spin_out_step
-.L_pool_06038270:
-    .4byte FUN_0603A1A4
-.L_pool_06038274:
-    .4byte FUN_0603A546
+.L_pit_in_step_06038270:
+    .4byte pit_in_step
+.L_pit_stop_reset_06038274:
+    .4byte pit_stop_reset
 .L_pool_06038278:
     .4byte 0x002FC233
 .L_0603827C:
@@ -646,9 +646,9 @@ xref_06038202:
     jsr @r1
     nop
 .L_06038284:
-    bsr FUN_06038BC4
+    bsr car_from_autopilot
     mov r14, r4
-    mov.l .L_pool_06038388, r2
+    mov.l .L_impact_ticks_step_06038388, r2
     jsr @r2
     mov r14, r4
     mov.l .L_count_scrape_ticks_0603838C, r3
@@ -656,7 +656,7 @@ xref_06038202:
     mov r14, r4
     jsr @r9
     mov r14, r4
-    bsr FUN_06038DD8
+    bsr scrape_effects_step
     mov r14, r4
     mov.l @(CAR_EVENTS, r14), r3
     mov.w .L_wpool_0603837A, r2
@@ -673,22 +673,22 @@ xref_06038202:
     mov.l r1, @(CAR_EVENTS, r14)
     bsr car_course_position
     mov r14, r4
-    bsr FUN_060385CE
+    bsr road_direction_step
     mov r14, r4
-    bsr FUN_06038C64
+    bsr body_pitch_step
     mov r14, r4
     mov.l .L_spin_out_step_06038390, r2
     jsr @r2
     mov r14, r4
     jsr @r8
     mov r14, r4
-    mov.l .L_pool_06038394, r3
+    mov.l .L_trouble_event_step_06038394, r3
     jsr @r3
     mov r14, r4
     bra .L_0603844C
     nop
 .L_060382D6:
-    bsr FUN_06038BC4
+    bsr car_from_autopilot
     mov r14, r4
     jsr @r9
     mov r14, r4
@@ -707,9 +707,9 @@ xref_06038202:
     mov.l r1, @(CAR_EVENTS, r14)
     bsr car_course_position
     mov r14, r4
-    bsr FUN_060385CE
+    bsr road_direction_step
     mov r14, r4
-    bsr FUN_06038C64
+    bsr body_pitch_step
     mov r14, r4
 .L_06038304:
     mov.l .L_spin_out_step_06038390, r2
@@ -789,14 +789,14 @@ xref_0603833C:
 .L_camera_lens_select_06038384:
     /* == Ultimate: camera == */
     .4byte camera_lens_select  /* was 060456A8 */
-.L_pool_06038388:
-    .4byte FUN_06037D58
+.L_impact_ticks_step_06038388:
+    .4byte impact_ticks_step
 .L_count_scrape_ticks_0603838C:
     .4byte count_scrape_ticks
 .L_spin_out_step_06038390:
     .4byte spin_out_step
-.L_pool_06038394:
-    .4byte FUN_0603A614
+.L_trouble_event_step_06038394:
+    .4byte trouble_event_step
 .L_grid_revs_06038398:
     .4byte grid_revs
 .L_COURSE_0603839C:
@@ -830,11 +830,11 @@ xref_0603833C:
     mov.l @(8, r3), r3
     mov.l r3, @(CAR_Z, r14)
 .L_060383D6:
-    bsr FUN_060384C4
+    bsr place_corners
     mov r14, r4
     bsr car_course_position
     mov r14, r4
-    bsr FUN_060385CE
+    bsr road_direction_step
     mov r14, r4
     mov #0x0, r7
     mov.l @(16, r13), r6
@@ -863,7 +863,7 @@ xref_0603833C:
     mov.b @(r0, r14), r0
     cmp/eq #0x1, r0
     bf .L_06038444
-    bsr FUN_060384C4
+    bsr place_corners
     mov r14, r4
     mov.l @(16, r13), r6
     mov r14, r5
@@ -888,10 +888,10 @@ xref_0603833C:
 .L_06038444:
     bsr car_on_ground
     mov r14, r4
-    bsr FUN_06038C64
+    bsr body_pitch_step
     mov r14, r4
 .L_0603844C:
-    mov.l .L_pool_060384B4, r3
+    mov.l .L_impact_shake_step_060384B4, r3
     jsr @r3
     mov r14, r4
     mov #CAR_PLAYER, r0
@@ -948,8 +948,8 @@ xref_0603833C:
     .balign 4
 .L_pool_060384B0:
     .4byte DAT_0604F7E4
-.L_pool_060384B4:
-    .4byte FUN_06039BE4
+.L_impact_shake_step_060384B4:
+    .4byte impact_shake_step
 .L_pool_060384B8:
     .4byte 0xF7FFFFFF
 .L_pool_060384BC:

@@ -43,7 +43,7 @@ title_tick_ret:
     mov #0x1, r3
     mov.l .L_pool_0602F8C0, r4
     mov #0x4, r6
-    mov.l .L_pool_0602F8CC, r2
+    mov.l .L_clear_tiles_0602F8CC, r2
     mov.b r3, @r5
     mov #0x1E, r5
     jmp @r2

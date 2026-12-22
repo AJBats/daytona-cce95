@@ -6,16 +6,16 @@ vdp1_setup_one_player:
     mov.l .L_pool_06047A50, r1
     mov #0x0, r0
     mov.l .L_pool_06047A54, r4
-    bsr FUN_06047A84
+    bsr vdp1_first_commands
     mov.b r0, @r1
     mov.w .L_wpool_06047A48, r0
     mov.w r0, @(0, r4)
     mov.w .L_wpool_06047A4A, r0
-    bsr FUN_06047AE0
+    bsr vdp1_last_commands
     mov.w r0, @(2, r4)
     mov.l .L_pool_06047A58, r4
     mov.l .L_pool_06047A5C, r5
-    bsr FUN_06047B00
+    bsr vdp1_view_commands
     nop
     lds.l @r15+, pr
     rts

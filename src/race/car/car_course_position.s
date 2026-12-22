@@ -45,7 +45,7 @@ car_course_position:
     shll2 r4
     add r3, r4
     shll2 r4
-    mov.l .L_pool_06038B74, r3
+    mov.l .L_course_block_at_06038B74, r3
     exts.b r4, r4
     jsr @r3
     add r13, r4
@@ -137,8 +137,8 @@ car_course_position:
     .4byte 0x00011998  /* roll baseline 1.1, was 0x347AC (3.28) */
 .L_LAST_POSITIONS_06038B70:
     .4byte LAST_POSITIONS
-.L_pool_06038B74:
-    .4byte FUN_0602AAA8
+.L_course_block_at_06038B74:
+    .4byte course_block_at
 .L_COURSE_06038B78:
     .4byte COURSE
 .L_pool_06038B7C:
@@ -159,7 +159,7 @@ car_course_position:
 .L_06038B98:
     mov #0x0, r6
     mov r6, r5
-    bsr FUN_06039AA4
+    bsr car_sound
     mov r14, r4
     mov.l @(CAR_EVENTS, r14), r0
     or #0x4, r0

@@ -26,10 +26,10 @@ camera_setup:
     sts macl, r1
     exts.w r1, r1
     add r0, r1
-    bsr FUN_0602FCD4
+    bsr camera_to_view_2
     mov.l r1, @r3
     mov r15, r5
-    mov.l .L_pool_0602FCA8, r3
+    mov.l .L_course_block_at_0602FCA8, r3
     jsr @r3
     mov.l @r14, r4
     mov #0x0, r7
@@ -159,8 +159,8 @@ xref_0602FC0A:
     .4byte CARS
 .L_CAMERA_CAR_0602FCA4:
     .4byte CAMERA_CAR
-.L_pool_0602FCA8:
-    .4byte FUN_0602AAA8
+.L_course_block_at_0602FCA8:
+    .4byte course_block_at
 .L_pool_0602FCAC:
     .4byte 0x06051664
 .L_pool_0602FCB0:

@@ -52,7 +52,7 @@ DAT_060308CC:
     mov.w @r3, r3
     sub r11, r13
     mul.l r3, r0
-    mov.l .L_pool_06030A10, r3
+    mov.l .L_absolute_06030A10, r3
     sts macl, r0
     add r0, r5
     mov.l r5, @(CAM_OFFSET_Z, r2)
@@ -80,7 +80,7 @@ DAT_060308CC:
     mov.w @(CAR_PITCH, r0), r0
     cmp/gt r0, r3
     addc r3, r0
-    mov.l .L_pool_06030A10, r3
+    mov.l .L_absolute_06030A10, r3
     shar r0
     add r11, r0
     mov.w r0, @(CAM_PITCH, r2)
@@ -180,8 +180,8 @@ DAT_060308CC:
     .4byte CAMERA
 .L_pool_06030A0C:
     .4byte 0x06008A5C
-.L_pool_06030A10:
-    .4byte FUN_0602C3B4
+.L_absolute_06030A10:
+    .4byte absolute
 .L_pool_06030A14:
     .4byte 0x00008000
 .L_CAMERA_CAR_06030A18:

@@ -50,10 +50,10 @@ car_job_share_wait:
     .4byte PAUSED
 .L_pool_0603E650:
     .4byte 0x0605161B
-.L_pool_0603E654:
-    .4byte FUN_0603EE48
-.L_pool_0603E658:
-    .4byte FUN_06040B8C
+.L_ai_wheels_turn_0603E654:
+    .4byte ai_wheels_turn
+.L_draw_ai_car_0603E658:
+    .4byte draw_ai_car
 .L_pool_0603E65C:
     /* == Ultimate: car_job == */
 .L_pool_car_job_job_start_at:
@@ -199,7 +199,7 @@ bucket_scan_scan_link:  /* r0 the bucket's head, r3 the bucket: CCE's linking */
     bf .L_0603E744
     tst r2, r2
     bf .L_0603E744
-    mov.l .L_pool_0603E76C, r0
+    mov.l .L_ai_wheels_turn_0603E76C, r0
     jsr @r0
     nop
 .L_0603E744:
@@ -212,7 +212,7 @@ bucket_scan_scan_link:  /* r0 the bucket's head, r3 the bucket: CCE's linking */
     mov.l @r15+, r4
     mov.l r5, @-r15
     mov.l r7, @-r15
-    mov.l .L_pool_0603E770, r0
+    mov.l .L_draw_ai_car_0603E770, r0
     jsr @r0
     mov r13, r5
     mov.l @r15+, r7
@@ -224,7 +224,7 @@ bucket_scan_scan_link:  /* r0 the bucket's head, r3 the bucket: CCE's linking */
     .4byte PAUSED
 .L_pool_0603E768:
     .4byte 0x0605161B
-.L_pool_0603E76C:
-    .4byte FUN_0603EE48
-.L_pool_0603E770:
-    .4byte FUN_06040B8C
+.L_ai_wheels_turn_0603E76C:
+    .4byte ai_wheels_turn
+.L_draw_ai_car_0603E770:
+    .4byte draw_ai_car

@@ -53,7 +53,7 @@ car_on_ground:
     mov.w r0, @r15
     mov.w .L_CAR_CORNERS_0603885A, r0
     mov r11, r6
-    mov.l .L_pool_06038870, r12
+    mov.l .L_multiply_fixed_06038870, r12
     mov.l @(r0, r14), r13
     mov #CAR_PLAYER, r0
     mov.b @(r0, r14), r3
@@ -89,7 +89,7 @@ car_on_ground:
     mov.l @r14, r4
     mov.l @r15+, r5
     add r0, r4
-    mov.l .L_pool_0603887C, r3
+    mov.l .L_ground_at_0603887C, r3
     mov.l @r15+, r6
     mov.w .L_wpool_0603885E, r0
     jsr @r3
@@ -130,7 +130,7 @@ car_on_ground:
     mov.l @r15+, r5
     mov.l @r15+, r6
     mov.w .L_wpool_0603885E, r0
-    mov.l .L_pool_0603887C, r3
+    mov.l .L_ground_at_0603887C, r3
     jsr @r3
     mov.l @(r0, r14), r7
     mov.l .L_GROUND_REAR_B_06038888, r9
@@ -167,7 +167,7 @@ car_on_ground:
     mov.l @r14, r4
     mov.l @r15+, r5
     add r0, r4
-    mov.l .L_pool_0603887C, r3
+    mov.l .L_ground_at_0603887C, r3
     mov.l @r15+, r6
     mov.w .L_wpool_0603885E, r0
     jsr @r3
@@ -208,7 +208,7 @@ car_on_ground:
     mov.l @r15+, r5
     mov.l @r15+, r6
     mov.w .L_wpool_0603885E, r0
-    mov.l .L_pool_0603887C, r3
+    mov.l .L_ground_at_0603887C, r3
     jsr @r3
     mov.l @(r0, r14), r7
     mov.w .L_wpool_06038864, r4
@@ -254,14 +254,14 @@ car_on_ground:
     .4byte 0x00018110  /* front radius, was 0x40B02 (4.04) */
 .L_GROUND_FRONT_B_0603886C:
     .4byte GROUND_FRONT_B
-.L_pool_06038870:
-    .4byte FUN_06048180
+.L_multiply_fixed_06038870:
+    .4byte multiply_fixed
 .L_sine_06038874:
     .4byte sine
 .L_cosine_06038878:
     .4byte cosine
-.L_pool_0603887C:
-    .4byte FUN_06036AA8
+.L_ground_at_0603887C:
+    .4byte ground_at
 .L_GROUND_FRONT_A_06038880:
     .4byte GROUND_FRONT_A
 .L_pool_06038884:

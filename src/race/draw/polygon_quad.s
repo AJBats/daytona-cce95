@@ -12,7 +12,7 @@ polygon_quad:
     .balign 4
 .L_pool_06045B80:
     .2byte .L_06045BC4 - .L_base_06045B80
-    .2byte FUN_06046024 - .L_base_06045B80
+    .2byte quad_near_cases - .L_base_06045B80
     .2byte .L_06046074 - .L_base_06045B80
     .2byte .L_060460C0 - .L_base_06045B80
     .2byte .L_060460E0 - .L_base_06045B80
@@ -60,19 +60,19 @@ xref_06045BC6:
     mov.w @(128, gbr), r0
     tst #0x10, r0
     bt .L_06045BD0
-    bsr FUN_06045C9C
+    bsr facing_test
     mov r15, r7
 .L_06045BD0:
-    bsr FUN_06045D04
+    bsr quad_depth
     mov.w @(128, gbr), r0
     mov.l @(4, r14), r0
     cmp/ge r0, r4
     bt .L_06045BF8
     mov r4, r0
     mov.l r0, @(156, gbr)
-    bsr FUN_06045E44
+    bsr fill_command
     mov.w @(136, gbr), r0
-    bsr FUN_0604698C
+    bsr quad_to_screen
     mov.w @(128, gbr), r0
     /* == Ultimate: vdp1x == */
     /* A polygon's commands, written (at slot @(136,gbr), @(155,gbr) slots of */
@@ -96,7 +96,7 @@ DAT_06045BE8:
 vdp1x_face_link:
     mov.l @(156, gbr), r0  /* the polygon's depth */
     mov r0, r4
-    bsr FUN_06045E06
+    bsr bucket_add
     mov.w @(136, gbr), r0
     add #4, r0
     mov.w r0, @(136, gbr)
@@ -112,10 +112,10 @@ xref_06045C02:
     mov.w @(128, gbr), r0
     tst #0x10, r0
     bt .L_06045C0C
-    bsr FUN_06045C9C
+    bsr facing_test
     mov r15, r7
 .L_06045C0C:
-    bsr FUN_06045D80
+    bsr triangle_depth
     mov.w @(128, gbr), r0
     mov.l @(4, r14), r0
     cmp/ge r0, r4
@@ -123,9 +123,9 @@ xref_06045C02:
     bt vdp1x_face_out  /* past the far plane (was 06045C34) */
     mov r4, r0
     mov.l r0, @(156, gbr)
-    bsr FUN_06045E44
+    bsr fill_command
     mov.w @(136, gbr), r0
-    bsr FUN_06046A20
+    bsr triangle_to_screen
     mov.w @(128, gbr), r0
     /* == Ultimate: vdp1x == */
     bra DAT_06045BE8

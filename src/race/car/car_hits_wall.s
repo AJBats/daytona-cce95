@@ -478,7 +478,7 @@ xref_060377CC:
     mov.l r4, @(CAR_TRAVEL, r14)
     mov.l @r15+, r4
     mov.l @r15+, r2
-    mov.l .L_pool_06037988, r12
+    mov.l .L_push_out_of_wall_06037988, r12
     jsr @r12
     nop
     mov.l @(CAR_SPEED, r14), r3
@@ -505,8 +505,8 @@ xref_060377CC:
 .L_wpool_06037986:
     .2byte 0x0000
     .balign 4
-.L_pool_06037988:
-    .4byte FUN_06037B98
+.L_push_out_of_wall_06037988:
+    .4byte push_out_of_wall
 .L_pool_0603798C:
     /* == Ultimate: wall == */
     .4byte 0x0000DEB8  /* group 0 (Hornet, ...) x0.87 */
@@ -804,7 +804,7 @@ xref_060379F6:
     sts macl, r4
     xtrct r3, r4
     mov.l r4, @(CAR_SPEED, r14)
-    mov.l .L_pool_06037CB8, r12
+    mov.l .L_push_out_of_wall_06037CB8, r12
     jsr @r12
     nop
     mov.l @r15+, r10

@@ -103,7 +103,7 @@ corner_contact:
     mov.l @(8, r7), r5
     mov.w .L_wpool_06036C86, r7
     mov.l @(r0, r7), r7
-    bsr FUN_06036A70
+    bsr ground_look_up
     nop
     mov.l @r15+, r4
     mov.l @(0, r7), r0

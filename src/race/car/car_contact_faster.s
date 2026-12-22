@@ -79,7 +79,7 @@ car_contact_faster:
     mov r0, r2
     mov.l @r15+, r0
     extu.w r1, r1
-    bsr FUN_0603AB14
+    bsr note_contact_side
     nop
     cmp/gt r1, r4
     bt .L_0603A81E
@@ -496,7 +496,7 @@ car_contact_faster:
     add r9, r6
     mov.l r6, @(8, r14)
     mov.l .L_CONTACT_CAR_0603AB48, r4
-    mov.l .L_pool_0603AB50, r9
+    mov.l .L_ai_take_contact_0603AB50, r9
     jsr @r9
     nop
 .L_0603AAFE:

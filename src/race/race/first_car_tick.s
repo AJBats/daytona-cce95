@@ -97,12 +97,12 @@ first_car_tick:
     bf .L_06034D60
     jsr @r14
     mov #0x1, r4
-    mov.l .L_pool_06034D88, r2
+    mov.l .L_two_player_cars_step_06034D88, r2
     jsr @r2
     nop
 .L_06034D60:
     lds.l @r15+, pr
-    mov.l .L_pool_06034D8C, r3
+    mov.l .L_one_player_cars_step_06034D8C, r3
     jmp @r3
     mov.l @r15+, r14
 .L_wpool_06034D68:
@@ -121,11 +121,11 @@ first_car_tick:
     .4byte 0x002FC233
 .L_TWO_CARS_06034D7C:
     .4byte TWO_CARS
-.L_pool_06034D80:
-    .4byte FUN_060456A8
+.L_set_lens_06034D80:
+    .4byte set_lens
 .L_player_car_tick_06034D84:
     .4byte player_car_tick
-.L_pool_06034D88:
-    .4byte FUN_060394A8
-.L_pool_06034D8C:
-    .4byte FUN_0603976C
+.L_two_player_cars_step_06034D88:
+    .4byte two_player_cars_step
+.L_one_player_cars_step_06034D8C:
+    .4byte one_player_cars_step

@@ -59,12 +59,12 @@ attract_ai_run:
 .L_pool_attract_attract_at2:
     .4byte IS_ATTRACT
 .L_pool_attract_ai_routines:  /* CCE's routine for detail levels 0-5 */
-    .4byte FUN_0603E7B0
-    .4byte FUN_0603E7B0
-    .4byte FUN_0603E9E2
-    .4byte FUN_0603EAAA
-    .4byte FUN_0603E952
-    .4byte FUN_0603E952
+    .4byte ai_car_far_step
+    .4byte ai_car_far_step
+    .4byte ai_car_middle_step
+    .4byte ai_car_close_step
+    .4byte ai_car_near_step
+    .4byte ai_car_near_step
     /* == Ultimate: attract == */
 attract_slave_draw:
     mov.l .L_pool_attract_ccr_at, r1
@@ -80,11 +80,11 @@ attract_slave_draw:
     .4byte car_job_slave_cars
 .L_AI_CAR_COUNT_0603CDC4:
     .4byte AI_CAR_COUNT
-.L_pool_0603CDC8:
-    .4byte FUN_0603E914
-.L_pool_0603CDCC:
-    .4byte FUN_0603EA6C
-.L_pool_0603CDD0:
-    .4byte FUN_0603E9A4
-.L_pool_0603CDD4:
-    .4byte FUN_0603E774
+.L_unused_ai_car_near_step_call_0603CDC8:
+    .4byte unused_ai_car_near_step_call
+.L_unused_ai_car_close_step_call_0603CDCC:
+    .4byte unused_ai_car_close_step_call
+.L_ai_car_middle_step_call_0603CDD0:
+    .4byte ai_car_middle_step_call
+.L_unused_ai_car_far_step_call_0603CDD4:
+    .4byte unused_ai_car_far_step_call

@@ -47,7 +47,7 @@ cce_attract_tick:
     mov.l r11, @-r15
     mov.l r10, @-r15
     sts.l pr, @-r15
-    bsr FUN_06031F2C
+    bsr shots_step
     mov #0x0, r14
     mov.l .L_ATTRACT_TICKS_06031ED4, r13
     mov.w @r13, r2

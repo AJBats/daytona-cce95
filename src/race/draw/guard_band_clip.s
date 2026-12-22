@@ -35,20 +35,20 @@ guard_band_clip:
     mov.l r11, @-r15
     mov.l r12, @-r15
     mov.l r13, @-r15
-    bsr FUN_06046EBC
+    bsr polygon_turn_corners
     nop
     mov r9, r0
     mov.l r0, @(164, gbr)
-    bsr FUN_06046FD4
+    bsr cut_list_begin
     mov #0x4, r0
     mov.l @(16, r14), r8
     mov.l @(20, r14), r9
-    bsr FUN_06047014
+    bsr cut_top_bottom
     nop
     mov.b @(153, gbr), r0
     tst r0, r0
     bt .L_06046E52
-    bsr FUN_06047184
+    bsr cut_left_right
     nop
     mov.b @(154, gbr), r0
     tst r0, r0

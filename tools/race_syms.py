@@ -20,7 +20,7 @@ RACE_AT, PINNED_END = 0x06028000, 0x06029810
 KERNEL_AT = 0x06005200
 # address in the first build from source: (its name in src/, its label in src/race)
 NAMES = {
-    0x06030B7C: ('RACE_SONG_START', 'FUN_06030B7C'),
+    0x06030B7C: ('RACE_SONG_START', 'play_course_song'),
     0x06031DFA: ('RACE_CCE_DEMO', 'cce_attract_tick'),
     0x06031EB4: ('RACE_TITLE_TICK', '.L_CAR_BLOCK_NUMBER_06031EB4'),
     0x06031ED8: ('RACE_TITLE_START_AT', '.L_unused_cce_title_start_06031ED8'),
@@ -34,8 +34,8 @@ NAMES = {
     0x0603CB30: ('RACE_BGM_SONGS', 'bgm_tables_bgm_songs'),
     0x0603CD34: ('RACE_AI_HOLD', '.L_pool_attract_ai_hold'),
     0x06043C20: ('RACE_COURSE_LIST', '.L_pool_course_list_list_at'),
-    0x06045E06: ('RACE_POLYGON_TAIL', 'FUN_06045E06'),
-    0x06047B90: ('RACE_LIST_COPY', 'FUN_06047B90'),
+    0x06045E06: ('RACE_POLYGON_TAIL', 'bucket_add'),
+    0x06047B90: ('RACE_LIST_COPY', 'copy_commands_to_vram'),
     0x06047E0C: ('RACE_ATAN2', 'atan2'),
     0x0604ECFC: ('RACE_DEMOTTL_NAME', 'DAT_0604ECFC'),
     0x0604F028: ('RACE_PAD_CAMERA_KEYS', 'DAT_0604F028'),

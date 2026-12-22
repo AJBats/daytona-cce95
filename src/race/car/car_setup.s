@@ -255,13 +255,13 @@ car_setup:
     mov.b @r3, r0
     cmp/eq #0x1, r0
     bf .L_0603512E
-    mov.l .L_pool_060351B8, r3
+    mov.l .L_ghost_input_step_060351B8, r3
     jsr @r3
     nop
     bra .L_06035134
     nop
 .L_0603512E:
-    mov.l .L_pool_060351BC, r3
+    mov.l .L_recording_step_060351BC, r3
     jsr @r3
     nop
 .L_06035134:
@@ -303,14 +303,14 @@ car_setup:
     mov #0x2, r1
     mov.w r1, @(r0, r14)
 .L_0603517A:
-    bsr FUN_06034D90
+    bsr key_config_setup
     mov r14, r4
     mov.l .L_edit_keys_edit_fill_060351C4, r2
     jsr @r2
     mov r14, r4
     lds.l @r15+, macl
     mov r14, r4
-    mov.l .L_pool_060351C8, r3
+    mov.l .L_place_corners_060351C8, r3
     lds.l @r15+, pr
     mov.l @r15+, r11
     mov.l @r15+, r12
@@ -344,14 +344,14 @@ car_setup:
     .4byte 0x00224000
 .L_TWO_CARS_060351B4:
     .4byte TWO_CARS
-.L_pool_060351B8:
-    .4byte FUN_06044588
-.L_pool_060351BC:
-    .4byte FUN_06044344
+.L_ghost_input_step_060351B8:
+    .4byte ghost_input_step
+.L_recording_step_060351BC:
+    .4byte recording_step
 .L_MIRRORED_060351C0:
     .4byte MIRRORED
 .L_edit_keys_edit_fill_060351C4:
     /* == Ultimate: edit_keys == */
     .4byte edit_keys_edit_fill  /* car setup's call after the key fill, was 06038A82 */
-.L_pool_060351C8:
-    .4byte FUN_060384C4
+.L_place_corners_060351C8:
+    .4byte place_corners

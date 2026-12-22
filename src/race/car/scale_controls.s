@@ -78,20 +78,20 @@ scale_controls:
     .4byte scale_controls
 .L_front_wheel_angle_step_0604D5DC:
     .4byte front_wheel_angle_step
-.L_pool_0604D5E0:
-    .4byte FUN_0604DB10
+.L_engine_and_brake_forces_0604D5E0:
+    .4byte engine_and_brake_forces
 .L_car_camera_yaw_0604D5E4:
     .4byte car_camera_yaw
 .L_kmh_and_wheel_turn_0604D5E8:
     .4byte kmh_and_wheel_turn
 .L_gearbox_automatic_0604D5EC:
     .4byte gearbox_automatic
-.L_pool_0604D5F0:
-    .4byte FUN_060366EC
+.L_speed_step_0604D5F0:
+    .4byte speed_step
 .L_move_car_0604D5F4:
     .4byte move_car
-.L_pool_0604D5F8:
-    .4byte FUN_06037484
+.L_grid_input_step_0604D5F8:
+    .4byte grid_input_step
 .L_pool_0604D5FC:
     .4byte DAT_0604D388
 .L_0604D600:

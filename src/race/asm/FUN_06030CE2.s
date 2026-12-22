@@ -1,5 +1,0 @@
-/* FUN_06030CE2: CCE's 06030CE2-06030CE5 */
-    .global FUN_06030CE2
-FUN_06030CE2:
-    rts
-    nop

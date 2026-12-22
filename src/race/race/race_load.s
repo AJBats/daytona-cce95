@@ -47,36 +47,36 @@ race_load:
 .L_wpool_06028E16:
     .2byte 0xFFFF
     .balign 4
-.L_pool_06028E18:
-    .4byte FUN_06033DC8
+.L_race_frame_two_player_06028E18:
+    .4byte race_frame_two_player
 .L_pool_06028E1C:
     .4byte 0x002FC236
 .L_pool_06028E20:
     .4byte 0x0600751C
-.L_pool_06028E24:
-    .4byte FUN_060477D4
+.L_link_commands_call_06028E24:
+    .4byte link_commands_call
 .L_RESTART_ASKED_06028E28:
     .4byte RESTART_ASKED
-.L_pool_06028E2C:
-    .4byte FUN_06029A48
+.L_clear_race_memory_06028E2C:
+    .4byte clear_race_memory
 .L_RACE_PHASE_06028E30:
     .4byte RACE_PHASE
-.L_pool_06028E34:
-    .4byte FUN_0602FAEC
+.L_fade_in_06028E34:
+    .4byte fade_in
 .L_pool_06028E38:
     .4byte 0x002FC233
 .L_pool_06028E3C:
     .4byte 0x06013360
 .L_pool_06028E40:
     .4byte 0x06051F41
-.L_pool_06028E44:
-    .4byte FUN_060330B0
+.L_save_result_06028E44:
+    .4byte save_result
 .L_pool_06028E48:
     .4byte 0x06013362
 .L_IS_REPLAY_06028E4C:
     .4byte IS_REPLAY
-.L_pool_06028E50:
-    .4byte FUN_06033110
+.L_save_result_and_record_06028E50:
+    .4byte save_result_and_record
 .L_ATTRACT_RESULT_06028E54:
     .4byte ATTRACT_RESULT
 .L_pool_06028E58:
@@ -92,8 +92,8 @@ race_load:
 .L_title_title_leave_06028E6C:
     /* == Ultimate: title == */
     .4byte title_title_leave  /* was 0602E732, in the race's teardown */
-.L_pool_06028E70:
-    .4byte FUN_06030C9E
+.L_stop_sounds_06028E70:
+    .4byte stop_sounds
 .L_SOUND_ON_06028E74:
     .4byte SOUND_ON
 .L_pool_06028E78:
@@ -148,13 +148,13 @@ race_load:
     cmp/eq #0x2, r0
     bf .L_06028EE4
     mov.b @r12, r4
-    mov.l .L_pool_06029040, r1
+    mov.l .L_load_course_gst_06029040, r1
     jsr @r1
     extu.b r4, r4
     mov.l .L_pool_06029044, r3
     mov.b r14, @r3
 .L_06028EE4:
-    mov.l .L_pool_06029048, r2
+    mov.l .L_ghost_load_06029048, r2
     jsr @r2
     nop
     bra .L_06028EF6
@@ -237,30 +237,30 @@ race_load:
     mov.l .L_pool_06029068, r3
     jsr @r3
     mov #0x1, r4
-    mov.l .L_pool_0602906C, r2
+    mov.l .L_set_background_priority_0602906C, r2
     jsr @r2
     nop
-    mov.l .L_pool_06029070, r3
+    mov.l .L_draw_setup_06029070, r3
     jsr @r3
     nop
     mov.b @r12, r4
-    mov.l .L_pool_06029074, r2
+    mov.l .L_load_sector_map_06029074, r2
     jsr @r2
     extu.b r4, r4
     mov.b @r12, r4
-    mov.l .L_pool_06029078, r3
+    mov.l .L_load_ai_paths_06029078, r3
     jsr @r3
     extu.b r4, r4
     mov.l .L_pool_0602907C, r4
-    mov.l .L_pool_06029080, r2
+    mov.l .L_set_model_space_06029080, r2
     jsr @r2
     nop
     mov.l .L_pool_06029084, r4
-    mov.l .L_pool_06029088, r3
+    mov.l .L_set_texture_space_06029088, r3
     jsr @r3
     nop
     mov.b @r12, r4
-    mov.l .L_pool_0602908C, r2
+    mov.l .L_load_course_models_0602908C, r2
     jsr @r2
     extu.b r4, r4
     mov.l .L_pool_06029090, r3
@@ -268,14 +268,14 @@ race_load:
     tst r0, r0
     bt/s .L_06028FB4
     mov.b r14, @r3
-    mov.l .L_pool_06029094, r2
+    mov.l .L_load_course_objects_06029094, r2
     jsr @r2
     nop
 .L_06028FB4:
-    mov.l .L_pool_06029098, r1
+    mov.l .L_recording_start_06029098, r1
     jsr @r1
     nop
-    mov.l .L_pool_0602909C, r2
+    mov.l .L_load_cars_0602909C, r2
     jsr @r2
     nop
     mov.l .L_pool_060290A0, r1
@@ -293,7 +293,7 @@ race_load:
 .L_06028FD6:
     mov #0x1, r4
 .L_06028FD8:
-    mov.l .L_pool_060290A4, r3
+    mov.l .L_load_ai_cars_060290A4, r3
     jsr @r3
     nop
 .L_06028FDE:
@@ -322,7 +322,7 @@ race_load:
 .L_06029006:
     mov #0x6, r4
 .L_06029008:
-    mov.l .L_pool_060290A8, r3
+    mov.l .L_load_far_background_060290A8, r3
     jsr @r3
     nop
 .L_0602900E:
@@ -352,12 +352,12 @@ race_load:
     .4byte COURSE
 .L_pool_0602903C:
     .4byte 0x06013362
-.L_pool_06029040:
-    .4byte FUN_06033B2E
+.L_load_course_gst_06029040:
+    .4byte load_course_gst
 .L_pool_06029044:
     .4byte 0x002FC21F
-.L_pool_06029048:
-    .4byte FUN_0604469E
+.L_ghost_load_06029048:
+    .4byte ghost_load
 .L_pool_0602904C:
     .4byte 0x002FD728
 .L_VIEW_MIRRORED_06029050:
@@ -374,38 +374,38 @@ race_load:
     .4byte PADS
 .L_pool_06029068:
     .4byte 0x06005530
-.L_pool_0602906C:
-    .4byte FUN_0602CD62
-.L_pool_06029070:
-    .4byte FUN_06029998
-.L_pool_06029074:
-    .4byte FUN_06033970
-.L_pool_06029078:
-    .4byte FUN_06033A78
+.L_set_background_priority_0602906C:
+    .4byte set_background_priority
+.L_draw_setup_06029070:
+    .4byte draw_setup
+.L_load_sector_map_06029074:
+    .4byte load_sector_map
+.L_load_ai_paths_06029078:
+    .4byte load_ai_paths
 .L_pool_0602907C:
     .4byte 0x06069000
-.L_pool_06029080:
-    .4byte FUN_06048248
+.L_set_model_space_06029080:
+    .4byte set_model_space
 .L_pool_06029084:
     .4byte 0x25C10100
-.L_pool_06029088:
-    .4byte FUN_06048254
-.L_pool_0602908C:
-    .4byte FUN_06033830
+.L_set_texture_space_06029088:
+    .4byte set_texture_space
+.L_load_course_models_0602908C:
+    .4byte load_course_models
 .L_pool_06029090:
     .4byte 0x06054921
-.L_pool_06029094:
-    .4byte FUN_060410B2
-.L_pool_06029098:
-    .4byte FUN_06044138
-.L_pool_0602909C:
-    .4byte FUN_06040418
+.L_load_course_objects_06029094:
+    .4byte load_course_objects
+.L_recording_start_06029098:
+    .4byte recording_start
+.L_load_cars_0602909C:
+    .4byte load_cars
 .L_pool_060290A0:
     .4byte 0x002FC233
-.L_pool_060290A4:
-    .4byte FUN_06040480
-.L_pool_060290A8:
-    .4byte FUN_06033AFA
+.L_load_ai_cars_060290A4:
+    .4byte load_ai_cars
+.L_load_far_background_060290A8:
+    .4byte load_far_background
 .L_PLAYER_CONFIG_060290AC:
     .4byte PLAYER_CONFIG
 .L_load_hood_picture_060290B0:
@@ -480,7 +480,7 @@ race_load:
     mov.l .L_pool_060291BC, r3
     jsr @r3
     nop
-    mov.l .L_pool_060291C0, r2
+    mov.l .L_load_records_060291C0, r2
     jsr @r2
     nop
     mov.l .L_pool_060291C4, r4
@@ -575,8 +575,8 @@ race_load:
     .4byte vdp1x_list_copy  /* was 06047B90 */
 .L_pool_060291BC:
     .4byte 0x0600581A
-.L_pool_060291C0:
-    .4byte FUN_06044BCC
+.L_load_records_060291C0:
+    .4byte load_records
 .L_pool_060291C4:
     .4byte 0x002FC21D
 .L_pool_060291C8:

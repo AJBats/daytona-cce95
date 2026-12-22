@@ -144,7 +144,7 @@ chase_camera_step:
     bra .L_06030250
     nop
 .L_060301A4:
-    mov.l .L_pool_060301D8, r2
+    mov.l .L_hood_shade_step_060301D8, r2
     mov #0x30, r0
     mov.b r11, @(r0, r14)
     mov.l @(52, r14), r3
@@ -174,8 +174,8 @@ chase_camera_step:
     .4byte 0x000F0000
 .L_pool_060301D4:
     .4byte 0x00120000
-.L_pool_060301D8:
-    .4byte FUN_0602ECAA
+.L_hood_shade_step_060301D8:
+    .4byte hood_shade_step
 .L_060301DC:
     mov #0x30, r0
     mov.b @(r0, r14), r0
@@ -235,7 +235,7 @@ DAT_06030200:
     cmp/gt r3, r1
     bf .L_06030250
     mov #0x30, r0
-    mov.l .L_pool_060302C4, r2
+    mov.l .L_hood_shade_step_060302C4, r2
     mov.b r11, @(r0, r14)
     mov #0x31, r0
     mov.b r13, @(r0, r14)
@@ -306,8 +306,8 @@ DAT_06030200:
 .L_wpool_060302C2:
     .2byte 0xFFFF
     .balign 4
-.L_pool_060302C4:
-    .4byte FUN_0602ECAA
+.L_hood_shade_step_060302C4:
+    .4byte hood_shade_step
 .L_pool_060302C8:
     .4byte 0x01260000
 .L_pool_060302CC:
@@ -431,7 +431,7 @@ DAT_06030200:
     extu.b r2, r2
     cmp/eq r3, r2
     bt .L_060303C0
-    bsr FUN_06030A1C
+    bsr change_view
     mov r10, r4
     bra .L_060303C0
     nop
@@ -489,7 +489,7 @@ camera_chase_yaw:
     cmp/gt r11, r3
     bt .L_06030424
     extu.b r9, r4
-    mov.l .L_pool_060304DC, r2
+    mov.l .L_hood_damage_step_060304DC, r2
     add #0x10, r15
     lds.l @r15+, macl
     lds.l @r15+, pr

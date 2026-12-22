@@ -67,21 +67,21 @@ course_list_own_draw:  /* 06029D8C's steps, with the list for the run */
 .L_pool_course_list_attract_at:
     .4byte IS_ATTRACT + 0x20000000  /* the attract's demo number, 0 in a race */
 .L_pool_course_list_cce_draw_at:
-    .4byte FUN_06029D8C
+    .4byte draw_course
 .L_pool_course_list_flags_at:
     .4byte 0x0605173C
 .L_pool_course_list_clear_at:
-    .4byte FUN_0602AA84
+    .4byte clear_sectors_drawn
 .L_pool_course_list_cam_at:
     .4byte CAMERA
 .L_pool_course_list_lookup_at:
     .4byte .L_sector_fallback_sector_lookup_06029F18  /* the view build's pointer to the sector lookup */
 .L_pool_course_list_facing_at:
-    .4byte FUN_0602A958
+    .4byte camera_road_direction
 .L_pool_course_list_k_14000:
     .4byte 0x00014000
 .L_pool_course_list_context_at:
-    .4byte FUN_060456C8
+    .4byte set_near_plane_context
 .L_pool_course_list_draw_list_at:
     .4byte draw_sector_list
 .L_pool_course_list_slave_wait_at:

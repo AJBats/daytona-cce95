@@ -44,5 +44,5 @@ rolling_start_camera:
     mov r7, r0
     mov.l @r4, r3
     mov.w r0, @(CAM_ROLL, r3)
-    bra FUN_06030824
+    bra camera_script_reset
     nop

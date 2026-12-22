@@ -57,7 +57,7 @@ car_contact_slower:
     neg r1, r1
 .L_0603ABCC:
     extu.w r1, r1
-    bsr FUN_0603AB14
+    bsr note_contact_side
     nop
     cmp/gt r1, r4
     bt .L_0603ABDA
@@ -503,7 +503,7 @@ xref_0603ACF2:
     mov.l r0, @(12, r9)
     mov.l @r15+, r0
     mov.l .L_CONTACT_CAR_0603AEF8, r4
-    mov.l .L_pool_0603AEFC, r9
+    mov.l .L_ai_take_contact_0603AEFC, r9
     jsr @r9
     nop
     bra xref_0603AAFE
@@ -517,5 +517,5 @@ xref_0603ACF2:
     .4byte 0x00008000
 .L_CONTACT_CAR_0603AEF8:
     .4byte CONTACT_CAR
-.L_pool_0603AEFC:
-    .4byte FUN_0603F4BE
+.L_ai_take_contact_0603AEFC:
+    .4byte ai_take_contact

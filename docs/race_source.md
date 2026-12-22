@@ -7,8 +7,8 @@ patches/*.patch applied.
 
 - `src/race/race.s` lists the files in the order they go into the program. A file holds a function or
   a block of data.
-- What our changes touch is named, and filed by subject: `src/race/car/slide_step.s`. The rest is in
-  `src/race/asm`, named for the address it had in CCE (FUN_ code, DAT_ data).
+- A file is named and filed by subject: `src/race/car/slide_step.s`. The few nobody has worked out are
+  in `src/race/asm`, named for the address they had in CCE (FUN_ code, DAT_ data).
 - `src/race/names.s` has the names of variables and of the fields of a car, a camera and a key config.
 - Everything is plain SH-2 assembly for the GNU assembler. race.s includes the other files, so they
   assemble as one and share their labels. Addresses inside the program are labels, so code can grow,
@@ -24,12 +24,14 @@ programs. The first build from source was the same, byte for byte, as the patche
 
 ## Names
 
-A name says what the code does, read from the code itself. Nothing was taken from older notes, and
-a second reader who saw only the bare code agreed or the two were settled from the assembly. The
+A name says what the code does, read from the code itself. Nothing was taken from older notes. For
+what our changes touch, a second reader who saw only the bare code agreed or the two were settled
+from the assembly, and the driving model's names were tested against the running game. The
 first line of a named file has the address CCE had it at, and the lines after it say what it does.
 
 - A file or a line of names.s that says "guess" has a name that fits but isn't proven. No name at all
   (FUN_, DAT_, a bare number) means nobody has worked it out. Leave it so until someone has.
+- A name that starts with `unused_` is code nothing in the race program calls, or only such code does.
 - `unused_0603C994` and the like are CCE functions nothing runs, whose space holds code of ours.
 - A constant a function loads from the list after it has a label that says what it is:
   `mov.w .L_CAR_REAR_SLIP_06035BF8, r3` puts CAR_REAR_SLIP's offset in r3. `.L_pool_` and `.L_wpool_` labels
@@ -73,7 +75,7 @@ in src/race. The old files are in git before the commit that removed them.
 | ai_split | race/race_frame, ai/ai_cars_master, ai/ai_cars_slave, draw/unused_slave_ai_draw |
 | attract | race/race_frame, race/race_load, race/race_start, unused/unused_0603C796, unused/unused_0603C96C, unused/unused_0603CD32, ai/ai_cars_master, ai/ai_cars_slave, draw/draw_ai_cars |
 | attract_choice | race/race_start |
-| bgm_tables | sound/play_goal_music, FUN_06030E44, race/goal_step, race/ending_tick, unused/unused_0603C994 |
+| bgm_tables | sound/play_goal_music, race/unused_debug_changed_setup, race/goal_step, race/ending_tick, unused/unused_0603C994 |
 | brake_pedal | input/brake_button, car/scale_controls, car/kmh_and_wheel_turn |
 | bucket_scan | draw/unused_slave_ai_draw, draw/link_buckets, draw/link_buckets_slave |
 | camera | race/race_frame, camera/chase_camera_step, camera/rolling_start_camera, camera/camera_script_step, race/first_car_tick, car/car_camera_yaw, car/player_car_tick, unused/unused_0603C304, unused/unused_0603C796, unused/unused_0603C994, draw/render_setup_one_player, draw/render_context_slave, draw/render_start_both, draw/vdp1_setup_one_player |

@@ -11,7 +11,7 @@ start_lights_draw:
     mov.l r10, @-r15
     mov.l r9, @-r15
     mov #0x1E, r9
-    mov.l .L_pool_060432C0, r12
+    mov.l .L_multiply_fixed_060432C0, r12
     mov.l r8, @-r15
     sts.l pr, @-r15
     add #-0x4, r15
@@ -118,8 +118,8 @@ start_lights_draw:
     /* == Ultimate: start_signal == */
 .L_pool_start_signal_lights_go:
     .4byte start_signal_lights_start  /* was 060515F4, the start's only reference */
-.L_pool_060432C0:
-    .4byte FUN_06048180
+.L_multiply_fixed_060432C0:
+    .4byte multiply_fixed
 .L_pool_060432C4:
     .4byte 0x06008A5C
 .L_pool_060432C8:
@@ -127,7 +127,7 @@ start_lights_draw:
 .L_060432CC:
     mov.w @r14, r0
     add #-0x10, r15
-    mov.l .L_pool_060433D4, r2
+    mov.l .L_long_to_double_060433D4, r2
     neg r0, r0
     add #0x1, r0
     shar r0
@@ -142,7 +142,7 @@ start_lights_draw:
     add #0x10, r2
     jsr @r0
     mov.l r2, @-r15
-    mov.l .L_pool_060433E0, r2
+    mov.l .L_double_to_long_060433E0, r2
     jsr @r2
     nop
     mov.w .L_wpool_060433CC, r5

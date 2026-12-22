@@ -6,7 +6,7 @@ ending_tick:
     mov.l r14, @-r15
     mov.l r13, @-r15
     sts.l pr, @-r15
-    bsr FUN_06031F2C
+    bsr shots_step
     nop
     mov r0, r14
     mov.l .L_SCENE_TICKS_06032320, r13
@@ -20,7 +20,7 @@ ending_tick:
     bra .L_060322DE
     nop
 .L_060322C0:
-    mov.l .L_pool_06032340, r2
+    mov.l .L_play_ending_song_06032340, r2
     jsr @r2
     nop
     bra .L_060322DE
@@ -86,8 +86,8 @@ ending_tick:
     .4byte CAMERA_CAR
 .L_pool_06032328:
     .4byte 0x060520D4
-.L_pool_0603232C:
-    .4byte FUN_0602F32A
+.L_draw_ending_text_0603232C:
+    .4byte draw_ending_text
 .L_pool_06032330:
     .4byte 0x002FC3A2
 .L_pool_06032334:
@@ -95,10 +95,10 @@ ending_tick:
     .4byte .L_wpool_bgm_tables_bgm_ending_ticks  /* was 0604F4B6 */
 .L_ATTRACT_TICKS_06032338:
     .4byte ATTRACT_TICKS
-.L_pool_0603233C:
-    .4byte FUN_0603BFE8
-.L_pool_06032340:
-    .4byte FUN_06030C24
+.L_credits_start_0603233C:
+    .4byte credits_start
+.L_play_ending_song_06032340:
+    .4byte play_ending_song
 .L_pool_06032344:
     .4byte 0x06007900
 .L_PADS_06032348:

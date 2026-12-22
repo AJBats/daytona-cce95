@@ -46,7 +46,7 @@ draw_sector_list:
     mov.l r0, @(12, r1)
     mov.l r3, @-r15
     mov.l r4, @-r15
-    mov.l .L_pool_0602A1F8, r4
+    mov.l .L_draw_sector_list_slave_0602A1F8, r4
     mov.l .L_pool_0602A1FC, r0
     jsr @r0
     nop
@@ -75,7 +75,7 @@ draw_sector_list:
     mov.l r3, @-r15
     mov.l r7, @-r15
     mov.l r2, @-r15
-    bsr FUN_0602A2A4
+    bsr draw_sector_moved
     sub r1, r5
     mov.l @r15+, r2
     mov.l @r15+, r7
@@ -94,7 +94,7 @@ draw_sector_list:
     tst r5, r5
     bt/s .L_0602A1CA
     nop
-    mov.l .L_pool_0602A208, r0
+    mov.l .L_draw_model_clipped_0602A208, r0
     jsr @r0
     nop
 .L_0602A1CA:
@@ -126,13 +126,13 @@ draw_sector_list:
     .4byte 0x06005100
 .L_pool_0602A1F4:
     .4byte 0x0605450C
-.L_pool_0602A1F8:
-    .4byte FUN_0602A20C
+.L_draw_sector_list_slave_0602A1F8:
+    .4byte draw_sector_list_slave
 .L_pool_0602A1FC:
     .4byte 0x06007500
 .L_pool_0602A200:
     .4byte 0x0605173C
 .L_pool_0602A204:
     .4byte 0x06051738
-.L_pool_0602A208:
-    .4byte FUN_06045958
+.L_draw_model_clipped_0602A208:
+    .4byte draw_model_clipped
