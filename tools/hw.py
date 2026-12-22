@@ -435,6 +435,9 @@ def shot(out):
 
 
 def record(seconds, out):
+    cap = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'disk_cap.py')
+    if subprocess.run([sys.executable, cap, '--check']).returncode:
+        fail('no room for a recording under Daytona\'s disk limit')
     obs = Obs()
     if obs.request('GetRecordStatus')['outputActive']:
         fail('OBS is already recording')

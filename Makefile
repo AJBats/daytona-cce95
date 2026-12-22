@@ -125,7 +125,9 @@ endif
 # The car and its pictures take minutes and
 # their inputs rarely change: tools/cached.py writes back what they made last
 # time while nothing they read has changed.
+# First, tools/disk_cap.py stops the build when Daytona is near its 50 GB on this PC.
 disc: extract build/attract/dusa_cars.npz
+	$(PY) tools/disk_cap.py --check
 	$(PY) tools/apply_patches.py extracted/cce $(FILES) $(PATCHES)
 	$(if $(RACE),$(PY) tools/race_syms.py $(FILES))
 	$(PY) tools/turn_quads.py extracted/cce $(FILES)
@@ -193,6 +195,7 @@ release-patch:
 
 # Windows's builder (Tauri) and Linux's (one static file; its cargo config sets the target)
 release: release-patch
+	$(PY) tools/disk_cap.py --main-only
 	cargo build --release --manifest-path patcher/src-tauri/Cargo.toml
 	cd patcher/linux && cargo build --release
 
