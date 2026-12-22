@@ -1,7 +1,7 @@
-/* unused_0603344E: CCE's 0603344E-0603353B
- * A CCE function nothing runs; its space holds the near clip and the test for DUSA's cars. */
-    .global unused_0603344E
-unused_0603344E:
+/* near_clip: ours, not in CCE
+ * A model's points on screen, with DUSA's rule for those nearer than the near distance. */
+
+    .balign 4
     /* == Ultimate: near_clip == */
 near_clip_transform:
     mov.l @(4, r1), r13
@@ -97,43 +97,4 @@ near_clip_to_near:  /* nearer than the near distance */
     .4byte 0x060565E4  /* the car shadow model */
 .L_pool_near_clip_k_all:
     .4byte 0x7FFFFFFF
-    /* == Ultimate: car_choice == */
-    /* T = player r1's car is on DUSA's body: the secret car always, a car with */
-    /* a choice (the Hornet, the '95 liveries) in the attract or with DUSA's */
-    /* body chosen. Uses r0-r2. */
-car_choice_is_dusa:
-    mov r1, r0
-    shll r0
-    add r1, r0
-    shll r0  /* player x 6 */
-    mov.l .L_pool_car_choice_cars_at, r2
-    mov.b @(r0, r2), r0
-    mov.l .L_pool_car_choice_bodies_at, r2
-    mov.b @(r0, r2), r0
-    cmp/eq #1, r0
-    bf/s car_choice_is_done
-    shlr r0  /* no choice: T = DUSA's body always (3) or never (0) */
-    mov.l .L_pool_car_choice_demo_at, r2
-    mov.b @r2, r0
-    tst r0, r0
-    bf car_choice_is_attract
-    mov.l .L_pool_car_choice_choice_at, r2
-    add r1, r2
-    mov.b @r2, r0
-    rts
-    tst r0, r0  /* DUSA's body chosen */
-car_choice_is_attract:
-    sett
-car_choice_is_done:
-    rts
-    nop
-    nop  /* align */
     .balign 4
-.L_pool_car_choice_cars_at:
-    .4byte 0x060540B6  /* each player's car, from 0, 6 bytes apart */
-.L_pool_car_choice_bodies_at:
-    .4byte .L_wpool_car_choice_bodies
-.L_pool_car_choice_demo_at:
-    .4byte IS_ATTRACT  /* the attract's demo, 0 outside it */
-.L_pool_car_choice_choice_at:
-    .4byte 0x002FC3A9

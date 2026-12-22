@@ -1,7 +1,7 @@
-/* unused_0603C6A0: CCE's 0603C6A0-0603C795
- * A CCE function nothing runs; its space holds the sector lookup and the car texture load. */
-    .global unused_0603C6A0
-unused_0603C6A0:
+/* sector_lookup: ours, not in CCE
+ * The camera's sector: the lookup's own, or the nearest record's when it finds none. */
+
+    .balign 4
     /* == Ultimate: sector_fallback == */
 sector_fallback_sector_lookup:  /* r13: the camera struct, r14: its eye (+0x20) */
     sts.l pr, @-r15
@@ -85,61 +85,4 @@ sector_fallback_sector_done:
     .4byte SECTOR_MAP
 .L_pool_sector_fallback_far_at:
     .4byte 0x7FFFFFFF
-    /* == Ultimate: car_choice == */
-    /* The TEX load (r4 the TEX file's name, r5 where it goes, r12 the player): */
-    /* a '95 car on DUSA's body loads its own paint, PLCAR3n (PLCAR5n in */
-    /* two-player) for car n from 1, over the name's digits; the Hornet and the */
-    /* secret car keep PLCAR09/29's, the Gallop. */
-car_choice_tex_load:
-    sts.l pr, @-r15
-    mov.l .L_pool_car_choice_is_dusa_at2, r0
-    jsr @r0
-    mov r12, r1
-    bf car_choice_tex_go
-    mov r12, r0
-    shll r0
-    add r12, r0
-    shll r0  /* player x 6 */
-    mov.l .L_pool_car_choice_cars_at2, r2
-    mov.b @(r0, r2), r0
-    cmp/eq #8, r0
-    bt car_choice_tex_go
-    tst r0, r0
-    bt car_choice_tex_go
-    add #0x31, r0  /* '1' + car from 0 */
-    mov.b r0, @(6, r4)
-    mov.l .L_pool_car_choice_mode_at, r2
-    mov.b @r2, r0
-    cmp/eq #2, r0
-    mov #0x33, r0  /* '3' */
-    bf car_choice_tex_tens
-    mov #0x35, r0  /* '5' in two-player */
-car_choice_tex_tens:
-    mov.b r0, @(5, r4)
-car_choice_tex_go:
-    lds.l @r15+, pr
-    mov.l .L_pool_car_choice_tex_loader, r0
-    jmp @r0
-    nop
     .balign 4
-.L_pool_car_choice_is_dusa_at2:
-    .4byte car_choice_is_dusa
-.L_pool_car_choice_cars_at2:
-    .4byte 0x060540B6
-.L_pool_car_choice_mode_at:
-    .4byte 0x002FC233  /* 2 in two-player */
-.L_pool_car_choice_tex_loader:
-    .4byte load_textures
-    add #0x1, r14
-    cmp/ge r10, r14
-    bf/s .L_0603C714
-    add #0x2, r13
-    lds.l @r15+, pr
-    mov.l @r15+, r8
-    mov.l @r15+, r9
-    mov.l @r15+, r10
-    mov.l @r15+, r11
-    mov.l @r15+, r12
-    mov.l @r15+, r13
-    rts
-    mov.l @r15+, r14
