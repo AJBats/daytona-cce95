@@ -49,8 +49,9 @@ TICKS = 100
 UNUSED = ((0x06035720, 0x06035722), (0x0604DCAC, 0x0604DCB0), (0x0603E4F0, 0x0603E4F4))
 
 # Flipped bits that do change something, where the drives don't go: a return to somewhere else, a value handed over
-# on the stack, a register a function returns
-UNDRIVEN = ((0x06029B78, 5), (0x0603CAF4, 12), (0x06045C22, 12), (0x0603C6FE, 7), (0x0603CB22, 10), (0x0602F7DE, 5))
+# on the stack, a register a function returns; numbers that read as instructions, a function only an object calls
+UNDRIVEN = ((0x06029B78, 5), (0x0603CAF4, 12), (0x06045C22, 12), (0x0603C6FE, 7), (0x0603CB22, 10), (0x0602F7DE, 5),
+            (0x06043F0E, 2), (0x06043FA2, 3), (0x06045CFE, 1), (0x06040FD4, 0))
 
 
 class Name:
@@ -90,12 +91,18 @@ def check_proof(new, labels):
     return p, ok
 
 
-def check_patches(p):
-    """Each byte the patches changed is in the proof, or is one nothing reaches."""
+def compared(p):
+    """The before's bytes that are in the proof: code, constants, data, switch tables."""
     seen = set(p.map)
     seen.update(a + i for a in p.a_seen for i in (0, 1))
     seen.update(a + i for a, n in p.a_lits.items() for i in range(n))
     seen.update(x for lo, hi in p.a_tables.items() for x in range(lo, hi))
+    return seen
+
+
+def check_patches(p):
+    """Each byte the patches changed is in the proof, or is one nothing reaches."""
+    seen = compared(p)
     lines = race.patch_lines()
     old, _ = race.before()
     names = {n for *_, n in lines}
@@ -148,10 +155,11 @@ def drives(old, new, p, jobs):
     t = time.time()
     setups = [(car, pad, gears) for car in range(11) for pad in range(3) for gears in range(2)]
     todo = [(old, new, pairs, rams[(i + i // len(rams)) % len(rams)], *s, i, TICKS) for i, s in enumerate(setups)]
-    ran, writes, ticks, bad = set(), 0, 0, []
+    ran, read, writes, ticks, bad = set(), set(), 0, 0, []
     with multiprocessing.Pool(jobs) as pool:
-        for name, n, why, w, places in pool.imap_unordered(drive.scenario, todo):
+        for name, n, why, w, places, bytes_ in pool.imap_unordered(drive.scenario, todo):
             ran.update(places)
+            read.update(bytes_)
             ticks, writes = ticks + n, writes + w
             if why:
                 bad.append(f'{name}: {why}')
@@ -159,6 +167,9 @@ def drives(old, new, p, jobs):
                       f'{writes:,} writes ({time.time() - t:.0f} s)')
     for b in bad[:10]:
         print('      ' + b)
+    unknown = sorted(read - compared(p))
+    ok &= say(not unknown, f'reads: all {len(read):,} bytes of the program they read are in the proof' if not unknown
+              else f'reads: the proof never compared {", ".join(f"{a:08X}" for a in unknown[:20])}')
     return ok
 
 

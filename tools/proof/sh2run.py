@@ -32,6 +32,7 @@ class CPU:
         self.blocks = {}
         self.ran = set()                    # blocks run: their first address
         self.log = None                     # every write to memory, if a list
+        self.reads = set()                  # (address, bytes) read in the race program
 
     # --- memory
 
@@ -50,6 +51,8 @@ class CPU:
         a &= M
         mem, o = self.place(a, n)
         if mem is not None:
+            if 0x28000 <= o < 0x51608 and mem is self.high:
+                self.reads.add((o, n))
             return int.from_bytes(mem[o:o + n], 'big')
         if o >> 29 in (0, 1):
             o &= 0x1FFFFFFF

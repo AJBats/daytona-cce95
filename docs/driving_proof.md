@@ -27,8 +27,8 @@ turn, until nothing is left to check. Code may sit anywhere, and code that was r
 and back is the same as code written in place. A pointer into the program has to lead to the same thing in
 both. What the walk doesn't understand is a failure.
 
-All 59 patches (316 lines, 8,178 bytes) are looked up in it by address: 8,094 bytes are in the proof. Nothing
-in the game runs or reads the other 84: fillers between instructions and constants, and one leftover pointer.
+All 59 patches (316 lines, 8,178 bytes) are looked up in it by address: 8,100 bytes are in the proof. Nothing
+in the game runs or reads the other 78: fillers between instructions and constants, and one leftover pointer.
 
 The proof rests on these, which it doesn't prove:
 
@@ -40,6 +40,9 @@ The proof rests on these, which it doesn't prove:
 - **Leftovers a switch makes.** A switch leaves a distance from its table in r0, another number once the code
   moves. 13 functions that the main program or a pointer may call can return with it there. The before does so
   too, so nothing should use it. Any other register that differs when such a function returns is a failure.
+- **What is code and what is data in the before.** That comes from `tools/cave_check.py`'s trace and the
+  source's listing, corrected by hand in `tools/proof/race.py` (LEFTOVER, STORED, MISREAD, WRITTEN_OVER). A pointer to
+  instructions the walk doesn't take fails, and every byte of the program the drives read has to be in the proof.
 - **Switch tables have the length `tools/cave_check.py` reads from the before.**
 - **Leftover stack bytes.** 14 places in 5 functions of CCE's read stack they never wrote, and find what an
   earlier call left there: old return addresses, which differ when code has moved. An interrupt can change
@@ -88,7 +91,7 @@ A label from `tools/race_syms.py` that is gone fails too.
   constant off by one, a delay slot forgotten) has to fail.
 - Random bits are flipped in the patches' code. Each has to be caught, or make no difference (a bit in a
   filler, say), and then the drives have to agree that it doesn't.
-- Six flipped bits in code the drives never reach have to be caught by the proof alone.
+- Ten flipped bits in code and data the drives never reach have to be caught by the proof alone.
 
 ## The drives' memory
 

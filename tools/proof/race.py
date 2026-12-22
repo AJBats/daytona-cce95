@@ -33,11 +33,23 @@ TABLES = [(0x06035314, 0x0603533C), (0x0604D1CC, 0x0604D380), (0x0604D3C0, 0x060
           (0x0603631C, 0x06036354)]     # the wheel's gains, over the core step 0604D434 still names
 # Where two blocks of data meet that may be moved apart
 SPLITS = (0x06043C20, 0x0604F684)
+# Real instructions nothing reaches, right behind data. Any other word there that the listing has as one is a
+# number that happens to read as one (06043F0E, 06043F88), and data runs on over it.
+LEFTOVER = ((0x0602F7F8, 0x0602F814), (0x06033C26, 0x06033C30), (0x06033C94, 0x06033CBE), (0x060356D2, 0x060356DA),
+            (0x060373F4, 0x0603740E), (0x06041004, 0x0604101A), (0x0603C98C, 0x0603C98E),
+            (0x0603CC60, 0x0603CC64), (0x0603CD30, 0x0603CD34), (0x0603E454, 0x0603E4A4), (0x0604556C, 0x06045594),
+            (0x06046678, 0x060466FE))
 # In 06028000-0602980F, what the rest of the game enters or names; past it, race_syms.NAMES has them
 OUTSIDE_PINNED = (0x06028000, 0x060280D4, 0x06028110, 0x060282C8, 0x060282E4, 0x0602865C, 0x06028B80, 0x06029280)
 # Words other code writes over (tools/title_convert.py's SWITCH, for CCE's own attract)
 OUTSIDE_WRITES = (0x060285AC, 0x060294E8)
 OUTSIDE = {*OUTSIDE_PINNED, *race_syms.NAMES}
+# Functions the program stores the address of, for its objects to call: the horse's two
+STORED = (0x06040FD4, 0x06040FE4)
+# Tables the listing has as instructions, where a pointer leads
+MISREAD = (0x06043F70,)
+# Code the program writes over with one of two other versions (06045CEC, 06045CF8): it has to stay in one piece
+WRITTEN_OVER = ((0x06045CC2, 10), (0x0604680E, 2))
 
 
 def git(*args):
@@ -89,22 +101,28 @@ class Before:
 
     def __init__(self, data):
         kept = os.path.join(OUT, 'code.json')
-        if os.path.exists(kept):
-            code, instructions = json.load(open(kept))
+        roots = [sorted(OUTSIDE), list(STORED)]
+        was = json.load(open(kept)) if os.path.exists(kept) else []
+        if len(was) == 3 and was[0] == roots:
+            _, code, instructions = was
         else:
-            code = sorted(cave_check.Program(data, BASE, OUTSIDE).code)
+            traced = cave_check.Program(data, BASE, OUTSIDE)
+            more = list(STORED)
+            while more:
+                traced.walk(more.pop(), lambda to, *_: more.append(to), set())
+            code = sorted(traced.code)
             instructions = listed_instructions()
-            json.dump((code, instructions), open(kept, 'w'))
+            json.dump((roots, code, instructions), open(kept, 'w'))
         self.code = {x for x in code if not any(lo <= x < hi for lo, hi in TABLES)}
         self.dead = {x for x in instructions if x not in self.code}
-        self.ends = sorted(self.code | self.dead | set(SPLITS) | {END})
+        self.ends = sorted(self.code | {lo for lo, _ in LEFTOVER} | set(SPLITS) | {END})
 
     def is_code(self, p):
         return p in self.code
 
     def data_end(self, p):
-        """Data runs to the next instruction, reached or not, so a table is held together with whatever data
-        follows it: an index past its end finds the same thing."""
+        """Data runs to the next instruction, so a table is held together with whatever data follows it: an
+        index past its end finds the same thing."""
         return self.ends[bisect.bisect_right(self.ends, p)]
 
 
@@ -151,5 +169,11 @@ def prove(new, labels, track=False, stop=200):
         else:
             p.fail('outside', f'{label} is gone')
     p.solve()
+    for v in sorted(set(p.pointers) & b.dead - set(MISREAD)):
+        p.fail('before', f'{v:08X} is pointed at and has instructions, but isn\'t walked: STORED or MISREAD')
+    for at, n in WRITTEN_OVER:
+        for q in p.pointers.get(at, ()):
+            if new[q - BASE:q - BASE + n] != old[at - BASE:at - BASE + n]:
+                p.fail(f'{at:08X}/{q:08X}', f'the game writes over these {n} bytes, and they aren\'t the same')
     p.before = b
     return p

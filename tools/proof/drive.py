@@ -102,7 +102,8 @@ def buttons(rng, ticks):
 
 def scenario(job):
     """(before's program, other's, the pairs of addresses, ram's name, car, controller, gearbox, seed, ticks)
-    -> (name, ticks run, what differs first or None, writes compared, the before's places run)"""
+    -> (name, ticks run, what differs first or None, writes compared, the before's places run, the bytes
+    of its program it read)"""
     old, new, pairs, ram_name, car, controller, gearbox, seed, ticks = job
     name = f'{ram_name} car {car} controller {controller} {"MT" if gearbox else "AT"}'
     ram = gzip.decompress(open(os.path.join(RAM, ram_name + '.gz'), 'rb').read())
@@ -145,7 +146,7 @@ def scenario(job):
     analog = [128, 0, 0]
     for tick, word in enumerate(buttons(rng, ticks)):
         if bad:
-            return name, tick, bad, writes, sorted(a.ran)
+            return name, tick, bad, writes, sorted(a.ran), read(a)
         each(held, 2, word)
         each(pushed, 2, word & ~before_pad)
         before_pad = word
@@ -161,4 +162,8 @@ def scenario(job):
         x, y = (s.call(CAR_TICK, 0) for s in sides)
         writes += len(x)
         bad = compare(tick, x, y)
-    return name, ticks, bad, writes, sorted(a.ran)
+    return name, ticks, bad, writes, sorted(a.ran), read(a)
+
+
+def read(cpu):
+    return {0x06000000 + o + i for o, n in cpu.reads for i in range(n)}
