@@ -24,9 +24,9 @@
 ; by jumping to 0600718E.
 ;
 ; Cave: GFS_Load (0600A8B2), patches/attract_load.s's in the real build; the
-; probe build leaves out attract_load and attract_choice, so the attract
-; reads the whole of DEMOTTL.BIN as CCE did (ours comes out on top). Its
-; neighbour's literal at 0600A950 stays.
+; probe build leaves out attract_load, and patches/probe/attract_plain.patch puts
+; CCE's own load of the attract back in the race program, which reads the whole of
+; DEMOTTL.BIN (ours comes out on top). Its neighbour's literal at 0600A950 stays.
 .target DAYTONA/0 06005200 sh2
 
 .org 06005710

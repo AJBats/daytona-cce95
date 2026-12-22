@@ -45,11 +45,12 @@ PATCHES := $(sort $(wildcard patches/*.patch))
 # The disc and the files it is built from. make disc PROBE=1 builds a test disc
 # instead, in build/disc_probe: patches/probe/vdp1_late.s tints the picture red
 # while the frame on screen was cut short (VDP1 out of time), in the cave
-# attract_load uses, so that one and attract_choice stay out.
+# attract_load uses, so that one stays out and attract_plain has the race load
+# the attract as CCE did.
 FILES := build/cce_files
 DISC_OUT := build/disc
 ifdef PROBE
-PATCHES := $(filter-out patches/attract_choice.patch patches/attract_load.patch,$(PATCHES)) patches/probe/vdp1_late.patch
+PATCHES := $(filter-out patches/attract_load.patch,$(PATCHES)) patches/probe/vdp1_late.patch patches/probe/attract_plain.patch
 FILES := build/cce_files_probe
 DISC_OUT := build/disc_probe
 endif

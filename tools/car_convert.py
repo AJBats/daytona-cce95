@@ -3,7 +3,7 @@ secret car 9's PLCAR09.MDL/.TEX (1P) and PLCAR29.MDL/.TEX (2P, the
 low-detail cars), and each '95 livery of a CCE car n (from 1) as a TEX of
 its own, PLCAR3n.TEX (1P) and PLCAR5n.TEX (2P), drawn with car 9's MDL.
 The Hornet races the Gallop and a '95 car its own paint when DUSA's body is
-chosen in car select (src/race's car_choice); every car's own PLCARn stays
+chosen in car select (car_choice in docs/race_source.md); every car's own PLCARn stays
 as CCE shipped it for when CCE's is.
 
 usage: car_convert.py <dusa extracted dir> <cce extracted dir> <out dir>
@@ -40,7 +40,7 @@ and no strip):
               livery, 16-28 the manual), then the pixels; trailer ids 0xB9
               (tables) and 0xBA (pixels)
 """
-import itertools
+import glob
 import os
 import struct
 import sys
@@ -220,16 +220,21 @@ def build(poly, paint, models, slots, textures, entry_count, mdl_size, tex_size,
     return mdl, tex, report
 
 
-def check_bodies(choice='src/race/asm/FUN_0603C994.c'):
-    """The race program's table of bodies (car_choice) has a choice (1) for the
-    Hornet and exactly the cars given a '95 paint."""
-    text = open(choice).read()
-    words = text[text.index('.L_wpool_car_choice_bodies:'):].splitlines()[1:]
-    words = [w.split()[1] for w in itertools.takewhile(lambda w: w.strip().startswith('.2byte'), words)]
-    table = b''.join(int(w, 16).to_bytes(2, 'big') for w in words)
+def check_bodies():
+    """The race's table of bodies (car_choice_bodies in src/race) has a choice
+    (1) for the Hornet and exactly the cars given a '95 paint."""
+    label = '.L_wpool_car_choice_bodies:'
+    found = [t for t in (open(p).read() for p in glob.glob('src/race/*/*.s')) if '\n' + label in t]
+    if len(found) != 1:
+        sys.exit(f'{label} is in {len(found)} files under src/race, not 1')
+    table = b''
+    for line in found[0].split('\n' + label)[1].splitlines()[1:]:
+        if not line.strip().startswith('.2byte'):
+            break
+        table += int(line.split()[1], 16).to_bytes(2, 'big')
     chosen = {car + 1 for car, kind in enumerate(table) if kind == 1}
     if chosen != {1} | set(liveries.NINETY_FIVE):
-        sys.exit(f'{choice}: cars {sorted(chosen)} have a choice of body, '
+        sys.exit(f'{label} cars {sorted(chosen)} have a choice of body, '
                  f'tools/liveries.py paints {sorted(liveries.NINETY_FIVE)} and the Hornet')
 
 
