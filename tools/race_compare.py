@@ -11,8 +11,14 @@ usage: race_compare.py <disc A> <A's race .elf> <disc B> <B's race .elf> <out di
              tools/race_ml.py's driver, the same buttons played on B
     attract  the attract from boot, DUSA's demos then CCE's (002FC3AB set to 1), to their titles
     two      a two-player race on Three Seven, both cars on the gas
+    course1 ... course4, attract_dusa, attract_cce   a part of those on its own, from boot
   Compared each tick: both players' car records, the 32 other cars', the race's state and place. A line a scene, and
-  what differs first. Screenshots from both go to <out dir>/<scene>_<tick>.png, A above B.
+  what differs first. Screenshots from both go to <out dir>/<scene>_<tick>.png, A above B, and
+  the records to <out dir>/<scene>.npz. Scenes run at the same time need an <out dir> and a
+  BOT_HOME each.
+  LATE=1 reads the races' records a frame after each tick begins instead of as it begins, when the
+  slave CPU can still be updating the other cars: a difference only one of the two shows is in when
+  the records were read, not in the race.
 """
 import bisect
 import os
@@ -25,6 +31,7 @@ from PIL import Image
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 os.environ.setdefault('BOT_HOME', os.path.join(ROOT, 'build', 'race_compare_home'))    # saves of its own
 sys.path.insert(0, os.path.join(ROOT, 'tools'))
+import bot_med  # noqa: E402
 import race_ml  # noqa: E402
 from bot_med import Mednafen  # noqa: E402
 from fastmed import Link  # noqa: E402
@@ -36,10 +43,12 @@ DRONES, DRONES_SIZE = 0x060FC000, 0x200 * 32
 RACE_STATE, PLACE = 0x06054926, 0x06051F54
 PROGRAM, ATTRACT, ATTRACT_TICK = 0x06019A21, 0x0601335C, 0x060520D6
 CAMERA = 0x06052094
+DEMO_COURSE = 0x06054920
 CCE_ATTRACT = 0x002FC3AB
 READS = [('player 1', CAR, CAR_SIZE), ('player 2', CAR + CAR_SIZE, CAR_SIZE), ('other cars', DRONES, DRONES_SIZE),
          ('race state', RACE_STATE, 4), ('place', PLACE, 4), ('camera', CAMERA, 0x20)]
 SHOT_EVERY = 600
+LATE = os.environ.get('LATE') == '1'
 
 
 class Moves:
@@ -74,7 +83,18 @@ def where(word):
         at -= size
 
 
-def compare(scene, moves, a, b, frames=None):
+def neighbours(moves, x, y, diff):
+    """How many of the differing words hold what the other disc has there a tick before or after:
+    records read while the slave CPU was still updating them, sooner on one disc than the other."""
+    n = 0
+    for t, w in np.argwhere(diff):
+        ts = [k for k in (t - 1, t + 1) if 0 <= k < len(x)]
+        n += (any(moves.follow(x[k, w:w + 1])[0] == y[t, w] for k in ts)
+              or any(y[k, w] == moves.follow(x[t, w:w + 1])[0] for k in ts))
+    return n
+
+
+def compare(scene, moves, a, b, frames=None, out=None):
     """a, b: a list of reads a tick."""
     n = min(len(a), len(b))
     if not n:
@@ -82,6 +102,8 @@ def compare(scene, moves, a, b, frames=None):
         return False
     x, y = rows(a[:n]), rows(b[:n])
     raw = int((x != y).any(axis=1).sum())
+    if out:
+        np.savez_compressed(os.path.join(out, scene.replace(' ', '_') + '.npz'), a=x, b=y)
     diff = np.zeros(x.shape, bool)
     for i in np.flatnonzero((x != y).any(axis=1)):
         diff[i] = (x[i] != y[i]) & (moves.follow(x[i]) != y[i])
@@ -93,6 +115,10 @@ def compare(scene, moves, a, b, frames=None):
         t = bad[0]
         for w in np.flatnonzero(diff[t])[:12]:
             print(f'  tick {t}: {where(int(w))}: A {x[t][w]:08X}, B {y[t][w]:08X}')
+        runs = np.split(bad, np.flatnonzero(np.diff(bad) > 1) + 1)
+        print(f'  differing ticks: {", ".join(map(str, bad[:40]))}{" ..." if len(bad) > 40 else ""}; at most '
+              f'{max(map(len, runs))} in a row; {neighbours(moves, x, y, diff)} of the {int(diff.sum())} differing '
+              f'words are the other disc\'s of the tick before or after')
         cols = {}
         for w in np.flatnonzero(diff.any(axis=0)):
             cols.setdefault(where(int(w)).split(' +')[0], []).append(int(diff[:, w].sum()))
@@ -115,17 +141,22 @@ def sheet(out, name):
             os.remove(p)
 
 
-def tick(link, buttons, extra=()):
-    frames, data = link.tick(int(buttons), race_ml.TICK, race_ml.TICK_WIDTH, 60,
-                             [(a, n) for _, a, n in READS] + list(extra))
-    return frames, data
+def tick(link, buttons, counter=race_ml.TICK):
+    """To the counter's next tick: the frames it took, the counter and READS."""
+    reads = [(a, n) for _, a, n in READS]
+    frames, data = link.tick(int(buttons), counter, 2, 60, [(counter, 2)] + reads)
+    t, data = struct.unpack('>H', data[0])[0], data[1:]
+    if LATE:
+        link.frames(1, int(buttons))
+        frames, data = frames + 1, [link.read(a, n) for a, n in reads]
+    return frames, t, data
 
 
 def play(link, buttons, out, scene, disc):
     """The buttons, one a tick, from a race's first tick of racing."""
     record, frames = [], 0
     for i, b in enumerate(buttons):
-        f, data = tick(link, b)
+        f, _, data = tick(link, b)
         frames += f
         record.append(data)
         if i % SHOT_EVERY == SHOT_EVERY // 2:
@@ -163,11 +194,11 @@ def races(discs, moves, out, arcade, courses):
             buttons = np.load(os.path.join(ROOT, 'build', 'ml', 't7_arcade', 'pass1', 'buttons.npy'))
             both(lambda k, d: race_ml.to_race(k, 0, 'at', 'arcade', True))
             (a, fa), (b, fb) = both(lambda k, d: play(k, buttons, out, 'arcade', d))
-            good &= compare('arcade', moves, a, b, (fa, fb))
+            good &= compare('arcade', moves, a, b, (fa, fb), out)
             print('  at the goal: ' + ', '.join(f'{d} race state {k.u8(RACE_STATE)} place {k.u8(PLACE)}'
                                                 for k, d in zip(links, 'AB')), flush=True)
             boot = False
-        for c in range(1, 5) if courses else ():
+        for c in courses:
             both(lambda k, d: race_ml.to_race(k, c, 'at', 'arcade', boot))
             boot = False
             for k in links:
@@ -176,7 +207,9 @@ def races(discs, moves, out, arcade, courses):
             links[0].load(0)
             name = f'course{c}_{race_ml.COURSES[c]}'
             (a, fa), (b, fb) = both(lambda k, d: play(k, buttons, out, name, d))
-            good &= compare(name, moves, a, b, (fa, fb))
+            good &= compare(name, moves, a, b, (fa, fb), out)
+            if c == courses[-1]:
+                break
             for k in links:                 # stand still until the time runs out and the race is over
                 n = 0
                 while k.u8(PROGRAM) == 4 and n < 20000:
@@ -197,34 +230,46 @@ def attract(discs, moves, out, cce, demos=3):
 
     def run(i):
         k, demo_ticks = links[i], []
-        if cce:
-            k.frames(600)               # past the boot, which clears it
-            k.write(CCE_ATTRACT, b'\1')
         frames = 0
         for demo in range(demos):
-            while k.u8(PROGRAM) != 4 or not k.u8(ATTRACT):
+            # the demo's number, 1-5, is there from its loading to the end of its title
+            while k.u8(PROGRAM) != 2 or k.u8(ATTRACT) != demo + 1:
                 k.frames(5)
                 frames += 5
-                assert frames < 60000, f'{"AB"[i]}: no attract; program {k.u8(PROGRAM)}'
-            seen, shots = {}, 0
-            while k.u8(PROGRAM) == 4:
-                f, data = k.tick(0, ATTRACT_TICK, 2, 60, [(ATTRACT_TICK, 2)] + [(a, n) for _, a, n in READS])
+                if cce:                     # the boot clears it, more than once
+                    k.write(CCE_ATTRACT, b'\1')
+                assert frames < 60000, f'{"AB"[i]}: no demo {demo + 1}; program {k.u8(PROGRAM)}'
+            assert k.u8(CCE_ATTRACT) == cce, 'the attract is not the one asked for'
+            old = k.u16(ATTRACT_TICK)       # the demo before's, until this one starts
+            seen, shots, still = {}, 0, False
+            while k.u8(PROGRAM) == 2 and k.u8(ATTRACT) == demo + 1:
+                f, t, data = tick(k, 0, ATTRACT_TICK)
                 frames += f
-                t = struct.unpack('>H', data[0])[0]
-                seen[t] = data[1:]
+                assert frames < 60000, f'{"AB"[i]}: demo {demo + 1} never ends'
+                if not seen and t == old:
+                    continue
+                if t in seen:               # the tick stands still: loading, or the title
+                    if not still and t > 1000:
+                        k.shot(os.path.join(out, f'{scene}{demo}_title_{"AB"[i]}.png'))
+                    still |= t > 1000
+                    continue
+                seen[t] = data
+                course = k.u8(DEMO_COURSE)
                 if t % 200 == 100 and t // 200 == shots:
                     k.shot(os.path.join(out, f'{scene}{demo}_{t:05d}_{"AB"[i]}.png'))
                     shots += 1
-            demo_ticks.append((k.u8(race_ml.COURSE), seen))
+            demo_ticks.append((course, seen, frames))
         return demo_ticks
 
     good = True
     try:
         a, b = race_ml.parallel(run, [0, 1])
-        for n, ((ca, sa), (cb, sb)) in enumerate(zip(a, b)):
+        for n, ((ca, sa, fa), (cb, sb, fb)) in enumerate(zip(a, b)):
             both = sorted(set(sa) & set(sb))
-            good &= compare(f'{scene} demo {n}', moves, [sa[t] for t in both], [sb[t] for t in both]) and len(both) > 1000
-            print(f'  ticks to {max(sa)} and {max(sb)}', flush=True)
+            good &= compare(f'{scene} demo {n}', moves, [sa[t] for t in both], [sb[t] for t in both], out=out) and len(both) > 1000
+            good &= ca == cb and set(sa) == set(sb)
+            print(f'  course {ca} and {cb}; ticks {min(sa)} to {max(sa)} and {min(sb)} to {max(sb)}; '
+                  f'ended {fa} and {fb} frames in', flush=True)
     finally:
         for k in links:
             k.quit()
@@ -235,49 +280,65 @@ def attract(discs, moves, out, cce, demos=3):
 
 
 def two(discs, moves, out, frames=1500):
-    """Two players: the pads by name, frame by frame, as the fast link has one pad."""
-    records = []
-    for d, cue in zip('AB', discs):
-        m = Mednafen(cue, os.path.join(out, f'med2_{d}'))
-        both = lambda key, on: [m.send(f'input{"" if on else "_release"} {p}{key}', 'input') for p in ('', 'P2_')]
-        try:
-            m.frames(3000)
-            while m.read(PROGRAM, 1)[0] == 2 or m.read(race_ml.TITLE_STATE, 1)[0] != 7:
-                m.hold('START', 6, 60)
-            m.frames(120)
+    """Two players, frame by frame: the fast link has one pad, and so has Mednafen's `input`, so both
+    pads' buttons are played back from a script (input_playback)."""
+    meds = []
+    for d, cue in zip('AB', discs):         # a home each: B mustn't boot with A's saves
+        bot_med.HOME = os.path.join(os.path.abspath(out), f'home2_{d}_{os.getpid()}')
+        meds.append(Mednafen(cue, os.path.join(out, f'med2_{d}')))
+
+    def run(i):
+        m, d = meds[i], 'AB'[i]
+
+        def pads(events):
+            path = os.path.join(m.ipc, 'pads.txt')
+            with open(path, 'w', newline='\n') as f:
+                f.write(''.join(f'frame={n} {what}\n' for n, what in events))
+            m.send(f'input_playback {path}', f'ok input_playback {len(events)} events')
+
+        def press(key):                     # player 1, then player 2
+            pads([(1, f'PRESS {key}'), (7, f'RELEASE {key}'), (11, f'PRESS P2_{key}'), (17, f'RELEASE P2_{key}')])
+            m.frames(80)
+
+        m.frames(3000)
+        while m.read(PROGRAM, 1)[0] == 2 or m.read(race_ml.TITLE_STATE, 1)[0] != 7:
+            m.hold('START', 6, 60)
+        m.frames(120)
+        while m.read(race_ml.MENU_CURSOR, 1)[0] != 12:      # 2 PLAYER BATTLE
             m.hold('DOWN', 6, 40)
-            m.hold('DOWN', 6, 40)
-            for _ in range(60):
-                if m.read(PROGRAM, 1)[0] == 4:
-                    break
-                both('C', True)
-                m.frames(6)
-                both('C', False)
-                m.frames(60)
-            assert m.read(PROGRAM, 1)[0] == 4, 'no two-player race'
-            m.shot('menu')
-            both('B', True)
-            while m.read(RACE_STATE, 1)[0] != 1:
-                m.frames(1)
-            print(f'  {d}: the race mode byte 002FC233 is {m.read(0x002FC233, 1)[0]} (2 is two players)', flush=True)
-            seen = {}
-            first = struct.unpack('>H', m.read(race_ml.TICK, 2))[0]
-            for f in range(frames):
-                m.frames(1)
-                t = (struct.unpack('>H', m.read(race_ml.TICK, 2))[0] - first) & 0xFFFF
-                seen.setdefault(t, [m.read(a, n) for _, a, n in READS])
-                if f % 300 == 150:
-                    m.shot(f'two_{f:05d}')
-                    os.replace(os.path.join(m.out, f'two_{f:05d}.png'), os.path.join(out, f'two_{f:05d}_{d}.png'))
-            records.append(seen)
-        finally:
+        for _ in range(60):
+            if m.read(PROGRAM, 1)[0] == 4:
+                break
+            press('C')
+        m.shot('menu')
+        assert m.read(PROGRAM, 1)[0] == 4, 'no two-player race'
+        pads([(1, 'PRESS B'), (1, 'PRESS P2_B'), (1000000, 'RELEASE B'), (1000000, 'RELEASE P2_B')])
+        while m.read(RACE_STATE, 1)[0] != 1:
+            m.frames(1)
+        print(f'  {d}: the race mode byte 002FC233 is {m.read(0x002FC233, 1)[0]} (2 is two players)', flush=True)
+        seen = {}
+        first = struct.unpack('>H', m.read(race_ml.TICK, 2))[0]
+        for f in range(frames):
+            m.frames(1)
+            t = (struct.unpack('>H', m.read(race_ml.TICK, 2))[0] - first) & 0xFFFF
+            if t not in seen:
+                seen[t] = [m.read(a, n) for _, a, n in READS]
+            if f % 300 == 150:
+                m.shot(f'two_{f:05d}')
+                os.replace(os.path.join(m.out, f'two_{f:05d}.png'), os.path.join(out, f'two_{f:05d}_{d}.png'))
+        return seen
+
+    try:
+        a, b = race_ml.parallel(run, [0, 1])
+    finally:
+        for m in meds:
             m.quit()
     for n in sorted(os.listdir(out)):
         if n.endswith('_A.png'):
             sheet(out, n[:-6])
-    a, b = records
     both = sorted(set(a) & set(b))
-    return compare('two players', moves, [a[t] for t in both], [b[t] for t in both])
+    print(f'  ticks to {max(a)} and {max(b)}', flush=True)
+    return compare('two players', moves, [a[t] for t in both], [b[t] for t in both], (frames, frames), out)
 
 
 def main():
@@ -289,10 +350,12 @@ def main():
     moves = Moves(elf_a, elf_b)
     print(f'{moves.count[0]} of the race program\'s {moves.count[1]} movable labels are elsewhere in B', flush=True)
     discs, good = (cue_a, cue_b), True
-    if 'arcade' in scenes or 'courses' in scenes:
-        good &= races(discs, moves, out, 'arcade' in scenes, 'courses' in scenes)
-    if 'attract' in scenes:
+    courses = [c for c in range(1, 5) if 'courses' in scenes or f'course{c}' in scenes]
+    if 'arcade' in scenes or courses:
+        good &= races(discs, moves, out, 'arcade' in scenes, courses)
+    if 'attract' in scenes or 'attract_dusa' in scenes:
         good &= attract(discs, moves, out, False)
+    if 'attract' in scenes or 'attract_cce' in scenes:
         good &= attract(discs, moves, out, True, 2)
     if 'two' in scenes:
         good &= two(discs, moves, out)
