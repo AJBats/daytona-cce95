@@ -1,5 +1,5 @@
 /* clear_race_memory: CCE's 06029A48-06029A5F
- * Clears the race's variables from 0605492A down, 0x3318 bytes. */
+ * Clears the race's variables, 0x3318 bytes: from 06051608 up to COURSE. */
     .global clear_race_memory
 clear_race_memory:
     mov.l .L_COURSE_06029A5C, r1

@@ -1,6 +1,6 @@
 /* draw_course_3_bird: CCE's 060439F4-06043B03
  * Draws one of course 3's 16 things that wait until a car comes near and then fly away, flapping.
- * Eleven short routines that draw a loose thing follow it. */
+ * Eleven short routines that draw a loose thing follow it. The name is a guess. */
     .global draw_course_3_bird
 draw_course_3_bird:
     mov.l r14, @-r15

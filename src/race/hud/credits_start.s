@@ -1,5 +1,5 @@
 /* credits_start: CCE's 0603BFE8-0603BFFD
- * Starts credits_task. */
+ * Starts credits_task. The name is a guess. */
     .global credits_start
 credits_start:
     sts.l pr, @-r15

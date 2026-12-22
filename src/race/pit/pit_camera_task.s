@@ -1,5 +1,5 @@
 /* pit_camera_task: CCE's 0603A6BC-0603A783
- * Turns the camera round to the pit's direction, 126 a tick. */
+ * Turns the camera round to the pit's direction, 1 degree a tick. */
     .global pit_camera_task
 pit_camera_task:
     mov.l r14, @-r15

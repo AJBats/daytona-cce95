@@ -26,7 +26,9 @@ programs. The first build from source was the same, byte for byte, as the patche
 
 A name says what the code does, read from the code itself. Nothing was taken from older notes. For
 what our changes touch, a second reader who saw only the bare code agreed or the two were settled
-from the assembly, and the driving model's names were tested against the running game. The
+from the assembly, and the driving model's names were tested against the running game. For the rest
+a second reader read 74 picked at random: no name was wrong, two descriptions were and are corrected,
+and two names became guesses. The
 first line of a named file has the address CCE had it at, and the lines after it say what it does.
 
 - A file or a line of names.s that says "guess" has a name that fits but isn't proven. No name at all

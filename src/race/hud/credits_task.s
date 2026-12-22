@@ -1,5 +1,5 @@
 /* credits_task: CCE's 0603BFFE-0603C093
- * The ending's names, each shown at its time from a list of 35. */
+ * The ending's names, each shown at its time from a list of 35. The name is a guess. */
     .global credits_task
 credits_task:
     mov.l r14, @-r15
