@@ -8,7 +8,9 @@ picks which), then compares it with the unmoved build: every instruction that
 tools/cave_check.py finds live must be the same one, with its
 branch or literal at the moved target, and every pointer into the program must
 follow what it points at. Needs CCE's files in extracted/cce and ours in
-build/cce_files. It doesn't run anything: tools/race_compare.py does.
+build/cce_files. It also wants every file of src/race to start where the code
+before it has ended: nothing could go between two that one runs through. It
+doesn't run anything: tools/race_compare.py does.
 
 --fit makes builds for that boot. CCE's variables start right after the
 program, so it can't grow: these leave out five dead functions (DROPPED) to make
@@ -57,6 +59,19 @@ def target(w, pc):
     return None
 
 
+def runs_on(code, at, live):
+    """Whether live code just before at goes on into it, or at is a branch's delay slot."""
+    def never_back(w):      # bra, rts, rte, jmp, braf: a bsr or jsr comes back
+        return w >> 12 == 0xA or w in (0x000B, 0x002B) or w & 0xF0FF in (0x402B, 0x0023)
+
+    def delayed(w):         # what has a delay slot
+        return never_back(w) or w >> 12 == 0xB or w & 0xF0FF in (0x400B, 0x0003) or w >> 8 in (0x8D, 0x8F)
+    word = lambda x: struct.unpack_from('>H', code, x - BASE)[0]
+    if at - 2 not in live:
+        return False
+    return delayed(word(at - 2)) or not (at - 4 in live and never_back(word(at - 4)))
+
+
 def build(master, out, tools):
     subprocess.run([sys.executable, os.path.join(ROOT, 'tools', 'build_race.py'), '--tools', tools,
                     '--master', master, '--out', out], check=True, stdout=subprocess.DEVNULL)
@@ -92,7 +107,9 @@ def main():
     dropped = DROPPED if a.fit else ()
     for at in dropped:
         assert not any(at <= x < ends[at] for x in live), f'{at:08X} is live'
-    failed = False
+    cut = [n for n, s in zip(names, starts) if s >= PINNED and runs_on(old, s, set(live))]
+    print(f'{len(names)} files, {len(cut)} start in the middle of running code{": " if cut else ""}{", ".join(cut)}')
+    failed = bool(cut)
     for phase in a.phases or range(8):
         lines, k, grown = [], 0, 0
         for l in text:

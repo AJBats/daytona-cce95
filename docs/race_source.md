@@ -76,7 +76,7 @@ in src/race. The old files are in git before the commit that removed them.
 | bgm_tables | sound/play_goal_music, FUN_06030E44, race/goal_step, race/ending_tick, unused/unused_0603C994 |
 | brake_pedal | input/brake_button, car/scale_controls, car/kmh_and_wheel_turn |
 | bucket_scan | draw/unused_slave_ai_draw, draw/link_buckets, draw/link_buckets_slave |
-| camera | race/race_frame, camera/chase_camera_step, camera/rolling_start_camera, camera/camera_script_step, race/first_car_tick, car/car_camera_yaw, car/player_car_tick, unused/unused_0603C338, unused/unused_0603C796, unused/unused_0603C994, draw/render_setup_one_player, draw/render_context_slave, draw/render_start_both, draw/vdp1_setup_one_player |
+| camera | race/race_frame, camera/chase_camera_step, camera/rolling_start_camera, camera/camera_script_step, race/first_car_tick, car/car_camera_yaw, car/player_car_tick, unused/unused_0603C304, unused/unused_0603C796, unused/unused_0603C994, draw/render_setup_one_player, draw/render_context_slave, draw/render_start_both, draw/vdp1_setup_one_player |
 | car_choice | draw/unused_0603344E, unused/unused_0603C6A0, unused/unused_0603C994, draw/load_player_car |
 | car_contact | car/tyre_forces, car/car_camera_yaw, car/car_contact_faster, car/car_contact_slower, car/car_contact_two_player |
 | car_job | draw/draw_view, draw/draw_ai_cars, draw/unused_slave_ai_draw |
@@ -102,10 +102,10 @@ in src/race. The old files are in git before the commit that removed them.
 | livery | unused/unused_0603C994, draw/load_player_car |
 | music_tracks | race/race_start |
 | near_clip | draw/unused_0603344E, draw/model_transform |
-| reflection | race/race_frame, unused/unused_0603C46C, unused/unused_0603C796, unused/unused_0603C994, draw/unused_slave_ai_draw |
-| road_direction | car/corner_contact, unused/unused_0603C338, unused/unused_0603C46C |
+| reflection | race/race_frame, unused/unused_0603C304, unused/unused_0603C796, unused/unused_0603C994, draw/unused_slave_ai_draw |
+| road_direction | car/corner_contact, unused/unused_0603C304 |
 | rotation_atan | input/unused_06032918, car/slide_step |
-| rotation_clamp | car/slide_step, unused/unused_0603C46C |
+| rotation_clamp | car/slide_step, unused/unused_0603C304 |
 | sector_fallback | course/split_sectors_by_cost, unused/unused_0603C6A0 |
 | slide_rate | car/slide_step |
 | slip_limit | car/slide_step |
@@ -113,7 +113,7 @@ in src/race. The old files are in git before the commit that removed them.
 | spin_rates | car/spin_out_step, car/kmh_and_wheel_turn, car/front_wheel_angle_step |
 | start_signal | hud/start_board_task_a, hud/start_board_task_b, hud/start_board_wait, hud/start_lights_place, race/start_lights_init, race/start_lights_draw |
 | steer_deadzone | car/scale_controls |
-| steer_hold | input/unused_06032918, input/input_analog_pad, unused/unused_0603C46C |
+| steer_hold | input/unused_06032918, input/input_analog_pad, unused/unused_0603C304 |
 | steering | input/steer_dpad |
 | steering_choice | car/car_tick, car/unused_analog_slide_step, input/input_analog_pad, input/grid_input_analog_pad |
 | stick | input/steer_stick |
