@@ -770,7 +770,6 @@
     .include "src/race/car/kmh_and_wheel_turn.s"
     .include "src/race/car/drive_timers_step.s"
     .include "src/race/car/front_wheel_angle_step.s"
-    .include "src/race/car/wheel_filter.s"
     .include "src/race/car/gearbox_automatic.s"
     .include "src/race/car/gearbox_manual.s"
     .include "src/race/car/slip_cap_loss_step.s"

@@ -1,29 +1,37 @@
 /* front_wheel_angle_step: CCE's 0604D780-0604D83B
  * The front wheels follow the steering, and the scaled pedals become the ones in use. During a
  * spin-out or a flip it lets go of the pedals and centres the wheels. */
+
+/* Ultimate, wheel_filter:
+ * Front wheel angle filter, pad (CCE 0604D780, DUSA 0602F0E8), converted to 30 Hz.
+ *
+ * DUSA, 20 Hz: wheel = (steer << 8 + wheel) / 2, half the gap left per tick.
+ * CCE kept the halving at 30 Hz, so its wheel follows the steering faster.
+ * 30 Hz: (1/2)^(2/3) = 0.630 of the gap left, so wheel += (t - wheel) x 0.370.
+ */
+
     .global front_wheel_angle_step
 front_wheel_angle_step:
     mov.w .L_CAR_CONTROLLER_0604D7AA, r1
     mov.w @(r0, r1), r2
     /* == Ultimate: wheel == */
-    /* The front wheels: the pad's filter (patches/wheel_filter.s) for every car */
-    /* (CCE set them straight from the raw steer for analog types). */
-    nop
-    nop
+    /* CCE tested the controller here and set the front wheels straight from the raw steer for the */
+    /* analog ones: now every car has the filter, and nothing uses that read. */
     /* == Ultimate: wheel_filter == */
-    /* Call site: the pad path's filter becomes sts.l pr ; mov.l @lit,r1 ; */
-    /* jsr @r1 ; nop ; lds.l pr ; bra 0604D7BE ; nop. The literal reuses */
-    /* 0604D7AC, whose two words (0x7C, 0xAC) only the old pad path loaded. */
-    sts.l pr, @-r15
-    mov.l .L_pool_wheel_filter_wheel_pad_at, r1
-    jsr @r1
-    nop
-    lds.l @r15+, pr
+    mov.w .L_wpool_wheel_filter_steer, r1
+    mov.l @(r0, r1), r2
+    shll8 r2  /* t = scaled steer << 8 */
+    mov.w .L_wpool_wheel_filter_wheel, r3
+    mov.l @(r0, r3), r4  /* wheel */
+    sub r4, r2
+    mov.l .L_pool_wheel_filter_k, r1
+    dmuls.l r1, r2
+    sts mach, r1
+    sts macl, r2
+    xtrct r1, r2  /* (t - wheel) x 0.370 */
+    add r4, r2
     bra .L_0604D7BE
-    nop
     mov.l r2, @(r0, r3)
-    bra .L_0604D7BE
-    nop
 .L_CAR_FRONT_WHEEL_TURN_0604D79C:
     .2byte CAR_FRONT_WHEEL_TURN
 .L_CAR_WHEELSPIN_RPM_0604D79E:
@@ -42,19 +50,16 @@ front_wheel_angle_step:
 .L_CAR_CONTROLLER_0604D7AA:
     .2byte CAR_CONTROLLER
 .L_wpool_0604D7AC:
-    /* == Ultimate: wheel_filter == */
+.L_wpool_wheel_filter_steer:
+    .2byte CAR_STEER
+.L_wpool_wheel_filter_wheel:
+    .2byte CAR_WHEEL_ANGLE
     .balign 4
-.L_pool_wheel_filter_wheel_pad_at:
-    .4byte wheel_filter_wheel_pad
+.L_pool_wheel_filter_k:
+    .4byte 0x00005EBB  /* 1 - 0.5^(2/3) = 0.370040, x 65536 */
 .L_pool_0604D7B0:
     /* == Ultimate: spin_rates == */
     .4byte 0x0000071C  /* wheel step cap, was 0xAAA */
-.L_0604D7B4:
-    mov.w .L_pool_0604D7E0, r3
-    mov.l @(r0, r3), r4
-    shll8 r4
-    mov.w .L_wpool_0604D7E2, r3
-    mov.l r4, @(r0, r3)
 .L_0604D7BE:
     mov.w .L_CAR_SPIN_OUT_0604D7E4, r1
     mov.l @(r0, r1), r3
