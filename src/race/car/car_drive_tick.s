@@ -106,7 +106,7 @@ DAT_0604D388:
 .L_tyre_forces_0604D430:
     .4byte tyre_forces
 .L_unused_analog_slide_step_0604D434:
-    .4byte unused_analog_slide_step
+    .4byte .L_wpool_wheel_wheel_gains  /* nothing loads it: CCE had its analog slide_step here */
 .L_0604D438:
     mov.l .L_slide_step_0604D49C, r13
     jsr @r13
