@@ -109,13 +109,20 @@ def front_turn(car, before):
     return slip + first(car.WHEEL_STEER) - first(car.REAR_SLIP)
 
 
+def front_limit(car):
+    """The most the front end can turn the car, in slide_step: the way the wheels point over the rear
+    slip, divided by 2 up to 50 km/h and by 5 from 250 on (6 with a wheel)."""
+    fast = (min(max(first(car.KMH), 50), 250) - 50) / 200
+    return abs(first(car.WHEEL_STEER) - first(car.REAR_SLIP)) / (2 + 3 * fast)
+
+
 @test('FRONT_GAIN', 'the front end turns the car 1.25 times as far (its angle comes in whole steps of 1/256 radian), and nothing of the '
       'rear end changes in that tick')
 def _(p, c, b):
     if abs(front_turn(p, b)) < 250:
         return None, 'hardly turning'
-    if abs(front_turn(p, b)) > .9 * abs(first(p.WHEEL_STEER) - first(p.REAR_SLIP)):
-        return None, 'at its limit: the way the wheels point'
+    if 1.25 * abs(front_turn(p, b)) > front_limit(p):
+        return None, f'at its limit: {abs(front_turn(p, b)):.0f} of {front_limit(p):.0f}'
     k, w = (abs(front_turn(x, b)) * 2 * np.pi / 65536 * 256 for x in (p, c))     # in steps
     rear = apart(p, c, ['REAR_SLIP', 'REAR_GRIP', 'REAR_LIMIT', 'SLIDE_RATE'])
     return abs(w - 1.25 * k) < 1.2 and not rear, f'{k:.1f} to {w:.1f} steps; of the rear changed: {rear}'
