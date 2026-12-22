@@ -118,7 +118,7 @@ race_load:
     .4byte 0x060520F3
 .L_pool_06028EA0:
     /* == Ultimate: attract == */
-    .4byte DAT_0603702C  /* was 0602F8E8, the fade engine: patches/vdp1x.s, then attract_fade */
+    .4byte vdp1x_block  /* was 0602F8E8, the fade engine: vdp1x's pass, then attract_fade */
 .L_pool_06028EA4:
     .4byte 0x06011F98
 .L_pool_06028EA8:
@@ -569,9 +569,6 @@ race_load:
     /* 0x52; the main program's zeros before the first race), the copy goes */
     /* through the block's win_upload (its third entry, 0601870A: the window */
     /* reflection's uploads, src/race_block.s), which goes on to the copy. */
-    /* Cave: 0603E414-0603E447, in the dead function at 0603E3E8 after */
-    /* patches/course_list.s; its literals at 0603E448-0603E453 stay, the live */
-    /* AI code at 0603E340 and 0603E394 loads them. */
     .4byte vdp1x_list_copy  /* was 06047B90 */
 .L_pool_060291BC:
     .4byte 0x0600581A

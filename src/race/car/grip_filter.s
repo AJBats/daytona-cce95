@@ -8,7 +8,7 @@
  * CCE (+0xF4/+0xF8) keeps / 4 at 30 Hz for cars with +0x1CB == 2 (the
  * Hornet) and / 16 for the rest. 30 Hz equivalent of DUSA's: keep
  * (3/4)^(2/3) of the gap per tick, i.e. step 0.1747. The other cars' / 16 is
- * read as if written into DUSA's 20 Hz code (patches/car_traits.s): keep
+ * read as if written into DUSA's 20 Hz code (car_traits): keep
  * (15/16)^(2/3) of the gap, step 0.0421.
  * Evidence (straight braking, throttle released, patches 16-17 in): with
  * CCE's 1/4 the rear limit fell faster than DUSA's (75.1 vs 86.5 at frame

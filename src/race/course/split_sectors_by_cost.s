@@ -1,6 +1,5 @@
 /* split_sectors_by_cost: CCE's 06029E90-06029F73
- * Finds where to split a run of course sectors between the two CPUs by the models' sizes. Ours,
- * sector_fallback, is in the space around it. */
+ * Finds where to split a run of course sectors between the two CPUs by the models' sizes. */
 
 /* Ultimate, sector_fallback:
  * The course drawing's sector for a camera off the road.
@@ -20,10 +19,6 @@
  * build takes the sector nearest the eye (by the centre of its quad: the
  * lookup is run again on that centre), and failing that the sector of the
  * car the camera follows (*06052098).
- *
- * Cave: 0603C6A0-0603C733, in the function at 0603C6A0 (to 0603C795),
- * which nothing calls, branches to, points at or loads from in any of the
- * game's files (tools/cave_check.py); its literals at 0603C7E0 stay.
  */
 
     .global split_sectors_by_cost

@@ -15,7 +15,7 @@
     /* entry: no change after a script, which ends at the chase framing. */
     /* Two-player: CCE's code (pitch = car pitch / 2 + view pitch; the caller */
     /* already set roll to the car's). The window reflection runs from the car */
-    /* effects call (patches/reflection.s), whatever the camera. */
+    /* effects call (reflection), whatever the camera. */
 camera_chase:
     mov.l .L_pool_camera_chase_mode_at, r0
     mov.b @r0, r0

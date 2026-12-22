@@ -9,8 +9,7 @@
  * jingle (06030BA4, 0604F3C5) and the ending (06030C24, 0604F3CE), CD track
  * numbers, a 0 taking the course's own entry (the Medley's); a word each for
  * the goal (060318B4, 0604F49C) and for the ending scene's length in ticks
- * (06032278, 0604F4B6). They held CCE's 9 choices, packed tight. Now 13, in
- * the cave after patches/camera.s's replay selectors:
+ * (06032278, 0604F4B6). They held CCE's 9 choices, packed tight. Now 13, here:
  *   0-5   CCE's: the three remixes, The Noisy Roars of Wilderness, Pounding
  *         Pavement (remix), the Medley (as before, so a beta save's CCE
  *         choices stay theirs)
@@ -25,7 +24,6 @@
  * runs about 30 ticks a second of its song: DUSA's endings run 33.4, 37.1,
  * 36.3 and 36.3 s; CCE's originals' 33 s take CCE's 990, which
  * patches/options/music_original.patch puts in 6-11.
- * Cave: the unreferenced function at 0603C994, after the replay selectors.
  */
 
     .balign 4

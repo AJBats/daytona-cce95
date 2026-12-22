@@ -16,10 +16,10 @@
  * out a year later) and also follows at once.
  *
  * Now type 2 takes the pad's core step and front-wheel filter, the d-pad's
- * car through and through (patches/wheel.s routes both analog types there),
+ * car through and through (wheel routes both analog types there),
  * and its steering is Stick Lab's (stickviz/steer.h,
  * tried on the Saturn). The handling reads the steer through CCE 0604D580
- * (patches/steer_deadzone.patch): under 6 doesn't turn the car and past 80
+ * (steer_deadzone): under 6 doesn't turn the car and past 80
  * turns it no further, the d-pad's target of 112 only setting how fast it
  * gets there. The 3D pad reaches its last value (X 0 or 255) with a third of
  * the stick's travel to go, so the stick's own range is all of it: past a dead
@@ -30,7 +30,7 @@
  * d-pad does and every target is reached; toward the centre it follows the
  * stick at once, as the d-pad drops to 0 when let go, and across the centre it
  * goes through 0 first, as the d-pad does when the other way is pressed. The
- * wheel (type 1) has DUSA's analog path: patches/wheel.s.
+ * wheel (type 1) has DUSA's analog path: wheel.
  *
  * The analog triggers stay CCE's (0603740E, 06037442): the pedal follows the
  * trigger, gas and brake both, into DUSA's pedal scaling.

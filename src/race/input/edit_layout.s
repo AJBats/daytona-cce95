@@ -26,8 +26,6 @@
  *   player + 74: views 1-4, or 0, 0, up view, down view). Views 1-4 win if
  *   any button has one; then view 1's word is never 0, as the camera takes
  *   0 there for up and down.
- *
- * Cave: CCE's analog core step (patches/wheel.s), after the steering choice.
  */
 
     .balign 4

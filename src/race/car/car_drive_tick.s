@@ -81,11 +81,6 @@ DAT_0604D388:
     /* The core step: the pad's for every car (CCE sent type 1 to 0603631C). */
     bra .L_0604D438
     nop
-    mov.l .L_unused_analog_slide_step_0604D434, r12
-    jsr @r12
-    nop
-    bra .L_0604D43E
-    nop
 .L_CAR_CONTROLLER_0604D414:
     .2byte CAR_CONTROLLER
 .L_wpool_0604D416:
@@ -105,8 +100,6 @@ DAT_0604D388:
     .4byte grip_events
 .L_tyre_forces_0604D430:
     .4byte tyre_forces
-.L_unused_analog_slide_step_0604D434:
-    .4byte .L_wpool_wheel_wheel_gains  /* nothing loads it: CCE had its analog slide_step here */
 .L_0604D438:
     mov.l .L_slide_step_0604D49C, r13
     jsr @r13

@@ -27,10 +27,6 @@
  * after the cars part, not 8 (they still run every tick the cars touch).
  *
  * Not DUSA's: a car contact during a wall scrape's 6 ticks ends that decay.
- *
- * Cave: 06035EF4-06035F47, the body of CCE's old camera-yaw function, which
- * patches/camera.s leaves from its first instruction; nothing else
- * branches into it.
  */
 
     .global tyre_forces

@@ -6,8 +6,8 @@
  * where DUSA's are.
  *
  * At a standing start CCE hangs three lights in front of the camera and
- * shows the count on a dot-matrix board under them. DUSA's camera (patches/
- * camera.s: lens 160 for CCE's 224, the projection centre 23 lines lower)
+ * shows the count on a dot-matrix board under them. DUSA's camera
+ * (camera: lens 160 for CCE's 224, the projection centre 23 lines lower)
  * put both on the car's roof in 1P: the lights behind it, the board, on the
  * HUD layer, over it. DUSA hangs its lights above the car and its board
  * beside the road on the left. Two-player keeps CCE's camera and both.
@@ -26,9 +26,6 @@
  * keeps the byte offset from that base, so the clear needs no shifts and
  * 1P's board can go elsewhere: cells 8-12, rows 8-12 (64-104 on screen,
  * both ways), left of the lights, where DUSA's board shows on its grid.
- *
- * Cave: 06030DEE-06030E31, a function nothing branches to or points at,
- * dead in DaytonaCCEReverse's sweeps and never run in the CDLs.
  */
 
     .global start_lights_init

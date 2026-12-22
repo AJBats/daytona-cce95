@@ -51,7 +51,7 @@ trigger_pedals_a_flag:
     nop
     .balign 4
 .L_pool_trigger_pedals_throttle_at:
-    .4byte throttle_throttle  /* patches/throttle.s (r1 = pad word, r13 = key config) */
+    .4byte throttle_throttle  /* throttle (r1 = pad word, r13 = key config) */
 .L_pool_trigger_pedals_brake_at:
-    .4byte brake_button  /* CCE's brake input with patches/brake_pedal.s */
+    .4byte brake_button  /* CCE's brake input with brake_pedal */
     .balign 4

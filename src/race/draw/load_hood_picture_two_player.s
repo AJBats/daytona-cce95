@@ -29,7 +29,7 @@ hoods_hood_none:
 .L_pool_hoods_racer_at:
     .4byte 0x002FC21C  /* the player racing, one player */
 .L_pool_hoods_is_dusa_at:
-    .4byte car_choice_is_dusa  /* patches/car_choice.s: T = player r1's car on DUSA's body */
+    .4byte car_choice_is_dusa  /* car_choice: T = player r1's car on DUSA's body */
 .L_pool_hoods_gears_at:
     .4byte 0x060540B8  /* each player's gearbox, 6 bytes apart: 0 automatic */
 .L_pool_hoods_name_at:

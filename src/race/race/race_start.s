@@ -25,8 +25,6 @@
  * calls (4 s) if the song never comes. The engine runs in the race loop,
  * anywhere in the frame, so the cut first waits for vertical blanking: a
  * write mid-frame showed one frame black above the line it landed on.
- * Cave: the unreferenced function at 0603C796, after patches/camera.s's
- * chase routine.
  */
 
 /* Ultimate, attract_choice:
@@ -48,7 +46,6 @@
  * song in Endurance is src/race_block.s's (SCREEN.BIN's block, entry
  * 06018706), which the race start has just loaded (0602927C); without the
  * block's magic word, 06030B7C as before.
- * Cave: the unreferenced function at 0603C994, after patches/bgm_tables.s.
  */
 
 /* Ultimate, music_tracks:

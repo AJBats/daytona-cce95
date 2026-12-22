@@ -43,7 +43,7 @@ car_job_share_wait:
 .L_pool_car_job_cars_on_at:
     .4byte 0x0605160A
 .L_pool_car_job_slave_job_at:
-    .4byte attract_slave_draw  /* patches/attract.s's slave_draw, which purges the cache, then slave_cars */
+    .4byte attract_slave_draw  /* attract's slave_draw, which purges the cache, then slave_cars */
 .L_pool_0603E65C:
     /* == Ultimate: car_job == */
 .L_pool_car_job_job_start_at:

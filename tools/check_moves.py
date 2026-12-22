@@ -1,6 +1,9 @@
 #!/usr/bin/env python3
 """Check that the race program still means the same with its functions moved.
 
+For the race program as it was before its code caves went. The addresses
+below are that build's: tools/driving_test.py is the check now.
+
 usage: check_moves.py [--extracted DIR] [--built DIR] [--tools PREFIX] [--fit] [phase ...]
 
 Builds src/race with 4 bytes added in front of every 8th function (phase 0-7
@@ -33,8 +36,7 @@ import cave_check  # noqa: E402
 
 BASE, PINNED, END = 0x06028000, 0x06029810, 0x06051608
 RACE = 'DAYTONA/RACE.BIN'
-# The addresses here are the first build's from source: a change to src/race that moves things needs
-# these gone over.
+# The addresses here are the first build's from source.
 # Words that look like pointers and are data
 LOOKALIKES = {0x0602CE4C, 0x0604CA18, 0x0604FEA8, 0x06050004, 0x060500AC}
 # Tables cave_check.py's trace takes for code

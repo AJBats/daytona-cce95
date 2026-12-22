@@ -7,7 +7,7 @@
  *
  * CCE's view (06029A78) draws the player car (06040634, once more for the
  * second car in a two-player race), then the other cars (0603E488): it
- * starts the slave's job (0603E60C, through patches/attract.s's
+ * starts the slave's job (0603E60C, through attract's
  * slave_draw), draws its own (0603E4A4) and waits for the slave
  * (0600751C) before the course, which reads the cars' counts by detail
  * (06052A10, from the per-car draw 06040B8C on both CPUs). The master
@@ -34,13 +34,8 @@
  * wait. The wait is unconditional: with no cars (0605160A clear) the slave
  * is idle or finishing a job the course would wait for.
  *
- * The slave's copy of the routine (0603E60C-0603E773) becomes its entry
- * and a cave, but for the four literals at 0603E64C-0603E65B, which the
- * routine both CPUs run loads (0603E5D6, 0603E5D8, 0603E5E6, 0603E5FE):
- * this file has 0603E60C-0603E64B and 0603E65C-0603E663, patches/
- * reflection.s 0603E684-0603E6BF, patches/ai_split.s 0603E6C0-0603E6D7,
- * patches/bucket_scan.s 0603E6D8-0603E723; 0603E664-0603E683 and
- * 0603E724-0603E773 are free.
+ * The slave's copy of the routine (CCE's 0603E60C-0603E773) is gone; its entry is
+ * in car_job.s.
  */
 
     .global draw_ai_cars

@@ -1,5 +1,9 @@
 # Code caves and free memory
 
+The race program (DAYTONA/RACE.BIN) has no caves any more: it is built from source, and our code has files of its
+own there (docs/race_source.md). This page is about the other programs, which are still CCE's files with patches.
+What it says of RACE.BIN is how it was.
+
 A code cave is space in one of CCE's programs that a patch takes for its
 own code or data because CCE no longer uses it: a dead function, or a
 function our patches have bypassed. A cave is only safe if nothing that

@@ -13,7 +13,7 @@
  * fraction of that, while the slave sat idle for the last 6 ms. Now each
  * loop takes its cars by their place from the list's end (r13): the master
  * every fourth (r13 a multiple of 4), the slave the rest. +0xC1 still
- * splits the cars' drawing (patches/car_job.s).
+ * splits the cars' drawing (car_job).
  *
  * The slave's longer share may run on past the list going out, as its
  * half did when it had the dearer cars, but it must be done before the
@@ -78,9 +78,7 @@ ai_cars_master:
     /* level now goes through ai_gate: while attract.c holds the cars (ai_hold, in */
     /* the attract only) it puts the car's position and angles back as they were */
     /* placed once the routine is done; otherwise it goes straight on to CCE's */
-    /* routine. Cave: 0603CD34-0603CDD7, a function nothing branches to or points */
-    /* at, dead in DaytonaCCEReverse's sweeps and never run (master CPU code log) */
-    /* in the attract, a 1P race or a 2P race. */
+    /* routine. */
     .2byte attract_ai_gate - .L_base_0603E388  /* ai_gate - 0603E378 (the master's bsrf), levels 0-5 */
     .2byte attract_ai_gate - .L_base_0603E388
     .2byte attract_ai_gate - .L_base_0603E388

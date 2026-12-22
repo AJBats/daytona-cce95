@@ -3,7 +3,6 @@
 
     .balign 4
     /* == Ultimate: camera == */
-    /* Cave: the unreferenced function at 0603C994, after ending_select. */
 camera_lens_select:
     mov.l .L_pool_camera_ls_course_at, r1
     mov.b @(3, r1), r0  /* the replay flag */

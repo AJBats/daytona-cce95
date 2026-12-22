@@ -59,15 +59,6 @@
  * CCE's there, as the 2P setup does, and the yaw routine takes CCE's
  * halfway step for both (cce_camera).
  *
- * Caves: the yaw routine after patches/ground_pitch.s in the unreferenced
- * 0603C304 function; the chase routine in the unreferenced function at
- * 0603C796 and the setup at 0603C994 (no calls, branches or pointers into
- * them, never executed in 1P and 2P races with pit stops and every view).
- * The chase starts after 0603C796's literals at 0603C7E0-0603C7FB, which
- * 0603C5CC also reads. The blend in 0603CC64-0603CD33, a function only the
- * unreferenced one before it branches to. The replay selectors at 0603CAEC,
- * where patches/reflection.s's two-player routine was.
- *
  * Replays (CCE's, the race run again from its inputs) take CCE's camera
  * whole, as two-player races do: setup_select and chase_select at the end.
  * So does CCE's ending, the victory lane after a top-three finish:

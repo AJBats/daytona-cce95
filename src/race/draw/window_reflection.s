@@ -35,7 +35,7 @@ reflection_tick_out:
 .L_pool_reflection_mode_at:
     .4byte 0x002FC233  /* 2 in two-player races */
 .L_pool_reflection_is_dusa_at:
-    .4byte car_choice_is_dusa  /* patches/car_choice.s: T = player r1's car is DUSA's */
+    .4byte car_choice_is_dusa  /* car_choice: T = player r1's car is DUSA's */
 .L_pool_reflection_reflect_2p_at:
     .4byte reflection_reflect_2p
 .L_pool_reflection_state:
@@ -157,12 +157,10 @@ reflection_out:
     .4byte reflection_win_copy
     /* == Ultimate: reflection == */
     /* Two-player: the routine is in the race block (src/race_block.s, */
-    /* tools/race_block.py: at 06018700, its entry right after the magic word), */
-    /* so this cave holds patches/camera.s's replay selectors and the BGM tables. */
+    /* tools/race_block.py: at 06018700, its entry right after the magic word). */
     /* From reflect_tick in two-player races: r4 = player. The block's loader */
     /* copies it in at every race start, not in the attract; without its magic */
-    /* word, no reflection this tick. In the unreferenced function at 0603C994, */
-    /* after patches/livery.s. */
+    /* word, no reflection this tick. */
 reflection_reflect_2p:
     mov.l .L_pool_reflection_block_2p_at, r1
     mov.w @r1+, r2  /* the magic word; r1 the reflection's entry after it */

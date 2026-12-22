@@ -14,7 +14,7 @@
  *   0602EE20. The Hornet's front gain 0x1180 -> 0x10C0, rear 0x1180 -> 0xF80.
  * - The core step (0602D08A, the pad's 0602D43C): the same code but for the
  *   high-speed grip loss, and the front term's speed slope 4 for the pad's 3
- *   (patches/rotation_atan.s).
+ *   (rotation_atan).
  * The pedals, gears and front-wheel filter are the pad's: buttons on the
  * wheel, as on the pad.
  *
@@ -24,13 +24,10 @@
  * our handling patches), the pad's gains and the front wheels set straight
  * from the raw steer with no filter. Now the wheel takes the pad's core step
  * and filter (all our handling) with DUSA's three differences on top. The
- * 3D pad (type 2) keeps the pad's gains and grip loss (patches/stick.s).
- * Which of the two a car gets is its steering (patches/steering_choice.s,
+ * 3D pad (type 2) keeps the pad's gains and grip loss (stick).
+ * Which of the two a car gets is its steering (steering_choice,
  * steer_model): the device's own, or the player's STEERING choice. The
  * steering, the gains and the grip loss here ask it.
- *
- * Cave: CCE's analog core step, 0603631C-060366EB, which only the wheel ran
- * (one literal at 0604D434 pointed at it).
  */
 
     .global steer_wheel

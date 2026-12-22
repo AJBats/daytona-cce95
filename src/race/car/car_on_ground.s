@@ -18,8 +18,8 @@
  *         side difference / 3.28 for roll. On turn 3's bank this gave up to
  *         2.4x DUSA's pitch (the slope force term).
  * Patched: probe radius and angles moved to DUSA's wheels; height = mean of
- * the 4 probes; baselines 2.8 and 1.1; the pitch call goes through a cave
- * routine that adds the ahead probe. Pitch has no per-tick filter in either
+ * the 4 probes; baselines 2.8 and 1.1; the pitch call goes through
+ * ground_pitch.s, which adds the ahead probe. Pitch has no per-tick filter in either
  * game, so nothing to convert to 30 Hz.
  * Not transplanted: DUSA keeps the wheel form on course 1 from progress 220
  * (0607EAD8 == 1, car +0x1EC >= 0xDC); the CCE course and progress fields
@@ -30,9 +30,6 @@
  * Desert City) cross themselves, and the car's grid holds the road it is on;
  * 06036B60, which picks the grid by z, put the upper road 12 units ahead of
  * a car under the bridge (pitch +37 deg).
- *
- * Cave: the unreferenced function at 0603C304 (no calls, branches or
- * pointers into 0603C2F8-0603C5CB; never executed in the race CDL).
  */
 
     .global car_on_ground
@@ -508,7 +505,7 @@ car_on_ground:
     mov r13, r4
     mov.l @r15+, r2
     /* == Ultimate: ground_pitch == */
-    /* pitch: r4 = rear - front as before, baseline and ahead form in the cave */
+    /* pitch: r4 = rear - front as before, ground_pitch does the baseline and the point ahead */
     sub r0, r2
     mov.l r2, @r15  /* roll: side difference */
     mov.l @(4, r15), r4  /* rear - front */

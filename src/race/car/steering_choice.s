@@ -10,22 +10,19 @@
  * The device decides the inputs: the key table (06034D90), the input step
  * (06036D06: the wheel's buttons, or the 3D pad's analog triggers), the
  * grid's pedals (0603749E) and rpm chase (06039952). All of that stays.
- * Four readers decide the steering, DUSA's analog model (patches/wheel.s)
- * for 1 against the stick's (patches/stick.s) for 2:
+ * Four readers decide the steering, DUSA's analog model (wheel)
+ * for 1 against the stick's (stick) for 2:
  * - the steering itself, which the wheel's input step (06036D7C) and the
  *   stick's (06036DA6) each call last;
  * - the rotation gains, at car init (060353EA);
- * - the high-speed grip loss (wheel.s hs_select);
- * - the front term's slope (patches/rotation_atan.s).
+ * - the high-speed grip loss (wheel_grip_loss.s);
+ * - the front term's slope (rotation_atan).
  * They now ask steer_model: the device's own steering, or the player's
  * choice (002FE7C0 + player, patches/save_ext.s, kept in the save) when it
  * isn't AUTO. So a USB wheel on a 3D pad adapter, its pedals the triggers,
  * can steer as the Arcade Racer does with WHEEL, and the Arcade Racer can
  * take the stick's steering with STICK. A pad has no analog steering: the
  * choice doesn't apply.
- *
- * Cave: CCE's analog core step (patches/wheel.s), after the grip loss.
- * steer_model stays at 06036400: wheel.s and rotation_atan.s call it there.
  */
 
     .balign 4

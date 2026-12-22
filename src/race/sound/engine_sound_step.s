@@ -28,8 +28,7 @@
  *        end, kind 2); 6F14 the timer last tick. DUSA also waits for its
  *        +0x1BC to be 0, which it always is in a race.
  * CCE's slide loop (song 17) and screech (song 19) no longer start: their
- * part of 06039014 is the cave, split around the literals at 06039064-
- * 0603906D, which the function before it reads.
+ * part of CCE's 06039014 holds this instead.
  */
 
     .global engine_sound_step

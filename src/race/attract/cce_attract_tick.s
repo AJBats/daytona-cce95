@@ -21,7 +21,7 @@
  * frame.
  *
  * Here the demo ends after DUSA's 46 s (the title at tick 1407, its first
- * black frame 2760 frames after patches/attract.s's cut), and CCE's three
+ * black frame 2760 frames after attract's cut), and CCE's three
  * title routines are replaced in place: title_start (0602F564) sets DUSA's
  * title up, the VBlank-IN interrupt runs it a frame at a time (its vector at
  * 06000100 points at title_vbl while the title is up; the attract runs at

@@ -6,7 +6,7 @@
  * Per-car traits CCE gave its cars, as DUSA's coders would have written them:
  * a number CCE wrote is read as if written into DUSA's 20 Hz code, then
  * converted to 30 Hz like DUSA's own. (The high-speed snap's per-car threshold is in
- * patches/high_speed_grip_loss.s, the grip-limit filter's in grip_filter.s.)
+ * high_speed_grip_loss, the grip-limit filter's in grip_filter.s.)
  *
  * Slide scrub (tyre step 06035AD0, DUSA 0602CC54): DUSA multiplies by 0x100,
  * or 0x140 for its cars 4-5; CCE by 0x72 (DUSA's 0x100 x 4/9, exact) or, for
@@ -18,9 +18,6 @@
  * a quarter of the way to its target each tick; DUSA has no lag (the rate is
  * its target, clamped). A quarter per 20 Hz tick is 1 - (3/4)^(2/3) =
  * 0.1745 per 30 Hz tick.
- *
- * Cave: 06035F34-06035F47, the rest of the camera-yaw body after patch 27's
- * decay routine (patches/car_contact.s).
  */
 
 /* Ultimate, wheelspin:

@@ -18,9 +18,6 @@
  * function gets it too. The previous word is kept per key-config struct, in
  * two slots, one per player in 2-player play (the input step runs once a
  * tick for each player's car, and only for players' cars).
- *
- * Cave: in the dead function at 06032918, after the wheel filter; the slots
- * in the gap left at the end of the unreferenced 0603C304 function.
  */
 
     .balign 4
@@ -52,7 +49,7 @@ steer_hold_have:
 .L_pool_steer_hold_slots_at:
     .4byte .L_pool_steer_hold_slots
 .L_pool_steer_hold_steer:
-    .4byte throttle_throttle  /* throttle routine (patches/throttle.s) */
+    .4byte throttle_throttle  /* throttle routine (throttle) */
     /* == Ultimate: steer_hold == */
 .L_pool_steer_hold_slots:
     .4byte 0x00000000

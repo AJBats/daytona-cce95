@@ -104,7 +104,7 @@ title_title_leave:
     mov.l @(4, r0), r1
     mov.l r1, @r2
 title_leave_done:
-    mov.l @r2, r3  /* the demo's frame counter (patches/attract.s): */
+    mov.l @r2, r3  /* the demo's frame counter (attract): */
     mov.l .L_pool_title_demo_vbl_at, r0  /* the handler it replaced back */
     cmp/eq r0, r3
     bf title_leave_out
@@ -255,7 +255,7 @@ title_vbl_done:
 .L_pool_title_vbl_at:
     .4byte title_title_vbl
 .L_pool_title_demo_vbl_at:
-    .4byte attract_demo_vbl  /* patches/attract.s's demo_vbl; its saved handler at +24 */
+    .4byte attract_demo_vbl  /* attract's demo_vbl; its saved handler at +24 */
 .L_pool_title_scxn2_at:
     .4byte 0x25F80090
 .L_pool_title_ps_cells:

@@ -31,9 +31,6 @@
  * forced test favours lag: heading step error 132 -> 107, travel 166 -> 150. CCE has no room for it
  * in place, so yaw_div replaces the divide helper call at 06036294 that
  * produces t + (front - slip) and folds the smoothing into its result.
- *
- * Cave: 06032918, a 408-byte function with no caller: no branch to it in
- * RACE.BIN, no pointer to it in any file on the disc, never executed.
  */
 
     .balign 4

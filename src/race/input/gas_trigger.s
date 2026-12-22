@@ -8,7 +8,7 @@
  *
  * CCE set the raw pedal straight from the trigger: gas trigger / 2 + 56,
  * brake trigger / 2 + 88 at any touch. Through DUSA's brake scaling
- * (patches/brake_pedal.s) the lightest touch was a third of the brake and
+ * (brake_pedal) the lightest touch was a third of the brake and
  * half a pull all of it, and letting go dropped both pedals at once. DUSA
  * has no analog pedals (the Arcade Racer's are buttons).
  *
@@ -17,7 +17,7 @@
  * travel x 96 / 240 (full brake, 152, at trigger 247). Below the target the
  * pedal takes one tick of the button held, above it one tick of the button
  * let go, and either way stops at the target: the button's own functions
- * (patches/throttle.s, patches/brake_pedal.s) do the tick. So the gas
+ * (throttle, brake_pedal) do the tick. So the gas
  * climbs +7 a tick and jumps from 160 to the target, and falls with DUSA's
  * slow then fast release; the brake climbs +27 a tick and keeps 5/8 a tick
  * falling. From trigger 248 the brake is the button itself, its overshoot
@@ -31,10 +31,8 @@
  * steering that follow. The trigger bytes come through the key config's
  * +0xC (gas) and +0x10 (brake), as CCE's did.
  *
- * The entries are rewritten in their own space (0603740E-06037483, nothing
- * else calls them since patch 28); the shared part goes in the cave
- * 06036670-060366EB, the tail of CCE's analog core step (patches/wheel.s)
- * before the speed / rpm function at 060366EC.
+ * The two entries are gas_trigger and brake_trigger; their shared part is
+ * trigger_pedals.s.
  */
 
     .global gas_trigger

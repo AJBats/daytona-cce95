@@ -9,7 +9,7 @@
  * CCE picks the divisor from car field +0x1C9, the Options HANDLING setting
  * (SLOW / NORMAL / QUICK = 22 / 16 / 10). NORMAL is now DUSA's, and SLOW and
  * QUICK keep CCE's spacing around it (x 22/16 and x 10/16): 14 / 10 / 6.
- * The 3D pad's stick (CCE 06037364) is patches/stick.s's, with these divisors.
+ * The 3D pad's stick (CCE 06037364) is stick's, with these divisors.
  */
 
     .global steer_dpad

@@ -18,14 +18,11 @@
  *         direction from CCE's course line that jitters by up to 1 deg every
  *         few units on a straight (Seaside: 9660-9898). With DUSA's pull the
  *         heading followed it, and the car wobbled on the straights.
- * Patched: the copy at the first corner contact of the tick goes through the
- * cave, which keeps CCE's value and then looks up DUSA's under the front
+ * Patched: the first corner contact of the tick calls road_direction
+ * (road_direction.s), which keeps CCE's value and then looks up DUSA's under the front
  * corner, carried in the polygon's flags (bit 1 set, bits 2-15 the
  * direction; tools/col_convert.py). The other three no longer copy. Courses
  * without DUSA's directions (the CCE-only ones) keep CCE's.
- *
- * Cave: the gaps left in the unreferenced 0603C304-0603C5CB (code at
- * 0603C424, after patch 22's; literals at 0603C59C, after the reflection's).
  */
 
 /* Ultimate, surfaces:

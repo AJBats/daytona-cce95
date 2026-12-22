@@ -19,8 +19,6 @@
  * Replaces the function: r0 = car, r1 = pad word, r13 = key config; sets
  * +0x84 (pressed flag) like the original. (The original also left +0x17C in
  * r9; no caller reads it: the input step saves and restores r9.)
- *
- * Cave: the dead function at 06032918, after the steering hold.
  */
 
     .balign 4

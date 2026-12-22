@@ -3,7 +3,6 @@
 
     .balign 4
     /* == Ultimate: camera == */
-    /* Cave: the unreferenced function at 0603C994, after patches/endurance.s. */
 camera_ending_select:
     mov.l .L_pool_camera_end_tail_at, r3
     bra camera_cce_view

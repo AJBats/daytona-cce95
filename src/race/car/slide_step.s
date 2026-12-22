@@ -42,11 +42,6 @@
  * The scaled limit rounds away from zero, so a residual slip of a unit or
  * two still straightens out (rounding it to 0 left the car with a
  * permanent tiny slip on straights).
- * The block at 06036100 calls the cave and returns r6; its old tail
- * (06036124-0603612E) becomes unreachable. r7, written only on one clamp
- * path, is dead (next written at 060361F2 before any read).
- *
- * Cave: the unreferenced function at 0603C304, after the camera routine.
  */
 
 /* Ultimate, slide_rate:
@@ -544,7 +539,7 @@ rotation_clamp_negative:
     /* shar, its pad core with shlr8, the same while r * k >= 0, and it is: r is */
     /* the front atan of a positive grip product and k is at least 2. The */
     /* block is rebuilt with the slope from the car's steering (steer_model, */
-    /* patches/steering_choice.s, from the car in GBR); the literal loads of */
+    /* steering_choice, from the car in GBR); the literal loads of */
     /* 0x14 and 0x68 become immediates. */
     bsr steering_choice_steer_model  /* steer_model: T for the wheel's steering */
     mov #3, r4

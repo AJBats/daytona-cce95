@@ -78,7 +78,7 @@ attract_to_fade:
     /* counting ticks ran behind the song. So from the cut src/attract.c points */
     /* the VBlank-IN vector here: count the frame, then the handler it replaced */
     /* (title_start chains its own in front; title_leave, in the race's */
-    /* teardown, gives the vector back, patches/title.s). src/attract.c reads */
+    /* teardown, gives the vector back, title). src/attract.c reads */
     /* the count and the saved handler at these addresses. */
 attract_demo_vbl:
     mov.l r0, @-r15

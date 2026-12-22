@@ -156,7 +156,7 @@ DAT_0603533C:
     /* Gains: the wheel's own table (car init 060353EA). CCE kept DUSA's branch */
     /* on the type but pointed both ways at the pad's table, and the 3D pad */
     /* (type 2) took that way too: now only the wheel's steering does (r4 = */
-    /* steer_model, patches/steering_choice.s). */
+    /* steer_model, steering_choice). */
     dt r4  /* was tst: the wheel's steering only */
     mov.l .L_pool_06035488, r1
     /* == Ultimate: wheel == */

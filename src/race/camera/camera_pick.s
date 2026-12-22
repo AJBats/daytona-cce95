@@ -13,7 +13,6 @@
     /* blend_cam1), which the block's copy at every race start resets. The two */
     /* entries point the chase's and the blend's literals at the camera's state. */
     /* One player races only camera 0; two-player races leave the blend out. */
-    /* Cave: the unreferenced function at 0603C994, after lens_select. */
 camera_pick_chase:  /* 060303E6's call, r14 = the camera */
     mov.l .L_pool_camera_pk_chase_go, r2
     mov.l .L_pool_camera_pk_chase_lit, r3

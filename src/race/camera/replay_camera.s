@@ -16,8 +16,6 @@
     /* blend out; views 2 and 3 run CCE's own code from 060303E6 (pitch = car */
     /* pitch / 2 + view pitch; the caller set roll to the car's). The flag is */
     /* read through the course byte's literal (06054920 + 3). */
-    /* Cave: the two-player reflection's old place (patches/reflection.s), in */
-    /* the unreferenced function at 0603C994. */
 camera_setup_select:
     mov.l .L_pool_camera_sel_course_at, r1
     mov.b @(3, r1), r0  /* the replay flag */

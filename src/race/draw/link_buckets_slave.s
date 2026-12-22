@@ -15,8 +15,8 @@
  * (06047810, 06047868), and the drawing writes the buckets cache-through,
  * so read through the cache they are fresh and come four to a line; the
  * scan's clearing writes go through to memory as every write does, and the
- * next drawing uses the buckets cache-through again. The loop (scan, in
- * patches/car_job.s's cave) takes two buckets a turn and branches out only
+ * next drawing uses the buckets cache-through again. The loop (bucket_scan.s)
+ * takes two buckets a turn and branches out only
  * on a full one. The two-player scan (06047770) keeps its own literals and
  * loop.
  */

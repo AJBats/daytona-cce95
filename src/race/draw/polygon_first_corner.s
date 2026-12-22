@@ -4,9 +4,8 @@
     .global polygon_first_corner
 polygon_first_corner:
     /* == Ultimate: line_direction == */
-    /* Cave: CCE's corner choice (06047588-0604761B), which this replaces; the */
-    /* writers after it (0604761C as given, 06047628 from B A D C, horizontal */
-    /* flip toggled) stay. */
+    /* This replaces CCE's corner choice; the writers after it (as given, and from */
+    /* B A D C with the horizontal flip toggled) are CCE's. */
 line_direction_pick:
     mov.b @(5, r7), r0  /* the draw mode's low byte */
     tst #4, r0  /* gouraud: as given */

@@ -37,10 +37,8 @@
  *
  * The transform with a screen offset (06046478) is left as it is.
  *
- * 060463E4 jumps to its copy in a cave; the near case goes to the old
- * transform's body, unused after the jump. Cave: 0603344E-0603353B, a
- * function nothing branches to or points at, dead in DaytonaCCEReverse's
- * sweeps and never run in the attract, a 1P race or a 2P race here.
+ * The projection is near_clip's (near_clip.s); the near case is in what was
+ * the transform's body.
  */
 
     .global model_transform

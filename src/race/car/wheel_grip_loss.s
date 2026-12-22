@@ -3,6 +3,7 @@
  * for it and goes on from there. */
 
     .balign 4
+    /* == Ultimate: wheel == */
     /* From slide_step's start (r0 = r14 = car, r7 = the grip-loss timer */
     /* +0x176, r10 = slip rate +0x44, r11 = 0x18E, the countdown's field). */
     /* DUSA's analog grip loss (0602D08A), 20 Hz: if the timer is out, km/h >= */
@@ -10,7 +11,7 @@
     /* 15). Then while n > 0: n -= 1 (3 while +0x11C < 0), grip *= (15 - n)/15. */
     /* The pad's: km/h >= 240, +0x40 set, grip <= 0x6800, |slip rate| > 0x2F8, */
     /* n up to 10, -3 while +0x11C = 0, divisor 10. At 30 Hz as the pad's is */
-    /* (patches/high_speed_grip_loss.s): slip rate x 2/3 (0x1EB), counts and */
+    /* (high_speed_grip_loss): slip rate x 2/3 (0x1EB), counts and */
     /* divisor x 3/2 (6 to 22, 22.5). Neither DUSA core floors n at 0, so a */
     /* countdown that ends below 0 gives a last tick over 1 (16/15 or 17/15, */
     /* 23.5/22.5 or 24.5/22.5 here). The flag in +0x30 is CCE's, as in the pad's. */

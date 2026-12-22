@@ -15,20 +15,14 @@
  * 0604028C adds 20 in two-player); its literal for 060540B6 now points at
  * car_number, which the load calls in the config byte's read's place and
  * which gives 9 for a car on DUSA's body. So the load, and
- * patches/livery.s after it, see car 9 and load PLCAR09.MDL; the TEX load
+ * livery after it, see car 9 and load PLCAR09.MDL; the TEX load
  * (0604828C) goes through tex_load, which names a '95 car's own TEX.
  *
  * The choice is 002FC3A9 + player (0 DUSA's body, the default; 1 CCE's
  * car), bytes the boot clears and nothing else uses; car select's code
  * (tools/car_pictures.py) flips it on the cars that have a choice. The
  * attract always has DUSA's car. is_dusa is also called by
- * patches/reflection.s (DUSA's window) at its address, 060334FC.
- *
- * Caves: 060334FC-0603353B, the end of the dead function after
- * patches/near_clip.s, and 0603CC34-0603CC63, the end of the unreferenced
- * function after patches/reflection.s, nothing reads either; 0603C734-
- * 0603C77B, after patches/sector_fallback.s in the unreferenced function at
- * 0603C6A0.
+ * reflection (DUSA's window).
  */
 
 /* Ultimate, livery:
@@ -44,13 +38,11 @@
  * 2-14 when that player's transmission is manual (config byte 060540B8 +
  * 6 x player, 0 = automatic, as car +0x174), before the race and its
  * rolling start. Only for car 9's files, DUSA's body, which the load also
- * takes for a car with DUSA's body chosen (patches/car_choice.s): every
+ * takes for a car with DUSA's body chosen (car_choice): every
  * other car's tables are its own colours. Two-player split loads the
  * low-detail cars PLCAR21+ instead (0604028C adds 20); PLCAR29 and the
  * '95 cars' PLCAR5n have the same tables, so both players get their
  * transmission's livery.
- * Cave: after the render setup of patches/camera.s in the unreferenced
- * function at 0603C994.
  */
 
     .global load_player_car

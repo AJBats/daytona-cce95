@@ -464,8 +464,8 @@ DAT_06030200:
     .2byte 0x0168
 .L_060303E6:
     /* == Ultimate: camera == */
-    /* views 2 and 3: pitch, roll and the pivot shift in the cave, through */
-    /* chase_select (below): a replay runs CCE's own code, anything else the */
+    /* views 2 and 3: pitch, roll and the pivot shift are camera_chase's, through */
+    /* camera_pick_chase: a replay runs CCE's own code, anything else the */
     /* chase. */
     mov.l .L_pool_camera_chase_at, r0
     jsr @r0

@@ -14,7 +14,7 @@
  * player's 06007D94 (the file to 0x220000, then each part to its address),
  * two players' 06033CBE (the same into each player's half of VRAM and the
  * colours, 128 added to player 2's). They are now one routine at the same
- * entries. A car on DUSA's body (patches/car_choice.s's is_dusa) whose
+ * entries. A car on DUSA's body (car_choice's is_dusa) whose
  * entry in OURS is its digit loads HOOD<digit><A|M><1|2>P.BIN
  * (tools/hoods.py), by the gearbox (060540B8 + 6 x player, 0 automatic)
  * and the player count; any other car loads CCE's file, named from the

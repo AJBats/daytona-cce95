@@ -29,7 +29,7 @@
  * the strip as DUSA's can at the top of the range.
  *
  * Runs for player 1 when the car is DUSA's (PLCAR09: the secret car, or
- * the Hornet with DUSA's car chosen, patches/car_choice.s; any other car's
+ * the Hornet with DUSA's car chosen, car_choice; any other car's
  * texture 48 is its own, and copying the strip over it scrambled it), every tick
  * whatever the camera, as DUSA runs it in its car tick: the race loop's
  * call to player 1's car effects (06037E28, from 0602831A, in races and the
@@ -39,18 +39,13 @@
  * to hold the window still until the chase camera took over. The upload goes into slot 0 of the
  * race block's window slots (src/race_block.s, 06018710: source, window,
  * bytes), which its win_upload DMAs at the race's list copy in VBlank-IN
- * (patches/vdp1x.s). Without the block (the attract before the first race:
+ * (vdp1x). Without the block (the attract before the first race:
  * CCE's loader copies SCREEN.BIN's blocks in at a race start) the window is
  * copied now, by the slave CPU (win_copy), which is idle at the tick's start:
  * on the master the byte copy into VDP1's VRAM took 0.66 ms a tick
  * (calibrated Mednafen), with the master the attract's limit. The race
  * block's first byte, 0x52, tells; before the first race those bytes are the
  * main program's zeros.
- * Caves: after patches/rotation_clamp.s in the unreferenced 0603C304
- * function; reflect_tick and the scroll state in the unreferenced function
- * at 0603C796, up to its literals (0603C7E0, which 0603C5CC reads; nothing
- * branches or points into 0603C796-0603C7DF); win_copy in what was the
- * slave's copy of the car draw (patches/car_job.s), at 0603E684.
  */
 
     .global race_frame
