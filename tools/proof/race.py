@@ -1,0 +1,142 @@
+"""The race program for prove.py: the "before" it is held to, where the game enters it, what is data in it."""
+import bisect
+import collections
+import hashlib
+import io
+import json
+import os
+import re
+import struct
+import subprocess
+import sys
+import tarfile
+
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+sys.path.insert(0, os.path.join(ROOT, 'tools'))
+import cave_check  # noqa: E402
+import race_syms  # noqa: E402
+from proof.prove import Image, Proof  # noqa: E402
+
+# The race program all of this is measured against: the first one built from source, byte for byte the
+# patched one before it. Built from git, so nothing done to src/race since can touch it.
+BEFORE_COMMIT = '69686d8486002015bf457508006ab4b8af04ea8c'
+BEFORE_SHA1 = 'c3647619c06915914f847f4e2285cd0a2d9cbc16'
+PATCHES_COMMIT = BEFORE_COMMIT + '^'        # the last with the changes as patches
+
+SH = os.path.join(ROOT, 'tools', 'sh-gcc', 'bin', 'sh2eb-elf-')
+OUT = os.path.join(ROOT, 'build', 'proof', 'before')
+
+BASE, PINNED, END = 0x06028000, 0x06029810, 0x06051608
+# Of the before (it never changes), as tools/check_moves.py found them:
+LOOKALIKES = {0x0602CE4C, 0x0604CA18, 0x0604FEA8, 0x06050004, 0x060500AC}
+TABLES = [(0x06035314, 0x0603533C), (0x0604D1CC, 0x0604D380), (0x0604D3C0, 0x0604D438), (0x0604F684, END),
+          (0x0603631C, 0x06036354)]     # the wheel's gains, over the core step 0604D434 still names
+# Where two blocks of data meet that may be moved apart
+SPLITS = (0x06043C20, 0x0604F684)
+# In 06028000-0602980F, what the rest of the game enters or names; past it, race_syms.NAMES has them
+OUTSIDE_PINNED = (0x06028000, 0x060280D4, 0x06028110, 0x060282C8, 0x060282E4, 0x0602865C, 0x06028B80, 0x06029280)
+# Words other code writes over (tools/title_convert.py's SWITCH, for CCE's own attract)
+OUTSIDE_WRITES = (0x060285AC, 0x060294E8)
+OUTSIDE = {*OUTSIDE_PINNED, *race_syms.NAMES}
+
+
+def git(*args):
+    return subprocess.run(['git', '-C', ROOT, *args], check=True, capture_output=True).stdout
+
+
+def before():
+    """The before's race.bin and labels, built from its commit the first time."""
+    path = os.path.join(OUT, 'race.bin')
+    if not os.path.exists(path) or hashlib.sha1(open(path, 'rb').read()).hexdigest() != BEFORE_SHA1:
+        src = os.path.join(OUT, 'src')
+        os.makedirs(src, exist_ok=True)
+        tarfile.open(fileobj=io.BytesIO(git('archive', BEFORE_COMMIT, 'src/race', 'tools/build_race.py'))
+                     ).extractall(src, filter='data')
+        subprocess.run([sys.executable, os.path.join(src, 'tools', 'build_race.py'), '--out', path, '--expect',
+                        BEFORE_SHA1, '--tools', SH],
+                       check=True, stdout=subprocess.DEVNULL)
+    return open(path, 'rb').read(), race_syms.elf_labels(os.path.splitext(path)[0] + '.elf')
+
+
+def before_labels():
+    """The before's addresses under the names race_syms.py has for them now."""
+    return {label: at for at, (_, label) in race_syms.NAMES.items()}
+
+
+def patch_lines():
+    """Every change to the race program, as the patches had it: (first, end, bytes, patch)."""
+    out = []
+    for name in git('ls-tree', '-r', '--name-only', PATCHES_COMMIT, 'patches/').decode().split('\n'):
+        if re.fullmatch(r'patches/\w+\.patch', name):
+            for line in git('show', f'{PATCHES_COMMIT}:{name}').decode().split('\n'):
+                f = line.split('#', 1)[0].split()
+                if len(f) >= 5 and f[0] == 'DAYTONA/RACE.BIN':
+                    new = bytes.fromhex(f[4])
+                    out.append((int(f[1], 16), int(f[1], 16) + len(new), new, name[8:-6]))
+    return sorted(out)
+
+
+def tables(data):
+    """cave_check.py's reader of switch tables, without its trace of the whole program."""
+    p = cave_check.Program.__new__(cave_check.Program)
+    p.data, p.base, p.end, p.valid = data, BASE, BASE + len(data), cave_check.valid_table()
+    p.loads, p.via = collections.defaultdict(set), {}
+    return p
+
+
+class Before:
+    """What is code and what is data in the before: cave_check.py's trace, kept beside it."""
+
+    def __init__(self, data):
+        kept = os.path.join(OUT, 'code.json')
+        if os.path.exists(kept):
+            code, instructions = json.load(open(kept))
+        else:
+            code = sorted(cave_check.Program(data, BASE, OUTSIDE).code)
+            instructions = listed_instructions()
+            json.dump((code, instructions), open(kept, 'w'))
+        self.code = {x for x in code if not any(lo <= x < hi for lo, hi in TABLES)}
+        self.dead = {x for x in instructions if x not in self.code}
+        self.ends = sorted(self.code | self.dead | set(SPLITS) | {END})
+
+    def is_code(self, p):
+        return p in self.code
+
+    def data_end(self, p):
+        """Data runs to the next instruction, reached or not, so a table is held together with whatever data
+        follows it: an index past its end finds the same thing."""
+        return self.ends[bisect.bisect_right(self.ends, p)]
+
+
+def listed_instructions():
+    """Where the before's source has an instruction, live or not: the assembler's listing."""
+    stem = os.path.join(OUT, 'race')
+    subprocess.run([SH + 'as', '-big', '-L', f'-aln={stem}.lst', stem + '.s', '-o', stem + '.lst.o'], check=True)
+    out = []
+    for line in open(stem + '.lst'):
+        m = re.match(r'\s*\d+ ([0-9a-f]{4,}) [0-9A-F]{4}\s+[a-z]', line)
+        if m:
+            out.append(BASE + int(m[1], 16))
+    return out
+
+
+def words(data):
+    return struct.unpack(f'>{len(data) // 4}I', data[:len(data) // 4 * 4])
+
+
+def prove(new, labels, track=False, stop=200):
+    """A proof of the before against new (a race.bin's bytes and its labels), run to its end."""
+    old, _ = before()
+    b = Before(old)
+    p = Proof(Image(old, BASE, tables(old)), Image(new, BASE, tables(new)), b.is_code, LOOKALIKES, b.data_end,
+              track=track, max_failures=stop)
+    for v in OUTSIDE_PINNED + OUTSIDE_WRITES:
+        p.pointer(v, v, 'outside')
+    for v, (_, label) in race_syms.NAMES.items():
+        if label in labels:
+            p.pointer(v, labels[label], 'outside')
+        else:
+            p.fail('outside', f'{label} is gone')
+    p.solve()
+    p.before = b
+    return p

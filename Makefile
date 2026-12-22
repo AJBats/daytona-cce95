@@ -28,7 +28,7 @@ DUSA_TRACKS += 23=6 24=7 25=8 26=10 27=11 28=12 29=14 30=15 31=16
 endif
 CCE     := $(ER)/Daytona USA - Circuit Edition (Japan)/Daytona USA - Circuit Edition (Japan) (Track 01).bin
 
-.PHONY: all extract disc race test clean-disc attract-vis release-patch release release-zip stickviz probe-cce
+.PHONY: all extract disc race test driving-test clean-disc attract-vis release-patch release release-zip stickviz probe-cce
 
 all: disc
 
@@ -173,6 +173,11 @@ attract-vis:
 
 test:
 	$(PY) tools/test_cdimage.py "$(CCE)"
+
+# The driving is exactly what it was before src/race's cleanups: proven, and driven
+# (docs/driving_proof.md). Needs make disc once, for the files it checks beside the race program.
+driving-test: $(RACE)
+	$(PY) tools/driving_test.py $(RACE) --files $(FILES)
 
 # Stick Lab (stickviz/main.cpp): a program of its own on a disc of its own, to feel and
 # see the d-pad, CCE stick and new stick steering paths, and (START) the button, CCE

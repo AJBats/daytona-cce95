@@ -1,0 +1,249 @@
+#!/usr/bin/env python3
+"""Check that the race program still does exactly what it did before the cleanups (docs/driving_proof.md).
+
+usage: driving_test.py [race.bin] [--files DIR] [--break [N]] [--jobs N]
+
+The before is commit 69686d8's race program, SHA-1 c3647619..., built from git. race.bin (build/race/race.bin
+by default; its .elf beside it) is held to it in four ways:
+1. Proof: from every place the rest of the game enters the race program, both do the same reads, writes and
+   branches, for any input, wherever each keeps its code (tools/proof/prove.py).
+2. Patches: all 59 changes to CCE's race program are in what was proven.
+3. Data: the files the driving reads (car tuning, the ground of each course, the main program) in DIR
+   (build/cce_files by default) are the before's.
+4. Driving: both drive the car on a race's memory, every car, controller and gearbox, and every write to
+   memory is the same (tools/proof/drive.py). It shares no code with the proof.
+
+--break checks the test itself: two caves really cleaned up have to pass, the same with a mistake in it has to
+fail, and so has the program with a bit flipped, N times (400 by default), in the changes' code.
+
+Exits with 1 if anything differs or couldn't be checked.
+"""
+import argparse
+import bisect
+import hashlib
+import multiprocessing
+import os
+import random
+import sys
+import time
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(ROOT, 'tools'))
+from proof import breaks, cleanup, drive, race  # noqa: E402
+
+# What the driving reads besides the race program, at the before
+DATA = {
+    'CMVDATA.BIN': 'df1f139ad888a108623880cc548f226166813f26',      # the cars' tuning
+    'CS0_COL.BIN': '01a88ff7ac64f8a76319192a3515a70be7f06f50',      # each course's ground and walls
+    'CS1_COL.BIN': '5610d10a2e3987b4083cef063ea2964823384a47',
+    'CS12_COL.BIN': 'aa57add244baf98d10aa2c4ca994edcd3a9370e3',
+    'CS2_COL.BIN': 'c1b7636747bf044b78b2e6db135da8625bafdba2',
+    'CS3_COL.BIN': '6d54fe54856372ac643b5a7ae931356a6adabf86',
+    'CS4_COL.BIN': '5b9809d7861599db3b6547fa9aed6f3063895039',
+    '0': None,                                                      # the main program: MAIN
+}
+# with the words that hold a race address (race_syms.py) zeroed
+MAIN, MAIN_AT = 'd4e3ef305c17524314e578033b8f8e56593de77b', 0x06005200
+TICKS = 100
+# In the patches, read by nothing: two fillers between constants, and a pointer left over
+UNUSED = ((0x06035720, 0x06035722), (0x0604DCAC, 0x0604DCB0), (0x0603E4F0, 0x0603E4F4))
+
+
+class Name:
+    """An address of a build as label+offset."""
+
+    def __init__(self, labels):
+        at = sorted((v, k) for k, v in labels.items() if race.BASE <= v < race.END and not k.startswith('.L'))
+        self.at, self.names = [v for v, _ in at], [k for _, k in at]
+
+    def __call__(self, a):
+        i = bisect.bisect_right(self.at, a) - 1
+        return f'{self.names[i]}+{a - self.at[i]:X}' if i >= 0 else f'{a:08X}'
+
+
+def say(ok, text):
+    print(('ok    ' if ok else 'FAIL  ') + text, flush=True)
+    return ok
+
+
+def check_proof(new, labels):
+    t = time.time()
+    old, _ = race.before()
+    itself = race.prove(old, race.before_labels())
+    p = race.prove(new, labels)
+    missing = itself.a_seen - p.a_seen
+    ok = say(not (itself.failures or p.failures or missing),
+             f'proof: {len(p.a_seen):,} instructions and {len(p.map):,} bytes of data do the same; '
+             f'{sum(a != b for a, b in p.pairs):,} of {len(p.pairs):,} places have moved ({time.time() - t:.0f} s)')
+    name = Name(labels)
+    for where, why in p.failures[:20]:
+        a, _, b = where.partition('/')
+        print(f'      before {a}' + (f', now {b} ({name(int(b, 16))})' if b else '') + f': {why}')
+    if len(p.failures) > 20:
+        print(f'      and {len(p.failures) - 20} more')
+    if missing and not p.failures:
+        print(f'      {len(missing)} instructions were never compared, the first at {min(missing):08X}')
+    return p, ok
+
+
+def check_patches(p):
+    """Each byte the patches changed is in the proof, or is one nothing reaches."""
+    seen = set(p.map)
+    seen.update(a + i for a in p.a_seen for i in (0, 1))
+    seen.update(a + i for a, n in p.a_lits.items() for i in range(n))
+    seen.update(x for lo, hi in p.a_tables.items() for x in range(lo, hi))
+    lines = race.patch_lines()
+    old, _ = race.before()
+    names = {n for *_, n in lines}
+    lost = [(s, n) for s, e, new, n in lines if old[s - race.BASE:e - race.BASE] != new]
+    every = {a for s, e, _, _ in lines for a in range(s, e)}
+    out = sorted(every - seen)
+    unknown = [a for a in out if not known_unused(old, a)]
+    ok = say(not lost and not unknown and len(names) == 59,
+             f'patches: all {len(names)} are in the before, and {len(every) - len(out):,} of their {len(every):,} '
+             f'bytes in the proof; nothing reaches the other {len(out)}')
+    for a in unknown[:10]:
+        print(f'      {a:08X} is not in the proof')
+    return ok
+
+
+def known_unused(old, a):
+    """Filler nothing runs or reads: a nop, or one of the few other words in UNUSED."""
+    return old[(a & ~1) - race.BASE:][:2] == b'\0\x09' or any(lo <= a < hi for lo, hi in UNUSED)
+
+
+def check_data(files):
+    d = os.path.join(files, 'DAYTONA')
+    bad = []
+    for name, want in DATA.items():
+        path = os.path.join(d, name)
+        if not os.path.exists(path):
+            bad.append(f'{path} is missing: make disc, or --files')
+            continue
+        data = bytearray(open(path, 'rb').read())
+        if want is None:
+            want = MAIN
+            for at in race.race_syms.KERNEL_WORDS:
+                data[at - MAIN_AT:at - MAIN_AT + 4] = bytes(4)
+        if hashlib.sha1(data).hexdigest() != want:
+            bad.append(f'{path} is not the before\'s')
+    say(not bad, f'data: the {len(DATA)} files the driving reads are the before\'s')
+    for b in bad:
+        print('      ' + b)
+    return not bad
+
+
+def drives(old, new, p, jobs):
+    pairs = {a: a for a in range(race.BASE, race.PINNED)}
+    pairs.update(p.map)
+    pairs.update((a, min(b)) for a, b in p.pointers.items())
+    pairs.update(p.pairs)
+    rams = drive.rams()
+    if not rams:
+        return say(False, f'driving: no memory to start from in {drive.RAM}: driving_test.py --states DIR')
+    t = time.time()
+    setups = [(car, pad, gears) for car in range(11) for pad in range(3) for gears in range(2)]
+    todo = [(old, new, pairs, rams[(i + i // len(rams)) % len(rams)], *s, i, TICKS) for i, s in enumerate(setups)]
+    ran, writes, ticks, bad = set(), 0, 0, []
+    with multiprocessing.Pool(jobs) as pool:
+        for name, n, why, w, places in pool.imap_unordered(drive.scenario, todo):
+            ran.update(places)
+            ticks, writes = ticks + n, writes + w
+            if why:
+                bad.append(f'{name}: {why}')
+    ok = say(not bad, f'driving: {len(todo) - len(bad)} of {len(todo)} drives the same, {ticks:,} ticks, '
+                      f'{writes:,} writes ({time.time() - t:.0f} s)')
+    for b in bad[:10]:
+        print('      ' + b)
+    return ok
+
+
+def try_cleanup(slip):
+    new, labels = cleanup.cleaned(slip)
+    p = race.prove(new, labels, stop=1 if slip else 200)
+    return slip, [f'{a}: {b}' for a, b in p.failures[:1]]
+
+
+def check_breaks(count, jobs):
+    t = time.time()
+    ok = True
+    with multiprocessing.Pool(jobs) as pool:
+        for slip, why in pool.imap(try_cleanup, [None, *cleanup.SLIPS]):
+            if slip is None:
+                ok &= say(not why, 'break: two caves cleaned up for real pass')
+            else:
+                ok &= say(bool(why), f'break: the same with {slip} is caught' if why else
+                          f'break: the same with {slip} went UNNOTICED')
+    lines = race.patch_lines()
+    old, _ = race.before()
+    p = race.prove(old, race.before_labels())
+    words = sorted({a & ~1 for s, e, _, _ in lines for a in range(s, e)} & p.a_seen)
+    rng = random.Random(count)
+    todo = [(rng.choice(words), rng.randrange(16)) for _ in range(count)]
+    same = []
+    with multiprocessing.Pool(jobs, breaks.start) as pool:
+        for part in pool.imap_unordered(breaks.flips, [todo[i:i + 10] for i in range(0, count, 10)]):
+            same += [(a, b) for a, b, why in part if why is None]
+    # A bit that makes no difference (in a filler instruction, say) can't be caught by anyone: the drives, which
+    # know nothing of the proof, have to find it harmless too.
+    unlike = []
+    if same:
+        with multiprocessing.Pool(jobs) as pool:
+            unlike = [f'{a:08X} bit {b}: {why}' for a, b, why in pool.imap_unordered(harmless, same) if why]
+    ok &= say(not unlike, f'break: of {count} flipped bits in the changes\' code {count - len(same)} are caught; the '
+                          f'other {len(same)} change nothing, and drive the same ({time.time() - t:.0f} s)')
+    for u in unlike:
+        print('      the proof missed ' + u)
+    return ok
+
+
+def harmless(flip):
+    """What the drives say about a flipped bit: (address, bit, what differs or None)."""
+    old, _ = race.before()
+    a, bit = flip
+    new = bytearray(old)
+    new[a - race.BASE + (bit < 8)] ^= 1 << bit % 8
+    where = {x: x for x in range(race.BASE, race.END)}
+    rams = drive.rams()
+    for i, (car, pad, gears) in enumerate(((0, 0, 0), (4, 2, 1), (8, 1, 0))):
+        why = drive.scenario((old, bytes(new), where, rams[(a // 2 + i) % len(rams)], car, pad, gears, i, 40))[2]
+        if why:
+            return a, bit, why
+    return a, bit, None
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument('race', nargs='?', default=os.path.join(ROOT, 'build', 'race', 'race.bin'))
+    ap.add_argument('--files', default=os.path.join(ROOT, 'build', 'cce_files'))
+    ap.add_argument('--break', dest='breaks', nargs='?', type=int, const=400)
+    ap.add_argument('--states', help='make the drives\' starting memory from the bot\'s save states in DIR '
+                                     '(build/bot), and stop')
+    ap.add_argument('--jobs', type=int, default=max(1, (os.cpu_count() or 2) * 3 // 4))
+    a = ap.parse_args()
+    bot = os.path.join(ROOT, 'build', 'bot')
+    if not drive.rams() and not a.states and os.path.isdir(os.path.join(bot, drive.COURSES['desert'])):
+        drive.keep(bot)
+    if a.states:
+        drive.keep(a.states)
+        print(f'{len(drive.rams())} in {drive.RAM}')
+        return
+    new = open(a.race, 'rb').read()
+    labels = race.race_syms.elf_labels(os.path.splitext(a.race)[0] + '.elf')
+    print(f'{a.race}: {len(new):,} bytes, SHA-1 {hashlib.sha1(new).hexdigest()}')
+    old, _ = race.before()
+    p, ok = check_proof(new, labels)
+    ok &= check_data(a.files)
+    if p.failures:
+        ok = say(False, 'patches and driving: not checked, the proof says where to look')
+    else:
+        ok &= check_patches(p)
+        ok &= drives(old, new, p, a.jobs)
+    if a.breaks is not None:
+        ok &= check_breaks(a.breaks, a.jobs)
+    print('PASS: the driving is the before\'s' if ok else 'FAIL')
+    sys.exit(not ok)
+
+
+if __name__ == '__main__':
+    main()

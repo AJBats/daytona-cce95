@@ -1,0 +1,93 @@
+# Proving the driving unchanged
+
+`make driving-test` checks that the race program in `src/race` drives exactly as it did before its code was
+moved and its code caves cleaned up. It takes about 30 seconds and ends in PASS or FAIL. Run it after every
+change to `src/race` that isn't meant to change how the game plays.
+
+    make disc                                             (once: it makes the data files that are checked)
+    make driving-test
+    python tools/driving_test.py build/moves/fit0.bin     (another build, with its .elf beside it)
+    python tools/driving_test.py --break                  (checks the test itself: about a minute more)
+
+The **before** is commit 69686d8's race program, the one with all 59 changes of Ultimate in it (SHA-1
+c3647619c06915914f847f4e2285cd0a2d9cbc16). The test builds it from git, so no edit to `src/race` can touch it.
+
+## What is proven
+
+The whole race program, not only the driving: from every place the rest of the game enters it, for **any**
+input, the two programs
+
+- read the same memory in the same order,
+- write the same values to the same places in the same order,
+- take the same branches and make the same calls.
+
+`tools/proof/prove.py` walks both programs side by side. It runs each stretch of code up to a branch or call
+on formulas instead of numbers, and demands the same formulas from both. Where they go on to has to match in
+turn, until nothing is left to check. Code may sit anywhere, and code that was reached by a jump into a cave
+and back is the same as code written in place. A pointer into the program has to lead to the same thing in
+both. What the walk doesn't understand is a failure.
+
+All 59 patches (316 lines, 8,178 bytes) are looked up in it by address: 8,094 bytes are in the proof. Nothing
+in the game runs or reads the other 84: fillers between instructions and constants, and one leftover pointer.
+
+The proof rests on these, which it doesn't prove:
+
+- **An address isn't used as a number.** Code that did arithmetic on where it is itself would see a move. In
+  the before, five instructions use a known address of the program that way. Four ask "is this my own
+  routine?" and one compares a pointer to the table it came from, and those are right wherever the
+  program is. An address that went through memory or another function first isn't tracked this far.
+- **The stack is reached through the stack pointer** where a cleanup removes a call or a saved register.
+- **Switch tables have the length `tools/cave_check.py` reads from the before.**
+- **Leftover stack bytes.** 14 places in 5 functions of CCE's read stack they never wrote, and find what an
+  earlier call left there: old return addresses, which differ when code has moved. An interrupt can change
+  them too, in the old build as well. One of the five runs while the car drives, the replay recorder
+  (06044344). The main program does the same in the unused bytes of a sound command. The drives clear such bytes first.
+- **The prover itself and the reading of the SH-2's instructions are right.** The drives below check that.
+
+## What is tested, not proven
+
+`tools/proof/drive.py` drives the car with both programs and compares every write to memory. It runs the
+game's own machine code on memory from real races (four courses, two moments each), through an SH-2 of its
+own (`sh2run.py`) that shares nothing with the proof. There are 66 drives: 11 cars, 3 controllers (pad, wheel,
+3D pad with stick and triggers), automatic and manual, with random steering, gas, brakes, shifts, spins and flips.
+Nearly every instruction of the handling patches runs in them.
+
+They don't cover Three Seven Speedway, two players, contact with other cars beyond what the saved moments hold,
+or the start and the goal. The proof does.
+
+The files the driving reads besides the race program are compared by SHA-1: the cars' tuning
+(CMVDATA.BIN), the ground of each course (CS*_COL.BIN) and the main program (its one word that holds a race
+address left out). If one is changed on purpose, its line in `tools/driving_test.py` changes with it.
+
+## What it can't say
+
+- **Time.** The same work can take longer or shorter once code moves, because of the cache and memory. The
+  driving counts frames, so a slower frame drives the same, unless it is so slow that a frame is dropped.
+  That also goes for how the two CPUs' work interleaves. `tools/race_compare.py` and a Saturn show that.
+- **Whether the before is right.** It proves "the same as before", not "the same as the arcade port".
+
+## When it fails
+
+A line names the place in the before, the place now (as label+offset) and what differs. The first line is
+usually the cause; the rest follow from it. If it says "calls r12 with r5 not the same", the call goes through a
+register, so the proof can't see which function gets the register that differs. It fails to be safe. Make
+the register the same, or load the function's address next to the call.
+
+A label from `tools/race_syms.py` that is gone fails too.
+
+## Checking the test
+
+`--break` makes sure it can fail:
+
+- Two caves are cleaned up for real (`tools/proof/cleanup.py`: the slide's rotation limit and the steering choice
+  in the car's setup, written in place, which moves more than half the program). That has to pass.
+- The same with one of five mistakes in it (a rounding lost, a comparison turned round, a register in use, a
+  constant off by one, a delay slot forgotten) has to fail.
+- Random bits are flipped in the patches' code. Each has to be caught, or make no difference (a bit in a
+  filler, say), and then the drives have to agree that it doesn't.
+
+## The drives' memory
+
+`build/proof/ram` holds the eight moments the drives start from. They are the game's memory, so they aren't in git.
+The test makes them from the driving bot's save states in `build/bot` (`--states DIR` for another place), and
+fails if there are none.
