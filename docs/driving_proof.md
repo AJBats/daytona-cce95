@@ -93,6 +93,17 @@ A label from `tools/race_syms.py` that is gone fails too.
   filler, say), and then the drives have to agree that it doesn't.
 - Ten flipped bits in code and data the drives never reach have to be caught by the proof alone.
 
+On 2026-12-22 every one of the 65,424 bits of the patches' code was flipped, one at a time. 64,194 were caught. The
+other 1,230 change nothing the program does, and no drive changed with them:
+
+- 624 are in the 78 bytes nothing reaches, and 317 in `nop`s, where they make an instruction without effect there.
+- 45 make an address the uncached one of the same memory. The values are the same, only the time isn't.
+- 116 are another way to write the same instruction, or a branch that lands on the `nop` before its target.
+- 128 were read by hand: a register set that nothing uses, or an address in a register that is replaced first.
+
+Flips that get through have to be read, not only driven with. The first 7,620 showed three gaps in the proof, since
+closed, in places the drives don't reach. The numbers above are the proof's as it is now.
+
 ## The drives' memory
 
 `build/proof/ram` holds the eight moments the drives start from. They are the game's memory, so they aren't in git.
