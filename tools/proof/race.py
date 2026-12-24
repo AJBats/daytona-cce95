@@ -26,7 +26,7 @@ PATCHES_COMMIT = BEFORE_COMMIT + '^'        # the last with the changes as patch
 SH = os.path.join(ROOT, 'tools', 'sh-gcc', 'bin', 'sh2eb-elf-')
 OUT = os.path.join(ROOT, 'build', 'proof', 'before')
 
-BASE, PINNED, END = 0x06028000, 0x06029810, 0x06051608
+BASE, END = 0x06028000, 0x06051608
 # Of the before (it never changes), as tools/check_moves.py found them:
 LOOKALIKES = {0x0602CE4C, 0x0604CA18, 0x0604FEA8, 0x06050004, 0x060500AC}
 TABLES = [(0x06035314, 0x0603533C), (0x0604D1CC, 0x0604D380), (0x0604D3C0, 0x0604D438), (0x0604F684, END),
@@ -45,11 +45,8 @@ LEFTOVER = ((0x0602F7F8, 0x0602F814), (0x06033C26, 0x06033C30), (0x06033C94, 0x0
             (0x060373F4, 0x0603740E), (0x06041004, 0x0604101A), (0x0603C98C, 0x0603C98E),
             (0x0603CC60, 0x0603CC64), (0x0603CD30, 0x0603CD34), (0x0603E454, 0x0603E4A4), (0x0604556C, 0x06045594),
             (0x06046678, 0x060466FE))
-# In 06028000-0602980F, what the rest of the game enters or names; past it, race_syms.NAMES has them
-OUTSIDE_PINNED = (0x06028000, 0x060280D4, 0x06028110, 0x060282C8, 0x060282E4, 0x0602865C, 0x06028B80, 0x06029280)
-# Words other code writes over (tools/title_convert.py's SWITCH, for CCE's own attract)
-OUTSIDE_WRITES = (0x060285AC, 0x060294E8)
-OUTSIDE = {*OUTSIDE_PINNED, *race_syms.NAMES}
+# What the rest of the game enters or names: the start, and race_syms.NAMES
+OUTSIDE = {BASE, *race_syms.NAMES}
 # Functions the program stores the address of, for its objects to call: the horse's two
 STORED = (0x06040FD4, 0x06040FE4)
 # Tables the listing has as instructions, where a pointer leads
@@ -167,8 +164,7 @@ def prove(new, labels, track=False, stop=200):
     itself = new == old and labels == before_labels()
     p = Proof(Image(old, BASE, tables(old)), Image(new, BASE, tables(new)), b.is_code, LOOKALIKES, b.data_end,
               track=track, max_failures=stop, usual=None if itself else usual())
-    for v in OUTSIDE_PINNED + OUTSIDE_WRITES:
-        p.pointer(v, v, 'outside')
+    p.pointer(BASE, BASE, 'outside')
     for v, (_, label) in race_syms.NAMES.items():
         if label in labels:
             p.pointer(v, labels[label], 'outside')

@@ -3,8 +3,8 @@
 The race program is built from src/race (tools/build_race.py), and its functions can
 move. What the rest of the disc's code and tools know by the addresses below, where the
 first build from source had them, is looked up by label in the .elf beside the build, and so are the race's variables, RACE_VAR_<label in src/race/ram.s>:
-build/race/race.bin's, or make disc RACE=<race.bin>'s. 06028000-0602980F never moves: the
-main program enters the race there.
+build/race/race.bin's, or make disc RACE=<race.bin>'s. Only its first
+function never moves: the main program enters the race at 06028000.
 
 usage: race_syms.py <files dir>
   Puts the race's addresses into the main program (DAYTONA/0) there.
@@ -17,10 +17,13 @@ import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 RACE = os.environ.get('RACE') or os.path.join(ROOT, 'build', 'race', 'race.bin')
-RACE_AT, PINNED_END = 0x06028000, 0x06029810
+RACE_AT = 0x06028000
 KERNEL_AT = 0x06005200
 # address in the first build from source: (its name in src/, its label in src/race)
 NAMES = {
+    0x060285AC: ('RACE_DEMO_TICK_AT', '.L_pool_060285AC'),
+    0x06029280: ('RACE_LOADED', 'race_start_loaded'),
+    0x060294E8: ('RACE_ATTRACT_SONG_AT', 'race_start_attract_song'),
     0x06030B7C: ('RACE_SONG_START', 'play_course_song'),
     0x06031DFA: ('RACE_CCE_DEMO', 'cce_attract_tick'),
     0x06031EB4: ('RACE_TITLE_TICK', '.L_CAR_BLOCK_NUMBER_06031EB4'),
@@ -94,14 +97,14 @@ def kernel_words():
 
 def at(address):
     """Where what the first build from source had at address is now."""
-    if RACE_AT <= address < PINNED_END:
+    if address == RACE_AT:
         return address
     return labels()[NAMES[address][1]]
 
 
 def patched_at(address):
     """Where a patch that names address in the first build from source has to go now."""
-    if RACE_AT <= address < PINNED_END:
+    if address == RACE_AT:
         return address
     if address not in PATCHED:
         sys.exit(f'{address:08X} in the race program: tools/race_syms.py\'s PATCHED has no label for it')

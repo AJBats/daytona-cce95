@@ -40,8 +40,8 @@ def main():
     base = BASES.get(a.name, OVERLAY)
     lines = open(os.path.join(ROOT, 'src', a.name, a.name + '.s')).read().splitlines()
     files = [i for i, line in enumerate(lines) if '.include' in line]
-    if a.name == 'race':    # what the main program enters by address stays, and the names have no bytes
-        files = files[next(n for n, i in enumerate(files) if 'race/pause_step.s' in lines[i]):]
+    if a.name == 'race':    # race_frame is the first; names.s has no bytes
+        files = files[1:]
     rnd = random.Random(a.seed)
     pads = {i: 4 * rnd.randint(1, a.most // 4) for i in files[1:]}
     if a.name in ROOM:      # no room for bytes in between: its files the other way round

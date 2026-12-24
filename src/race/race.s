@@ -4,14 +4,14 @@
 
     .include "src/race/names.s"
 
-/* The main program enters the race in these by address: they stay where they are, at the start. */
+/* The main program enters the race at its first instruction: race_frame stays first. */
     .include "src/race/race/race_frame.s"
+
+/* From here on a file can be anywhere. */
     .include "src/race/race/race_load.s"
     .include "src/race/race/race_start.s"
     .include "src/race/draw/debug_sector_count.s"
     .include "src/race/race/pause_step.s"
-
-/* From here on a function can be anywhere. */
     .include "src/race/course/sector_map_load.s"
     .include "src/race/draw/draw_setup.s"
     .include "src/race/race/clear_race_memory.s"

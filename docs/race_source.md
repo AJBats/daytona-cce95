@@ -9,7 +9,7 @@ built the same way (docs/menu_source.md, docs/main_source.md). The other program
   a block of data.
 - A file is named and filed by subject: `src/race/car/slide_step.s`. The few nobody has worked out are
   in `src/race/asm`, named for the address they had in CCE (FUN_ code, DAT_ data).
-- `src/race/names.s` has the names of variables and of the fields of a car, a camera and a key config.
+- `src/race/ram.s` has the variables, and `src/race/names.s` the names of the fields of a car, a camera and a key config.
 - Everything is plain SH-2 assembly for the GNU assembler. race.s includes the other files, so they
   assemble as one and share their labels. Addresses inside the program are labels, so code can grow,
   shrink and move.
@@ -52,7 +52,7 @@ first line of a named file has the address CCE had it at, and the lines after it
 
 ## Limits
 
-- **06028000-0602980F stays put.** The main program enters it by address.
+- **race_frame stays the first file.** The main program enters the race at 06028000. Everything else can move.
 - **It can grow by about 3,900 bytes.** Its variables (src/race/ram.s) stand right behind it, at labels, and move up when the code
   needs the room, up to 06057800, where the drawing library's contexts are. The build stops past that. The first
   430 bytes move nothing: the tables at the end of the program, from DAT_0604E138.s on, stay where CCE had them

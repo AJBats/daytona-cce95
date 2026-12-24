@@ -147,8 +147,7 @@ def check_main(path):
 
 
 def drives(old, new, p, jobs):
-    pairs = {a: a for a in range(race.BASE, race.PINNED)}
-    pairs.update(p.map)
+    pairs = dict(p.map)
     pairs.update((a, min(b)) for a, b in p.pointers.items())
     pairs.update(p.pairs)
     rams = drive.rams()

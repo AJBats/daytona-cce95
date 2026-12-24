@@ -95,7 +95,7 @@ def block_file(blocks):
     out = struct.pack('>I', len(blocks)) + b''.join(struct.pack('>II', len(b), a) for b, a in blocks)
     out += b''.join(b for b, _ in blocks)
     for b, a in blocks:
-        assert b and len(b) % 4 == 0
+        assert b and len(b) % 4 == 0 and a % 4 == 0, f'{a:08X}: the blocks are copied four bytes at a time'
         assert not LOAD <= a < LOAD + len(out), f'DEMOTTL.BIN, read at {LOAD:08X}, runs into its block at {a:08X}'
     return out
 
@@ -104,7 +104,7 @@ def race_bytes(race, at, n):
     return race[at - RACE_AT:at - RACE_AT + n]
 
 
-def cce_half(original, vanilla, title):
+def cce_half(original, vanilla, ours, title):
     """CCE's attract: CCE's own blocks but its title's (CCE_TITLE_BLOCKS), DUSA's
     title (blocks title) in their place, which shows after either attract,
     and blocks that put CCE's song, demo tick and the tick its title comes
@@ -120,6 +120,8 @@ def cce_half(original, vanilla, title):
         data = race_bytes(vanilla, addr, n)
         if addr == 0x060285AC:
             data = struct.pack('>I', race_syms.at(struct.unpack('>I', data)[0]))
+        if addr == 0x060294E8:      # the first of its two instructions reads a constant, where ours has it
+            data = race_bytes(ours, race_syms.at(addr), 2) + data[2:]
         blocks.append((data, race_syms.at(addr)))
     out = block_file(blocks)
     assert len(out) <= CCE_SECTORS * 2048, f"CCE's half is {len(out)} bytes, more than {CCE_SECTORS} sectors"
@@ -160,7 +162,7 @@ def main():
     vanilla = open(os.path.join(cce, 'DAYTONA', 'RACE.BIN'), 'rb').read()
     ours = open(os.path.join(dst, 'DAYTONA', 'RACE.BIN'), 'rb').read()
     title = title_blocks(scroll, aprog)
-    data = cce_half(original, vanilla, title) + build(title, code, cars, ours)
+    data = cce_half(original, vanilla, ours, title) + build(title, code, cars, ours)
     os.makedirs(os.path.join(dst, 'DAYTONA'), exist_ok=True)
     open(os.path.join(dst, 'DAYTONA', 'DEMOTTL.BIN'), 'wb').write(data + bytes(max(0, size - len(data))))
     listing = os.path.join(dst, 'PATCHED.txt')

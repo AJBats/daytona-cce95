@@ -155,6 +155,7 @@ race_start:
 .L_0602927C:
     jsr @r9
     nop
+race_start_loaded:  /* load_attract_half in src/main comes back here */
     mov.l .L_COURSE_060293E4, r2
     mov.b @r2, r4
     mov.l .L_load_ground_060293E8, r3
@@ -487,6 +488,7 @@ race_start:
     mov.b @r10, r0
     tst r0, r0
     bt .L_06029502
+race_start_attract_song:  /* DEMOTTL.BIN's blocks write over these two instructions */
     mov.l .L_play_song_other_way_0602957C, r3
     /* == Ultimate: attract == */
     mov #32, r4  /* attract demo: track 18 -> 32 */

@@ -59,7 +59,7 @@ class Side:
         self.where = where
         for mem in (high, low):             # pointers into the program, wherever the race keeps them
             for i, v in enumerate(struct.unpack('>262144I', mem)):
-                if race.PINNED <= v & ~0x20000000 < race.END:
+                if race.BASE <= v & ~0x20000000 < race.END:
                     q = where(v & ~0x20000000)
                     if q is not None:
                         struct.pack_into('>I', mem, 4 * i, q | v & 0x20000000)
@@ -83,8 +83,8 @@ def same(w, v, where):
         return True
     if type(w) is str or type(v) is str or w[1] != v[1]:
         return False
-    a = where(w[0]) if race.PINNED <= w[0] < race.END else w[0]
-    x = where(w[2] & ~0x20000000) if race.PINNED <= w[2] & ~0x20000000 < race.END else None
+    a = where(w[0]) if race.BASE <= w[0] < race.END else w[0]
+    x = where(w[2] & ~0x20000000) if race.BASE <= w[2] & ~0x20000000 < race.END else None
     return a == v[0] and (w[2] == v[2] or x is not None and x | w[2] & 0x20000000 == v[2])
 
 
