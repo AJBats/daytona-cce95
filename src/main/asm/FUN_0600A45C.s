@@ -1,0 +1,61 @@
+/* FUN_0600A45C: CCE's 0600A45C-0600A4C3
+ * Nothing in the program leads here. */
+    .global FUN_0600A45C
+FUN_0600A45C:
+    mov.l r14, @-r15
+    sts.l pr, @-r15
+    mov.l .L_DAT_06013620_0600A524, r3
+    add #-0x4, r15
+    mov.w .L_wpool_0600A518, r2
+    mov.l @r3, r14
+    add r2, r14
+    mov.l @(8, r14), r0
+    tst r0, r0
+    bt .L_0600A476
+    mov.l @r14, r0
+    cmp/eq #0x1, r0
+    bt .L_0600A484
+.L_0600A476:
+    bsr FUN_0600B388
+    mov #-0x8, r4
+    mov #0x0, r0
+    add #0x4, r15
+    lds.l @r15+, pr
+    rts
+    mov.l @r15+, r14
+.L_0600A484:
+    cmp/pz r4
+    bf .L_0600A48E
+    mov.l @(12, r14), r3
+    cmp/gt r4, r3
+    bt .L_0600A49C
+.L_0600A48E:
+    bsr FUN_0600B388
+    mov #-0x9, r4
+    mov #0x0, r0
+    add #0x4, r15
+    lds.l @r15+, pr
+    rts
+    mov.l @r15+, r14
+.L_0600A49C:
+    mov.l .L_FUN_0600CB80_0600A528, r2
+    jsr @r2
+    mov.l @(8, r14), r5
+    mov.l r0, @r15
+    bsr FUN_0600B388
+    mov #0x0, r4
+    mov r0, r4
+    cmp/pz r4
+    bt .L_0600A4B8
+    mov #0x0, r0
+    add #0x4, r15
+    lds.l @r15+, pr
+    rts
+    mov.l @r15+, r14
+.L_0600A4B8:
+    mov.l @r15, r0
+    add #0xC, r0
+    add #0x4, r15
+    lds.l @r15+, pr
+    rts
+    mov.l @r15+, r14

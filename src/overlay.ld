@@ -1,10 +1,10 @@
-/* A program of the game that loads over the last one, at the address the main program loads them all. */
+/* One of the game's programs. tools/build_prog.py gives program_base, the address it runs at. */
 OUTPUT_FORMAT("elf32-sh")
 OUTPUT_ARCH(sh)
 
 SECTIONS
 {
-    . = 0x06028000;
+    . = program_base;
 
     .text : {
         *(.text*)

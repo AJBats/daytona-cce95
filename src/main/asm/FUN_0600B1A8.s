@@ -1,0 +1,37 @@
+/* FUN_0600B1A8: CCE's 0600B1A8-0600B1E7 */
+    .global FUN_0600B1A8
+FUN_0600B1A8:
+    mov.l .L_DAT_06013620_0600B1D0, r3
+    mov.l @r3, r4
+    mov.l .L_FUN_0600DE4A_0600B1D8, r2
+    add #0x4, r4
+    mov.l .L_FUN_0600DFB0_0600B1DC, r1
+    mov.l r2, @r4
+    mov.l r1, @(4, r4)
+    mov.l .L_FUN_0600E0A6_0600B1E0, r2
+    mov.l .L_FUN_0600E09A_0600B1E4, r1
+    mov.l r2, @(8, r4)
+    rts
+    mov.l r1, @(12, r4)
+.L_wpool_0600B1C0:
+    .2byte 0x0098
+    .2byte 0xFFFF
+    .balign 4
+.L_pool_0600B1C4:
+    .4byte 0x06000CCC
+.L_FUN_0600E9E8_0600B1C8:
+    .4byte FUN_0600E9E8
+.L_FUN_0600CBB6_0600B1CC:
+    .4byte FUN_0600CBB6
+.L_DAT_06013620_0600B1D0:
+    .4byte DAT_06013620
+.L_pool_0600B1D4:
+    .4byte 0x06000CCE
+.L_FUN_0600DE4A_0600B1D8:
+    .4byte FUN_0600DE4A
+.L_FUN_0600DFB0_0600B1DC:
+    .4byte FUN_0600DFB0
+.L_FUN_0600E0A6_0600B1E0:
+    .4byte FUN_0600E0A6
+.L_FUN_0600E09A_0600B1E4:
+    .4byte FUN_0600E09A

@@ -1,0 +1,272 @@
+/* FUN_0600765C: CCE's 0600765C-06007849 */
+    .global FUN_0600765C
+FUN_0600765C:
+    mov.l r14, @-r15
+    mov #0x10, r0
+    mov.l .L_DAT_0601336B_0600775C, r3
+    mov.l r13, @-r15
+    mov.l r12, @-r15
+    mov.l r11, @-r15
+    mov.l r10, @-r15
+    mov r4, r10
+    sts.l pr, @-r15
+    mov #0x1, r4
+    add #-0x14, r15
+    mov.b r10, @r3
+    mov.b r0, @(4, r15)
+    mov r4, r0
+    mov.b r0, @(6, r15)
+    mov r4, r0
+    mov.b r0, @(7, r15)
+    mov r4, r0
+    mov.b r0, @(8, r15)
+    mov r4, r0
+    mov.b r0, @(9, r15)
+    mov r4, r0
+    mov.b r0, @(10, r15)
+    mov r15, r4
+    add #0x4, r4
+    bsr FUN_0600784A
+    nop
+    bsr FUN_060078BC
+    nop
+    extu.b r10, r5
+    mov.l .L_DAT_06019A00_06007760, r0
+    mov #0x0, r4
+    mov.l .L_DAT_060199E0_06007768, r3
+    shll2 r5
+    mov.l .L_pool_06007764, r7
+    mov.l r5, @r15
+    mov.l @(r0, r5), r5
+    mov.l @r15, r6
+    bra .L_060076B4
+    add r3, r6
+.L_060076AC:
+    mov.b @r5+, r3
+    add #0x1, r4
+    mov.b r3, @r7
+    add #0x1, r7
+.L_060076B4:
+    mov.l @r6, r2
+    cmp/hs r2, r4
+    bf .L_060076AC
+    mov #0x8, r11
+    mov r11, r0
+    mov #0x0, r12
+    mov.b r0, @(4, r15)
+    mov r15, r4
+    mov r12, r0
+    add #0x4, r4
+    mov.b r0, @(6, r15)
+    bsr FUN_0600784A
+    nop
+    extu.b r10, r0
+    mov.l .L_pool_0600776C, r4
+    cmp/eq #0x0, r0
+    mov.l .L_pool_06007770, r13
+    mov.l .L_FUN_060058B4_06007774, r14
+    bt .L_060076FA
+    cmp/eq #0x1, r0
+    bt .L_06007700
+    cmp/eq #0x2, r0
+    bt .L_06007718
+    cmp/eq #0x3, r0
+    bt .L_0600771E
+    cmp/eq #0x4, r0
+    bt .L_06007724
+    cmp/eq #0x5, r0
+    bt .L_0600773C
+    cmp/eq #0x6, r0
+    bt .L_06007742
+    cmp/eq #0x7, r0
+    bt .L_060077A0
+    bra .L_060077A8
+    nop
+.L_060076FA:
+    mov.l .L_DAT_060119A0_06007778, r4
+    bra .L_060077A4
+    mov r13, r5
+.L_06007700:
+    mov.b @r4, r0
+    tst r0, r0
+    bt .L_0600770C
+    mov.l .L_DAT_060119AC_0600777C, r4
+    bra .L_06007710
+    mov r13, r5
+.L_0600770C:
+    mov.l .L_DAT_060119B8_06007780, r4
+    mov r13, r5
+.L_06007710:
+    jsr @r14
+    nop
+    bra .L_060077A8
+    nop
+.L_06007718:
+    mov.l .L_DAT_060119C4_06007784, r4
+    bra .L_060077A4
+    mov r13, r5
+.L_0600771E:
+    mov.l .L_DAT_060119D0_06007788, r4
+    bra .L_060077A4
+    mov r13, r5
+.L_06007724:
+    mov.b @r4, r0
+    tst r0, r0
+    bt .L_06007730
+    mov.l .L_DAT_060119DC_0600778C, r4
+    bra .L_06007734
+    mov r13, r5
+.L_06007730:
+    mov.l .L_DAT_060119EC_06007790, r4
+    mov r13, r5
+.L_06007734:
+    jsr @r14
+    nop
+    bra .L_060077A8
+    nop
+.L_0600773C:
+    mov.l .L_DAT_060119F8_06007794, r4
+    bra .L_060077A4
+    mov r13, r5
+.L_06007742:
+    mov.b @r4, r0
+    tst r0, r0
+    bt .L_0600774E
+    mov.l .L_DAT_06011A04_06007798, r4
+    bra .L_06007752
+    mov r13, r5
+.L_0600774E:
+    mov r13, r5
+    mov.l .L_DAT_06011A14_0600779C, r4
+.L_06007752:
+    jsr @r14
+    nop
+    bra .L_060077A8
+    nop
+    .2byte 0xFFFF
+    .balign 4
+.L_DAT_0601336B_0600775C:
+    .4byte DAT_0601336B
+.L_DAT_06019A00_06007760:
+    .4byte DAT_06019A00
+.L_pool_06007764:
+    .4byte 0x25A0A000
+.L_DAT_060199E0_06007768:
+    .4byte DAT_060199E0
+.L_pool_0600776C:
+    .4byte 0x25A00483
+.L_pool_06007770:
+    .4byte 0x25A0B000
+.L_FUN_060058B4_06007774:
+    .4byte FUN_060058B4
+.L_DAT_060119A0_06007778:
+    .4byte DAT_060119A0
+.L_DAT_060119AC_0600777C:
+    .4byte DAT_060119AC
+.L_DAT_060119B8_06007780:
+    .4byte DAT_060119B8
+.L_DAT_060119C4_06007784:
+    .4byte DAT_060119C4
+.L_DAT_060119D0_06007788:
+    .4byte DAT_060119D0
+.L_DAT_060119DC_0600778C:
+    .4byte DAT_060119DC
+.L_DAT_060119EC_06007790:
+    .4byte DAT_060119EC
+.L_DAT_060119F8_06007794:
+    .4byte DAT_060119F8
+.L_DAT_06011A04_06007798:
+    .4byte DAT_06011A04
+.L_DAT_06011A14_0600779C:
+    .4byte DAT_06011A14
+.L_060077A0:
+    mov.l .L_DAT_06011A20_060078A4, r4
+    mov r13, r5
+.L_060077A4:
+    jsr @r14
+    nop
+.L_060077A8:
+    mov.w .L_wpool_0600789A, r5
+    mov r12, r4
+    mov.l .L_DAT_060199E0_060078B0, r3
+    mov.l .L_pool_060078A8, r2
+    mov.l .L_pool_060078AC, r6
+    mov.b r5, @r2
+    mov.l @r15, r7
+    bra .L_060077C0
+    add r3, r7
+.L_060077BA:
+    add #0x1, r4
+    mov.b r5, @r6
+    add #0x8, r6
+.L_060077C0:
+    mov.l @r7, r3
+    add #-0x2, r3
+    shlr2 r3
+    shlr r3
+    cmp/hs r3, r4
+    bf .L_060077BA
+    mov.w .L_wpool_0600789C, r0
+    mov r15, r4
+    mov.b r0, @(4, r15)
+    add #0x4, r4
+    mov r12, r0
+    mov.b r0, @(6, r15)
+    bsr FUN_0600784A
+    nop
+    mov.w .L_wpool_0600789E, r0
+    mov r15, r4
+    mov.b r0, @(4, r15)
+    add #0x4, r4
+    mov r12, r0
+    mov.b r0, @(6, r15)
+    mov r12, r0
+    mov.b r0, @(7, r15)
+    bsr FUN_0600784A
+    nop
+    bsr FUN_060078BC
+    nop
+    mov #0x5, r0
+    mov #0x0, r14
+    mov.b r0, @(4, r15)
+    mov #0x7F, r0
+    mov.b r0, @(7, r15)
+    mov r12, r0
+    mov.b r0, @(8, r15)
+.L_06007802:
+    mov r14, r0
+    mov.b r0, @(6, r15)
+    mov r15, r4
+    add #0x4, r4
+    bsr FUN_0600784A
+    nop
+    add #0x1, r14
+    mov r14, r0
+    mov r15, r4
+    mov.b r0, @(6, r15)
+    add #0x4, r4
+    bsr FUN_0600784A
+    nop
+    add #0x1, r14
+    cmp/hs r11, r14
+    bf .L_06007802
+    bsr FUN_060078BC
+    nop
+    mov r15, r4
+    mov.w .L_wpool_060078A0, r0
+    add #0x4, r4
+    mov.b r0, @(4, r15)
+    mov #0xF, r0
+    mov.b r0, @(6, r15)
+    bsr FUN_0600784A
+    nop
+    bsr FUN_060078BC
+    nop
+    add #0x14, r15
+    lds.l @r15+, pr
+    mov.l @r15+, r10
+    mov.l @r15+, r11
+    mov.l @r15+, r12
+    mov.l @r15+, r13
+    rts
+    mov.l @r15+, r14

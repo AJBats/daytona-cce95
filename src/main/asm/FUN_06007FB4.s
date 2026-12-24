@@ -1,0 +1,6 @@
+/* FUN_06007FB4: CCE's 06007FB4-06007FB9 */
+    .global FUN_06007FB4
+FUN_06007FB4:
+    mov.l .L_DAT_06013370_06007FDC, r3
+    rts
+    mov.w r4, @r3

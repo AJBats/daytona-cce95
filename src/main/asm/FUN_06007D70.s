@@ -1,0 +1,23 @@
+/* FUN_06007D70: CCE's 06007D70-06007D93 */
+    .global FUN_06007D70
+FUN_06007D70:
+    mov.l .L_pool_06007D8C, r3
+    mov.b @r3, r4
+    mov.l .L_pool_06007D90, r2
+    extu.b r4, r4
+    mov.b @r2, r5
+    extu.b r5, r5
+    or r5, r4
+    tst r4, r4
+    bt .L_06007D86
+    rts
+    mov #0x1, r0
+.L_06007D86:
+    mov #0x0, r0
+    rts
+    nop
+    .balign 4
+.L_pool_06007D8C:
+    .4byte 0x25A0078C
+.L_pool_06007D90:
+    .4byte 0x25A0078E

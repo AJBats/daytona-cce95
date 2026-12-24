@@ -767,7 +767,9 @@ def main():
     ap.add_argument('--not-code', nargs='*', default=[], type=lambda x: int(x, 16))
     ap.add_argument('--not-address', nargs='*', default=[], type=lambda x: int(x, 16))
     ap.add_argument('--names')
+    ap.add_argument('--base', type=lambda x: int(x, 16), default=BASE, help='where the program runs (06028000)')
     a = ap.parse_args()
+    globals()['BASE'] = byte_march.BASE = a.base
     names = {}
     for line in open(a.names) if a.names else ():
         what, _, about = line.partition('|')

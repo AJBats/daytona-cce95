@@ -1,0 +1,6 @@
+/* FUN_0600E0A6: CCE's 0600E0A6-0600E0AB */
+    .global FUN_0600E0A6
+FUN_0600E0A6:
+    mov.l .L_FUN_0600E6E4_0600E154, r3
+    jmp @r3
+    mov #0x0, r6

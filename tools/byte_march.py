@@ -205,6 +205,7 @@ class March:
                 w = self.u16(at)
                 if w >> 8 == 0xC7:
                     self.pointed.add((at & ~3) + 4 + 4 * (w & 0xFF))
+        self.outside = defaultdict(set)  # address outside the program -> the functions that call it
         self.odd = set()                # bytes explained by what they look like, not by what leads to them
         self.tables = {}                # jump table -> (entries, function, base)
 
@@ -258,20 +259,27 @@ class March:
                     st.mem[st.sp] = ('saved', what) if st.own.get(what) == 'caller' else None
             return
         writes = op.writes
-        loaded = passed = None
+        loaded = passed = byte = None
         if hi == 0 and lo in (0xD, 0xE):            # mov.w, mov.l @(r0,rm),rn
             loaded = next((st.const[r] for r in (0, m) if self.inside(st.const.get(r, 0) & 0x1FFFFFFF)), None)
         elif hi == 6 and lo in (1, 2):              # mov.w, mov.l @rm,rn
             loaded = st.inside.get(m)
+            if loaded is None and lo == 2 and m in st.const:
+                loaded = st.const[m]
+        elif hi == 6 and lo == 0:                   # mov.b @rm,rn
+            loaded = st.inside.get(m)
         elif hi == 3 and lo == 0xC and n != 15:     # add rm,rn
             passed = st.const.get(n, st.const.get(m))
+            byte = next((st.loaded[x] for x in (n, m) if x in st.loaded and st.loaded[x][1] == 1), None)
         for r in writes:
             st.loaded.pop(r, None)
             st.inside.pop(r, None)
         if loaded is not None:
-            st.loaded[n] = loaded, 2 if lo in (0xD, 1) else 4
+            st.loaded[n] = loaded, 1 if (hi, lo) == (6, 0) else 2 if lo in (0xD, 1) else 4
         if passed is not None and self.inside(passed & 0x1FFFFFFF):
             st.inside[n] = passed
+            if byte:                                # an address, and a byte from a table on top of it
+                st.loaded[n] = byte[0], 1, passed
         if op.lit is not None:
             if op.size == 0:
                 st.const[0] = op.lit
@@ -308,6 +316,8 @@ class March:
     def table_targets(self, f, base, table):
         """Where a jump through a table leads: words that count from base, or longs that are addresses."""
         t, size = table[0] & 0x1FFFFFFF, table[1]
+        if size == 1 or not self.inside(t):
+            return []
         lo, hi = self.starts[f][:2]
         out, first, start = [], self.end, t
         while t < first and t + size <= self.end:
@@ -329,6 +339,23 @@ class March:
         self.tables[start] = out, f, base
         self.mark(start, size * len(out), 'jump table', f)
         return out
+
+    def byte_targets(self, f, base, at):
+        """Where a jump to base and a byte of the table around at leads. The table has no start of its own in the
+        code, which counts from somewhere in it: it goes as far each way as its bytes lead into the function base is in."""
+        lo, hi = self.blocks[bisect.bisect_right(self.order, base) - 1][:2]
+        good = lambda x: (self.inside(x) and self.use.get(x, ('jump table',))[0] == 'jump table' and lo <= base + s8(self.data[x - BASE]) < hi
+                          and not s8(self.data[x - BASE]) & 1 and valid(self.u16(base + s8(self.data[x - BASE]))))
+        a = z = at
+        while good(z) and (z == at or z not in self.starts):
+            z += 1
+        while good(a - 1) and a not in self.starts:
+            a -= 1
+        if a < z:
+            out = sorted({base + s8(self.data[x - BASE]) for x in range(a, z)})
+            self.tables[at] = out, f, base
+            self.mark(a, z - a, 'jump table', f)
+        return self.tables[at][0] if at in self.tables else []
 
     def kind(self, at):
         i = bisect.bisect_right(self.order, at) - 1
@@ -418,7 +445,11 @@ class March:
                             self.calls[to].add(f)
                             if to not in self.starts:
                                 self.note('crossings', f, f'{at:08X} calls {to:08X}, inside {self.owner(to)}')
-                    elif table:
+                        else:
+                            self.outside[to].add(f)
+                    elif table and table[1] == 4 and not self.inside(table[0] & 0x1FFFFFFF):
+                        self.note('by a variable', f, f'{at:08X} calls what the long at {table[0]:08X} says')
+                    elif table and table[1] > 1:
                         for to in self.table_targets(f, at + 4 if k == 'call far' else 0, table):
                             self.calls[to].add(f)
                             if to not in self.starts:
@@ -430,6 +461,11 @@ class March:
                     if before is not None:
                         to = before & 0x1FFFFFFF
                         self.go(f, at, st, [to], todo)
+                    elif table and table[1] == 1 and len(table) == 3 and self.byte_targets(f, table[2], table[0]):
+                        self.go(f, at, st, self.tables[table[0]][0], todo)
+                    elif table and table[1] == 4 and not self.inside(table[0] & 0x1FFFFFFF):
+                        self.note('by a variable', f, f'{at:08X} goes where the long at {table[0]:08X} says')
+                        self.leave(f, at, st, 'goes there')
                     elif table and table[1] == 4 and self.table_targets(f, 0, table):
                         self.go(f, at, st, self.tables[table[0] & 0x1FFFFFFF][0], todo)
                     else:
@@ -463,7 +499,7 @@ class March:
                 return f'table its code {how}', min([e, *stops]) - s
         if e - s <= 4 and set(body) in ({0}, {255}, {0, 9}, {0, 255}):
             return 'filler', e - s
-        if e in self.pointed:
+        if e in self.pointed or any(s < x < e for x in self.named):
             return 'front of a table its code points into', e - s
         if e - s <= 4 and (before in ('constant', 'filler') or s - 1 in self.odd):
             return 'constant nothing loads', e - s
@@ -514,6 +550,8 @@ class March:
                     if self.kind(to) == 'code':
                         todo.append((to, st.copy()))
                     continue
+            else:
+                self.outside[to].add(f)
             self.leave(f, at, st, f'goes to {to:08X}')
 
     def leave(self, f, at, st, how):
@@ -548,7 +586,9 @@ def main():
     ap.add_argument('src')
     ap.add_argument('--blocks', help='read the boundaries from this file (start end code|data name) instead')
     ap.add_argument('--list', action='store_true', help='print every finding, not the first 20 of each kind')
+    ap.add_argument('--base', type=lambda x: int(x, 16), default=BASE, help='where the program runs (06028000)')
     a = ap.parse_args()
+    globals()['BASE'] = a.base
     data = open(a.program, 'rb').read()
     if a.blocks:
         blocks = [(int(s, 16), int(e, 16), k, n) for s, e, k, n in (l.split() for l in open(a.blocks))]
@@ -636,7 +676,7 @@ def main():
         for x in show(l):
             print(x)
     names = {b[0]: b[3] for b in blocks}
-    for what in ('crossings', 'runs on', 'indirect', 'bytes', 'stack', 'borrowed'):
+    for what in ('crossings', 'runs on', 'indirect', 'by a variable', 'bytes', 'stack', 'borrowed'):
         l = m.notes[what]
         print(f'{what}: {len(l)} in {len({f for f, _ in l})} functions')
         for x in show([f'  {names[f]} ({f:08X}): {t}' for f, t in l]):

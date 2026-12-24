@@ -1,0 +1,7 @@
+/* FUN_0600813E: CCE's 0600813E-06008145 */
+    .global FUN_0600813E
+FUN_0600813E:
+    mov.l .L_FUN_0600812C_060081F8, r4
+    mov.l .L_FUN_06007500_060081DC, r3
+    jmp @r3
+    nop

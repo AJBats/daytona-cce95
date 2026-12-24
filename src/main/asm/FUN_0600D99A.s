@@ -1,0 +1,5 @@
+/* FUN_0600D99A: CCE's 0600D99A-0600D99D */
+    .global FUN_0600D99A
+FUN_0600D99A:
+    rts
+    mov #0x1, r0

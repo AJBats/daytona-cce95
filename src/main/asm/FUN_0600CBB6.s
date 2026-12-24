@@ -1,0 +1,5 @@
+/* FUN_0600CBB6: CCE's 0600CBB6-0600CBB9 */
+    .global FUN_0600CBB6
+FUN_0600CBB6:
+    bra FUN_0600CBBA
+    mov #-0x1, r4

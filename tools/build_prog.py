@@ -3,7 +3,7 @@
 
 usage: build_prog.py <name> [--tools PREFIX] [--expect SHA1]
 
-  menu is DAYTONA/SLCT.BIN. The race program has a tool of its own, tools/build_race.py.
+  menu is DAYTONA/SLCT.BIN, main is DAYTONA/0. The race program has a tool of its own, tools/build_race.py.
 
 Assembles src/<name>/<name>.s, which includes the rest, and links it with src/overlay.ld, with the
 SH-2 binutils (PREFIX: their path and prefix; tools/sh-gcc's by default). It needs no file from
@@ -19,7 +19,8 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from build_race import ROOT, TOOLS  # noqa: E402
 from race_syms import elf_labels  # noqa: E402
 
-BASE = 0x06028000
+BASES = {'main': 0x06005200}       # where a program runs; the others all at OVERLAY, one at a time
+OVERLAY = 0x06028000
 
 
 def main():
@@ -28,17 +29,18 @@ def main():
     ap.add_argument('--tools', default=TOOLS)
     ap.add_argument('--expect', help='fail unless the result has this SHA-1')
     a = ap.parse_args()
+    base = BASES.get(a.name, OVERLAY)
     out = os.path.join(ROOT, 'build', a.name)
     os.makedirs(out, exist_ok=True)
     stem = os.path.join(out, a.name)
     for cmd in ([a.tools + 'as', '-big', '-L', '-I', ROOT, os.path.join(ROOT, 'src', a.name, a.name + '.s'), '-o', stem + '.o'],
-                [a.tools + 'ld', '-T', os.path.join(ROOT, 'src', 'overlay.ld'), stem + '.o', '-o', stem + '.elf'],
+                [a.tools + 'ld', f'--defsym=program_base={base:#x}', '-T', os.path.join(ROOT, 'src', 'overlay.ld'), stem + '.o', '-o', stem + '.elf'],
                 [a.tools + 'objcopy', '-O', 'binary', stem + '.elf', stem + '.bin']):
         r = subprocess.run(cmd)
         if r.returncode:
             sys.exit(r.returncode)
     data = open(stem + '.bin', 'rb').read()
-    data = data[:elf_labels(stem + '.elf')['program_end'] - BASE]      # the assembler rounds the end up
+    data = data[:elf_labels(stem + '.elf')['program_end'] - base]      # the assembler rounds the end up
     open(stem + '.bin', 'wb').write(data)
     sha = hashlib.sha1(data).hexdigest()
     print(f'{stem}.bin: {len(data)} bytes, sha1 {sha}')

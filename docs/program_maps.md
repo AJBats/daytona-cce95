@@ -39,7 +39,11 @@ It goes over the program's bytes as CCE shipped them, because our patches jump f
 | | bytes | functions | bytes nothing leads to, listed with what they are | left over |
 |---|---|---|---|---|
 | Menu | 195,761 | 491 (217 in use) | 264 in 19 places | 0 |
-| Race, the tool's map | 169,480 | 782 | see the list | 0 |
+| Race, the tool's map | 169,480 | 782 | 724 in 60 places | 0 |
+| Main program | 84,000 | 748 (674 in use) | see the list | 52, at 06013CEC |
+
+The main program's 52 bytes stand after the constants of a routine nothing calls: 060FFC00, a few addresses from 060C0000 up and small
+numbers. No program on the disc has the address of any of them.
 
 In the menu, 2 of the 19 places are in functions that are in use: 4 bytes after copy_name's constants (0603F5E4, `25C1 8000`, which
 nothing loads), and the text `BUP Version 1.21` at 06057C90. The others are in the drawing library's unused part.
@@ -52,7 +56,9 @@ keeps its own file, which says "Not a function: a piece of ...". The race has th
 
 - car_contact_faster (0603A784) jumps to 0603AB66 with its registers on the stack, over a helper that others call,
   and 0603AF00 ends in 0603A784's last lines.
-- 060352E8 goes by a table to the entries of 0604D380, 100 KB further on.
+- car_tick (060352E8) goes by a table to the entries of 0604D380, 100 KB further on. It is the one Alan remembers as the
+  worst of the hand mapping, and the case to try after every change to the tools: the march must say that 0604D380 is a
+  piece of 060352E8.
 
 ## What goes wrong, and the check for it
 

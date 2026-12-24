@@ -17,10 +17,9 @@ import subprocess
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from build_prog import BASES, OVERLAY  # noqa: E402
 from build_race import ROOT, TOOLS  # noqa: E402
 from race_syms import elf_labels  # noqa: E402
-
-BASE = 0x06028000
 
 
 def main():
@@ -29,6 +28,7 @@ def main():
     ap.add_argument('--seed', type=int, default=1)
     ap.add_argument('--tools', default=TOOLS)
     a = ap.parse_args()
+    base = BASES.get(a.name, OVERLAY)
     lines = open(os.path.join(ROOT, 'src', a.name, a.name + '.s')).read().splitlines()
     files = [i for i, line in enumerate(lines) if '.include' in line]
     rnd = random.Random(a.seed)
@@ -57,11 +57,11 @@ def main():
             pads[files[min(left, key=lambda i: abs(i - n - .5))]] = 0
     if r.returncode:
         sys.exit(r.stderr[:3000])
-    for cmd in ([a.tools + 'ld', '-T', os.path.join(ROOT, 'src', 'overlay.ld'), stem + '.o', '-o', stem + '.elf'],
+    for cmd in ([a.tools + 'ld', f'--defsym=program_base={base:#x}', '-T', os.path.join(ROOT, 'src', 'overlay.ld'), stem + '.o', '-o', stem + '.elf'],
                 [a.tools + 'objcopy', '-O', 'binary', stem + '.elf', stem + '.bin']):
         subprocess.run(cmd, check=True)
     data = open(stem + '.bin', 'rb').read()
-    data = data[:elf_labels(stem + '.elf')['program_end'] - BASE]
+    data = data[:elf_labels(stem + '.elf')['program_end'] - base]
     open(stem + '.bin', 'wb').write(data)
     kept = [lines[i].split('"')[1] for i in files[1:] if not pads[i]]
     print(f'{stem}.bin: {len(data)} bytes; {len(files) - 1 - len(kept)} files moved apart, '
