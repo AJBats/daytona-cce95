@@ -25,8 +25,8 @@ FUN_06034D44:
     .4byte DAT_06053996
 .L_pool_06034D6C:
     .4byte 0x25F8010A
-.L_DAT_0605398C_06034D70:
-    .4byte DAT_0605398C
+.L_mode_fade_speed_06034D70:
+    .4byte mode_fade_speed
 .L_DAT_06053992_06034D74:
     .4byte DAT_06053992
 .L_DAT_0605398E_06034D78:

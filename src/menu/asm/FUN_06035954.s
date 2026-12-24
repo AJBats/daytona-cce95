@@ -3,7 +3,7 @@
     .global FUN_06035954
 FUN_06035954:
     sts.l pr, @-r15
-    mov.l .L_FUN_06036E1C_06035988, r3
+    mov.l .L_save_device_status_06035988, r3
     jsr @r3
     mov #0x1, r4
     tst r0, r0
@@ -30,8 +30,8 @@ FUN_06035954:
     .4byte DAT_060539B3
 .L_DAT_06056A20_06035984:
     .4byte DAT_06056A20
-.L_FUN_06036E1C_06035988:
-    .4byte FUN_06036E1C
+.L_save_device_status_06035988:
+    .4byte save_device_status
 .L_pool_0603598C:
     .4byte 0x20100063
 .L_pool_06035990:

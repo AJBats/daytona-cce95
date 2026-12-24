@@ -3,7 +3,7 @@
     .global FUN_06030546
 FUN_06030546:
     sts.l pr, @-r15
-    mov.l .L_FUN_06030462_060305C0, r4
+    mov.l .L_car_1_colours_060305C0, r4
     mov.l .L_pool_060305C4, r3
     jsr @r3
     nop

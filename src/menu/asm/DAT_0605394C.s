@@ -4,13 +4,17 @@ DAT_0605394C:
     .byte 0x00, 0x00, 0x00, 0x00
 DAT_06053950:
     .byte 0x00, 0x00, 0x00, 0x00
-DAT_06053954:
+    /* The sound page's row, 0A-13. */
+    .global sound_cursor
+sound_cursor:
     .byte 0x00
 DAT_06053955:
     .byte 0x00
 DAT_06053956:
     .byte 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
-DAT_0605395C:
+    /* The records' choice: 0A mode, 0B course, 0C race type. */
+    .global records_cursor
+records_cursor:
     .byte 0x00
 DAT_0605395D:
     .byte 0x00
@@ -30,15 +34,21 @@ DAT_0605396E:
     .2byte 0x0000
 DAT_06053970:
     .2byte 0x0000
-DAT_06053972:
+    /* Counts ticks for whichever screen runs. */
+    .global menu_ticks
+menu_ticks:
     .2byte 0x0000
 DAT_06053974:
     .byte 0x00, 0x00, 0x00, 0x00
 DAT_06053978:
     .byte 0x00, 0x00, 0x00, 0x00
-DAT_0605397C:
+    /* 0 still, 1 in, 3 out. */
+    .global fade_state
+fade_state:
     .2byte 0x0000
-DAT_0605397E:
+    /* The colour offset fade_step writes, -FFh to 0. */
+    .global fade_level
+fade_level:
     .2byte 0x0000
 DAT_06053980:
     .2byte 0x0000
@@ -50,7 +60,9 @@ DAT_06053988:
     .2byte 0x0000
 DAT_0605398A:
     .2byte 0x0000
-DAT_0605398C:
+    /* What mode_fade_step adds a call. */
+    .global mode_fade_speed
+mode_fade_speed:
     .2byte 0x0000
 DAT_0605398E:
     .2byte 0x0000

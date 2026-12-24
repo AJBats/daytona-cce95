@@ -7,6 +7,6 @@ FUN_06057C0A:
     mov.l r4, @(8, r15)
     mov.l r5, @(4, r15)
     mov.l r6, @r15
-    bsr FUN_06057998
+    bsr backup_lock
     nop
     mov.l r0, @(12, r15)

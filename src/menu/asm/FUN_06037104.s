@@ -8,7 +8,7 @@ FUN_06037104:
     mov.l r13, @-r15
     sts.l pr, @-r15
     sts.l macl, @-r15
-    mov.l .L_FUN_0603F5D0_060371EC, r3
+    mov.l .L_copy_name_060371EC, r3
     add #-0x38, r15
     mov.w r0, @(4, r15)
     mov r15, r4
@@ -18,7 +18,7 @@ FUN_06037104:
     jsr @r3
     nop
     mov r15, r4
-    mov.l .L_FUN_0603F5D0_060371EC, r3
+    mov.l .L_copy_name_060371EC, r3
     add #0x20, r4
     mov.l @(8, r15), r5
     jsr @r3
@@ -26,7 +26,7 @@ FUN_06037104:
     mov #0x0, r2
     mov #0x2B, r0
     mov.b r2, @(r0, r15)
-    bsr FUN_06037210
+    bsr read_clock
     nop
     mov.l .L_DAT_0605712C_060371F0, r4
     mov #0x64, r3
@@ -56,7 +56,7 @@ FUN_06037104:
     add #0x11, r1
     mov.b r0, @r1
     mov r15, r4
-    mov.l .L_FUN_06057C60_060371F8, r1
+    mov.l .L_backup_set_date_060371F8, r1
     add #0xC, r4
     jsr @r1
     nop
@@ -90,7 +90,7 @@ FUN_06037104:
     shll r0
     add r3, r0
     shll2 r0
-    mov.l .L_FUN_06057B3A_0603720C, r3
+    mov.l .L_backup_write_0603720C, r3
     exts.w r0, r4
     mov.l .L_DAT_06056A20_06037208, r0
     mov.w @(r0, r4), r4
@@ -123,14 +123,14 @@ FUN_06037104:
     .balign 4
 .L_DAT_0604188C_060371E8:
     .4byte DAT_0604188C
-.L_FUN_0603F5D0_060371EC:
-    .4byte FUN_0603F5D0
+.L_copy_name_060371EC:
+    .4byte copy_name
 .L_DAT_0605712C_060371F0:
     .4byte DAT_0605712C
 .L_pool_060371F4:
     .4byte 0x0000F844
-.L_FUN_06057C60_060371F8:
-    .4byte FUN_06057C60
+.L_backup_set_date_060371F8:
+    .4byte backup_set_date
 .L_pool_060371FC:
     .4byte 0x0000F111
 .L_pool_06037200:
@@ -139,5 +139,5 @@ FUN_06037104:
     .4byte 0x2010001F
 .L_DAT_06056A20_06037208:
     .4byte DAT_06056A20
-.L_FUN_06057B3A_0603720C:
-    .4byte FUN_06057B3A
+.L_backup_write_0603720C:
+    .4byte backup_write

@@ -10,11 +10,17 @@ of data, `== Ultimate: <change> ==` marks our changes. What differs:
 - **Nothing has moved yet.** The build is the same, byte for byte, as the patched SLCT.BIN before it (SHA-1
   6f138ad9b588ce4996d21e7c3d47646b94327ebc, before tools/save_name.py puts the release's save names in). So our changes
   still jump to where the patches had room for them.
-- **tools/disasm_prog.py made the first version** (docs/program_maps.md says how good its maps are). Most functions
-  still have an address for a name, FUN_. The names there are come from functions that are the same, instruction for
-  instruction, as a named one in the race program.
+- **tools/disasm_prog.py made the first version** (docs/program_maps.md says how good its maps are). The functions the
+  menu uses then got names from reading their code; the first line of each file says what the code does. Where the
+  code cannot tell (what a picture says, what a number stands for) the note says "a guess" or "not in the code".
+  None of the names come from an older map. Functions that are the same, instruction for instruction, as one in the
+  race program have its name.
 - **More than half of the functions are never used:** the menu carries the same drawing and matrix code as the race
   and calls little of it. Their files say so, or their names start with `unused_`.
+
+The folders: title (logos, the title), mode (the menu of six), select (course, car, race type), link, records,
+options, save and bup (the save and the BIOS's backup library), screen and text (drawing on VDP2), fade; matrix, math,
+camera, race and draw hold what the menu shares with the race. asm holds what has no name: unused code and data.
 
 ## Where each patch went
 

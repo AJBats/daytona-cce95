@@ -6,7 +6,7 @@ FUN_06057C3C:
     add #-0xC, r15
     mov.l r4, @r15
     mov.l r5, @(4, r15)
-    bsr FUN_06057998
+    bsr backup_lock
     nop
     mov.l r0, @(8, r15)
     mov.l .L_pool_06057C8C, r2

@@ -9,7 +9,7 @@ FUN_06057BD0:
     mov.l r5, @(12, r15)
     mov.w r0, @(4, r15)
     mov.l r7, @r15
-    bsr FUN_06057998
+    bsr backup_lock
     nop
     mov.l r0, @(16, r15)
     mov.l .L_pool_06057C8C, r2
@@ -24,7 +24,7 @@ FUN_06057BD0:
     nop
     mov.l r0, @r15
     mov.l @(16, r15), r4
-    bsr FUN_060579E8
+    bsr backup_unlock
     nop
 FUN_06057C00:
     mov.l @r15, r0

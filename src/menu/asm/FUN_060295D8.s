@@ -109,7 +109,7 @@ FUN_060295D8:
     mov.l r3, @-r15
     mov r15, r4
     add #0x8, r4
-    bsr FUN_060292F6
+    bsr draw_text
     nop
     add #0x10, r15
     lds.l @r15+, pr

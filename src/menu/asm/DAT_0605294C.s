@@ -25,7 +25,9 @@ DAT_06052C64:
     .space 32
 DAT_06052C84:
     .space 32
-DAT_06052CA4:
+    /* The item of the menu of six under the cursor, 0A-0F. */
+    .global mode_cursor
+mode_cursor:
     .byte 0x00, 0x00, 0x00, 0x00
 DAT_06052CA8:
     .byte 0x00
@@ -81,7 +83,9 @@ DAT_060532A4:
     .byte 0x00, 0x00, 0x00, 0x00
 DAT_060532A8:
     .byte 0x00
-DAT_060532A9:
+    /* The row of the course select's cursor, 0-4. */
+    .global course_cursor
+course_cursor:
     .byte 0x00
 DAT_060532AA:
     .2byte 0x0000
@@ -121,9 +125,13 @@ DAT_06053694:
     .byte 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
 DAT_0605369C:
     .byte 0x00
-DAT_0605369D:
+    /* The car select's step, a byte per player. */
+    .global car_step
+car_step:
     .byte 0x00, 0x00, 0x00
-DAT_060536A0:
+    /* The options' row, 0A-15. */
+    .global option_cursor
+option_cursor:
     .byte 0x00
 DAT_060536A1:
     .byte 0x00, 0x00

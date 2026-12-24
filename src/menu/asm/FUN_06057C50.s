@@ -8,5 +8,5 @@ FUN_06057C50:
     nop
     mov.l @(8, r15), r4
     add #0xC, r15
-    bra FUN_060579E8
+    bra backup_unlock
     lds.l @r15+, pr

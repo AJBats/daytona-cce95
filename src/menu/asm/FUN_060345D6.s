@@ -29,13 +29,13 @@ FUN_060345D6:
     mov.l r3, @(16, r1)
     mov.l @(20, r0), r3
     mov.l .L_DAT_06053960_060346F0, r14
-    mov.l .L_FUN_06034D98_060346F4, r2
+    mov.l .L_rank_last_race_060346F4, r2
     jsr @r2
     mov.l r3, @(20, r1)
     mov #0x50, r3
     mov.l .L_pool_060346F8, r7
     mov #0x10, r6
-    mov.l .L_FUN_060294CC_060346FC, r2
+    mov.l .L_draw_two_digits_060346FC, r2
     mov #0x3, r5
     mov.l r0, @r14
     mov.l r3, @-r15
@@ -43,7 +43,7 @@ FUN_060345D6:
     mov.l @r14, r4
     mov.l .L_pool_060346F8, r7
     mov #0x14, r6
-    mov.l .L_FUN_06029504_06034700, r2
+    mov.l .L_draw_two_digits_spaced_06034700, r2
     mov #0x50, r3
     mov.l r3, @-r15
     mov #0x3, r5

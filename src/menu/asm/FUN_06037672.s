@@ -10,7 +10,7 @@ FUN_06037672:
     mov.l r9, @-r15
     mov.l r8, @-r15
     sts.l pr, @-r15
-    mov.l .L_FUN_06036D00_06037840, r3
+    mov.l .L_find_save_devices_06037840, r3
     jsr @r3
     nop
     mov.l .L_DAT_06056A18_06037844, r0
@@ -29,7 +29,7 @@ FUN_06037672:
     extu.b r11, r0
     mov.l .L_pool_06037848, r14
     tst r0, r0
-    mov.l .L_FUN_060359F4_0603784C, r10
+    mov.l .L_pack_save_0603784C, r10
     mov.l .L_FUN_06035644_06037850, r12
     bf/s .L_060376B0
     mov.b r4, @r14
@@ -257,14 +257,14 @@ FUN_06037672:
     nop
     .2byte 0xFFFF
     .balign 4
-.L_FUN_06036D00_06037840:
-    .4byte FUN_06036D00
+.L_find_save_devices_06037840:
+    .4byte find_save_devices
 .L_DAT_06056A18_06037844:
     .4byte DAT_06056A18
 .L_pool_06037848:
     .4byte 0x002FD72A
-.L_FUN_060359F4_0603784C:
-    .4byte FUN_060359F4
+.L_pack_save_0603784C:
+    .4byte pack_save
 .L_FUN_06035644_06037850:
     .4byte FUN_06035644
 .L_FUN_06036652_06037854:

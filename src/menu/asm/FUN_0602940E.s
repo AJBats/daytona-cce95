@@ -5,7 +5,7 @@ FUN_0602940E:
     mov #0x10, r3
     mov.l .L_pool_06029484, r7
     sts.l pr, @-r15
-    bsr FUN_060292F6
+    bsr draw_text
     mov.l r3, @-r15
     add #0x4, r15
     lds.l @r15+, pr

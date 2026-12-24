@@ -24,8 +24,8 @@ FUN_06036756:
     .4byte DAT_060410D0
 .L_DAT_060539D4_0603677C:
     .4byte DAT_060539D4
-.L_FUN_06036FFC_06036780:
-    .4byte FUN_06036FFC
+.L_write_save_file_06036780:
+    .4byte write_save_file
 .L_DAT_06056A20_06036784:
     .4byte DAT_06056A20
 .L_DAT_06056A44_06036788:
@@ -42,8 +42,8 @@ FUN_06036756:
     .4byte DAT_0604188C
 .L_pool_060367A0:
     .4byte 0x0000F111
-.L_FUN_06057B08_060367A4:
-    .4byte FUN_06057B08
+.L_backup_status_060367A4:
+    .4byte backup_status
 .L_DAT_060539CC_060367A8:
     .4byte DAT_060539CC
 .L_pool_060367AC:

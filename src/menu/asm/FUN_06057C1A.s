@@ -13,7 +13,7 @@ FUN_06057C1A:
     mov.l r0, @r15
 FUN_06057C2C:
     mov.l @(12, r15), r4
-    bsr FUN_060579E8
+    bsr backup_unlock
     nop
     mov.l @r15, r0
     add #0x10, r15

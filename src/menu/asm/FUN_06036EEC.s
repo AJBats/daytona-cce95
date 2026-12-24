@@ -13,7 +13,7 @@ FUN_06036EEC:
     mov.l .L_DAT_06056B8C_06036F20, r13
     mov.l .L_DAT_06056A20_06036F1C, r12
     mov.l .L_DAT_060539C0_06036F24, r8
-    mov.l .L_FUN_06057AB0_06036F10, r9
+    mov.l .L_backup_select_partition_06036F10, r9
     mov.w .L_wpool_06036F0C, r10
     bra .L_06036F52
     mov #0x0, r11
@@ -23,12 +23,12 @@ FUN_06036EEC:
     .2byte 0x0090
     .2byte 0xFFFF
     .balign 4
-.L_FUN_06057AB0_06036F10:
-    .4byte FUN_06057AB0
+.L_backup_select_partition_06036F10:
+    .4byte backup_select_partition
 .L_DAT_06056A24_06036F14:
     .4byte DAT_06056A24
-.L_FUN_06057B08_06036F18:
-    .4byte FUN_06057B08
+.L_backup_status_06036F18:
+    .4byte backup_status
 .L_DAT_06056A20_06036F1C:
     .4byte DAT_06056A20
 .L_DAT_06056B8C_06036F20:

@@ -72,7 +72,7 @@ FUN_0603693C:
     mov.l .L_pool_06036AB0, r2
     mov.w r3, @r2
     mov r14, r5
-    mov.l .L_FUN_06028AC0_06036AB4, r3
+    mov.l .L_set_window_06036AB4, r3
     mov.w .L_wpool_06036A3E, r6
     jsr @r3
     mov r14, r4
@@ -98,22 +98,22 @@ FUN_0603693C:
     mov.l .L_pool_06036A74, r1
     mov.l .L_pool_06036AD0, r4
     mov.w r3, @r1
-    mov.l .L_FUN_06028DF8_06036AD4, r3
+    mov.l .L_set_nbg0_maps_06036AD4, r3
     jsr @r3
     nop
     mov.l .L_pool_06036AD8, r5
     mov.l .L_pool_06036ADC, r4
-    mov.l .L_FUN_06028E2E_06036AE0, r2
+    mov.l .L_set_nbg1_maps_06036AE0, r2
     jsr @r2
     nop
     mov.l .L_pool_06036AE4, r5
     mov.l .L_pool_06036AE8, r4
-    mov.l .L_FUN_06028EB2_06036AEC, r3
+    mov.l .L_set_nbg3_maps_06036AEC, r3
     jsr @r3
     nop
     mov.l .L_pool_06036AF0, r5
     mov.l .L_pool_06036AF4, r4
-    mov.l .L_FUN_06028E7C_06036AF8, r2
+    mov.l .L_set_nbg2_maps_06036AF8, r2
     jsr @r2
     nop
     mov.l .L_pool_06036AFC, r3
@@ -203,8 +203,8 @@ FUN_0603693C:
     .4byte 0x25F800D0
 .L_pool_06036AB0:
     .4byte 0x25F800D2
-.L_FUN_06028AC0_06036AB4:
-    .4byte FUN_06028AC0
+.L_set_window_06036AB4:
+    .4byte set_window
 .L_pool_06036AB8:
     .4byte 0x25F800C8
 .L_pool_06036ABC:
@@ -219,25 +219,25 @@ FUN_0603693C:
     .4byte 0x25E66000
 .L_pool_06036AD0:
     .4byte 0x25E64000
-.L_FUN_06028DF8_06036AD4:
-    .4byte FUN_06028DF8
+.L_set_nbg0_maps_06036AD4:
+    .4byte set_nbg0_maps
 .L_pool_06036AD8:
     .4byte 0x25E6E000
 .L_pool_06036ADC:
     .4byte 0x25E6C000
-.L_FUN_06028E2E_06036AE0:
-    .4byte FUN_06028E2E
+.L_set_nbg1_maps_06036AE0:
+    .4byte set_nbg1_maps
 .L_pool_06036AE4:
     .4byte 0x25E6A000
 .L_pool_06036AE8:
     .4byte 0x25E68000
-.L_FUN_06028EB2_06036AEC:
-    .4byte FUN_06028EB2
+.L_set_nbg3_maps_06036AEC:
+    .4byte set_nbg3_maps
 .L_pool_06036AF0:
     .4byte 0x25E62000
 .L_pool_06036AF4:
     .4byte 0x25E60000
-.L_FUN_06028E7C_06036AF8:
-    .4byte FUN_06028E7C
+.L_set_nbg2_maps_06036AF8:
+    .4byte set_nbg2_maps
 .L_pool_06036AFC:
     .4byte 0x25E7FFFE

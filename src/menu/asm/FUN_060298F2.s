@@ -5,7 +5,7 @@ FUN_060298F2:
     mov #0x10, r3
     mov.l .L_pool_06029918, r7
     sts.l pr, @-r15
-    bsr FUN_06029798
+    bsr draw_time
     mov.l r3, @-r15
     add #0x4, r15
     lds.l @r15+, pr

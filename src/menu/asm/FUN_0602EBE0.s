@@ -6,7 +6,7 @@ FUN_0602EBE0:
     mov #0x70, r3
     mov.l .L_pool_0602ECD8, r2
     mov #0x2F, r6
-    mov.l .L_FUN_06028B80_0602ECDC, r1
+    mov.l .L_clear_box_0602ECDC, r1
     mov r4, r14
     sts.l pr, @-r15
     shll2 r14

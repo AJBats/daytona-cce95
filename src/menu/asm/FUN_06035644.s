@@ -3,7 +3,7 @@
     .global FUN_06035644
 FUN_06035644:
     sts.l pr, @-r15
-    mov.l .L_FUN_06035070_06035730, r3
+    mov.l .L_set_default_records_06035730, r3
     jsr @r3
     nop
     mov.l .L_DAT_06041836_06035734, r5
@@ -51,5 +51,5 @@ FUN_06035644:
     mov.b @r3, r0
     and #0x1, r0
     mov.b r0, @r2
-    bra FUN_060356A6
+    bra rows_to_settings
     lds.l @r15+, pr

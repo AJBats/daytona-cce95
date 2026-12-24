@@ -3,7 +3,7 @@
     .global FUN_06036652
 FUN_06036652:
     mov #0x0, r5
-    mov.l .L_FUN_06036FFC_06036780, r3
+    mov.l .L_write_save_file_06036780, r3
     sts.l pr, @-r15
     mov.l .L_DAT_060410D0_06036778, r7
     mov.l .L_DAT_060539D4_0603677C, r6

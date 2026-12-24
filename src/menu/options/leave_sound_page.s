@@ -1,0 +1,96 @@
+/* leave_sound_page: CCE's 06032EC4-06032F73
+ * Stops the test's music and goes back to the options. */
+    .global leave_sound_page
+leave_sound_page:
+    sts.l pr, @-r15
+    mov.l .L_pool_06032F30, r3
+    jsr @r3
+    nop
+    mov.l .L_pool_06032F2C, r2
+    jsr @r2
+    mov #0x1, r4
+    mov.l .L_DAT_060536A3_06032F4C, r2
+    mov.b @r2, r3
+    tst r3, r3
+    bf .L_06032EE6
+    mov.l .L_pool_06032F50, r3
+    jsr @r3
+    mov #0x2, r4
+    mov.l .L_DAT_060536A3_06032F4C, r3
+    mov #0x2, r2
+    mov.b r2, @r3
+.L_06032EE6:
+    mov #0x0, r6
+    mov.l .L_pool_06032F54, r2
+    mov #0x1, r5
+    jsr @r2
+    mov r6, r4
+    mov.l .L_pool_06032F54, r3
+    mov #0x1, r6
+    mov #0x0, r5
+    jsr @r3
+    mov r5, r4
+    mov #0x5, r2
+    mov.l .L_select_state_06032F58, r3
+    mov.l .L_save_output_setting_06032F44, r1
+    jsr @r1
+    mov.b r2, @r3
+    mov.l .L_clear_layers_06032F5C, r3
+    jsr @r3
+    nop
+    mov.l .L_pool_06032F60, r1
+    mov.l .L_pool_06032F64, r5
+    mov.l .L_pool_06032F68, r4
+    mov.l .L_copy_bytes_06032F6C, r3
+    jsr @r3
+    mov.l @r1, r6
+    mov.l .L_light_option_rows_06032F70, r2
+    jmp @r2
+    lds.l @r15+, pr
+.L_wpool_06032F1C:
+    .2byte 0x0090
+    .2byte 0xFFFF
+    .balign 4
+.L_pool_06032F20:
+    .4byte 0x25E00000
+.L_pool_06032F24:
+    .4byte 0x25E68000
+.L_draw_picture_06032F28:
+    .4byte draw_picture
+.L_pool_06032F2C:
+    .4byte 0x06007BA0
+.L_pool_06032F30:
+    .4byte 0x06013AF4
+    /* == Ultimate: bgm_menu == */
+.L_pool_06032F34:
+    .4byte 0x002AD5F0  /* the track table, was 0603FCF8 */
+.L_pool_06032F38:
+    .4byte 0x06007AF8
+.L_pool_06032F3C:
+    .4byte 0x002FC3A1
+.L_pool_06032F40:
+    .4byte 0x06007C90
+.L_save_output_setting_06032F44:
+    .4byte save_output_setting
+.L_DAT_0603FCF4_06032F48:
+    .4byte DAT_0603FCF4
+.L_DAT_060536A3_06032F4C:
+    .4byte DAT_060536A3
+.L_pool_06032F50:
+    .4byte 0x0600765C
+.L_pool_06032F54:
+    .4byte 0x0600795A
+.L_select_state_06032F58:
+    .4byte select_state
+.L_clear_layers_06032F5C:
+    .4byte clear_layers
+.L_pool_06032F60:
+    .4byte 0x0026C164
+.L_pool_06032F64:
+    .4byte 0x25E0A000
+.L_pool_06032F68:
+    .4byte 0x00264B04
+.L_copy_bytes_06032F6C:
+    .4byte copy_bytes
+.L_light_option_rows_06032F70:
+    .4byte light_option_rows

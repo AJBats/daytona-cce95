@@ -5,7 +5,7 @@ FUN_06057ADE:
     sts.l pr, @-r15
     add #-0x8, r15
     mov.l r4, @r15
-    bsr FUN_06057998
+    bsr backup_lock
     nop
     mov.l r0, @(4, r15)
     mov.l .L_pool_06057C8C, r2
@@ -16,7 +16,7 @@ FUN_06057ADE:
     nop
     mov.l r0, @r15
     mov.l @(4, r15), r4
-    bsr FUN_060579E8
+    bsr backup_unlock
     nop
     mov.l @r15, r0
     add #0x8, r15

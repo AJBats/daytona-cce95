@@ -26,7 +26,7 @@ FUN_06036E4C:
     mov.w @(2, r11), r0
     mov r0, r5
     mov.w @r13, r4
-    mov.l .L_FUN_06057AB0_06036F10, r3
+    mov.l .L_backup_select_partition_06036F10, r3
     jsr @r3
     extu.w r4, r4
     mov.l .L_DAT_060539C0_06036F24, r2

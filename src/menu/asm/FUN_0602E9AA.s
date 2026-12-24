@@ -5,7 +5,7 @@ FUN_0602E9AA:
     mov.w .L_wpool_0602E9B8, r6
     mov.w .L_wpool_0602E9B6, r5
     mov.l .L_DAT_060418AC_0602EA00, r3
-    mov.l .L_FUN_06028808_0602EA04, r2
+    mov.l .L_load_colours_0602EA04, r2
     jmp @r2
     mov.l @r3, r4
 .L_wpool_0602E9B6:
@@ -28,8 +28,8 @@ FUN_0602E9AA:
     .4byte 0x00256DC2
 .L_pool_0602E9D4:
     .4byte 0x25E40000
-.L_FUN_06028D46_0602E9D8:
-    .4byte FUN_06028D46
+.L_copy_bytes_0602E9D8:
+    .4byte copy_bytes
 .L_DAT_060418B0_0602E9DC:
     .4byte DAT_060418B0
 .L_DAT_060418A4_0602E9E0:
@@ -46,9 +46,9 @@ FUN_0602E9AA:
     .4byte 0x25E6C000
 .L_DAT_060418A8_0602E9F8:
     .4byte DAT_060418A8
-.L_FUN_060291B6_0602E9FC:
-    .4byte FUN_060291B6
+.L_put_box_256_0602E9FC:
+    .4byte put_box_256
 .L_DAT_060418AC_0602EA00:
     .4byte DAT_060418AC
-.L_FUN_06028808_0602EA04:
-    .4byte FUN_06028808
+.L_load_colours_0602EA04:
+    .4byte load_colours

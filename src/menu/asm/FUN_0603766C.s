@@ -2,6 +2,6 @@
  * Nothing in the program leads here. */
     .global FUN_0603766C
 FUN_0603766C:
-    mov.l .L_FUN_06036D00_06037840, r3
+    mov.l .L_find_save_devices_06037840, r3
     jmp @r3
     nop

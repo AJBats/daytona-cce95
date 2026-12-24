@@ -6,7 +6,7 @@ FUN_06036F70:
     mov r4, r0
     mov.l .L_DAT_060539C0_06036FE4, r3
     sts.l pr, @-r15
-    mov.l .L_FUN_0603F5D0_06036FE8, r2
+    mov.l .L_copy_name_06036FE8, r2
     add #-0x18, r15
     mov.w r0, @(4, r15)
     mov r15, r14
@@ -63,8 +63,8 @@ FUN_06036F70:
     .4byte DAT_06056B88
 .L_DAT_060539C0_06036FE4:
     .4byte DAT_060539C0
-.L_FUN_0603F5D0_06036FE8:
-    .4byte FUN_0603F5D0
+.L_copy_name_06036FE8:
+    .4byte copy_name
 .L_pool_06036FEC:
     .4byte 0x06008A5C
 .L_divide_long_06036FF0:

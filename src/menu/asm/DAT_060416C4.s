@@ -1,4 +1,4 @@
-/* DAT_060416C4: CCE's 060416C4-060427EB, data */
+/* DAT_060416C4: CCE's 060416C4-060427EC, data */
     .global DAT_060416C4
 DAT_060416C4:
     .byte 0x00, 0x00, 0x03, 0xE8, 0x00, 0x00, 0x07, 0xD0, 0x00, 0x00, 0x0B, 0xB8, 0x00, 0x00, 0x0F, 0xA0
@@ -53,9 +53,13 @@ DAT_06041898:
     .byte 0x00, 0x00, 0x00, 0x00
 DAT_0604189C:
     .byte 0x00, 0x00, 0x00, 0x00, 0x00
-DAT_060418A1:
+    /* How many secret cars the car select offers, 0-3. */
+    .global secret_cars_open
+secret_cars_open:
     .byte 0x00
-DAT_060418A2:
+    /* 0-8, menu_frame's step. */
+    .global title_state
+title_state:
     .2byte 0x0000
 DAT_060418A4:
     .byte 0x00, 0x00, 0x00, 0x00
@@ -65,7 +69,9 @@ DAT_060418AC:
     .byte 0x00, 0x00, 0x00, 0x00
 DAT_060418B0:
     .byte 0x00, 0x00, 0x00, 0x00
-DAT_060418B4:
+    /* What menu_frame returns: 1 race, 2 back after a broken link. */
+    .global menu_result
+menu_result:
     .space 512
     .byte 0x00, 0x00, 0x00, 0x00
 DAT_06041AB8:
@@ -84,11 +90,17 @@ DAT_06041B58:
 DAT_06041B8A:
     .space 2000
     .byte 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
-DAT_06042369:
+    /* mode_menu's step; 0A-0F are the six screens. */
+    .global menu_state
+menu_state:
     .byte 0x00
-DAT_0604236A:
+    /* The step of the screen that runs. */
+    .global select_state
+select_state:
     .byte 0x00
-DAT_0604236B:
+    /* The step inside select_state. */
+    .global select_substep
+select_substep:
     .byte 0x00
 DAT_0604236C:
     .byte 0x00
@@ -113,3 +125,7 @@ DAT_0604256C:
 DAT_06042594:
     .space 592
     .byte 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+    /* Mode, course and race type of the records screen, a byte each. */
+    .global records_page
+records_page:
+    .byte 0x00

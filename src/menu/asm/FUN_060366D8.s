@@ -6,7 +6,7 @@ FUN_060366D8:
     add #-0x18, r15
     mov.l .L_pool_060367A0, r5
     mov r15, r6
-    mov.l .L_FUN_06057B08_060367A4, r3
+    mov.l .L_backup_status_060367A4, r3
     jsr @r3
     mov #0x1, r4
     mov.l .L_pool_060367A0, r2
