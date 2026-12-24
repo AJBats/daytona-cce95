@@ -256,7 +256,7 @@ race_frame_two_player:
 .L_COURSE_OBJECTS_ON_06033F90:
     .4byte COURSE_OBJECTS_ON
 .L_pool_06033F94:
-    .4byte 0x0605161D
+    .4byte DAT_0605161D
 .L_ENGINE_SOUND_ON_06033F98:
     .4byte ENGINE_SOUND_ON
 .L_CAMERAS_06033F9C:
@@ -274,7 +274,7 @@ race_frame_two_player:
 .L_PLAYER_RECORD_06033FB4:
     .4byte PLAYER_RECORD
 .L_pool_06033FB8:
-    .4byte 0x0605223D
+    .4byte DAT_0605223D
 .L_tunnel_echo_step_06033FBC:
     .4byte tunnel_echo_step
 .L_hood_step_06033FC0:
@@ -575,9 +575,9 @@ race_frame_two_player:
 .L_laps_done_060341D0:
     .4byte laps_done
 .L_pool_060341D4:
-    .4byte 0x06051F48
+    .4byte DAT_06051F48
 .L_pool_060341D8:
-    .4byte 0x06051F44
+    .4byte DAT_06051F44
 .L_pool_060341DC:
     .4byte main_task_remove
 .L_SOUND_ON_060341E0:
@@ -601,7 +601,7 @@ race_frame_two_player:
 .L_goal_step_06034204:
     .4byte goal_step
 .L_pool_06034208:
-    .4byte 0x060520CD
+    .4byte DAT_060520CD
 .L_0603420C:
     mov.l .L_COURSE_OBJECTS_ON_06034230, r2
     mov.b r12, @r2
@@ -759,7 +759,7 @@ race_frame_two_player:
 .L_pool_06034328:
     .4byte main_play_sound
 .L_pool_0603432C:
-    .4byte 0x06051652
+    .4byte DAT_06051652
 .L_PAUSED_BY_06034330:
     .4byte PAUSED_BY
 .L_pool_06034334:
@@ -767,7 +767,7 @@ race_frame_two_player:
 .L_engine_sound_step_06034338:
     .4byte engine_sound_step
 .L_pool_0603433C:
-    .4byte 0x06054921
+    .4byte DAT_06054921
 .L_COURSE_OBJECTS_ON_06034340:
     .4byte COURSE_OBJECTS_ON
 .L_course_objects_step_06034344:
@@ -777,13 +777,13 @@ race_frame_two_player:
 .L_one_player_cars_step_0603434C:
     .4byte one_player_cars_step
 .L_pool_06034350:
-    .4byte 0x06051F3E
+    .4byte DAT_06051F3E
 .L_time_lead_step_06034354:
     .4byte time_lead_step
 .L_RACE_PLACE_06034358:
     .4byte RACE_PLACE
 .L_pool_0603435C:
-    .4byte 0x06051F3F
+    .4byte DAT_06051F3F
 .L_06034360:
     mov #0x2, r3
     mov.b r3, @r10
@@ -909,7 +909,7 @@ race_frame_two_player:
 .L_START_PAUSES_06034444:
     .4byte START_PAUSES
 .L_pool_06034448:
-    .4byte 0x0605223D
+    .4byte DAT_0605223D
 .L_CAMERAS_0603444C:
     .4byte CAMERAS
 .L_CAMERA_06034450:
@@ -921,7 +921,7 @@ race_frame_two_player:
 .L_CURRENT_PLAYER_0603445C:
     .4byte CURRENT_PLAYER
 .L_pool_06034460:
-    .4byte 0x06052244
+    .4byte DAT_06052244
 .L_PLAYER_RECORDS_06034464:
     .4byte PLAYER_RECORDS
 .L_PLAYER_RECORD_06034468:

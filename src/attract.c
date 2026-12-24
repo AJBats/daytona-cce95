@@ -43,22 +43,22 @@ typedef struct {
     int ox, oy, oz;
 } cam_t;
 
-#define CAM (*(cam_t *volatile *)0x06052094)
+#define CAM (*(cam_t *volatile *)RACE_VAR_CAMERA)
 #define ATTRACT (*(volatile unsigned char *)MAIN_is_attract)
-#define COURSE (*(volatile unsigned char *)0x06054920)    /* 0 Three Seven, 1 Dinosaur Canyon, 2 Seaside Galaxy */
-#define FADE_R (*(volatile short *)0x06051F58)     /* colour offset, < 0 while the screen is dark */
-#define P1 ((unsigned char *)0x0605224C)
+#define COURSE (*(volatile unsigned char *)RACE_VAR_COURSE)    /* 0 Three Seven, 1 Dinosaur Canyon, 2 Seaside Galaxy */
+#define FADE_R (*(volatile short *)RACE_VAR_FADE_OFFSETS)     /* colour offset, < 0 while the screen is dark */
+#define P1 ((unsigned char *)RACE_VAR_CARS)
 #define AI0 ((unsigned char *)0x060FD400)           /* the AI cars, 0x100 apart */
 #define atan2_cce ((int (*)(int x, int y))RACE_ATAN2)
 #define PRISA (*(volatile unsigned short *)0x25F800F0)   /* sprite priority: 0 hides VDP1 */
 #define RACE_PRISA 0x0604
 #define TILT_UP 0x2000                                  /* 45 degrees */
-#define AI_COUNT (*(volatile unsigned char *)0x060529AC)    /* CCE's AI cars, listed through +0x84 */
+#define AI_COUNT (*(volatile unsigned char *)RACE_VAR_AI_CAR_COUNT)    /* CCE's AI cars, listed through +0x84 */
 #define VBL_VECTOR (*(void *volatile *)0x06000100)          /* VBlank-IN */
 #define DEMO_VBL ((void *)RACE_DEMO_VBL)   /* patches/attract.s: counts frames, then the handler before */
 #define VBL_COUNT (*(volatile int *)RACE_VBL_COUNT)
 #define VBL_SAVED (*(void *volatile *)RACE_VBL_SAVED)
-#define CCE_TICK (*(volatile unsigned short *)0x060520D6)   /* CCE's attract tick: the title at 1407 */
+#define CCE_TICK (*(volatile unsigned short *)RACE_VAR_ATTRACT_TICKS)   /* CCE's attract tick: the title at 1407 */
 #define AI_HOLD (*(volatile int *)(RACE_AI_HOLD | 0x20000000))   /* patches/attract.s: CCE's AI update keeps the placed cars */
 #define COURSE_LIST (*(short *volatile *)(RACE_COURSE_LIST | 0x20000000))    /* patches/course_list.s: the course blocks to draw */
 #define PAD_PRESSED (*(volatile unsigned short *)MAIN_pads_pressed)  /* player 1's buttons pressed this frame */

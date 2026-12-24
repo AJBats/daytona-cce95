@@ -114,23 +114,23 @@ lap_done:
 .L_draw_clock_0602BB84:
     .4byte draw_clock
 .L_pool_0602BB88:
-    .4byte 0x06051CBD
+    .4byte DAT_06051CBD
 .L_RACE_LAPS_0602BB8C:
     .4byte RACE_LAPS
 .L_pool_0602BB90:
-    .4byte 0x0605223D
+    .4byte DAT_0605223D
 .L_draw_time_0602BB94:
     .4byte draw_time
 .L_TWO_PLAYER_0602BB98:
     .4byte TWO_PLAYER
 .L_pool_0602BB9C:
-    .4byte 0x06051F42
+    .4byte DAT_06051F42
 .L_pool_0602BBA0:
-    .4byte 0x06051BA5
+    .4byte DAT_06051BA5
 .L_clear_section_title_0602BBA4:
     .4byte clear_section_title
 .L_pool_0602BBA8:
-    .4byte 0x06051CC8
+    .4byte DAT_06051CC8
 .L_pool_0602BBAC:
     .4byte 0x002FC233
 .L_COURSE_0602BBB0:
@@ -140,15 +140,15 @@ lap_done:
 .L_IS_REPLAY_0602BBB8:
     .4byte IS_REPLAY
 .L_pool_0602BBBC:
-    .4byte 0x06051D0C
+    .4byte DAT_06051D0C
 .L_draw_best_lap_0602BBC0:
     .4byte draw_best_lap
 .L_pool_0602BBC4:
-    .4byte 0x06051D10
+    .4byte DAT_06051D10
 .L_pool_0602BBC8:
-    .4byte 0x06051F41
+    .4byte DAT_06051F41
 .L_pool_0602BBCC:
-    .4byte 0x06051CBC
+    .4byte DAT_06051CBC
 .L_0602BBD0:
     mov.w @r15, r4
     mov r14, r3
@@ -249,11 +249,11 @@ lap_done:
 .L_TWO_PLAYER_0602BC84:
     .4byte TWO_PLAYER
 .L_pool_0602BC88:
-    .4byte 0x06051F40
+    .4byte DAT_06051F40
 .L_pool_0602BC8C:
     .4byte 0x002FC21C
 .L_pool_0602BC90:
-    .4byte 0x0605223D
+    .4byte DAT_0605223D
 .L_draw_lap_list_number_0602BC94:
     .4byte draw_lap_list_number
 .L_draw_lap_number_0602BC98:
@@ -414,19 +414,19 @@ lap_done:
     .2byte CAR_LAPS
     .balign 4
 .L_pool_0602BDB8:
-    .4byte 0x06051F40
+    .4byte DAT_06051F40
 .L_draw_time_0602BDBC:
     .4byte draw_time
 .L_draw_lap_number_0602BDC0:
     .4byte draw_lap_number
 .L_pool_0602BDC4:
-    .4byte 0x06051F42
+    .4byte DAT_06051F42
 .L_CAMERA_CAR_0602BDC8:
     .4byte CAMERA_CAR
 .L_pool_0602BDCC:
-    .4byte 0x06051CC0
+    .4byte DAT_06051CC0
 .L_pool_0602BDD0:
-    .4byte 0x0605223D
+    .4byte DAT_0605223D
 .L_RACE_LAPS_0602BDD4:
     .4byte RACE_LAPS
 .L_play_voice_0602BDD8:

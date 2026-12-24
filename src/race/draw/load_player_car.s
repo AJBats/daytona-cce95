@@ -178,7 +178,7 @@ load_player_car:
     .2byte 0xFFFF
     .balign 4
 .L_pool_06040378:
-    .4byte 0x06056578
+    .4byte DAT_06056578
 .L_car_choice_car_number_0604037C:
     /* == Ultimate: car_choice == */
     .4byte car_choice_car_number  /* was 060540B6, the config's car bytes */
@@ -193,41 +193,41 @@ load_player_car:
 .L_divide_long_06040390:
     .4byte divide_long
 .L_pool_06040394:
-    .4byte 0x060565D0
+    .4byte DAT_060565D0
 .L_load_models_06040398:
     .4byte load_models
 .L_car_choice_tex_load_0604039C:
     /* == Ultimate: car_choice == */
     .4byte car_choice_tex_load  /* was 0604828C, the TEX load */
 .L_pool_060403A0:
-    .4byte 0x060568B4
+    .4byte DAT_060568B4
 .L_pool_060403A4:
-    .4byte 0x060568B8
+    .4byte DAT_060568B8
 .L_pool_060403A8:
-    .4byte 0x0605666C
+    .4byte DAT_0605666C
 .L_livery_livery_060403AC:
     /* == Ultimate: livery == */
     .4byte livery_livery  /* was 060482F8, the relocation */
 .L_pool_060403B0:
-    .4byte 0x06056670
+    .4byte DAT_06056670
 .L_pool_060403B4:
-    .4byte 0x060565BC
+    .4byte DAT_060565BC
 .L_pool_060403B8:
-    .4byte 0x060565D4
+    .4byte DAT_060565D4
 .L_pool_060403BC:
-    .4byte 0x060565C8
+    .4byte DAT_060565C8
 .L_pool_060403C0:
-    .4byte 0x06056680
+    .4byte DAT_06056680
 .L_pool_060403C4:
-    .4byte 0x06056678
+    .4byte DAT_06056678
 .L_pool_060403C8:
-    .4byte 0x0605667C
+    .4byte DAT_0605667C
 .L_pool_060403CC:
-    .4byte 0x06056674
+    .4byte DAT_06056674
 .L_pool_060403D0:
-    .4byte 0x06056688
+    .4byte DAT_06056688
 .L_pool_060403D4:
-    .4byte 0x06056684
+    .4byte DAT_06056684
 .L_060403D8:
     mov.l .L_pool_060404DC, r1
     mov.l @r1, r3

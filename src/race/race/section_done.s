@@ -165,15 +165,15 @@ section_done:
     .2byte 0xFFFF
     .balign 4
 .L_pool_0602BFE4:
-    .4byte 0x06051CCC
+    .4byte DAT_06051CCC
 .L_pool_0602BFE8:
-    .4byte 0x06051CEC
+    .4byte DAT_06051CEC
 .L_pool_0602BFEC:
-    .4byte 0x0605223D
+    .4byte DAT_0605223D
 .L_draw_time_0602BFF0:
     .4byte draw_time
 .L_pool_0602BFF4:
-    .4byte 0x06051F40
+    .4byte DAT_06051F40
 .L_draw_lap_list_number_0602BFF8:
     .4byte draw_lap_list_number
 .L_COURSE_0602BFFC:
@@ -185,12 +185,12 @@ section_done:
 .L_pool_0602C008:
     .4byte 0x002FC20C
 .L_pool_0602C00C:
-    .4byte 0x06051CBF
+    .4byte DAT_06051CBF
 .L_pool_0602C010:
-    .4byte 0x06051E00
+    .4byte DAT_06051E00
 .L_pool_0602C014:
     .4byte 0x002FC233
 .L_pool_0602C018:
-    .4byte 0x06051CBE
+    .4byte DAT_06051CBE
 .L_pool_0602C01C:
-    .4byte 0x06051CBD
+    .4byte DAT_06051CBD

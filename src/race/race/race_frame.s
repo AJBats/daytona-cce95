@@ -298,11 +298,11 @@ race_frame:
 .L_RACE_PHASE_060281B8:
     .4byte RACE_PHASE
 .L_pool_060281BC:
-    .4byte 0x06054924
+    .4byte DAT_06054924
 .L_pool_060281C0:
     .4byte main_race_was_left
 .L_pool_060281C4:
-    .4byte 0x0605492B
+    .4byte DAT_0605492B
 .L_pool_060281C8:
     .4byte main_pads_off
 .L_pool_060281CC:
@@ -334,9 +334,9 @@ race_frame:
 .L_COURSE_06028200:
     .4byte COURSE
 .L_pool_06028204:
-    .4byte 0x0605492D
+    .4byte DAT_0605492D
 .L_pool_06028208:
-    .4byte 0x0605492E
+    .4byte DAT_0605492E
 .L_link_lost_wait_0602820C:
     .4byte link_lost_wait
 .L_does_nothing_06028210:
@@ -444,7 +444,7 @@ race_frame:
     .2byte 0xFFFF
     .balign 4
 .L_pool_060282D0:
-    .4byte 0x0605223D
+    .4byte DAT_0605223D
 .L_PAUSED_060282D4:
     .4byte PAUSED
 .L_PAUSED_BY_060282D8:
@@ -810,7 +810,7 @@ race_frame:
 .L_race_time_step_0602855C:
     .4byte race_time_step
 .L_pool_06028560:
-    .4byte 0x0605492D
+    .4byte DAT_0605492D
 .L_laps_done_06028564:
     .4byte laps_done
 .L_TWO_CARS_06028568:
@@ -864,7 +864,7 @@ race_frame:
 .L_RACE_CLOCK_060285C0:
     .4byte RACE_CLOCK
 .L_pool_060285C4:
-    .4byte 0x06051F41
+    .4byte DAT_06051F41
 .L_save_result_060285C8:
     .4byte save_result
 .L_RACE_PLACE_060285CC:
@@ -1165,7 +1165,7 @@ race_frame:
 .L_pool_060287CC:
     .4byte main_play_sound
 .L_pool_060287D0:
-    .4byte 0x06051652
+    .4byte DAT_06051652
 .L_PAUSED_BY_060287D4:
     .4byte PAUSED_BY
 .L_PAUSED_060287D8:
@@ -1173,7 +1173,7 @@ race_frame:
 .L_one_player_cars_step_060287DC:
     .4byte one_player_cars_step
 .L_pool_060287E0:
-    .4byte 0x06054921
+    .4byte DAT_06054921
 .L_COURSE_OBJECTS_ON_060287E4:
     .4byte COURSE_OBJECTS_ON
 .L_course_objects_step_060287E8:
@@ -1578,7 +1578,7 @@ race_frame:
 .L_pool_06028AC8:
     .4byte 0x002FD5B9
 .L_pool_06028ACC:
-    .4byte 0x0605161D
+    .4byte DAT_0605161D
 .L_shift_left_06028AD0:
     .4byte shift_left
 .L_race_time_step_06028AD4:
@@ -1588,7 +1588,7 @@ race_frame:
 .L_pit_check_06028ADC:
     .4byte pit_check
 .L_pool_06028AE0:
-    .4byte 0x0605492D
+    .4byte DAT_0605492D
 .L_laps_done_06028AE4:
     .4byte laps_done
 .L_SOUND_ON_06028AE8:
@@ -1768,7 +1768,7 @@ race_frame:
 .L_ENGINE_SOUND_ON_06028C30:
     .4byte ENGINE_SOUND_ON
 .L_pool_06028C34:
-    .4byte 0x06051652
+    .4byte DAT_06051652
 .L_PAUSED_BY_06028C38:
     .4byte PAUSED_BY
 .L_engine_sound_step_06028C3C:
@@ -1776,11 +1776,11 @@ race_frame:
 .L_two_player_cars_step_06028C40:
     .4byte two_player_cars_step
 .L_pool_06028C44:
-    .4byte 0x06051F3E
+    .4byte DAT_06051F3E
 .L_time_lead_step_06028C48:
     .4byte time_lead_step
 .L_pool_06028C4C:
-    .4byte 0x06051F3F
+    .4byte DAT_06051F3F
 .L_draw_win_and_lose_06028C50:
     .4byte draw_win_and_lose
 .L_play_goal_music_06028C54:
@@ -1788,7 +1788,7 @@ race_frame:
 .L_one_player_cars_step_06028C58:
     .4byte one_player_cars_step
 .L_pool_06028C5C:
-    .4byte 0x06054921
+    .4byte DAT_06054921
 .L_COURSE_OBJECTS_ON_06028C60:
     .4byte COURSE_OBJECTS_ON
 .L_course_objects_step_06028C64:

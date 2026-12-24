@@ -162,11 +162,11 @@ sector_map_load:
 .L_pool_06029930:
     .4byte DAT_0604ED20
 .L_pool_06029934:
-    .4byte 0x06054930
+    .4byte DAT_06054930
 .L_pool_06029938:
-    .4byte 0x06054932
+    .4byte DAT_06054932
 .L_pool_0602993C:
-    .4byte 0x06054938
+    .4byte DAT_06054938
 .L_pool_06029940:
     .4byte DAT_0604ED62
 .L_pool_06029944:
@@ -181,65 +181,35 @@ sector_map_load:
     .4byte 0x060ED103
 .L_wpool_06029958:
 DAT_06029958:
-    .2byte 0x0605
-.L_wpool_0602995A:
-    .2byte 0x4940
+    .4byte DAT_06054940
 .L_wpool_0602995C:
-    .2byte 0x0605
-.L_wpool_0602995E:
-    .2byte 0x4C44
+    .4byte DAT_06054C44
 .L_wpool_06029960:
-    .2byte 0x0605
-.L_wpool_06029962:
-    .2byte 0x4F50
+    .4byte DAT_06054F50
     .balign 4
 .L_pool_06029964:
-    .4byte 0x06055374
+    .4byte DAT_06055374
 .L_wpool_06029968:
-    .2byte 0x0605
-.L_wpool_0602996A:
-    .2byte 0x55E8
+    .4byte DAT_060555E8
 .L_wpool_0602996C:
-    .2byte 0x0605
-.L_wpool_0602996E:
-    .2byte 0x4940
+    .4byte DAT_06054940
 .L_wpool_06029970:
-    .2byte 0x0605
-.L_wpool_06029972:
-    .2byte 0x4C44
+    .4byte DAT_06054C44
 .L_wpool_06029974:
-    .2byte 0x0605
-.L_wpool_06029976:
-    .2byte 0x4C44
+    .4byte DAT_06054C44
 .L_wpool_06029978:
-    .2byte 0x0605
-.L_wpool_0602997A:
-    .2byte 0x57F4
+    .4byte DAT_060557F4
 .L_wpool_0602997C:
-    .2byte 0x0605
-.L_wpool_0602997E:
-    .2byte 0x5AA4
+    .4byte DAT_06055AA4
 .L_wpool_06029980:
-    .2byte 0x0605
-.L_wpool_06029982:
-    .2byte 0x5CBC
+    .4byte DAT_06055CBC
 .L_wpool_06029984:
-    .2byte 0x0605
-.L_wpool_06029986:
-    .2byte 0x60E0
+    .4byte DAT_060560E0
 .L_wpool_06029988:
-    .2byte 0x0605
-.L_wpool_0602998A:
-    .2byte 0x6354
+    .4byte DAT_06056354
 .L_wpool_0602998C:
-    .2byte 0x0605
-.L_wpool_0602998E:
-    .2byte 0x4940
+    .4byte DAT_06054940
 .L_wpool_06029990:
-    .2byte 0x0605
-.L_wpool_06029992:
-    .2byte 0x4C44
+    .4byte DAT_06054C44
 .L_wpool_06029994:
-    .2byte 0x0605
-.L_wpool_06029996:
-    .2byte 0x4C44
+    .4byte DAT_06054C44

@@ -12,6 +12,7 @@
 /* the pad: once a frame the kernel refreshes the raw controller data from SMPC (0600BBC4, called
    through the literal at 06006528, with the pointer at RAW_PADS: 8 bytes a port) and turns it into
    each player's record (player 1's at 060072C4: held, pressed, repeat, held last frame) */
+#include "race_places.h"
 #include "main_places.h"
 #include "menu_places.h"
 #include "name_places.h"
@@ -30,17 +31,17 @@
 #define COURSE       U8(0x002FC22F)     /* follows the course cursor; the race's course */
 #define GAME_TYPE    U8(0x002FC233)     /* 0 Arcade */
 #define GAME_MODE    U8(0x002FC234)     /* 0 NORMAL, 1 GRANDPRIX, 2 ENDURANCE */
-#define RACE_STATE   U8(0x06054926)     /* 0 rolling start, 1 racing, 3 goal, 6 results, 8 ending */
-#define PLACE        U8(0x06051F54)     /* 1-based */
-#define PLAYER_REC   U32(0x06051CB0)    /* laps: the word at +8 */
-#define RACE_LAPS    U16(0x06051CB4)
+#define RACE_STATE   U8(RACE_VAR_RACE_STATE)     /* 0 rolling start, 1 racing, 3 goal, 6 results, 8 ending */
+#define PLACE        U8(RACE_VAR_RACE_PLACE)     /* 1-based */
+#define PLAYER_REC   U32(RACE_VAR_PLAYER_RECORD)    /* laps: the word at +8 */
+#define RACE_LAPS    U16(RACE_VAR_RACE_LAPS)
 #define PROMPT_YES   U8(NAME_replay_chosen)     /* REPLAY?: 1 YES, 0 NO */
 #define TRACK_ASKED  U8(MAIN_cd_track)     /* the CD track the music last asked for */
 #define TRACK_LOOPED U8(MAIN_cd_track_repeat)
 
 /* the player's car: x, z (16.16) at +0, +8, yaw at +0xE (65536 a turn, the heading is -yaw),
    km/h at +0x34 */
-#define CAR          0x0605224C
+#define CAR          RACE_VAR_CARS
 #define CAR_X        S32(CAR + 0x00)
 #define CAR_Z        S32(CAR + 0x08)
 #define CAR_YAW      U16(CAR + 0x0E)
@@ -101,7 +102,7 @@ struct replay {
     unsigned int magic, count, pre_wait, launch;
     unsigned short buttons[1];
 };
-#define COUNTDOWN    U16(0x060520BA)    /* the standing start: ticks to GO */
+#define COUNTDOWN    U16(RACE_VAR_START_COUNTDOWN)    /* the standing start: ticks to GO */
 
 /* the driver's settings for each stretch of a course (tools/bot_opt.py writes them into the cart):
    for each of SECTIONS stretches of the line, a speed to aim for in km/h (0: the driver's own

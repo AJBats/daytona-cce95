@@ -43,6 +43,6 @@ puffs_step:
     .2byte 0x0000
     .balign 4
 .L_pool_06040E14:
-    .4byte 0x06052A18
+    .4byte DAT_06052A18
 .L_pool_06040E18:
-    .4byte 0x06052C38
+    .4byte DAT_06052C38

@@ -124,31 +124,31 @@ ai_cars_place:
     .2byte 0x0258
     .balign 4
 .L_pool_0603D1A8:
-    .4byte 0x06052A04
+    .4byte DAT_06052A04
 .L_pool_0603D1AC:
-    .4byte 0x060529AD
+    .4byte DAT_060529AD
 .L_IS_REPLAY_0603D1B0:
     .4byte IS_REPLAY
 .L_pool_0603D1B4:
-    .4byte 0x06052A05
+    .4byte DAT_06052A05
 .L_pool_0603D1B8:
     .4byte 0x002FC21C
 .L_CARS_0603D1BC:
     .4byte CARS
 .L_pool_0603D1C0:
-    .4byte 0x06052A08
+    .4byte DAT_06052A08
 .L_pool_0603D1C4:
-    .4byte 0x060529A8
+    .4byte DAT_060529A8
 .L_pool_0603D1C8:
     .4byte DAT_06050160
 .L_COURSE_0603D1CC:
     .4byte COURSE
 .L_pool_0603D1D0:
-    .4byte 0x060529E0
+    .4byte DAT_060529E0
 .L_pool_0603D1D4:
     .4byte 0x002FC233
 .L_pool_0603D1D8:
-    .4byte 0x0605160A
+    .4byte DAT_0605160A
 .L_0603D1DC:
     mov #0x1, r2
 .L_0603D1DE:
@@ -254,13 +254,13 @@ ai_cars_place:
 .L_pool_0603D294:
     .4byte 0x002FC233
 .L_pool_0603D298:
-    .4byte 0x060529AE
+    .4byte DAT_060529AE
 .L_AI_CAR_COUNT_0603D29C:
     .4byte AI_CAR_COUNT
 .L_pool_0603D2A0:
-    .4byte 0x060529E0
+    .4byte DAT_060529E0
 .L_pool_0603D2A4:
-    .4byte 0x060529E4
+    .4byte DAT_060529E4
 .L_pool_0603D2A8:
     .4byte main_divide_long
 .L_0603D2AC:
@@ -471,11 +471,11 @@ ai_cars_place:
 .L_pool_0603D434:
     .4byte DAT_06050298
 .L_pool_0603D438:
-    .4byte 0x06052A0D
+    .4byte DAT_06052A0D
 .L_pool_0603D43C:
     .4byte DAT_06050590
 .L_pool_0603D440:
-    .4byte 0x06052A0C
+    .4byte DAT_06052A0C
 .L_multiply_fixed_0603D444:
     .4byte multiply_fixed
 .L_0603D448:

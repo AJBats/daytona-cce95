@@ -157,7 +157,7 @@ impact_shake_step:
 .L_pool_06039CF8:
     .4byte DAT_0604F9F8
 .L_pool_06039CFC:
-    .4byte 0x06052E58
+    .4byte DAT_06052E58
 .L_IS_REPLAY_06039D00:
     .4byte IS_REPLAY
 .L_06039D04:

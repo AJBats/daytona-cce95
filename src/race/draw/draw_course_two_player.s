@@ -68,9 +68,9 @@ draw_course_two_player:
     nop
     .balign 4
 .L_pool_0602AEF0:
-    .4byte 0x0605173C
+    .4byte DAT_0605173C
 .L_pool_0602AEF4:
-    .4byte 0x0605193C
+    .4byte DAT_0605193C
 .L_clear_sectors_drawn_0602AEF8:
     .4byte clear_sectors_drawn
 .L_camera_block_0602AEFC:
@@ -84,15 +84,15 @@ draw_course_two_player:
 .L_pool_0602AF0C:
     .4byte 0x00000052
 .L_pool_0602AF10:
-    .4byte 0x060520C6
+    .4byte DAT_060520C6
 .L_pool_0602AF14:
-    .4byte 0x06054930
+    .4byte DAT_06054930
 .L_pool_0602AF18:
     .4byte 0x0000006F
 .L_pool_0602AF1C:
-    .4byte 0x06051614
+    .4byte DAT_06051614
 .L_pool_0602AF20:
-    .4byte 0x06051610
+    .4byte DAT_06051610
 .L_0602AF24:
     mov.l .L_pool_0602AF9C, r7
     add r10, r7
@@ -165,13 +165,13 @@ draw_course_two_player:
 .L_pool_0602AF9C:
     .4byte 0x00000068
 .L_pool_0602AFA0:
-    .4byte 0x06054930
+    .4byte DAT_06054930
 .L_pool_0602AFA4:
-    .4byte 0x0605173C
+    .4byte DAT_0605173C
 .L_pool_0602AFA8:
-    .4byte 0x0605193C
+    .4byte DAT_0605193C
 .L_pool_0602AFAC:
-    .4byte 0x06051738
+    .4byte DAT_06051738
 .L_draw_model_clipped_0602AFB0:
     .4byte draw_model_clipped
 .L_0602AFB4:

@@ -121,4 +121,4 @@ block_at:
     mov r1, r6
     .balign 4
 .L_pool_0602A8F4:
-    .4byte 0x06054938
+    .4byte DAT_06054938

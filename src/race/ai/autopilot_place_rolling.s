@@ -192,7 +192,7 @@ autopilot_place_rolling:
     .2byte 0x0088
     .balign 4
 .L_pool_0603D6BC:
-    .4byte 0x060529E4
+    .4byte DAT_060529E4
 .L_divide_long_0603D6C0:
     .4byte divide_long
 .L_pool_0603D6C4:

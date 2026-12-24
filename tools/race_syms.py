@@ -2,7 +2,7 @@
 
 The race program is built from src/race (tools/build_race.py), and its functions can
 move. What the rest of the disc's code and tools know by the addresses below, where the
-first build from source had them, is looked up by label in the .elf beside the build:
+first build from source had them, is looked up by label in the .elf beside the build, and so are the race's variables, RACE_VAR_<label in src/race/ram.s>:
 build/race/race.bin's, or make disc RACE=<race.bin>'s. 06028000-0602980F never moves: the
 main program enters the race there.
 
@@ -11,6 +11,7 @@ usage: race_syms.py <files dir>
 """
 import functools
 import os
+import re
 import struct
 import sys
 
@@ -108,13 +109,32 @@ def patched_at(address):
     return labels()[label] + past
 
 
+def var(label):
+    """Where a variable of the race program is (src/race/ram.s)."""
+    if label not in variables():
+        sys.exit(f'src/race/ram.s has no variable {label}')
+    return variables()[label]
+
+
+@functools.lru_cache(None)
+def variables():
+    first, end = labels()['race_ram'], labels()['race_ram_end']
+    return {n: a for n, a in labels().items() if first <= a < end and re.fullmatch(r'[A-Za-z_]\w*', n) and n != 'race_ram'}
+
+
+def variable_defines():
+    """The race's variables as C macros, RACE_VAR_<label>."""
+    return ''.join(f'#define RACE_VAR_{n} 0x{a:08X}\n' for n, a in sorted(variables().items()))
+
+
 def defines():
-    """The names as C macros, for src/attract.c and src/vdp1x.c."""
-    return ''.join(f'#define {name} 0x{at(a):08X}\n' for a, (name, _) in sorted(NAMES.items()))
+    """The names and the variables as C macros, for src/attract.c and src/vdp1x.c."""
+    return variable_defines() + ''.join(f'#define {name} 0x{at(a):08X}\n' for a, (name, _) in sorted(NAMES.items()))
 
 
 def named(asm):
     """Assembly with each name replaced by its address."""
+    asm = re.sub(r'\bRACE_VAR_(\w+)', lambda m: f'0x{var(m[1]):08X}', asm)
     for a, (name, _) in NAMES.items():
         asm = asm.replace(name, f'0x{at(a):08X}')
     assert 'RACE_' not in asm, 'a name tools/race_syms.py doesn\'t have'

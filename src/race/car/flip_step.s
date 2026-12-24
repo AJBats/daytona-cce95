@@ -193,7 +193,7 @@ flip_step:
     .2byte 0xFFFF
     .balign 4
 .L_pool_0603A030:
-    .4byte 0x06052E58
+    .4byte DAT_06052E58
 .L_car_sound_0603A034:
     .4byte car_sound
 .L_pool_0603A038:

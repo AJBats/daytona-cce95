@@ -77,13 +77,13 @@ start_step:
 .L_pool_0603108C:
     .4byte 0x002FD5B9
 .L_pool_06031090:
-    .4byte 0x0605161D
+    .4byte DAT_0605161D
 .L_GOAL_STEP_06031094:
     .4byte GOAL_STEP
 .L_pool_06031098:
-    .4byte 0x060520C6
+    .4byte DAT_060520C6
 .L_pool_0603109C:
-    .4byte 0x060520B8
+    .4byte DAT_060520B8
 .L_START_COUNTDOWN_060310A0:
     .4byte START_COUNTDOWN
 .L_pool_060310A4:
@@ -220,13 +220,13 @@ start_step:
     .2byte 0x00AA
     .balign 4
 .L_pool_06031194:
-    .4byte 0x06051F80
+    .4byte DAT_06051F80
 .L_start_sign_start_06031198:
     .4byte start_sign_start
 .L_TWO_PLAYER_0603119C:
     .4byte TWO_PLAYER
 .L_pool_060311A0:
-    .4byte 0x06051F92
+    .4byte DAT_06051F92
 .L_start_sign_start_second_060311A4:
     .4byte start_sign_start_second
 .L_pool_060311A8:
@@ -244,7 +244,7 @@ start_step:
 .L_pool_060311C0:
     .4byte 0x25F800FA
 .L_pool_060311C4:
-    .4byte 0x06051F82
+    .4byte DAT_06051F82
 .L_CARS_060311C8:
     .4byte CARS
 .L_start_lights_init_060311CC:
@@ -382,11 +382,11 @@ start_step:
 .L_start_board_task_b_060312BC:
     .4byte start_board_task_b
 .L_pool_060312C0:
-    .4byte 0x06051F82
+    .4byte DAT_06051F82
 .L_CARS_060312C4:
     .4byte CARS
 .L_pool_060312C8:
-    .4byte 0x0605161D
+    .4byte DAT_0605161D
 .L_shift_left_060312CC:
     .4byte shift_left
 .L_draw_countdown_060312D0:

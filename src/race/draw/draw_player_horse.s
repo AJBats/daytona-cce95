@@ -103,13 +103,13 @@ draw_player_horse:
 .L_matrix_rotate_z_06040B38:
     .4byte matrix_rotate_z
 .L_pool_06040B3C:
-    .4byte 0x060566B4
+    .4byte DAT_060566B4
 .L_draw_model_06040B40:
     .4byte draw_model
 .L_matrix_translate_y_06040B44:
     .4byte matrix_translate_y
 .L_pool_06040B48:
-    .4byte 0x06056578
+    .4byte DAT_06056578
 .L_draw_puffs_06040B4C:
     .4byte draw_puffs
 .L_draw_model_06040B50:

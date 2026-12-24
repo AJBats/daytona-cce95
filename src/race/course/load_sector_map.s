@@ -62,7 +62,7 @@ load_sector_map:
 .L_pool_060339D4:
     .4byte DAT_0604F524
 .L_pool_060339D8:
-    .4byte 0x06054940
+    .4byte DAT_06054940
 .L_load_models_060339DC:
     .4byte load_models
 .L_load_textures_060339E0:
@@ -70,65 +70,65 @@ load_sector_map:
 .L_move_texture_list_060339E4:
     .4byte move_texture_list
 .L_pool_060339E8:
-    .4byte 0x06054C3C
+    .4byte DAT_06054C3C
 .L_pool_060339EC:
-    .4byte 0x06054C40
+    .4byte DAT_06054C40
 .L_pool_060339F0:
-    .4byte 0x06054BE4
+    .4byte DAT_06054BE4
 .L_pool_060339F4:
-    .4byte 0x06054F48
+    .4byte DAT_06054F48
 .L_pool_060339F8:
-    .4byte 0x06054F4C
+    .4byte DAT_06054F4C
 .L_pool_060339FC:
-    .4byte 0x06054E50
+    .4byte DAT_06054E50
 .L_pool_06033A00:
-    .4byte 0x0605536C
+    .4byte DAT_0605536C
 .L_pool_06033A04:
-    .4byte 0x06055370
+    .4byte DAT_06055370
 .L_pool_06033A08:
-    .4byte 0x06055368
+    .4byte DAT_06055368
 .L_pool_06033A0C:
-    .4byte 0x060555E0
+    .4byte DAT_060555E0
 .L_pool_06033A10:
-    .4byte 0x060555E4
+    .4byte DAT_060555E4
 .L_pool_06033A14:
-    .4byte 0x060555DC
+    .4byte DAT_060555DC
 .L_pool_06033A18:
-    .4byte 0x060557EC
+    .4byte DAT_060557EC
 .L_pool_06033A1C:
-    .4byte 0x060557F0
+    .4byte DAT_060557F0
 .L_pool_06033A20:
-    .4byte 0x060557E8
+    .4byte DAT_060557E8
 .L_pool_06033A24:
-    .4byte 0x06055A9C
+    .4byte DAT_06055A9C
 .L_pool_06033A28:
-    .4byte 0x06055AA0
+    .4byte DAT_06055AA0
 .L_pool_06033A2C:
-    .4byte 0x06055A98
+    .4byte DAT_06055A98
 .L_pool_06033A30:
-    .4byte 0x06055CB4
+    .4byte DAT_06055CB4
 .L_pool_06033A34:
-    .4byte 0x06055CB8
+    .4byte DAT_06055CB8
 .L_pool_06033A38:
-    .4byte 0x06055CB0
+    .4byte DAT_06055CB0
 .L_pool_06033A3C:
-    .4byte 0x060560D8
+    .4byte DAT_060560D8
 .L_pool_06033A40:
-    .4byte 0x060560DC
+    .4byte DAT_060560DC
 .L_pool_06033A44:
-    .4byte 0x060560D4
+    .4byte DAT_060560D4
 .L_pool_06033A48:
-    .4byte 0x0605634C
+    .4byte DAT_0605634C
 .L_pool_06033A4C:
-    .4byte 0x06056350
+    .4byte DAT_06056350
 .L_pool_06033A50:
-    .4byte 0x06056348
+    .4byte DAT_06056348
 .L_pool_06033A54:
-    .4byte 0x06056570
+    .4byte DAT_06056570
 .L_pool_06033A58:
-    .4byte 0x06056574
+    .4byte DAT_06056574
 .L_pool_06033A5C:
-    .4byte 0x06056554
+    .4byte DAT_06056554
 .L_pool_06033A60:
     .4byte 0x002FC233
 .L_pool_06033A64:

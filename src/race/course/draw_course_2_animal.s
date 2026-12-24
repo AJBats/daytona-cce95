@@ -68,43 +68,25 @@ draw_course_2_flying_animal:
 .L_wpool_06043BF6:
     .2byte 0x0F6E
 .L_wpool_06043BF8:
-    .2byte 0x0605
-.L_wpool_06043BFA:
-    .2byte 0x69D8
+    .4byte DAT_060569D8
 .L_wpool_06043BFC:
-    .2byte 0x0605
-.L_wpool_06043BFE:
-    .2byte 0x69DC
+    .4byte DAT_060569DC
 .L_wpool_06043C00:
-    .2byte 0x0605
-.L_wpool_06043C02:
-    .2byte 0x69E0
+    .4byte DAT_060569E0
 .L_wpool_06043C04:
-    .2byte 0x0605
-.L_wpool_06043C06:
-    .2byte 0x69E4
+    .4byte DAT_060569E4
 .L_wpool_06043C08:
-    .2byte 0x0605
-.L_wpool_06043C0A:
-    .2byte 0x69E8
+    .4byte DAT_060569E8
 .L_wpool_06043C0C:
-    .2byte 0x0605
-.L_wpool_06043C0E:
-    .2byte 0x69EC
+    .4byte DAT_060569EC
     .balign 4
 .L_pool_06043C10:
     .2byte 0x0001
 .L_wpool_06043C12:
     .2byte 0x2A08
 .L_wpool_06043C14:
-    .2byte 0x0605
-.L_wpool_06043C16:
-    .2byte 0x69B8
+    .4byte DAT_060569B8
 .L_wpool_06043C18:
-    .2byte 0x0605
-.L_wpool_06043C1A:
-    .2byte 0x69BC
+    .4byte DAT_060569BC
 .L_wpool_06043C1C:
-    .2byte 0x0605
-.L_wpool_06043C1E:
-    .2byte 0x69C0
+    .4byte DAT_060569C0

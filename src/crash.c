@@ -22,6 +22,7 @@
  * The SH-2 shifts by a variable only in a library call, and the blob has
  * little room, so every shift here is by a constant. */
 
+#include "race_places.h"        /* where the race's variables are, from tools/race_syms.py */
 #include "main_places.h"        /* where things are in the main program, from tools/main_syms.py */
 #include "crash_version.h"      /* CRASH_VERSION, from tools/crash.py */
 
@@ -160,7 +161,7 @@ static const char text[] =
 /* the program flow's program (0601927A), the game mode, the course, the
  * attract's demo, the replay flag */
 static const unsigned char *const game[5] = {
-    (void *)(MAIN_program_number + 1), (void *)0x002FC233, (void *)0x06054920, (void *)MAIN_is_attract, (void *)0x06054923,
+    (void *)(MAIN_program_number + 1), (void *)0x002FC233, (void *)RACE_VAR_COURSE, (void *)MAIN_is_attract, (void *)RACE_VAR_IS_REPLAY,
 };
 
 static const char *const kinds[] = {

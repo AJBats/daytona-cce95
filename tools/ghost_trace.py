@@ -20,10 +20,11 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, 'tools'))
 import main_syms  # noqa: E402
 import menu_syms  # noqa: E402
+import race_syms  # noqa: E402
 from bot_med import Mednafen  # noqa: E402
 
 PROGRAM, TITLE_STATE = main_syms.at('program_number') + 1, menu_syms.at(0x060418A2)
-CAR, PLAYER_REC = 0x0605224C, 0x06051CB0
+CAR, PLAYER_REC = race_syms.var('CARS'), race_syms.var('PLAYER_RECORD')
 
 
 def main():

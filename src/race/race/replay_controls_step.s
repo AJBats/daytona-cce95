@@ -106,7 +106,7 @@ replay_controls_step:
 .L_stop_sounds_060337C8:
     .4byte stop_sounds
 .L_pool_060337CC:
-    .4byte 0x06051F92
+    .4byte DAT_06051F92
 .L_CARS_060337D0:
     .4byte CARS
 .L_CAMERA_CAR_060337D4:
@@ -114,13 +114,13 @@ replay_controls_step:
 .L_put_hood_060337D8:
     .4byte put_hood
 .L_pool_060337DC:
-    .4byte 0x06051F82
+    .4byte DAT_06051F82
 .L_clear_hud_060337E0:
     .4byte clear_hud
 .L_pool_060337E4:
-    .4byte 0x0605223C
+    .4byte DAT_0605223C
 .L_pool_060337E8:
-    .4byte 0x0605223D
+    .4byte DAT_0605223D
 .L_CAMERAS_060337EC:
     .4byte CAMERAS
 .L_fade_in_060337F0:

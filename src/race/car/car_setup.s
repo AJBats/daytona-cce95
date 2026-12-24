@@ -140,25 +140,25 @@ car_setup:
 .L_CARS_0603503C:
     .4byte CARS
 .L_pool_06035040:
-    .4byte 0x0605278C
+    .4byte DAT_0605278C
 .L_pool_06035044:
-    .4byte 0x060525FC
+    .4byte DAT_060525FC
 .L_pool_06035048:
-    .4byte 0x06052624
+    .4byte DAT_06052624
 .L_pool_0603504C:
-    .4byte 0x0605264C
+    .4byte DAT_0605264C
 .L_pool_06035050:
-    .4byte 0x06052674
+    .4byte DAT_06052674
 .L_pool_06035054:
-    .4byte 0x0605269C
+    .4byte DAT_0605269C
 .L_pool_06035058:
-    .4byte 0x060526C4
+    .4byte DAT_060526C4
 .L_pool_0603505C:
-    .4byte 0x060526EC
+    .4byte DAT_060526EC
 .L_pool_06035060:
-    .4byte 0x06052714
+    .4byte DAT_06052714
 .L_pool_06035064:
-    .4byte 0x0605273C
+    .4byte DAT_0605273C
 .L_COURSE_06035068:
     .4byte COURSE
 .L_pool_0603506C:

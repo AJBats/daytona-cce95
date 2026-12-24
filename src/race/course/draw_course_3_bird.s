@@ -65,7 +65,7 @@ DAT_06043A54:
     .2byte 0x0000
     .balign 4
 .L_pool_06043A60:
-    .4byte 0x06056998
+    .4byte DAT_06056998
 DAT_06043A64:
     mov.l .L_pool_06043A70, r6
     mov.w .L_wpool_06043A6C, r7
@@ -77,7 +77,7 @@ DAT_06043A64:
     .2byte 0x0000
     .balign 4
 .L_pool_06043A70:
-    .4byte 0x060569A4
+    .4byte DAT_060569A4
 DAT_06043A74:
     mov.l .L_pool_06043A80, r6
     mov.w .L_wpool_06043A7C, r7
@@ -89,7 +89,7 @@ DAT_06043A74:
     .2byte 0x0000
     .balign 4
 .L_pool_06043A80:
-    .4byte 0x060569A8
+    .4byte DAT_060569A8
 DAT_06043A84:
     mov.l .L_pool_06043A90, r6
     mov.w .L_wpool_06043A8C, r7
@@ -101,7 +101,7 @@ DAT_06043A84:
     .2byte 0x0000
     .balign 4
 .L_pool_06043A90:
-    .4byte 0x060569AC
+    .4byte DAT_060569AC
 DAT_06043A94:
     mov.l .L_pool_06043AA0, r6
     mov.w .L_wpool_06043A9C, r7
@@ -113,7 +113,7 @@ DAT_06043A94:
     .2byte 0x0000
     .balign 4
 .L_pool_06043AA0:
-    .4byte 0x060569D0
+    .4byte DAT_060569D0
 DAT_06043AA4:
     mov.l .L_pool_06043AB0, r6
     mov.w .L_wpool_06043AAC, r7
@@ -125,7 +125,7 @@ DAT_06043AA4:
     .2byte 0x0000
     .balign 4
 .L_pool_06043AB0:
-    .4byte 0x060569C4
+    .4byte DAT_060569C4
 DAT_06043AB4:
     mov.l .L_pool_06043AC0, r6
     mov.w .L_wpool_06043ABC, r7
@@ -137,7 +137,7 @@ DAT_06043AB4:
     .2byte 0x0000
     .balign 4
 .L_pool_06043AC0:
-    .4byte 0x060569CC
+    .4byte DAT_060569CC
 DAT_06043AC4:
     mov.l .L_pool_06043AD0, r6
     mov.w .L_wpool_06043ACC, r7
@@ -149,7 +149,7 @@ DAT_06043AC4:
     .2byte 0x0000
     .balign 4
 .L_pool_06043AD0:
-    .4byte 0x06056A10
+    .4byte DAT_06056A10
 DAT_06043AD4:
     mov.l .L_pool_06043AE0, r6
     mov.w .L_wpool_06043ADC, r7
@@ -161,7 +161,7 @@ DAT_06043AD4:
     .2byte 0x0000
     .balign 4
 .L_pool_06043AE0:
-    .4byte 0x06056A0C
+    .4byte DAT_06056A0C
 DAT_06043AE4:
     mov.l .L_pool_06043AF0, r6
     mov.w .L_wpool_06043AEC, r7
@@ -173,7 +173,7 @@ DAT_06043AE4:
     .2byte 0x0000
     .balign 4
 .L_pool_06043AF0:
-    .4byte 0x06056A18
+    .4byte DAT_06056A18
 DAT_06043AF4:
     mov.l .L_pool_06043B00, r6
     mov.w .L_wpool_06043AFC, r7
@@ -185,4 +185,4 @@ DAT_06043AF4:
     .2byte 0x0000
     .balign 4
 .L_pool_06043B00:
-    .4byte 0x06056A1C
+    .4byte DAT_06056A1C

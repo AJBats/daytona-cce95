@@ -48,7 +48,7 @@ link_results_start:
 .L_pool_06034784:
     .4byte main_link_send_value
 .L_pool_06034788:
-    .4byte 0x06052240
+    .4byte DAT_06052240
 .L_pool_0603478C:
     .4byte 0x20000000
 .L_pool_06034790:
@@ -62,7 +62,7 @@ link_results_start:
 .L_save_results_two_player_060347A0:
     .4byte save_results_two_player
 .L_pool_060347A4:
-    .4byte 0x060520CD
+    .4byte DAT_060520CD
 .L_draw_win_or_lose_060347A8:
     .4byte draw_win_or_lose
 .L_pool_060347AC:

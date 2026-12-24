@@ -54,19 +54,19 @@ load_ai_cars:
     .2byte 0xFFFF
     .balign 4
 .L_pool_060404DC:
-    .4byte 0x0605669C
+    .4byte DAT_0605669C
 .L_pool_060404E0:
-    .4byte 0x060566A0
+    .4byte DAT_060566A0
 .L_pool_060404E4:
-    .4byte 0x060566A4
+    .4byte DAT_060566A4
 .L_pool_060404E8:
-    .4byte 0x060566A8
+    .4byte DAT_060566A8
 .L_pool_060404EC:
-    .4byte 0x060566AC
+    .4byte DAT_060566AC
 .L_pool_060404F0:
-    .4byte 0x060566B0
+    .4byte DAT_060566B0
 .L_pool_060404F4:
-    .4byte 0x060565D0
+    .4byte DAT_060565D0
 .L_pool_060404F8:
     .4byte DAT_06050B78
 .L_load_models_060404FC:
@@ -76,31 +76,31 @@ load_ai_cars:
 .L_load_textures_06040504:
     .4byte load_textures
 .L_pool_06040508:
-    .4byte 0x060568AC
+    .4byte DAT_060568AC
 .L_pool_0604050C:
-    .4byte 0x060568B0
+    .4byte DAT_060568B0
 .L_pool_06040510:
-    .4byte 0x060565D0
+    .4byte DAT_060565D0
 .L_move_texture_list_06040514:
     .4byte move_texture_list
 .L_pool_06040518:
-    .4byte 0x060565D4
+    .4byte DAT_060565D4
 .L_pool_0604051C:
-    .4byte 0x060565C8
+    .4byte DAT_060565C8
 .L_pool_06040520:
-    .4byte 0x06054922
+    .4byte DAT_06054922
 .L_TWO_CARS_06040524:
     .4byte TWO_CARS
 .L_pool_06040528:
-    .4byte 0x060565CA
+    .4byte DAT_060565CA
 .L_pool_0604052C:
-    .4byte 0x060565D8
+    .4byte DAT_060565D8
 .L_pool_06040530:
-    .4byte 0x060565DC
+    .4byte DAT_060565DC
 .L_pool_06040534:
-    .4byte 0x060565E0
+    .4byte DAT_060565E0
 .L_pool_06040538:
-    .4byte 0x060565B8
+    .4byte DAT_060565B8
 .L_pool_0604053C:
     .4byte DAT_06050B90
 .L_pool_06040540:
@@ -164,18 +164,18 @@ load_ai_cars:
 .L_pool_060405A8:
     .4byte DAT_06050BE4
 .L_pool_060405AC:
-    .4byte 0x060568BC
+    .4byte DAT_060568BC
 .L_pool_060405B0:
-    .4byte 0x060568C0
+    .4byte DAT_060568C0
 .L_pool_060405B4:
-    .4byte 0x060566C8
+    .4byte DAT_060566C8
 .L_move_texture_list_060405B8:
     .4byte move_texture_list
 .L_pool_060405BC:
-    .4byte 0x06056670
+    .4byte DAT_06056670
 .L_pool_060405C0:
-    .4byte 0x060565C4
+    .4byte DAT_060565C4
 .L_pool_060405C4:
-    .4byte 0x060565D4
+    .4byte DAT_060565D4
 .L_pool_060405C8:
-    .4byte 0x060565C8
+    .4byte DAT_060565C8

@@ -137,13 +137,13 @@ one_player_cars_step:
 .L_AI_CAR_COUNT_06039858:
     .4byte AI_CAR_COUNT
 .L_pool_0603985C:
-    .4byte 0x060529A8
+    .4byte DAT_060529A8
 .L_multiply_fixed_06039860:
     .4byte multiply_fixed
 .L_pool_06039864:
-    .4byte 0x0605286C
+    .4byte DAT_0605286C
 .L_pool_06039868:
-    .4byte 0x06052850
+    .4byte DAT_06052850
 .L_0603986C:
     mov r12, r2
     shar r2

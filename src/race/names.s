@@ -5,55 +5,6 @@
     .set PADS, main_pads  /* 12 bytes a pad: held, pressed */
     .set IS_ATTRACT, main_is_attract
     .set SOUND_ON, main_sound_on  /* 0: engine_sound_step does nothing; so in the attract, in a replay and after the goal */
-    .set PAUSED, 0x06051608  /* not 0 while the race is paused: the pause menu's step, 1 to 6 */
-    .set RESTART_ASKED, 0x06051609  /* 1: race_frame restarts the race */
-    .set PAUSED_BY, 0x06051613  /* the player who paused */
-    .set RACE_RESULT, 0x06051615  /* race_frame returns it; 0 goes on */
-    .set START_PAUSES, 0x06051616  /* 1 while START pauses */
-    .set COURSE_OBJECTS_ON, 0x06051617  /* 1: race_frame runs course_objects_step, which moves the things along the course */
-    .set ENGINE_SOUND_ON, 0x06051618  /* 1: race_frame runs engine_sound_step */
-    .set RACE_DRAW_OFF, 0x06051619  /* 1: the race isn't drawn (the attract's still title) */
-    .set ATTRACT_RESULT, 0x0605161A  /* how the attract demo ended */
-    .set CURRENT_PLAYER, 0x0605161C  /* the player being run */
-    .set PLAYER_RECORDS, 0x06051BA8  /* lap records, 0x84 bytes a player */
-    .set PLAYER_RECORD_2, 0x06051C2C
-    .set PLAYER_RECORD, 0x06051CB0  /* pointer to the current player's */
-    .set RACE_LAPS, 0x06051CB4  /* laps in the race; 0xFFFF when it has no end */
-    .set RACE_CLOCK, 0x06051CB8  /* time left, seconds */
-    .set RACE_PLACE, 0x06051F54  /* the player's place, from 1 */
-    .set FADE_STATE, 0x06051F55  /* 0 none, 1 a fade runs, 2 set at once */
-    .set FADE_OFFSETS, 0x06051F58  /* the colour offsets now */
-    .set CAMERAS, 0x06051FAC  /* a camera per player, 0x74 bytes */
-    .set CAMERA_2, 0x06052020
-    .set CAMERA, 0x06052094  /* pointer to the current camera */
-    .set CAMERA_CAR, 0x06052098  /* pointer to the current car */
-    .set START_COUNTDOWN, 0x060520BA  /* ticks to GO */
-    .set SCENE_TICKS, 0x060520C8  /* ticks into goal or ending step */
-    .set GOAL_WAIT, 0x060520CA  /* ticks the goal lasts */
-    .set GOAL_STEP, 0x060520CC  /* step of goal_step */
-    .set ATTRACT_TICKS, 0x060520D6  /* ticks into CCE's attract; the ending uses it for its length */
-    .set TITLE_FADE, 0x060520D8  /* CCE's title: crossfade left */
-    .set TITLE_FADE_WAIT, 0x060520D9
-    .set CARS, 0x0605224C  /* the players' cars, 0x1D8 bytes each */
-    .set CAR_2, 0x06052424
-    .set MIRRORED, 0x060527D8  /* a byte per player: the course is mirrored */
-    .set LAST_POSITIONS, 0x060527DC  /* each car's last position with a course under it, 20 bytes a player */
-    .set CONTACT_CAR, 0x06052834  /* what a contact does to the other car */
-    .set GROUND_FRONT_A, 0x06052888  /* ground under a wheel, 20 bytes a player */
-    .set GROUND_REAR_A, 0x060528B0
-    .set GROUND_FRONT_B, 0x060528D8
-    .set GROUND_REAR_B, 0x06052900
-    .set AI_CAR_COUNT, 0x060529AC
-    .set TWO_CARS, 0x060540B4  /* 1: in one-player, a second car runs and is drawn. car_from_autopilot moves it from a recording: the ghost */
-    .set PLAYER_CONFIG, 0x060540B5  /* 6 bytes a player: key type, car, handling, gearbox, mirrored, controller id */
-    .set PAD_COPIES, 0x060540F4  /* 12 bytes a player: the pad the race reads */
-    .set COURSE, 0x06054920  /* 0 Three Seven, 1 Dinosaur Canyon, 2 Seaside Galaxy, 3 and 4 CCE's */
-    .set IS_REPLAY, 0x06054923
-    .set VIEW_MIRRORED, 0x06054925  /* not 0: draw_view flips the picture left to right; from the save byte 002FD728 at load */
-    .set RACE_STATE, 0x06054926  /* a byte per player: 0 rolling start, 1 racing, 3 goal, 6 results, 8 ending */
-    .set RACE_PHASE, 0x06054929  /* race_frame's: 1 or 2 load, 3 start, 4 race, 5 to 8 leaving */
-    .set TWO_PLAYER, 0x0605492A  /* 1 in two-player */
-    .set SECTOR_MAP, 0x06054934  /* pointer to the course's blocks */
 
 /* A player's car: 0x1D8 bytes, the first at CARS. l, w, b: its size. The computer's cars differ. */
     .set CAR_X, 0x0  /* l: position, 16.16 */

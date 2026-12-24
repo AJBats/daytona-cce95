@@ -107,7 +107,7 @@ start_setup:
 .L_put_start_strips_two_player_06030F7C:
     .4byte put_start_strips_two_player
 .L_pool_06030F80:
-    .4byte 0x06051F80
+    .4byte DAT_06051F80
 .L_IS_REPLAY_06030F84:
     .4byte IS_REPLAY
 .L_camera_to_view_2_06030F88:

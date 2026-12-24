@@ -439,7 +439,7 @@ pit_in_step:
 .L_pool_0603A4B0:
     .4byte DAT_0604FA98
 .L_pool_0603A4B4:
-    .4byte 0x06052928
+    .4byte DAT_06052928
 .L_pit_crew_setup_0603A4B8:
     .4byte pit_crew_setup
 .L_0603A4BC:

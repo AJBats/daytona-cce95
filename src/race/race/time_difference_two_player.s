@@ -69,7 +69,7 @@ time_difference_two_player:
 .L_multiply_fixed_0602C4D0:
     .4byte multiply_fixed
 .L_pool_0602C4D4:
-    .4byte 0x06051F40
+    .4byte DAT_06051F40
 .L_PLAYER_RECORD_0602C4D8:
     .4byte PLAYER_RECORD
 .L_RACE_LAPS_0602C4DC:
@@ -79,15 +79,15 @@ time_difference_two_player:
 .L_RACE_CLOCK_0602C4E4:
     .4byte RACE_CLOCK
 .L_pool_0602C4E8:
-    .4byte 0x06051D10
+    .4byte DAT_06051D10
 .L_pool_0602C4EC:
-    .4byte 0x06051CBF
+    .4byte DAT_06051CBF
 .L_pool_0602C4F0:
-    .4byte 0x06051F30
+    .4byte DAT_06051F30
 .L_pool_0602C4F4:
-    .4byte 0x06051F2C
+    .4byte DAT_06051F2C
 .L_pool_0602C4F8:
-    .4byte 0x06051CC0
+    .4byte DAT_06051CC0
 .L_time_difference_task_0602C4FC:
     .4byte time_difference_task
 .L_pool_0602C500:
@@ -95,15 +95,15 @@ time_difference_two_player:
 .L_time_difference_task_setup_0602C504:
     .4byte time_difference_task_setup
 .L_pool_0602C508:
-    .4byte 0x06051BA5
+    .4byte DAT_06051BA5
 .L_pool_0602C50C:
     .4byte 0x002FC236
 .L_CURRENT_PLAYER_0602C510:
     .4byte CURRENT_PLAYER
 .L_pool_0602C514:
-    .4byte 0x06051CC3
+    .4byte DAT_06051CC3
 .L_pool_0602C518:
-    .4byte 0x06051EF0
+    .4byte DAT_06051EF0
 .L_0602C51C:
     mov.l .L_PLAYER_RECORDS_0602C610, r4
     mov.w @(8, r4), r0

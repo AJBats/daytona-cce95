@@ -28,4 +28,4 @@ letter_corners:
     .2byte 0xFFFF
     .balign 4
 .L_pool_06032E40:
-    .4byte 0x06052146
+    .4byte DAT_06052146

@@ -65,17 +65,17 @@ time_lead_task:
 .L_TWO_PLAYER_0602C99C:
     .4byte TWO_PLAYER
 .L_pool_0602C9A0:
-    .4byte 0x060520CD
+    .4byte DAT_060520CD
 .L_pool_0602C9A4:
     .4byte 0x002FC233
 .L_pool_0602C9A8:
     .4byte 0x002FC21C
 .L_pool_0602C9AC:
-    .4byte 0x06051BA4
+    .4byte DAT_06051BA4
 .L_pool_0602C9B0:
-    .4byte 0x06051F40
+    .4byte DAT_06051F40
 .L_pool_0602C9B4:
-    .4byte 0x06051BB0
+    .4byte DAT_06051BB0
 .L_RACE_LAPS_0602C9B8:
     .4byte RACE_LAPS
 .L_pool_0602C9BC:
@@ -83,13 +83,13 @@ time_lead_task:
 .L_PLAYER_RECORD_0602C9C0:
     .4byte PLAYER_RECORD
 .L_pool_0602C9C4:
-    .4byte 0x06051F3E
+    .4byte DAT_06051F3E
 .L_pool_0602C9C8:
-    .4byte 0x06051F38
+    .4byte DAT_06051F38
 .L_pool_0602C9CC:
-    .4byte 0x06051F34
+    .4byte DAT_06051F34
 .L_pool_0602C9D0:
-    .4byte 0x06051F31
+    .4byte DAT_06051F31
 .L_time_lead_task_0602C9D4:
     .4byte time_lead_task
 .L_pool_0602C9D8:
@@ -99,7 +99,7 @@ time_lead_task:
 .L_CURRENT_PLAYER_0602C9E0:
     .4byte CURRENT_PLAYER
 .L_pool_0602C9E4:
-    .4byte 0x06051F3F
+    .4byte DAT_06051F3F
 .L_pool_0602C9E8:
     .4byte DAT_0604EFB2
 .L_pool_0602C9EC:

@@ -39,7 +39,7 @@ pause_menu_move:
 .L_pool_0602E2A4:
     .4byte 0x002E1368
 .L_pool_0602E2A8:
-    .4byte 0x06051612
+    .4byte DAT_06051612
 .L_pool_0602E2AC:
     .4byte 0x002E1394
 .L_pool_0602E2B0:

@@ -55,7 +55,7 @@ sectors_to_draw:
 .L_pool_06029FD4:
     .4byte 0x002FC233
 .L_pool_06029FD8:
-    .4byte 0x06052A10
+    .4byte DAT_06052A10
 .L_COURSE_06029FDC:
     .4byte COURSE
 .L_pool_06029FE0:

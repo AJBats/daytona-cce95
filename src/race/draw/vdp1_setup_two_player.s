@@ -44,7 +44,7 @@ vdp1_setup_two_player:
     .2byte 0x0000
     .balign 4
 .L_pool_06047A50:
-    .4byte 0x06054914
+    .4byte DAT_06054914
 .L_pool_06047A54:
     .4byte 0x0601B000
 .L_pool_06047A58:

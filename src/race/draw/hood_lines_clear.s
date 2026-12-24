@@ -39,7 +39,7 @@ hood_lines_clear:
 .L_put_tiles_added_0602E95C:
     .4byte put_tiles_added
 .L_pool_0602E960:
-    .4byte 0x06051F84
+    .4byte DAT_06051F84
 .L_CAMERA_CAR_0602E964:
     .4byte CAMERA_CAR
 .L_TWO_PLAYER_0602E968:
@@ -47,9 +47,9 @@ hood_lines_clear:
 .L_pool_0602E96C:
     .4byte 0x002FC21C
 .L_pool_0602E970:
-    .4byte 0x060520AF
+    .4byte DAT_060520AF
 .L_pool_0602E974:
-    .4byte 0x060520AB
+    .4byte DAT_060520AB
 .L_pool_0602E978:
     .4byte 0x25E68700
 .L_clear_tiles_0602E97C:

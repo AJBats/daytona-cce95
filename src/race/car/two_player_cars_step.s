@@ -397,6 +397,6 @@ two_player_cars_step:
 .L_pool_06039760:
     .4byte 0x000A0000
 .L_pool_06039764:
-    .4byte 0x060527CC
+    .4byte DAT_060527CC
 .L_how_far_to_side_06039768:
     .4byte how_far_to_side

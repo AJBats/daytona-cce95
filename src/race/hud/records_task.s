@@ -80,7 +80,7 @@ records_task:
 .L_records_blink_task_0603BA00:
     .4byte records_blink_task
 .L_pool_0603BA04:
-    .4byte 0x06052940
+    .4byte DAT_06052940
 .L_pool_0603BA08:
     .4byte 0x002FC23C
 .L_pool_0603BA0C:

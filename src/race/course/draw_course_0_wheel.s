@@ -55,10 +55,10 @@ draw_course_0_wheel:
 .L_in_view_0604344C:
     .4byte in_view
 .L_pool_06043450:
-    .4byte 0x06052E58
+    .4byte DAT_06052E58
 .L_matrix_rotate_z_06043454:
     .4byte matrix_rotate_z
 .L_pool_06043458:
-    .4byte 0x0605699C
+    .4byte DAT_0605699C
 .L_draw_model_0604345C:
     .4byte draw_model

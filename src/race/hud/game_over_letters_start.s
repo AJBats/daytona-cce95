@@ -136,4 +136,4 @@ game_over_letters_start:
     .2byte 0xFFFF
     .balign 4
 .L_pool_06032BA8:
-    .4byte 0x06052146
+    .4byte DAT_06052146

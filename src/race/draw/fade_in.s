@@ -94,8 +94,8 @@ fade_in:
 .L_FADE_STATE_0602FB84:
     .4byte FADE_STATE
 .L_pool_0602FB88:
-    .4byte 0x06051F64
+    .4byte DAT_06051F64
 .L_pool_0602FB8C:
-    .4byte 0x06051FA4
+    .4byte DAT_06051FA4
 .L_pool_0602FB90:
-    .4byte 0x06054928
+    .4byte DAT_06054928

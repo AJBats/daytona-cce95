@@ -27,6 +27,7 @@ import sys
 import main_syms
 import menu_syms  # noqa: E402
 import prog_syms
+import race_syms
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 GCC = os.path.join(ROOT, 'tools', 'sh-gcc', 'bin')
@@ -51,6 +52,7 @@ def build(work):
     assert re.fullmatch(r'[0-9A-Z .:/+-]+', v), v       # what the screen's font draws
     open(os.path.join(work, 'crash_version.h'), 'w').write(f'#define CRASH_VERSION "{v}"\n')
     open(os.path.join(work, 'main_places.h'), 'w').write(main_syms.defines())
+    open(os.path.join(work, 'race_places.h'), 'w').write(race_syms.variable_defines())
     entry_s = os.path.join(work, 'crash_entry.s')
     open(entry_s, 'w').write(main_syms.named(open(os.path.join(ROOT, 'src', 'crash_entry.s')).read()))
     env = dict(os.environ, PATH=GCC + os.pathsep + os.environ['PATH'])

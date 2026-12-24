@@ -257,9 +257,9 @@ srca_2p:
     .word  0x018C           ; texture table +8 + 48 x 8, entry +4
 .align 4
 cars_2p:
-    .long  0x0605224C
+    .long  RACE_VAR_CARS
 models_at:
-    .long  0x06056578       ; per player, 8 model header pointers
+    .long  RACE_VAR_DAT_06056578       ; per player, 8 model header pointers
 is_dusa_2p:
     .long  RACE_IS_DUSA     ; 060334FC, patches/car_choice.s: T = player r1's car is DUSA's
 vram_2p:
@@ -418,7 +418,7 @@ es_type_at:
 es_on_at:
     .long  MAIN_cd_music_on
 es_course_at:
-    .long  0x06054920
+    .long  RACE_VAR_COURSE
 es_bgm_at:
     .long  0x002FC3A2
 es_songs_at:

@@ -77,13 +77,13 @@ ending_tick:
 .L_tuning_ending_scripts_5_06032318:
     .4byte tuning_ending_scripts_5
 .L_pool_0603231C:
-    .4byte 0x06051F82
+    .4byte DAT_06051F82
 .L_SCENE_TICKS_06032320:
     .4byte SCENE_TICKS
 .L_CAMERA_CAR_06032324:
     .4byte CAMERA_CAR
 .L_pool_06032328:
-    .4byte 0x060520D4
+    .4byte DAT_060520D4
 .L_draw_ending_text_0603232C:
     .4byte draw_ending_text
 .L_pool_06032330:

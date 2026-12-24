@@ -780,9 +780,11 @@
     .include "src/race/car/tow_check_car.s"
     .include "src/race/car/two_player_catch_up.s"
 
-/* The tables at the end stay where they are, 0604E138-06051607, right before CCE's variables. The
- * room before them is what the code above can still grow by; the assembler stops with an error
- * (attempt to move .org backwards) when it's used up. */
-    .org 0x26138
+/* The tables at the end stand where CCE's did, 0604E138-06051607, with the race's variables right behind them, as
+ * long as the code above leaves room. When it doesn't, both move up (src/race/race.ld). */
+    .section .tables, "a"
     .include "src/race/asm/DAT_0604E138.s"
     .include "src/race/asm/DAT_0604F684.s"
+
+/* What the race keeps in memory */
+    .include "src/race/ram.s"

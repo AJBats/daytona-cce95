@@ -85,7 +85,7 @@ draw_course_1_wheels:
     .2byte 0x1555
     .balign 4
 .L_pool_06043564:
-    .4byte 0x06052E69
+    .4byte DAT_06052E69
 .L_matrix_push_copy_06043568:
     .4byte matrix_push_copy
 .L_matrix_translate_by_0604356C:
@@ -95,11 +95,11 @@ draw_course_1_wheels:
 .L_matrix_rotate_y_06043574:
     .4byte matrix_rotate_y
 .L_pool_06043578:
-    .4byte 0x06052E58
+    .4byte DAT_06052E58
 .L_matrix_rotate_z_0604357C:
     .4byte matrix_rotate_z
 .L_pool_06043580:
-    .4byte 0x060569A0
+    .4byte DAT_060569A0
 .L_draw_model_06043584:
     .4byte draw_model
 .L_pool_06043588:

@@ -35,7 +35,7 @@ course_first_level:
 .L_pool_0603DAA4:
     .4byte 0x060FD400
 .L_pool_0603DAA8:
-    .4byte 0x060529E0
+    .4byte DAT_060529E0
 .L_COURSE_0603DAAC:
     .4byte COURSE
 .L_pool_0603DAB0:
@@ -43,7 +43,7 @@ course_first_level:
 .L_pool_0603DAB4:
     .4byte main_divide_long
 .L_pool_0603DAB8:
-    .4byte 0x060529E4
+    .4byte DAT_060529E4
 .L_divide_long_0603DABC:
     .4byte divide_long
 .L_long_to_double_0603DAC0:
@@ -61,7 +61,7 @@ course_first_level:
 .L_AI_CAR_COUNT_0603DAD8:
     .4byte AI_CAR_COUNT
 .L_pool_0603DADC:
-    .4byte 0x060529A8
+    .4byte DAT_060529A8
 .L_0603DAE0:
     mov.l .L_pool_0603DC4C, r4
     bra .L_0603DAE8

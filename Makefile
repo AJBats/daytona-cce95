@@ -186,7 +186,7 @@ moved:
 	$(MAKE) disc $(MOVED) FILES=build/cce_files_moved DISC_OUT=build/disc_moved
 
 moved-others:
-	$(PY) tools/build_race.py --out $(RACE)
+	$(PY) tools/move_prog.py race --most 4
 	$(PY) tools/move_prog.py menu
 	$(PY) tools/move_prog.py name
 	$(PY) tools/move_prog.py backup

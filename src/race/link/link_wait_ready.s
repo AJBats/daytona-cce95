@@ -24,9 +24,9 @@ link_wait_ready:
     .2byte 0xFFFF
     .balign 4
 .L_pool_06034C90:
-    .4byte 0x0605492C
+    .4byte DAT_0605492C
 .L_pool_06034C94:
-    .4byte 0x06052248
+    .4byte DAT_06052248
 .L_clear_screens_06034C98:
     .4byte clear_screens
 .L_screens_setup_06034C9C:

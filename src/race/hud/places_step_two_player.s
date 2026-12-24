@@ -72,6 +72,6 @@ places_step_two_player:
 .L_player_ahead_0602DED4:
     .4byte player_ahead
 .L_pool_0602DED8:
-    .4byte 0x060520CD
+    .4byte DAT_060520CD
 .L_CARS_0602DEDC:
     .4byte CARS

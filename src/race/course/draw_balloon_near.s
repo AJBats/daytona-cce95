@@ -57,6 +57,6 @@ draw_balloon_near:
 .L_matrix_scale_06043928:
     .4byte matrix_scale
 .L_pool_0604392C:
-    .4byte 0x06056A38
+    .4byte DAT_06056A38
 .L_draw_model_clipped_06043930:
     .4byte draw_model_clipped

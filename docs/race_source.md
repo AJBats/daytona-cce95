@@ -53,11 +53,14 @@ first line of a named file has the address CCE had it at, and the lines after it
 ## Limits
 
 - **06028000-0602980F stays put.** The main program enters it by address.
-- **The program can't grow past 06051608.** CCE's variables start there, at fixed addresses
-  (src/race/names.s has the ones with names). The tables at the end of the program, from DAT_0604E138.s on, stay
-  at the addresses CCE had them at: race.s pins them with `.org`. The code before them has 430 bytes left to
-  grow into, and the build stops if it needs more. After that, the 105 functions named `unused_` could go: about
-  5,900 bytes.
+- **It can grow by about 3,900 bytes.** Its variables (src/race/ram.s) stand right behind it, at labels, and move up when the code
+  needs the room, up to 06057800, where the drawing library's contexts are. The build stops past that. The first
+  430 bytes move nothing: the tables at the end of the program, from DAT_0604E138.s on, stay where CCE had them
+  as long as they can (src/race/race.ld). After that, the 105 functions named `unused_` could go: about 5,900 bytes.
+- **Variables can be added** in ram.s, between two that are there or at the end. Those with a name were worked out; `DAT_` says only
+  where CCE had one. What follows a label up to the next may be part of a bigger record that starts at an earlier one, so don't
+  put anything in the middle of a group that isn't understood. race_start clears them all.
+- **The driving test needs the variables at CCE's addresses,** so it stops with a message once the code has grown past those 430 bytes.
 - **Labels that code outside the program uses have to stay:** tools/race_syms.py lists them.
 - **Patches to RACE.BIN still work** on top of the build: MUSIC=original, STAFF_ROLL and AUTOTEST use them.
   Their lines give the address CCE had the place at, and tools/race_syms.py's PATCHED says which label it is now.

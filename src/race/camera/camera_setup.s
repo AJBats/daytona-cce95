@@ -161,15 +161,15 @@ camera_setup:
 .L_course_block_at_0602FCA8:
     .4byte course_block_at
 .L_pool_0602FCAC:
-    .4byte 0x06051664
+    .4byte DAT_06051664
 .L_pool_0602FCB0:
-    .4byte 0x06051666
+    .4byte DAT_06051666
 .L_pool_0602FCB4:
     .4byte 0x002FC233
 .L_PLAYER_CONFIG_0602FCB8:
     .4byte PLAYER_CONFIG
 .L_pool_0602FCBC:
-    .4byte 0x0605493E
+    .4byte DAT_0605493E
 .L_pool_0602FCC0:
     .4byte 0x002FC237
 .L_pool_0602FCC4:

@@ -81,17 +81,17 @@ draw_sectors_slave:
 .L_pool_0602A0D8:
     .4byte main_timer_read
 .L_pool_0602A0DC:
-    .4byte 0x06051654
+    .4byte DAT_06051654
 .L_pool_0602A0E0:
-    .4byte 0x06054930
+    .4byte DAT_06054930
 .L_pool_0602A0E4:
-    .4byte 0x06051738
+    .4byte DAT_06051738
 .L_pool_0602A0E8:
-    .4byte 0x06051BA0
+    .4byte DAT_06051BA0
 .L_draw_model_clipped_0602A0EC:
     .4byte draw_model_clipped
 .L_pool_0602A0F0:
-    .4byte 0x06051658
+    .4byte DAT_06051658
 .L_pool_0602A0F4:
     .4byte 0xFFFFFE92
 .L_pool_0602A0F8:
@@ -107,6 +107,6 @@ draw_sectors_slave:
 .L_draw_model_0602A10C:
     .4byte draw_model
 .L_pool_0602A110:
-    .4byte 0x0605165C
+    .4byte DAT_0605165C
 .L_pool_0602A114:
     .4byte 0x00008000

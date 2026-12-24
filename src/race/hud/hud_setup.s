@@ -215,7 +215,7 @@ hud_setup:
     .2byte 0xFFFF
     .balign 4
 .L_pool_0602D660:
-    .4byte 0x06051F40
+    .4byte DAT_06051F40
 .L_pool_0602D664:
     .4byte 0x25E6A08C
 .L_pool_0602D668:
@@ -225,7 +225,7 @@ hud_setup:
 .L_pool_0602D670:
     .4byte 0x002E1030
 .L_pool_0602D674:
-    .4byte 0x06051CB5
+    .4byte DAT_06051CB5
 .L_pool_0602D678:
     .4byte 0x25E6A19A
 .L_pool_0602D67C:
@@ -259,11 +259,11 @@ hud_setup:
 .L_pool_0602D6B4:
     .4byte DAT_0604EFFA
 .L_pool_0602D6B8:
-    .4byte 0x0605160A
+    .4byte DAT_0605160A
 .L_pool_0602D6BC:
-    .4byte 0x06051CC2
+    .4byte DAT_06051CC2
 .L_pool_0602D6C0:
-    .4byte 0x06051F94
+    .4byte DAT_06051F94
 .L_pool_0602D6C4:
     .4byte 0x25E6A3C2
 .L_pool_0602D6C8:
@@ -301,11 +301,11 @@ hud_setup:
 .L_pool_0602D708:
     .4byte 0x002E1586
 .L_pool_0602D70C:
-    .4byte 0x06051D08
+    .4byte DAT_06051D08
 .L_pool_0602D710:
-    .4byte 0x06051D0C
+    .4byte DAT_06051D0C
 .L_pool_0602D714:
-    .4byte 0x06051CBD
+    .4byte DAT_06051CBD
 .L_pool_0602D718:
     .4byte 0x25E6AB06
 .L_pool_0602D71C:

@@ -133,7 +133,7 @@ draw_course_by_direction:
 .L_pool_0602A638:
     .4byte DAT_0602A3A4
 .L_pool_0602A63C:
-    .4byte 0x060520C6
+    .4byte DAT_060520C6
 .L_CURRENT_PLAYER_0602A640:
     .4byte CURRENT_PLAYER
 .L_pool_0602A644:
@@ -141,14 +141,14 @@ draw_course_by_direction:
 .L_pool_0602A648:
     .4byte 0x06005100
 .L_pool_0602A64C:
-    .4byte 0x0605450C
+    .4byte DAT_0605450C
 .L_draw_course_by_direction_slave_0602A650:
     .4byte draw_course_by_direction_slave
 .L_pool_0602A654:
     .4byte main_run_on_slave
 .L_pool_0602A658:
-    .4byte 0x2605173C
+    .4byte DAT_0605173C + 0x20000000  /* past the cache */
 .L_pool_0602A65C:
-    .4byte 0x06051738
+    .4byte DAT_06051738
 .L_draw_model_clipped_0602A660:
     .4byte draw_model_clipped

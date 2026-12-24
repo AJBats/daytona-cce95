@@ -35,7 +35,7 @@ car_choice_is_done:
     nop  /* align */
     .balign 4
 .L_pool_car_choice_cars_at:
-    .4byte 0x060540B6  /* each player's car, from 0, 6 bytes apart */
+    .4byte DAT_060540B6  /* each player's car, from 0, 6 bytes apart */
 .L_pool_car_choice_bodies_at:
     .4byte .L_wpool_car_choice_bodies
 .L_pool_car_choice_demo_at:
@@ -82,7 +82,7 @@ car_choice_tex_go:
 .L_pool_car_choice_is_dusa_at2:
     .4byte car_choice_is_dusa
 .L_pool_car_choice_cars_at2:
-    .4byte 0x060540B6
+    .4byte DAT_060540B6
 .L_pool_car_choice_mode_at:
     .4byte 0x002FC233  /* 2 in two-player */
 .L_pool_car_choice_tex_loader:
@@ -105,7 +105,7 @@ car_choice_number_done:
     nop
     .balign 4
 .L_pool_car_choice_number_cars:
-    .4byte 0x060540B6
+    .4byte DAT_060540B6
 .L_pool_car_choice_is_dusa_at:
     .4byte car_choice_is_dusa
     /* Each car's body, by car from 0: 0 CCE's only, 1 DUSA's or CCE's as */

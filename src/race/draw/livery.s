@@ -40,5 +40,5 @@ livery_livery_done:
 .L_pool_livery_relocate_at:
     .4byte move_texture_list
 .L_pool_livery_transmission_at:
-    .4byte 0x060540B8
+    .4byte DAT_060540B8
     .balign 4

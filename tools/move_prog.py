@@ -7,7 +7,8 @@ Writes build/<name>_moved/<name>.bin and .elf: src/<name> with 4 to 60 bytes (--
 first. They hold FFFF, which is no instruction, so code that goes where something was stops the program at
 once, with the crash screen. An address the source has as a number still leads to the old place, and shows.
 Where the assembler can't reach over the bytes, because the two files share constants or branch to each
-other, none are put; how many is printed. Of tuning, which has no room for more, the files change places. The result is for a test disc: make moved, or make disc MENU=build/menu_moved/menu.bin
+other, none are put; how many is printed. Of tuning, which has no room for more, the files change places. The
+race's variables, right behind its tables, move with them. The result is for a test disc: make moved, or make disc MENU=build/menu_moved/menu.bin
 """
 import argparse
 import os
@@ -18,6 +19,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import main_syms  # noqa: E402
+import tuning_syms  # noqa: E402
 from build_prog import ALONE, BASES, OVERLAY, ROOM  # noqa: E402
 from build_race import ROOT, TOOLS  # noqa: E402
 from race_syms import elf_labels  # noqa: E402
@@ -38,6 +40,8 @@ def main():
     base = BASES.get(a.name, OVERLAY)
     lines = open(os.path.join(ROOT, 'src', a.name, a.name + '.s')).read().splitlines()
     files = [i for i, line in enumerate(lines) if '.include' in line]
+    if a.name == 'race':    # what the main program enters by address stays, and the names have no bytes
+        files = files[next(n for n, i in enumerate(files) if 'race/pause_step.s' in lines[i]):]
     rnd = random.Random(a.seed)
     pads = {i: 4 * rnd.randint(1, a.most // 4) for i in files[1:]}
     if a.name in ROOM:      # no room for bytes in between: its files the other way round
@@ -69,7 +73,11 @@ def main():
     if r.returncode:
         sys.exit(r.stderr[:3000])
     names = [] if a.name in ALONE else [main_syms.linker_names(stem + '_main.ld')]
-    for cmd in ([a.tools + 'ld', f'--defsym=program_base={base:#x}', '-T', os.path.join(ROOT, 'src', 'overlay.ld'), stem + '.o', *names, '-o', stem + '.elf'],
+    script = 'overlay.ld'
+    if a.name == 'race':
+        script = os.path.join('race', 'race.ld')
+        names.append(tuning_syms.linker_names(stem + '_tuning.ld'))
+    for cmd in ([a.tools + 'ld', f'--defsym=program_base={base:#x}', '-T', os.path.join(ROOT, 'src', script), stem + '.o', *names, '-o', stem + '.elf'],
                 [a.tools + 'objcopy', '-O', 'binary', stem + '.elf', stem + '.bin']):
         subprocess.run(cmd, check=True)
     data = open(stem + '.bin', 'rb').read()

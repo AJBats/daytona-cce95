@@ -103,11 +103,11 @@ first_car_tick:
     .2byte 0x00A0  /* race lens, was 0xE0 */
     .balign 4
 .L_pool_06034D6C:
-    .4byte 0x060527CC
+    .4byte DAT_060527CC
 .L_pool_06034D70:
-    .4byte 0x060527D0
+    .4byte DAT_060527D0
 .L_pool_06034D74:
-    .4byte 0x060527D4
+    .4byte DAT_060527D4
 .L_pool_06034D78:
     .4byte 0x002FC233
 .L_TWO_CARS_06034D7C:

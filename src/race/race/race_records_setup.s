@@ -134,15 +134,15 @@ race_records_setup:
 .L_pool_0602B314:
     .4byte DAT_0604EF4E
 .L_pool_0602B318:
-    .4byte 0x06051CBA
+    .4byte DAT_06051CBA
 .L_pool_0602B31C:
-    .4byte 0x06051CB6
+    .4byte DAT_06051CB6
 .L_pool_0602B320:
-    .4byte 0x06051CBC
+    .4byte DAT_06051CBC
 .L_pool_0602B324:
-    .4byte 0x06051CBB
+    .4byte DAT_06051CBB
 .L_pool_0602B328:
-    .4byte 0x06051F40
+    .4byte DAT_06051F40
 .L_pool_0602B32C:
     .4byte 0x002FC235
 .L_pool_0602B330:
@@ -304,19 +304,19 @@ race_records_setup:
 .L_PLAYER_RECORDS_0602B454:
     .4byte PLAYER_RECORDS
 .L_pool_0602B458:
-    .4byte 0x06051CBE
+    .4byte DAT_06051CBE
 .L_pool_0602B45C:
-    .4byte 0x06051CBD
+    .4byte DAT_06051CBD
 .L_pool_0602B460:
-    .4byte 0x0605223D
+    .4byte DAT_0605223D
 .L_pool_0602B464:
     .4byte 0x002FC39D
 .L_pool_0602B468:
     .4byte 0x002FC39B
 .L_pool_0602B46C:
-    .4byte 0x06051F40
+    .4byte DAT_06051F40
 .L_pool_0602B470:
-    .4byte 0x06051CBF
+    .4byte DAT_06051CBF
 .L_0602B474:
     mov.l .L_pool_0602B64C, r1
     bra .L_0602B484
@@ -580,21 +580,21 @@ race_records_setup:
     .2byte 0xFFFF
     .balign 4
 .L_pool_0602B64C:
-    .4byte 0x06051CBF
+    .4byte DAT_06051CBF
 .L_pool_0602B650:
-    .4byte 0x06051D10
+    .4byte DAT_06051D10
 .L_pool_0602B654:
     .4byte 0x002FC334
 .L_pool_0602B658:
-    .4byte 0x06051EF0
+    .4byte DAT_06051EF0
 .L_pool_0602B65C:
-    .4byte 0x06051E00
+    .4byte DAT_06051E00
 .L_pool_0602B660:
     .4byte 0x002FC20C
 .L_pool_0602B664:
     .4byte 0x7FFFFFFF
 .L_pool_0602B668:
-    .4byte 0x06051D0C
+    .4byte DAT_06051D0C
 .L_pool_0602B66C:
     .4byte 0x00210F00
 .L_pool_0602B670:
@@ -614,36 +614,36 @@ race_records_setup:
 .L_pool_0602B68C:
     .4byte 0x002FC23C
 .L_pool_0602B690:
-    .4byte 0x06051D08
+    .4byte DAT_06051D08
 .L_pool_0602B694:
-    .4byte 0x06051F38
+    .4byte DAT_06051F38
 .L_pool_0602B698:
-    .4byte 0x06051F34
+    .4byte DAT_06051F34
 .L_pool_0602B69C:
-    .4byte 0x06051F31
+    .4byte DAT_06051F31
 .L_pool_0602B6A0:
-    .4byte 0x06051F3E
+    .4byte DAT_06051F3E
 .L_pool_0602B6A4:
     .4byte 0x002FD5B9
 .L_pool_0602B6A8:
-    .4byte 0x06051CC3
+    .4byte DAT_06051CC3
 .L_PLAYER_RECORDS_0602B6AC:
     .4byte PLAYER_RECORDS
 .L_PLAYER_RECORD_0602B6B0:
     .4byte PLAYER_RECORD
 .L_pool_0602B6B4:
-    .4byte 0x06051BA4
+    .4byte DAT_06051BA4
 .L_pool_0602B6B8:
-    .4byte 0x06051BA5
+    .4byte DAT_06051BA5
 .L_pool_0602B6BC:
-    .4byte 0x06051CC1
+    .4byte DAT_06051CC1
 .L_pool_0602B6C0:
-    .4byte 0x06051CC2
+    .4byte DAT_06051CC2
 .L_pool_0602B6C4:
     .4byte DAT_0604EFA8
 .L_pool_0602B6C8:
-    .4byte 0x0605160A
+    .4byte DAT_0605160A
 .L_pool_0602B6CC:
     .4byte DAT_0604EFAD
 .L_pool_0602B6D0:
-    .4byte 0x06051F42
+    .4byte DAT_06051F42

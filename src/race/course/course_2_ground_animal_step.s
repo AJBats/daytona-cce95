@@ -113,15 +113,15 @@ course_2_ground_animal_step:
     .2byte 0xFFFF
     .balign 4
 .L_pool_06042A94:
-    .4byte 0x06053644
+    .4byte DAT_06053644
 .L_pool_06042A98:
     .4byte DAT_060512BC
 .L_pool_06042A9C:
     .4byte main_fill_bytes
 .L_pool_06042AA0:
-    .4byte 0x06053D24
+    .4byte DAT_06053D24
 .L_pool_06042AA4:
-    .4byte 0x06053D26
+    .4byte DAT_06053D26
 .L_car_in_blocks_06042AA8:
     .4byte car_in_blocks
 .L_pool_06042AAC:

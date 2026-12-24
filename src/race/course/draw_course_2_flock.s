@@ -63,7 +63,7 @@ draw_course_2_flock:
 .L_draw_course_2_flying_animal_06042CCC:
     .4byte draw_course_2_flying_animal
 .L_pool_06042CD0:
-    .4byte 0x06053D24
+    .4byte DAT_06053D24
 .L_pool_06042CD4:
     .4byte 0xFFD80000
 .L_pool_06042CD8:

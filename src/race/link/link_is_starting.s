@@ -28,7 +28,7 @@ link_is_starting:
 .L_pool_060346B4:
     .4byte main_link_on
 .L_pool_060346B8:
-    .4byte 0x06052248
+    .4byte DAT_06052248
 .L_PADS_060346BC:
     .4byte PADS
 .L_pool_060346C0:

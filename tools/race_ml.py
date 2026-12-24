@@ -58,6 +58,7 @@ from fastmed import Link, START, DOWN, UP, A, C, B, LEFT, RIGHT  # noqa: E402
 import main_syms  # noqa: E402
 import menu_syms  # noqa: E402
 import prog_syms  # noqa: E402
+import race_syms  # noqa: E402
 
 COURSES = ['t7', 'dino', 'sea', 'np', 'desert']
 
@@ -66,16 +67,16 @@ PLAIN = bool(os.environ.get('PLAIN_CCE'))
 PROGRAM = 0x06019A21 if PLAIN else main_syms.at('program_number') + 1
 TITLE_STATE, SCREEN, MENU_CURSOR = (a if PLAIN else menu_syms.at(a) for a in (0x060418A2, 0x0604236A, 0x06052CA4))
 COURSE = 0x002FC22F
-RACE_STATE, PLAYER_REC, RACE_LAPS = 0x06054926, 0x06051CB0, 0x06051CB4
+RACE_STATE, PLAYER_REC, RACE_LAPS, PLACE, CAR, COUNTDOWN, KEY_CONFIG = (
+    (0x06054926, 0x06051CB0, 0x06051CB4, 0x06051F54, 0x0605224C, 0x060520BA, 0x0605273C) if PLAIN else
+    map(race_syms.var, ('RACE_STATE', 'PLAYER_RECORD', 'RACE_LAPS', 'RACE_PLACE', 'CARS', 'START_COUNTDOWN', 'DAT_0605273C')))
+# PLACE counts from 1; COUNTDOWN is the standing start's, ticks to GO (a word)
 RACING, GOAL = 1, 3                         # race states; any other end of racing is the time running out
 PROMPT_YES = 0x0603C3D2 if PLAIN else prog_syms.at('name', 'replay_chosen')                     # the records' REPLAY?: 1 YES, 0 NO
-PLACE = 0x06051F54                          # 1-based
-CAR = 0x0605224C
 DRONES, DRONE_SLOT, CAR_SLOTS = 0x060FC000, 0x200, range(10, 30)   # the cars near the player: x, z at +0, +8
 # a word the game's loop counts up once a pass: a race tick. It is in the crash screen (tools/crash.py), on our disc only
 TICK, TICK_WIDTH = 0x06019182 if PLAIN else main_syms.at('crash_screen') + 0x782, 2
 RECORDING, RECORDING_SIZE = 0x00200000, 12288
-COUNTDOWN = 0x060520BA                      # the standing start: ticks to GO (a word)
 
 GAS, BRAKE = B, C                           # TYPE A
 SHIFT_UP, SHIFT_DOWN = fastmed.R, fastmed.L  # TYPE A, the manual gearbox
@@ -87,7 +88,6 @@ STEER, PEDALS = LEFT | RIGHT, GAS | BRAKE
 # first tick (H_GATE_CONFIG over +0x14: shift up, shift down (none: an H gate), gas, brake, gears 1-4,
 # right, left, as game pad word masks). The user drops from 4th to 1st in a tick to start a slide on
 # Dinosaur Canyon; TYPE A's shifts take four ticks for it, and the car slows on the way.
-KEY_CONFIG = 0x0605273C
 H_GATE = [fastmed.X, fastmed.Y, fastmed.Z, fastmed.R]
 H_GATE_CONFIG = struct.pack('>10H', 0, 0, 0x0100, 0x0600, 0x0040, 0x0020, 0x0010, 0x0080, 0x8000, 0x4000)
 

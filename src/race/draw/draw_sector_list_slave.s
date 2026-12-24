@@ -79,8 +79,8 @@ draw_sector_list_slave:
 .L_SECTOR_MAP_0602A294:
     .4byte SECTOR_MAP
 .L_pool_0602A298:
-    .4byte 0x0605173C
+    .4byte DAT_0605173C
 .L_pool_0602A29C:
-    .4byte 0x06051738
+    .4byte DAT_06051738
 .L_draw_model_clipped_0602A2A0:
     .4byte draw_model_clipped

@@ -31,7 +31,7 @@ hoods_hood_none:
 .L_pool_hoods_is_dusa_at:
     .4byte car_choice_is_dusa  /* car_choice: T = player r1's car on DUSA's body */
 .L_pool_hoods_gears_at:
-    .4byte 0x060540B8  /* each player's gearbox, 6 bytes apart: 0 automatic */
+    .4byte DAT_060540B8  /* each player's gearbox, 6 bytes apart: 0 automatic */
 .L_pool_hoods_name_at:
     .4byte .L_pool_hoods_name
 .L_pool_hoods_names_at:

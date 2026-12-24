@@ -36,6 +36,6 @@ draw_big_wheel_cabin:
 .L_in_view_06043848:
     .4byte in_view
 .L_pool_0604384C:
-    .4byte 0x06056A04
+    .4byte DAT_06056A04
 .L_draw_model_06043850:
     .4byte draw_model

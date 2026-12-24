@@ -31,7 +31,7 @@ fade_to:
 .L_pool_0602FAB8:
     .4byte 0x25F80114
 .L_pool_0602FABC:
-    .4byte 0x06051F64
+    .4byte DAT_06051F64
 .L_FADE_OFFSETS_0602FAC0:
     .4byte FADE_OFFSETS
 .L_FADE_STATE_0602FAC4:

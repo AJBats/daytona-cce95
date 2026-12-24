@@ -112,13 +112,13 @@ draw_course_by_direction_two_player:
 .L_pool_0602B0DC:
     .4byte DAT_0602A3A4
 .L_pool_0602B0E0:
-    .4byte 0x060520C6
+    .4byte DAT_060520C6
 .L_pool_0602B0E4:
-    .4byte 0x0605173C
+    .4byte DAT_0605173C
 .L_pool_0602B0E8:
-    .4byte 0x0605193C
+    .4byte DAT_0605193C
 .L_pool_0602B0EC:
-    .4byte 0x06051738
+    .4byte DAT_06051738
 .L_draw_model_clipped_0602B0F0:
     .4byte draw_model_clipped
 .L_0602B0F4:

@@ -20,4 +20,4 @@ vdp1_last_commands:
     .2byte 0x8000
     .balign 4
 .L_pool_06047AFC:
-    .4byte 0x0605490C
+    .4byte DAT_0605490C

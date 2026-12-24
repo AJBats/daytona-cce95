@@ -48,13 +48,13 @@ link_buckets_slave:
     .2byte 0x01AC
     .balign 4
 .L_pool_0604788C:
-    .4byte 0x0605490C
+    .4byte DAT_0605490C
 .L_pool_06047890:
     .4byte main_wait_slave
 .L_pool_06047894:
     .4byte 0xFFFFFE92
 .L_pool_06047898:
-    .4byte 0x06054914
+    .4byte DAT_06054914
 .L_pool_0604789C:
     .4byte 0x26003F00
 .L_link_buckets_slave_060478A0:

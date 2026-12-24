@@ -80,11 +80,11 @@ pit_check:
     mov r12, r6
     .balign 4
 .L_pool_06031490:
-    .4byte 0x060520BE
+    .4byte DAT_060520BE
 .L_TWO_CARS_06031494:
     .4byte TWO_CARS
 .L_pool_06031498:
-    .4byte 0x060520B8
+    .4byte DAT_060520B8
 .L_COURSE_0603149C:
     .4byte COURSE
 .L_CAMERA_CAR_060314A0:
@@ -236,21 +236,21 @@ pit_check:
 .L_RACE_LAPS_060315B4:
     .4byte RACE_LAPS
 .L_pool_060315B8:
-    .4byte 0x060520BE
+    .4byte DAT_060520BE
 .L_pool_060315BC:
-    .4byte 0x060520C0
+    .4byte DAT_060520C0
 .L_pool_060315C0:
-    .4byte 0x060520C2
+    .4byte DAT_060520C2
 .L_pool_060315C4:
-    .4byte 0x060520C6
+    .4byte DAT_060520C6
 .L_pool_060315C8:
-    .4byte 0x06051F82
+    .4byte DAT_06051F82
 .L_CAMERA_060315CC:
     .4byte CAMERA
 .L_pool_060315D0:
-    .4byte 0x06051F9D
+    .4byte DAT_06051F9D
 .L_pool_060315D4:
-    .4byte 0x06051F9F
+    .4byte DAT_06051F9F
 .L_IS_REPLAY_060315D8:
     .4byte IS_REPLAY
 .L_camera_to_car_060315DC:

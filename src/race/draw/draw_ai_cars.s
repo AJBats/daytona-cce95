@@ -106,11 +106,11 @@ car_job_cars_body:
 .L_pool_0603E500:
     .4byte 0xFFFFFFD0
 .L_pool_0603E504:
-    .4byte 0x0605410C
+    .4byte DAT_0605410C
 .L_AI_CAR_COUNT_0603E508:
     .4byte AI_CAR_COUNT
 .L_pool_0603E50C:
-    .4byte 0x060529A8
+    .4byte DAT_060529A8
 .L_draw_ai_car_0603E510:
     .4byte draw_ai_car
 .L_0603E514:
@@ -133,7 +133,7 @@ car_job_cars_body:
     .2byte 0x0084
     .balign 4
 .L_pool_0603E530:
-    .4byte 0x06052A05
+    .4byte DAT_06052A05
 .L_0603E534:
     stc.l gbr, @-r15
     mov r5, r14
@@ -151,7 +151,7 @@ car_job_cars_body:
     nop
     .balign 4
 .L_pool_0603E550:
-    .4byte 0x0605173C
+    .4byte DAT_0605173C
 .L_0603E554:
     mov.l r4, @-r15
     mov.l r5, @-r15
@@ -251,7 +251,7 @@ car_job_cars_body:
 .L_PAUSED_0603E64C:
     .4byte PAUSED
 .L_pool_0603E650:
-    .4byte 0x0605161B
+    .4byte DAT_0605161B
 .L_ai_wheels_turn_0603E654:
     .4byte ai_wheels_turn
 .L_draw_ai_car_0603E658:

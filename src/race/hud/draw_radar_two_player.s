@@ -60,7 +60,7 @@ draw_radar_two_player:
     .2byte 0x00B0
     .balign 4
 .L_pool_06044B04:
-    .4byte 0x06054910
+    .4byte DAT_06054910
 .L_CARS_06044B08:
     .4byte CARS
 .L_CAR_2_06044B0C:

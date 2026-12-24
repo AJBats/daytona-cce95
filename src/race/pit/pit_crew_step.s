@@ -32,7 +32,7 @@ pit_crew_step:
     .2byte 0xFFFF
     .balign 4
 .L_pool_06042F5C:
-    .4byte 0x06053DEC
+    .4byte DAT_06053DEC
 .L_06042F60:
     mov.w @(4, r11), r0
     mov #0x0, r4

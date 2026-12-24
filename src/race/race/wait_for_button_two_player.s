@@ -35,13 +35,13 @@ wait_for_button_two_player:
     .2byte 0xFFFF
     .balign 4
 .L_pool_060348E0:
-    .4byte 0x060540B6
+    .4byte DAT_060540B6
 .L_pool_060348E4:
-    .4byte 0x060523C1
+    .4byte DAT_060523C1
 .L_COURSE_060348E8:
     .4byte COURSE
 .L_pool_060348EC:
-    .4byte 0x06051BC4
+    .4byte DAT_06051BC4
 .L_pool_060348F0:
     .4byte main_xband_end_call
 .L_SCENE_TICKS_060348F4:

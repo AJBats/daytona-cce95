@@ -95,6 +95,6 @@ draw_setup:
 .L_COURSE_06029A3C:
     .4byte COURSE
 .L_pool_06029A40:
-    .4byte 0x06051738
+    .4byte DAT_06051738
 .L_link_commands_call_06029A44:
     .4byte link_commands_call

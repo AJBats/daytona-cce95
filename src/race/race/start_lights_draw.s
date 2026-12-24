@@ -111,7 +111,7 @@ start_lights_draw:
     .2byte 0x0096
     .balign 4
 .L_pool_060432B4:
-    .4byte 0x06054044
+    .4byte DAT_06054044
 .L_pool_060432B8:
     .4byte main_fill_bytes
 .L_start_signal_lights_start_060432BC:

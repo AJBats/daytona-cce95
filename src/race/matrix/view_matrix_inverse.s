@@ -27,9 +27,9 @@ view_matrix_inverse:
     .2byte 0x0000
     .balign 4
 .L_pool_06029CC8:
-    .4byte 0x06051B40
+    .4byte DAT_06051B40
 .L_pool_06029CCC:
-    .4byte 0x06051B70
+    .4byte DAT_06051B70
 .L_VIEW_MIRRORED_06029CD0:
     .4byte VIEW_MIRRORED
 .L_matrix_store_06029CD4:

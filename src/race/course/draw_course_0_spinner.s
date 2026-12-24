@@ -55,10 +55,10 @@ draw_course_0_spinner:
 .L_in_view_060434BC:
     .4byte in_view
 .L_pool_060434C0:
-    .4byte 0x06052E58
+    .4byte DAT_06052E58
 .L_matrix_rotate_y_060434C4:
     .4byte matrix_rotate_y
 .L_pool_060434C8:
-    .4byte 0x06056994
+    .4byte DAT_06056994
 .L_draw_model_060434CC:
     .4byte draw_model

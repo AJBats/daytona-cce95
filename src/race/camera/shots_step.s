@@ -111,9 +111,9 @@ shots_step:
 .L_pool_06031FE8:
     .4byte main_fade_cd_out
 .L_pool_06031FEC:
-    .4byte 0x060520D1
+    .4byte DAT_060520D1
 .L_pool_06031FF0:
-    .4byte 0x060520DC
+    .4byte DAT_060520DC
 .L_CAMERA_CAR_06031FF4:
     .4byte CAMERA_CAR
 .L_player_chase_camera_step_06031FF8:
@@ -121,10 +121,10 @@ shots_step:
 .L_look_at_car_06031FFC:
     .4byte look_at_car
 .L_pool_06032000:
-    .4byte 0x060520E0
+    .4byte DAT_060520E0
 .L_camera_script_step_06032004:
     .4byte camera_script_step
 .L_pool_06032008:
-    .4byte 0x060520D0
+    .4byte DAT_060520D0
 .L_pool_0603200C:
-    .4byte 0x060520D4
+    .4byte DAT_060520D4

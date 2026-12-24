@@ -148,7 +148,7 @@ reflection_out:
 .L_pool_reflection_state_at:
     .4byte .L_pool_reflection_state
 .L_pool_reflection_model_at:
-    .4byte 0x0605666C  /* PLCAR09.MDL as loaded */
+    .4byte DAT_0605666C  /* PLCAR09.MDL as loaded */
 .L_pool_reflection_vram:
     .4byte 0x25C00000  /* VDP1 VRAM */
 .L_pool_reflection_block_at:

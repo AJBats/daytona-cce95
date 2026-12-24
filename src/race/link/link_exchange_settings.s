@@ -127,9 +127,9 @@ link_exchange_settings:
 .L_pool_06034B88:
     .4byte 0x0000F000
 .L_pool_06034B8C:
-    .4byte 0x0605493E
+    .4byte DAT_0605493E
 .L_pool_06034B90:
-    .4byte 0x0605493C
+    .4byte DAT_0605493C
 .L_06034B94:
     mov #-0x1, r4
 .L_06034B96:

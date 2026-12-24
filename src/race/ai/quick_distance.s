@@ -34,11 +34,11 @@ quick_distance:
 .L_ai_cars_step_two_player_0603FC3C:
     .4byte ai_cars_step_two_player
 .L_pool_0603FC40:
-    .4byte 0x060529AD
+    .4byte DAT_060529AD
 .L_AI_CAR_COUNT_0603FC44:
     .4byte AI_CAR_COUNT
 .L_pool_0603FC48:
-    .4byte 0x060529A8
+    .4byte DAT_060529A8
 .L_pool_0603FC4C:
     .4byte 0x000A0000
 .L_pool_0603FC50:
@@ -56,4 +56,4 @@ quick_distance:
 .L_pool_0603FC68:
     .4byte 0x00190000
 .L_pool_0603FC6C:
-    .4byte 0x060529F8
+    .4byte DAT_060529F8

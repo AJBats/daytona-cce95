@@ -32,17 +32,17 @@ unused_debug_changed_setup:
 .L_TWO_PLAYER_06030E74:
     .4byte TWO_PLAYER
 .L_pool_06030E78:
-    .4byte 0x060520A4
+    .4byte DAT_060520A4
 .L_pool_06030E7C:
     .4byte main_play_sound
 .L_pool_06030E80:
-    .4byte 0x060520AF
+    .4byte DAT_060520AF
 .L_CAMERA_CAR_06030E84:
     .4byte CAMERA_CAR
 .L_pool_06030E88:
-    .4byte 0x060520AB
+    .4byte DAT_060520AB
 .L_pool_06030E8C:
-    .4byte 0x060520AD
+    .4byte DAT_060520AD
 .L_pool_06030E90:
     .4byte main_sound_command_88
 .L_second_car_tick_slave_06030E94:
@@ -54,7 +54,7 @@ unused_debug_changed_setup:
 .L_pool_06030EA0:
     .4byte DAT_0603EA0A
 .L_pool_06030EA4:
-    .4byte 0x060520B2
+    .4byte DAT_060520B2
 .L_pool_06030EA8:
     .4byte main_text_address
 .L_pool_06030EAC:
@@ -62,7 +62,7 @@ unused_debug_changed_setup:
 .L_pool_06030EB0:
     .4byte main_print_text
 .L_pool_06030EB4:
-    .4byte 0x060520B4
+    .4byte DAT_060520B4
 .L_pool_06030EB8:
     .4byte main_print_signed
 .L_pool_06030EBC:

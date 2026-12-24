@@ -29,4 +29,4 @@ draw_ghost_car:
 .L_pool_060405F0:
     .4byte 0x002FC39F
 .L_pool_060405F4:
-    .4byte 0x06052E58
+    .4byte DAT_06052E58

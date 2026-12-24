@@ -31,16 +31,14 @@ set_color_offsets:
 .L_pool_0602F37C:
     .4byte 0x25E6A000
 .L_pool_0602F380:
-    .2byte 0x0605
-.L_0602F382:
-    .2byte 0x4925
+    .4byte VIEW_MIRRORED
     .balign 4
 .L_pool_0602F384:
     .4byte DAT_0604D190
 .L_put_tiles_0602F388:
     .4byte put_tiles
 .L_pool_0602F38C:
-    .4byte 0x06051F92
+    .4byte DAT_06051F92
 .L_clear_tiles_0602F390:
     .4byte clear_tiles
 .L_pool_0602F394:
@@ -58,18 +56,16 @@ set_color_offsets:
 .L_CURRENT_PLAYER_0602F3AC:
     .4byte CURRENT_PLAYER
 .L_pool_0602F3B0:
-    .2byte 0x0605
-.L_0602F3B2:
-    .2byte 0x1608
+    .4byte PAUSED
     .balign 4
 .L_pool_0602F3B4:
-    .4byte 0x06051F30
+    .4byte DAT_06051F30
 .L_pool_0602F3B8:
-    .4byte 0x06051F2C
+    .4byte DAT_06051F2C
 .L_pool_0602F3BC:
     .4byte main_task_remove
 .L_pool_0602F3C0:
-    .4byte 0x06051F48
+    .4byte DAT_06051F48
 .L_pool_0602F3C4:
     .4byte 0x25E6A016
 .L_pool_0602F3C8:

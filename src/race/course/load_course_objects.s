@@ -59,51 +59,51 @@ load_course_objects:
     nop
     .balign 4
 .L_pool_06041118:
-    .4byte 0x060530C0
+    .4byte DAT_060530C0
 .L_pool_0604111C:
-    .4byte 0x06052E58
+    .4byte DAT_06052E58
 .L_pool_06041120:
-    .4byte 0x0605696A
+    .4byte DAT_0605696A
 .L_pool_06041124:
-    .4byte 0x06054E8C
+    .4byte DAT_06054E8C
 .L_pool_06041128:
-    .4byte 0x06054E90
+    .4byte DAT_06054E90
 .L_pool_0604112C:
-    .4byte 0x06054E94
+    .4byte DAT_06054E94
 .L_pool_06041130:
-    .4byte 0x06054E98
+    .4byte DAT_06054E98
 .L_pool_06041134:
-    .4byte 0x06054E9C
+    .4byte DAT_06054E9C
 .L_pool_06041138:
-    .4byte 0x06054E5C
+    .4byte DAT_06054E5C
 .L_pool_0604113C:
-    .4byte 0x06056976
+    .4byte DAT_06056976
 .L_pool_06041140:
-    .4byte 0x06054EB8
+    .4byte DAT_06054EB8
 .L_pool_06041144:
-    .4byte 0x06054EBC
+    .4byte DAT_06054EBC
 .L_pool_06041148:
-    .4byte 0x06054EC0
+    .4byte DAT_06054EC0
 .L_pool_0604114C:
-    .4byte 0x06054EC4
+    .4byte DAT_06054EC4
 .L_pool_06041150:
-    .4byte 0x06054F40
+    .4byte DAT_06054F40
 .L_pool_06041154:
-    .4byte 0x06054F44
+    .4byte DAT_06054F44
 .L_pool_06041158:
-    .4byte 0x06056982
+    .4byte DAT_06056982
 .L_pool_0604115C:
-    .4byte 0x06054EA0
+    .4byte DAT_06054EA0
 .L_pool_06041160:
-    .4byte 0x06054EA4
+    .4byte DAT_06054EA4
 .L_pool_06041164:
-    .4byte 0x06054EA8
+    .4byte DAT_06054EA8
 .L_pool_06041168:
-    .4byte 0x06054EAC
+    .4byte DAT_06054EAC
 .L_pool_0604116C:
-    .4byte 0x06054EB0
+    .4byte DAT_06054EB0
 .L_pool_06041170:
-    .4byte 0x06054EB4
+    .4byte DAT_06054EB4
 .L_pool_06041174:
     .4byte DAT_0604EC56
 .L_pool_06041178:
@@ -111,7 +111,7 @@ load_course_objects:
 .L_COURSE_0604117C:
     .4byte COURSE
 .L_pool_06041180:
-    .4byte 0x06056990
+    .4byte DAT_06056990
 .L_pool_06041184:
     .4byte DAT_0604EC54
 .L_load_models_06041188:
@@ -121,11 +121,11 @@ load_course_objects:
 .L_load_textures_06041190:
     .4byte load_textures
 .L_pool_06041194:
-    .4byte 0x06056A50
+    .4byte DAT_06056A50
 .L_pool_06041198:
-    .4byte 0x06056A54
+    .4byte DAT_06056A54
 .L_pool_0604119C:
-    .4byte 0x06056990
+    .4byte DAT_06056990
 .L_move_texture_list_060411A0:
     .4byte move_texture_list
 .L_060411A4:
@@ -249,55 +249,55 @@ load_course_objects:
     .2byte 0x0440
     .balign 4
 .L_pool_0604128C:
-    .4byte 0x06056900
+    .4byte DAT_06056900
 .L_pool_06041290:
-    .4byte 0x06054C00
+    .4byte DAT_06054C00
 .L_pool_06041294:
-    .4byte 0x06054C14
+    .4byte DAT_06054C14
 .L_pool_06041298:
-    .4byte 0x06054C18
+    .4byte DAT_06054C18
 .L_pool_0604129C:
-    .4byte 0x06054C30
+    .4byte DAT_06054C30
 .L_pool_060412A0:
-    .4byte 0x06056908
+    .4byte DAT_06056908
 .L_pool_060412A4:
-    .4byte 0x06054C34
+    .4byte DAT_06054C34
 .L_pool_060412A8:
-    .4byte 0x06054C38
+    .4byte DAT_06054C38
 .L_pool_060412AC:
-    .4byte 0x06056976
+    .4byte DAT_06056976
 .L_pool_060412B0:
-    .4byte 0x06054BF0
+    .4byte DAT_06054BF0
 .L_pool_060412B4:
-    .4byte 0x06054BF8
+    .4byte DAT_06054BF8
 .L_pool_060412B8:
-    .4byte 0x06054BE8
+    .4byte DAT_06054BE8
 .L_pool_060412BC:
     .4byte 0x002FC233
 .L_pool_060412C0:
-    .4byte 0x060568C4
+    .4byte DAT_060568C4
 .L_pool_060412C4:
-    .4byte 0x060568EC
+    .4byte DAT_060568EC
 .L_pool_060412C8:
-    .4byte 0x06054BEC
+    .4byte DAT_06054BEC
 .L_pool_060412CC:
-    .4byte 0x06054BF4
+    .4byte DAT_06054BF4
 .L_pool_060412D0:
-    .4byte 0x06054C04
+    .4byte DAT_06054C04
 .L_pool_060412D4:
-    .4byte 0x06054C0C
+    .4byte DAT_06054C0C
 .L_pool_060412D8:
-    .4byte 0x06054C08
+    .4byte DAT_06054C08
 .L_pool_060412DC:
-    .4byte 0x06054C10
+    .4byte DAT_06054C10
 .L_pool_060412E0:
-    .4byte 0x06054C1C
+    .4byte DAT_06054C1C
 .L_pool_060412E4:
-    .4byte 0x06054C28
+    .4byte DAT_06054C28
 .L_pool_060412E8:
-    .4byte 0x06054C24
+    .4byte DAT_06054C24
 .L_pool_060412EC:
-    .4byte 0x06054C20
+    .4byte DAT_06054C20
 .L_060412F0:
     bsr keep_moving_pictures
     nop

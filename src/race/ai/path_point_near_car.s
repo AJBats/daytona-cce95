@@ -101,7 +101,7 @@ path_point_near_car:
 .L_COURSE_0603DC54:
     .4byte COURSE
 .L_pool_0603DC58:
-    .4byte 0x06052A0C
+    .4byte DAT_06052A0C
 .L_pool_0603DC5C:
     .4byte DAT_06050288
 .L_pool_0603DC60:
@@ -125,7 +125,7 @@ path_point_near_car:
 .L_pool_0603DC84:
     .4byte main_print_hex
 .L_pool_0603DC88:
-    .4byte 0x060529E0
+    .4byte DAT_060529E0
 .L_CARS_0603DC8C:
     .4byte CARS
 .L_divide_fixed_0603DC90:

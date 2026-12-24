@@ -92,109 +92,109 @@ course_objects_setup:
     .2byte 0xFFFF
     .balign 4
 .L_pool_0604152C:
-    .4byte 0x0605690A
+    .4byte DAT_0605690A
 .L_pool_06041530:
-    .4byte 0x06054E54
+    .4byte DAT_06054E54
 .L_pool_06041534:
-    .4byte 0x06054E64
+    .4byte DAT_06054E64
 .L_pool_06041538:
     .4byte 0x002FC233
 .L_pool_0604153C:
-    .4byte 0x0605691A
+    .4byte DAT_0605691A
 .L_pool_06041540:
-    .4byte 0x06054E68
+    .4byte DAT_06054E68
 .L_pool_06041544:
-    .4byte 0x06054EC8
+    .4byte DAT_06054EC8
 .L_pool_06041548:
-    .4byte 0x06054ECC
+    .4byte DAT_06054ECC
 .L_pool_0604154C:
-    .4byte 0x06054ED0
+    .4byte DAT_06054ED0
 .L_pool_06041550:
-    .4byte 0x06054E6C
+    .4byte DAT_06054E6C
 .L_pool_06041554:
-    .4byte 0x06054ED4
+    .4byte DAT_06054ED4
 .L_pool_06041558:
-    .4byte 0x06054ED8
+    .4byte DAT_06054ED8
 .L_pool_0604155C:
-    .4byte 0x06054EDC
+    .4byte DAT_06054EDC
 .L_pool_06041560:
-    .4byte 0x06054E70
+    .4byte DAT_06054E70
 .L_pool_06041564:
-    .4byte 0x06054EE0
+    .4byte DAT_06054EE0
 .L_pool_06041568:
-    .4byte 0x06054EE4
+    .4byte DAT_06054EE4
 .L_pool_0604156C:
-    .4byte 0x06054EE8
+    .4byte DAT_06054EE8
 .L_pool_06041570:
-    .4byte 0x06054E74
+    .4byte DAT_06054E74
 .L_pool_06041574:
-    .4byte 0x06054EEC
+    .4byte DAT_06054EEC
 .L_pool_06041578:
-    .4byte 0x06054EF0
+    .4byte DAT_06054EF0
 .L_pool_0604157C:
-    .4byte 0x06054EF4
+    .4byte DAT_06054EF4
 .L_pool_06041580:
-    .4byte 0x06054E78
+    .4byte DAT_06054E78
 .L_pool_06041584:
-    .4byte 0x06054EF8
+    .4byte DAT_06054EF8
 .L_pool_06041588:
-    .4byte 0x06054EFC
+    .4byte DAT_06054EFC
 .L_pool_0604158C:
-    .4byte 0x06054F00
+    .4byte DAT_06054F00
 .L_pool_06041590:
-    .4byte 0x06054E7C
+    .4byte DAT_06054E7C
 .L_pool_06041594:
-    .4byte 0x06054F04
+    .4byte DAT_06054F04
 .L_pool_06041598:
-    .4byte 0x06054F08
+    .4byte DAT_06054F08
 .L_pool_0604159C:
-    .4byte 0x06054F0C
+    .4byte DAT_06054F0C
 .L_pool_060415A0:
-    .4byte 0x06054E58
+    .4byte DAT_06054E58
 .L_pool_060415A4:
-    .4byte 0x06054F10
+    .4byte DAT_06054F10
 .L_pool_060415A8:
-    .4byte 0x06054F14
+    .4byte DAT_06054F14
 .L_pool_060415AC:
-    .4byte 0x06054F18
+    .4byte DAT_06054F18
 .L_pool_060415B0:
-    .4byte 0x06054E80
+    .4byte DAT_06054E80
 .L_pool_060415B4:
-    .4byte 0x06054F1C
+    .4byte DAT_06054F1C
 .L_pool_060415B8:
-    .4byte 0x06054F20
+    .4byte DAT_06054F20
 .L_pool_060415BC:
-    .4byte 0x06054F28
+    .4byte DAT_06054F28
 .L_pool_060415C0:
-    .4byte 0x06054E84
+    .4byte DAT_06054E84
 .L_pool_060415C4:
-    .4byte 0x06054F2C
+    .4byte DAT_06054F2C
 .L_pool_060415C8:
-    .4byte 0x06054F30
+    .4byte DAT_06054F30
 .L_pool_060415CC:
-    .4byte 0x06054F34
+    .4byte DAT_06054F34
 .L_pool_060415D0:
-    .4byte 0x06054E88
+    .4byte DAT_06054E88
 .L_pool_060415D4:
-    .4byte 0x06054F38
+    .4byte DAT_06054F38
 .L_pool_060415D8:
-    .4byte 0x06054F3C
+    .4byte DAT_06054F3C
 .L_pool_060415DC:
-    .4byte 0x06054F24
+    .4byte DAT_06054F24
 .L_pool_060415E0:
-    .4byte 0x06052E68
+    .4byte DAT_06052E68
 .L_pool_060415E4:
-    .4byte 0x06052E5C
+    .4byte DAT_06052E5C
 .L_pool_060415E8:
-    .4byte 0x06052E58
+    .4byte DAT_06052E58
 .L_pool_060415EC:
     .4byte 0x12345678
 .L_pool_060415F0:
-    .4byte 0x060530C0
+    .4byte DAT_060530C0
 .L_start_board_clear_060415F4:
     .4byte start_board_clear
 .L_pool_060415F8:
-    .4byte 0x06052E90
+    .4byte DAT_06052E90
 .L_pool_060415FC:
     .4byte main_fill_bytes
 .L_course_block_at_06041600:
@@ -204,17 +204,17 @@ course_objects_setup:
 .L_pool_06041608:
     .4byte DAT_06050C08
 .L_pool_0604160C:
-    .4byte 0x06052E66
+    .4byte DAT_06052E66
 .L_pool_06041610:
     .4byte DAT_06050C14
 .L_pool_06041614:
-    .4byte 0x06052E67
+    .4byte DAT_06052E67
 .L_pool_06041618:
-    .4byte 0x06052E60
+    .4byte DAT_06052E60
 .L_pool_0604161C:
     .4byte DAT_06043588
 .L_pool_06041620:
-    .4byte 0x06052E69
+    .4byte DAT_06052E69
 .L_06041624:
     mov.l .L_course_2_animals_setup_06041734, r1
     jsr @r1

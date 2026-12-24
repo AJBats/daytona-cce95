@@ -117,7 +117,7 @@ two_player_catch_up:
 .L_pool_0604DFB4:
     .4byte 0x002FD5BA
 .L_pool_0604DFB8:
-    .4byte 0x06051CC3
+    .4byte DAT_06051CC3
 .L_pool_0604DFBC:
     .4byte 0x00000008
 .L_COURSE_0604DFC0:

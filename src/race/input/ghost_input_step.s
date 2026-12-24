@@ -102,20 +102,20 @@ ghost_input_step:
 .L_pool_06044638:
     .4byte 0x00200000
 .L_pool_0604463C:
-    .4byte 0x060540C4
+    .4byte DAT_060540C4
 .L_PAD_COPIES_06044640:
     .4byte PAD_COPIES
 .L_pool_06044644:
-    .4byte 0x060540BA
+    .4byte DAT_060540BA
 .L_pool_06044648:
-    .4byte 0x060540E8
+    .4byte DAT_060540E8
 .L_pool_0604464C:
-    .4byte 0x060540CC
+    .4byte DAT_060540CC
 .L_pool_06044650:
-    .4byte 0x060540C8
+    .4byte DAT_060540C8
 .L_TWO_CARS_06044654:
     .4byte TWO_CARS
 .L_pool_06044658:
-    .4byte 0x06054100
+    .4byte DAT_06054100
 .L_pool_0604465C:
-    .4byte 0x060540BB
+    .4byte DAT_060540BB

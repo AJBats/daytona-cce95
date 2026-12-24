@@ -20,6 +20,7 @@
  * Player 1's record at 060072C4 (held, pressed, repeat, held last frame)
  * gets the script's buttons in place of the pad's. */
 
+#include "race_places.h"      /* the race's variables, from tools/race_syms.py */
 #include "main_places.h"      /* and in the main program, from tools/main_syms.py */
 #include "menu_places.h"      /* where things are in the menu, from tools/menu_syms.py */
 #include "name_places.h"      /* and in the name entry, from tools/prog_syms.py */
@@ -38,9 +39,9 @@
 #define COURSE       U8(0x002FC22F)     /* follows the course cursor */
 #define GAME_TYPE    U8(0x002FC233)     /* 0 Arcade */
 #define GAME_MODE    U8(0x002FC234)     /* 0 NORMAL, 1 GRANDPRIX, 2 ENDURANCE */
-#define RACE_STATE   U8(0x06054926)     /* 1 racing */
-#define PLAYER_REC   U32(0x06051CB0)
-#define RACE_LAPS    U16(0x06051CB4)
+#define RACE_STATE   U8(RACE_VAR_RACE_STATE)     /* 1 racing */
+#define PLAYER_REC   U32(RACE_VAR_PLAYER_RECORD)
+#define RACE_LAPS    U16(RACE_VAR_RACE_LAPS)
 #define PROMPT_YES   U8(NAME_replay_chosen)     /* REPLAY?: 1 YES, 0 NO */
 
 #define B_B     0x0100

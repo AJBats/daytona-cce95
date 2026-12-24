@@ -1,5 +1,5 @@
 /* clear_more_memory: CCE's 06029A60-06029A77
- * Clears 0x5450 bytes below 06056A58. */
+ * Clears all the race's variables. */
     .global clear_more_memory
 clear_more_memory:
     mov.l .L_pool_06029A74, r1
@@ -13,6 +13,6 @@ clear_more_memory:
     nop
     .balign 4
 .L_pool_06029A70:
-    .4byte 0x00005450
+    .4byte race_ram_end - race_ram
 .L_pool_06029A74:
-    .4byte 0x06056A58
+    .4byte race_ram_end

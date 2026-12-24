@@ -215,35 +215,35 @@ ai_cars_setup:
     .2byte 0xFFFF
     .balign 4
 .L_pool_0603D01C:
-    .4byte 0x06052A0D
+    .4byte DAT_06052A0D
 .L_pool_0603D020:
     .4byte 0x002FC234
 .L_pool_0603D024:
-    .4byte 0x06052A0C
+    .4byte DAT_06052A0C
 .L_pool_0603D028:
     .4byte 0x002FC39A
 .L_pool_0603D02C:
     .4byte 0x002F4000
 .L_pool_0603D030:
-    .4byte 0x060529E0
+    .4byte DAT_060529E0
 .L_pool_0603D034:
     .4byte 0x002F4008
 .L_pool_0603D038:
-    .4byte 0x060529E8
+    .4byte DAT_060529E8
 .L_pool_0603D03C:
     .4byte 0x002F4010
 .L_pool_0603D040:
-    .4byte 0x060529F0
+    .4byte DAT_060529F0
 .L_pool_0603D044:
     .4byte 0x002F4014
 .L_pool_0603D048:
-    .4byte 0x060529EC
+    .4byte DAT_060529EC
 .L_pool_0603D04C:
-    .4byte 0x060529E4
+    .4byte DAT_060529E4
 .L_pool_0603D050:
     .4byte 0x002F400C
 .L_pool_0603D054:
-    .4byte 0x060529F4
+    .4byte DAT_060529F4
 .L_pool_0603D058:
     .4byte DAT_06050160
 .L_COURSE_0603D05C:
@@ -251,25 +251,25 @@ ai_cars_setup:
 .L_pool_0603D060:
     .4byte DAT_0604ED20
 .L_pool_0603D064:
-    .4byte 0x060529F8
+    .4byte DAT_060529F8
 .L_pool_0603D068:
     .4byte 0x060FD400
 .L_pool_0603D06C:
-    .4byte 0x060529A8
+    .4byte DAT_060529A8
 .L_AI_CAR_COUNT_0603D070:
     .4byte AI_CAR_COUNT
 .L_pool_0603D074:
-    .4byte 0x0605160A
+    .4byte DAT_0605160A
 .L_pool_0603D078:
     .4byte 0x002FC233
 .L_pool_0603D07C:
     .4byte DAT_060504DC
 .L_pool_0603D080:
-    .4byte 0x06052A00
+    .4byte DAT_06052A00
 .L_pool_0603D084:
     .4byte DAT_0604F9BC
 .L_pool_0603D088:
-    .4byte 0x060529FC
+    .4byte DAT_060529FC
 .L_ai_cars_task_0603D08C:
     .4byte ai_cars_task
 .L_ai_cars_task_start_0603D090:

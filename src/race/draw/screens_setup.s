@@ -121,7 +121,7 @@ screens_setup:
 .L_TWO_PLAYER_0602CE70:
     .4byte TWO_PLAYER
 .L_pool_0602CE74:
-    .4byte 0x06051F70
+    .4byte DAT_06051F70
 .L_pool_0602CE78:
     .4byte 0x00400000
 .L_pool_0602CE7C:
@@ -147,9 +147,9 @@ screens_setup:
 .L_hood_lines_clear_0602CEA4:
     .4byte hood_lines_clear
 .L_pool_0602CEA8:
-    .4byte 0x06051F78
+    .4byte DAT_06051F78
 .L_pool_0602CEAC:
-    .4byte 0x06051F80
+    .4byte DAT_06051F80
 .L_pool_0602CEB0:
     .4byte 0x25F800FA
 .L_pool_0602CEB4:
@@ -159,7 +159,7 @@ screens_setup:
 .L_IS_ATTRACT_0602CEBC:
     .4byte IS_ATTRACT
 .L_pool_0602CEC0:
-    .4byte 0x06051F92
+    .4byte DAT_06051F92
 .L_0602CEC4:
     bsr hud_setup_two_player
     nop

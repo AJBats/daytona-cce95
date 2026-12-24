@@ -17,4 +17,4 @@ load_textures:
     .2byte 0x0000
     .balign 4
 .L_pool_060482A4:
-    .4byte 0x0605491C
+    .4byte DAT_0605491C

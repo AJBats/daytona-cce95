@@ -70,13 +70,13 @@ draw_ai_car_wheels:
 .L_matrix_rotate_x_06040D70:
     .4byte matrix_rotate_x
 .L_pool_06040D74:
-    .4byte 0x060568A8
+    .4byte DAT_060568A8
 .L_draw_model_06040D78:
     .4byte draw_model
 .L_pool_06040D7C:
-    .4byte 0x060568A4
+    .4byte DAT_060568A4
 .L_pool_06040D80:
-    .4byte 0x060568A0
+    .4byte DAT_060568A0
 .L_pool_06040D84:
     .2byte 0x0000
 .L_wpool_06040D86:

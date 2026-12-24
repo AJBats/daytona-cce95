@@ -35,7 +35,7 @@ two_player_goal_step:
 .L_pool_06031A3C:
     .4byte main_tasks_init
 .L_pool_06031A40:
-    .4byte 0x0605161B
+    .4byte DAT_0605161B
 .L_COURSE_OBJECTS_ON_06031A44:
     .4byte COURSE_OBJECTS_ON
 .L_pool_06031A48:

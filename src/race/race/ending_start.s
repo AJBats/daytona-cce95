@@ -138,25 +138,25 @@ ending_start:
     nop
     .balign 4
 .L_pool_06032198:
-    .4byte 0x060520DC
+    .4byte DAT_060520DC
 .L_player_chase_camera_step_0603219C:
     .4byte player_chase_camera_step
 .L_pool_060321A0:
-    .4byte 0x060520E8
+    .4byte DAT_060520E8
 .L_pool_060321A4:
-    .4byte 0x060520EC
+    .4byte DAT_060520EC
 .L_CAMERA_060321A8:
     .4byte CAMERA
 .L_pool_060321AC:
-    .4byte 0x060520E4
+    .4byte DAT_060520E4
 .L_pool_060321B0:
-    .4byte 0x060520E0
+    .4byte DAT_060520E0
 .L_camera_script_reset_060321B4:
     .4byte camera_script_reset
 .L_RACE_PLACE_060321B8:
     .4byte RACE_PLACE
 .L_pool_060321BC:
-    .4byte 0x06054924
+    .4byte DAT_06054924
 .L_pool_060321C0:
     .4byte 0x002B0000
 .L_pool_060321C4:
@@ -176,7 +176,7 @@ ending_start:
 .L_course_objects_setup_060321E0:
     .4byte course_objects_setup
 .L_pool_060321E4:
-    .4byte 0x0605160A
+    .4byte DAT_0605160A
 .L_ai_cars_setup_060321E8:
     .4byte ai_cars_setup
 .L_pool_060321EC:
@@ -198,9 +198,9 @@ ending_start:
 .L_CAMERA_CAR_0603220C:
     .4byte CAMERA_CAR
 .L_pool_06032210:
-    .4byte 0x060520D0
+    .4byte DAT_060520D0
 .L_pool_06032214:
-    .4byte 0x060520D1
+    .4byte DAT_060520D1
 .L_tuning_ending_shots_1_06032218:
     .4byte tuning_ending_shots_1
 .L_tuning_ending_cameras_1_0603221C:

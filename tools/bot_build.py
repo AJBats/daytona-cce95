@@ -19,6 +19,7 @@ sys.path.insert(0, os.path.join(ROOT, 'tools'))
 import main_syms  # noqa: E402
 import menu_syms  # noqa: E402
 import prog_syms  # noqa: E402
+import race_syms  # noqa: E402
 
 GCC = os.path.join(ROOT, 'tools', 'sh-gcc', 'bin')
 SRC = os.path.join(ROOT, 'src', 'bot')
@@ -59,6 +60,7 @@ def build():
     gen = os.path.join(WORK, 'lines.c')
     open(gen, 'w').write(lines_c())
     open(os.path.join(WORK, 'main_places.h'), 'w').write(main_syms.defines())
+    open(os.path.join(WORK, 'race_places.h'), 'w').write(race_syms.variable_defines())
     open(os.path.join(WORK, 'menu_places.h'), 'w').write(menu_syms.defines())
     open(os.path.join(WORK, 'name_places.h'), 'w').write(prog_syms.defines('name'))
     env = dict(os.environ, PATH=GCC + os.pathsep + os.environ['PATH'])

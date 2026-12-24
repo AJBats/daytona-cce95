@@ -176,9 +176,9 @@ autopilot_from_car:
 .L_CARS_0603D82C:
     .4byte CARS
 .L_pool_0603D830:
-    .4byte 0x060529E0
+    .4byte DAT_060529E0
 .L_pool_0603D834:
-    .4byte 0x060529E4
+    .4byte DAT_060529E4
 .L_pool_0603D838:
     .4byte 0x00C80000
 .L_pool_0603D83C:
@@ -190,7 +190,7 @@ autopilot_from_car:
 .L_matrix_identity_0603D848:
     .4byte matrix_identity
 .L_pool_0603D84C:
-    .4byte 0x060520B8
+    .4byte DAT_060520B8
 .L_matrix_rotate_y_r5_0603D850:
     .4byte matrix_rotate_y_r5
 .L_matrix_translate_0603D854:
@@ -346,16 +346,16 @@ autopilot_from_car:
     .2byte 0x0080
     .balign 4
 .L_pool_0603D964:
-    .4byte 0x060520B8
+    .4byte DAT_060520B8
 .L_pool_0603D968:
-    .4byte 0x060529EC
+    .4byte DAT_060529EC
 .L_pool_0603D96C:
-    .4byte 0x060529E8
+    .4byte DAT_060529E8
 .L_pool_0603D970:
-    .4byte 0x060529F0
+    .4byte DAT_060529F0
 .L_pool_0603D974:
-    .4byte 0x060529A8
+    .4byte DAT_060529A8
 .L_AI_CAR_COUNT_0603D978:
     .4byte AI_CAR_COUNT
 .L_pool_0603D97C:
-    .4byte 0x06052A05
+    .4byte DAT_06052A05

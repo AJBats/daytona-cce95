@@ -80,25 +80,25 @@ attract_cameras_start:
 .L_pool_06031D4C:
     .4byte 0x002FC39A
 .L_pool_06031D50:
-    .4byte 0x060520F0
+    .4byte DAT_060520F0
 .L_pool_06031D54:
     .4byte 0x002FC234
 .L_pool_06031D58:
-    .4byte 0x060520F1
+    .4byte DAT_060520F1
 .L_pool_06031D5C:
     .4byte 0x002FC22F
 .L_pool_06031D60:
-    .4byte 0x060520F2
+    .4byte DAT_060520F2
 .L_pool_06031D64:
     .4byte 0x002FC233
 .L_pool_06031D68:
-    .4byte 0x060520F3
+    .4byte DAT_060520F3
 .L_IS_ATTRACT_06031D6C:
     .4byte IS_ATTRACT
 .L_pool_06031D70:
     .4byte DAT_0604F4B0
 .L_pool_06031D74:
-    .4byte 0x06054924
+    .4byte DAT_06054924
 .L_ATTRACT_TICKS_06031D78:
     .4byte ATTRACT_TICKS
 .L_stop_sounds_06031D7C:
@@ -106,21 +106,21 @@ attract_cameras_start:
 .L_CAMERA_CAR_06031D80:
     .4byte CAMERA_CAR
 .L_pool_06031D84:
-    .4byte 0x06051F92
+    .4byte DAT_06051F92
 .L_pool_06031D88:
-    .4byte 0x060520D0
+    .4byte DAT_060520D0
 .L_pool_06031D8C:
-    .4byte 0x060520D1
+    .4byte DAT_060520D1
 .L_TITLE_FADE_06031D90:
     .4byte TITLE_FADE
 .L_TITLE_FADE_WAIT_06031D94:
     .4byte TITLE_FADE_WAIT
 .L_pool_06031D98:
-    .4byte 0x060520DC
+    .4byte DAT_060520DC
 .L_pool_06031D9C:
-    .4byte 0x060520E4
+    .4byte DAT_060520E4
 .L_pool_06031DA0:
-    .4byte 0x060520EC
+    .4byte DAT_060520EC
 .L_COURSE_06031DA4:
     .4byte COURSE
 .L_tuning_attract_shots_1_06031DA8:

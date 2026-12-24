@@ -94,7 +94,7 @@ near_clip_to_near:  /* nearer than the near distance */
 .L_pool_near_clip_near_at:
     .4byte near_clip_near
 .L_pool_near_clip_shadow_at:
-    .4byte 0x060565E4  /* the car shadow model */
+    .4byte DAT_060565E4  /* the car shadow model */
 .L_pool_near_clip_k_all:
     .4byte 0x7FFFFFFF
     .balign 4

@@ -43,7 +43,7 @@ hood_step_two_player:
 .L_CURRENT_PLAYER_0602EAB0:
     .4byte CURRENT_PLAYER
 .L_pool_0602EAB4:
-    .4byte 0x060520AF
+    .4byte DAT_060520AF
 .L_pool_0602EAB8:
     .4byte 0x25E3F960
 .L_pool_0602EABC:

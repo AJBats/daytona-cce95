@@ -41,31 +41,31 @@ draw_carried_wheel:
 .L_matrix_rotate_z_06043F64:
     .4byte matrix_rotate_z
 .L_pool_06043F68:
-    .4byte 0x060565F0
+    .4byte DAT_060565F0
 .L_draw_model_06043F6C:
     .4byte draw_model
 .L_pool_06043F70:  /* draw_pit_man_part: where each part's model is */
-    .4byte 0x060565F8
-    .4byte 0x060565FC
-    .4byte 0x06056600
-    .4byte 0x06056604
-    .4byte 0x06056608
-    .4byte 0x0605660C
-    .4byte 0x06056610
-    .4byte 0x06056618
-    .4byte 0x0605661C
-    .4byte 0x06056624
-    .4byte 0x06056620
-    .4byte 0x06056630
-    .4byte 0x06056628
-    .4byte 0x0605662C
-    .4byte 0x06056634
-    .4byte 0x06056640
-    .4byte 0x06056638
-    .4byte 0x0605663C
-    .4byte 0x06056644
-    .4byte 0x06056648
-    .4byte 0x0605664C
+    .4byte DAT_060565F8
+    .4byte DAT_060565FC
+    .4byte DAT_06056600
+    .4byte DAT_06056604
+    .4byte DAT_06056608
+    .4byte DAT_0605660C
+    .4byte DAT_06056610
+    .4byte DAT_06056618
+    .4byte DAT_0605661C
+    .4byte DAT_06056624
+    .4byte DAT_06056620
+    .4byte DAT_06056630
+    .4byte DAT_06056628
+    .4byte DAT_0605662C
+    .4byte DAT_06056634
+    .4byte DAT_06056640
+    .4byte DAT_06056638
+    .4byte DAT_0605663C
+    .4byte DAT_06056644
+    .4byte DAT_06056648
+    .4byte DAT_0605664C
 .L_wpool_06043FC4:
     .2byte 0x0000
 .L_wpool_06043FC6:

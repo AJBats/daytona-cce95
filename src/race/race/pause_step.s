@@ -58,7 +58,7 @@ pause_step:
 .L_PADS_0602963C:
     .4byte PADS
 .L_pool_06029640:
-    .4byte 0x06051610
+    .4byte DAT_06051610
 .L_pool_06029644:
     .4byte main_text_address
 .L_pool_06029648:
@@ -68,7 +68,7 @@ pause_step:
 .L_PAUSED_06029650:
     .4byte PAUSED
 .L_pool_06029654:
-    .4byte 0x06051612
+    .4byte DAT_06051612
 .L_pause_menu_draw_06029658:
     .4byte pause_menu_draw
 .L_0602965C:
@@ -198,7 +198,7 @@ pause_step:
     .2byte 0x0800
     .balign 4
 .L_pool_0602973C:
-    .4byte 0x06051652
+    .4byte DAT_06051652
 .L_pause_menu_move_06029740:
     .4byte pause_menu_move
 .L_pause_menu_clear_06029744:
@@ -210,7 +210,7 @@ pause_step:
 .L_RACE_STATE_06029750:
     .4byte RACE_STATE
 .L_pool_06029754:
-    .4byte 0x06054927
+    .4byte DAT_06054927
 .L_pool_06029758:
     .4byte 0x002FC233
 .L_RACE_PHASE_0602975C:
@@ -296,7 +296,7 @@ pause_step:
 .L_pool_060297E8:
     .4byte main_play_sound
 .L_pool_060297EC:
-    .4byte 0x06051F41
+    .4byte DAT_06051F41
 .L_RACE_PHASE_060297F0:
     .4byte RACE_PHASE
 .L_pool_060297F4:
@@ -308,7 +308,7 @@ pause_step:
 .L_set_color_offsets_06029800:
     .4byte set_color_offsets
 .L_pool_06029804:
-    .4byte 0x06051614
+    .4byte DAT_06051614
 .L_camera_to_car_06029808:
     .4byte camera_to_car
 .L_RACE_STATE_0602980C:

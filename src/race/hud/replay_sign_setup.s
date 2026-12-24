@@ -10,21 +10,21 @@ replay_sign_setup:
     mov.b r0, @(1, r4)
     .balign 4
 .L_pool_0602F528:
-    .4byte 0x06051CB5
+    .4byte DAT_06051CB5
 .L_draw_lap_number_0602F52C:
     .4byte draw_lap_number
 .L_PLAYER_RECORD_0602F530:
     .4byte PLAYER_RECORD
 .L_pool_0602F534:
-    .4byte 0x06051CBB
+    .4byte DAT_06051CBB
 .L_draw_lap_times_0602F538:
     .4byte draw_lap_times
 .L_TWO_PLAYER_0602F53C:
     .4byte TWO_PLAYER
 .L_pool_0602F540:
-    .4byte 0x06051F9D
+    .4byte DAT_06051F9D
 .L_pool_0602F544:
-    .4byte 0x06051F9F
+    .4byte DAT_06051F9F
 .L_pool_0602F548:
     .4byte 0x25E6A01A
 .L_pool_0602F54C:

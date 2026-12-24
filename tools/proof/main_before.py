@@ -105,6 +105,9 @@ def relink(race, out):
     subprocess.run([build_race.TOOLS + 'ld', '-T', os.path.join(ROOT, 'src', 'race', 'race.ld'),
                     os.path.splitext(race)[0] + '.o', stem + '_main.ld',
                     tuning_syms.linker_names(stem + '_tuning.ld'), '-o', stem + '.elf'], check=True)
+    if race_syms.elf_labels(stem + '.elf')['race_ram'] != 0x06051608:
+        sys.exit('the race program is so long now that its tables and variables stand further on: the proof '
+                 'takes them to be where the before had them (tools/proof/main_before.py, relink)')
     subprocess.run([build_race.TOOLS + 'objcopy', '-O', 'binary', stem + '.elf', out], check=True)
     return out
 

@@ -950,6 +950,6 @@ player_car_tick:
 .L_pool_060384B8:
     .4byte 0xF7FFFFFF
 .L_pool_060384BC:
-    .4byte 0x060527D0
+    .4byte DAT_060527D0
 .L_pool_060384C0:
-    .4byte 0x060527D4
+    .4byte DAT_060527D4

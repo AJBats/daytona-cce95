@@ -176,7 +176,7 @@ flip_camera_step:
 .L_CAMERA_06030668:
     .4byte CAMERA
 .L_pool_0603066C:
-    .4byte 0x06051F82
+    .4byte DAT_06051F82
 .L_pool_06030670:
     .4byte DAT_0604F0A0
 .L_pool_06030674:

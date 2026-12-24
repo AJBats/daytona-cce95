@@ -39,7 +39,7 @@ unused_draw_model_on_slave:
 .L_pool_06045770:
     .4byte 0x26003F00
 .L_pool_06045774:
-    .4byte 0x060548CC
+    .4byte DAT_060548CC
 .L_pool_06045778:
     .4byte 0x21000000
 .L_pool_0604577C:
