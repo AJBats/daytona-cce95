@@ -225,6 +225,7 @@ gearbox_manual:
     lds.l @r15+, pr
     rts
     mov.l r3, @(r0, r6)
+    .balign 4
 .L_wpool_0604DAB8:
 DAT_0604DAB8:
     /* == Ultimate: gearbox == */

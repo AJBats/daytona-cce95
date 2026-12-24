@@ -32,6 +32,7 @@ first_sector:
     sub r1, r0
     rts
     nop
+    .balign 4
 .L_wpool_0602A3A4:
 DAT_0602A3A4:
     .2byte 0x0000

@@ -212,7 +212,6 @@
     .include "src/backup/draw/unused_render_context_select.s"
     .include "src/backup/draw/unused_set_lens.s"
     .include "src/backup/asm/FUN_0602DA22.s"
-    .include "src/backup/asm/FUN_0602DA28.s"
     .include "src/backup/draw/unused_set_lens_ratio.s"
     .include "src/backup/draw/unused_draw_outlines.s"
     .include "src/backup/asm/FUN_0602DA52.s"

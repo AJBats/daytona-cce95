@@ -252,6 +252,7 @@ ai_on_ground:
     bra .L_0603F344
     mov.b r0, @(19, gbr)
     nop
+    .balign 4
 DAT_0603F33C:
     /* 8-byte u16 data table, read by this function via `mov.w @r13`
      * (r13 = DAT_0603F33C). The disassembler mis-decoded it as code;

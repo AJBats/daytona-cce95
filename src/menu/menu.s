@@ -326,7 +326,6 @@
     .include "src/menu/draw/unused_render_context_select.s"
     .include "src/menu/draw/unused_set_lens.s"
     .include "src/menu/asm/FUN_06038462.s"
-    .include "src/menu/asm/FUN_06038468.s"
     .include "src/menu/asm/FUN_0603846C.s"
     .include "src/menu/asm/FUN_0603848C.s"
     .include "src/menu/asm/FUN_06038492.s"

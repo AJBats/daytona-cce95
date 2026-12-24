@@ -70,9 +70,7 @@ link_wait_ready:
 .L_pool_06034CDC:
     .4byte main_link_send_value
 .L_pool_06034CE0:
-    .2byte 0x0601
-.L_06034CE2:
-    .2byte 0x33B4
+    .4byte main_xband_records
 .L_06034CE4:
     mov #-0x1, r4
 .L_06034CE6:

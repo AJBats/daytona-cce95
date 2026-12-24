@@ -39,6 +39,7 @@ render_context_init:
     rts
     nop
     nop
+    .balign 4
 .L_wpool_060453EC:
 DAT_060453EC:
     .2byte 0x0000

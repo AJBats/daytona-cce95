@@ -42,6 +42,8 @@ CHANGED = {
                                    'b3bdb0486229459c84043bae865baadc96b7383e'),
     'load/load_attract_half.s': ('what was left of CCE\'s constants behind it is gone, and an address got a label; it is '
                                  'the attract\'s load', 'ddf2cd2df8d8df104e8c905f975160d6da9f000d'),
+    'timer/timer_start.s': ('timer_read.s, whose first instruction is timer_start\'s last, joined to it',
+                            '60cc19bb10f9de78f96f8be0863f683b7d8c80c4'),
     'main/print_exception.s': ('CCE\'s own again; the crash screen takes its place',
                                '8d5665aaf49ae318d31c7c3bb71e8c2c56ff7ea8'),
 }

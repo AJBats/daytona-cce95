@@ -4,7 +4,7 @@
 usage: move_prog.py <name> [--seed N] [--most BYTES] [--tools PREFIX]
 
 Writes build/<name>_moved/<name>.bin and .elf: src/<name> with 4 to 60 bytes (--most) put in front of each file after the
-first. They hold FFFF, which is no instruction, so code that goes where something was stops the program at
+first, where the program is entered. They hold FFFF, which is no instruction, so code that goes where something was stops the program at
 once, with the crash screen. An address the source has as a number still leads to the old place, and shows.
 Where the assembler can't reach over the bytes, because the two files share constants or branch to each
 other, none are put; how many is printed. Of tuning, which has no room for more, the files change places. The
@@ -40,7 +40,7 @@ def main():
     base = BASES.get(a.name, OVERLAY)
     lines = open(os.path.join(ROOT, 'src', a.name, a.name + '.s')).read().splitlines()
     files = [i for i, line in enumerate(lines) if '.include' in line]
-    if a.name == 'race':    # race_frame is the first; names.s has no bytes
+    if 'names.s' in lines[files[0]]:    # no bytes: the program is entered at the start of the file after it
         files = files[1:]
     rnd = random.Random(a.seed)
     pads = {i: 4 * rnd.randint(1, a.most // 4) for i in files[1:]}

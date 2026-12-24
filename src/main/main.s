@@ -71,7 +71,6 @@
     .include "src/main/main/wait_and_mask_all.s"
     .include "src/main/main/call_r5.s"
     .include "src/main/timer/timer_start.s"
-    .include "src/main/timer_read.s"
     .include "src/main/main/install_cce_exceptions.s"
     .include "src/main/main/cce_illegal_command.s"
     .include "src/main/main/cce_illegal_slot.s"

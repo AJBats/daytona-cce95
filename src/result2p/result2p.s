@@ -114,7 +114,6 @@
     .include "src/result2p/draw/unused_render_context_select.s"
     .include "src/result2p/draw/unused_set_lens.s"
     .include "src/result2p/asm/FUN_0602AADE.s"
-    .include "src/result2p/asm/FUN_0602AAE4.s"
     .include "src/result2p/draw/unused_set_lens_ratio.s"
     .include "src/result2p/draw/unused_draw_outlines.s"
     .include "src/result2p/asm/FUN_0602AB0E.s"

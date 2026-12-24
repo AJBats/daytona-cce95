@@ -46,9 +46,7 @@ link_commands_two_player_slave:
 .L_pool_0604795C:
     .4byte 0x0601B000
 .L_pool_06047960:
-    .2byte 0x0600
-.L_06047962:
-    .2byte 0x751C
+    .4byte main_wait_slave
     .balign 4
 .L_pool_06047964:
     .4byte 0xFFFFFE92

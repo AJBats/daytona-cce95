@@ -1,3 +1,9 @@
+/* FUN_0602DA28: CCE's 0602DA28-0602DA2B
+ * Nothing in the program leads here. */
+    .global FUN_0602DA28
+FUN_0602DA28:
+    mov r4, r0
+    mov.l r0, @(0, gbr)
 /* unused_set_lens_ratio: CCE's 0602DA2C-0602DA4B
  * Divides the context's lens by its height, with the CPU's divider, for the test of what the camera
  * sees. What it is for is a guess. */

@@ -1,4 +1,5 @@
 /* DAT_0604E138: CCE's 0604E138-0604F683, data */
+    .balign 4
     .global DAT_0604E138
 .L_wpool_0604E138:
 DAT_0604E138:

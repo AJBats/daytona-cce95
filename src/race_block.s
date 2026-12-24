@@ -1,18 +1,18 @@
 ; Race-time routines that don't fit RACE.BIN's caves, as a block of
-; SCREEN.BIN (tools/race_block.py) at 06018700: a magic word, then an entry
+; SCREEN.BIN (tools/race_block.py) at race_block (src/main): a magic word, then an entry
 ; per routine. CCE's block loader copies SCREEN.BIN's blocks in at every
 ; race start (0602927C), not in the attract, so each entry is reached
 ; through a trampoline in RACE.BIN that checks the word first:
-;   06018702  the two-player window reflection (patches/reflection.s,
+;   +02       the two-player window reflection (patches/reflection.s,
 ;             0603CAD4)
-;   06018706  the race's song in Endurance (patches/endurance.s), from the
+;   +06       the race's song in Endurance (patches/endurance.s), from the
 ;             race start's end, after the load
-;   0601870A  the window uploads, from the race's list copy in VBlank-IN
+;   +0A       the window uploads, from the race's list copy in VBlank-IN
 ;             (patches/vdp1x.s), which this one goes on to
 ; The list copy and patches/reflection.s check only the first byte, 0x52:
 ; before the first race these bytes are the main program's zeros, and once
 ; loaded the block stays, through the attract too.
-.org 06018700
+.org MAIN_race_block
     .word  0x5232           ; 'R2', the magic the trampolines check
     bra    reflect_2p
     nop
