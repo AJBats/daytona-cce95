@@ -66,10 +66,18 @@ keeps its own file, which says "Not a function: a piece of ...". The race has th
 
 ## The moved disc
 
-`make moved` builds a disc in build/disc_moved with the files of six programs pushed apart by bytes that aren't code: 711 of the main
-program's 760 files, 404 of the menu's, 310 of the name entry's, 311 of the backup check's, 229 of the two-player result's and 29 of the staff roll's 30. The race's
+`make moved` builds a disc in build/disc_moved with the files of six programs pushed apart by bytes that aren't code: 708 of the main
+program's 758 files, 392 of the menu's 499, 295 of the name entry's 410, 308 of the backup check's 402, 196 of the two-player result's 269
+and 23 of the staff roll's 26. The race's
 code is where it was, but finds the main program's in its new places. The main program and the two-player result have little room after
 them, so their files move by at most 8 and 28 bytes, the others' by up to 60.
+
+The first moved menu, played on Alan's PC, found two mistakes in src/menu that no comparison of bytes can show. The backup library's work area was
+no longer at a multiple of 4, and the console stopped when the menu started. And the three bytes that say which records page is
+shown were cut in two by the edge of a file, so Records showed the wrong page. `python3 tools/file_edges.py` looks for both kinds
+in every program and must print 0 places. Files of data that stood next to each other are now one file, and say where they
+must be aligned. What is inside one of those files keeps its distances, so only take one apart where the code shows
+where a table ends.
 
 ## What goes wrong, and the check for it
 

@@ -1,4 +1,5 @@
 /* DAT_06013D20: CCE's 06013D20-060191A7, data */
+    .balign 4
     .global DAT_06013D20
 DAT_06013D20:
     .2byte 0x0020

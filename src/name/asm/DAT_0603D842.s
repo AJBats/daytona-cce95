@@ -1,9 +1,0 @@
-/* DAT_0603D842: CCE's 0603D842-0603F8BF, data */
-    .global DAT_0603D842
-DAT_0603D842:
-    .2byte 0x0000
-DAT_0603D844:
-    .byte 0x00, 0x00, 0x00, 0x00
-DAT_0603D848:
-    .space 8304
-    .byte 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00

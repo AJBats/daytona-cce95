@@ -738,8 +738,6 @@
     .include "src/main/dma/unused_cache_clear.s"
     .include "src/main/dma/cache_forget.s"
     .include "src/main/asm/DAT_06010AB8.s"
-    .include "src/main/asm/DAT_06011AC4.s"
-    .include "src/main/asm/DAT_0601315C.s"
     .include "src/main/tasks/tasks_init.s"
     .include "src/main/tasks/task_take_record.s"
     .include "src/main/tasks/task_add.s"
@@ -759,7 +757,6 @@
     .include "src/main/link/xband_step.s"
     .include "src/main/link/xband_say_goodbye.s"
     .include "src/main/asm/DAT_06019788.s"
-    .include "src/main/asm/DAT_06019794.s"
     .ifdef VDP1_LATE
     .include "src/main/main/vdp1_late.s"
     .endif

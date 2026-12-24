@@ -1,4 +1,5 @@
 /* DAT_060393F8: CCE's 060393F8-06039417, data */
+    .balign 4
     .global DAT_060393F8
     .balign 4
 DAT_060393F8:

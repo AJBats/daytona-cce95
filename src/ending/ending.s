@@ -26,12 +26,6 @@
     .include "src/ending/ending/fill_nbg1_row.s"
     .include "src/ending/runtime/modulo.s"
     .include "src/ending/asm/DAT_06028960.s"
-    .include "src/ending/asm/DAT_060289A8.s"
-    .include "src/ending/asm/DAT_06029A24.s"
-    .include "src/ending/asm/DAT_0602B102.s"
-    .include "src/ending/asm/DAT_0602C3D4.s"
-    .include "src/ending/asm/DAT_0602D72A.s"
-    .include "src/ending/asm/DAT_0602F09C.s"
     .global program_end
 program_end:
     /* Its variables come straight after it in memory. What is from here on is not in the file. */

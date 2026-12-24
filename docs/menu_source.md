@@ -11,7 +11,7 @@ of data, `== Ultimate: <change> ==` marks our changes. What differs:
   6f138ad9b588ce4996d21e7c3d47646b94327ebc, before tools/save_name.py puts the release's save names in). Since then what our
   changes had left of CCE's code behind them, which nothing ran, is gone.
 - **Anything can move:** code and tools outside src/menu look up what they need from it by label (tools/menu_syms.py).
-  `python3 tools/move_prog.py menu` builds a menu with 404 of its 508 files pushed apart by 4 to 60 bytes that aren't code, and
+  `python3 tools/move_prog.py menu` builds a menu with 392 of its 499 files pushed apart by 4 to 60 bytes that aren't code, and
   `make disc MENU=build/menu_moved/menu.bin` makes a disc with it: if an address in the source were wrong, it would show there.
 - **tools/disasm_prog.py made the first version** (docs/program_maps.md says how good its maps are). The functions the
   menu uses then got names from reading their code; the first line of each file says what the code does. Where the

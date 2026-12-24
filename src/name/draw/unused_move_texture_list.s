@@ -1,4 +1,4 @@
-/* unused_move_texture_list: CCE's 06036334-06036379
+/* unused_move_texture_list: CCE's 06036334-06036377
  * Changes a list of texture records to where their pictures and colour tables have been put: r5 and
  * r6. */
     .global unused_move_texture_list
@@ -39,7 +39,3 @@ unused_move_texture_list:
     add #0x8, r1
     rts
     nop
-    /* Sine and cosine in turn, a word each. */
-    .global sine_table
-sine_table:
-    .2byte 0x0000
