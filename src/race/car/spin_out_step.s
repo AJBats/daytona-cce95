@@ -47,11 +47,11 @@ spin_out_step:
     mov.b @r0, r0
     tst #0x40, r0
     bt .L_06039E02
-    mov.l .L_pool_06039EC0, r0
+    mov.l .L_tuning_turn_curve_1_06039EC0, r0
     bra .L_06039E04
     nop
 .L_06039E02:
-    mov.l .L_pool_06039EC4, r0
+    mov.l .L_tuning_turn_curve_2_06039EC4, r0
 .L_06039E04:
     mov.w @(r0, r4), r5
     mov.w .L_wpool_06039EAE, r0
@@ -163,10 +163,10 @@ spin_out_step:
     .balign 4
 .L_car_sound_06039EBC:
     .4byte car_sound
-.L_pool_06039EC0:
-    .4byte 0x002E0224
-.L_pool_06039EC4:
-    .4byte 0x002E02B4
+.L_tuning_turn_curve_1_06039EC0:
+    .4byte tuning_turn_curve_1
+.L_tuning_turn_curve_2_06039EC4:
+    .4byte tuning_turn_curve_2
 .L_multiply_fixed_06039EC8:
     .4byte multiply_fixed
 .L_pool_06039ECC:

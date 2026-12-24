@@ -133,7 +133,7 @@ car_contact_two_player:
     bra .L_0603B004
     mov r12, r4
 .L_0603AFEA:
-    mov.l .L_pool_0603B000, r3
+    mov.l .L_tuning_car_radius_0603B000, r3
     add r3, r1
     add r3, r2
     mov.l @r1, r4
@@ -145,8 +145,8 @@ car_contact_two_player:
     bra xref_0603AAFE
     nop
     .balign 4
-.L_pool_0603B000:
-    .4byte 0x002DD670
+.L_tuning_car_radius_0603B000:
+    .4byte tuning_car_radius
 .L_0603B004:
     mov.l @(56, r14), r1
     mov.l @(56, r13), r2

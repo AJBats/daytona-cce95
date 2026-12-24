@@ -160,7 +160,7 @@ race_start:
     mov.l .L_load_ground_060293E8, r3
     jsr @r3
     extu.b r4, r4
-    mov.l .L_pool_060293EC, r5
+    mov.l .L_tuning_tables_060293EC, r5
     mov.l .L_pool_060293F0, r4
     mov.l .L_pool_060293F4, r2
     jsr @r2
@@ -350,8 +350,8 @@ race_start:
     .4byte COURSE
 .L_load_ground_060293E8:
     .4byte load_ground
-.L_pool_060293EC:
-    .4byte 0x002DC000
+.L_tuning_tables_060293EC:
+    .4byte tuning_tables
 .L_pool_060293F0:
     .4byte DAT_0604ED14
 .L_pool_060293F4:

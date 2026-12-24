@@ -26,7 +26,7 @@ slip_cap_loss_step:
 .L_0604DAFE:
     add #0x1, r5
 .L_0604DB00:
-    mov.l .L_pool_0604DB48, r6
+    mov.l .L_tuning_slip_cap_losses_0604DB48, r6
     shll2 r5
     add r5, r6
     mov.l @r6, r3

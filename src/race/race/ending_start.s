@@ -105,35 +105,35 @@ ending_start:
     bra .L_06032254
     nop
 .L_06032160:
-    mov.l .L_pool_06032218, r1
+    mov.l .L_tuning_ending_shots_1_06032218, r1
     mov.l r1, @r4
-    mov.l .L_pool_0603221C, r3
+    mov.l .L_tuning_ending_cameras_1_0603221C, r3
     mov.l r3, @r6
-    mov.l .L_pool_06032220, r1
+    mov.l .L_tuning_ending_scripts_1_06032220, r1
     bra .L_06032252
     nop
 .L_0603216E:
-    mov.l .L_pool_06032224, r0
-    mov.l .L_pool_06032228, r3
+    mov.l .L_tuning_ending_shots_2_06032224, r0
+    mov.l .L_tuning_ending_cameras_2_06032228, r3
     mov.l r0, @r4
     mov.l r3, @r6
-    mov.l .L_pool_0603222C, r1
+    mov.l .L_tuning_ending_scripts_2_0603222C, r1
     bra .L_06032252
     nop
 .L_0603217C:
-    mov.l .L_pool_06032230, r0
+    mov.l .L_tuning_ending_shots_3_06032230, r0
     mov.l r0, @r4
-    mov.l .L_pool_06032234, r3
+    mov.l .L_tuning_ending_cameras_3_06032234, r3
     mov.l r3, @r6
-    mov.l .L_pool_06032238, r1
+    mov.l .L_tuning_ending_scripts_3_06032238, r1
     bra .L_06032252
     nop
 .L_0603218A:
-    mov.l .L_pool_0603223C, r0
-    mov.l .L_pool_06032240, r3
+    mov.l .L_tuning_ending_shots_4_0603223C, r0
+    mov.l .L_tuning_ending_cameras_4_06032240, r3
     mov.l r0, @r4
     mov.l r3, @r6
-    mov.l .L_pool_06032244, r1
+    mov.l .L_tuning_ending_scripts_4_06032244, r1
     bra .L_06032252
     nop
     .balign 4
@@ -201,36 +201,36 @@ ending_start:
     .4byte 0x060520D0
 .L_pool_06032214:
     .4byte 0x060520D1
-.L_pool_06032218:
-    .4byte 0x002E0C6C
-.L_pool_0603221C:
-    .4byte 0x002E0CC8
-.L_pool_06032220:
-    .4byte 0x002E0CA8
-.L_pool_06032224:
-    .4byte 0x002E0D40
-.L_pool_06032228:
-    .4byte 0x002E0D98
-.L_pool_0603222C:
-    .4byte 0x002E0D78
-.L_pool_06032230:
-    .4byte 0x002E0DF8
-.L_pool_06032234:
-    .4byte 0x002E0E50
-.L_pool_06032238:
-    .4byte 0x002E0E30
-.L_pool_0603223C:
-    .4byte 0x002E0EB0
-.L_pool_06032240:
-    .4byte 0x002E0EF8
-.L_pool_06032244:
-    .4byte 0x002E0EE0
+.L_tuning_ending_shots_1_06032218:
+    .4byte tuning_ending_shots_1
+.L_tuning_ending_cameras_1_0603221C:
+    .4byte tuning_ending_cameras_1
+.L_tuning_ending_scripts_1_06032220:
+    .4byte tuning_ending_scripts_1
+.L_tuning_ending_shots_2_06032224:
+    .4byte tuning_ending_shots_2
+.L_tuning_ending_cameras_2_06032228:
+    .4byte tuning_ending_cameras_2
+.L_tuning_ending_scripts_2_0603222C:
+    .4byte tuning_ending_scripts_2
+.L_tuning_ending_shots_3_06032230:
+    .4byte tuning_ending_shots_3
+.L_tuning_ending_cameras_3_06032234:
+    .4byte tuning_ending_cameras_3
+.L_tuning_ending_scripts_3_06032238:
+    .4byte tuning_ending_scripts_3
+.L_tuning_ending_shots_4_0603223C:
+    .4byte tuning_ending_shots_4
+.L_tuning_ending_cameras_4_06032240:
+    .4byte tuning_ending_cameras_4
+.L_tuning_ending_scripts_4_06032244:
+    .4byte tuning_ending_scripts_4
 .L_06032248:
-    mov.l .L_pool_06032310, r0
+    mov.l .L_tuning_ending_shots_5_06032310, r0
     mov.l r0, @r4
-    mov.l .L_pool_06032314, r3
+    mov.l .L_tuning_ending_cameras_5_06032314, r3
     mov.l r3, @r6
-    mov.l .L_pool_06032318, r1
+    mov.l .L_tuning_ending_scripts_5_06032318, r1
 .L_06032252:
     mov.l r1, @r5
 .L_06032254:

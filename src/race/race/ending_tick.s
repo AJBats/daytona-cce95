@@ -69,15 +69,13 @@ ending_tick:
 .L_wpool_0603230E:
     .2byte 0x0E00
     .balign 4
-.L_pool_06032310:
-    .2byte 0x002E
-.L_06032312:
-    .2byte 0x0F58
+.L_tuning_ending_shots_5_06032310:
+    .4byte tuning_ending_shots_5
     .balign 4
-.L_pool_06032314:
-    .4byte 0x002E0FA0
-.L_pool_06032318:
-    .4byte 0x002E0F88
+.L_tuning_ending_cameras_5_06032314:
+    .4byte tuning_ending_cameras_5
+.L_tuning_ending_scripts_5_06032318:
+    .4byte tuning_ending_scripts_5
 .L_pool_0603231C:
     .4byte 0x06051F82
 .L_SCENE_TICKS_06032320:

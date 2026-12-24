@@ -3,7 +3,7 @@
 The .s file's leading comment block becomes the patch header; each .org
 section becomes one patch line (old bytes from the original file). Sources
 patch RACE.BIN (SH-2) unless they name another file with
-`.target <disc path> <load base> m68k`, as the sound driver patches do.
+`.target <disc path> <load base> sh2`.
 `.cave <first> <last>` declares a range of CCE's dead code the patch takes
 (inclusive); it goes into the patch as a `#!cave` line for
 tools/cave_check.py, which fails the build if live code still reaches it.
@@ -14,7 +14,6 @@ import os
 import sys
 
 sys.path.insert(0, os.path.dirname(__file__))
-import m68kasm  # noqa: E402
 import sh2asm  # noqa: E402
 
 EXTRACTED = 'extracted/cce'
@@ -34,7 +33,7 @@ def main():
         targets = [line.split() for line in lines if line.startswith('.target')]
         if targets:
             _, disc_path, base, cpu = targets[0]
-            base, asm = int(base, 16), {'m68k': m68kasm, 'sh2': sh2asm}[cpu]
+            base, asm = int(base, 16), {'sh2': sh2asm}[cpu]
             lines = [line for line in lines if not line.startswith('.target')]
         caves = [line.split()[1:3] for line in lines if line.startswith('.cave')]
         lines = [line for line in lines if not line.startswith('.cave')]

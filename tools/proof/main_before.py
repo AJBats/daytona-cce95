@@ -24,14 +24,26 @@ ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 sys.path.insert(0, os.path.join(ROOT, 'tools'))
 import build_race  # noqa: E402
 import race_syms  # noqa: E402
+import tuning_syms  # noqa: E402
 
 RECORD = os.path.join(ROOT, 'tools', 'proof', 'main_before.json')
 SRC = os.path.join(ROOT, 'src', 'main')
-# Files the race gets to that have changed since, and what in them did
+# Files the race gets to that have changed since: what in them did, and the digest of what was looked at
+ALIGNED = 'the same data, with its alignment said'
 CHANGED = {
-    'gfs/unused_gfs_amount_in.s': 'two constants that stood behind load_attract_half are here now',
-    'load/load_attract_half.s': 'what was left of CCE\'s constants behind it is gone, and an address got a label; it is the attract\'s load',
-    'main/print_exception.s': 'CCE\'s own again; the crash screen takes its place',
+    'asm/DAT_06008D88.s': (ALIGNED, '62d84de802c5ec7b2f3340a97d5320e3f6ed7465'),
+    'asm/DAT_06008EDC.s': (ALIGNED, '3679a70d7e2458c7038c449cfea3ac1ff654bc7b'),
+    'asm/DAT_06010AB8.s': ('the same data, with DAT_06011AC4.s and DAT_0601315C.s, which stood behind it, joined to it',
+                           '09d6cacc3af8121a5e4283ba5b56027c8d07513f'),
+    'asm/DAT_06013D20.s': (ALIGNED, '08cc7bfb59dc736997fdeff9e44bad956b97c97f'),
+    'asm/DAT_06019788.s': ('the same data, with DAT_06019794.s, which stood behind it, joined to it',
+                           '5013826cde9be2476fb84448418beb1935a90e0a'),
+    'gfs/unused_gfs_amount_in.s': ('two constants that stood behind load_attract_half are here now',
+                                   'b3bdb0486229459c84043bae865baadc96b7383e'),
+    'load/load_attract_half.s': ('what was left of CCE\'s constants behind it is gone, and an address got a label; it is '
+                                 'the attract\'s load', 'ddf2cd2df8d8df104e8c905f975160d6da9f000d'),
+    'main/print_exception.s': ('CCE\'s own again; the crash screen takes its place',
+                               '8d5665aaf49ae318d31c7c3bb71e8c2c56ff7ea8'),
 }
 
 
@@ -40,6 +52,8 @@ def sources():
     out = {}
     for path in glob.glob(os.path.join(SRC, '**', '*.s'), recursive=True):
         text = re.sub(r'/\*.*?\*/', '', open(path).read(), flags=re.S)
+        # what only the PROBE=1 disc has
+        text = re.sub(r'^ *\.ifdef VDP1_LATE\n.*?^ *\.else\n(.*?)^ *\.endif\n', r'\1', text, flags=re.S | re.M)
         lines = [' '.join(line.split()) for line in text.splitlines()]
         out[os.path.relpath(path, SRC).replace(os.sep, '/')] = '\n'.join(x for x in lines if x)
     return out
@@ -78,7 +92,7 @@ def check(race):
     record = json.load(open(RECORD))
     files = sources()
     mine = reached(files, called(race))
-    return mine, sorted(f for f in mine if digest(files[f]) != record['files'].get(f) and f not in CHANGED)
+    return mine, sorted(f for f in mine if digest(files[f]) not in (record['files'].get(f), CHANGED.get(f, ('', ''))[1]))
 
 
 def relink(race, out):
@@ -89,7 +103,8 @@ def relink(race, out):
     with open(stem + '_main.ld', 'w') as f:
         f.write(''.join(f'main_{n} = 0x{a:08X};\n' for n, a in record['labels'].items()))
     subprocess.run([build_race.TOOLS + 'ld', '-T', os.path.join(ROOT, 'src', 'race', 'race.ld'),
-                    os.path.splitext(race)[0] + '.o', stem + '_main.ld', '-o', stem + '.elf'], check=True)
+                    os.path.splitext(race)[0] + '.o', stem + '_main.ld',
+                    tuning_syms.linker_names(stem + '_tuning.ld'), '-o', stem + '.elf'], check=True)
     subprocess.run([build_race.TOOLS + 'objcopy', '-O', 'binary', stem + '.elf', out], check=True)
     return out
 

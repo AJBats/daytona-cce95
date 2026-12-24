@@ -36,8 +36,8 @@ tow_check:
 .L_CAR_ROLL_COS_0604DD6E:
     .2byte CAR_ROLL_COS
     .balign 4
-.L_pool_0604DD70:
-    .4byte 0x002DC620
+.L_tuning_grass_drag_heavy_0604DD70:
+    .4byte tuning_grass_drag_heavy
 .L_sine_0604DD74:
     .4byte sine
 .L_cosine_0604DD78:

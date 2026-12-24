@@ -181,7 +181,7 @@ picking layers in or out.
   tables sampled from DUSA's at rpm = i x 256, TL 255 outside a layer's v
   range, throttle offsets 0xFF. DUSA's LFO; CCE's engine sends (DSP 0x002E,
   direct 0x903C) for now.
-- patches/engine_interp.s: the driver keeps the whole rpm and interpolates
+- src/sound/engine/engine_pitch_and_level.s: the driver keeps the whole rpm and interpolates
   pitch and level between steps. Space from the MIDI CC18/CC20 handler,
   whose rpm table becomes a multiply with the same results. The 2P files
   keep CCE's engine, now interpolated too.

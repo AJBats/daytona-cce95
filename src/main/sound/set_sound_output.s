@@ -1,6 +1,5 @@
 /* set_sound_output: CCE's 06007BE6-06007C4F
- * Stereo or mono by r4: sets or clears bit 7 of the driver's byte 25A00483. Which is which is not
- * checked. */
+ * Stereo (r4 = 0) or mono: clears or sets bit 7 of the driver's byte 25A00483 (set_mono in src/sound). */
     .global set_sound_output
 set_sound_output:
     extu.b r4, r0

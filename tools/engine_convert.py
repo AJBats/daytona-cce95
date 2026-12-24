@@ -21,7 +21,7 @@ throttle level. Written here:
   bank 0     CCE's header and mixer/VL/PEG/PLFO data; voice 0 with the six
              DUSA engine layers, then slip, brake and the peel-out left and
              right (and a record that never plays, as the Sega format counts
-             layers - 1); at +0x1A0 patches/tyre_sound_bank0.s, the driver
+             layers - 1); at +0x1A0 src/sound/bank0/tyres.s, the driver
              side of the tyre sounds; then DUSA's samples. The mixer's
              EFREG4 output off.
   tables     blocks 0-5 from DUSA's engine layers sampled at rpm = i x 256
@@ -41,7 +41,7 @@ nothing to the DSP, as in DUSA, and so gets 3 dB less: part of the engine's
 lift makes up for DUSA's DSP copy of it (PEEL_TL).
 
 2P files (docs/two_player.md): the same engine and samples for both
-players, with patches/sound_2p_bank0.s as the code and one peel-out record,
+players, with src/sound/bank0/two_player.s as the code and one peel-out record,
 centred, which that code pans to the player's side as it does the rest. Its
 engine slot plan switches one slot between layers 4 and 3 at step
 SWITCH_STEP, which needs both tables silent there.
@@ -52,7 +52,7 @@ with its pitch words an octave down to play at the same speed. The
 SCSP's linear interpolation then leaves images of it 34 dB down at 8-16
 kHz that DUSA's full-rate sample doesn't have.
 
-patches/engine_interp.s makes the driver interpolate between the 256-rpm
+src/sound/engine/engine_pitch_and_level.s makes the driver interpolate between the 256-rpm
 steps.
 """
 import os
@@ -62,7 +62,8 @@ import sys
 import numpy as np
 
 sys.path.insert(0, os.path.dirname(__file__))
-import m68kasm  # noqa: E402
+import build_sound  # noqa: E402
+import m68k_as  # noqa: E402
 
 GAMED_BASE = 0x3000
 FILES = ('DAYTONA/DAYTONA.SND', 'DAYTONA/DAY3_1P.SND', 'DAYTONA/DAY4_1P.SND')
@@ -76,8 +77,9 @@ DSP_INPUT = 0x002E              # slot +0x14: CCE's engine DSP send (ISEL 5, IMX
 DIRECT = 0x903C                 # slot +0x16: CCE's engine direct level 4, centre
 GAIN = 9                        # TL steps of 0.375 dB: +3.4 dB, to DUSA's level
 EFREG4_SDL = 4                  # bank 0 mixer byte for EFREG4 (EFSDL/EFPAN), after its mixer offset
-TYRES_SRC = os.path.join(os.path.dirname(__file__), '..', 'patches', 'tyre_sound_bank0.s')
-SRC_2P = os.path.join(os.path.dirname(__file__), '..', 'patches', 'sound_2p_bank0.s')
+TYRES_SRC = 'src/sound/bank0/tyres.s'
+SRC_2P = 'src/sound/bank0/two_player.s'
+CODE_AT = 0xB1C0                # where the driver's step_engine_and_tyres looks for the tag
 SWITCH_STEP = 18                # 2P: the slot shared by engine layers 4 (below) and 3
 BANK0_AT = 0xB000
 TYRE_TL = 7                     # with direct level 5: the engine's +15.4 dB over DUSA's registers
@@ -287,8 +289,9 @@ def woosh_room_cce(snd, bank_at, woosh):
 def convert(name, snd, gamed, layers, tyres, src):
     """One race sound file: bank 0 (records, the code from src, samples) and
     the engine tables -> (file bytes, report, tables)."""
-    (code_org, code), = m68kasm.assemble(open(src))
-    code_at = code_org - BANK0_AT
+    # what the code calls in the driver goes by label, from src/sound
+    code, _ = m68k_as.assemble(src, build_sound.ROOT, CODE_AT, build_sound.labels())
+    code_at = CODE_AT - BANK0_AT
     bank = bytearray(snd[:0x38])
     bank[0x36] = len(layers) + len(tyres)   # engine module: its table blocks
     bank[struct.unpack_from('>H', bank, 0)[0] + EFREG4_SDL] = 0x00

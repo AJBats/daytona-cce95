@@ -61,9 +61,7 @@ All four were fixed:
 
 Every cave in the SH-2 programs, 56 declared with the moved ones, now
 passes the check below.
-A hand scan of the sound driver (SDDRVS.TSK) found no 68000 code reading
-the bytes our driver patches change. One branch lands on a hook
-tyre_sound_drv.s made on purpose: 19EA branches to the `bsr` at 1A0A.
+The sound driver has no caves either: it's source of ours too (docs/sound_driver_source.md).
 
 ## The check: tools/cave_check.py
 
@@ -158,4 +156,3 @@ car_job.s and grip_filter.s.
 - **Data inside the programs.** Rule 1 only sees tables reached through a
   literal or `mova`. A table read through a pointer CCE builds at run time
   wouldn't show.
-- **The sound driver.** It is 68000 code, and only a hand scan covers it.

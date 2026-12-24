@@ -1,6 +1,6 @@
 /* sound_command_88: CCE's 06007A08-06007A3D
- * Sends the driver command 88h twice, with the two values the table at 06011A72 has for r4. What
- * the command does isn't clear from here. */
+ * Sends the driver command 88h twice, with the two values the table at 06011A72 has for r4: the level and
+ * pan of effect returns 2 and 3 (command_effect_return in src/sound). */
     .global sound_command_88
 sound_command_88:
     mov.l r14, @-r15

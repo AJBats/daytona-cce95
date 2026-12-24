@@ -150,12 +150,12 @@ cce_attract_tick:
     /* == Ultimate: title == */
     .2byte 0x0960  /* CCE's timeout, was 0xAC8: past title_tick's end at any tick rate */
     .balign 4
-.L_pool_06031EBC:
-    .4byte 0x002E0B30
-.L_pool_06031EC0:
-    .4byte 0x002E0BAC
-.L_pool_06031EC4:
-    .4byte 0x002E0B84
+.L_tuning_attract_shots_5_06031EBC:
+    .4byte tuning_attract_shots_5
+.L_tuning_attract_cameras_5_06031EC0:
+    .4byte tuning_attract_cameras_5
+.L_tuning_attract_scripts_5_06031EC4:
+    .4byte tuning_attract_scripts_5
 .L_pool_06031EC8:
     .4byte 0x06051F82
 .L_CAMERA_CAR_06031ECC:

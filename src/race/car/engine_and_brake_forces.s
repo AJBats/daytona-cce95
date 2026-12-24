@@ -36,8 +36,8 @@ engine_and_brake_forces:
 .L_CAR_RPM_0604DB46:
     .2byte CAR_RPM
     .balign 4
-.L_pool_0604DB48:
-    .4byte 0x002DD65C
+.L_tuning_slip_cap_losses_0604DB48:
+    .4byte tuning_slip_cap_losses
 .L_pool_0604DB4C:
     .4byte 0x00000101
 .L_pool_0604DB50:
@@ -65,7 +65,7 @@ engine_and_brake_forces:
     mov.w .L_CAR_TORQUE_CURVE_0604DC94, r2
     mov.l @(r0, r2), r6
     shll2 r5
-    mov.l .L_pool_0604DCB0, r7
+    mov.l .L_tuning_gear_ratios_0604DCB0, r7
     shll2 r4
     add r5, r6
     add r4, r7
@@ -145,7 +145,7 @@ engine_and_brake_forces:
     mov r14, r0
     mov.l r8, @(r0, r1)
     mov.l @(CAR_KMH, r0), r3
-    mov.l .L_pool_0604DCD0, r1
+    mov.l .L_tuning_air_drag_0604DCD0, r1
     shll2 r3
     add r3, r1
     mov.l @r1, r5

@@ -48,7 +48,7 @@ records_task:
     mov.l r2, @-r15
     mov.l r13, @-r15
     mov.l r13, @-r15
-    mov.l .L_pool_0603BA14, r4
+    mov.l .L_tuning_picture_2DF29C_0603BA14, r4
     bsr wipe_in_picture
     mov #0xC, r6
     add #0xC, r15
@@ -87,8 +87,8 @@ records_task:
     .4byte 0x25E6A200
 .L_pool_0603BA10:
     .4byte 0x25E6A204
-.L_pool_0603BA14:
-    .4byte 0x002DF29C
+.L_tuning_picture_2DF29C_0603BA14:
+    .4byte tuning_picture_2DF29C
 .L_0603BA18:
     mov.l @(4, r14), r1
     mov #0x18, r4
@@ -137,7 +137,7 @@ records_task:
     shll r9
     add r2, r9
     shll2 r9
-    mov.l .L_pool_0603BBA0, r2
+    mov.l .L_tuning_record_pictures_0603BBA0, r2
     mov.l r9, @(12, r15)
     add r2, r9
     bsr wipe_in_picture
@@ -191,7 +191,7 @@ records_task:
     mov #0xA, r0
     mov r0, r4
     shll2 r4
-    mov.l .L_pool_0603BBB8, r0
+    mov.l .L_tuning_digit_pictures_0603BBB8, r0
     bsr wipe_in_picture
     mov.l @(r0, r4), r4
     mov #0x2, r7
@@ -209,7 +209,7 @@ records_task:
     mov #0xA, r0
     mov r0, r4
     shll2 r4
-    mov.l .L_pool_0603BBB8, r0
+    mov.l .L_tuning_digit_pictures_0603BBB8, r0
     bsr wipe_in_picture
     mov.l @(r0, r4), r4
     mov #0x2, r7
@@ -231,7 +231,7 @@ records_task:
     jsr @r2
     nop
     mov r0, r4
-    mov.l .L_pool_0603BBB8, r0
+    mov.l .L_tuning_digit_pictures_0603BBB8, r0
     shll2 r4
     bsr wipe_in_picture
     mov.l @(r0, r4), r4
@@ -253,7 +253,7 @@ records_task:
     jsr @r2
     mov #0x64, r0
     mov r0, r4
-    mov.l .L_pool_0603BBB8, r0
+    mov.l .L_tuning_digit_pictures_0603BBB8, r0
     shll2 r4
     bsr wipe_in_picture
     mov.l @(r0, r4), r4
@@ -301,8 +301,8 @@ records_task:
     .4byte main_divide_long
 .L_pool_0603BB9C:
     .4byte 0x25E6A006
-.L_pool_0603BBA0:
-    .4byte 0x002E0344
+.L_tuning_record_pictures_0603BBA0:
+    .4byte tuning_record_pictures
 .L_pool_0603BBA4:
     .4byte 0x25E6A008
 .L_pool_0603BBA8:
@@ -313,8 +313,8 @@ records_task:
     .4byte main_modulo_unsigned
 .L_pool_0603BBB4:
     .4byte main_divide_unsigned
-.L_pool_0603BBB8:
-    .4byte 0x002E0434
+.L_tuning_digit_pictures_0603BBB8:
+    .4byte tuning_digit_pictures
 .L_pool_0603BBBC:
     .4byte 0x25E6A038
 .L_pool_0603BBC0:
@@ -334,7 +334,7 @@ records_task:
     jsr @r2
     nop
     mov r0, r4
-    mov.l .L_pool_0603BD1C, r0
+    mov.l .L_tuning_digit_pictures_0603BD1C, r0
     shll2 r4
     bsr wipe_in_picture
     mov.l @(r0, r4), r4
@@ -358,13 +358,13 @@ records_task:
     nop
     mov r0, r4
     shll2 r4
-    mov.l .L_pool_0603BD1C, r0
+    mov.l .L_tuning_digit_pictures_0603BD1C, r0
     bsr wipe_in_picture
     mov.l @(r0, r4), r4
     mov #0x2, r7
     mov.l .L_pool_0603BD24, r5
     mov r7, r6
-    mov.l .L_pool_0603BD28, r4
+    mov.l .L_tuning_picture_2DF6D2_0603BD28, r4
     mov.w .L_wpool_0603BCFE, r2
     add r11, r2
     mov.l r2, @-r15
@@ -376,7 +376,7 @@ records_task:
     mov #0x2, r7
     mov.l .L_pool_0603BD2C, r5
     add #0x78, r15
-    mov.l .L_pool_0603BD30, r4
+    mov.l .L_tuning_picture_2DF6DA_0603BD30, r4
     add r2, r11
     mov.l r11, @-r15
     mov r7, r6
@@ -384,7 +384,7 @@ records_task:
     mov.l r10, @-r15
     bsr wipe_in_picture
     add r12, r5
-    mov.l .L_pool_0603BD34, r8
+    mov.l .L_tuning_picture_2DF60E_0603BD34, r8
     add #0xC, r15
     mov.w .L_wpool_0603BD02, r10
     mov.w .L_wpool_0603BD04, r11
@@ -425,7 +425,7 @@ records_task:
     mov #0x2, r7
     mov.l .L_pool_0603BD38, r1
     mov r13, r5
-    mov.l .L_pool_0603BD3C, r0
+    mov.l .L_tuning_letter_pictures_0603BD3C, r0
     shll2 r2
     add r3, r2
     mov r7, r6
@@ -504,24 +504,24 @@ records_task:
     .4byte 0x0000EA60
 .L_pool_0603BD18:
     .4byte main_divide_unsigned
-.L_pool_0603BD1C:
-    .4byte 0x002E0434
+.L_tuning_digit_pictures_0603BD1C:
+    .4byte tuning_digit_pictures
 .L_pool_0603BD20:
     .4byte 0x25E6A020
 .L_pool_0603BD24:
     .4byte 0x25E6A024
-.L_pool_0603BD28:
-    .4byte 0x002DF6D2
+.L_tuning_picture_2DF6D2_0603BD28:
+    .4byte tuning_picture_2DF6D2
 .L_pool_0603BD2C:
     .4byte 0x25E6A030
-.L_pool_0603BD30:
-    .4byte 0x002DF6DA
-.L_pool_0603BD34:
-    .4byte 0x002DF60E
+.L_tuning_picture_2DF6DA_0603BD30:
+    .4byte tuning_picture_2DF6DA
+.L_tuning_picture_2DF60E_0603BD34:
+    .4byte tuning_picture_2DF60E
 .L_pool_0603BD38:
     .4byte 0x25E6A00E
-.L_pool_0603BD3C:
-    .4byte 0x002E045C
+.L_tuning_letter_pictures_0603BD3C:
+    .4byte tuning_letter_pictures
 .L_pool_0603BD40:
     .4byte 0x25E6A012
 .L_0603BD44:
@@ -547,7 +547,7 @@ records_task:
     shll r5
     add r1, r5
     extu.b r0, r4
-    mov.l .L_pool_0603BE38, r0
+    mov.l .L_tuning_letter_pictures_0603BE38, r0
     add #-0x41, r4
     shll2 r4
     bsr wipe_in_picture
@@ -605,7 +605,7 @@ records_task:
     shll r5
     add r1, r5
     extu.b r0, r4
-    mov.l .L_pool_0603BE38, r0
+    mov.l .L_tuning_letter_pictures_0603BE38, r0
     add #-0x41, r4
     shll2 r4
     bsr wipe_in_picture
@@ -620,7 +620,7 @@ records_task:
     mov r13, r3
     mov.w .L_wpool_0603BE30, r1
     mov #0x2, r7
-    mov.l .L_pool_0603BE44, r4
+    mov.l .L_tuning_picture_2DF616_0603BE44, r4
     mov r13, r2
     shll r3
     shll2 r2
@@ -657,18 +657,18 @@ records_task:
     .balign 4
 .L_pool_0603BE34:
     .4byte 0x25E6A012
-.L_pool_0603BE38:
-    .4byte 0x002E045C
+.L_tuning_letter_pictures_0603BE38:
+    .4byte tuning_letter_pictures
 .L_pool_0603BE3C:
     .4byte 0x25E6A016
 .L_pool_0603BE40:
     .4byte 0x25E6A03E
-.L_pool_0603BE44:
-    .4byte 0x002DF616
+.L_tuning_picture_2DF616_0603BE44:
+    .4byte tuning_picture_2DF616
 .L_0603BE48:
     mov.w .L_wpool_0603BF6E, r1
     mov #0x2, r7
-    mov.l .L_pool_0603BF80, r4
+    mov.l .L_tuning_picture_2DF622_0603BF80, r4
     mov r13, r3
     mov r13, r2
     shll r3
@@ -703,7 +703,7 @@ records_task:
     mov #0x2, r7
     mov.l .L_pool_0603BF84, r1
     mov r13, r5
-    mov.l .L_pool_0603BF88, r4
+    mov.l .L_tuning_picture_2DF62E_0603BF88, r4
     shll2 r2
     add r3, r2
     mov r7, r6
@@ -750,7 +750,7 @@ records_task:
     mov.b @(4, r12), r0
     extu.b r0, r4
     shll2 r4
-    mov.l .L_pool_0603BF90, r0
+    mov.l .L_tuning_record_pictures_last_0603BF90, r0
     bsr wipe_in_picture
     mov.l @(r0, r4), r4
     add #0xC, r15
@@ -836,16 +836,16 @@ records_task:
     .balign 4
 .L_pool_0603BF7C:
     .4byte 0x25E6A03E
-.L_pool_0603BF80:
-    .4byte 0x002DF622
+.L_tuning_picture_2DF622_0603BF80:
+    .4byte tuning_picture_2DF622
 .L_pool_0603BF84:
     .4byte 0x25E6A04E
-.L_pool_0603BF88:
-    .4byte 0x002DF62E
+.L_tuning_picture_2DF62E_0603BF88:
+    .4byte tuning_picture_2DF62E
 .L_pool_0603BF8C:
     .4byte 0x25E6A046
-.L_pool_0603BF90:
-    .4byte 0x002E04C8
+.L_tuning_record_pictures_last_0603BF90:
+    .4byte tuning_record_pictures_last
 .L_divide_long_0603BF94:
     .4byte divide_long
 .L_pool_0603BF98:

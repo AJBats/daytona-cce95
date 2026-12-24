@@ -43,35 +43,35 @@ attract_cameras_start:
     bra .L_06031DE4
     nop
 .L_06031D12:
-    mov.l .L_pool_06031DA8, r1
-    mov.l .L_pool_06031DAC, r3
+    mov.l .L_tuning_attract_shots_1_06031DA8, r1
+    mov.l .L_tuning_attract_cameras_1_06031DAC, r3
     mov.l r1, @r6
     mov.l r3, @r4
-    mov.l .L_pool_06031DB0, r1
+    mov.l .L_tuning_attract_scripts_1_06031DB0, r1
     bra .L_06031DE2
     nop
 .L_06031D20:
-    mov.l .L_pool_06031DB4, r0
+    mov.l .L_tuning_attract_shots_2_06031DB4, r0
     mov.l r0, @r6
-    mov.l .L_pool_06031DB8, r3
+    mov.l .L_tuning_attract_cameras_2_06031DB8, r3
     mov.l r3, @r4
-    mov.l .L_pool_06031DBC, r1
+    mov.l .L_tuning_attract_scripts_2_06031DBC, r1
     bra .L_06031DE2
     nop
 .L_06031D2E:
-    mov.l .L_pool_06031DC0, r0
-    mov.l .L_pool_06031DC4, r3
+    mov.l .L_tuning_attract_shots_3_06031DC0, r0
+    mov.l .L_tuning_attract_cameras_3_06031DC4, r3
     mov.l r0, @r6
     mov.l r3, @r4
-    mov.l .L_pool_06031DC8, r1
+    mov.l .L_tuning_attract_scripts_3_06031DC8, r1
     bra .L_06031DE2
     nop
 .L_06031D3C:
-    mov.l .L_pool_06031DCC, r0
+    mov.l .L_tuning_attract_shots_4_06031DCC, r0
     mov.l r0, @r6
-    mov.l .L_pool_06031DD0, r3
+    mov.l .L_tuning_attract_cameras_4_06031DD0, r3
     mov.l r3, @r4
-    mov.l .L_pool_06031DD4, r1
+    mov.l .L_tuning_attract_scripts_4_06031DD4, r1
     bra .L_06031DE2
     nop
 .L_wpool_06031D4A:
@@ -123,36 +123,36 @@ attract_cameras_start:
     .4byte 0x060520EC
 .L_COURSE_06031DA4:
     .4byte COURSE
-.L_pool_06031DA8:
-    .4byte 0x002E04F8
-.L_pool_06031DAC:
-    .4byte 0x002E057C
-.L_pool_06031DB0:
-    .4byte 0x002E054C
-.L_pool_06031DB4:
-    .4byte 0x002E0624
-.L_pool_06031DB8:
-    .4byte 0x002E06AC
-.L_pool_06031DBC:
-    .4byte 0x002E0684
-.L_pool_06031DC0:
-    .4byte 0x002E079C
-.L_pool_06031DC4:
-    .4byte 0x002E0844
-.L_pool_06031DC8:
-    .4byte 0x002E0814
-.L_pool_06031DCC:
-    .4byte 0x002E097C
-.L_pool_06031DD0:
-    .4byte 0x002E0A10
-.L_pool_06031DD4:
-    .4byte 0x002E09E8
+.L_tuning_attract_shots_1_06031DA8:
+    .4byte tuning_attract_shots_1
+.L_tuning_attract_cameras_1_06031DAC:
+    .4byte tuning_attract_cameras_1
+.L_tuning_attract_scripts_1_06031DB0:
+    .4byte tuning_attract_scripts_1
+.L_tuning_attract_shots_2_06031DB4:
+    .4byte tuning_attract_shots_2
+.L_tuning_attract_cameras_2_06031DB8:
+    .4byte tuning_attract_cameras_2
+.L_tuning_attract_scripts_2_06031DBC:
+    .4byte tuning_attract_scripts_2
+.L_tuning_attract_shots_3_06031DC0:
+    .4byte tuning_attract_shots_3
+.L_tuning_attract_cameras_3_06031DC4:
+    .4byte tuning_attract_cameras_3
+.L_tuning_attract_scripts_3_06031DC8:
+    .4byte tuning_attract_scripts_3
+.L_tuning_attract_shots_4_06031DCC:
+    .4byte tuning_attract_shots_4
+.L_tuning_attract_cameras_4_06031DD0:
+    .4byte tuning_attract_cameras_4
+.L_tuning_attract_scripts_4_06031DD4:
+    .4byte tuning_attract_scripts_4
 .L_06031DD8:
-    mov.l .L_pool_06031EBC, r0
+    mov.l .L_tuning_attract_shots_5_06031EBC, r0
     mov.l r0, @r6
-    mov.l .L_pool_06031EC0, r3
+    mov.l .L_tuning_attract_cameras_5_06031EC0, r3
     mov.l r3, @r4
-    mov.l .L_pool_06031EC4, r1
+    mov.l .L_tuning_attract_scripts_5_06031EC4, r1
 .L_06031DE2:
     mov.l r1, @r5
 .L_06031DE4:

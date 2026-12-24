@@ -129,9 +129,9 @@ DAT_0603533C:
     mov.w .L_CAR_MANUAL_06035456, r1
     mov.w @(r0, r1), r4
     tst r4, r4
-    mov.l .L_pool_0603547C, r1
+    mov.l .L_tuning_torque_curves_automatic_0603547C, r1
     bt .L_060353D6
-    mov.l .L_pool_06035480, r1
+    mov.l .L_tuning_torque_curves_manual_06035480, r1
 .L_060353D6:
     mov.w .L_CAR_TORQUE_CURVE_06035458, r3
     shll r2
@@ -252,10 +252,10 @@ DAT_0603533C:
     .4byte DAT_0604D258
 .L_pool_06035478:
     .4byte DAT_0604D204
-.L_pool_0603547C:
-    .4byte 0x002E01B4
-.L_pool_06035480:
-    .4byte 0x002E01EC
+.L_tuning_torque_curves_automatic_0603547C:
+    .4byte tuning_torque_curves_automatic
+.L_tuning_torque_curves_manual_06035480:
+    .4byte tuning_torque_curves_manual
 .L_pool_06035484:
     .4byte DAT_0604D268
 .L_pool_06035488:

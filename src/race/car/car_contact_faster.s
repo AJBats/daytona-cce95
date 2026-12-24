@@ -138,7 +138,7 @@ car_contact_faster:
     bra .L_0603A890
     mov r12, r4
 .L_0603A876:
-    mov.l .L_pool_0603A88C, r3
+    mov.l .L_tuning_car_radius_0603A88C, r3
     add r3, r1
     add r3, r2
     mov.l @r1, r4
@@ -150,8 +150,8 @@ car_contact_faster:
     bra .L_0603AAFE
     nop
     .balign 4
-.L_pool_0603A88C:
-    .4byte 0x002DD670
+.L_tuning_car_radius_0603A88C:
+    .4byte tuning_car_radius
 .L_0603A890:
     mov.l @(56, r14), r1
     mov.l r0, @-r15

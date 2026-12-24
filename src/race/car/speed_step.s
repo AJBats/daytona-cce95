@@ -17,7 +17,7 @@ speed_step:
     mov.w .L_CAR_GEAR_0603673C, r2
     mov.l @(CAR_SPEED, r0), r3
     mov.w @(r0, r2), r4
-    mov.l .L_pool_06036740, r5
+    mov.l .L_tuning_gear_ratios_06036740, r5
     shll2 r4
     add r5, r4
     mov.l @r4, r4
@@ -49,8 +49,8 @@ speed_step:
 .L_CAR_RPM_0603673E:
     .2byte CAR_RPM
     .balign 4
-.L_pool_06036740:
-    .4byte 0x002DD640
+.L_tuning_gear_ratios_06036740:
+    .4byte tuning_gear_ratios
 .L_pool_06036744:
     .4byte 0x0332ED21
 .L_pool_06036748:

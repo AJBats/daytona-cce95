@@ -89,7 +89,7 @@ CCE's own sound driver and decided by DUSA's rules on CCE's car fields.
   grid, and its squeal never plays there. It lives in
   the part of 06039014 that started CCE's slide loop and screech, so those
   no longer start. Song 18 still starts at a stop, but it is silent.
-- **Driver** (patches/tyre_sound_drv.s): the 1P engine runs six layers on
+- **Driver** (src/sound/engine): the 1P engine runs six layers on
   slots 24-29 (6FFE 7 -> 5). Slots 19-23 are reserved from the sequencer
   while a 1P race file is loaded (bank 0 tagged 'DUSA' at B1C0), as 24-31
   always are. After the player-1 engine, the driver calls the code in tone
@@ -103,7 +103,7 @@ CCE's own sound driver and decided by DUSA's rules on CCE's car fields.
   (Until 2026-10-25 the reservation of 20-23 didn't last: the driver's
   voice monitor cleared it, so the sequencer could take them when slots
   0-19 were all busy. Fixed with the 2P sound, docs/two_player.md.)
-- **Bank 0** (patches/tyre_sound_bank0.s, assembled by
+- **Bank 0** (src/sound/bank0/tyres.s, assembled by
   tools/engine_convert.py into the three 1P race files): slip on slot 30,
   brake on 31, and the peel-out on 22/23 or 20/21 (left/right, detuned as
   in DUSA). They are layers 6-9 of the engine voice with table blocks 6-9,
@@ -298,4 +298,4 @@ sequencer with 20-31 (the sequencer keeps 0-18):
   Three Seven rolling start is silent too: the isolated takes from a Time Attack rolling start are identical, woosh
   on or off.
 - The bank 0 code and its tag moved from B1A0 to B1C0 for the extra
-  record, in 2P too (patches/tyre_sound_drv.s finds them there).
+  record, in 2P too (src/sound/engine finds them there).

@@ -54,7 +54,7 @@ flip_step:
     mov.w .L_wpool_0603A022, r1
     mov.w .L_CAR_IMPACT_SIDES_0603A024, r0
     mov.l r1, @(r0, r14)
-    mov.l .L_pool_0603A03C, r4
+    mov.l .L_tuning_flip_motions_0603A03C, r4
     add #-0x74, r0
     mov.w .L_wpool_0603A026, r1
     mov.l @(4, r4), r3
@@ -132,7 +132,7 @@ flip_step:
     mov.l r1, @(r0, r14)
     add #-0x74, r0
     mov.w .L_wpool_0603A026, r1
-    mov.l .L_pool_0603A044, r4
+    mov.l .L_tuning_flip_motions_second_0603A044, r4
     mov.l @(4, r4), r3
     mov.l r3, @(r0, r14)
     mov.l @r4, r2
@@ -198,12 +198,12 @@ flip_step:
     .4byte car_sound
 .L_pool_0603A038:
     .4byte 0x00010000
-.L_pool_0603A03C:
-    .4byte 0x002DF28C
+.L_tuning_flip_motions_0603A03C:
+    .4byte tuning_flip_motions
 .L_store_bit_field_0603A040:
     .4byte store_bit_field
-.L_pool_0603A044:
-    .4byte 0x002DF294
+.L_tuning_flip_motions_second_0603A044:
+    .4byte tuning_flip_motions_second
 .L_0603A048:
     bf .L_0603A052
     mov #0x18, r6

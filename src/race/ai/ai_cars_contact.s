@@ -71,7 +71,7 @@ ai_cars_contact:
     shlr8 r2
     shlr r2
     shll2 r2
-    mov.l .L_pool_0603B2E8, r3
+    mov.l .L_tuning_car_radius_0603B2E8, r3
     add r3, r1
     add r3, r2
     mov.l @r1, r4
@@ -89,8 +89,8 @@ ai_cars_contact:
     .balign 4
 .L_atan2_0603B2E4:
     .4byte atan2
-.L_pool_0603B2E8:
-    .4byte 0x002DD670
+.L_tuning_car_radius_0603B2E8:
+    .4byte tuning_car_radius
 .L_0603B2EC:
     mov.l r0, @-r15
     mov.w .L_wpool_0603B32A, r0
@@ -361,7 +361,7 @@ ai_cars_contact:
     shlr8 r2
     shlr r2
     shll2 r2
-    mov.l .L_pool_0603B520, r3
+    mov.l .L_tuning_car_radius_0603B520, r3
     add r3, r1
     add r3, r2
     mov.l @r1, r4
@@ -393,8 +393,8 @@ ai_cars_contact:
     .4byte ai_take_contact
 .L_atan2_0603B51C:
     .4byte atan2
-.L_pool_0603B520:
-    .4byte 0x002DD670
+.L_tuning_car_radius_0603B520:
+    .4byte tuning_car_radius
 .L_0603B524:
     mov.l r0, @-r15
     mov.w .L_wpool_0603B558, r0

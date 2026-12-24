@@ -3,7 +3,7 @@
  * a fixed rate. */
 
 /* Ultimate, kmh_cap:
- * The km/h cap, DUSA's. Patch 32, with patches/shift_points.s.
+ * The km/h cap, DUSA's. Patch 32, with upshift_rpm in src/tuning/cars.s.
  *
  * km/h (CCE 0604D6BE, DUSA 0602F3F2) is speed x a scale, capped: 334 in
  * CCE, 344 in DUSA. The scale is converted already (CCE 0x6C0000 = 1.5 x

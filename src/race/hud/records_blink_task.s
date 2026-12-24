@@ -18,7 +18,7 @@ records_blink_task:
     mov #0x0, r3
     mov.l .L_pool_0603C0CC, r5
     mov #0x3, r7
-    mov.l .L_pool_0603C0D0, r4
+    mov.l .L_tuning_picture_2DF4CC_0603C0D0, r4
     mov.l r3, @-r15
     bsr put_picture
     mov #0x13, r6

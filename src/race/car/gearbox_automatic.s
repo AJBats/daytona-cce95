@@ -53,13 +53,13 @@ gearbox_automatic:
     mov.l @(CAR_KMH, r0), r7
     tst r7, r7
     bt .L_0604D86C
-    mov.l .L_pool_0604D880, r6
+    mov.l .L_tuning_upshift_rpm_0604D880, r6
     add r2, r6
     mov.l @r6, r6
     cmp/gt r6, r4
     bt .L_0604D888
 .L_0604D86C:
-    mov.l .L_pool_0604D884, r6
+    mov.l .L_tuning_downshift_rpm_0604D884, r6
     add r2, r6
     mov.l @r6, r6
     cmp/ge r4, r6
@@ -73,10 +73,10 @@ gearbox_automatic:
 .L_CAR_RPM_0604D87E:
     .2byte CAR_RPM
     .balign 4
-.L_pool_0604D880:
-    .4byte 0x002DD630
-.L_pool_0604D884:
-    .4byte 0x002DD620
+.L_tuning_upshift_rpm_0604D880:
+    .4byte tuning_upshift_rpm
+.L_tuning_downshift_rpm_0604D884:
+    .4byte tuning_downshift_rpm
 .L_0604D888:
     /* == Ultimate: gearbox == */
     mov #8, r1
@@ -87,7 +87,7 @@ gearbox_automatic:
     mov.w r1, @(r0, r9)
     mov.w .L_CAR_RPM_0604D8B2, r8
     mov.l @(r0, r8), r5
-    mov.l .L_pool_0604D8B4, r2
+    mov.l .L_tuning_gear_ratios_inverse_0604D8B4, r2
     shll16 r5
     shll2 r3
     add r2, r3
@@ -103,8 +103,8 @@ gearbox_automatic:
 .L_CAR_RPM_0604D8B2:
     .2byte CAR_RPM
     .balign 4
-.L_pool_0604D8B4:
-    .4byte 0x002DD650
+.L_tuning_gear_ratios_inverse_0604D8B4:
+    .4byte tuning_gear_ratios_inverse
 .L_0604D8B8:
     /* == Ultimate: gearbox == */
     mov #-8, r1
@@ -116,7 +116,7 @@ gearbox_automatic:
     mov.w .L_CAR_RPM_0604D90C, r8
     mov.l @(r0, r8), r4
     shll16 r4
-    mov.l .L_pool_0604D914, r2
+    mov.l .L_tuning_gear_ratios_inverse_0604D914, r2
     shll2 r3
     add r2, r3
     mov.l @r3, r5
@@ -159,8 +159,8 @@ gearbox_automatic:
 .L_wpool_0604D912:
     .2byte 0x0000
     .balign 4
-.L_pool_0604D914:
-    .4byte 0x002DD650
+.L_tuning_gear_ratios_inverse_0604D914:
+    .4byte tuning_gear_ratios_inverse
 .L_divide_fixed_0604D918:
     .4byte divide_fixed
 .L_pool_0604D91C:

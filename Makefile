@@ -28,7 +28,7 @@ DUSA_TRACKS += 23=6 24=7 25=8 26=10 27=11 28=12 29=14 30=15 31=16
 endif
 CCE     := $(ER)/Daytona USA - Circuit Edition (Japan)/Daytona USA - Circuit Edition (Japan) (Track 01).bin
 
-.PHONY: all extract disc main race menu name backup result2p ending test driving-test clean-disc attract-vis release-patch release release-zip stickviz moved moved-others probe-cce
+.PHONY: all extract disc main race menu name backup result2p ending tuning sound test driving-test clean-disc attract-vis release-patch release release-zip stickviz moved moved-others probe-cce
 
 all: disc
 
@@ -111,14 +111,19 @@ RESULT2P_BIN ?= build/result2p/result2p.bin
 export RESULT2P_BIN
 ENDING_BIN ?= build/ending/ending.bin
 export ENDING_BIN
+# The race's tables (DAYTONA/CMVDATA.BIN: what the cars drive by, camera shots, pictures of the records) are
+# built from src/tuning, and the sound CPU's program (DAYTONA/SDDRVS.TSK) from src/sound.
+TUNING ?= build/tuning/tuning.bin
+export TUNING
+SOUND := build/sound/sound.bin
 ifneq ($(MUSIC),95)
 PATCHES += patches/options/music_$(MUSIC).patch
 FILES := $(FILES)_music_$(MUSIC)
 DISC_OUT := $(DISC_OUT)_music_$(MUSIC)
 endif
 
-# Our image: the game's programs from src/ (main, race, menu, name, backup, result2p, ending), byte patches from patches/*.patch
-# applied to the sound driver and CMVDATA.BIN, course quads turned for VDP1 (tools/turn_quads.py) and turned or cut
+# Our image: the game's programs from src/ (main, race, menu, name, backup, result2p, ending, tuning, sound), byte patches for the
+# test discs and the options that have one (patches/probe, patches/options), course quads turned for VDP1 (tools/turn_quads.py) and turned or cut
 # as the race draws them (tools/vdp1x.py, a block of SCREEN.BIN), the
 # two-player window reflection in another (tools/race_block.py), the player car
 # rebuilt from DUSA's (tools/car_convert.py), its
@@ -142,9 +147,9 @@ endif
 # their inputs rarely change: tools/cached.py writes back what they made last
 # time while nothing they read has changed.
 # First, tools/disk_cap.py stops the build when Daytona is near its 50 GB on this PC.
-disc: extract build/attract/dusa_cars.npz $(MAIN) $(RACE) $(MENU) $(NAME_BIN) $(BACKUP_BIN) $(RESULT2P_BIN) $(ENDING_BIN)
+disc: extract build/attract/dusa_cars.npz $(MAIN) $(RACE) $(MENU) $(NAME_BIN) $(BACKUP_BIN) $(RESULT2P_BIN) $(ENDING_BIN) $(TUNING) $(SOUND)
 	$(PY) tools/disk_cap.py --check
-	$(PY) tools/apply_patches.py extracted/cce $(FILES) --base DAYTONA/0=$(MAIN) --base DAYTONA/RACE.BIN=$(RACE) --base DAYTONA/SLCT.BIN=$(MENU) --base DAYTONA/NAME.BIN=$(NAME_BIN) --base DAYTONA/BKUP.BIN=$(BACKUP_BIN) --base DAYTONA/RESULT2P.BIN=$(RESULT2P_BIN) --base DAYTONA/ENDING.BIN=$(ENDING_BIN) $(PATCHES)
+	$(PY) tools/apply_patches.py extracted/cce $(FILES) --base DAYTONA/0=$(MAIN) --base DAYTONA/RACE.BIN=$(RACE) --base DAYTONA/SLCT.BIN=$(MENU) --base DAYTONA/NAME.BIN=$(NAME_BIN) --base DAYTONA/BKUP.BIN=$(BACKUP_BIN) --base DAYTONA/RESULT2P.BIN=$(RESULT2P_BIN) --base DAYTONA/ENDING.BIN=$(ENDING_BIN) --base DAYTONA/CMVDATA.BIN=$(TUNING) --base DAYTONA/SDDRVS.TSK=$(SOUND) $(PATCHES)
 	$(PY) tools/race_syms.py $(FILES)
 	$(PY) tools/turn_quads.py extracted/cce $(FILES)
 	$(PY) tools/vdp1x.py extracted/cce $(FILES)
@@ -169,12 +174,14 @@ disc: extract build/attract/dusa_cars.npz $(MAIN) $(RACE) $(MENU) $(NAME_BIN) $(
 	$(PY) tools/mkdisc.py "$(CCE_CUE)" $(FILES) $(DISC_OUT) --from "$(DUSA_CUE)" $(DUSA_TRACKS)
 
 # A disc with everything in our programs moved, in build/disc_moved (tools/move_prog.py): if the source
-# had an address wrong, it would show there. The main program goes first, for the others to find it.
+# had an address wrong, it would show there. The main program and the race's tables go first, for the others to find them.
 MOVED := MAIN=build/main_moved/main.bin RACE=build/race_moved/race.bin MENU=build/menu_moved/menu.bin \
 	NAME_BIN=build/name_moved/name.bin BACKUP_BIN=build/backup_moved/backup.bin \
-	RESULT2P_BIN=build/result2p_moved/result2p.bin ENDING_BIN=build/ending_moved/ending.bin
+	RESULT2P_BIN=build/result2p_moved/result2p.bin ENDING_BIN=build/ending_moved/ending.bin \
+	TUNING=build/tuning_moved/tuning.bin
 moved:
 	$(PY) tools/move_prog.py main --most 8
+	$(PY) tools/move_prog.py tuning
 	$(MAKE) moved-others $(MOVED)
 	$(MAKE) disc $(MOVED) FILES=build/cce_files_moved DISC_OUT=build/disc_moved
 
@@ -188,8 +195,18 @@ moved-others:
 
 race: build/race/race.bin
 
-build/race/race.bin: $(MAIN) tools/build_race.py tools/main_syms.py $(wildcard src/race/*.* src/race/*/*.s)
+build/race/race.bin: $(MAIN) $(TUNING) tools/build_race.py tools/main_syms.py tools/tuning_syms.py $(wildcard src/race/*.* src/race/*/*.s)
 	$(PY) tools/build_race.py
+
+tuning: $(TUNING)
+
+build/tuning/tuning.bin: tools/build_prog.py src/overlay.ld $(wildcard src/tuning/*.s)
+	$(PY) tools/build_prog.py tuning
+
+sound: $(SOUND)
+
+build/sound/sound.bin: tools/build_sound.py tools/m68k_as.py $(wildcard src/sound/*.s src/sound/*/*.s)
+	$(PY) tools/build_sound.py
 
 menu: $(MENU)
 

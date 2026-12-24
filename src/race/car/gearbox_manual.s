@@ -63,7 +63,7 @@ gearbox_manual:
     mov.l @(r0, r3), r4
     shll16 r4
     mov r2, r5
-    mov.l .L_pool_0604D9E4, r8
+    mov.l .L_tuning_gear_ratios_0604D9E4, r8
     mov r8, r9
     shll2 r5
     add r5, r8
@@ -96,8 +96,8 @@ gearbox_manual:
 .L_wpool_0604D9E2:
     .2byte 0x0000
     .balign 4
-.L_pool_0604D9E4:
-    .4byte 0x002DD640
+.L_tuning_gear_ratios_0604D9E4:
+    .4byte tuning_gear_ratios
 .L_divide_fixed_0604D9E8:
     .4byte divide_fixed
 .L_0604D9EC:
@@ -108,7 +108,7 @@ gearbox_manual:
     mov.l @(r0, r3), r4
     shll16 r4
     mov r2, r5
-    mov.l .L_pool_0604DA84, r8
+    mov.l .L_tuning_gear_ratios_0604DA84, r8
     mov r8, r9
     shll2 r5
     add r5, r8
@@ -192,8 +192,8 @@ gearbox_manual:
 .L_wpool_0604DA82:
     .2byte 0x0000
     .balign 4
-.L_pool_0604DA84:
-    .4byte 0x002DD640
+.L_tuning_gear_ratios_0604DA84:
+    .4byte tuning_gear_ratios
 .L_divide_fixed_0604DA88:
     .4byte divide_fixed
 .L_pool_0604DA8C:

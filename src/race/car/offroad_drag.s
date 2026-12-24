@@ -100,8 +100,8 @@ surfaces_d_c4:
 .L_wpool_surfaces_d_car:
     .2byte CAR_GRASS_KIND
     .balign 4
-.L_pool_0604DCB0:
-    .4byte 0x002DD640
+.L_tuning_gear_ratios_0604DCB0:
+    .4byte tuning_gear_ratios
 .L_pool_0604DCB4:
     .4byte 0x00019999
 .L_divide_fixed_0604DCB8:
@@ -116,14 +116,14 @@ surfaces_d_c4:
     .4byte 0x06400000
 .L_sine_0604DCCC:
     .4byte sine
-.L_pool_0604DCD0:
-    .4byte 0x002DC000
+.L_tuning_air_drag_0604DCD0:
+    .4byte tuning_air_drag
 .L_pool_0604DCD4:
     /* == Ultimate: surfaces == */
 .L_pool_surfaces_d_mode:
     .4byte 0x002FC21D
 .L_pool_surfaces_d_heavy:
-    .4byte 0x002DC620
+    .4byte tuning_grass_drag_heavy
     /* == Ultimate: surfaces == */
 surfaces_d_by_car:
     tst r2, r2

@@ -126,7 +126,7 @@ ai_spin_and_flip_step:
     add #-0x1, r0
     mov.b r0, @(150, gbr)
     mov r0, r6
-    mov.l .L_pool_0603F0AC, r0
+    mov.l .L_tuning_turn_curve_2_0603F0AC, r0
     shll r4
     mov.w @(r0, r4), r5
     mov.b @(156, gbr), r0
@@ -161,7 +161,7 @@ ai_spin_and_flip_step:
     mov r4, r5
     shll r4
     add r5, r4
-    mov.l .L_pool_0603F0B0, r5
+    mov.l .L_tuning_flip_motion_1_0603F0B0, r5
     add r5, r4
     mov.l @(0, r4), r5
     mov.l @(4, r4), r6

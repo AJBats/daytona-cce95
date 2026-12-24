@@ -52,7 +52,7 @@ ai_flip_start:
     .4byte 0x06052A00
 .L_pool_0603F0A8:
     .4byte 0x06052E58
-.L_pool_0603F0AC:
-    .4byte 0x002E02B4
-.L_pool_0603F0B0:
-    .4byte 0x002DEE84
+.L_tuning_turn_curve_2_0603F0AC:
+    .4byte tuning_turn_curve_2
+.L_tuning_flip_motion_1_0603F0B0:
+    .4byte tuning_flip_motion_1

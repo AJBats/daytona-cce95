@@ -12,8 +12,8 @@
  * runs DUSA's rules on CCE's fields, at 30 Hz, before it sends the engine
  * values (06007940), and writes the results after the engine values in the
  * player's mailbox (r4 = player: 6F10 player 1, 6F30 player 2 in 2P) for
- * the driver (patches/tyre_sound_drv.s, patches/tyre_sound_bank0.s,
- * patches/sound_2p_bank0.s):
+ * the driver (src/sound/engine/step_engine_and_tyres.s, src/sound/bank0/tyres.s,
+ * src/sound/bank0/two_player.s):
  *   6F10 |slip angle +0x68| >> 10 (DUSA +0x5C; the driver caps v at 7)
  *   6F11 brake hold: 15 while moving (+0x24) with the pedal (+0x90) over
  *        200, counting down after, off the tick it reaches 0 (DUSA: 10
@@ -22,7 +22,7 @@
  *        stays 0, so braking through the fast start makes no squeal.
  *   6F07 the car mode +0x5C (06030AFA's second long, in place of CCE's
  *        throttle level): the driver keys DUSA's start woosh 51 frames
- *        after the grid's mode 9 ends (patches/tyre_sound_bank0.s)
+ *        after the grid's mode 9 ends (src/sound/bank0/tyres.s)
  *   6F12 count, 6F13 kind: the peel-out, when CCE's peel-out timer +0x176
  *        (DUSA +0x166: onset 10, end 3) turns 15 (onset, kind 1) or 4 (the
  *        end, kind 2); 6F14 the timer last tick. DUSA also waits for its

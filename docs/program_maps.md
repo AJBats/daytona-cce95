@@ -101,3 +101,6 @@ These all happened on the race, by hand or by the tool.
    place they go is an address. The drawing library has this, and it is in every program that has the library.
 9. **Addresses other programs know.** The main program enters each of these at 06028000 and knows no other address in the
    menu. Our own code does (tools/menu_syms.py has the list). An address may also be in a file the program loads.
+
+The sound driver isn't in this table because it is a program for another CPU, a 68000, which these tools don't read. It was gone
+through the same way (docs/sound_driver_source.md). CMVDATA.BIN is data only (docs/tuning_source.md).

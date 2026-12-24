@@ -180,8 +180,9 @@ names with underscores. `make release-zip` then packs the builder and
   (`docs/main_source.md`)
 - `src/name/`, `src/backup/`, `src/result2p/`, `src/ending/`: the name entry, the
   backup memory check, the two-player result and the staff roll (`docs/small_programs_source.md`)
-- `patches/`: the byte patches that are left: two to the sound driver and one to
-  a data table, and those for test discs
+- `src/sound/`: the sound CPU's program (`docs/sound_driver_source.md`)
+- `src/tuning/`: the tables the race drives and films by (`docs/tuning_source.md`)
+- `patches/`: the byte patches that are left, for test discs and one of the options
 - `tools/`: the patching, disc building and analysis tools
 - `docs/`: how the driving code works in both games, and how each patch
   was tested

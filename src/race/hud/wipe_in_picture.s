@@ -38,8 +38,8 @@ wipe_in_picture:
     .4byte divide_long
 .L_pool_0603C0CC:
     .4byte 0x25E6AB18
-.L_pool_0603C0D0:
-    .4byte 0x002DF4CC
+.L_tuning_picture_2DF4CC_0603C0D0:
+    .4byte tuning_picture_2DF4CC
 .L_credits_task_0603C0D4:
     .4byte credits_task
 .L_pool_0603C0D8:
