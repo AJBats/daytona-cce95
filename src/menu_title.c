@@ -1,7 +1,7 @@
 /* DUSA's title in place of the main menu's press-start page (docs/attract.md,
  * "The menu's press-start page"). Built by tools/menu_title.py into a blob
  * at LWRAM 0x00242300, after CCE's TITLED.BIN (the menu's screen file, read
- * to 0x220000 when the menu starts), and patches/menu_title.s points the
+ * to 0x220000 when the menu starts), and src/menu (menu_title) points the
  * menu at its three entries.
  *
  * The menu (SLCT.BIN) shows its press-start page as state 3 of its title
@@ -297,7 +297,7 @@ __asm__(
     "4:  .long   _vbl_saved\n"
 );
 
-/* the entries, at the blob's start (patches/menu_title.s) */
+/* the entries, at the blob's start (src/menu, menu_title) */
 __asm__(
     "    .section .text.entry,\"ax\"\n"
     "    .global _entries\n"

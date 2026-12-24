@@ -1,0 +1,50 @@
+/* FUN_06032F98: CCE's 06032F98-06032FEF */
+    .global FUN_06032F98
+FUN_06032F98:
+    mov.l r14, @-r15
+    mov.l r13, @-r15
+    mov.l r12, @-r15
+    mov.l r11, @-r15
+    sts.l pr, @-r15
+    mov.l .L_pool_06032FE4, r13
+    mov.l .L_pool_06032FE8, r12
+    mov.l .L_pool_06032FEC, r4
+    mov r4, r14
+    mov r4, r11
+    add #0x2, r11
+    cmp/hs r11, r14
+    bt .L_06032FD6
+.L_06032FB2:
+    bsr FUN_06032F74
+    mov.b @r13, r4
+    extu.b r0, r0
+    mov.b @(r0, r12), r3
+    add #0x1, r13
+    mov.b r3, @r14
+    add #0x3, r12
+    add #0x1, r14
+    bsr FUN_06032F74
+    mov.b @r13, r4
+    extu.b r0, r0
+    mov.b @(r0, r12), r3
+    add #0x1, r13
+    mov.b r3, @r14
+    add #0x1, r14
+    cmp/hs r11, r14
+    bf/s .L_06032FB2
+    add #0x3, r12
+.L_06032FD6:
+    lds.l @r15+, pr
+    mov.l @r15+, r11
+    mov.l @r15+, r12
+    mov.l @r15+, r13
+    rts
+    mov.l @r15+, r14
+    .2byte 0xFFFF
+    .balign 4
+.L_pool_06032FE4:
+    .4byte 0x060131C4
+.L_pool_06032FE8:
+    .4byte 0x002FD72B
+.L_pool_06032FEC:
+    .4byte 0x002FC237

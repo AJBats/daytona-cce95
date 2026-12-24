@@ -189,7 +189,7 @@ manual; the Oriole raced in automatic (Nightjar); left on the Wolf gives
 CCE's picture and races CCE's Wolf; up from the Hornet wraps to the
 Balance as before. PICS95.BIN is 134,696 bytes for the seven.
 
-## Car-select pictures (tools/car_pictures.py, patches/car_pictures.s)
+## Car-select pictures (tools/car_pictures.py, src/menu)
 
 Each '95 car has a picture rendered as the Gallop's is (both liveries,
 one set of chars plus a manual remap). They don't fit in the car-select

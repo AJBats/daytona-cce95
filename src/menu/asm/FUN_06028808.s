@@ -1,0 +1,21 @@
+/* FUN_06028808: CCE's 06028808-06028827 */
+    .global FUN_06028808
+FUN_06028808:
+    mov.l .L_pool_06028A9C, r0
+    mov r4, r7
+    shll r5
+    or r5, r0
+    extu.w r6, r5
+    cmp/pl r5
+    bf/s .L_06028824
+    mov #0x0, r4
+.L_06028818:
+    mov.w @r7+, r3
+    add #0x1, r4
+    mov.w r3, @r0
+    cmp/ge r5, r4
+    bf/s .L_06028818
+    add #0x2, r0
+.L_06028824:
+    rts
+    nop

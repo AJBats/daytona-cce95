@@ -1,0 +1,30 @@
+/* FUN_06037B94: CCE's 06037B94-06037BC7
+ * Nothing in the program leads here. */
+    .global FUN_06037B94
+FUN_06037B94:
+    mov.l @r4+, r0
+    mov.l @r4+, r1
+    mov.l @r4+, r2
+    mov.l @r4+, r3
+    mov.l r0, @(0, r5)
+    mov.l r1, @(4, r5)
+    mov.l r2, @(8, r5)
+    mov.l r3, @(12, r5)
+    mov.l @r4+, r0
+    mov.l @r4+, r1
+    mov.l @r4+, r2
+    mov.l @r4+, r3
+    mov.l r0, @(16, r5)
+    mov.l r1, @(20, r5)
+    mov.l r2, @(24, r5)
+    mov.l r3, @(28, r5)
+    mov.l @r4+, r0
+    mov.l @r4+, r1
+    mov.l @r4+, r2
+    mov.l @r4+, r3
+    mov.l r0, @(32, r5)
+    mov.l r1, @(36, r5)
+    mov.l r2, @(40, r5)
+    mov.l r3, @(44, r5)
+    rts
+    add #-0x30, r4

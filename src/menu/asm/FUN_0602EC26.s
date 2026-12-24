@@ -1,0 +1,121 @@
+/* FUN_0602EC26: CCE's 0602EC26-0602ECFF */
+    .global FUN_0602EC26
+FUN_0602EC26:
+    mov #0x0, r6
+    mov.l .L_DAT_060532B8_0602ECF4, r3
+    mov #0xA, r5
+    mov.l r14, @-r15
+    mov.l r13, @-r15
+    sts.l pr, @-r15
+    mov.l .L_DAT_060532A8_0602ECEC, r13
+    mov.l .L_DAT_060532B4_0602ECF0, r14
+    mov.b @r3, r0
+    tst r0, r0
+    bt/s .L_0602EC74
+    mov.l @r14, r4
+    cmp/hs r5, r4
+    bf .L_0602EC44
+    mov.l r6, @r14
+.L_0602EC44:
+    mov.l @r14, r0
+    tst r0, r0
+    bf .L_0602EC5C
+    bsr FUN_0602EC08
+    nop
+    mov.b @r13, r5
+    shll2 r5
+    add #0x1E, r5
+    bsr FUN_0602EBAA
+    mov #0x27, r4
+    bra .L_0602ECC6
+    nop
+.L_0602EC5C:
+    mov.l @r14, r0
+    cmp/eq #0x5, r0
+    bf .L_0602ECC6
+    bsr FUN_0602EC08
+    nop
+    mov.b @r13, r5
+    shll2 r5
+    add #0x1E, r5
+    bsr FUN_0602EBAA
+    mov #0x28, r4
+    bra .L_0602ECC6
+    nop
+.L_0602EC74:
+    mov #0x3C, r1
+    cmp/hs r1, r4
+    bf .L_0602EC7C
+    mov.l r6, @r14
+.L_0602EC7C:
+    mov.l @r14, r1
+    mov.l .L_pool_0602ECF8, r3
+    jsr @r3
+    mov r5, r0
+    tst r0, r0
+    bf .L_0602ECC6
+    mov.l @r14, r1
+    mov.l .L_pool_0602ECFC, r2
+    jsr @r2
+    mov r5, r0
+    cmp/eq #0x0, r0
+    bt .L_0602ECA8
+    cmp/eq #0x1, r0
+    bt .L_0602ECB6
+    cmp/eq #0x2, r0
+    bt .L_0602ECA8
+    cmp/eq #0x3, r0
+    bt .L_0602ECB6
+    cmp/eq #0x4, r0
+    bt .L_0602ECA8
+    bra .L_0602ECC6
+    nop
+.L_0602ECA8:
+    bsr FUN_0602EC08
+    nop
+    mov.b @r13, r5
+    shll2 r5
+    add #0x1E, r5
+    bra .L_0602ECC2
+    mov #0x27, r4
+.L_0602ECB6:
+    bsr FUN_0602EC08
+    nop
+    mov #0x28, r4
+    mov.b @r13, r5
+    shll2 r5
+    add #0x1E, r5
+.L_0602ECC2:
+    bsr FUN_0602EBAA
+    nop
+.L_0602ECC6:
+    mov.l @r14, r3
+    add #0x1, r3
+    mov.l r3, @r14
+    lds.l @r15+, pr
+    mov.l @r15+, r13
+    rts
+    mov.l @r15+, r14
+    .balign 4
+.L_pool_0602ECD4:
+    .4byte 0x002FC233
+.L_pool_0602ECD8:
+    .4byte 0x25E60000
+.L_FUN_06028B80_0602ECDC:
+    .4byte FUN_06028B80
+.L_pool_0602ECE0:
+    .4byte 0x25E0C000
+.L_pool_0602ECE4:
+    .4byte 0x002C7C80
+.L_FUN_0602991C_0602ECE8:
+    .4byte FUN_0602991C
+.L_DAT_060532A8_0602ECEC:
+    .4byte DAT_060532A8
+.L_DAT_060532B4_0602ECF0:
+    .4byte DAT_060532B4
+.L_DAT_060532B8_0602ECF4:
+    .4byte DAT_060532B8
+.L_pool_0602ECF8:
+    .4byte 0x06008BB8
+.L_pool_0602ECFC:
+    .4byte 0x06008B10

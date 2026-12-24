@@ -11,7 +11,7 @@ usage: menu_title.py <dusa extracted dir> <cce extracted dir> <out dir>
   and appends the blob to CCE's TITLED.BIN, which the menu reads whole to
   0x220000 when it starts (SLCT 06028194): CCE's file ends at 0x2422EC, and
   the blob must end before 0x250000, where the menu reads its other screens.
-  patches/menu_title.s points the menu at the blob's entries.
+  src/menu (menu_title) points the menu at the blob's entries.
 """
 import os
 import struct

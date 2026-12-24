@@ -1,0 +1,14 @@
+/* FUN_0603663E: CCE's 0603663E-06036651
+ * Nothing in the program leads here. */
+    .global FUN_0603663E
+FUN_0603663E:
+    mov #0x0, r5
+    mov.l .L_FUN_06036FFC_06036780, r3
+    sts.l pr, @-r15
+    mov.l .L_DAT_060410D0_06036778, r7
+    mov.l .L_DAT_060539D4_0603677C, r6
+    jsr @r3
+    mov r5, r4
+    lds.l @r15+, pr
+    rts
+    nop

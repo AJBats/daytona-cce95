@@ -1,0 +1,13 @@
+/* DAT_060427EC: CCE's 060427EC-0605294B, data */
+    .global DAT_060427EC
+DAT_060427EC:
+    .byte 0x00
+DAT_060427ED:
+    .byte 0x00
+DAT_060427EE:
+    .2byte 0x0000
+DAT_060427F0:
+    .2byte 0x0000
+DAT_060427F2:
+    .space 65872
+    .byte 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00

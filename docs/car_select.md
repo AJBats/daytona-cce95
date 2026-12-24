@@ -68,7 +68,7 @@ little. The windscreen is light grey at its front edge, dark at the roof,
 the back and side windows dark, as on Sega's and CCE's pictures, in place
 of the in-game reflection texture.
 
-patches/car_pictures.s sends case 0 to case 8 and case 8 to the code
+src/menu (car_pictures) sends case 0 to case 8 and case 8 to the code
 (2BA000), which copies the chars to the player's VRAM, through the remap
 while the player's gearbox cursor is on manual, then draws the map as
 the cases do. 0602FAE6 jumps to the code's second entry (2BA004), which

@@ -21,7 +21,7 @@ names' do (below).
 
 The code (below) runs from the same block: OPT.DAT ends at 0x2AD468 and
 nothing reads or writes work RAM past it while Options is up; the screens
-after it load their own. patches/attract_menu.s points SLCT.BIN's Sound
+after it load their own. src/menu (attract_menu) points SLCT.BIN's Sound
 page at it: the draw (060312D0) draws the row after its own, and the input
 (0603182E) moves the cursor through it (rows 10-19 were SOUND MODE to
 EXIT; ATTRACT is row 20, drawn between S.E. TEST and EXIT, which moves a
@@ -32,7 +32,7 @@ The BGM list: the page draws a course's choice (rows 12-16) and the BGM
 test's (row 17) as a box from its name table, and the BGM test plays the
 entry's track from its track table (SLCT.BIN 0603F860, 0603FCF8: 30
 entries, the 9 choices then the jingles and the rest). Both live here now,
-at fixed places (patches/bgm_menu.s points the page at them): the 13
+at fixed places (the change bgm_menu in src/menu points the page at them): the 13
 choices of patches/bgm_tables.s first, so a choice is its own entry in
 both, then the sound test's 21 others: the goal jingles and the endings,
 CCE's and those of the disc's King of Speed, Let's Go Away and Sky High
@@ -79,7 +79,7 @@ SOUND_CHARS, MAIN_CHARS = 0x1C8FA, 0x14B04
 # new chars' places in VRAM, as cells (a char from VRAM 0xA000; the map takes 12 bits of cell + 0x500)
 HIGH_AT, HIGH_N, HIGH_TO = 0xA87, 0x79, 0x25E1F0E0     # past the Sound page's chars, to VRAM 0x20000
 
-# The BGM list (patches/bgm_menu.s points SLCT.BIN at these places)
+# The BGM list (the change bgm_menu in src/menu points SLCT.BIN at these places)
 SLCT_AT = 0x06028000
 NAMES, NAMES_N = 0x0603F860, 30     # CCE's name table: cells, width word, 0x0018
 TRACKS = 0x0603FCF8                 # CCE's track table, a byte an entry
@@ -118,7 +118,7 @@ def bgm_list(music):
     return list(zip(choices, tracks)) + test
 
 
-TEST_ENTRIES = 34                   # patches/bgm_menu.s: the BGM test row's maximum is this less one
+TEST_ENTRIES = 34                   # src/menu (bgm_menu): the BGM test row's maximum is this less one
 ALIASES = {9: 6, 10: 7, 11: 8}      # beta 2's originals: the disc's version, as 6-8
 STEP_SPAN = 40                      # the BGM test's step tables reach beta 2's 40 entries
 DROPPED = (26, 28, 29)              # The American Dream, Sunset on the DAYTONA Beach, Crash & Burrn
@@ -243,7 +243,7 @@ CODE = '''
 ; the name and track tables come between (NAME_TABLE_AT, TRACK_TABLE_AT)
 .org {code_at:08X}
 
-; patches/attract_menu.s: 060312D0, the Sound page's draw (r4 the cursor's
+; src/menu (attract_menu): 060312D0, the Sound page's draw (r4 the cursor's
 ; row), jumps here. It goes on with 060312D0 (its first steps, which the
 ; jump replaced) and has it come back to draw_after.
 draw_row:
@@ -343,7 +343,7 @@ box:
     rts
     nop
 
-; patches/attract_menu.s: the Sound page's input (0603182E, r5 the buttons
+; src/menu (attract_menu): the Sound page's input (0603182E, r5 the buttons
 ; pressed, r14 the cursor's row, r13 its value) jumps here. Up and down go
 ; through ATTRACT between S.E. TEST and EXIT; on ATTRACT left and right
 ; flip the choice; on a course's BGM row they step through the choices'

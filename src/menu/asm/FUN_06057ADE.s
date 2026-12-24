@@ -1,0 +1,25 @@
+/* FUN_06057ADE: CCE's 06057ADE-06057B07
+ * Nothing in the program leads here. */
+    .global FUN_06057ADE
+FUN_06057ADE:
+    sts.l pr, @-r15
+    add #-0x8, r15
+    mov.l r4, @r15
+    bsr FUN_06057998
+    nop
+    mov.l r0, @(4, r15)
+    mov.l .L_pool_06057C8C, r2
+    mov.l @r15, r4
+    mov.l @r2, r3
+    mov.l @(8, r3), r1
+    jsr @r1
+    nop
+    mov.l r0, @r15
+    mov.l @(4, r15), r4
+    bsr FUN_060579E8
+    nop
+    mov.l @r15, r0
+    add #0x8, r15
+    lds.l @r15+, pr
+    rts
+    nop

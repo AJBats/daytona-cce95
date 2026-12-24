@@ -1,0 +1,367 @@
+/* FUN_0602F83E: CCE's 0602F83E-0602FAE5 */
+    .global FUN_0602F83E
+FUN_0602F83E:
+    mov r4, r0
+    mov.l r14, @-r15
+    mov.l r13, @-r15
+    mov.l r12, @-r15
+    mov.l r11, @-r15
+    mov.l r10, @-r15
+    mov.l r9, @-r15
+    mov.l r8, @-r15
+    sts.l pr, @-r15
+    add #-0xC, r15
+    mov.b r0, @(8, r15)
+    mov r5, r0
+    mov.w r0, @(4, r15)
+    mov.w r6, @r15
+    mov.b @(8, r15), r0
+    tst r0, r0
+    bf .L_0602F894
+    mov.l .L_pool_0602F890, r14
+    bra .L_0602F896
+    nop
+.L_wpool_0602F866:
+    .2byte 0x00B0
+    .balign 4
+.L_pool_0602F868:
+    .4byte 0x25E00000
+.L_pool_0602F86C:
+    .4byte 0x25E60000
+.L_pool_0602F870:
+    .4byte 0x00284A18
+.L_FUN_0602991C_0602F874:
+    .4byte FUN_0602991C
+.L_DAT_06042369_0602F878:
+    .4byte DAT_06042369
+.L_FUN_0602E658_0602F87C:
+    .4byte FUN_0602E658
+.L_pool_0602F880:
+    .4byte 0x002FD728
+.L_FUN_0602EAE0_0602F884:
+    .4byte FUN_0602EAE0
+.L_pool_0602F888:
+    .4byte 0x002FC233
+.L_pool_0602F88C:
+    .4byte 0x002FD731
+.L_pool_0602F890:
+    .4byte 0x25E10000
+.L_0602F894:
+    mov.l .L_pool_0602F8EC, r14
+.L_0602F896:
+    mov.l .L_pool_0602F8F0, r11
+    mov.w .L_wpool_0602F8E8, r12
+    mov.l r12, @-r15
+    mov.l r14, @-r15
+    mov.l r11, @-r15
+    mov.b @(13, r15), r0
+    mov r0, r7
+    mov.w @(16, r15), r0
+    add #0x1E, r7
+    mov.w .L_wpool_0602F8EA, r3
+    mov r0, r6
+    mov.l .L_FUN_06028C82_0602F8F4, r2
+    add #0xD, r6
+    mov.b @(13, r15), r0
+    mov r0, r5
+    mov.w @(16, r15), r0
+    mov r0, r4
+    jsr @r2
+    add r3, r5
+    mov.l .L_FUN_06028D46_0602F8F8, r8
+    mov #0x1B, r9
+    mov.l .L_pool_0602F8FC, r1
+    add #0xC, r15
+    mov.w @r15, r10
+    extu.w r10, r10
+    mov.w @(4, r15), r0
+    mov r0, r13
+    mov.b @(8, r15), r0
+    extu.w r13, r13
+    mov.b @(r0, r1), r0
+    mov #0xB, r1
+    cmp/hs r1, r0
+    bf .L_0602F8DC
+    bra .L_0602FAD2
+    nop
+.L_0602F8DC:
+    shll r0
+    mov r0, r1
+    mova DAT_0602F900, r0
+    mov.w @(r0, r1), r0
+    braf r0
+    nop
+.L_base_0602F8E8:
+.L_wpool_0602F8E8:
+    .2byte 0x0300
+.L_wpool_0602F8EA:
+    .2byte 0x00FE
+    .balign 4
+.L_pool_0602F8EC:
+    .4byte 0x25E18000
+.L_pool_0602F8F0:
+    .4byte 0x25E68000
+.L_FUN_06028C82_0602F8F4:
+    .4byte FUN_06028C82
+.L_FUN_06028D46_0602F8F8:
+    .4byte FUN_06028D46
+.L_pool_0602F8FC:
+    .4byte 0x002FC230
+    .balign 4
+    /* == Ultimate: car_pictures == */
+    /* Every car's picture case (0-7 and the horses 9-10, as 8 already) goes */
+    /* to the code, which draws a car on DUSA's body or puts CCE's colours back */
+    /* and goes on to the car's own case. The horses went straight to their own */
+    /* cases before, so with one player they kept the colours of the picture */
+    /* drawn before them (a '95 car's or the Gallop's): Uma's picture came out */
+    /* in another car's palette (Reddit, 2026-11-09). */
+DAT_0602F900:
+    .2byte .L_0602FA06 - .L_base_0602F8E8  /* the Hornet, was 0x006A */
+    .2byte .L_0602FA06 - .L_base_0602F8E8  /* the Gallop, was 0x004C */
+    .2byte .L_0602FA06 - .L_base_0602F8E8  /* Max, was 0x00C4 */
+    .2byte .L_0602FA06 - .L_base_0602F8E8  /* Phoenix, was 0x0100 */
+    .2byte .L_0602FA06 - .L_base_0602F8E8  /* Oriole, was 0x00E2 */
+    .2byte .L_0602FA06 - .L_base_0602F8E8  /* Magic, was 0x00A6 */
+    .2byte .L_0602FA06 - .L_base_0602F8E8  /* Wolf, was 0x0088 */
+    .2byte .L_0602FA06 - .L_base_0602F8E8  /* Balance, was 0x002E */
+    .2byte .L_0602FA06 - .L_base_0602F8E8  /* the Daytona, as it was */
+    .2byte .L_0602FA06 - .L_base_0602F8E8  /* horse 1, was 0x01A8 */
+    .2byte .L_0602FA06 - .L_base_0602F8E8  /* horse 2, was 0x01C6 */
+    mov.l .L_pool_0602FA24, r3
+    mov.l .L_pool_0602FA28, r4
+    mov.l @r3, r6
+    jsr @r8
+    mov r14, r5
+    mov.l r12, @-r15
+    mov #0xD, r2
+    mov.l .L_pool_0602FA2C, r4
+    mov r10, r7
+    mov.l r14, @-r15
+    mov r13, r6
+    mov.l r9, @-r15
+    mov.l r2, @-r15
+    bra .L_0602FACA
+    mov r11, r5
+    mov.l .L_pool_0602FA30, r3
+    mov.l @r3, r6
+    mov.l .L_pool_0602FA34, r4
+    jsr @r8
+    mov r14, r5
+    mov #0xD, r2
+    mov.l .L_pool_0602FA38, r4
+    mov r10, r7
+    mov.l r12, @-r15
+    mov r13, r6
+    mov.l r14, @-r15
+    mov.l r9, @-r15
+    mov.l r2, @-r15
+    bra .L_0602FACA
+    mov r11, r5
+    mov.l .L_pool_0602FA3C, r3
+    mov.l .L_pool_0602FA40, r4
+    mov.l @r3, r6
+    jsr @r8
+    mov r14, r5
+    mov.l r12, @-r15
+    mov #0xD, r2
+    mov.l .L_pool_0602FA44, r4
+    mov r10, r7
+    mov.l r14, @-r15
+    mov r13, r6
+    mov.l r9, @-r15
+    mov.l r2, @-r15
+    bra .L_0602FACA
+    mov r11, r5
+    mov.l .L_pool_0602FA48, r3
+    mov.l @r3, r6
+    mov.l .L_pool_0602FA4C, r4
+    jsr @r8
+    mov r14, r5
+    mov #0xD, r2
+    mov.l .L_pool_0602FA50, r4
+    mov r10, r7
+    mov.l r12, @-r15
+    mov r13, r6
+    mov.l r14, @-r15
+    mov.l r9, @-r15
+    mov.l r2, @-r15
+    bra .L_0602FACA
+    mov r11, r5
+    mov.l .L_pool_0602FA54, r3
+    mov.l .L_pool_0602FA58, r4
+    mov.l @r3, r6
+    jsr @r8
+    mov r14, r5
+    mov.l r12, @-r15
+    mov #0xD, r2
+    mov.l .L_pool_0602FA5C, r4
+    mov r10, r7
+    mov.l r14, @-r15
+    mov r13, r6
+    mov.l r9, @-r15
+    mov.l r2, @-r15
+    bra .L_0602FACA
+    mov r11, r5
+    mov.l .L_pool_0602FA60, r3
+    mov.l @r3, r6
+    mov.l .L_pool_0602FA64, r4
+    jsr @r8
+    mov r14, r5
+    mov #0xD, r2
+    mov.l .L_pool_0602FA68, r4
+    mov r10, r7
+    mov.l r12, @-r15
+    mov r13, r6
+    mov.l r14, @-r15
+    mov.l r9, @-r15
+    mov.l r2, @-r15
+    bra .L_0602FACA
+    mov r11, r5
+    mov.l .L_pool_0602FA6C, r3
+    mov.l .L_pool_0602FA70, r4
+    mov.l @r3, r6
+    jsr @r8
+    mov r14, r5
+    mov.l r12, @-r15
+    mov #0xD, r2
+    mov.l .L_pool_0602FA74, r4
+    mov r10, r7
+    mov.l r14, @-r15
+    mov r13, r6
+    mov.l r9, @-r15
+    mov.l r2, @-r15
+    bra .L_0602FACA
+    mov r11, r5
+    mov.l .L_pool_0602FA78, r3
+    mov.l @r3, r6
+    mov.l .L_pool_0602FA7C, r4
+    jsr @r8
+    mov r14, r5
+    mov #0xD, r2
+    mov.l .L_pool_0602FA80, r4
+    mov r10, r7
+    mov.l r12, @-r15
+    mov r13, r6
+    mov.l r14, @-r15
+    mov.l r9, @-r15
+    mov.l r2, @-r15
+    bra .L_0602FACA
+    mov r11, r5
+    /* == Ultimate: car_pictures == */
+.L_0602FA06:
+    mov.l .L_pool_0602FA0C, r0  /* was case 8's draw of Sega's picture */
+    jmp @r0
+    nop
+    .balign 4
+.L_pool_0602FA0C:
+    .4byte 0x002BA000
+    mov.l r12, @-r15
+    mov #0xD, r2
+    mov.l .L_pool_0602FA8C, r4
+    mov r10, r7
+    mov.l r14, @-r15
+    mov r13, r6
+    mov.l r9, @-r15
+    mov.l r2, @-r15
+    bra .L_0602FACA
+    mov r11, r5
+    .balign 4
+.L_pool_0602FA24:
+    .4byte 0x00291D80
+.L_pool_0602FA28:
+    .4byte 0x0028CF40
+.L_pool_0602FA2C:
+    .4byte 0x00291D84
+.L_pool_0602FA30:
+    .4byte 0x00296E44
+.L_pool_0602FA34:
+    .4byte 0x00292042
+.L_pool_0602FA38:
+    .4byte 0x00296E48
+.L_pool_0602FA3C:
+    .4byte 0x0029C088
+.L_pool_0602FA40:
+    .4byte 0x00297106
+.L_pool_0602FA44:
+    .4byte 0x0029C08C
+.L_pool_0602FA48:
+    .4byte 0x002A12CC
+.L_pool_0602FA4C:
+    .4byte 0x0029C34A
+.L_pool_0602FA50:
+    .4byte 0x002A12D0
+.L_pool_0602FA54:
+    .4byte 0x002AB414
+.L_pool_0602FA58:
+    .4byte 0x002A6692
+.L_pool_0602FA5C:
+    .4byte 0x002AB418
+.L_pool_0602FA60:
+    .4byte 0x002A63D0
+.L_pool_0602FA64:
+    .4byte 0x002A158E
+.L_pool_0602FA68:
+    .4byte 0x002A63D4
+.L_pool_0602FA6C:
+    .4byte 0x002B05D8
+.L_pool_0602FA70:
+    .4byte 0x002AB6D6
+.L_pool_0602FA74:
+    .4byte 0x002B05DC
+.L_pool_0602FA78:
+    .4byte 0x002B4F5C
+.L_pool_0602FA7C:
+    .4byte 0x002B089A
+.L_pool_0602FA80:
+    .4byte 0x002B4F60
+    /* == Ultimate: car_pictures == */
+DAT_0602FA84:
+    .ascii "PICS95.B"  /* "PICS95.BIN" */
+    .balign 4
+.L_pool_0602FA8C:
+    .4byte 0x494E0000
+    mov.l .L_pool_0602FD18, r3
+    mov.l @r3, r6
+    mov.l .L_pool_0602FD1C, r4
+    jsr @r8
+    mov r14, r5
+    mov #0xD, r2
+    mov.l .L_pool_0602FD20, r4
+    mov r10, r7
+    mov.l r12, @-r15
+    mov r13, r6
+    mov.l r14, @-r15
+    mov.l r9, @-r15
+    mov.l r2, @-r15
+    bra .L_0602FACA
+    mov r11, r5
+    mov.l .L_pool_0602FD24, r3
+    mov.l .L_pool_0602FD28, r4
+    mov.l @r3, r6
+    jsr @r8
+    mov r14, r5
+    mov.l r12, @-r15
+    mov #0xD, r2
+    mov.l .L_pool_0602FD2C, r4
+    mov r10, r7
+    mov.l r14, @-r15
+    mov r13, r6
+    mov.l r9, @-r15
+    mov r11, r5
+    mov.l r2, @-r15
+.L_0602FACA:
+    mov.l .L_FUN_060291B6_0602FD30, r3
+    jsr @r3
+    nop
+    add #0x10, r15
+.L_0602FAD2:
+    add #0xC, r15
+    lds.l @r15+, pr
+    mov.l @r15+, r8
+    mov.l @r15+, r9
+    mov.l @r15+, r10
+    mov.l @r15+, r11
+    mov.l @r15+, r12
+    mov.l @r15+, r13
+    rts
+    mov.l @r15+, r14

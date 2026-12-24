@@ -38,10 +38,10 @@ takes the place of the secret car's picture (Sega's drawing of DUSA's #41),
 with the code that copies the pictures after its chars: the fallback for
 when PICS95.BIN isn't there. The pictures in colours of their own (the
 Gallop's and the '95 cars') don't fit in the screen files, so they go in
-PICS95.BIN, which patches/car_pictures.s loads after each car-select
+PICS95.BIN, which src/menu (car_pictures) loads after each car-select
 screen into work RAM free in the menus (PICS_AT).
 
-patches/car_pictures.s points car select's picture switch at the code
+src/menu (car_pictures) points car select's picture switch at the code
 for cars 1-9, calls it again whenever a player's gearbox cursor moves, and
 gives it left and right on the car list. The code draws a car on DUSA's
 body from its record (in PICS95.BIN when its tags show it all loaded, else
@@ -75,7 +75,7 @@ CHARS_AT, CODE_AT, MAP_AT = 0x2B521E, 0x2BA000, 0x2BA7A4
 SLOT_END = MAP_AT + 2 * COLS * ROWS
 MAX_CHARS = (CODE_AT - CHARS_AT) // 64
 # the '95 cars' pictures, loaded with each car-select screen into work RAM
-# that is free in the menus (patches/car_pictures.s)
+# that is free in the menus (src/menu, car_pictures)
 PICS_AT, PICS_END, PICS_TAG = 0x060B0000, 0x060ED000, 0x50494353   # 'PICS'
 SWITCH, SWITCH_BASE = 0x0602F900, 0x0602F8E8    # the picture switch's words (braf base), as CCE had them
 GALLOP_RECORD = 8                       # the pictures file's record of DUSA's own livery

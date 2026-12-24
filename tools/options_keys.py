@@ -54,7 +54,7 @@ For EDIT the page's own label drawing (060325D4, one hand-written list per
 device and type) gives way to ours: the button positions below, checked
 against its TYPE E lists.
 
-The code runs from KEYS_AT, where patches/steering_menu.s points SLCT.BIN:
+The code runs from KEYS_AT, where src/menu (steering_menu) points SLCT.BIN:
 OPT.DAT is loaded at 0x250000 while Options is up, and nothing reads or
 writes work RAM from its end to 0x2E0000 then (checked through the three
 pages). options_sound.py's block must end before KEYS_AT.
@@ -70,7 +70,7 @@ import race_syms  # noqa: E402
 import sh2asm  # noqa: E402
 
 OPT_AT = 0x250000
-KEYS_AT = 0x2B1000                  # patches/steering_menu.s jumps here
+KEYS_AT = 0x2B1000                  # src/menu (steering_menu) jumps here
 EDIT_AT = KEYS_AT + 0x10            # and points the TYPE E boxes here
 CODE_AT = KEYS_AT + 0x40
 LABEL_CHARS, LABEL_N = 0x294E30, 250
@@ -279,7 +279,7 @@ CODE = '''
     nop
 .org {code_at:08X}
 
-; patches/steering_menu.s: 06032378, which draws a player's TYPE boxes, ends
+; src/menu (steering_menu): 06032378, which draws a player's TYPE boxes, ends
 ; here instead of its epilogue (r4 = the player, its stack as at 06032412):
 ; the epilogue, the player's STEERING row, EDIT box and START icon, then the
 ; labels.
@@ -316,7 +316,7 @@ tail_draw:
     bra    kc_labels
     nop
 
-; patches/steering_menu.s: the page's input calls here before its loop over
+; src/menu (steering_menu): the page's input calls here before its loop over
 ; the players (06031C2C; its stack holds the buttons each port pressed this
 ; frame, longs at +8 and +12). Then what the replaced steps set: r12 =
 ; 002FD72B, r14 = r8, r0 = r9.

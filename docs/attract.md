@@ -607,7 +607,7 @@ pre-drawn word boxes in OPT.DAT, so tools/options_sound.py puts the
 three words together from letters of the page's own labels (and the main
 page's: ARCADE, TIME ATTACK, GAME MODE, HANDLING, SOUND, EXIT) and appends
 them, with the row's code, to OPT.DAT (work RAM 0x2AD468 while Options is
-up; nothing there is read or written in Options). patches/attract_menu.s
+up; nothing there is read or written in Options). src/menu (attract_menu)
 sends the page's draw (060312D0) and input (0603182E) there. The row
 follows the page's colours: the label in the cursor's highlight, the
 chosen value as STEREO / MONO show theirs. Checked in Mednafen: the
@@ -650,7 +650,7 @@ bank A1; NBG2: Press Start Button where the list was) and runs it as state
 menu, which keeps the same background).
 
 Now the page is DUSA's title (src/menu_title.c, tools/menu_title.py,
-patches/menu_title.s). The menu runs at 704 x 448 interlaced, twice
+src/menu, menu_title). The menu runs at 704 x 448 interlaced, twice
 DUSA's 352 x 224 each way, so every one of DUSA's 8x8 cells is four here
 and every pixel 2 x 2. The menu leaves NBG1 empty and VRAM bank B0 unused,
 and its VRAM access pattern already gives NBG1's and NBG3's characters

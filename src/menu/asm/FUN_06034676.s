@@ -1,0 +1,92 @@
+/* FUN_06034676: CCE's 06034676-06034723 */
+    .global FUN_06034676
+FUN_06034676:
+    mov #0x34, r7
+    mov.l .L_FUN_06028B80_06034704, r2
+    mov #0x3F, r6
+    mov.l r14, @-r15
+    mov #0x13, r5
+    mov.l .L_pool_060346F8, r3
+    mov #0x50, r14
+    sts.l pr, @-r15
+    mov.l r14, @-r15
+    mov.l r3, @-r15
+    jsr @r2
+    mov #0x0, r4
+    mov #0x34, r7
+    mov.l .L_FUN_06028B80_06034704, r2
+    mov #0x1E, r6
+    mov.l r14, @-r15
+    mov #0x13, r5
+    mov.l .L_pool_06034708, r3
+    mov.l r3, @-r15
+    jsr @r2
+    mov #0x0, r4
+    mov.l .L_pool_0603470C, r4
+    add #0x10, r15
+    mov.l .L_FUN_06028B02_06034710, r3
+    jsr @r3
+    mov r14, r5
+    mov.l .L_pool_06034714, r4
+    mov.l .L_FUN_06028B02_06034710, r2
+    jsr @r2
+    mov r14, r5
+    mov.w .L_wpool_060346C0, r6
+    mov.l .L_pool_06034718, r5
+    mov.l .L_pool_0603471C, r4
+    lds.l @r15+, pr
+    mov.l .L_FUN_06028D18_06034720, r3
+    jmp @r3
+    mov.l @r15+, r14
+.L_wpool_060346C0:
+    .2byte 0x0200
+    .2byte 0xFFFF
+    .balign 4
+.L_pool_060346C4:
+    .4byte 0x0027E71C
+.L_pool_060346C8:
+    .4byte 0x0027BE5C
+.L_pool_060346CC:
+    .4byte 0x0027E720
+.L_pool_060346D0:
+    .4byte 0x00273100
+.L_pool_060346D4:
+    .4byte 0x00270B40
+.L_pool_060346D8:
+    .4byte 0x00273104
+.L_load_records_060346DC:
+    .4byte load_records
+.L_DAT_0603FD24_060346E0:
+    .4byte DAT_0603FD24
+.L_pool_060346E4:
+    .4byte 0x002FC374
+.L_DAT_0603FD30_060346E8:
+    .4byte DAT_0603FD30
+.L_pool_060346EC:
+    .4byte 0x002FC380
+.L_DAT_06053960_060346F0:
+    .4byte DAT_06053960
+.L_FUN_06034D98_060346F4:
+    .4byte FUN_06034D98
+.L_pool_060346F8:
+    .4byte 0x25E60000
+.L_FUN_060294CC_060346FC:
+    .4byte FUN_060294CC
+.L_FUN_06029504_06034700:
+    .4byte FUN_06029504
+.L_FUN_06028B80_06034704:
+    .4byte FUN_06028B80
+.L_pool_06034708:
+    .4byte 0x25E62000
+.L_pool_0603470C:
+    .4byte 0x25E68000
+.L_FUN_06028B02_06034710:
+    .4byte FUN_06028B02
+.L_pool_06034714:
+    .4byte 0x25E6A000
+.L_pool_06034718:
+    .4byte 0x25E40000
+.L_pool_0603471C:
+    .4byte 0x25E6C000
+.L_FUN_06028D18_06034720:
+    .4byte FUN_06028D18

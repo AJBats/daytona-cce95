@@ -113,7 +113,7 @@ on a course row step through the disc's version first, then CCE's (6 7 8
 ## The sound test
 
 Options > Sound's BGM TEST plays every track the game plays: 34 entries,
-31 shown (tools/options_sound.py, patches/bgm_menu.s):
+31 shown (tools/options_sound.py, src/menu):
 
 | Entries | What | Tracks |
 |---|---|---|

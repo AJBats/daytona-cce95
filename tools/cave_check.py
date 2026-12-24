@@ -73,6 +73,7 @@ SH2 = {
     'DAYTONA/RESULT2P.BIN': 0x06028000,
 }
 KERNEL = 'DAYTONA/0'
+OWN_SOURCE = ('DAYTONA/RACE.BIN', 'DAYTONA/SLCT.BIN')     # built from src/race and src/menu: no patches to check
 PATCH_GLOBS = ['patches/*.patch', 'patches/options/*.patch']
 
 _valid = None
@@ -639,7 +640,7 @@ def check(extracted, built):
     for path, base in SH2.items():
         if path not in shipped:
             continue
-        if path == 'DAYTONA/RACE.BIN':     # built from src/race: tools/check_moves.py checks it
+        if path in OWN_SOURCE:
             continue
         old = open(os.path.join(extracted, path), 'rb').read()
         new = open(os.path.join(built, path), 'rb').read()
