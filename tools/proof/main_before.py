@@ -1,0 +1,109 @@
+"""The main program the before raced with, for tools/driving_test.py: where its labels were, and its source.
+
+The race program is built against the main program that goes on the disc (tools/main_syms.py), whose functions can
+move. The proof compares the race with one built when none had. So the race's object file is linked again, with
+the labels where they were then (main_before.json), and that is what is proven: the two links differ in nothing but
+where the main program's labels are.
+
+What the race calls in the main program has to be the before's too. Every file of src/main it can get to, from
+the labels it names, from label to label, is compared with its text then, comments left out.
+
+usage: main_before.py
+  Writes main_before.json from src/main and build/main as they are. That was done when the main program's build was
+  the patched DAYTONA/0, byte for byte (SHA-1 7c6a8611...). Only for a before of the driving test that is a new one.
+"""
+import glob
+import hashlib
+import json
+import os
+import re
+import subprocess
+import sys
+
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+sys.path.insert(0, os.path.join(ROOT, 'tools'))
+import build_race  # noqa: E402
+import race_syms  # noqa: E402
+
+RECORD = os.path.join(ROOT, 'tools', 'proof', 'main_before.json')
+SRC = os.path.join(ROOT, 'src', 'main')
+# Files the race gets to that have changed since, and what in them did
+CHANGED = {
+    'gfs/unused_gfs_amount_in.s': 'two constants that stood behind load_attract_half are here now',
+    'load/load_attract_half.s': 'what was left of CCE\'s constants behind it is gone, and an address got a label; it is the attract\'s load',
+    'main/print_exception.s': 'CCE\'s own again; the crash screen takes its place',
+}
+
+
+def sources():
+    """{file: its text without comments, blank lines and filler}"""
+    out = {}
+    for path in glob.glob(os.path.join(SRC, '**', '*.s'), recursive=True):
+        text = re.sub(r'/\*.*?\*/', '', open(path).read(), flags=re.S)
+        lines = [' '.join(line.split()) for line in text.splitlines()]
+        out[os.path.relpath(path, SRC).replace(os.sep, '/')] = '\n'.join(x for x in lines if x)
+    return out
+
+
+def digest(text):
+    return hashlib.sha1(text.encode()).hexdigest()
+
+
+def reached(files, start):
+    """The files that hold start's labels, and those their code and data name, on and on."""
+    home, uses = {}, {}
+    for name, text in files.items():
+        for m in re.finditer(r'^([A-Za-z_.][\w.]*):|\.set ([A-Za-z_]\w*),', text, re.M):
+            home[m[1] or m[2]] = name
+    for name, text in files.items():
+        uses[name] = {home[w] for w in re.findall(r'[A-Za-z_.][\w.]*', text) if w in home}
+    todo, seen = [home[x] for x in start if x in home], set()
+    while todo:
+        name = todo.pop()
+        if name not in seen and not name.count('/') == 0:
+            seen.add(name)
+            todo += uses[name]
+    return seen
+
+
+def called(race):
+    """The main program's labels that a build of the race program names."""
+    nm = subprocess.run([build_race.TOOLS + 'nm', '-u', os.path.splitext(race)[0] + '.o'], check=True,
+                        capture_output=True, text=True).stdout
+    return sorted(w[len('main_'):] for w in nm.split() if w.startswith('main_'))
+
+
+def check(race):
+    """(files the race gets to, those that aren't the before's)"""
+    record = json.load(open(RECORD))
+    files = sources()
+    mine = reached(files, called(race))
+    return mine, sorted(f for f in mine if digest(files[f]) != record['files'].get(f) and f not in CHANGED)
+
+
+def relink(race, out):
+    """The race program with the main program where it was: its .bin and .elf at out."""
+    record = json.load(open(RECORD))
+    os.makedirs(os.path.dirname(out), exist_ok=True)
+    stem = os.path.splitext(out)[0]
+    with open(stem + '_main.ld', 'w') as f:
+        f.write(''.join(f'main_{n} = 0x{a:08X};\n' for n, a in record['labels'].items()))
+    subprocess.run([build_race.TOOLS + 'ld', '-T', os.path.join(ROOT, 'src', 'race', 'race.ld'),
+                    os.path.splitext(race)[0] + '.o', stem + '_main.ld', '-o', stem + '.elf'], check=True)
+    subprocess.run([build_race.TOOLS + 'objcopy', '-O', 'binary', stem + '.elf', out], check=True)
+    return out
+
+
+def main():
+    build = os.path.join(ROOT, 'build', 'main', 'main')
+    data = open(build + '.bin', 'rb').read()
+    assert hashlib.sha1(data).hexdigest().startswith('7c6a8611'), 'not the main program the before raced with'
+    labels = {n: a for n, a in race_syms.elf_labels(build + '.elf').items() if re.fullmatch(r'[A-Za-z_]\w*', n)}
+    with open(RECORD, 'w') as f:
+        json.dump({'labels': dict(sorted(labels.items(), key=lambda x: (x[1], x[0]))),
+                   'files': {n: digest(t) for n, t in sorted(sources().items())}}, f, indent=0)
+        f.write('\n')
+
+
+if __name__ == '__main__':
+    main()

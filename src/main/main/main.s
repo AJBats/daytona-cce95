@@ -16,8 +16,6 @@
  * scratch is cleared again, the cache's lines for the blob are purged, and
  * the blob's crash_init installs the exception vectors and the VBlank
  * watchdog. A disc without the file gets no crash screen.
- * Cave: 06005950-06005A62, a file load with error text that nothing calls
- * (no calls, branches or pointers to it in any of CCE's programs).
  */
 
     .global main

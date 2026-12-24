@@ -24,12 +24,13 @@ import queue
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, 'tools'))
 from fastmed import Link  # noqa: E402
+import main_syms  # noqa: E402
 import race_ml  # noqa: E402
 from race_ml import Driver, Line, Plan, Worker, to_race, TICK_WIDTH, CAR, RACE_STATE, PLAYER_REC, PLACE  # noqa: E402
 
 # A word that counts up once every 2 VBlanks on the plain CCE disc and on ours (race_ml's TICK, 06019182,
-# is only on ours). Over 1,800 frames of a race on ours both counted 900.
-TICK = 0x06011F86
+# is only on ours; PLAIN_CCE=1 for the plain disc). Over 1,800 frames of a race on ours both counted 900.
+TICK = 0x06011F86 if race_ml.PLAIN else main_syms.at('frame_count') + 2
 
 
 

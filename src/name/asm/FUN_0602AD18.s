@@ -188,7 +188,6 @@ FUN_0602AD18:
     .4byte 0x002FC39A
 .L_pool_0602AE84:
     .4byte 0x002FC39B
-    .byte 0x00, 0x2F, 0xC3, 0x9D
     .balign 4
     /* == Ultimate: attract_save_name == */
 .L_pool_0602AE8C:

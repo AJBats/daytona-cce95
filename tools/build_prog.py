@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Build one of the game's programs, build/<name>/<name>.bin, from its source, src/<name>.
 
-usage: build_prog.py <name> [--tools PREFIX] [--expect SHA1]
+usage: build_prog.py <name> [--tools PREFIX] [--expect SHA1] [--define NAME] [--out FOLDER]
 
   main is DAYTONA/0, menu DAYTONA/SLCT.BIN, name DAYTONA/NAME.BIN, backup DAYTONA/BKUP.BIN,
   result2p DAYTONA/RESULT2P.BIN and ending DAYTONA/ENDING.BIN. The race program has a tool of its own, tools/build_race.py.
@@ -29,15 +29,17 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument('name')
     ap.add_argument('--tools', default=TOOLS)
+    ap.add_argument('--define', help='a name the source tests with .ifdef (VDP1_LATE in src/main)')
+    ap.add_argument('--out', help='build/<name> by default')
     ap.add_argument('--expect', help='fail unless the result has this SHA-1')
     a = ap.parse_args()
     base = BASES.get(a.name, OVERLAY)
-    out = os.path.join(ROOT, 'build', a.name)
+    out = a.out or os.path.join(ROOT, 'build', a.name)
     os.makedirs(out, exist_ok=True)
     stem = os.path.join(out, a.name)
     # what the program calls and reads in the main program, by label
     names = [] if a.name == 'main' else [main_syms.linker_names(stem + '_main.ld')]
-    for cmd in ([a.tools + 'as', '-big', '-L', '-I', ROOT, os.path.join(ROOT, 'src', a.name, a.name + '.s'), '-o', stem + '.o'],
+    for cmd in ([a.tools + 'as', '-big', '-L', *(['--defsym', f'{a.define}=1'] if a.define else []), '-I', ROOT, os.path.join(ROOT, 'src', a.name, a.name + '.s'), '-o', stem + '.o'],
                 [a.tools + 'ld', f'--defsym=program_base={base:#x}', '-T', os.path.join(ROOT, 'src', 'overlay.ld'), stem + '.o', *names, '-o', stem + '.elf'],
                 [a.tools + 'objcopy', '-O', 'binary', stem + '.elf', stem + '.bin']):
         r = subprocess.run(cmd)

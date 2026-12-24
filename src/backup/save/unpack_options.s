@@ -188,7 +188,6 @@ unpack_options:
     .4byte 0x002FC39A
 .L_pool_06029698:
     .4byte 0x002FC39B
-    .byte 0x00, 0x2F, 0xC3, 0x9D
     .balign 4
     /* == Ultimate: attract_save_bkup == */
 .L_pool_060296A0:

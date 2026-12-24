@@ -56,7 +56,7 @@ PATCHED = {
     0x0603CB7E: ('.L_wpool_bgm_tables_bgm_ending_ticks', 0xC),
 }
 # DAYTONA/0's words that hold one of them, by label in src/main: load_attract_half's
-KERNEL_WORDS = {'attract_file_name_at': 0x0604ECFC}
+KERNEL_WORDS = {'attract_file_name_at': 0x0604ECFC, 'race_goes_on_at': 0x06029280}
 
 
 def elf_labels(path):

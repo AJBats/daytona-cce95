@@ -6,7 +6,7 @@ change to `src/race` that isn't meant to change how the game plays.
 
     make disc                                             (once: it makes the data files that are checked)
     make driving-test
-    python tools/driving_test.py build/moves/fit0.bin     (another build, with its .elf beside it)
+    python tools/driving_test.py build/moves/fit0.bin     (another build, with its .elf and .o beside it)
     python tools/driving_test.py --break                  (checks the test itself: about a minute more)
 
 The **before** is commit 69686d8's race program, the one with all 59 changes of Ultimate in it (SHA-1
@@ -62,8 +62,13 @@ They don't cover Three Seven Speedway, two players, contact with other cars beyo
 or the start and the goal. The proof does.
 
 The files the driving reads besides the race program are compared by SHA-1: the cars' tuning
-(CMVDATA.BIN), the ground of each course (CS*_COL.BIN) and the main program (its one word that holds a race
-address left out). If one is changed on purpose, its line in `tools/driving_test.py` changes with it.
+(CMVDATA.BIN) and the ground of each course (CS*_COL.BIN). If one is changed on purpose, its line in
+`tools/driving_test.py` changes with it.
+
+The main program can change and move without touching this test. The race program is linked once more with the main program's
+labels where they were for the before, and that is what is proven. What the race can get to in `src/main`, from label
+to label, is compared with its source then. A file that did change has a line with the reason in
+`tools/proof/main_before.py`.
 
 ## What it can't say
 

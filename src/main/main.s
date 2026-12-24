@@ -108,7 +108,7 @@
     .include "src/main/sound/cd_fade_step.s"
     .include "src/main/sound/coach_speaking.s"
     .include "src/main/load/load_blocks.s"
-    .include "src/main/main/hurry_logos.s"
+    .include "src/main/main/print_exception.s"
     .include "src/main/link/link_reset_input.s"
     .include "src/main/link/link_say_goodbye.s"
     .include "src/main/link/link_step.s"
@@ -760,5 +760,8 @@
     .include "src/main/link/xband_say_goodbye.s"
     .include "src/main/asm/DAT_06019788.s"
     .include "src/main/asm/DAT_06019794.s"
+    .ifdef VDP1_LATE
+    .include "src/main/main/vdp1_late.s"
+    .endif
     .global program_end
 program_end:

@@ -1,5 +1,5 @@
-/* load_attract_half: CCE's 0600A8B2-0600A95B
- * Ours, where the library's unused GFS_Load was: loads the half of DEMOTTL.BIN with the attract the
+/* load_attract_half: ours, where CCE had 0600A8B2-0600A95B, the library's unused GFS_Load
+ * Loads the half of DEMOTTL.BIN with the attract the
  * options chose. */
 
 /* Ultimate, attract_load:
@@ -18,12 +18,6 @@
  *
  * The choice is 002FC3AB (0: ORIGINAL), a settings byte the boot clears and
  * nothing else uses; patches/attract_save_*.s keep it in the backup.
- *
- * Cave: GFS_Load (0600A8B2), the SBL library's, which the game never calls
- * (no calls, branches or pointers to it; never run in the attract, 1P or 2P
- * races). It reads a file from a sector offset (GFS_Open 0600A582, GFS_Seek
- * 0600A64A, GFS_Fread 0600A95C, GFS_Close 0600A62C), as demo_load does.
- * Its neighbour at 0600A8A4 keeps its literal at 0600A950.
  */
 
     .global load_attract_half
@@ -90,7 +84,7 @@ load_attract_half:
     mov.l @r15+, r13
     mov.l @r15+, r14
     lds.l @r15+, pr
-    mov.l .L_pool_0600A940, r0  /* the race start, after its load */
+    mov.l race_goes_on_at, r0  /* the race start, after its load */
     jmp @r0
     nop
 .L_wpool_0600A92C:
@@ -108,13 +102,7 @@ attract_file_name_at:
     .4byte 0x002FC3AB
 .L_wait_vblank_in_0600A93C:
     .4byte wait_vblank_in
-.L_pool_0600A940:
-    .4byte 0x06029280
-    .byte 0x00, 0xC0, 0x09, 0x14, 0x08, 0x00, 0xFF, 0xFF
-    .balign 4
-.L_gfs_get_fields_0600A94C:
-    .4byte gfs_get_fields
-.L_gfs_drive_amount_in_0600A950:
-    .4byte gfs_drive_amount_in
-    .4byte gfs_memory
-    .4byte divide_hardware
+    /* tools/race_syms.py puts where that is now here. */
+    .global race_goes_on_at
+race_goes_on_at:
+    .4byte 0x06029280  /* race_start, where it goes on */

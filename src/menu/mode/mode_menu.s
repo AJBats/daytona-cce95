@@ -765,12 +765,6 @@ DAT_06029F18:
     .4byte DAT_0602FA84
 .L_pool_0602A424:
     .4byte 0x060B0000
-    mov.l .L_DAT_0604116C_0602A464, r4
-    jsr @r12
-    nop
-    bra .L_0602A4A0
-    nop
-    .2byte 0xFFFF
     .balign 4
 .L_pool_0602A434:
     .4byte 0x002FC087

@@ -37,12 +37,13 @@ import numpy as np
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, 'tools'))
 import bot_med  # noqa: E402
+import main_syms  # noqa: E402
 from fastmed import Link, C, DOWN, LEFT, RIGHT, START  # noqa: E402
 from race_ml import (CAR, COURSES, GAS, BRAKE, H_GATE, KEY_CONFIG, PLAYER_REC, PROGRAM, RACE_STATE,  # noqa: E402
                      RACING, SHIFT_DOWN, SHIFT_UP, TICK, TICK_WIDTH, TITLE_STATE, to_race)
 
 PAD =0x060540F4                            # the pad word the race reads (a replay's, in a replay)
-REPLAYING = 0x06013362                      # 2: the race is the developers' replay
+REPLAYING = main_syms.at('replay_kind')                      # 2: the race is the developers' replay
 LAG = 2
 SHIFT_GAP = 2                               # ticks between the shifts of a two-gear pick (a shift shows
                                             # in the car a tick after it's pressed)

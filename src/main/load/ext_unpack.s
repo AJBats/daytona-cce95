@@ -1,5 +1,5 @@
-/* ext_unpack: CCE's 06005A10-06005A61
- * Ours (save_ext): takes them out again. */
+/* ext_unpack: ours, where CCE had 06005A10-06005A61, the rest of that file load
+ * Takes them out again. */
     .global ext_unpack
 ext_unpack:
     mov.l @r4, r6
@@ -11,7 +11,6 @@ ext_unpack:
     shlr r1
     mov.b r1, @r5  /* 002FC087: byte 0 >> 3 */
     and #0x7, r0
-FUN_06005A22:
     shll2 r0
     mov r0, r1
     mov.b @(1, r6), r0
@@ -43,6 +42,3 @@ FUN_06005A22:
     .4byte 0x002FC087
 .L_pool_06005A58:
     .4byte 0x002FE7C0
-    mov.l @r15+, r13
-    rts
-    mov.l @r15+, r14

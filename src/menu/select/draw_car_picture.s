@@ -291,16 +291,6 @@ car_picture_all:
     .balign 4
 .L_pool_0602FA0C:
     .4byte 0x002BA000
-    mov.l r12, @-r15
-    mov #0xD, r2
-    mov.l .L_pool_0602FA8C, r4
-    mov r10, r7
-    mov.l r14, @-r15
-    mov r13, r6
-    mov.l r9, @-r15
-    mov.l r2, @-r15
-    bra car_picture_put
-    mov r11, r5
     .balign 4
 .L_pool_0602FA24:
     .4byte 0x00291D80

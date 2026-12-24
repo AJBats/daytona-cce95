@@ -4,12 +4,12 @@
 usage: driving_test.py [race.bin] [--files DIR] [--break [N]] [--jobs N]
 
 The before is commit 69686d8's race program, SHA-1 c3647619..., built from git. race.bin (build/race/race.bin
-by default; its .elf beside it) is held to it in four ways:
+by default; its .elf and .o beside it) is held to it in four ways:
 1. Proof: from every place the rest of the game enters the race program, both do the same reads, writes and
    branches, for any input, wherever each keeps its code (tools/proof/prove.py).
 2. Patches: all 59 changes to CCE's race program are in what was proven.
-3. Data: the files the driving reads (car tuning, the ground of each course, the main program) in DIR
-   (build/cce_files by default) are the before's.
+3. Data: the files the driving reads (car tuning, the ground of each course) in DIR (build/cce_files by default)
+   are the before's, and so is the source of what the race calls in the main program (tools/proof/main_before.py).
 4. Driving: both drive the car on a race's memory, every car, controller and gearbox, and every write to
    memory is the same (tools/proof/drive.py). It shares no code with the proof.
 
@@ -29,7 +29,7 @@ import time
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, 'tools'))
-from proof import breaks, cleanup, drive, race  # noqa: E402
+from proof import breaks, cleanup, drive, main_before, race  # noqa: E402
 
 # What the driving reads besides the race program, at the before
 DATA = {
@@ -40,10 +40,7 @@ DATA = {
     'CS2_COL.BIN': 'c1b7636747bf044b78b2e6db135da8625bafdba2',
     'CS3_COL.BIN': '6d54fe54856372ac643b5a7ae931356a6adabf86',
     'CS4_COL.BIN': '5b9809d7861599db3b6547fa9aed6f3063895039',
-    '0': None,                                                      # the main program: MAIN
 }
-# with the words that hold a race address (race_syms.py) zeroed
-MAIN, MAIN_AT = 'd4e3ef305c17524314e578033b8f8e56593de77b', 0x06005200
 TICKS = 100
 # In the patches, read by nothing: two fillers between constants, and a pointer left over
 UNUSED = ((0x06035720, 0x06035722), (0x0604DCAC, 0x0604DCB0), (0x0603E4F0, 0x0603E4F4))
@@ -131,16 +128,21 @@ def check_data(files):
         if not os.path.exists(path):
             bad.append(f'{path} is missing: make disc, or --files')
             continue
-        data = bytearray(open(path, 'rb').read())
-        if want is None:
-            want = MAIN
-            for at in race.race_syms.kernel_words():
-                data[at - MAIN_AT:at - MAIN_AT + 4] = bytes(4)
+        data = open(path, 'rb').read()
         if hashlib.sha1(data).hexdigest() != want:
             bad.append(f'{path} is not the before\'s')
     say(not bad, f'data: the {len(DATA)} files the driving reads are the before\'s')
     for b in bad:
         print('      ' + b)
+    return not bad
+
+
+def check_main(path):
+    """What the race program calls in the main program is the before's (tools/proof/main_before.py)."""
+    mine, bad = main_before.check(path)
+    say(not bad, f'main program: the {len(mine)} files of src/main the race can get to are the before\'s, but for '
+                 f'{len(mine & main_before.CHANGED.keys())} that don\'t touch the race' if not bad else
+        'main program: changed where the race can get to: ' + ', '.join(bad[:10]))
     return not bad
 
 
@@ -248,11 +250,15 @@ def main():
         print(f'{len(drive.rams())} in {drive.RAM}')
         return
     new = open(a.race, 'rb').read()
-    labels = race.race_syms.elf_labels(os.path.splitext(a.race)[0] + '.elf')
     print(f'{a.race}: {len(new):,} bytes, SHA-1 {hashlib.sha1(new).hexdigest()}')
+    # the same with the main program where it was for the before
+    linked = main_before.relink(a.race, os.path.join(ROOT, 'build', 'proof', 'race.bin'))
+    new = open(linked, 'rb').read()
+    labels = race.race_syms.elf_labels(os.path.splitext(linked)[0] + '.elf')
     old, _ = race.before()
     p, ok = check_proof(new, labels)
     ok &= check_data(a.files)
+    ok &= check_main(a.race)
     if p.failures:
         ok = say(False, 'patches and driving: not checked, the proof says where to look')
     else:

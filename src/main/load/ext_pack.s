@@ -1,5 +1,5 @@
-/* ext_pack: CCE's 060059D4-06005A0F
- * Ours (save_ext): packs the records file's extra settings. */
+/* ext_pack: ours, where CCE had 060059D4-06005A0F, a file load nothing calls
+ * Packs the records file's extra settings. */
 
 /* Ultimate, save_ext:
  * The records file's extension: 64 bytes of our own settings in the save, kept in RAM at 002FE7C0
@@ -10,8 +10,8 @@
  * them, in BKUP.BIN, NAME.BIN and SLCT.BIN alike: the records, the settings
  * bytes, three bytes from 002FC087-002FC08A (a helper of its own in each
  * program), then the ghost and lap tables. Each program's helper now jumps
- * here with its stream pointer in r4 (src/backup, src/name,
- * _slct.s): the three bytes as CCE packed them, then the extension byte for
+ * here with its stream pointer in r4 (pack_unlocks in src/backup,
+ * src/name and src/menu): the three bytes as CCE packed them, then the extension byte for
  * byte, so everything after moves 64 bytes on and the file ends at 3935. The
  * file's name is our own, so no CCE save is ever read with this layout.
  *
@@ -22,9 +22,6 @@
  * +1  steering, player 2
  * +2  EDIT layouts, 5 bytes each (patches/edit_keys.s), to +31
  * the rest: not used yet
- *
- * Cave: after the crash screen's boot load (src/main/main/init_and_load_crash_screen.s), in the file
- * load nothing calls (06005950-06005A62).
  */
 
     .global ext_pack

@@ -574,7 +574,7 @@ def read_blocks(src):
     out = []
     for path in glob.glob(os.path.join(src, '**', '*.s'), recursive=True):
         head = open(path).readline()
-        m = re.match(r"/\* (\S+): CCE's ([0-9A-F]{8})-([0-9A-F]{8})(, data)?", head)
+        m = re.match(r"/\* (\S+): (?:CCE's|ours, where CCE had) ([0-9A-F]{8})-([0-9A-F]{8})(, data)?", head)
         if m:
             out.append((int(m[2], 16), int(m[3], 16) + 1, 'data' if m[4] else 'code', m[1]))
     return sorted(out)

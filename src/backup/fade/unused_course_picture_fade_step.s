@@ -22,8 +22,8 @@ unused_course_picture_fade_step:
 .L_wpool_0602CEFA:
     .2byte 0xFF01
     .balign 4
-.L_DAT_0603E2EC_0602CEFC:
-    .4byte DAT_0603E2EC
+.L_fade_speed_0602CEFC:
+    .4byte fade_speed
 .L_fade_state_0602CF00:
     .4byte fade_state
 .L_fade_level_0602CF04:

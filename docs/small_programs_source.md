@@ -1,6 +1,6 @@
 # The sources of the name entry, the backup memory check, the two-player result and the staff roll
 
-| Source | On the disc | What it is | SHA-1, before our tools add their pictures and save names |
+| Source | On the disc | What it is | SHA-1 when it became source, before our tools add their pictures and save names |
 |---|---|---|---|
 | `src/name` | DAYTONA/NAME.BIN | the initials for a record, the records list after a race, and the question if the replay should run | 254f77f34de9bfe097f20ee5ad6ae49cbad00500 |
 | `src/backup` | DAYTONA/BKUP.BIN | the first program after the main one: checks the backup memory, loads or makes the save | 210bc39676c7a90f59827b020c40ccf1dde33b9b |
@@ -11,7 +11,9 @@ They are Circuit Edition's, disassembled, with our changes written into them, la
 (docs/race_source.md). `make disc` builds them (`make name`, `make backup`, `make result2p` and `make ending` build one alone) and nothing of
 CCE's four files is used. tools/disasm_prog.py made the first versions and docs/program_maps.md says how good its maps are.
 
-- **Nothing has moved yet.** The builds are the same, byte for byte, as CCE's files with our patches in.
+- **They were the same, byte for byte, as CCE's files with our patches in when they became source** (the SHA-1s above).
+  Since then what our changes had left of CCE's code behind them is gone from NAME.BIN and BKUP.BIN, and hurry_logos is in
+  src/backup instead of the main program.
 - **ENDING.BIN has no change of ours.** Its credits are 42 pieces of a map, laid out by credit_pieces.
 - **Variables that stand right after a program** (src/backup, src/ending, src/result2p) go with its end: `program_ram`, or
   `program_end` in src/result2p.
@@ -32,7 +34,7 @@ CCE's four files is used. tools/disasm_prog.py made the first versions and docs/
 |---|---|---|
 | attract_save_name, attract_save_bkup | the attract choice in the save | save/pack_options.s in both, and the unpacking beside it |
 | save_ext_name, save_ext_bkup | the records file's extra bytes | save/pack_unlocks.s in both, and the unpacking |
-| logo_skip_bkup | any button hurries the logos | src/backup: check/check_frame.s, fade/fade_step.s |
+| logo_skip, logo_skip_bkup | any button hurries the logos | src/backup: check/hurry_logos.s, called by check/check_frame.s |
 | original_music | '95 music by default in a new save | the options' defaults in both |
 | name_pictures | our pictures of the cars on DUSA's body | src/name/name/load_car_picture.s |
 | result2p_pictures | the same, in the two-player result | src/result2p/result/result_setup.s |

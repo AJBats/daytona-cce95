@@ -51,6 +51,7 @@ NAMES = {       # CCE's address: its label in src/menu. Data without a name has 
     0x060418A2: 'title_state',
     0x06042369: 'menu_state',
     0x0604236A: 'select_state',
+    0x06052CA4: 'mode_cursor',
     0x06053954: 'sound_cursor',
     0x0605397C: 'fade_state',
     0x0605397E: 'fade_level',
@@ -79,5 +80,5 @@ def named(asm):
 
 
 def defines():
-    """The names as C macros, MENU_<name>, for src/menu_title.c and src/autotest.c."""
+    """The names as C macros, MENU_<name>, for src/menu_title.c, src/autotest.c and src/bot."""
     return ''.join(f'#define MENU_{name} 0x{at(a):08X}\n' for a, name in sorted(NAMES.items()))

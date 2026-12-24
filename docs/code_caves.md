@@ -1,9 +1,8 @@
 # Code caves and free memory
 
-The race program (DAYTONA/RACE.BIN) has no caves any more: it is built from source, and our code has files of its
-own there (docs/race_source.md). The menu (DAYTONA/SLCT.BIN) is built from source too, with the patches where they
-were, caves included (docs/menu_source.md); the check below no longer covers it. This page is about the other
-programs, which are still CCE's files with patches. What it says of RACE.BIN and SLCT.BIN is how it was.
+None of the game's programs has code caves any more: all seven are built from source (src/), and our code has files of its
+own there. tools/cave_check.py checks patches to those programs, so it has nothing left to check; the build still runs it, in case there
+is one again. This page is how it was with patches, kept for what it says about free memory.
 
 A code cave is space in one of CCE's programs that a patch takes for its
 own code or data because CCE no longer uses it: a dead function, or a

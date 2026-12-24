@@ -188,7 +188,6 @@ FUN_06036288:
     .4byte 0x002FC39A
 .L_pool_060363F4:
     .4byte 0x002FC39B
-    .byte 0x00, 0x2F, 0xC3, 0x9D
     .balign 4
     /* == Ultimate: attract_save_slct == */
 .L_pool_060363FC:

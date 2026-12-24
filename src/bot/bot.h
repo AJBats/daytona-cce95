@@ -13,6 +13,7 @@
    through the literal at 06006528, with the pointer at RAW_PADS: 8 bytes a port) and turns it into
    each player's record (player 1's at 060072C4: held, pressed, repeat, held last frame) */
 #include "main_places.h"
+#include "menu_places.h"
 #include "name_places.h"
 
 #define RAW_REFRESH  ((void (*)(void *, void *))MAIN_pad_port_get)
@@ -23,9 +24,9 @@
 /* where the game is */
 #define PROGRAM      U8((MAIN_program_number + 1))     /* 1 logos, 2 attract and title, 3 menus, 4 race, 5 records,
                                            7 staff roll */
-#define TITLE_STATE  U8(0x060418A2)     /* the menu's title: 7 once the main menu is up */
-#define SCREEN       U8(0x0604236A)     /* the menu's screen: 0 main, 17 course, 19 car */
-#define MENU_CURSOR  U8(0x06052CA4)     /* the main menu's: 10 ARCADE, 11 TIME ATTACK, 12 2PLAYER... */
+#define TITLE_STATE  U8(MENU_title_state)     /* the menu's title: 7 once the main menu is up */
+#define SCREEN       U8(MENU_select_state)     /* the menu's screen: 0 main, 17 course, 19 car */
+#define MENU_CURSOR  U8(MENU_mode_cursor)     /* the main menu's: 10 ARCADE, 11 TIME ATTACK, 12 2PLAYER... */
 #define COURSE       U8(0x002FC22F)     /* follows the course cursor; the race's course */
 #define GAME_TYPE    U8(0x002FC233)     /* 0 Arcade */
 #define GAME_MODE    U8(0x002FC234)     /* 0 NORMAL, 1 GRANDPRIX, 2 ENDURANCE */

@@ -1,4 +1,4 @@
-; Test build only (make disc PROBE=1): the picture turns red while the frame on
+; Test build only (make probe-cce): the picture turns red while the frame on
 ; screen was cut short because VDP1 hadn't finished drawing it. Assembled into
 ; patches/probe/vdp1_late.patch by tools/mkpatch.py probe/vdp1_late.
 ;
@@ -23,10 +23,8 @@
 ; handler's call with r4 = 0, which goes straight on) points here; this ends
 ; by jumping to 0600718E.
 ;
-; Cave: GFS_Load (0600A8B2), src/main/load/load_attract_half.s's in the real build; the
-; probe build leaves out attract_load, and patches/probe/attract_plain.patch puts
-; CCE's own load of the attract back in the race program, which reads the whole of
-; DEMOTTL.BIN (so CCE's attract plays, the file's first half). Its neighbour's literal at 0600A950 stays.
+; Cave: GFS_Load (0600A8B2), the library's, which CCE never calls. This is for CCE's own disc (make probe-cce);
+; make disc PROBE=1 has the same in src/main/main/vdp1_late.s.
 .target DAYTONA/0 06005200 sh2
 
 .org 06005710

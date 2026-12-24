@@ -7,9 +7,9 @@ builds it alone, to build/menu/menu.bin) and puts it on the disc; nothing of CCE
 It is laid out as src/race is (docs/race_source.md): menu.s lists the files in order, a file holds a function or a block
 of data, `== Ultimate: <change> ==` marks our changes. What differs:
 
-- **Nothing has moved yet.** The build is the same, byte for byte, as the patched SLCT.BIN before it (SHA-1
-  6f138ad9b588ce4996d21e7c3d47646b94327ebc, before tools/save_name.py puts the release's save names in). So our changes
-  still jump to where the patches had room for them.
+- **It was the same, byte for byte, as the patched SLCT.BIN when it became source** (SHA-1
+  6f138ad9b588ce4996d21e7c3d47646b94327ebc, before tools/save_name.py puts the release's save names in). Since then what our
+  changes had left of CCE's code behind them, which nothing ran, is gone.
 - **Anything can move:** code and tools outside src/menu look up what they need from it by label (tools/menu_syms.py).
   `python3 tools/move_prog.py menu` builds a menu with 404 of its 508 files pushed apart by 4 to 60 bytes that aren't code, and
   `make disc MENU=build/menu_moved/menu.bin` makes a disc with it: if an address in the source were wrong, it would show there.

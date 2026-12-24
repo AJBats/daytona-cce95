@@ -19,7 +19,11 @@ wait_vblank_in:
     .2byte 0x00F0
     .balign 4
 .L_set_vdp1_vblank_erase_06005710:
+    .ifdef VDP1_LATE
+    .4byte vdp1_late  /* make disc PROBE=1 */
+    .else
     .4byte set_vdp1_vblank_erase
+    .endif
 .L_pool_06005714:
     .4byte 0x06000340
 .L_vblank_in_wait_06005718:

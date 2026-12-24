@@ -1,6 +1,7 @@
 /* The backup program, its files in order. */
     .text
     .include "src/backup/check/check_frame.s"
+    .include "src/backup/check/hurry_logos.s"
     .include "src/backup/check/memory_step.s"
     .include "src/backup/check/saves_step.s"
     .include "src/backup/check/draw_logo_again.s"

@@ -32,6 +32,7 @@ import numpy as np
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, 'tools'))
 from bot_med import Mednafen  # noqa: E402
+import main_syms  # noqa: E402
 
 TLM_AT = 0x02700000
 REC = np.dtype([('frame', '>u4'), ('program', 'u1'), ('race', 'u1'), ('place', 'u1'), ('lap', 'u1'),
@@ -141,7 +142,7 @@ def main():
             m.frames(n)
             done += n
             m.shot(f'f{done:06d}')
-            p = m.read(0x06019A21, 1)[0]
+            p = m.read(main_syms.at('program_number') + 1, 1)[0]
             print(f'{done}: program {p}', flush=True)
         t = read_tlm(m)
         if '--recording' in sys.argv:

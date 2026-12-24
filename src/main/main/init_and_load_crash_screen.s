@@ -1,4 +1,4 @@
-/* init_and_load_crash_screen: CCE's 06005950-060059D3
+/* init_and_load_crash_screen: ours, where CCE had 06005950-060059D3, a file load nothing calls
  * init_all, then loads our crash screen (CRASH.BIN) and starts it, if the file is there. */
     .global init_and_load_crash_screen
     /* == Ultimate: crash == */
@@ -73,5 +73,5 @@ init_and_load_crash_screen:
     .4byte 0x40000000
     .balign 4
 DAT_060059C8:
-    .asciz "CRASH.BIN"  /* CRASH.BIN */
-    .byte 0x60, 0x0D
+    .asciz "CRASH.BIN"
+    .balign 4

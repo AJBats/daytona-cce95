@@ -1,7 +1,0 @@
-# Test build only (make disc PROBE=1): the race start loads the attract's file as
-# CCE did, because patches/probe/vdp1_late.s has the space that the call goes to in
-# the real build (src/main/load/load_attract_half.s). It undoes attract_choice in
-# src/race/race/race_start.s, at the addresses the race program has as it stands:
-# once race_start has moved, this stops the build and needs the new ones.
-DAYTONA/RACE.BIN 06029272 06028000 d05a402b65d3 d45aa00265d3
-DAYTONA/RACE.BIN 060293DC 06028000 0600a8b2 0604ecfc

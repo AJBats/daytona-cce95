@@ -4,12 +4,9 @@
  * saves (0C) with their questions, and the end (0D: sound output set, returns 1). 0E: a link
  * error's picture. Over the modem it loads the save without asking. */
 
-/* Ultimate, logo_skip_bkup:
- * Any button hurries the logos before the backup check (src/main/main/hurry_logos.s): BKUP.BIN's side.
- *
- * The frame routine's check that the state is inside its switch's table
- * becomes the jump to logo_skip, which makes the same check. The fade routine
- * no longer sets its step to 3 each frame; logo_skip sets it before.
+/* Ultimate, logo_skip:
+ * Any button hurries the logos before the backup check: hurry_logos, which goes before the state's
+ * own step.
  */
 
     .global check_frame
@@ -120,13 +117,16 @@ check_frame:
     mov.b @r9, r4
     mov.b @r3, r7
     mov.b @r13, r0
-    /* == Ultimate: logo_skip_bkup == */
-    mov.l .L_pool_060280D0, r1  /* was the state check */
-    jmp @r1
+    /* == Ultimate: logo_skip == */
+    bsr hurry_logos
     nop
-    .balign 4
-.L_pool_060280D0:
-    .4byte main_hurry_logos  /* logo_skip */
+    /* == end of our change == */
+    mov #0xF, r1
+    cmp/hs r1, r0
+    bf .L_060280D4
+    bra .L_060282E4
+    nop
+.L_060280D4:
     shll r0
     mov r0, r1
     mova DAT_060280FC, r0

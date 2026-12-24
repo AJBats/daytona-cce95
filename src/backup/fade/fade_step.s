@@ -1,9 +1,8 @@
 /* fade_step: CCE's 0602CE0C-0602CEA5
- * Moves the whole screen's colour offset 3 a call: up to 0 (fade in) or down to -FFh (fade out). */
+ * Moves the whole screen's colour offset by fade_speed (3, or 15 in a hurry) a call: up to 0 (fade in) or down to -FFh (fade out). */
     .global fade_step
 fade_step:
     mov.l r14, @-r15
-    mov #0x3, r3
     mov.l .L_write_fade_0602CF08, r4
     mov.l r13, @-r15
     mov.l r12, @-r15
@@ -12,9 +11,8 @@ fade_step:
     mov.l r11, @-r15
     mov.l r10, @-r15
     sts.l pr, @-r15
-    mov.l .L_DAT_0603E2EC_0602CEFC, r12
-    /* == Ultimate: logo_skip_bkup == */
-    nop  /* was mov.w r3,@r12, the step of 3 */
+    mov.l .L_fade_speed_0602CEFC, r12
+    /* Ultimate, logo_skip: CCE sets the step to 3 here; hurry_logos has it now. */
     mov.l .L_fade_state_0602CF00, r10
     mov.w .L_wpool_0602CEFA, r11
     mov.b @r10, r0

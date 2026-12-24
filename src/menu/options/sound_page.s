@@ -109,13 +109,6 @@ sound_page:
     .balign 4
 .L_pool_06031834:
     .4byte 0x002AD46C
-    mov.b @r14, r1
-    add #-0x1, r1
-    mov.b r1, @r14
-    mov.b @r14, r2
-    cmp/ge r8, r2
-    bt sound_page_moved
-    mov.b r4, @r14
     /* The Sound page's input after the cursor has moved. tools/options_sound.py's code comes back
      * here. */
     .global sound_page_moved
@@ -184,22 +177,6 @@ sound_page_moved:
     .4byte draw_picture
 .L_pool_060318C0:
     .4byte main_stop_sound
-    .4byte DAT_060539A4
-    mov.w .L_wpool_0603198A, r2
-    tst r5, r2
-    bt sound_page_buttons
-    mov.b @r14, r1
-    add #0x1, r1
-    mov.b r1, @r14
-    mov.b @r14, r2
-    cmp/gt r4, r2
-    bf .L_060318DC
-    mov.b r8, @r14
-.L_060318DC:
-    mov.b @r14, r0
-    add #-0xA, r0
-    mov.b @(r0, r11), r3
-    mov.b r3, @r13
     /* The Sound page's input, on to drawing the page again. tools/options_sound.py's code comes back
      * here. */
     .global sound_page_redraw

@@ -43,15 +43,12 @@ extracted/cce/MANIFEST.txt:
 PATCHES := $(sort $(wildcard patches/*.patch))
 
 # The disc and the files it is built from. make disc PROBE=1 builds a test disc
-# instead, in build/disc_probe: patches/probe/vdp1_late.s tints the picture red
-# while the frame on screen was cut short (VDP1 out of time), where src/main has
-# load_attract_half, so attract_load_out takes that out (with the word of it
-# tools/race_syms.py sees to) and attract_plain has the race load the attract as
-# CCE did: CCE's own.
+# instead, in build/disc_probe: src/main/main/vdp1_late.s tints the picture red
+# while the frame on screen was cut short (VDP1 out of time).
 FILES := build/cce_files
 DISC_OUT := build/disc
 ifdef PROBE
-PATCHES := $(PATCHES) patches/probe/attract_load_out.patch patches/probe/vdp1_late.patch patches/probe/attract_plain.patch
+MAIN := build/main_probe/main.bin
 FILES := build/cce_files_probe
 DISC_OUT := build/disc_probe
 endif
@@ -148,7 +145,7 @@ endif
 disc: extract build/attract/dusa_cars.npz $(MAIN) $(RACE) $(MENU) $(NAME_BIN) $(BACKUP_BIN) $(RESULT2P_BIN) $(ENDING_BIN)
 	$(PY) tools/disk_cap.py --check
 	$(PY) tools/apply_patches.py extracted/cce $(FILES) --base DAYTONA/0=$(MAIN) --base DAYTONA/RACE.BIN=$(RACE) --base DAYTONA/SLCT.BIN=$(MENU) --base DAYTONA/NAME.BIN=$(NAME_BIN) --base DAYTONA/BKUP.BIN=$(BACKUP_BIN) --base DAYTONA/RESULT2P.BIN=$(RESULT2P_BIN) --base DAYTONA/ENDING.BIN=$(ENDING_BIN) $(PATCHES)
-	$(if $(PROBE),,$(PY) tools/race_syms.py $(FILES))
+	$(PY) tools/race_syms.py $(FILES)
 	$(PY) tools/turn_quads.py extracted/cce $(FILES)
 	$(PY) tools/vdp1x.py extracted/cce $(FILES)
 	$(PY) tools/race_block.py extracted/cce $(FILES)
@@ -200,6 +197,9 @@ build/menu/menu.bin: $(MAIN) tools/build_prog.py tools/main_syms.py src/overlay.
 	$(PY) tools/build_prog.py menu
 
 main: $(MAIN)
+
+build/main_probe/main.bin: tools/build_prog.py src/overlay.ld $(wildcard src/main/*.s src/main/*/*.s)
+	$(PY) tools/build_prog.py main --define VDP1_LATE --out build/main_probe
 
 build/main/main.bin: tools/build_prog.py src/overlay.ld $(wildcard src/main/*.s src/main/*/*.s)
 	$(PY) tools/build_prog.py main

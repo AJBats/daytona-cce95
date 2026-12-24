@@ -10,3 +10,8 @@ unused_gfs_amount_in:
     mov.l .L_gfs_drive_amount_in_0600A950, r2
     jmp @r2
     nop
+    .balign 4
+.L_gfs_drive_amount_in_0600A950:
+    .4byte gfs_drive_amount_in
+.L_gfs_get_fields_0600A94C:
+    .4byte gfs_get_fields

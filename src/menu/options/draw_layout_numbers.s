@@ -83,13 +83,6 @@ draw_layout_numbers:
     mov.l .L_pool_06032418, r0  /* was the epilogue */
     jmp @r0
     mov r10, r4  /* the player */
-    .2byte 0x0009
     .balign 4
 .L_pool_06032418:
     .4byte 0x002B1000  /* kc_tail */
-    mov.l @r15+, r10
-    mov.l @r15+, r11
-    mov.l @r15+, r12
-    mov.l @r15+, r13
-    bra draw_button_words
-    mov.l @r15+, r14

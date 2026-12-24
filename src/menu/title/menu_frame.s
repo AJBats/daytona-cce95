@@ -304,17 +304,6 @@ menu_frame:
     .4byte DAT_0602FA84
 .L_pool_060281F0:
     .4byte 0x060B0000
-    mov r11, r5
-    mov.l .L_DAT_0604111C_06028284, r4
-    bra .L_06028200
-    mov r11, r5
-    mov.l .L_DAT_06041128_06028288, r4
-    mov r11, r5
-.L_06028200:
-    jsr @r13
-    nop
-    bra .L_0602821C
-    nop
 .L_06028208:
     mov.l .L_DAT_06041138_0602828C, r4
     mov #0x7, r3

@@ -22,7 +22,9 @@ fade_state:
     .global fade_level
 fade_level:
     .2byte 0x0000
-DAT_0603E2EC:
+    /* What a step of the fade is. */
+    .global fade_speed
+fade_speed:
     .2byte 0x0000
 DAT_0603E2EE:
     .2byte 0x0000

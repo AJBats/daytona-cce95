@@ -66,8 +66,8 @@ keeps its own file, which says "Not a function: a piece of ...". The race has th
 
 ## The moved disc
 
-`make moved` builds a disc in build/disc_moved with the files of six programs pushed apart by bytes that aren't code: 707 of the main
-program's 759 files, 404 of the menu's, 310 of the name entry's, 312 of the backup check's, 229 of the two-player result's and 29 of the staff roll's 30. The race's
+`make moved` builds a disc in build/disc_moved with the files of six programs pushed apart by bytes that aren't code: 711 of the main
+program's 760 files, 404 of the menu's, 310 of the name entry's, 311 of the backup check's, 229 of the two-player result's and 29 of the staff roll's 30. The race's
 code is where it was, but finds the main program's in its new places. The main program and the two-player result have little room after
 them, so their files move by at most 8 and 28 bytes, the others' by up to 60.
 

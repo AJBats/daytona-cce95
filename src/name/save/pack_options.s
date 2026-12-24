@@ -64,10 +64,6 @@ pack_options:
     or r0, r2
     mov.l .L_pool_0602A880, r5  /* the next byte's */
     mov.b r2, @r3
-    nop
-    nop
-    nop
-    nop
     mov.l @r4, r3
     add #0x1, r3
     mov.l r3, @r4

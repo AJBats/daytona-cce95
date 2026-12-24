@@ -18,7 +18,7 @@ VBlank task copies the list over VDP1's command table (06047B90, a DMA to
 copy, it carries on with the new list's commands from where it is and the
 change stops it.
 
-The first probe (patches/probe/vdp1_late.s) reads EDSR's BEF at the change.
+The first probe (src/main/main/vdp1_late.s) reads EDSR's BEF at the change.
 It misses most cut frames: after the copy VDP1 often reaches the new list's
 end before the change and reports the list done.
 
