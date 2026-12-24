@@ -410,3 +410,6 @@
     .include "src/backup/bup/backup_set_date.s"
     .global program_end
 program_end:
+    /* Its variables come straight after it in memory. What is from here on is not in the file. */
+    .balign 4
+program_ram:

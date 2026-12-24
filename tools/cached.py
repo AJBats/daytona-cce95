@@ -48,7 +48,7 @@ def file_hash(path):
 
 # the programs' builds, where another one than build/<name>/<name>.bin can stand (Makefile)
 PROGRAMS = {'MAIN': 'main', 'RACE': 'race', 'MENU': 'menu', 'NAME_BIN': 'name', 'BACKUP_BIN': 'backup',
-            'RESULT2P_BIN': 'result2p'}
+            'RESULT2P_BIN': 'result2p', 'ENDING_BIN': 'ending'}
 OUT = [None]        # the step's output folder
 
 

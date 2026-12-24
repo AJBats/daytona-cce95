@@ -178,8 +178,8 @@ names with underscores. `make release-zip` then packs the builder and
 - `src/menu/`: the menu program, the same way (`docs/menu_source.md`)
 - `src/main/`: the main program, which stays in memory and loads the others
   (`docs/main_source.md`)
-- `src/name/`, `src/backup/`, `src/result2p/`: the name entry, the backup memory
-  check and the two-player result (`docs/small_programs_source.md`)
+- `src/name/`, `src/backup/`, `src/result2p/`, `src/ending/`: the name entry, the
+  backup memory check, the two-player result and the staff roll (`docs/small_programs_source.md`)
 - `patches/`: the byte patches that are left: two to the sound driver and one to
   a data table, and those for test discs
 - `tools/`: the patching, disc building and analysis tools

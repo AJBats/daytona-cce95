@@ -1,23 +1,27 @@
-# The sources of the name entry, the backup memory check and the two-player result
+# The sources of the name entry, the backup memory check, the two-player result and the staff roll
 
 | Source | On the disc | What it is | SHA-1, before our tools add their pictures and save names |
 |---|---|---|---|
 | `src/name` | DAYTONA/NAME.BIN | the initials for a record, the records list after a race, and the question if the replay should run | 254f77f34de9bfe097f20ee5ad6ae49cbad00500 |
 | `src/backup` | DAYTONA/BKUP.BIN | the first program after the main one: checks the backup memory, loads or makes the save | 210bc39676c7a90f59827b020c40ccf1dde33b9b |
 | `src/result2p` | DAYTONA/RESULT2P.BIN | the winner and the loser after a two-player race, with its pictures in the same file | d232f7f43c19755848470164c9512c5d4f8218e5 |
+| `src/ending` | DAYTONA/ENDING.BIN | the staff roll | 0adbd6e4f1a37d30d06efa1195000d5a192ef3d8 |
 
 They are Circuit Edition's, disassembled, with our changes written into them, laid out as src/race is
-(docs/race_source.md). `make disc` builds them (`make name`, `make backup` and `make result2p` build one alone) and nothing of
-CCE's three files is used. tools/disasm_prog.py made the first versions and docs/program_maps.md says how good its maps are.
+(docs/race_source.md). `make disc` builds them (`make name`, `make backup`, `make result2p` and `make ending` build one alone) and nothing of
+CCE's four files is used. tools/disasm_prog.py made the first versions and docs/program_maps.md says how good its maps are.
 
 - **Nothing has moved yet.** The builds are the same, byte for byte, as CCE's files with our patches in.
+- **ENDING.BIN has no change of ours.** Its credits are 42 pieces of a map, laid out by credit_pieces.
+- **Variables that stand right after a program** (src/backup, src/ending, src/result2p) go with its end: `program_ram`, or
+  `program_end` in src/result2p.
 - **They find the main program by label** (`main_<label>`), as the race and the menu do. Our tools find things in them by
   label too (tools/prog_syms.py).
 - **Names** come from reading the code, none from an older map. A function that is the same, instruction for instruction, as one in the race
   or the menu has its name. Every function in use has a name. The unused ones, most of each program, are the
   drawing and matrix library every program carries; they say so, or start with `unused_`.
 - **104 bytes of NAME.BIN have no explanation** (0602DFA8-0602E00F): two tables of 52 bytes that nothing in any of the
-  game's programs points to. Every other byte of the three is accounted for.
+  game's programs points to. Every other byte of the four is accounted for.
 - **RESULT2P.BIN's code ends at 06031D2B.** The rest is its pictures, and the tables that lead to them. Its
   variables stand straight after the file, and our own code at 0609B000 after those (tools/name_pictures.py), so there is
   a limit to how much it can grow.

@@ -28,7 +28,7 @@ DUSA_TRACKS += 23=6 24=7 25=8 26=10 27=11 28=12 29=14 30=15 31=16
 endif
 CCE     := $(ER)/Daytona USA - Circuit Edition (Japan)/Daytona USA - Circuit Edition (Japan) (Track 01).bin
 
-.PHONY: all extract disc main race menu name backup result2p test driving-test clean-disc attract-vis release-patch release release-zip stickviz moved moved-others probe-cce
+.PHONY: all extract disc main race menu name backup result2p ending test driving-test clean-disc attract-vis release-patch release release-zip stickviz moved moved-others probe-cce
 
 all: disc
 
@@ -103,21 +103,24 @@ export MENU
 # The main program (DAYTONA/0) is built from src/main.
 MAIN ?= build/main/main.bin
 export MAIN
-# The name entry (DAYTONA/NAME.BIN), the backup memory check (DAYTONA/BKUP.BIN) and the two-player
-# result (DAYTONA/RESULT2P.BIN) are built from src/name, src/backup and src/result2p.
+# The name entry (DAYTONA/NAME.BIN), the backup memory check (DAYTONA/BKUP.BIN), the two-player result
+# (DAYTONA/RESULT2P.BIN) and the staff roll (DAYTONA/ENDING.BIN) are built from src/name, src/backup,
+# src/result2p and src/ending.
 NAME_BIN ?= build/name/name.bin
 export NAME_BIN
 BACKUP_BIN ?= build/backup/backup.bin
 export BACKUP_BIN
 RESULT2P_BIN ?= build/result2p/result2p.bin
 export RESULT2P_BIN
+ENDING_BIN ?= build/ending/ending.bin
+export ENDING_BIN
 ifneq ($(MUSIC),95)
 PATCHES += patches/options/music_$(MUSIC).patch
 FILES := $(FILES)_music_$(MUSIC)
 DISC_OUT := $(DISC_OUT)_music_$(MUSIC)
 endif
 
-# Our image: the game's programs from src/ (main, race, menu, name, backup, result2p), byte patches from patches/*.patch
+# Our image: the game's programs from src/ (main, race, menu, name, backup, result2p, ending), byte patches from patches/*.patch
 # applied to the sound driver and CMVDATA.BIN, course quads turned for VDP1 (tools/turn_quads.py) and turned or cut
 # as the race draws them (tools/vdp1x.py, a block of SCREEN.BIN), the
 # two-player window reflection in another (tools/race_block.py), the player car
@@ -142,9 +145,9 @@ endif
 # their inputs rarely change: tools/cached.py writes back what they made last
 # time while nothing they read has changed.
 # First, tools/disk_cap.py stops the build when Daytona is near its 50 GB on this PC.
-disc: extract build/attract/dusa_cars.npz $(MAIN) $(RACE) $(MENU) $(NAME_BIN) $(BACKUP_BIN) $(RESULT2P_BIN)
+disc: extract build/attract/dusa_cars.npz $(MAIN) $(RACE) $(MENU) $(NAME_BIN) $(BACKUP_BIN) $(RESULT2P_BIN) $(ENDING_BIN)
 	$(PY) tools/disk_cap.py --check
-	$(PY) tools/apply_patches.py extracted/cce $(FILES) --base DAYTONA/0=$(MAIN) --base DAYTONA/RACE.BIN=$(RACE) --base DAYTONA/SLCT.BIN=$(MENU) --base DAYTONA/NAME.BIN=$(NAME_BIN) --base DAYTONA/BKUP.BIN=$(BACKUP_BIN) --base DAYTONA/RESULT2P.BIN=$(RESULT2P_BIN) $(PATCHES)
+	$(PY) tools/apply_patches.py extracted/cce $(FILES) --base DAYTONA/0=$(MAIN) --base DAYTONA/RACE.BIN=$(RACE) --base DAYTONA/SLCT.BIN=$(MENU) --base DAYTONA/NAME.BIN=$(NAME_BIN) --base DAYTONA/BKUP.BIN=$(BACKUP_BIN) --base DAYTONA/RESULT2P.BIN=$(RESULT2P_BIN) --base DAYTONA/ENDING.BIN=$(ENDING_BIN) $(PATCHES)
 	$(if $(PROBE),,$(PY) tools/race_syms.py $(FILES))
 	$(PY) tools/turn_quads.py extracted/cce $(FILES)
 	$(PY) tools/vdp1x.py extracted/cce $(FILES)
@@ -172,7 +175,7 @@ disc: extract build/attract/dusa_cars.npz $(MAIN) $(RACE) $(MENU) $(NAME_BIN) $(
 # had an address wrong, it would show there. The main program goes first, for the others to find it.
 MOVED := MAIN=build/main_moved/main.bin RACE=build/race_moved/race.bin MENU=build/menu_moved/menu.bin \
 	NAME_BIN=build/name_moved/name.bin BACKUP_BIN=build/backup_moved/backup.bin \
-	RESULT2P_BIN=build/result2p_moved/result2p.bin
+	RESULT2P_BIN=build/result2p_moved/result2p.bin ENDING_BIN=build/ending_moved/ending.bin
 moved:
 	$(PY) tools/move_prog.py main --most 8
 	$(MAKE) moved-others $(MOVED)
@@ -184,6 +187,7 @@ moved-others:
 	$(PY) tools/move_prog.py name
 	$(PY) tools/move_prog.py backup
 	$(PY) tools/move_prog.py result2p --most 28
+	$(PY) tools/move_prog.py ending
 
 race: build/race/race.bin
 
@@ -214,6 +218,11 @@ result2p: $(RESULT2P_BIN)
 
 build/result2p/result2p.bin: $(MAIN) tools/build_prog.py tools/main_syms.py src/overlay.ld $(wildcard src/result2p/*.s src/result2p/*/*.s)
 	$(PY) tools/build_prog.py result2p
+
+ending: $(ENDING_BIN)
+
+build/ending/ending.bin: $(MAIN) tools/build_prog.py tools/main_syms.py src/overlay.ld $(wildcard src/ending/*.s src/ending/*/*.s)
+	$(PY) tools/build_prog.py ending
 
 # DUSA's attract cars, recorded once from DUSA running in the debugger (about a minute)
 build/attract/dusa_cars.npz:

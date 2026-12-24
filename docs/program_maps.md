@@ -44,6 +44,7 @@ It goes over the program's bytes as CCE shipped them, because our patches jump f
 | Name entry | 101,273 | 402 (193 in use) | 287 in 21 places | 104, at 0602DFA8 |
 | Backup memory check | 93,861 | 394 (101 in use) | 301 in 20 places | 0 |
 | Two-player result | 466,464 | 261 (37 in use) | 258 in 19 places | 0 |
+| Staff roll | 32,545 | 24 (17 in use) | 0 | 0 |
 
 The main program's 52 bytes, the only ones of its 84,000 nobody can say anything about, stand after the constants of a routine nothing calls: 060FFC00, a few addresses from 060C0000 up and small
 numbers. No program on the disc has the address of any of them.
@@ -65,8 +66,8 @@ keeps its own file, which says "Not a function: a piece of ...". The race has th
 
 ## The moved disc
 
-`make moved` builds a disc in build/disc_moved with the files of five programs pushed apart by bytes that aren't code: 707 of the main
-program's 759 files, 404 of the menu's, 310 of the name entry's, 312 of the backup check's and 229 of the two-player result's. The race's
+`make moved` builds a disc in build/disc_moved with the files of six programs pushed apart by bytes that aren't code: 707 of the main
+program's 759 files, 404 of the menu's, 310 of the name entry's, 312 of the backup check's, 229 of the two-player result's and 29 of the staff roll's 30. The race's
 code is where it was, but finds the main program's in its new places. The main program and the two-player result have little room after
 them, so their files move by at most 8 and 28 bytes, the others' by up to 60.
 

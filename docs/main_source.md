@@ -11,8 +11,6 @@ It is laid out as src/race is (docs/race_source.md). What differs:
 - **The other programs find it by label.** They write `main_<label>` for what they call and read here, and the
   linker has the address from this program's build (tools/main_syms.py). C code and the code our tools
   assemble write `MAIN_<label>`. So this program is built first.
-- **ENDING.BIN is still CCE's file,** and knows this program by number. Until it is source too, a disc whose main
-  program has moved can't show the staff roll.
 - **It can grow by 5,598 bytes.** The word straight after it (program_number) is the number of the program that runs, and goes
   with its end; 0601B000 is where the race builds its drawing lists.
 - **tools/disasm_prog.py made the first version** (docs/program_maps.md says how good its maps are). The names come from

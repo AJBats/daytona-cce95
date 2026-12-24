@@ -9,7 +9,7 @@ backup_empty_routine:
     .2byte 0xFFFF
     .balign 4
 .L_pool_0603EC5C:
-    .4byte 0x0603EEB0
+    .4byte program_ram + 0x8
 .L_pool_0603EC60:
     .4byte 0x06000358
 .L_pool_0603EC64:
@@ -19,10 +19,10 @@ backup_empty_routine:
 .L_pool_0603EC6C:
     .4byte 0x06000340
 .L_pool_0603EC70:
-    .4byte 0x0603EEA8
+    .4byte program_ram
 .L_backup_empty_routine_0603EC74:
     .4byte backup_empty_routine
 .L_pool_0603EC78:
-    .4byte 0x0603EEAC
+    .4byte program_ram + 0x4
 .L_pool_0603EC7C:
     .4byte 0x06000344

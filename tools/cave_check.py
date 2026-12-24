@@ -71,6 +71,7 @@ SH2 = {
     'DAYTONA/NAME.BIN': 0x06028000,
     'DAYTONA/BKUP.BIN': 0x06028000,
     'DAYTONA/RESULT2P.BIN': 0x06028000,
+    'DAYTONA/ENDING.BIN': 0x06028000,
 }
 KERNEL = 'DAYTONA/0'
 OWN_SOURCE = tuple(SH2)          # all of them are built from src/: nothing of theirs is a patch any more

@@ -3,8 +3,8 @@
 
 usage: build_prog.py <name> [--tools PREFIX] [--expect SHA1]
 
-  main is DAYTONA/0, menu DAYTONA/SLCT.BIN, name DAYTONA/NAME.BIN, backup DAYTONA/BKUP.BIN and
-  result2p DAYTONA/RESULT2P.BIN. The race program has a tool of its own, tools/build_race.py.
+  main is DAYTONA/0, menu DAYTONA/SLCT.BIN, name DAYTONA/NAME.BIN, backup DAYTONA/BKUP.BIN,
+  result2p DAYTONA/RESULT2P.BIN and ending DAYTONA/ENDING.BIN. The race program has a tool of its own, tools/build_race.py.
 
 Assembles src/<name>/<name>.s, which includes the rest, and links it with src/overlay.ld, with the
 SH-2 binutils (PREFIX: their path and prefix; tools/sh-gcc's by default). It needs no file from
