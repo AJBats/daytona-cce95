@@ -8,11 +8,11 @@ It is laid out as src/race is (docs/race_source.md). What differs:
 
 - **Nothing has moved yet.** The build is the same, byte for byte, as the patched DAYTONA/0 before it (SHA-1
   7c6a8611b09bb3b19c40e3a72a9938cf12e7fe24). So our changes still stand where the patches had room for them.
-- **The race and the menu find it by label.** They write `main_<label>` for what they call and read here, and the
+- **The other programs find it by label.** They write `main_<label>` for what they call and read here, and the
   linker has the address from this program's build (tools/main_syms.py). C code and the code our tools
   assemble write `MAIN_<label>`. So this program is built first.
-- **NAME.BIN, BKUP.BIN and RESULT2P.BIN are still CCE's files with patches,** and those know this program by number, CCE's
-  code and our patches alike. Until they are source too, nothing here may move.
+- **ENDING.BIN is still CCE's file,** and knows this program by number. Until it is source too, a disc whose main
+  program has moved can't show the staff roll.
 - **Its end is a wall:** 06019A20, straight after it, is where it keeps the number of the program that runs.
 - **tools/disasm_prog.py made the first version** (docs/program_maps.md says how good its maps are). The names come from
   reading the code, none from an older map. The first line of each file says what the code does. Where the

@@ -1,5 +1,5 @@
 /* pack_lap_record: CCE's 06035BDC-06035CCF
- * Packs one record of four laps into 20 bytes. */
+ * Packs the record of a best lap, initials, car and its up to four section times, into 20 bytes. */
     .global pack_lap_record
 pack_lap_record:
     mov.l r13, @-r15

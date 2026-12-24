@@ -183,7 +183,7 @@ don't show. Each has 255 colours of its own per livery. They are in
 NAME95.BIN, 16 sectors apart; the disc's DAYTONA directory had room for
 one new file, not eight.
 
-patches/name_pictures.s points the switch's load of the car at code in
+src/name/name/load_car_picture.s has the switch's load of the car call code in
 NAMED.BIN's tail (0x278780): a car on DUSA's body (the secret car; the
 others with DUSA's body chosen, 002FC3A9) has its picture read from
 NAME95.BIN (GFS_Seek and GFS_Fread, only its 16 sectors) to 0x279000,
@@ -204,7 +204,7 @@ NAME95.BIN also holds, for each car, a picture for each place and
 gearbox in CCE's colours, its shadow over the marble at that place: kind
 k of car n at sector (8k + n) x 16, kind 0 the name entry's, 1 and 2 the
 winner's place automatic and manual, 3 and 4 the loser's.
-patches/result2p_pictures.s has the result's setup call code in
+src/result2p/result/result_setup.s has the result's setup call code in
 RESULT2P.BIN's tail (0609B000, past its work RAM) first, which reads each
 DUSA-body player's picture to 0x279000 or 0x281000 and gives that player
 an entry of its own (11, 12) in a copy of the pictures' table (0609B200,

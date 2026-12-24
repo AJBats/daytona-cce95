@@ -1,0 +1,35 @@
+/* FUN_0602E268: CCE's 0602E268-0602E2A3
+ * Nothing in the program leads here. */
+    .global FUN_0602E268
+FUN_0602E268:
+    mov.l .L_DAT_06040018_0602E2A0, r2
+    mov.w @r2, r3
+    mov.l .L_pool_0602E290, r1
+    shll8 r3
+    rts
+    mov.w r3, @r1
+    .balign 4
+.L_pool_0602E274:
+    .4byte 0x25F80108
+.L_DAT_0604000A_0602E278:
+    .4byte DAT_0604000A
+.L_DAT_0604000C_0602E27C:
+    .4byte DAT_0604000C
+.L_DAT_0604001C_0602E280:
+    .4byte DAT_0604001C
+.L_DAT_06040010_0602E284:
+    .4byte DAT_06040010
+.L_DAT_06040012_0602E288:
+    .4byte DAT_06040012
+.L_DAT_0604001E_0602E28C:
+    .4byte DAT_0604001E
+.L_pool_0602E290:
+    .4byte 0x25F8010A
+.L_mode_fade_speed_0602E294:
+    .4byte mode_fade_speed
+.L_DAT_0604001A_0602E298:
+    .4byte DAT_0604001A
+.L_DAT_06040016_0602E29C:
+    .4byte DAT_06040016
+.L_DAT_06040018_0602E2A0:
+    .4byte DAT_06040018

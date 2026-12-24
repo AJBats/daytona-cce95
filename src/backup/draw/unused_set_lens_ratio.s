@@ -1,0 +1,22 @@
+/* unused_set_lens_ratio: CCE's 0602DA2C-0602DA4B
+ * Divides the context's lens by its height, with the CPU's divider, for the test of what the camera
+ * sees. What it is for is a guess. */
+    .global unused_set_lens_ratio
+unused_set_lens_ratio:
+    mov #-0x1, r1
+    shll8 r1
+    mov.l @(0, gbr), r0
+    mov.l r0, @(0, r1)
+    mov.w @(140, gbr), r0
+    mov.l r0, @(16, r1)
+    mov #0x0, r0
+    mov.l r0, @(20, r1)
+    mov.l @(28, r1), r0
+    rts
+    mov.l r0, @(12, gbr)
+    .2byte 0x0000
+    .balign 4
+.L_pool_0602DA44:
+    .4byte 0x06057800
+.L_pool_0602DA48:
+    .4byte 0x06057C00

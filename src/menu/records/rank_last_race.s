@@ -1,6 +1,7 @@
 /* rank_last_race: CCE's 06034D98-06034E4B
  * The place the last race's time takes among the course's records (20 in arcade, 5 in time attack;
- * 14h: none); the top bit is set when the sum of its laps is better than the stored one. */
+ * 14h: none); the top bit is set when its best lap, the sum of the section times at 002FC388, is
+ * better than the stored one. */
     .global rank_last_race
 rank_last_race:
     mov.l r14, @-r15

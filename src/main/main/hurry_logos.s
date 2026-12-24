@@ -4,7 +4,7 @@
 /* Ultimate, logo_skip:
  * Any button hurries the logos BKUP.BIN shows before the backup check: the
  * SEGA SPORTS logo and the trademark notice fading in (and, after the attract
- * times out, the logos it shows again). BKUP.BIN's side is patches/logo_skip_bkup.s.
+ * times out, the logos it shows again). BKUP.BIN's side is src/backup/check/check_frame.s.
  *
  * BKUP.BIN's frame routine (06028000) steps a state (06036F28) through the
  * logos on frame counts (0603E2DE): states 1-3 a picture fading in (to exactly
@@ -19,7 +19,7 @@
  * hurry: from then on the frame counts go 5 a frame and the fades step 15, so
  * each wait and fade takes a fifth as long and the logos still show. State 0,
  * BKUP's first frame, clears it. Outside states 1-7 the fades step CCE's 3
- * (logo_skip_bkup.s takes the step's store out of the fade routine).
+ * (src/backup/fade/fade_step.s takes the step's store out of the fade routine).
  *
  * Cave: CCE's exception message routine (06007E0E-06007EA3). Only CCE's
  * exception stubs (0600737C-060073A7) call it, and the crash screen's vectors

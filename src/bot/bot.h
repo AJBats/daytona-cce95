@@ -13,6 +13,7 @@
    through the literal at 06006528, with the pointer at RAW_PADS: 8 bytes a port) and turns it into
    each player's record (player 1's at 060072C4: held, pressed, repeat, held last frame) */
 #include "main_places.h"
+#include "name_places.h"
 
 #define RAW_REFRESH  ((void (*)(void *, void *))MAIN_pad_port_get)
 #define RAW_CALL_LIT MAIN_read_pads_get
@@ -32,7 +33,7 @@
 #define PLACE        U8(0x06051F54)     /* 1-based */
 #define PLAYER_REC   U32(0x06051CB0)    /* laps: the word at +8 */
 #define RACE_LAPS    U16(0x06051CB4)
-#define PROMPT_YES   U8(0x0603C3D2)     /* REPLAY?: 1 YES, 0 NO */
+#define PROMPT_YES   U8(NAME_replay_chosen)     /* REPLAY?: 1 YES, 0 NO */
 #define TRACK_ASKED  U8(MAIN_cd_track)     /* the CD track the music last asked for */
 #define TRACK_LOOPED U8(MAIN_cd_track_repeat)
 

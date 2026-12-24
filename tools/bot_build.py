@@ -17,6 +17,7 @@ import sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, 'tools'))
 import main_syms  # noqa: E402
+import prog_syms  # noqa: E402
 
 GCC = os.path.join(ROOT, 'tools', 'sh-gcc', 'bin')
 SRC = os.path.join(ROOT, 'src', 'bot')
@@ -57,6 +58,7 @@ def build():
     gen = os.path.join(WORK, 'lines.c')
     open(gen, 'w').write(lines_c())
     open(os.path.join(WORK, 'main_places.h'), 'w').write(main_syms.defines())
+    open(os.path.join(WORK, 'name_places.h'), 'w').write(prog_syms.defines('name'))
     env = dict(os.environ, PATH=GCC + os.pathsep + os.environ['PATH'])
     elf, binf = os.path.join(WORK, 'bot.elf'), os.path.join(WORK, 'bot.bin')
     run = lambda *cmd: subprocess.run(cmd, env=env, check=True)

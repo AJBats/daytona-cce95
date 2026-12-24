@@ -96,7 +96,7 @@ ending from tables by that choice (patches/bgm_tables.s):
 
 The jingles follow the song chosen, as CCE's do; DUSA ties them to the
 course, and on DUSA's three courses with their '95 songs the pairs are
-DUSA's own. The defaults stay 6 7 8 3 4 (patches/original_music.patch).
+DUSA's own. The defaults stay 6 7 8 3 4 (in src/menu, src/name and src/backup).
 Beta 2 had both versions on its disc, '95's as 6-8 and the originals as
 9-11; now 9-11 are 6-8 again, in the page's names too, so any save plays
 the version the disc carries. Beta 1's 6-8 were CCE's originals: those

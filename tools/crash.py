@@ -25,7 +25,8 @@ import subprocess
 import sys
 
 import main_syms
-import menu_syms
+import menu_syms  # noqa: E402
+import prog_syms
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 GCC = os.path.join(ROOT, 'tools', 'sh-gcc', 'bin')
@@ -63,6 +64,7 @@ def build(work):
     elif os.environ.get('AUTOTEST'):
         entry, sources = '_autotest_init', [os.path.join(src, 'autotest.c')]
         open(os.path.join(work, 'menu_places.h'), 'w').write(menu_syms.defines())
+        open(os.path.join(work, 'name_places.h'), 'w').write(prog_syms.defines('name'))
     else:
         entry, sources = '_crash_init', [os.path.join(src, 'crash.c'), entry_s]
     run(os.path.join(GCC, 'sh2eb-elf-gcc'), *tests, '-m2', '-mb', '-Os', '-fomit-frame-pointer', '-ffreestanding',

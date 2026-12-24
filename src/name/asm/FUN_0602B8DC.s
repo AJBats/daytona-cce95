@@ -1,0 +1,92 @@
+/* FUN_0602B8DC: CCE's 0602B8DC-0602B97B
+ * Nothing in the program leads here. */
+    .global FUN_0602B8DC
+FUN_0602B8DC:
+    mov.l r14, @-r15
+    mov #0x0, r4
+    mov.l r13, @-r15
+    mov.l r12, @-r15
+    mov.l r11, @-r15
+    mov.l r10, @-r15
+    mov.l r9, @-r15
+    mov r4, r9
+    mov.l .L_DAT_0603FA38_0602B9B0, r10
+    mov.l r8, @-r15
+    sts.l pr, @-r15
+    mov r4, r8
+    add #-0x4, r15
+    mov.b r4, @r15
+    mov.l .L_DAT_0603F8CC_0602B9AC, r4
+    mov r4, r12
+    mov r4, r11
+    bra .L_0602B93C
+    mov #0x1, r14
+.L_0602B902:
+    mov r11, r13
+    mov.w @(2, r11), r0
+    mov r0, r5
+    mov.w @r13, r4
+    mov.l .L_backup_select_partition_0602B9A0, r3
+    jsr @r3
+    extu.w r4, r4
+    mov.l .L_DAT_0603C86C_0602B9B4, r2
+    mov r10, r7
+    mov.w @r13, r4
+    mov #0x4, r6
+    mov.l .L_FUN_06040AB8_0602B9B8, r3
+    mov.l @r2, r5
+    jsr @r3
+    extu.w r4, r4
+    tst r0, r0
+    bt/s .L_0602B928
+    mov.l r0, @(32, r13)
+    mov.b r14, @r15
+.L_0602B928:
+    mov #0x1C, r0
+    mov.b @(r0, r12), r1
+    tst r1, r1
+    bt/s .L_0602B934
+    add #0x1, r9
+    mov r14, r8
+.L_0602B934:
+    mov.w .L_wpool_0602B99C, r3
+    add #0x24, r11
+    add #0x24, r12
+    add r3, r10
+.L_0602B93C:
+    mov.l .L_DAT_0603FA34_0602B9BC, r1
+    extu.w r9, r2
+    mov.w @r1, r3
+    extu.w r3, r3
+    cmp/ge r3, r2
+    bf .L_0602B902
+    mov.b @r15, r0
+    tst r0, r0
+    bt .L_0602B95C
+    extu.b r8, r8
+    tst r8, r8
+    bt .L_0602B958
+    bra .L_0602B968
+    mov #0x0, r0
+.L_0602B958:
+    bra .L_0602B968
+    mov #0x1, r0
+.L_0602B95C:
+    extu.b r8, r8
+    tst r8, r8
+    bt .L_0602B966
+    bra .L_0602B968
+    mov #0x0, r0
+.L_0602B966:
+    mov #0x2, r0
+.L_0602B968:
+    add #0x4, r15
+    lds.l @r15+, pr
+    mov.l @r15+, r8
+    mov.l @r15+, r9
+    mov.l @r15+, r10
+    mov.l @r15+, r11
+    mov.l @r15+, r12
+    mov.l @r15+, r13
+    rts
+    mov.l @r15+, r14

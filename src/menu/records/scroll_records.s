@@ -301,7 +301,7 @@ scroll_records:
     mov.l r2, @(16, r15)
     mov.l @(20, r0), r2
     mov.l r2, @(20, r15)
-    bsr draw_best_total
+    bsr draw_best_lap
     mov #0x6, r4
     add #0x28, r15
     mov #0x5, r2

@@ -22,6 +22,7 @@
 
 #include "main_places.h"      /* and in the main program, from tools/main_syms.py */
 #include "menu_places.h"      /* where things are in the menu, from tools/menu_syms.py */
+#include "name_places.h"      /* and in the name entry, from tools/prog_syms.py */
 
 #define U8(a)  (*(volatile unsigned char *)(a))
 #define U16(a) (*(volatile unsigned short *)(a))
@@ -40,7 +41,7 @@
 #define RACE_STATE   U8(0x06054926)     /* 1 racing */
 #define PLAYER_REC   U32(0x06051CB0)
 #define RACE_LAPS    U16(0x06051CB4)
-#define PROMPT_YES   U8(0x0603C3D2)     /* REPLAY?: 1 YES, 0 NO */
+#define PROMPT_YES   U8(NAME_replay_chosen)     /* REPLAY?: 1 YES, 0 NO */
 
 #define B_B     0x0100
 #define B_C     0x0200

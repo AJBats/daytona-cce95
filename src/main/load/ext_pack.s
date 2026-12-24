@@ -10,7 +10,7 @@
  * them, in BKUP.BIN, NAME.BIN and SLCT.BIN alike: the records, the settings
  * bytes, three bytes from 002FC087-002FC08A (a helper of its own in each
  * program), then the ghost and lap tables. Each program's helper now jumps
- * here with its stream pointer in r4 (patches/save_ext_bkup.s, _name.s,
+ * here with its stream pointer in r4 (src/backup, src/name,
  * _slct.s): the three bytes as CCE packed them, then the extension byte for
  * byte, so everything after moves 64 bytes on and the file ends at 3935. The
  * file's name is our own, so no CCE save is ever read with this layout.

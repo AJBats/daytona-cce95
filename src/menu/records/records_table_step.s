@@ -1,6 +1,6 @@
 /* records_table_step: CCE's 0603372E-060338C5
  * The table of the records screen: draws it when the choice has stayed 20 ticks; in time attack one
- * button shows the best laps' page and one starts the replay. */
+ * button shows the sections' page and one starts the replay. */
     .global records_table_step
 records_table_step:
     mov.l r14, @-r15
@@ -213,7 +213,7 @@ records_table_step:
     mov.l @r15+, r11
     mov.l @r15+, r12
     mov.l @r15+, r13
-    bra best_laps_page
+    bra best_sections_page
     mov.l @r15+, r14
 .L_060338B6:
     lds.l @r15+, pr

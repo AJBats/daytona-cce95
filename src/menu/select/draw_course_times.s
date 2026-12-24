@@ -1,6 +1,6 @@
 /* draw_course_times: CCE's 0602E658-0602E6FF
- * Draws the course's best total (four laps' sum) and best lap for time attack (menu_state B) or
- * arcade. */
+ * Draws the course's best lap (the sum of its section times) and the first record of the arcade
+ * race (menu_state A) or the time attack (B). */
     .global draw_course_times
 draw_course_times:
     mov.l r14, @-r15

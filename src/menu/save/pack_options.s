@@ -3,8 +3,7 @@
 
 /* Ultimate, attract_save_slct:
  * Options > Sound > ATTRACT kept in the backup: SLCT.BIN's copy of the settings pack and unpack.
- * BKUP.BIN, NAME.BIN and SLCT.BIN each carry the same two routines; patches/attract_save_bkup.s,
- * _name.s and _slct.s are the same but for where they sit.
+ * BKUP.BIN, NAME.BIN and SLCT.BIN each carry the same two routines, pack_options and unpack_options.
  *
  * The settings go to the backup packed into bytes. The second holds the
  * time compare and section lap bits (002FC39B-002FC39E) in bits 7-4 and the

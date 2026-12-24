@@ -1,0 +1,9 @@
+/* DAT_06037F1A: CCE's 06037F1A-06039F97, data */
+    .global DAT_06037F1A
+DAT_06037F1A:
+    .2byte 0x0000
+DAT_06037F1C:
+    .byte 0x00, 0x00, 0x00, 0x00
+DAT_06037F20:
+    .space 8304
+    .byte 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00

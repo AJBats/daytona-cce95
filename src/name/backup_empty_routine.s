@@ -1,0 +1,28 @@
+/* backup_empty_routine: CCE's 06040948-06040973
+ * Does nothing; stands in at 06000340 and 06000344. */
+    .global backup_empty_routine
+backup_empty_routine:
+    rts
+    nop
+.L_wpool_0604094C:
+    .2byte 0xFF0F
+    .2byte 0xFFFF
+    .balign 4
+.L_DAT_0604083C_06040950:
+    .4byte DAT_0604083C
+.L_pool_06040954:
+    .4byte 0x06000358
+.L_pool_06040958:
+    .4byte 0x20100063
+.L_pool_0604095C:
+    .4byte 0x2010001F
+.L_pool_06040960:
+    .4byte 0x06000340
+.L_DAT_06040834_06040964:
+    .4byte DAT_06040834
+.L_backup_empty_routine_06040968:
+    .4byte backup_empty_routine
+.L_DAT_06040838_0604096C:
+    .4byte DAT_06040838
+.L_pool_06040970:
+    .4byte 0x06000344

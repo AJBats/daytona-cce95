@@ -563,8 +563,8 @@ only (the user): either attract ends on DUSA's title, and Start lands on it
 from either (below).
 
 The choice is 002FC3AB (0 ORIGINAL, 1 CCE), a settings byte the kernel's
-boot clear zeroes and nothing else uses. patches/attract_save_bkup.s,
-_name.s and _slct.s keep it in the backup: the settings' second packed byte
+boot clear zeroes and nothing else uses. pack_options and unpack_options in src/menu/save,
+src/name/save and src/backup/save keep it in the backup: the settings' second packed byte
 holds the ghost type (0-6) in bits 3-0 and unpacking only kept bits 2-0,
 so the choice rides in bit 3; a backup from before reads as ORIGINAL.
 

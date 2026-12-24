@@ -34,7 +34,7 @@ camera, race and draw hold what the menu shares with the race. asm holds what ha
 | bgm_menu | the BGM list with the '95 songs |
 | car_pictures | car select shows a car on DUSA's body, in the livery of the gearbox under the cursor |
 | menu_title | DUSA's title on the menu's press-start page |
-| original_music | '95 music by default in a new save (NAME.BIN and BKUP.BIN still have it as a patch) |
+| original_music | '95 music by default in a new save (src/name and src/backup have it too) |
 | save_ext_slct | the records file's extra bytes |
 | start_latch | Start confirms one step per press |
 | steering_menu | Options > Key config: STEERING, and EDIT for TYPE E |

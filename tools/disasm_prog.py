@@ -186,11 +186,26 @@ def read_patch(path, disc_path):
     return starts, about, notes
 
 
+def place(text):
+    """An address, or a stretch as first-last -> (first, last)."""
+    first, _, last = text.partition('-')
+    return int(first, 16), int(last or first, 16)
+
+
+class Places:
+    """The addresses in some stretches (first, last)."""
+    def __init__(self, stretches):
+        self.stretches = [s if isinstance(s, tuple) else (s, s) for s in stretches]
+
+    def __contains__(self, a):
+        return any(lo <= a <= hi for lo, hi in self.stretches)
+
+
 class Trace(cave_check.Program):
     """cave_check.py's trace, told what only looks like code."""
 
     def __init__(self, data, entries, not_code, dead=()):
-        self.not_code = set(not_code)
+        self.not_code = Places(not_code)
         self.dead = set(dead)                   # functions nothing leads to (dead_code)
         self.given = set(entries)               # --entry: other programs call them, however they start
         super().__init__(data, BASE, entries)
@@ -280,7 +295,7 @@ class Trace(cave_check.Program):
 class Listing:
     def __init__(self, data, original, patches, entries, name, not_code=(), names=None, not_address=(), dead=()):
         self.more_dead = dead
-        self.not_address = set(not_address)     # longs that only look like an address
+        self.not_address = Places(not_address)     # longs that only look like an address
         self.about, self.comments = {}, {}      # the patches' notes: change -> lines, address -> (before, beside)
         self.names = names or {}                # address -> (name, folder, description)
         self.data, self.name = data, name
@@ -766,8 +781,8 @@ def main():
     ap.add_argument('--patches', nargs='*', default=[])
     ap.add_argument('--entry', nargs='*', default=[], type=lambda x: int(x, 16))
     ap.add_argument('--dead', nargs='*', default=[], type=lambda x: int(x, 16))
-    ap.add_argument('--not-code', nargs='*', default=[], type=lambda x: int(x, 16))
-    ap.add_argument('--not-address', nargs='*', default=[], type=lambda x: int(x, 16))
+    ap.add_argument('--not-code', nargs='*', default=[], type=place, help='an address, or first-last')
+    ap.add_argument('--not-address', nargs='*', default=[], type=place, help='an address, or first-last')
     ap.add_argument('--names')
     ap.add_argument('--base', type=lambda x: int(x, 16), default=BASE, help='where the program runs (06028000)')
     a = ap.parse_args()

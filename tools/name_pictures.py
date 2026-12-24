@@ -35,12 +35,12 @@ name entry's, 1 and 2 the winner's place (player 1) automatic and manual,
 would add 1 MB to a load, and the disc's DAYTONA directory had room for one
 more file, not eight.
 
-patches/name_pictures.s points the name entry's picture switch at the
+src/name/name/load_car_picture.s has the name entry's picture switch call the
 code in NAMED.BIN's tail (CODE_AT): a car on DUSA's body (patches/
 car_choice.s: the secret car always, the others with DUSA's body chosen,
 002FC3A9 + player) has its picture read to FILE_AT and drawn with the
 gearbox's colours (002FC3A7 + player); any other car, or a picture that
-didn't arrive, goes to its own case. patches/result2p_pictures.s has the
+didn't arrive, goes to its own case. src/result2p/result/result_setup.s has the
 result's setup call the code in RESULT2P.BIN's tail (R2P_CODE_AT) first,
 which reads each such player's picture to R2P_BUFFERS and gives that player
 an entry of its own (11 or 12) in a copy of the pictures' table, through
@@ -57,6 +57,7 @@ sys.path.insert(0, os.path.dirname(__file__))
 import car_pictures as cp  # noqa: E402
 import liveries  # noqa: E402
 import main_syms  # noqa: E402
+import prog_syms  # noqa: E402
 import sh2asm  # noqa: E402
 
 LOAD = 0x00220000                       # NAMED.BIN's place
@@ -65,7 +66,7 @@ FILE_AT = 0x00279000                    # a picture's place, free in the name en
 PICTURE_SECTORS = 16                    # each picture's sectors in NAME95.BIN
 KINDS = 5                               # the name entry's; the winner's and the loser's, each gearbox
 TAG = 0x4E393550                        # 'N95P'
-SWITCH_LITERAL = 0x06029C30             # patches/name_pictures.s
+SWITCH_LITERAL = 'name_picture_at'      # in src/name/name/load_car_picture.s
 COLS, ROWS = 32, 12
 W, H = 8 * COLS, 8 * ROWS
 CAR_COLS, CAR_MID = (9, 247), 48        # where CCE's pictures put the car: its columns, its middle row
@@ -81,11 +82,11 @@ NAME_BG = dict(base=LOAD, chars=0x26A4AC, map=0x275EF0, palette=0x278570)
 
 # the two-player result: its marble is its NBG3
 R2P_BASE, R2P_END = 0x06028000, 0x06099E20     # RESULT2P.BIN's place and its end
-R2P_CODE_AT, R2P_TABLE_AT = 0x0609B000, 0x0609B200     # past its work RAM (to 0609A700); patches/result2p_pictures.s
+R2P_CODE_AT, R2P_TABLE_AT = 0x0609B000, 0x0609B200     # past its work RAM (to 0609A700); src/result2p/result/result_setup.s
 R2P_TABLE = 0x0608C344                  # CCE's pictures' table: chars, map, 32 x 12, the chars' size
-R2P_HOOKS = {0x06029138: 'r2p_setup', 0x06029170: 'table', 0x06029174: 'cars',
-             0x060292CC: 'cars + 1', 0x06029330: 'cars'}
-R2P_SCROLL = 0x06029DE4                 # the call the setup's hook replaces
+# the words of src/result2p/result/result_setup.s that hold a place in the code
+R2P_HOOKS = {'r2p_setup_at': 'r2p_setup', 'r2p_table_at': 'table', 'r2p_cars_at': 'cars',
+             'r2p_car_2_at': 'cars + 1', 'r2p_cars_again_at': 'cars'}
 R2P_AT = ((80, 344), (368, 344))        # the winner's (player 1's) and the loser's places
 R2P_BG = dict(base=R2P_BASE, chars=0x0603EC30, map=0x06033C20, palette=0x06049CB4)
 R2P_BUFFERS = (0x00279000, 0x00281000)  # work RAM low, free in the result
@@ -268,7 +269,7 @@ k_100:
     .word  0x100
 .align 4
 set_colours:
-    .long  0x0602CD64           ; NAME's colour copy (colours, CRAM entry, count)
+    .long  name.load_colours    ; NAME's colour copy (colours, CRAM entry, count)
 file_at:
     .long  {file_at:#x}
 '''
@@ -362,7 +363,7 @@ buffer_1:
 size:
     .long  0x0020000C           ; 32 x 12 cells
 scroll:
-    .long  {scroll:#x}
+    .long  result2p.set_nbg0_scroll
 '''
 
 R2P_DATA = '''
@@ -456,7 +457,7 @@ class Car:
 
 def assemble(text, **fields):
     """Code at its .orgs -> {address: bytes}."""
-    return dict(sh2asm.assemble(main_syms.named(text.format(**fields)).splitlines()))
+    return dict(sh2asm.assemble(prog_syms.named(main_syms.named(text.format(**fields))).splitlines()))
 
 
 def place(blocks, start, end):
@@ -470,7 +471,7 @@ def place(blocks, start, end):
 
 def label(text, name, **fields):
     """A label's address in assembled text."""
-    lines = main_syms.named(text.format(**fields)).splitlines()
+    lines = prog_syms.named(main_syms.named(text.format(**fields))).splitlines()
     marker = f'{name}:'
     assert marker in [line.strip() for line in lines]
     probe = '\n'.join(lines) + f'\n.align 4\n_probe_:\n    .long  {name}\n'
@@ -515,25 +516,25 @@ def build(dusa, cce, dst):
                   map_off=MAP_OFF, at_off=AT_OFF, mt_off=MT_OFF, chars_off=CHARS_OFF)
     blocks = assemble(NAME_CODE + COMMON, **fields)
     blocks[name_at] = b'NAME95.BIN'.ljust(16, b'\0')
-    assert struct.unpack_from('>I', patched['NAME.BIN'], SWITCH_LITERAL - 0x06028000)[0] == CODE_AT, \
-        'NAME.BIN does not call the code: patches/name_pictures.patch'
+    assert struct.unpack_from('>I', patched['NAME.BIN'], prog_syms.at('name', SWITCH_LITERAL) - R2P_BASE)[0] == CODE_AT, \
+        'NAME.BIN does not call the code: src/name/name/load_car_picture.s'
     out['NAMED.BIN'] = named + place(blocks, LOAD + len(named), name_at + 16)
 
     name_at = R2P_TABLE_AT + 0x100
     table = ''.join(f'    .long  {v:#x}\n' for v in struct.unpack_from('>44I', r2p, R2P_TABLE - R2P_BASE))
     fields = dict(code_at=R2P_CODE_AT, table_at=R2P_TABLE_AT, table=table, tag=TAG, name_at=name_at,
                   sectors=PICTURE_SECTORS, map_off=MAP_OFF, chars_off=CHARS_OFF, buffer_0=R2P_BUFFERS[0],
-                  buffer_1=R2P_BUFFERS[1], scroll=R2P_SCROLL)
+                  buffer_1=R2P_BUFFERS[1])
     text = R2P_CODE + COMMON + R2P_DATA
     blocks = assemble(text, **fields)
     blocks[name_at] = b'NAME95.BIN'.ljust(16, b'\0')
     for literal, name in R2P_HOOKS.items():
         base, _, plus = name.partition(' + ')
         want = label(text, base, **fields) + int(plus or 0)
-        got = struct.unpack_from('>I', patched['RESULT2P.BIN'], literal - R2P_BASE)[0]
-        assert got == want, f'RESULT2P.BIN {literal:08X} has {got:08X}, the code wants {want:08X}: ' \
-                            'patches/result2p_pictures.s'
-    out['RESULT2P.BIN'] = patched['RESULT2P.BIN'] + place(blocks, R2P_END, name_at + 16)
+        got = struct.unpack_from('>I', patched['RESULT2P.BIN'], prog_syms.at('result2p', literal) - R2P_BASE)[0]
+        assert got == want, f'RESULT2P.BIN {literal} has {got:08X}, the code wants {want:08X}: ' \
+                            'src/result2p/result/result_setup.s'
+    out['RESULT2P.BIN'] = patched['RESULT2P.BIN'] + place(blocks, R2P_BASE + len(patched['RESULT2P.BIN']), name_at + 16)
     for at in R2P_BUFFERS:
         assert at + PICTURE_SECTORS * 2048 <= 0x00290000
     return out, sizes
