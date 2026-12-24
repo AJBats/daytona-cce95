@@ -51,8 +51,8 @@ xband_say_goodbye:
     .4byte link_on
 .L_vblank_routines_on_06019744:
     .4byte vblank_routines_on
-.L_DAT_060072C4_06019748:
-    .4byte DAT_060072C4
+.L_pads_06019748:
+    .4byte pads
 .L_DAT_060133AC_0601974C:
     .4byte DAT_060133AC
 .L_pad_types_06019750:

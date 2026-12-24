@@ -192,10 +192,11 @@ class Trace(cave_check.Program):
     def __init__(self, data, entries, not_code, dead=()):
         self.not_code = set(not_code)
         self.dead = set(dead)                   # functions nothing leads to (dead_code)
+        self.given = set(entries)               # --entry: other programs call them, however they start
         super().__init__(data, BASE, entries)
 
     def plausible_entry(self, a):
-        return a in self.dead or super().plausible_entry(a)
+        return a in self.dead or a in self.given or super().plausible_entry(a)
 
     def looks_like_code(self, a):
         return a not in self.not_code and super().looks_like_code(a) and not self.looks_like_data(a)
@@ -348,7 +349,8 @@ class Listing:
                     self.piece_of.setdefault(a, min(jumpers, key=lambda j: abs(j - a)))
                 else:
                     join.add(a)
-            join -= {BASE} | {a for a in join if m.calls[a]}        # what something calls is a function, whoever runs into it
+            # what something calls is a function, whoever runs into it
+            join -= {BASE, *self.entries} | {a for a in join if m.calls[a]}
             if not join:
                 break
             self.funcs -= join
@@ -504,8 +506,8 @@ class Listing:
 
     def run_into(self, a):
         q = a - 2
-        if a in self.reached and q not in self.reached:
-            return False                        # what nothing leads to runs into something used
+        if a in self.entries or a in self.reached and q not in self.reached:
+            return False                        # what other programs call starts there; what nothing leads to runs into something used
         while q in self.code and self.p.word(q) == 0x0009 and not cave_check.unconditional(self.p.word(q - 2)):
             q -= 2
         return q in self.code and not (q - 2 in self.code and cave_check.unconditional(self.p.word(q - 2)))

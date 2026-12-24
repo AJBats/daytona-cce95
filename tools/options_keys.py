@@ -13,7 +13,7 @@ their TYPE with up and down (002FD72B + 3 x player + device, the device as
 the page counts it: 0 pad, 1 Arcade Racer or Mission Stick, 2 3D pad), and
 A, B, C or Start on the first pad leaves.
 
-STEERING: left and right step it (002FE7C0 + player, patches/save_ext.s), on
+STEERING: left and right step it (002FE7C0 + player, src/main/load/ext_pack.s), on
 the pad, the 3D pad or the Arcade Racer, whose wheel sets left and right
 when turned. Its value blinks between arrows, as DUSA's TYPE on its own Key
 Configuration (8 frames on, 8 off); their dark edge is as thick as the
@@ -66,6 +66,7 @@ import sys
 import numpy as np
 
 sys.path.insert(0, os.path.dirname(__file__))
+import main_syms  # noqa: E402
 import menu_syms  # noqa: E402
 import race_syms  # noqa: E402
 import sh2asm  # noqa: E402
@@ -457,7 +458,7 @@ kl_start_a:
 sel_at_a:
     .long  selected
 ports_at_a:
-    .long  0x060072C4
+    .long  MAIN_pads
 kl_left_a:
     .long  0x4000
 kl_right_a:
@@ -575,7 +576,7 @@ ei_done:
 editing_at_e:
     .long  editing
 pushed_at:
-    .long  0x060072C6       ; port 1's pressed buttons, this frame only
+    .long  MAIN_pads_pressed       ; port 1's pressed buttons, this frame only
 
 ; r10 = the device, r12 the slot -> r0 = its place in the positions (x, row)
 pos_of:
@@ -1024,9 +1025,9 @@ kl_right:
 state_at:
     .long  MENU_06042554
 ports_at:
-    .long  0x060072C4
+    .long  MAIN_pads
 smpc_at:
-    .long  0x060131C4
+    .long  MAIN_pad_types
 device_at:
     .long  MENU_06032F74
 labels_at:
@@ -1038,7 +1039,7 @@ choice_at:
 layouts_at:
     .long  0x002FE7C2
 sound_at:
-    .long  0x0600795A
+    .long  MAIN_play_sound
 text_at:
     .long  MENU_0602991C
 clear_at:
@@ -1275,7 +1276,7 @@ def build(opt, race):
 
     defaults = type_e_jobs(race)
     positions = [b for dev in POSITIONS for p in dev for b in (p if p else (0, 0))]
-    src = menu_syms.named(CODE).format(keys_at=KEYS_AT, code_at=CODE_AT, edit_at=EDIT_AT, blink=BLINK, label_x=LABEL_X,
+    src = main_syms.named(menu_syms.named(CODE)).format(keys_at=KEYS_AT, code_at=CODE_AT, edit_at=EDIT_AT, blink=BLINK, label_x=LABEL_X,
                       label_w=label_w, value_x=VALUE_X, value_w=value_w, value_bytes=6 * value_w,
                       lnew_longs=8 * len(lchars.new), tnew_longs=8 * len(tchars.new),
                       lnew_to=0x25E00000 + 32 * NEW_CELL, tnew_to=0x25E0A000 + 32 * TNEW_CELL,

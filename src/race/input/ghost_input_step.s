@@ -88,11 +88,11 @@ ghost_input_step:
     .2byte 0xFFFF
     .balign 4
 .L_pool_06044620:
-    .4byte 0x060133B4
+    .4byte main_xband_records
 .L_PADS_06044624:
     .4byte PADS
 .L_pool_06044628:
-    .4byte 0x060131C4
+    .4byte main_pad_types
 .L_pool_0604462C:
     .4byte 0x0020DF00
 .L_pool_06044630:

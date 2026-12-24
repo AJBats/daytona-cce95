@@ -197,7 +197,7 @@ pit_crew_step:
 .L_pool_06043070:
     .4byte 0x002FC21C
 .L_pool_06043074:
-    .4byte 0x0600795A
+    .4byte main_play_sound
 .L_06043078:
     mov.w .L_wpool_0604319E, r0
     mov #0x4, r3

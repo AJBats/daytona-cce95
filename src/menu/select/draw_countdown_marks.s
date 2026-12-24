@@ -63,7 +63,7 @@ draw_countdown_marks:
 .L_start_fade_in_0602D48C:
     .4byte start_fade_in
 .L_pool_0602D490:
-    .4byte 0x06005876
+    .4byte main_clear_vblank_routines
 .L_load_records_0602D494:
     .4byte load_records
 .L_set_race_layouts_0602D498:

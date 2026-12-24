@@ -7,7 +7,7 @@
 ; The settings go to the backup packed into bytes. The second holds the
 ; time compare and section lap bits (002FC39B-002FC39E) in bits 7-4 and the
 ; ghost type (002FC39F, 0-6) in bits 3-0; unpacking keeps the ghost's
-; bits 2-0. The attract's choice (002FC3AB, patches/attract_load.s) now
+; bits 2-0. The attract's choice (002FC3AB, src/main/load/load_attract_half.s) now
 ; rides in bit 3, so a backup from before it reads as ORIGINAL (0). Both
 ; byte sequences are rewritten shorter, bit by bit, to make the room.
 .target DAYTONA/NAME.BIN 06028000 sh2

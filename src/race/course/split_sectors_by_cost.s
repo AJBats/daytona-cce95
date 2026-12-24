@@ -124,7 +124,7 @@ split_sectors_by_cost:
 .L_pool_06029F48:
     .4byte 0x06051BA0
 .L_pool_06029F4C:
-    .4byte 0x0600751C
+    .4byte main_wait_slave
 .L_pool_06029F50:
     .4byte 0x06005100
 .L_pool_06029F54:
@@ -132,7 +132,7 @@ split_sectors_by_cost:
 .L_draw_sectors_slave_06029F58:
     .4byte draw_sectors_slave
 .L_pool_06029F5C:
-    .4byte 0x06007500
+    .4byte main_run_on_slave
 .L_pool_06029F60:
     .4byte 0x00008000
 .L_pool_06029F64:

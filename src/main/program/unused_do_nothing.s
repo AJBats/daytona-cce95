@@ -42,5 +42,5 @@ unused_do_nothing:
     .4byte not_loading
 .L_is_replay_060194D8:
     .4byte is_replay
-.L_DAT_0601335E_060194DC:
-    .4byte DAT_0601335E
+.L_menu_start_over_060194DC:
+    .4byte menu_start_over

@@ -127,7 +127,7 @@ link_exchange:
     bra .L_06008746
     mov.l r2, @(16, r10)
 .L_0600870A:
-    mov.l .L_DAT_060072C4_06008774, r5
+    mov.l .L_pads_06008774, r5
     mov.l .L_pad_types_06008778, r4
     mov.w @r5, r0
     mov.w r0, @r12
@@ -186,7 +186,7 @@ link_exchange:
     .4byte link_records
 .L_link_pads_out_06008770:
     .4byte link_pads_out
-.L_DAT_060072C4_06008774:
-    .4byte DAT_060072C4
+.L_pads_06008774:
+    .4byte pads
 .L_pad_types_06008778:
     .4byte pad_types

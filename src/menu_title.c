@@ -225,7 +225,7 @@ void title_leave(void)
     if (on && VBL_VECTOR == (void *)title_vbl)
         VBL_VECTOR = vbl_saved;
     on = 0;
-    ((void (*)(void))0x06005876)();
+    ((void (*)(void))MAIN_clear_vblank_routines)();
 }
 
 /* A frame of DUSA's title (patches/title.s's title_vbl, each step doubled):

@@ -101,15 +101,15 @@ records_table_step:
 .L_records_scroll_060337D4:
     .4byte records_scroll
 .L_pool_060337D8:
-    .4byte 0x0600584C
+    .4byte main_remove_vblank_routine
 .L_records_colours_060337DC:
     .4byte records_colours
 .L_set_nbg3_scroll_060337E0:
     .4byte set_nbg3_scroll
 .L_pool_060337E4:
-    .4byte 0x060079E8
+    .4byte main_stop_sound
 .L_pool_060337E8:
-    .4byte 0x060072C4
+    .4byte main_pads
 .L_records_page_060337EC:
     .4byte records_page
 .L_DAT_0605395D_060337F0:

@@ -30,7 +30,7 @@ draw_place:
 .L_pool_0602DD7C:
     .4byte 0x25E6A0A6
 .L_pool_0602DD80:
-    .4byte 0x06008A5C
+    .4byte main_divide_long
 .L_pool_0602DD84:
     .4byte 0x002E1156
 .L_divide_long_0602DD88:

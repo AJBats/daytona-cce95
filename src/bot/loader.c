@@ -1,15 +1,17 @@
 /* The driving bot's loader (make disc BOT=1, docs/bot.md): built by tools/crash.py in the crash
- * screen's place (DAYTONA/CRASH.BIN, loaded at boot by patches/crash.s, which calls loader_init).
+ * screen's place (DAYTONA/CRASH.BIN, loaded at boot by src/main/main/init_and_load_crash_screen.s, which calls loader_init).
  * With the 4 MB extended RAM cart in the slot (its ID, the byte at 04FFFFFF, reads 0x5C), it loads
  * DAYTONA/BOT.BIN into the cart at 02400000 through the kernel's file load (060058B4, as
- * patches/crash.s uses it) and calls the bot's init from its header. Without the cart the game runs
+ * src/main/main/init_and_load_crash_screen.s uses it) and calls the bot's init from its header. Without the cart the game runs
  * as it is. The load writes through the cache-through address, so no cache line holds old bytes of
  * the bot. */
 
 #define CART_ID   (*(volatile unsigned char *)0x24FFFFFF)
 #define CART_4MB  0x5C
 #define BOT_LOAD  ((void *)0x22400000)
-#define FILE_LOAD ((void (*)(const char *, void *))0x060058B4)
+#include "main_places.h"
+
+#define FILE_LOAD ((void (*)(const char *, void *))MAIN_load_file)
 #define BOT_MAGIC 0x424F5431            /* 'BOT1' */
 
 struct bot_header {
@@ -30,6 +32,6 @@ void loader_init(void)
         ((void (*)(void))((unsigned int)h->init))();
 }
 
-/* The header patches/crash.s reads: the magic word, then the init it calls. */
+/* The header src/main/main/init_and_load_crash_screen.s reads: the magic word, then the init it calls. */
 __attribute__((section(".text.entry"), used))
 static const unsigned int header[2] = { 0x43525348, (unsigned int)loader_init };

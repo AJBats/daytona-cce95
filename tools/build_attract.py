@@ -68,6 +68,7 @@ import sys
 
 import numpy as np
 
+import main_syms
 import race_syms
 
 APROG_AT = 0x06003000
@@ -259,7 +260,7 @@ def main():
         cars_at.insert(0, at)
     open(os.path.join(out, 'cars.blk'), 'wb').write(struct.pack('>I', cars_at[0]) + b''.join(p for p, _ in pieces))
     counts = [n for _, cs in pieces for n in cs]
-    header = tables(aprog, [len(cs) for _, cs in pieces], cars_at) + '#define MAX_CARS %d\n' % max(counts) + race_syms.defines()
+    header = tables(aprog, [len(cs) for _, cs in pieces], cars_at) + '#define MAX_CARS %d\n' % max(counts) + race_syms.defines() + main_syms.defines()
     open(os.path.join(out, 'dusa_attract.h'), 'w').write(header)
     env = dict(os.environ, PATH=GCC + os.pathsep + os.environ['PATH'])
     src = os.path.join(os.path.dirname(__file__), '..', 'src', 'attract.c')

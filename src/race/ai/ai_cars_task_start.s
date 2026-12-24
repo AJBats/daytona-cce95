@@ -20,4 +20,4 @@ ai_cars_task_start:
     mov r4, r0
     .balign 4
 .L_pool_0604027C:
-    .4byte 0x06013B78
+    .4byte main_task_add

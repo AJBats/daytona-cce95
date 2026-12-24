@@ -801,4 +801,4 @@ DAT_06030F18:
 .L_draw_option_rows_060312C8:
     .4byte draw_option_rows
 .L_pool_060312CC:
-    .4byte 0x0600581A
+    .4byte main_add_vblank_routine

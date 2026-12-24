@@ -18,7 +18,7 @@ set_background_priority:
 .L_pool_0602CD78:
     .4byte 0x25E68000
 .L_pool_0602CD7C:
-    .4byte 0x06010B40
+    .4byte main_vdp2_registers
 .L_pool_0602CD80:
     .4byte 0x25F80000
 .L_pool_0602CD84:

@@ -42,9 +42,9 @@ play_goal_music:
     .2byte 0xFFFF
     .balign 4
 .L_pool_06030BE4:
-    .4byte 0x0600784A
+    .4byte main_send_sound_command
 .L_pool_06030BE8:
-    .4byte 0x06007A08
+    .4byte main_sound_command_88
 .L_SOUND_ON_06030BEC:
     .4byte SOUND_ON
 .L_CAMERA_CAR_06030BF0:
@@ -62,17 +62,17 @@ play_goal_music:
     /* == Ultimate: bgm_tables == */
     .4byte bgm_tables_bgm_songs  /* was 0604F3BC */
 .L_pool_06030C08:
-    .4byte 0x06007A74
+    .4byte main_play_cd_loop_keep_volume
 .L_pool_06030C0C:
     .4byte 0x002FC3A1
 .L_pool_06030C10:
-    .4byte 0x06007C90
+    .4byte main_set_cd_volume
 .L_pool_06030C14:
-    .4byte 0x06013368
+    .4byte main_cd_fade_state
 .L_pool_06030C18:
-    .4byte 0x06007BA0
+    .4byte main_pause_cd
 .L_bgm_tables_bgm_goals_06030C1C:
     /* == Ultimate: bgm_tables == */
     .4byte bgm_tables_bgm_goals  /* was 0604F3C5 */
 .L_pool_06030C20:
-    .4byte 0x06007AF8
+    .4byte main_play_cd_once

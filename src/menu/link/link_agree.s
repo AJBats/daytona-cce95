@@ -30,39 +30,39 @@ link_agree:
 .L_pool_060374D0:
     .4byte 0x002FC221
 .L_pool_060374D4:
-    .4byte 0x0601336C
+    .4byte main_xband_on
 .L_pool_060374D8:
     .4byte 0x002FC21C
 .L_pool_060374DC:
-    .4byte 0x06013370
+    .4byte main_link_error
 .L_pool_060374E0:
-    .4byte 0x060133F6
+    .4byte main_link_on
 .L_pool_060374E4:
     .4byte 0x00008000
 .L_pool_060374E8:
-    .4byte 0x060133C4
+    .4byte main_xband_records + 0x10
 .L_pool_060374EC:
-    .4byte 0x0601336E
+    .4byte main_link_send_value
 .L_pool_060374F0:
-    .4byte 0x260133FC
+    .4byte main_link_state + 0x20000000
 .L_pool_060374F4:
-    .4byte 0x060080FA
+    .4byte main_link_init
 .L_pool_060374F8:
-    .4byte 0x0600813E
+    .4byte main_link_hello
 .L_pool_060374FC:
-    .4byte 0x060133F7
+    .4byte main_link_mode_on
 .L_pool_06037500:
-    .4byte 0x06011F91
+    .4byte main_soft_reset_on
 .L_pool_06037504:
     .4byte 0x20100063
 .L_pool_06037508:
     .4byte 0x2010001F
 .L_pool_0603750C:
-    .4byte 0x06007EA4
+    .4byte main_link_reset_input
 .L_pool_06037510:
-    .4byte 0x06008442
+    .4byte main_link_clear
 .L_pool_06037514:
-    .4byte 0x0601348C
+    .4byte main_link_records
 .L_06037518:
     mov.w .L_wpool_06037608, r13
     mov r5, r4

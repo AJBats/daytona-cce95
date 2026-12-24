@@ -111,19 +111,19 @@ link_exchange_settings:
 .L_CAMERA_06034B68:
     .4byte CAMERA
 .L_pool_06034B6C:
-    .4byte 0x0601336C
+    .4byte main_xband_on
 .L_pool_06034B70:
-    .4byte 0x060133B4
+    .4byte main_xband_records
 .L_pool_06034B74:
-    .4byte 0x0601348C
+    .4byte main_link_records
 .L_pool_06034B78:
-    .4byte 0x060131C4
+    .4byte main_pad_types
 .L_pool_06034B7C:
     .4byte 0x002FC237
 .L_pool_06034B80:
     .4byte 0x002FC398
 .L_pool_06034B84:
-    .4byte 0x0601336E
+    .4byte main_link_send_value
 .L_pool_06034B88:
     .4byte 0x0000F000
 .L_pool_06034B8C:

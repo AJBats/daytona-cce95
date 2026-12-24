@@ -85,7 +85,7 @@ course_list_own_draw:  /* 06029D8C's steps, with the list for the run */
 .L_pool_course_list_draw_list_at:
     .4byte draw_sector_list
 .L_pool_course_list_slave_wait_at:
-    .4byte 0x0600751C
+    .4byte main_wait_slave
 .L_pool_course_list_k_8000:
     .4byte 0x00008000
     .balign 4

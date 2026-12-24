@@ -181,10 +181,10 @@ next_program:
     .4byte is_replay
 .L_reset_leaves_game_060193A8:
     .4byte reset_leaves_game
-.L_DAT_0601335E_060193AC:
-    .4byte DAT_0601335E
-.L_DAT_0601335F_060193B0:
-    .4byte DAT_0601335F
+.L_menu_start_over_060193AC:
+    .4byte menu_start_over
+.L_race_was_left_060193B0:
+    .4byte race_was_left
 .L_not_loading_060193B4:
     .4byte not_loading
 .L_replay_kind_060193B8:

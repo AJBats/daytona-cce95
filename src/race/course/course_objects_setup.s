@@ -196,7 +196,7 @@ course_objects_setup:
 .L_pool_060415F8:
     .4byte 0x06052E90
 .L_pool_060415FC:
-    .4byte 0x06008E48
+    .4byte main_fill_bytes
 .L_course_block_at_06041600:
     .4byte course_block_at
 .L_COURSE_06041604:

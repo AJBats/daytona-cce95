@@ -103,6 +103,6 @@ divide_long:
     nop
     .balign 4
 .L_pool_0603F5C8:
-    .4byte 0x060135F8
+    .4byte main_math_error
 .L_pool_0603F5CC:
     .4byte 0x0000044E

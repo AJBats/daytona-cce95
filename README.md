@@ -176,6 +176,8 @@ names with underscores. `make release-zip` then packs the builder and
 - `src/race/`: the race program, Circuit Edition's disassembled with our
   changes in it (`docs/race_source.md`)
 - `src/menu/`: the menu program, the same way (`docs/menu_source.md`)
+- `src/main/`: the main program, which stays in memory and loads the others
+  (`docs/main_source.md`)
 - `patches/`: one byte patch per change to the game's other programs, each
   with a header that explains it
 - `tools/`: the patching, disc building and analysis tools

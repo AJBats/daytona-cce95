@@ -34,7 +34,7 @@ the demo leaves alone. Written here, for patches/title.s:
 With the cars the file outgrows the original (tools/mkdisc.py moves it).
 
 Options > Sound > ATTRACT plays this attract (ORIGINAL) or CCE's own (CCE),
-so the file holds both, each a block file as above (patches/attract_load.s
+so the file holds both, each a block file as above (src/main/load/load_attract_half.s
 reads only the chosen one into work RAM at 0x220000 and copies its blocks
 out, so each must end before any block it carries begins):
   sectors 0-55  CCE's attract: CCE's own blocks but its CIRCUIT EDITION
@@ -63,7 +63,7 @@ STAGE, CRAM, CODE = 0x25E40040, 0x25F00600, 0x002E2780
 LOAD = 0x00220000                   # where the race start reads the file
 N_CHARS = 600                       # patches/title.s: chars and map sizes
 MAP_BYTES = 64 * 2 * H
-CCE_SECTORS = 56                    # patches/attract_load.s: CCE's half
+CCE_SECTORS = 56                    # src/main/load/load_attract_half.s: CCE's half
 RACE_AT = 0x06028000
 SWITCH = [(0x060294E8, 4),          # the attract's song: track 32 (DUSA's) or 18
           (0x060285AC, 4),          # the demo's tick: src/attract.c's or CCE's (06031DFA)

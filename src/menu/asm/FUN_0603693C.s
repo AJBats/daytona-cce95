@@ -148,7 +148,7 @@ FUN_0603693C:
     .2byte 0xFFFF
     .balign 4
 .L_pool_06036A44:
-    .4byte 0x0600617C
+    .4byte main_init_vdp2
 .L_pool_06036A48:
     .4byte 0x0000FF01
 .L_pool_06036A4C:

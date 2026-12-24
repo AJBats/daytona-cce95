@@ -117,6 +117,6 @@ blink_rival_course_cursor:
 .L_DAT_060532B8_0602ECF4:
     .4byte DAT_060532B8
 .L_pool_0602ECF8:
-    .4byte 0x06008BB8
+    .4byte main_modulo_unsigned
 .L_pool_0602ECFC:
-    .4byte 0x06008B10
+    .4byte main_divide_unsigned

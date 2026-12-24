@@ -40,7 +40,7 @@ tyre_sound_brake_check:
     mov #CAR_MODE, r0
     .balign 4
 .L_pool_tyre_sound_mailboxes:
-    .4byte 0x06010AB0
+    .4byte main_sound_value_groups
 tyre_sound_grid_hold:  /* car mode 9 (06037E28), waiting on the grid: */
     mov.l @(r0, r2), r0  /* the mode zeroes +0x24 each tick, then the */
     cmp/eq #9, r0  /* speed update refills it from the change in */
@@ -95,7 +95,7 @@ tyre_sound_send:
     nop
     .balign 4
 .L_pool_tyre_sound_engine_send:
-    .4byte 0x06007940
+    .4byte main_set_sound_values
 .L_wpool_tyre_sound_peel_timer:
     .2byte CAR_WHEELSPIN_TIMER
     mov r14, r4

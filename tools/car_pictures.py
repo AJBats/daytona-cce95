@@ -60,6 +60,7 @@ from PIL import Image, ImageFilter
 sys.path.insert(0, os.path.dirname(__file__))
 import car_convert as cc  # noqa: E402
 import liveries  # noqa: E402
+import main_syms  # noqa: E402
 import menu_syms  # noqa: E402
 import sh2asm  # noqa: E402
 from dusa_lzss import decompress  # noqa: E402
@@ -457,7 +458,7 @@ down_2p:
 done_2p:
     .long  MENU_0602F508
 pad_2p:
-    .long  0x060072D0       ; player 2's pad
+    .long  MAIN_pad_2       ; player 2's pad
 picture_draw:
     .long  MENU_0602F83E
 mode:
@@ -884,7 +885,7 @@ def build(dusa, cce):
     flip_cars = ''.join(f'    cmp/eq #{n - 1},r0\n    bt     can_flip\n' for n in liveries.NINETY_FIVE)
     words = struct.unpack_from('>11H', slct, SWITCH - 0x06028000)
     cases = ''.join(f'    .long  {menu_syms.at(SWITCH_BASE + w):#x}\n' for w in words)
-    (org, code), = sh2asm.assemble(menu_syms.named(CODE).format(code_at=CODE_AT, n_words=len(chars) // 2, flip_cars=flip_cars,
+    (org, code), = sh2asm.assemble(main_syms.named(menu_syms.named(CODE)).format(code_at=CODE_AT, n_words=len(chars) // 2, flip_cars=flip_cars,
                                                map_at=MAP_AT, chars_at=CHARS_AT, cases=cases,
                                                pics_at=PICS_AT, tag=PICS_TAG,
                                                cce_colours=LOADED_AT + PALETTE + 2 * OWN[0]).splitlines())

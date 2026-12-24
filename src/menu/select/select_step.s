@@ -89,9 +89,9 @@ select_step:
 .L_link_step_0602B718:
     .4byte link_step
 .L_pool_0602B71C:
-    .4byte 0x060072C4
+    .4byte main_pads
 .L_pool_0602B720:
-    .4byte 0x0601336C
+    .4byte main_xband_on
 .L_DAT_06041898_0602B724:
     .4byte DAT_06041898
 .L_select_state_0602B728:
@@ -99,7 +99,7 @@ select_step:
 .L_pool_0602B72C:
     .4byte 0x002FC233
 .L_pool_0602B730:
-    .4byte 0x06013370
+    .4byte main_link_error
 .L_menu_state_0602B734:
     .4byte menu_state
 .L_fill_map_char_0602B738:
@@ -262,7 +262,7 @@ DAT_0602B748:
 .L_DAT_06052CBA_0602B858:
     .4byte DAT_06052CBA
 .L_pool_0602B85C:
-    .4byte 0x0601336C
+    .4byte main_xband_on
 .L_pool_0602B860:
     .4byte 0x002FC233
 .L_pool_0602B864:
@@ -440,7 +440,7 @@ DAT_0602B748:
 .L_pool_0602B9A0:
     .4byte 0x002FD5BE
 .L_pool_0602B9A4:
-    .4byte 0x0600795A
+    .4byte main_play_sound
 .L_DAT_06052CBA_0602B9A8:
     .4byte DAT_06052CBA
 .L_pool_0602B9AC:
@@ -963,7 +963,7 @@ DAT_0602B748:
 .L_select_colours_0602BD78:
     .4byte select_colours
 .L_pool_0602BD7C:
-    .4byte 0x0600581A
+    .4byte main_add_vblank_routine
 .L_DAT_06053978_0602BD80:
     .4byte DAT_06053978
 .L_DAT_06053974_0602BD84:

@@ -2,8 +2,8 @@
 
 `src/race` is the race program (DAYTONA/RACE.BIN) as source: Circuit Edition's, disassembled, with our
 changes written into it. `make disc` builds it (`make race` builds it alone, to build/race/race.bin) and
-puts it on the disc; nothing of CCE's RACE.BIN is used. The menu is built the
-same way (docs/menu_source.md). The other programs are still CCE's files with patches/*.patch applied.
+puts it on the disc; nothing of CCE's RACE.BIN is used. The menu and the main program are
+built the same way (docs/menu_source.md, docs/main_source.md). The other programs are still CCE's files with patches/*.patch applied.
 
 - `src/race/race.s` lists the files in the order they go into the program. A file holds a function or
   a block of data.

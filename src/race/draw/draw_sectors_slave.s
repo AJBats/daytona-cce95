@@ -79,7 +79,7 @@ draw_sectors_slave:
     nop
     .balign 4
 .L_pool_0602A0D8:
-    .4byte 0x06007322
+    .4byte main_timer_read
 .L_pool_0602A0DC:
     .4byte 0x06051654
 .L_pool_0602A0E0:
@@ -95,7 +95,7 @@ draw_sectors_slave:
 .L_pool_0602A0F4:
     .4byte 0xFFFFFE92
 .L_pool_0602A0F8:
-    .4byte 0x0600730A
+    .4byte main_timer_start
 .L_render_context_select_0602A0FC:
     .4byte render_context_select
 .L_pool_0602A100:

@@ -1,4 +1,4 @@
-/* timer_start: CCE's 0600730A-06007323
+/* timer_start: CCE's 0600730A-06007321
  * Starts the CPU's free-running timer from 0. The race measures time with it. */
     .global timer_start
 timer_start:
@@ -14,4 +14,3 @@ timer_start:
     add #0x1, r1
     mov.b r0, @r1
     rts
-    mov #0x0, r0

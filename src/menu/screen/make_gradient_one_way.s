@@ -136,4 +136,4 @@ make_gradient_one_way:
 .L_divide_long_06028AA0:
     .4byte divide_long
 .L_pool_06028AA4:
-    .4byte 0x06008A5C
+    .4byte main_divide_long

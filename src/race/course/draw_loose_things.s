@@ -53,7 +53,7 @@ draw_loose_things:
 .L_pool_06042630:
     .4byte 0x060530C4
 .L_pool_06042634:
-    .4byte 0x06008E48
+    .4byte main_fill_bytes
 .L_pool_06042638:
     .4byte 0x0605363C
 .L_pool_0604263C:

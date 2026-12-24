@@ -104,7 +104,7 @@ pit_camera_task:
 .L_pit_camera_task_0603A764:
     .4byte pit_camera_task
 .L_pool_0603A768:
-    .4byte 0x06013B78
+    .4byte main_task_add
 .L_pool_0603A76C:
     .4byte DAT_0604FAD4
 .L_COURSE_0603A770:
@@ -120,4 +120,4 @@ pit_camera_task:
     .2byte 0xFFFF
     .balign 4
 .L_pool_0603A780:
-    .4byte 0x06013BB4
+    .4byte main_task_remove

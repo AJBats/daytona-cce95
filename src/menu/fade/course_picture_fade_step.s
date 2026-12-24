@@ -31,9 +31,9 @@ course_picture_fade_step:
 .L_write_fade_06034BE8:
     .4byte write_fade
 .L_pool_06034BEC:
-    .4byte 0x0600581A
+    .4byte main_add_vblank_routine
 .L_pool_06034BF0:
-    .4byte 0x0600584C
+    .4byte main_remove_vblank_routine
 .L_pool_06034BF4:
     .4byte 0x25F80114
 .L_pool_06034BF8:

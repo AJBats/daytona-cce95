@@ -3,7 +3,7 @@
 Players had nothing to report but "it crashed" (GitHub #4). Since
 2026-11-12 a crash shows a screen to photograph, after Tomb Raider
 Saturn's. The code is src/crash.c and src/crash_entry.s, built by
-tools/crash.py into DAYTONA/CRASH.BIN; patches/crash.s loads it at boot.
+tools/crash.py into DAYTONA/CRASH.BIN; src/main/main/init_and_load_crash_screen.s loads it at boot.
 
 ## What it catches
 
@@ -60,7 +60,7 @@ CALLS ........ ........ ........    <- code addresses on the stack, nearest firs
   - A canary through the attract, the menus, Options with a save, a 1P and a 2P race found nothing else writing 06018A94-060191A8.
   - The old race block's stretch, from 06018A00, is ours now that the block has moved.
 - **Room: 1960 bytes.** The blob is 1920 (1952 with CRASH_TEST), which is why the font is 3 x 5 and the text a template. CCE clears this stretch at boot, so the blob can't come with the main program.
-- **Loading.** patches/crash.s hooks CCE's init call (0600521A) from a dead load routine at 06005950. The steps:
+- **Loading.** src/main/main/init_and_load_crash_screen.s hooks CCE's init call (0600521A) from a dead load routine at 06005950. The steps:
   1. It runs the init, then reads CRASH.BIN through the kernel's load (060058B4) into 00200000. The init has just cleared that memory, and it is the replay buffer later.
   2. It copies the blob to CRASH_AT and clears the scratch again.
   3. It purges the blob's cache lines and calls crash_init.

@@ -1,6 +1,6 @@
 /* A crash screen for players' reports, after Tomb Raider Saturn's (its
  * saturn/crash.cpp). tools/crash.py builds this and src/crash_entry.s into
- * DAYTONA/CRASH.BIN, which patches/crash.s loads at boot, after CCE's init,
+ * DAYTONA/CRASH.BIN, which src/main/main/init_and_load_crash_screen.s loads at boot, after CCE's init,
  * to CRASH_AT: a stretch of the zeros CCE's main program carries before its
  * code at 060191A8, which nothing else uses.
  *
@@ -22,6 +22,7 @@
  * The SH-2 shifts by a variable only in a library call, and the blob has
  * little room, so every shift here is by a constant. */
 
+#include "main_places.h"        /* where things are in the main program, from tools/main_syms.py */
 #include "crash_version.h"      /* CRASH_VERSION, from tools/crash.py */
 
 /* src/crash_entry.s's frame on the stack, 21 words from the stack pointer
@@ -34,8 +35,8 @@ static unsigned last_beat, still;
 
 #define THRU 0x20000000         /* the cache-through mirror: what the other CPU wrote */
 #define FROZEN 600              /* VBlanks: 10 s at 60 Hz */
-#define BEAT (*(volatile unsigned *)0x06011F84)         /* CCE's main loop: +1 a frame */
-#define IDLE (*(volatile unsigned char *)0x06011FB8)    /* 0 while a file loads */
+#define BEAT (*(volatile unsigned *)MAIN_frame_count)         /* CCE's main loop: +1 a frame */
+#define IDLE (*(volatile unsigned char *)MAIN_not_loading)    /* 0 while a file loads */
 
 void crash_m4(void), crash_m6(void), crash_m9(void), crash_m10(void);
 void crash_s4(void), crash_s6(void), crash_s9(void), crash_s10(void);
@@ -55,7 +56,7 @@ static void vectors(void)
     SLAVE_VBR[10] = crash_s10;
 }
 
-/* patches/crash.s, once CRASH.BIN is in place: the vectors, and our VBlank
+/* src/main/main/init_and_load_crash_screen.s, once CRASH.BIN is in place: the vectors, and our VBlank
  * in front of CCE's (060054D4 put CCE's there; the attract and the title
  * take the vector later and give back what they found). */
 void crash_init(void)
@@ -159,7 +160,7 @@ static const char text[] =
 /* the program flow's program (0601927A), the game mode, the course, the
  * attract's demo, the replay flag */
 static const unsigned char *const game[5] = {
-    (void *)0x06019A21, (void *)0x002FC233, (void *)0x06054920, (void *)0x0601335C, (void *)0x06054923,
+    (void *)(MAIN_program_number + 1), (void *)0x002FC233, (void *)0x06054920, (void *)MAIN_is_attract, (void *)0x06054923,
 };
 
 static const char *const kinds[] = {
@@ -249,8 +250,8 @@ void crash_vbl(const unsigned *f)
     /* make disc CRASH_TEST=...: about a minute after boot, CRASH_TEST goes
      * over the main loop's count (0600529E), to crash on a Saturn */
     if (beat == 1600) {
-        *(volatile unsigned short *)(0x0600529E | THRU) = CRASH_TEST;
-        *(volatile unsigned *)0x4600529C = 0;           /* its line out of the cache */
+        *(volatile unsigned short *)(MAIN_count_a_frame | THRU) = CRASH_TEST;
+        *(volatile unsigned *)((MAIN_count_a_frame & ~3) | 0x40000000) = 0;           /* its line out of the cache */
     }
 #endif
     if (slave[0])

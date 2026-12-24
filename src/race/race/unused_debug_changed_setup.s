@@ -11,7 +11,7 @@ unused_debug_changed_setup:
     .2byte 0xFFFF
     .balign 4
 .L_pool_06030E50:
-    .4byte 0x06007BA0
+    .4byte main_pause_cd
 .L_COURSE_06030E54:
     .4byte COURSE
 .L_pool_06030E58:
@@ -20,21 +20,21 @@ unused_debug_changed_setup:
     /* == Ultimate: bgm_tables == */
     .4byte bgm_tables_bgm_endings  /* was 0604F3CE */
 .L_pool_06030E60:
-    .4byte 0x06007AF8
+    .4byte main_play_cd_once
 .L_pool_06030E64:
-    .4byte 0x06013368
+    .4byte main_cd_fade_state
 .L_pool_06030E68:
-    .4byte 0x06007A98
+    .4byte main_play_cd_loop
 .L_pool_06030E6C:
-    .4byte 0x06007926
+    .4byte main_stop_song
 .L_pool_06030E70:
-    .4byte 0x06007940
+    .4byte main_set_sound_values
 .L_TWO_PLAYER_06030E74:
     .4byte TWO_PLAYER
 .L_pool_06030E78:
     .4byte 0x060520A4
 .L_pool_06030E7C:
-    .4byte 0x0600795A
+    .4byte main_play_sound
 .L_pool_06030E80:
     .4byte 0x060520AF
 .L_CAMERA_CAR_06030E84:
@@ -44,11 +44,11 @@ unused_debug_changed_setup:
 .L_pool_06030E8C:
     .4byte 0x060520AD
 .L_pool_06030E90:
-    .4byte 0x06007A08
+    .4byte main_sound_command_88
 .L_second_car_tick_slave_06030E94:
     .4byte second_car_tick_slave
 .L_pool_06030E98:
-    .4byte 0x06007500
+    .4byte main_run_on_slave
 .L_player_car_tick_06030E9C:
     .4byte player_car_tick
 .L_pool_06030EA0:
@@ -56,18 +56,18 @@ unused_debug_changed_setup:
 .L_pool_06030EA4:
     .4byte 0x060520B2
 .L_pool_06030EA8:
-    .4byte 0x06006888
+    .4byte main_text_address
 .L_pool_06030EAC:
     .4byte DAT_0604F3D8
 .L_pool_06030EB0:
-    .4byte 0x0600689E
+    .4byte main_print_text
 .L_pool_06030EB4:
     .4byte 0x060520B4
 .L_pool_06030EB8:
-    .4byte 0x06006E58
+    .4byte main_print_signed
 .L_pool_06030EBC:
     .4byte DAT_0604F3E4
 .L_pool_06030EC0:
-    .4byte 0x0600751C
+    .4byte main_wait_slave
 .L_unused_debug_changed_06030EC4:
     .4byte unused_debug_changed

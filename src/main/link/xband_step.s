@@ -16,7 +16,7 @@ xband_step:
     bt .L_060196DC
     mov.l .L_vblank_routines_on_06019744, r3
     mov #0x0, r8
-    mov.l .L_DAT_060072C4_06019748, r5
+    mov.l .L_pads_06019748, r5
     mov.b r8, @r3
     mov.l .L_DAT_060133AC_0601974C, r4
     mov.w @r5, r2

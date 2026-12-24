@@ -66,7 +66,7 @@ FUN_06036F70:
 .L_copy_name_06036FE8:
     .4byte copy_name
 .L_pool_06036FEC:
-    .4byte 0x06008A5C
+    .4byte main_divide_long
 .L_divide_long_06036FF0:
     .4byte divide_long
 .L_DAT_06056A20_06036FF4:

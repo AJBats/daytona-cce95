@@ -55,8 +55,8 @@ PATCHED = {
     0x06044890: ('draw_map_cars', 0x48),
     0x0603CB7E: ('.L_wpool_bgm_tables_bgm_ending_ticks', 0xC),
 }
-# DAYTONA/0's words that hold one of them: patches/attract_load.s's name_at
-KERNEL_WORDS = {0x0600A934: 0x0604ECFC}
+# DAYTONA/0's words that hold one of them, by label in src/main: load_attract_half's
+KERNEL_WORDS = {'attract_file_name_at': 0x0604ECFC}
 
 
 def elf_labels(path):
@@ -83,6 +83,12 @@ def labels():
     if not os.path.exists(elf):
         sys.exit(f'{elf} is missing: make race')
     return elf_labels(elf)
+
+
+def kernel_words():
+    """KERNEL_WORDS by where they are in DAYTONA/0."""
+    import main_syms        # which imports this
+    return {main_syms.at(label): address for label, address in KERNEL_WORDS.items()}
 
 
 def at(address):
@@ -119,7 +125,7 @@ def main():
     out = sys.argv[1]
     path = os.path.join(out, 'DAYTONA', '0')
     kernel = bytearray(open(path, 'rb').read())
-    for word, address in KERNEL_WORDS.items():
+    for word, address in kernel_words().items():
         have, = struct.unpack_from('>I', kernel, word - KERNEL_AT)
         assert have == address, f'{word:08X} holds {have:08X}, not {address:08X}'
         struct.pack_into('>I', kernel, word - KERNEL_AT, at(address))

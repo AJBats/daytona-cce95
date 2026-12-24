@@ -41,7 +41,7 @@ course_first_level:
 .L_pool_0603DAB0:
     .4byte DAT_06050160
 .L_pool_0603DAB4:
-    .4byte 0x06008A5C
+    .4byte main_divide_long
 .L_pool_0603DAB8:
     .4byte 0x060529E4
 .L_divide_long_0603DABC:

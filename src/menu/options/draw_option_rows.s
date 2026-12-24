@@ -82,7 +82,7 @@ draw_option_rows:
 .L_put_box_256_0603234C:
     .4byte put_box_256
 .L_pool_06032350:
-    .4byte 0x060131C4
+    .4byte main_pad_types
 .L_pool_06032354:
     .4byte 0x002ACD68
 .L_pool_06032358:
@@ -100,4 +100,4 @@ draw_option_rows:
 .L_draw_option_rows_06032370:
     .4byte draw_option_rows
 .L_pool_06032374:
-    .4byte 0x0600584C
+    .4byte main_remove_vblank_routine

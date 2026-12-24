@@ -157,7 +157,7 @@ pit_in_step:
 .L_divide_fixed_0603A2B4:
     .4byte divide_fixed
 .L_pool_0603A2B8:
-    .4byte 0x06008A5C
+    .4byte main_divide_long
 .L_atan2_0603A2BC:
     .4byte atan2
 .L_0603A2C0:

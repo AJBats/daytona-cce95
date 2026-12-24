@@ -50,7 +50,7 @@ link_buckets_slave:
 .L_pool_0604788C:
     .4byte 0x0605490C
 .L_pool_06047890:
-    .4byte 0x0600751C
+    .4byte main_wait_slave
 .L_pool_06047894:
     .4byte 0xFFFFFE92
 .L_pool_06047898:
@@ -60,7 +60,7 @@ link_buckets_slave:
 .L_link_buckets_slave_060478A0:
     .4byte link_buckets_slave
 .L_pool_060478A4:
-    .4byte 0x06007500
+    .4byte main_run_on_slave
 .L_pool_060478A8:
     /* == Ultimate: bucket_scan == */
     .4byte 0x060627FC  /* was 260627FC: the master's buckets, from the top */

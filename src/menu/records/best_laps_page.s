@@ -59,7 +59,7 @@ best_laps_page:
     .2byte 0x01E0
     .balign 4
 .L_pool_06033920:
-    .4byte 0x0600795A
+    .4byte main_play_sound
 .L_DAT_0605395E_06033924:
     .4byte DAT_0605395E
 .L_DAT_0605396C_06033928:
@@ -73,7 +73,7 @@ best_laps_page:
 .L_has_stored_lap_06033938:
     .4byte has_stored_lap
 .L_pool_0603393C:
-    .4byte 0x060072C4
+    .4byte main_pads
 .L_pool_06033940:
     .4byte 0x25F800CE
 .L_DAT_060427F2_06033944:
@@ -418,7 +418,7 @@ best_laps_page:
 .L_DAT_0605395E_06033BC0:
     .4byte DAT_0605395E
 .L_pool_06033BC4:
-    .4byte 0x0600795A
+    .4byte main_play_sound
 .L_DAT_06053964_06033BC8:
     .4byte DAT_06053964
 .L_06033BCC:

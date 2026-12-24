@@ -12,13 +12,15 @@
 /* the pad: once a frame the kernel refreshes the raw controller data from SMPC (0600BBC4, called
    through the literal at 06006528, with the pointer at RAW_PADS: 8 bytes a port) and turns it into
    each player's record (player 1's at 060072C4: held, pressed, repeat, held last frame) */
-#define RAW_REFRESH  ((void (*)(void *, void *))0x0600BBC4)
-#define RAW_CALL_LIT 0x06006528
-#define RAW_PADS     0x060131D0
-#define PAD          ((volatile unsigned short *)0x060072C4)
+#include "main_places.h"
+
+#define RAW_REFRESH  ((void (*)(void *, void *))MAIN_pad_port_get)
+#define RAW_CALL_LIT MAIN_read_pads_get
+#define RAW_PADS     MAIN_pad_port_data
+#define PAD          ((volatile unsigned short *)MAIN_pads)
 
 /* where the game is */
-#define PROGRAM      U8(0x06019A21)     /* 1 logos, 2 attract and title, 3 menus, 4 race, 5 records,
+#define PROGRAM      U8((MAIN_program_number + 1))     /* 1 logos, 2 attract and title, 3 menus, 4 race, 5 records,
                                            7 staff roll */
 #define TITLE_STATE  U8(0x060418A2)     /* the menu's title: 7 once the main menu is up */
 #define SCREEN       U8(0x0604236A)     /* the menu's screen: 0 main, 17 course, 19 car */
@@ -31,8 +33,8 @@
 #define PLAYER_REC   U32(0x06051CB0)    /* laps: the word at +8 */
 #define RACE_LAPS    U16(0x06051CB4)
 #define PROMPT_YES   U8(0x0603C3D2)     /* REPLAY?: 1 YES, 0 NO */
-#define TRACK_ASKED  U8(0x06013364)     /* the CD track the music last asked for */
-#define TRACK_LOOPED U8(0x06013365)
+#define TRACK_ASKED  U8(MAIN_cd_track)     /* the CD track the music last asked for */
+#define TRACK_LOOPED U8(MAIN_cd_track_repeat)
 
 /* the player's car: x, z (16.16) at +0, +8, yaw at +0xE (65536 a turn, the heading is -yaw),
    km/h at +0x34 */

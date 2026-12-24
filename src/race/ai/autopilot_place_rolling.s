@@ -83,7 +83,7 @@ autopilot_place_rolling:
 .L_pool_0603D5EC:
     .4byte 0x060FD400
 .L_pool_0603D5F0:
-    .4byte 0x06008A5C
+    .4byte main_divide_long
 .L_pool_0603D5F4:
     .4byte DAT_06050160
 .L_COURSE_0603D5F8:
@@ -196,7 +196,7 @@ autopilot_place_rolling:
 .L_divide_long_0603D6C0:
     .4byte divide_long
 .L_pool_0603D6C4:
-    .4byte 0x06008A5C
+    .4byte main_divide_long
 .L_long_to_double_0603D6C8:
     .4byte long_to_double
 .L_pool_0603D6CC:

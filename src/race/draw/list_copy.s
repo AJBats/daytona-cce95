@@ -29,7 +29,7 @@ vdp1x_list_go:
 .L_pool_vdp1x_count:
     .4byte 0x00000000
 .L_pool_vdp1x_race_block_at:
-    .4byte 0x06018700
+    .4byte main_race_block
 .L_pool_vdp1x_copy_at:
     .4byte copy_commands_to_vram
     .balign 4

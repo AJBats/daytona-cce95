@@ -39,19 +39,19 @@ draw_button_words:
 .L_pool_06032614:
     .4byte 0x002FC3A2
 .L_pool_06032618:
-    .4byte 0x06007BA0
+    .4byte main_pause_cd
 .L_DAT_060536A3_0603261C:
     .4byte DAT_060536A3
 .L_pool_06032620:
-    .4byte 0x0600765C
+    .4byte main_load_sounds
 .L_DAT_060536A7_06032624:
     .4byte DAT_060536A7
 .L_DAT_060536A6_06032628:
     .4byte DAT_060536A6
 .L_pool_0603262C:
-    .4byte 0x060079E8
+    .4byte main_stop_sound
 .L_pool_06032630:
-    .4byte 0x0600795A
+    .4byte main_play_sound
 .L_06032634:
     mov #0x21, r14
 .L_06032636:
@@ -210,7 +210,7 @@ draw_button_words:
 .L_pool_06032754:
     .4byte 0x00296DB0
 .L_pool_06032758:
-    .4byte 0x060131C4
+    .4byte main_pad_types
 .L_pool_0603275C:
     .4byte 0x002FD72B
 .L_pool_06032760:

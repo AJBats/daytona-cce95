@@ -45,7 +45,7 @@ camera_pick_set:
 .L_pool_camera_pk_script_lit:
     .4byte .L_pool_camera_sb_blend_at
 .L_pool_camera_pk_blend_cam1:
-    .4byte 0x060189DC  /* src/race_block.s, blend_cam1 */
+    .4byte main_race_block_blend  /* src/race_block.s, blend_cam1 */
 .L_pool_camera_pk_blend:
     .4byte .L_pool_camera_blend
     .balign 4

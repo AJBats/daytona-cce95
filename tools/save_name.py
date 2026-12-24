@@ -9,7 +9,7 @@ RECORDS) and, on a cartridge, DAYTONA96_1 (GHOST). Ours are named for the
 release, from the version in patcher/src-tauri/Cargo.toml: 1.0.0-beta.2 is
 DAYULT_B2_0 and DAYULT_B2_1, 1.0.0 DAYULT_V1_0 and DAYULT_V1_1. So a release
 never reads another's save, CCE's or an earlier beta's, whose layout may
-differ (patches/save_ext.s), and CCE never reads ours. A beta's fix release
+differ (src/main/load/ext_pack.s), and CCE never reads ours. A beta's fix release
 (1.0.0-beta.2.1) keeps its beta's names and layout, so its save carries
 over. The comments stay CCE's.
 

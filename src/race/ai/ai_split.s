@@ -14,7 +14,7 @@ ai_split_tick_start:
     nop
     .balign 4
 .L_pool_ai_split_wait_at:
-    .4byte 0x0600751C
+    .4byte main_wait_slave
 .L_pool_ai_split_frc_at:
-    .4byte 0x0600730A
+    .4byte main_timer_start
     .balign 4

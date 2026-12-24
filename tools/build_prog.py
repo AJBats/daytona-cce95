@@ -7,7 +7,7 @@ usage: build_prog.py <name> [--tools PREFIX] [--expect SHA1]
 
 Assembles src/<name>/<name>.s, which includes the rest, and links it with src/overlay.ld, with the
 SH-2 binutils (PREFIX: their path and prefix; tools/sh-gcc's by default). It needs no file from
-CCE's disc. The .elf beside the .bin holds every label.
+CCE's disc. The others need the main program built first, for where things are in it (tools/main_syms.py). The .elf beside the .bin holds every label.
 """
 import argparse
 import hashlib
@@ -16,6 +16,7 @@ import subprocess
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import main_syms  # noqa: E402
 from build_race import ROOT, TOOLS  # noqa: E402
 from race_syms import elf_labels  # noqa: E402
 
@@ -33,8 +34,10 @@ def main():
     out = os.path.join(ROOT, 'build', a.name)
     os.makedirs(out, exist_ok=True)
     stem = os.path.join(out, a.name)
+    # what the program calls and reads in the main program, by label
+    names = [] if a.name == 'main' else [main_syms.linker_names(stem + '_main.ld')]
     for cmd in ([a.tools + 'as', '-big', '-L', '-I', ROOT, os.path.join(ROOT, 'src', a.name, a.name + '.s'), '-o', stem + '.o'],
-                [a.tools + 'ld', f'--defsym=program_base={base:#x}', '-T', os.path.join(ROOT, 'src', 'overlay.ld'), stem + '.o', '-o', stem + '.elf'],
+                [a.tools + 'ld', f'--defsym=program_base={base:#x}', '-T', os.path.join(ROOT, 'src', 'overlay.ld'), stem + '.o', *names, '-o', stem + '.elf'],
                 [a.tools + 'objcopy', '-O', 'binary', stem + '.elf', stem + '.bin']):
         r = subprocess.run(cmd)
         if r.returncode:

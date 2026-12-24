@@ -123,6 +123,6 @@ FUN_060296B4:
     mov.l @r15+, r14
     .balign 4
 .L_pool_06029790:
-    .4byte 0x06008C90
+    .4byte main_shift_right_signed
 .L_pool_06029794:
-    .4byte 0x06008DA8
+    .4byte main_shift_right

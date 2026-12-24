@@ -129,9 +129,9 @@ choose_course:
     .2byte 0xFFFF
     .balign 4
 .L_pool_0602E12C:
-    .4byte 0x060072C4
+    .4byte main_pads
 .L_pool_0602E130:
-    .4byte 0x060072D0
+    .4byte main_pad_2
 .L_pool_0602E134:
     .4byte 0x002FC233
 .L_DAT_060532A8_0602E138:
@@ -183,7 +183,7 @@ choose_course:
 .L_blink_rival_course_cursor_0602E194:
     .4byte blink_rival_course_cursor
 .L_pool_0602E198:
-    .4byte 0x0600581A
+    .4byte main_add_vblank_routine
 .L_0602E19C:
     mov.b @r8, r0
     cmp/eq #0x4, r0
@@ -293,11 +293,11 @@ choose_course:
     .2byte 0x2000
     .balign 4
 .L_pool_0602E260:
-    .4byte 0x06008A5C
+    .4byte main_divide_long
 .L_draw_countdown_0602E264:
     .4byte draw_countdown
 .L_pool_0602E268:
-    .4byte 0x0600795A
+    .4byte main_play_sound
 .L_DAT_0603F610_0602E26C:
     .4byte DAT_0603F610
 .L_pool_0602E270:
@@ -423,7 +423,7 @@ choose_course:
     .2byte 0x0080
     .balign 4
 .L_pool_0602E354:
-    .4byte 0x060072C4
+    .4byte main_pads
 .L_DAT_06041898_0602E358:
     .4byte DAT_06041898
 .L_DAT_0604189C_0602E35C:
@@ -449,7 +449,7 @@ choose_course:
 .L_blink_rival_course_cursor_0602E384:
     .4byte blink_rival_course_cursor
 .L_pool_0602E388:
-    .4byte 0x0600584C
+    .4byte main_remove_vblank_routine
 .L_0602E38C:
     mov.l .L_pool_0602E43C, r3
     mov.w @(2, r3), r0
@@ -549,7 +549,7 @@ choose_course:
     .2byte 0xFFFF
     .balign 4
 .L_pool_0602E43C:
-    .4byte 0x060072C4
+    .4byte main_pads
 .L_pool_0602E440:
     .4byte 0x002FC233
 .L_link_close_0602E444:
@@ -561,11 +561,11 @@ choose_course:
 .L_DAT_060411F0_0602E450:
     .4byte DAT_060411F0
 .L_pool_0602E454:
-    .4byte 0x06005C10
+    .4byte main_queue_file
 .L_select_substep_0602E458:
     .4byte select_substep
 .L_pool_0602E45C:
-    .4byte 0x060072D0
+    .4byte main_pad_2
 .L_DAT_060532B4_0602E460:
     .4byte DAT_060532B4
 .L_0602E464:
@@ -682,9 +682,9 @@ choose_course:
 .L_start_course_picture_in_0602E528:
     .4byte start_course_picture_in
 .L_pool_0602E52C:
-    .4byte 0x06005D3C
+    .4byte main_load_queued_files
 .L_pool_0602E530:
-    .4byte 0x06006058
+    .4byte main_files_loading
 .L_menu_state_0602E534:
     .4byte menu_state
 .L_pool_0602E538:
@@ -692,7 +692,7 @@ choose_course:
 .L_select_colours_0602E53C:
     .4byte select_colours
 .L_pool_0602E540:
-    .4byte 0x0600584C
+    .4byte main_remove_vblank_routine
 .L_0602E544:
     mov.b @r8, r0
     cmp/eq #0x4, r0
@@ -809,7 +809,7 @@ choose_course:
     .2byte 0x0200
     .balign 4
 .L_pool_0602E618:
-    .4byte 0x06008A5C
+    .4byte main_divide_long
 .L_draw_countdown_0602E61C:
     .4byte draw_countdown
 .L_pool_0602E620:
@@ -825,11 +825,11 @@ choose_course:
 .L_write_course_picture_fade_0602E634:
     .4byte write_course_picture_fade
 .L_pool_0602E638:
-    .4byte 0x0600581A
+    .4byte main_add_vblank_routine
 .L_DAT_06053984_0602E63C:
     .4byte DAT_06053984
 .L_pool_0602E640:
-    .4byte 0x0600584C
+    .4byte main_remove_vblank_routine
 .L_DAT_06053970_0602E644:
     .4byte DAT_06053970
 .L_DAT_06053978_0602E648:

@@ -29,7 +29,7 @@ pause_menu_draw:
 .L_pool_0602E128:
     .4byte 0x06051F92
 .L_pool_0602E12C:
-    .4byte 0x06008A5C
+    .4byte main_divide_long
 .L_pool_0602E130:
     .4byte 0x25E6A004
 .L_pool_0602E134:

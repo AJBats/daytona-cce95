@@ -43,7 +43,7 @@ wipe_in_picture:
 .L_credits_task_0603C0D4:
     .4byte credits_task
 .L_pool_0603C0D8:
-    .4byte 0x06013B78
+    .4byte main_task_add
 .L_pool_0603C0DC:
     .4byte DAT_0604FB88
 .L_pool_0603C0E0:

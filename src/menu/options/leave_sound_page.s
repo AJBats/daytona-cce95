@@ -58,18 +58,18 @@ leave_sound_page:
 .L_draw_picture_06032F28:
     .4byte draw_picture
 .L_pool_06032F2C:
-    .4byte 0x06007BA0
+    .4byte main_pause_cd
 .L_pool_06032F30:
-    .4byte 0x06013AF4
+    .4byte main_tasks_init
     /* == Ultimate: bgm_menu == */
 .L_pool_06032F34:
     .4byte 0x002AD5F0  /* the track table, was 0603FCF8 */
 .L_pool_06032F38:
-    .4byte 0x06007AF8
+    .4byte main_play_cd_once
 .L_pool_06032F3C:
     .4byte 0x002FC3A1
 .L_pool_06032F40:
-    .4byte 0x06007C90
+    .4byte main_set_cd_volume
 .L_save_output_setting_06032F44:
     .4byte save_output_setting
 .L_DAT_0603FCF4_06032F48:
@@ -77,9 +77,9 @@ leave_sound_page:
 .L_DAT_060536A3_06032F4C:
     .4byte DAT_060536A3
 .L_pool_06032F50:
-    .4byte 0x0600765C
+    .4byte main_load_sounds
 .L_pool_06032F54:
-    .4byte 0x0600795A
+    .4byte main_play_sound
 .L_select_state_06032F58:
     .4byte select_state
 .L_clear_layers_06032F5C:

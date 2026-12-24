@@ -71,7 +71,7 @@ draw_gearbox_sign:
 .L_replay_sign_task_0602CF88:
     .4byte replay_sign_task
 .L_pool_0602CF8C:
-    .4byte 0x06013B78
+    .4byte main_task_add
 .L_replay_sign_setup_0602CF90:
     .4byte replay_sign_setup
 .L_pool_0602CF94:

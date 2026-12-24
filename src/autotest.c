@@ -2,7 +2,7 @@
  * for player 1's pad on a Saturn nobody is holding, and plays the path that
  * left the credits' jingle looping for a player. Built by tools/crash.py in
  * the crash screen's place (DAYTONA/CRASH.BIN, loaded at boot by
- * patches/crash.s), so the test disc has no crash screen.
+ * src/main/main/init_and_load_crash_screen.s), so the test disc has no crash screen.
  *
  * The path: Arcade, Desert City, the first car in AT; the race is won about
  * ten seconds after it starts, the game's own way (the player's laps past
@@ -20,17 +20,18 @@
  * Player 1's record at 060072C4 (held, pressed, repeat, held last frame)
  * gets the script's buttons in place of the pad's. */
 
+#include "main_places.h"      /* and in the main program, from tools/main_syms.py */
 #include "menu_places.h"      /* where things are in the menu, from tools/menu_syms.py */
 
 #define U8(a)  (*(volatile unsigned char *)(a))
 #define U16(a) (*(volatile unsigned short *)(a))
 #define U32(a) (*(volatile unsigned int *)(a))
 
-#define PAD_READ     ((void (*)(void))0x060063FC)
-#define PAD_CALL_LIT 0x0600573C
-#define PAD          ((volatile unsigned short *)0x060072C4)
+#define PAD_READ     ((void (*)(void))MAIN_read_pads)
+#define PAD_CALL_LIT MAIN_vblank_read_pads
+#define PAD          ((volatile unsigned short *)MAIN_pads)
 
-#define PROGRAM      U8(0x06019A21)
+#define PROGRAM      U8((MAIN_program_number + 1))
 #define TITLE_STATE  U8(MENU_title_state)     /* the menu's title: 7 once the main menu is up */
 #define SCREEN       U8(MENU_select_state)     /* the menu's screen: 0 main, 17 course, 19 car */
 #define COURSE       U8(0x002FC22F)     /* follows the course cursor */
@@ -139,6 +140,6 @@ void autotest_init(void)
     U32(PAD_CALL_LIT) = (unsigned int)autotest_tick;
 }
 
-/* The header patches/crash.s reads: the magic word, then the init it calls. */
+/* The header src/main/main/init_and_load_crash_screen.s reads: the magic word, then the init it calls. */
 __attribute__((section(".text.entry"), used))
 static const unsigned int header[2] = { 0x43525348, (unsigned int)autotest_init };

@@ -131,7 +131,7 @@ sound_page_moved:
     .byte 0x10, 0x00, 0xFF, 0xFF
     .balign 4
 .L_pool_06031858:
-    .4byte 0x060072C4
+    .4byte main_pads
 .L_pool_0603185C:
     .4byte 0x002FC3A0
 .L_save_output_setting_06031860:
@@ -183,7 +183,7 @@ sound_page_moved:
 .L_draw_picture_060318BC:
     .4byte draw_picture
 .L_pool_060318C0:
-    .4byte 0x060079E8
+    .4byte main_stop_sound
     .4byte DAT_060539A4
     mov.w .L_wpool_0603198A, r2
     tst r5, r2
@@ -454,6 +454,6 @@ sound_page_stored:
 .L_DAT_06042562_06031A94:
     .4byte DAT_06042562
 .L_pool_06031A98:
-    .4byte 0x06007C90
+    .4byte main_set_cd_volume
 .L_pool_06031A9C:
     .4byte 0x00008000

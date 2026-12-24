@@ -40,11 +40,17 @@ fade_speed:
     .global pad_types
 pad_types:
     .byte 0x00, 0x00, 0x00, 0x00
-DAT_060131C8:
+    /* The four bytes the console keeps for the games, as the SMPC gave them. */
+    .global console_settings
+console_settings:
     .byte 0x00, 0x00, 0x00, 0x00
-DAT_060131CC:
+    /* 1 when bit 9 of console_settings is set: stereo or mono, which is which is not checked. */
+    .global console_sound_setting
+console_sound_setting:
     .byte 0x00, 0x00, 0x00, 0x00
-DAT_060131D0:
+    /* Where pad_port_get left the pads' data: 8 bytes a port. */
+    .global pad_port_data
+pad_port_data:
     .space 48
 DAT_06013200:
     .byte 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
@@ -82,9 +88,13 @@ is_attract:
     .global reset_leaves_game
 reset_leaves_game:
     .byte 0x00
-DAT_0601335E:
+    /* 1: the menu program is to start over; menu_frame clears it. */
+    .global menu_start_over
+menu_start_over:
     .byte 0x00
-DAT_0601335F:
+    /* 1: the race was left from the pause menu. NAME.BIN then does without the name entry. */
+    .global race_was_left
+race_was_left:
     .byte 0x00
     /* 1: the race program is to show a replay. */
     .global is_replay

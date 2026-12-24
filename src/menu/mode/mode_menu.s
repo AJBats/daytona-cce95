@@ -42,9 +42,9 @@ mode_menu:
     .2byte 0xFFFF
     .balign 4
 .L_pool_06029EF8:
-    .4byte 0x060072C4
+    .4byte main_pads
 .L_pool_06029EFC:
-    .4byte 0x0601335D
+    .4byte main_reset_leaves_game
 .L_pool_06029F00:
     .4byte 0x002FC08A
 .L_secret_cars_open_06029F04:
@@ -185,11 +185,11 @@ DAT_06029F18:
 .L_DAT_06053996_06029FFC:
     .4byte DAT_06053996
 .L_pool_0602A000:
-    .4byte 0x060067BC
+    .4byte main_set_pad_repeat
 .L_pool_0602A004:
     .4byte 0x002FD5BE
 .L_pool_0602A008:
-    .4byte 0x0600795A
+    .4byte main_play_sound
 .L_pool_0602A00C:
     .4byte 0x002FC233
 .L_DAT_06052A20_0602A010:
@@ -360,7 +360,7 @@ DAT_06029F18:
 .L_DAT_06053996_0602A144:
     .4byte DAT_06053996
 .L_pool_0602A148:
-    .4byte 0x060067BC
+    .4byte main_set_pad_repeat
 .L_clear_layers_0602A14C:
     .4byte clear_layers
 .L_pool_0602A150:
@@ -553,7 +553,7 @@ DAT_06029F18:
 .L_DAT_06053988_0602A2AC:
     .4byte DAT_06053988
 .L_pool_0602A2B0:
-    .4byte 0x0600795A
+    .4byte main_play_sound
 .L_0602A2B4:
     mov.l .L_pool_0602A374, r4
     mov.w @(2, r4), r0
@@ -661,11 +661,11 @@ DAT_06029F18:
     .2byte 0xFFFF
     .balign 4
 .L_pool_0602A374:
-    .4byte 0x060072C4
+    .4byte main_pads
 .L_pool_0602A378:
     .4byte 0x002FD5BE
 .L_pool_0602A37C:
-    .4byte 0x0601336C
+    .4byte main_xband_on
 .L_pool_0602A380:
     .4byte 0x002FC221
 .L_link_close_0602A384:
@@ -777,13 +777,13 @@ DAT_06029F18:
 .L_write_save_0602A438:
     .4byte write_save
 .L_pool_0602A43C:
-    .4byte 0x0600795A
+    .4byte main_play_sound
 .L_mode_fade_speed_0602A440:
     .4byte mode_fade_speed
 .L_DAT_06053970_0602A444:
     .4byte DAT_06053970
 .L_pool_0602A448:
-    .4byte 0x06005C10
+    .4byte main_queue_file
 .L_pool_0602A44C:
     .4byte 0x00250000
 DAT_0602A450:
@@ -934,13 +934,13 @@ DAT_0602A450:
     .2byte 0xFFFF
     .balign 4
 .L_pool_0602A560:
-    .4byte 0x060072C4
+    .4byte main_pads
 .L_DAT_06052A20_0602A564:
     .4byte DAT_06052A20
 .L_pool_0602A568:
-    .4byte 0x0600795A
+    .4byte main_play_sound
 .L_pool_0602A56C:
-    .4byte 0x060079E8
+    .4byte main_stop_sound
 .L_start_fade_out_0602A570:
     .4byte start_fade_out
 .L_pool_0602A574:
@@ -952,9 +952,9 @@ DAT_0602A450:
 .L_DAT_06053970_0602A580:
     .4byte DAT_06053970
 .L_pool_0602A584:
-    .4byte 0x06005D3C
+    .4byte main_load_queued_files
 .L_pool_0602A588:
-    .4byte 0x06006058
+    .4byte main_files_loading
 .L_select_state_0602A58C:
     .4byte select_state
 .L_0602A590:

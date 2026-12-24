@@ -40,9 +40,9 @@ It goes over the program's bytes as CCE shipped them, because our patches jump f
 |---|---|---|---|---|
 | Menu | 195,761 | 491 (217 in use) | 264 in 19 places | 0 |
 | Race, the tool's map | 169,480 | 782 | 724 in 60 places | 0 |
-| Main program | 84,000 | 748 (674 in use) | see the list | 52, at 06013CEC |
+| Main program | 84,000 | 751 (676 in use) | the list prints them | 52, at 06013CEC |
 
-The main program's 52 bytes stand after the constants of a routine nothing calls: 060FFC00, a few addresses from 060C0000 up and small
+The main program's 52 bytes, the only ones of its 84,000 nobody can say anything about, stand after the constants of a routine nothing calls: 060FFC00, a few addresses from 060C0000 up and small
 numbers. No program on the disc has the address of any of them.
 
 In the menu, 2 of the 19 places are in functions that are in use: 4 bytes after copy_name's constants (0603F5E4, `25C1 8000`, which

@@ -12,5 +12,5 @@ copy_name:
     nop
     .balign 4
 .L_pool_0603F5E0:
-    .4byte 0x060095F0
+    .4byte main_copy_text
     .byte 0x25, 0xC1, 0x80, 0x00

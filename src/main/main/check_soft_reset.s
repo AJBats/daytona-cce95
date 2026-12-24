@@ -7,7 +7,7 @@ check_soft_reset:
     tst r0, r0
     bf .L_0600540A
     mov.w .L_wpool_06005412, r5
-    mov.l .L_DAT_060072C4_06005470, r4
+    mov.l .L_pads_06005470, r4
     mov.w @r4, r3
     extu.w r3, r3
     and r5, r3
@@ -76,7 +76,7 @@ check_soft_reset:
     .4byte soft_reset_on
 .L_xband_on_0600546C:
     .4byte xband_on
-.L_DAT_060072C4_06005470:
-    .4byte DAT_060072C4
+.L_pads_06005470:
+    .4byte pads
 .L_soft_reset_asked_06005474:
     .4byte soft_reset_asked

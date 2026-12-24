@@ -169,10 +169,10 @@ time_at_line:
 .L_CAMERA_CAR_0602CC60:
     .4byte CAMERA_CAR
 .L_pool_0602CC64:
-    .4byte 0x06008A5C
+    .4byte main_divide_long
 .L_pool_0602CC68:
     .4byte 0x00010000
 .L_square_root_0602CC6C:
     .4byte square_root
 .L_pool_0602CC70:
-    .4byte 0x06008B10
+    .4byte main_divide_unsigned

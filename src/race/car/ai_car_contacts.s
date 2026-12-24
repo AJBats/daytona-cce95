@@ -37,7 +37,7 @@ ai_car_contacts:
     .2byte CAR_BLOCK_DIR
     .balign 4
 .L_pool_060393C0:
-    .4byte 0x06008A5C
+    .4byte main_divide_long
 .L_pool_060393C4:
     .4byte 0x060529A8
 .L_multiply_fixed_060393C8:

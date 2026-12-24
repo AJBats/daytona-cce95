@@ -53,7 +53,7 @@ unused_time_split:
 .L_time_difference_task_0602C748:
     .4byte time_difference_task
 .L_pool_0602C74C:
-    .4byte 0x06013B78
+    .4byte main_task_add
 .L_pool_0602C750:
     .4byte 0x06051F44
 .L_time_difference_task_setup_0602C754:
@@ -61,6 +61,6 @@ unused_time_split:
 .L_pool_0602C758:
     .4byte 0x06051F48
 .L_pool_0602C75C:
-    .4byte 0x06008B10
+    .4byte main_divide_unsigned
 .L_pool_0602C760:
-    .4byte 0x06008BB8
+    .4byte main_modulo_unsigned

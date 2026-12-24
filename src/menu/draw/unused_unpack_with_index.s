@@ -45,4 +45,4 @@ unused_unpack_with_index:
     .2byte 0x0000
     .balign 4
 .L_pool_0603AFD8:
-    .4byte 0x060058B4
+    .4byte main_load_file

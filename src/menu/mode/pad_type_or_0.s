@@ -56,4 +56,4 @@ pad_type_or_0:
 .L_pool_0602A94C:
     .4byte 0x0023F160
 .L_pool_0602A950:
-    .4byte 0x060131C4
+    .4byte main_pad_types

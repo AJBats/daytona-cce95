@@ -21,15 +21,15 @@ player_chase_camera_step:
 .L_CURRENT_PLAYER_06030068:
     .4byte CURRENT_PLAYER
 .L_pool_0603006C:
-    .4byte 0x060070BE
+    .4byte main_print_fixed
 .L_CAMERA_06030070:
     .4byte CAMERA
 .L_pool_06030074:
-    .4byte 0x06006888
+    .4byte main_text_address
 .L_pool_06030078:
-    .4byte 0x06006AE2
+    .4byte main_print_number
 .L_pool_0603007C:
-    .4byte 0x06007090
+    .4byte main_print_digit
 .L_CAMERA_CAR_06030080:
     .4byte CAMERA_CAR
 .L_pool_06030084:

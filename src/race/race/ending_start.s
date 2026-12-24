@@ -162,7 +162,7 @@ ending_start:
 .L_pool_060321C4:
     .4byte DAT_0604F4C8
 .L_pool_060321C8:
-    .4byte 0x06007D94
+    .4byte main_load_blocks
 .L_COURSE_060321CC:
     .4byte COURSE
 .L_load_ground_060321D0:
@@ -170,7 +170,7 @@ ending_start:
 .L_recording_start_060321D4:
     .4byte recording_start
 .L_pool_060321D8:
-    .4byte 0x06013AF4
+    .4byte main_tasks_init
 .L_race_records_setup_060321DC:
     .4byte race_records_setup
 .L_course_objects_setup_060321E0:
@@ -180,7 +180,7 @@ ending_start:
 .L_ai_cars_setup_060321E8:
     .4byte ai_cars_setup
 .L_pool_060321EC:
-    .4byte 0x06013C78
+    .4byte main_tasks_run
 .L_cars_setup_060321F0:
     .4byte cars_setup
 .L_first_car_tick_060321F4:

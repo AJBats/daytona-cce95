@@ -87,7 +87,7 @@ start_step:
 .L_START_COUNTDOWN_060310A0:
     .4byte START_COUNTDOWN
 .L_pool_060310A4:
-    .4byte 0x06013B78
+    .4byte main_task_add
 .L_COURSE_060310A8:
     .4byte COURSE
 .L_060310AC:
@@ -394,6 +394,6 @@ start_step:
 .L_pool_060312D4:
     .4byte DAT_0604F3F8
 .L_pool_060312D8:
-    .4byte 0x0600795A
+    .4byte main_play_sound
 .L_CAMERA_CAR_060312DC:
     .4byte CAMERA_CAR

@@ -12,7 +12,7 @@ tasks_init:
     mov.w @r2, r0
     mov.w r0, @(12, gbr)
     mov r0, r1
-    mov.l .L_DAT_060141A8_06013B3C, r2
+    mov.l .L_task_records_06013B3C, r2
     mov.l .L_DAT_06013D22_06013B40, r3
     mov.l .L_free_tasks_06013B44, r0
     mov.w @r3, r3
@@ -26,7 +26,7 @@ tasks_init:
     mov.w @r0, r0
     mov.w r0, @(14, gbr)
     mov r0, r1
-    mov.l .L_DAT_060151A8_06013B4C, r2
+    mov.l .L_block_memory_06013B4C, r2
     mov.l .L_DAT_06013D26_06013B54, r3
     mov.l .L_free_blocks_06013B50, r0
     mov.w @r3, r3
@@ -41,16 +41,16 @@ tasks_init:
     .balign 4
 .L_DAT_06013D20_06013B38:
     .4byte DAT_06013D20
-.L_DAT_060141A8_06013B3C:
-    .4byte DAT_060141A8
+.L_task_records_06013B3C:
+    .4byte task_records
 .L_DAT_06013D22_06013B40:
     .4byte DAT_06013D22
 .L_free_tasks_06013B44:
     .4byte free_tasks
 .L_DAT_06013D24_06013B48:
     .4byte DAT_06013D24
-.L_DAT_060151A8_06013B4C:
-    .4byte DAT_060151A8
+.L_block_memory_06013B4C:
+    .4byte block_memory
 .L_free_blocks_06013B50:
     .4byte free_blocks
 .L_DAT_06013D26_06013B54:

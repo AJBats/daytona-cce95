@@ -50,7 +50,7 @@ draw_clock:
 .L_pool_0602DB00:
     .4byte 0x06051F92
 .L_pool_0602DB04:
-    .4byte 0x06008A5C
+    .4byte main_divide_long
 .L_pool_0602DB08:
     .4byte 0x25E6A100
 .L_pool_0602DB0C:
@@ -62,7 +62,7 @@ draw_clock:
 .L_pool_0602DB18:
     .4byte 0x06051F91
 .L_pool_0602DB1C:
-    .4byte 0x0600795A
+    .4byte main_play_sound
 .L_0602DB20:
     mov.b r5, @r12
 .L_0602DB22:

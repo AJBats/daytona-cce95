@@ -25,7 +25,7 @@ unused_render_start_both:
 .L_FUN_06038370_060383A4:
     .4byte FUN_06038370
 .L_pool_060383A8:
-    .4byte 0x06007500
+    .4byte main_run_on_slave
 .L_DAT_06057800_060383AC:
     .4byte DAT_06057800
 .L_FUN_06057C00_060383B0:

@@ -46,6 +46,6 @@ car_sound_stop:
 .L_MIRRORED_06039BD8:
     .4byte MIRRORED
 .L_pool_06039BDC:
-    .4byte 0x0600795A
+    .4byte main_play_sound
 .L_pool_06039BE0:
-    .4byte 0x060079E8
+    .4byte main_stop_sound

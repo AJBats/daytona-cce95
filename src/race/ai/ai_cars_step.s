@@ -276,4 +276,4 @@ ai_cars_step:
 .L_ai_cars_slave_0603E338:
     .4byte ai_cars_slave
 .L_pool_0603E33C:
-    .4byte 0x06007500
+    .4byte main_run_on_slave

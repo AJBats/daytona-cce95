@@ -6,7 +6,7 @@ init_pads:
     mov #0x2, r1
     mov.w .L_wpool_060063BE, r5
     mov #0x0, r14
-    mov.l .L_DAT_060072C4_060063C4, r6
+    mov.l .L_pads_060063C4, r6
     mov r14, r7
     sts.l pr, @-r15
 .L_06006302:
@@ -63,9 +63,9 @@ init_pads:
     mov.l .L_DAT_06013634_060063DC, r2
 .L_06006366:
     mov.l r2, @r5
-    mov.l .L_DAT_060131C8_060063E0, r4
+    mov.l .L_console_settings_060063E0, r4
     mov.l @(4, r2), r3
-    mov.l .L_DAT_060131CC_060063E4, r5
+    mov.l .L_console_sound_setting_060063E4, r5
     mov.l r3, @r4
     mov.w .L_wpool_060063C0, r3
     mov.l @r4, r2
@@ -114,8 +114,8 @@ init_pads:
     .2byte 0x0200
     .2byte 0xFFFF
     .balign 4
-.L_DAT_060072C4_060063C4:
-    .4byte DAT_060072C4
+.L_pads_060063C4:
+    .4byte pads
 .L_wait_vblank_out_060063C8:
     .4byte wait_vblank_out
 .L_pad_port_init_060063CC:
@@ -128,10 +128,10 @@ init_pads:
     .4byte console_time_read
 .L_DAT_06013634_060063DC:
     .4byte DAT_06013634
-.L_DAT_060131C8_060063E0:
-    .4byte DAT_060131C8
-.L_DAT_060131CC_060063E4:
-    .4byte DAT_060131CC
+.L_console_settings_060063E0:
+    .4byte console_settings
+.L_console_sound_setting_060063E4:
+    .4byte console_sound_setting
 .L_DAT_06013208_060063E8:
     .4byte DAT_06013208
 .L_wait_vblank_in_060063EC:

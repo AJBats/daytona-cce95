@@ -136,7 +136,7 @@ unpack_hood_picture:
 .L_pool_06033DA8:
     .4byte DAT_0604F668
 .L_pool_06033DAC:
-    .4byte 0x060058B4
+    .4byte main_load_file
 .L_pool_06033DB0:
     .4byte 0x0000F600
 .L_pool_06033DB4:

@@ -37,14 +37,15 @@ import subprocess
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import main_syms                        # noqa: E402
 import race_syms                        # noqa: E402
 import turn_quads                       # noqa: E402
 from vdp1x_eval import BAND, CHOICES, FREE, place, strip_width  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 GCC = os.path.join(ROOT, 'tools', 'sh-gcc', 'bin')
-BLOCK_AT = 0x06015140            # the block and its work areas, up to BLOCK_END (untouched through races)
-BLOCK_END = 0x06018700            # tools/race_block.py's block from here
+BLOCK_AT = main_syms.at('vdp1x_block')            # the block and its work areas, up to BLOCK_END (untouched through races)
+BLOCK_END = main_syms.at('race_block')            # tools/race_block.py's block from here
 MAGIC = 0x5658
 EMIT_AT = BLOCK_AT + 28         # the block's way in from CCE's polygon tail (patches/vdp1x.s)
 MARK = 0x4000                   # attribute bit 14: the polygon's texture has strips
@@ -155,14 +156,14 @@ def build(out):
     os.makedirs(work, exist_ok=True)
     choices = json.load(open(CHOICES))['courses']
     tables = [course_table(out, c, choices.get(str(c), [])) for c in range(5)]
-    open(os.path.join(work, 'vdp1x_data.h'), 'w').write(header(tables) + race_syms.defines())
+    open(os.path.join(work, 'vdp1x_data.h'), 'w').write(header(tables) + race_syms.defines() + main_syms.defines())
     env = dict(os.environ, PATH=GCC + os.pathsep + os.environ['PATH'])
     src = os.path.join(ROOT, 'src', 'vdp1x.c')
     elf, binf = os.path.join(work, 'vdp1x.elf'), os.path.join(work, 'vdp1x.bin')
     run = lambda *cmd: subprocess.run(cmd, env=env, check=True)
     extra = os.environ.get('VDP1X_CFLAGS', '').split()     # test builds only, e.g. -DVX_LATEST=4000
     run(os.path.join(GCC, 'sh2eb-elf-gcc'), '-m2', '-mb', '-O2', '-fomit-frame-pointer', '-ffreestanding',
-        '-fno-zero-initialized-in-bss', '-nostdlib', '-I', work, *extra, '-T', src[:-2] + '.ld', '-Wl,-e,_vx_block',
+        '-fno-zero-initialized-in-bss', '-nostdlib', '-I', work, *extra, '-T', src[:-2] + '.ld', f'-Wl,--defsym,vdp1x_at={BLOCK_AT:#x}', '-Wl,-e,_vx_block',
         '-Wl,--no-warn-rwx-segments', '-Wl,-Map,' + os.path.join(work, 'vdp1x.map'), '-o', elf, src, '-lgcc')
     run(os.path.join(GCC, 'sh2eb-elf-objcopy'), '-O', 'binary', '-j', '.blob', elf, binf)
     block = open(binf, 'rb').read()

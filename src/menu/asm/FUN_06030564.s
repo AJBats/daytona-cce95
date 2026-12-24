@@ -52,7 +52,7 @@ FUN_06030564:
 .L_car_1_colours_060305C0:
     .4byte car_1_colours
 .L_pool_060305C4:
-    .4byte 0x0600581A
+    .4byte main_add_vblank_routine
 .L_DAT_06053684_060305C8:
     .4byte DAT_06053684
 .L_car_2_colours_060305CC:

@@ -151,13 +151,13 @@ load_start_picture:
 .L_menu_ticks_0602D2AC:
     .4byte menu_ticks
 .L_pool_0602D2B0:
-    .4byte 0x060079E8
+    .4byte main_stop_sound
 .L_pool_0602D2B4:
-    .4byte 0x0600795A
+    .4byte main_play_sound
 .L_pool_0602D2B8:
     .4byte 0x00220000
 .L_pool_0602D2BC:
-    .4byte 0x060058B4
+    .4byte main_load_file
 .L_pool_0602D2C0:
     .4byte 0x002FC22F
 .L_DAT_060411B4_0602D2C4:

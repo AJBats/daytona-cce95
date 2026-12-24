@@ -40,8 +40,8 @@ clear_picture:
     .2byte 0xFFFF
     .balign 4
 .L_pool_0603C2F8:
-    .4byte 0x06008A5C
+    .4byte main_divide_long
 .L_divide_long_0603C2FC:
     .4byte divide_long
 .L_pool_0603C300:
-    .4byte 0x06013BB4
+    .4byte main_task_remove

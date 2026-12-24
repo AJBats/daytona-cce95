@@ -300,13 +300,13 @@ race_frame:
 .L_pool_060281BC:
     .4byte 0x06054924
 .L_pool_060281C0:
-    .4byte 0x0601335F
+    .4byte main_race_was_left
 .L_pool_060281C4:
     .4byte 0x0605492B
 .L_pool_060281C8:
-    .4byte 0x06011F98
+    .4byte main_pads_off
 .L_pool_060281CC:
-    .4byte 0x06011FB8
+    .4byte main_not_loading
 .L_pool_060281D0:
     .4byte 0x002FC233
 .L_pads_read_060281D4:
@@ -322,13 +322,13 @@ race_frame:
 .L_attract_settings_060281E8:
     .4byte attract_settings
 .L_pool_060281EC:
-    .4byte 0x06008442
+    .4byte main_link_clear
 .L_pool_060281F0:
     .4byte 0x20100063
 .L_pool_060281F4:
     .4byte 0x2010001F
 .L_pool_060281F8:
-    .4byte 0x060133F7
+    .4byte main_link_mode_on
 .L_pool_060281FC:
     .4byte 0x002FC22F
 .L_COURSE_06028200:
@@ -820,7 +820,7 @@ race_frame:
 .L_START_PAUSES_06028570:
     .4byte START_PAUSES
 .L_pool_06028574:
-    .4byte 0x06007CCC
+    .4byte main_fade_cd_out
 .L_show_car_from_outside_06028578:
     .4byte show_car_from_outside
 .L_time_is_up_0602857C:
@@ -844,7 +844,7 @@ race_frame:
 .L_save_result_and_record_060285A0:
     .4byte save_result_and_record
 .L_pool_060285A4:
-    .4byte 0x06013362
+    .4byte main_replay_kind
 .L_race_end_camera_step_060285A8:
     .4byte race_end_camera_step
 .L_pool_060285AC:
@@ -994,7 +994,7 @@ race_frame:
 .L_fade_out_step_06028688:
     .4byte fade_out_step
 .L_pool_0602868C:
-    .4byte 0x06013362
+    .4byte main_replay_kind
 .L_check_all_courses_won_06028690:
     .4byte check_all_courses_won
 .L_fade_out_hud_off_step_06028694:
@@ -1002,7 +1002,7 @@ race_frame:
 .L_TWO_CARS_06028698:
     .4byte TWO_CARS
 .L_pool_0602869C:
-    .4byte 0x0600751C
+    .4byte main_wait_slave
 .L_CAMERA_2_060286A0:
     .4byte CAMERA_2
 .L_CAMERA_060286A4:
@@ -1157,13 +1157,13 @@ race_frame:
 .L_START_PAUSES_060287BC:
     .4byte START_PAUSES
 .L_pool_060287C0:
-    .4byte 0x06007BA0
+    .4byte main_pause_cd
 .L_pool_060287C4:
-    .4byte 0x060078BC
+    .4byte main_run_sound_commands
 .L_stop_sounds_060287C8:
     .4byte stop_sounds
 .L_pool_060287CC:
-    .4byte 0x0600795A
+    .4byte main_play_sound
 .L_pool_060287D0:
     .4byte 0x06051652
 .L_PAUSED_BY_060287D4:
@@ -1596,7 +1596,7 @@ race_frame:
 .L_START_PAUSES_06028AEC:
     .4byte START_PAUSES
 .L_pool_06028AF0:
-    .4byte 0x06013AF4
+    .4byte main_tasks_init
 .L_pit_stop_step_06028AF4:
     .4byte pit_stop_step
 .L_ENGINE_SOUND_ON_06028AF8:
@@ -1752,19 +1752,19 @@ race_frame:
     .2byte 0xFFFF
     .balign 4
 .L_pool_06028C14:
-    .4byte 0x060072C6
+    .4byte main_pads_pressed
 .L_START_PAUSES_06028C18:
     .4byte START_PAUSES
 .L_PAUSED_06028C1C:
     .4byte PAUSED
 .L_pool_06028C20:
-    .4byte 0x06007BA0
+    .4byte main_pause_cd
 .L_pool_06028C24:
-    .4byte 0x060078BC
+    .4byte main_run_sound_commands
 .L_stop_sounds_06028C28:
     .4byte stop_sounds
 .L_pool_06028C2C:
-    .4byte 0x0600795A
+    .4byte main_play_sound
 .L_ENGINE_SOUND_ON_06028C30:
     .4byte ENGINE_SOUND_ON
 .L_pool_06028C34:

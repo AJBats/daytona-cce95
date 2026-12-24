@@ -7,7 +7,7 @@
  *
  * A layout is kept per player and device (as the page counts them: 0 pad,
  * 1 Arcade Racer or Mission Stick, 2 3D pad) at 002FE7C2 + 5 x (3 x player +
- * device), in the save (patches/save_ext.s, docs/backup.md): a job code each
+ * device), in the save (src/main/load/ext_pack.s, docs/backup.md): a job code each
  * for A, B, C, X, Y, Z, L, R, up and down (the Arcade Racer's paddles), 4
  * bits, high nibble first, 0 for TYPE E's job. The codes: 1 NOT USED, 2
  * ACCEL, 3 BRAKE, 4 SHIFT UP, 5 SHIFT DOWN, 6-9 GEAR 1-4, 10 UP VIEW, 11 DOWN
@@ -310,7 +310,7 @@ edit_keys_ec_done:
 .L_pool_edit_keys_ec_tables:
     .4byte DAT_0604F028
 .L_pool_edit_keys_ec_smpc:
-    .4byte 0x060131C4
+    .4byte main_pad_types
 .L_pool_edit_keys_ec_cam:
     .4byte 0x06051FF6
 .L_pool_edit_keys_ec_masks:

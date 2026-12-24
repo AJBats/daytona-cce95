@@ -137,7 +137,7 @@ draw_course_by_direction:
 .L_CURRENT_PLAYER_0602A640:
     .4byte CURRENT_PLAYER
 .L_pool_0602A644:
-    .4byte 0x0600751C
+    .4byte main_wait_slave
 .L_pool_0602A648:
     .4byte 0x06005100
 .L_pool_0602A64C:
@@ -145,7 +145,7 @@ draw_course_by_direction:
 .L_draw_course_by_direction_slave_0602A650:
     .4byte draw_course_by_direction_slave
 .L_pool_0602A654:
-    .4byte 0x06007500
+    .4byte main_run_on_slave
 .L_pool_0602A658:
     .4byte 0x2605173C
 .L_pool_0602A65C:

@@ -4,8 +4,7 @@
 /* Ultimate, logo_skip:
  * Any button hurries the logos BKUP.BIN shows before the backup check: the
  * SEGA SPORTS logo and the trademark notice fading in (and, after the attract
- * times out, the logos it shows again). Assembled into patches/logo_skip.patch
- * by tools/mkpatch.py; BKUP.BIN's side is patches/logo_skip_bkup.s.
+ * times out, the logos it shows again). BKUP.BIN's side is patches/logo_skip_bkup.s.
  *
  * BKUP.BIN's frame routine (06028000) steps a state (06036F28) through the
  * logos on frame counts (0603E2DE): states 1-3 a picture fading in (to exactly
@@ -24,7 +23,7 @@
  *
  * Cave: CCE's exception message routine (06007E0E-06007EA3). Only CCE's
  * exception stubs (0600737C-060073A7) call it, and the crash screen's vectors
- * (patches/crash.s, installed after CCE's) replace those for good.
+ * (src/main/main/init_and_load_crash_screen.s, installed after CCE's) replace those for good.
  */
 
     .global hurry_logos
@@ -47,7 +46,7 @@ hurry_logos:
     mov.b @r2, r1
     tst r1, r1
     bf .L_06007E3C
-    mov.l .L_DAT_060072C6_06007E64, r1
+    mov.l .L_pads_pressed_06007E64, r1
     mov.w @r1, r1  /* buttons pressed this frame */
     tst r1, r1
     bt/s .L_06007E50
@@ -79,8 +78,8 @@ hurry_logos:
     .balign 4
 .L_DAT_06007E74_06007E60:
     .4byte DAT_06007E74
-.L_DAT_060072C6_06007E64:
-    .4byte DAT_060072C6
+.L_pads_pressed_06007E64:
+    .4byte pads_pressed
 .L_pool_06007E68:
     .4byte 0x0603E2EC  /* the fade's step */
 .L_pool_06007E6C:

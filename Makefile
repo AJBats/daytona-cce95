@@ -28,7 +28,7 @@ DUSA_TRACKS += 23=6 24=7 25=8 26=10 27=11 28=12 29=14 30=15 31=16
 endif
 CCE     := $(ER)/Daytona USA - Circuit Edition (Japan)/Daytona USA - Circuit Edition (Japan) (Track 01).bin
 
-.PHONY: all extract disc race menu test driving-test clean-disc attract-vis release-patch release release-zip stickviz probe-cce
+.PHONY: all extract disc main race menu test driving-test clean-disc attract-vis release-patch release release-zip stickviz probe-cce
 
 all: disc
 
@@ -44,13 +44,14 @@ PATCHES := $(sort $(wildcard patches/*.patch))
 
 # The disc and the files it is built from. make disc PROBE=1 builds a test disc
 # instead, in build/disc_probe: patches/probe/vdp1_late.s tints the picture red
-# while the frame on screen was cut short (VDP1 out of time), in the cave
-# attract_load uses, so that one stays out (with the word of it tools/race_syms.py
-# sees to) and attract_plain has the race load the attract as CCE did: CCE's own.
+# while the frame on screen was cut short (VDP1 out of time), where src/main has
+# load_attract_half, so attract_load_out takes that out (with the word of it
+# tools/race_syms.py sees to) and attract_plain has the race load the attract as
+# CCE did: CCE's own.
 FILES := build/cce_files
 DISC_OUT := build/disc
 ifdef PROBE
-PATCHES := $(filter-out patches/attract_load.patch,$(PATCHES)) patches/probe/vdp1_late.patch patches/probe/attract_plain.patch
+PATCHES := $(PATCHES) patches/probe/attract_load_out.patch patches/probe/vdp1_late.patch patches/probe/attract_plain.patch
 FILES := build/cce_files_probe
 DISC_OUT := build/disc_probe
 endif
@@ -99,13 +100,16 @@ export RACE
 # The menu (DAYTONA/SLCT.BIN) is built from src/menu.
 MENU ?= build/menu/menu.bin
 export MENU
+# The main program (DAYTONA/0) is built from src/main.
+MAIN ?= build/main/main.bin
+export MAIN
 ifneq ($(MUSIC),95)
 PATCHES += patches/options/music_$(MUSIC).patch
 FILES := $(FILES)_music_$(MUSIC)
 DISC_OUT := $(DISC_OUT)_music_$(MUSIC)
 endif
 
-# Our image: the race program from src/race and the menu from src/menu, byte patches from patches/*.patch
+# Our image: the main program, the race and the menu from src/main, src/race and src/menu, byte patches from patches/*.patch
 # applied to the other extracted files, course quads turned for VDP1 (tools/turn_quads.py) and turned or cut
 # as the race draws them (tools/vdp1x.py, a block of SCREEN.BIN), the
 # two-player window reflection in another (tools/race_block.py), the player car
@@ -130,9 +134,9 @@ endif
 # their inputs rarely change: tools/cached.py writes back what they made last
 # time while nothing they read has changed.
 # First, tools/disk_cap.py stops the build when Daytona is near its 50 GB on this PC.
-disc: extract build/attract/dusa_cars.npz $(RACE) $(MENU)
+disc: extract build/attract/dusa_cars.npz $(MAIN) $(RACE) $(MENU)
 	$(PY) tools/disk_cap.py --check
-	$(PY) tools/apply_patches.py extracted/cce $(FILES) --base DAYTONA/RACE.BIN=$(RACE) --base DAYTONA/SLCT.BIN=$(MENU) $(PATCHES)
+	$(PY) tools/apply_patches.py extracted/cce $(FILES) --base DAYTONA/0=$(MAIN) --base DAYTONA/RACE.BIN=$(RACE) --base DAYTONA/SLCT.BIN=$(MENU) $(PATCHES)
 	$(if $(PROBE),,$(PY) tools/race_syms.py $(FILES))
 	$(PY) tools/turn_quads.py extracted/cce $(FILES)
 	$(PY) tools/vdp1x.py extracted/cce $(FILES)
@@ -158,13 +162,18 @@ disc: extract build/attract/dusa_cars.npz $(RACE) $(MENU)
 
 race: build/race/race.bin
 
-build/race/race.bin: tools/build_race.py $(wildcard src/race/*.* src/race/*/*.s)
+build/race/race.bin: $(MAIN) tools/build_race.py tools/main_syms.py $(wildcard src/race/*.* src/race/*/*.s)
 	$(PY) tools/build_race.py
 
 menu: $(MENU)
 
-build/menu/menu.bin: tools/build_prog.py src/overlay.ld $(wildcard src/menu/*.s src/menu/*/*.s)
+build/menu/menu.bin: $(MAIN) tools/build_prog.py tools/main_syms.py src/overlay.ld $(wildcard src/menu/*.s src/menu/*/*.s)
 	$(PY) tools/build_prog.py menu
+
+main: $(MAIN)
+
+build/main/main.bin: tools/build_prog.py src/overlay.ld $(wildcard src/main/*.s src/main/*/*.s)
+	$(PY) tools/build_prog.py main
 
 # DUSA's attract cars, recorded once from DUSA running in the debugger (about a minute)
 build/attract/dusa_cars.npz:

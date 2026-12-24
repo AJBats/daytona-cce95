@@ -70,8 +70,8 @@ FUN_0602954C:
 .L_pool_060295C8:
     .4byte 0x25E6A000
 .L_pool_060295CC:
-    .4byte 0x06008A5C
+    .4byte main_divide_long
 .L_divide_long_060295D0:
     .4byte divide_long
 .L_pool_060295D4:
-    .4byte 0x06008C90
+    .4byte main_shift_right_signed

@@ -47,7 +47,7 @@ copy_commands_to_vram:
     .2byte 0x0C00
     .balign 4
 .L_pool_06047BE0:
-    .4byte 0x260133FC
+    .4byte main_link_state + 0x20000000
 .L_pool_06047BE4:
     .4byte 0x0601B000
 .L_pool_06047BE8:

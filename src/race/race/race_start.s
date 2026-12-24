@@ -28,7 +28,7 @@
  */
 
 /* Ultimate, attract_choice:
- * The attract's load goes to patches/attract_load.s, which reads the half of
+ * The attract's load goes to src/main/load/load_attract_half.s, which reads the half of
  * DEMOTTL.BIN for Options > Sound > ATTRACT (ORIGINAL or CCE).
  *
  * The race start loads the attract's file with 06007D94 (r4 the name, r5
@@ -333,7 +333,7 @@ race_start:
 .L_pool_060293C8:
     .4byte FUN_06030AD8
 .L_pool_060293CC:
-    .4byte 0x06007D94
+    .4byte main_load_blocks
 .L_pool_060293D0:
     .4byte 0x00220000
 .L_IS_ATTRACT_060293D4:
@@ -343,7 +343,7 @@ race_start:
 .L_pool_060293DC:
     /* == Ultimate: attract_choice == */
 .L_pool_attract_choice_demo_load_at:
-    .4byte 0x0600A8B2  /* was 0604ECFC, "DEMOTTL.BIN" */
+    .4byte main_load_attract_half  /* was 0604ECFC, "DEMOTTL.BIN" */
 .L_pool_060293E0:
     .4byte DAT_0604ED08
 .L_COURSE_060293E4:
@@ -355,11 +355,11 @@ race_start:
 .L_pool_060293F0:
     .4byte DAT_0604ED14
 .L_pool_060293F4:
-    .4byte 0x060058B4
+    .4byte main_load_file
 .L_recording_start_060293F8:
     .4byte recording_start
 .L_pool_060293FC:
-    .4byte 0x06013AF4
+    .4byte main_tasks_init
 .L_IS_REPLAY_06029400:
     .4byte IS_REPLAY
 .L_replay_setup_06029404:
@@ -379,7 +379,7 @@ race_start:
 .L_ai_cars_setup_06029420:
     .4byte ai_cars_setup
 .L_pool_06029424:
-    .4byte 0x06013C78
+    .4byte main_tasks_run
 .L_cars_setup_06029428:
     .4byte cars_setup
 .L_first_car_tick_0602942C:
@@ -543,7 +543,7 @@ race_start:
 .L_pool_06029544:
     .4byte DAT_0604ECEA
 .L_pool_06029548:
-    .4byte 0x06013361
+    .4byte main_attract_number
 .L_IS_REPLAY_0602954C:
     .4byte IS_REPLAY
 .L_replay_camera_setup_06029550:
@@ -561,13 +561,13 @@ race_start:
 .L_START_PAUSES_06029568:
     .4byte START_PAUSES
 .L_pool_0602956C:
-    .4byte 0x0601336C
+    .4byte main_xband_on
 .L_set_color_offsets_06029570:
     .4byte set_color_offsets
 .L_screen_on_06029574:
     .4byte screen_on
 .L_pool_06029578:
-    .4byte 0x060078BC
+    .4byte main_run_sound_commands
 .L_play_song_other_way_0602957C:
     .4byte play_song_other_way
 .L_play_song_06029580:

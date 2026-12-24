@@ -60,9 +60,9 @@ pause_step:
 .L_pool_06029640:
     .4byte 0x06051610
 .L_pool_06029644:
-    .4byte 0x06006888
+    .4byte main_text_address
 .L_pool_06029648:
-    .4byte 0x06006E58
+    .4byte main_print_signed
 .L_PAUSED_BY_0602964C:
     .4byte PAUSED_BY
 .L_PAUSED_06029650:
@@ -292,15 +292,15 @@ pause_step:
     .2byte 0xFFFF
     .balign 4
 .L_pool_060297E4:
-    .4byte 0x06007BA0
+    .4byte main_pause_cd
 .L_pool_060297E8:
-    .4byte 0x0600795A
+    .4byte main_play_sound
 .L_pool_060297EC:
     .4byte 0x06051F41
 .L_RACE_PHASE_060297F0:
     .4byte RACE_PHASE
 .L_pool_060297F4:
-    .4byte 0x0601335F
+    .4byte main_race_was_left
 .L_RESTART_ASKED_060297F8:
     .4byte RESTART_ASKED
 .L_fade_in_060297FC:

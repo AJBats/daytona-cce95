@@ -189,7 +189,7 @@ load_player_car:
 .L_pool_06040388:
     .4byte DAT_0604EC4C
 .L_pool_0604038C:
-    .4byte 0x06008A5C
+    .4byte main_divide_long
 .L_divide_long_06040390:
     .4byte divide_long
 .L_pool_06040394:

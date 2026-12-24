@@ -74,11 +74,11 @@ controller_page:
 .L_DAT_06042562_06031B48:
     .4byte DAT_06042562
 .L_pool_06031B4C:
-    .4byte 0x060072C4
+    .4byte main_pads
 .L_DAT_060536AA_06031B50:
     .4byte DAT_060536AA
 .L_pool_06031B54:
-    .4byte 0x060131C4
+    .4byte main_pad_types
 .L_DAT_06042554_06031B58:
     .4byte DAT_06042554
 .L_06031B5C:
@@ -321,7 +321,7 @@ controller_page:
     .2byte 0x1000
     .balign 4
 .L_pool_06031D20:
-    .4byte 0x0600795A
+    .4byte main_play_sound
 .L_pad_layout_group_06031D24:
     .4byte pad_layout_group
 .L_06031D28:

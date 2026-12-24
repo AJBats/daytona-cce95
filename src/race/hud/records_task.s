@@ -76,7 +76,7 @@ records_task:
 .L_records_task_0603B9F8:
     .4byte records_task
 .L_pool_0603B9FC:
-    .4byte 0x06013B78
+    .4byte main_task_add
 .L_records_blink_task_0603BA00:
     .4byte records_blink_task
 .L_pool_0603BA04:
@@ -298,7 +298,7 @@ records_task:
 .L_divide_long_0603BB94:
     .4byte divide_long
 .L_pool_0603BB98:
-    .4byte 0x06008A5C
+    .4byte main_divide_long
 .L_pool_0603BB9C:
     .4byte 0x25E6A006
 .L_pool_0603BBA0:
@@ -310,9 +310,9 @@ records_task:
 .L_pool_0603BBAC:
     .4byte 0x25E6A034
 .L_pool_0603BBB0:
-    .4byte 0x06008BB8
+    .4byte main_modulo_unsigned
 .L_pool_0603BBB4:
-    .4byte 0x06008B10
+    .4byte main_divide_unsigned
 .L_pool_0603BBB8:
     .4byte 0x002E0434
 .L_pool_0603BBBC:
@@ -499,11 +499,11 @@ records_task:
 .L_pool_0603BD0C:
     .4byte 0x000927C0
 .L_pool_0603BD10:
-    .4byte 0x06008BB8
+    .4byte main_modulo_unsigned
 .L_pool_0603BD14:
     .4byte 0x0000EA60
 .L_pool_0603BD18:
-    .4byte 0x06008B10
+    .4byte main_divide_unsigned
 .L_pool_0603BD1C:
     .4byte 0x002E0434
 .L_pool_0603BD20:
@@ -849,6 +849,6 @@ records_task:
 .L_divide_long_0603BF94:
     .4byte divide_long
 .L_pool_0603BF98:
-    .4byte 0x06013BB4
+    .4byte main_task_remove
 .L_pool_0603BF9C:
     .4byte 0x25E6A100

@@ -203,7 +203,7 @@ link_error:
 .L_pool_0602DF38:
     .4byte 0x25E00000
 .L_pool_0602DF3C:
-    .4byte 0x06013370
+    .4byte main_link_error
 .L_pool_0602DF40:
     .4byte 0x002C9530
 .L_pool_0602DF44:
@@ -229,7 +229,7 @@ link_error:
 .L_start_fade_in_0602DF6C:
     .4byte start_fade_in
 .L_pool_0602DF70:
-    .4byte 0x060079E8
+    .4byte main_stop_sound
 .L_0602DF74:
     mov.l @r4, r1
     add #0x1, r1
@@ -323,22 +323,22 @@ link_error:
     .2byte 0xFFFF
     .balign 4
 .L_pool_0602E01C:
-    .4byte 0x060072C4
+    .4byte main_pads
 .L_start_fade_out_0602E020:
     .4byte start_fade_out
 .L_pool_0602E024:
     .4byte 0x002FC233
 .L_pool_0602E028:
-    .4byte 0x06007F80
+    .4byte main_xband_leave
 .L_pool_0602E02C:
-    .4byte 0x060079E8
+    .4byte main_stop_sound
 .L_link_close_0602E030:
     .4byte link_close
 .L_pool_0602E034:
-    .4byte 0x06013370
+    .4byte main_link_error
 .L_pool_0602E038:
-    .4byte 0x06009738
+    .4byte main_leave_game
 .L_menu_result_0602E03C:
     .4byte menu_result
 .L_pool_0602E040:
-    .4byte 0x06005876
+    .4byte main_clear_vblank_routines

@@ -106,9 +106,9 @@ choose_car:
     .2byte 0xFFFF
     .balign 4
 .L_pool_0602EDB8:
-    .4byte 0x060072C4
+    .4byte main_pads
 .L_pool_0602EDBC:
-    .4byte 0x060072D0
+    .4byte main_pad_2
 .L_DAT_0604189C_0602EDC0:
     .4byte DAT_0604189C
 .L_secret_cars_open_0602EDC4:
@@ -116,7 +116,7 @@ choose_car:
 .L_menu_ticks_0602EDC8:
     .4byte menu_ticks
 .L_pool_0602EDCC:
-    .4byte 0x0600584C
+    .4byte main_remove_vblank_routine
 .L_pool_0602EDD0:
     .4byte 0x002FC230
 .L_car_step_0602EDD4:
@@ -235,11 +235,11 @@ car_list_1p_up:
     .byte 0x10, 0x00, 0xFF, 0xFF
     .balign 4
 .L_pool_0602EE98:
-    .4byte 0x06008A5C
+    .4byte main_divide_long
 .L_draw_countdown_0602EE9C:
     .4byte draw_countdown
 .L_pool_0602EEA0:
-    .4byte 0x0600795A
+    .4byte main_play_sound
 .L_pool_0602EEA4:
     .4byte 0x002FD728
 .L_draw_mirror_mark_0602EEA8:
@@ -394,7 +394,7 @@ car_list_1p_not_up:
 .L_draw_car_cursor_0602EFB0:
     .4byte draw_car_cursor
 .L_pool_0602EFB4:
-    .4byte 0x060072C4
+    .4byte main_pads
 .L_DAT_06041898_0602EFB8:
     .4byte DAT_06041898
 .L_DAT_0604189C_0602EFBC:
@@ -402,7 +402,7 @@ car_list_1p_not_up:
 .L_car_1_colours_0602EFC0:
     .4byte car_1_colours
 .L_pool_0602EFC4:
-    .4byte 0x0600581A
+    .4byte main_add_vblank_routine
 .L_DAT_06053684_0602EFC8:
     .4byte DAT_06053684
 .L_DAT_0605367C_0602EFCC:
@@ -534,7 +534,7 @@ car_list_1p_not_up:
 .L_pool_0602F0A8:
     .4byte 0x002FC3A7
 .L_pool_0602F0AC:
-    .4byte 0x060072C4
+    .4byte main_pads
 .L_DAT_06041898_0602F0B0:
     .4byte DAT_06041898
 .L_DAT_0604189C_0602F0B4:
@@ -627,7 +627,7 @@ car_list_1p_not_up:
     .2byte 0xFFFF
     .balign 4
 .L_pool_0602F158:
-    .4byte 0x060072C4
+    .4byte main_pads
 .L_DAT_06053984_0602F15C:
     .4byte DAT_06053984
 .L_car_1_colours_0602F160:
@@ -791,7 +791,7 @@ car_list_2p_not_up:
 .L_DAT_06053688_0602F270:
     .4byte DAT_06053688
 .L_pool_0602F274:
-    .4byte 0x060072D0
+    .4byte main_pad_2
 .L_draw_car_details_0602F278:
     .4byte draw_car_details
 .L_0602F27C:
@@ -904,7 +904,7 @@ car_list_2p_not_up:
 .L_car_2_colours_0602F338:
     .4byte car_2_colours
 .L_pool_0602F33C:
-    .4byte 0x0600581A
+    .4byte main_add_vblank_routine
 .L_DAT_06053680_0602F340:
     .4byte DAT_06053680
 .L_DAT_06053690_0602F344:
@@ -1064,7 +1064,7 @@ car_list_2p_not_up:
 .L_write_course_picture_fade_0602F458:
     .4byte write_course_picture_fade
 .L_pool_0602F45C:
-    .4byte 0x0600581A
+    .4byte main_add_vblank_routine
 .L_select_state_0602F460:
     .4byte select_state
 .L_0602F464:

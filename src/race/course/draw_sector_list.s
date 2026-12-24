@@ -121,7 +121,7 @@ draw_sector_list:
 .L_SECTOR_MAP_0602A1E8:
     .4byte SECTOR_MAP
 .L_pool_0602A1EC:
-    .4byte 0x0600751C
+    .4byte main_wait_slave
 .L_pool_0602A1F0:
     .4byte 0x06005100
 .L_pool_0602A1F4:
@@ -129,7 +129,7 @@ draw_sector_list:
 .L_draw_sector_list_slave_0602A1F8:
     .4byte draw_sector_list_slave
 .L_pool_0602A1FC:
-    .4byte 0x06007500
+    .4byte main_run_on_slave
 .L_pool_0602A200:
     .4byte 0x0605173C
 .L_pool_0602A204:

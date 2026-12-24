@@ -40,7 +40,9 @@ wait_vblank_in:
     .4byte pads_off
 .L_ticks_per_frame_06005738:
     .4byte ticks_per_frame
-.L_read_pads_0600573C:
+    /* vblank_out's address of read_pads. The self-playing test and the bot put theirs here. */
+    .global vblank_read_pads
+vblank_read_pads:
     .4byte read_pads
 .L_check_soft_reset_06005740:
     .4byte check_soft_reset

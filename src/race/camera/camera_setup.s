@@ -175,7 +175,7 @@ camera_setup:
 .L_pool_0602FCC4:
     .4byte DAT_0604F028
 .L_pool_0602FCC8:
-    .4byte 0x060131C4
+    .4byte main_pad_types
 .L_pool_0602FCCC:
     .4byte DAT_0604F050
 .L_pool_0602FCD0:

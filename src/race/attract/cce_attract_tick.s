@@ -169,9 +169,9 @@ cce_attract_tick:
 .L_pool_06031EDC:
     .4byte 0x06052940
 .L_pool_06031EE0:
-    .4byte 0x06013BB4
+    .4byte main_task_remove
 .L_pool_06031EE4:
-    .4byte 0x06013AF4
+    .4byte main_tasks_init
 .L_PADS_06031EE8:
     .4byte PADS
 .L_TITLE_FADE_06031EEC:
@@ -185,7 +185,7 @@ cce_attract_tick:
 .L_RACE_DRAW_OFF_06031EFC:
     .4byte RACE_DRAW_OFF
 .L_pool_06031F00:
-    .4byte 0x06007CCC
+    .4byte main_fade_cd_out
 .L_unused_cce_title_blink_06031F04:
     .4byte title_title_tick
 .L_06031F08:

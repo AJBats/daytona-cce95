@@ -20,6 +20,6 @@ render_start_each:
 .L_render_start_slave_06045644:
     .4byte render_start_slave
 .L_pool_06045648:
-    .4byte 0x06007500
+    .4byte main_run_on_slave
 .L_render_start_master_0604564C:
     .4byte render_start_master

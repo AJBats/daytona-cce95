@@ -19,6 +19,7 @@ import subprocess
 import sys
 
 sys.path.insert(0, os.path.dirname(__file__))
+import main_syms  # noqa: E402
 import menu_syms  # noqa: E402
 import title_convert as tc  # noqa: E402
 from dusa_lzss import decompress  # noqa: E402
@@ -57,7 +58,7 @@ def header(chars, bg, logo, pals):
 
 def build(dusa, work):
     os.makedirs(work, exist_ok=True)
-    open(os.path.join(work, 'menu_title_data.h'), 'w').write(header(*dusa_title(dusa)) + menu_syms.defines())
+    open(os.path.join(work, 'menu_title_data.h'), 'w').write(header(*dusa_title(dusa)) + menu_syms.defines() + main_syms.defines())
     env = dict(os.environ, PATH=GCC + os.pathsep + os.environ['PATH'])
     src = os.path.join(os.path.dirname(__file__), '..', 'src', 'menu_title.c')
     elf = os.path.join(work, 'menu_title.elf')

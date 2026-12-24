@@ -5,10 +5,10 @@ usage: crash.py <out dir>
   where its parts landed.
 
 The blob runs at CRASH_AT, in the zeros CCE's main program carries before
-its code at 060191A8: tools/race_block.py's block ends below CRASH_AT, and
+its code at init_files: tools/race_block.py's block ends below CRASH_AT, and
 nothing else in any mode touches the stretch (docs/crash_screen.md). It
 can't come with the main program: CCE clears that stretch at boot. So
-patches/crash.s loads the file at boot, after CCE's init, and copies it in.
+src/main/load/load_crash_screen.s loads the file at boot, after CCE's init, and copies it in.
 
 The screen names the build: the release's version (patcher/src-tauri/
 Cargo.toml) and the commit, with + when the tree had changes.
@@ -24,13 +24,14 @@ import struct
 import subprocess
 import sys
 
+import main_syms
 import menu_syms
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 GCC = os.path.join(ROOT, 'tools', 'sh-gcc', 'bin')
-CRASH_AT = 0x06018A00
-CRASH_END = 0x060191A8                  # the main program's code from here on
-MAGIC = 0x43525348                      # 'CRSH', patches/crash.s checks it
+CRASH_AT = main_syms.at('crash_screen')
+CRASH_END = main_syms.at('init_files')  # the main program's code from here on
+MAGIC = 0x43525348                      # 'CRSH', load_crash_screen checks it
 TESTS = {'illegal': 0xFFFF, 'freeze': 0xAFFE}
 
 
@@ -48,6 +49,9 @@ def build(work):
     v = version()
     assert re.fullmatch(r'[0-9A-Z .:/+-]+', v), v       # what the screen's font draws
     open(os.path.join(work, 'crash_version.h'), 'w').write(f'#define CRASH_VERSION "{v}"\n')
+    open(os.path.join(work, 'main_places.h'), 'w').write(main_syms.defines())
+    entry_s = os.path.join(work, 'crash_entry.s')
+    open(entry_s, 'w').write(main_syms.named(open(os.path.join(ROOT, 'src', 'crash_entry.s')).read()))
     env = dict(os.environ, PATH=GCC + os.pathsep + os.environ['PATH'])
     src = os.path.join(ROOT, 'src')
     elf, binf = os.path.join(work, 'crash.elf'), os.path.join(work, 'crash.bin')
@@ -60,7 +64,7 @@ def build(work):
         entry, sources = '_autotest_init', [os.path.join(src, 'autotest.c')]
         open(os.path.join(work, 'menu_places.h'), 'w').write(menu_syms.defines())
     else:
-        entry, sources = '_crash_init', [os.path.join(src, 'crash.c'), os.path.join(src, 'crash_entry.s')]
+        entry, sources = '_crash_init', [os.path.join(src, 'crash.c'), entry_s]
     run(os.path.join(GCC, 'sh2eb-elf-gcc'), *tests, '-m2', '-mb', '-Os', '-fomit-frame-pointer', '-ffreestanding',
         '-nostdlib', '-I', work, '-T', os.path.join(src, 'crash.ld'), f'-Wl,--defsym,crash_at={CRASH_AT:#x}',
         f'-Wl,-e,{entry}', '-Wl,--no-warn-rwx-segments', '-Wl,-Map,' + os.path.join(work, 'crash.map'),

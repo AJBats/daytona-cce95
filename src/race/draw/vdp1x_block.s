@@ -36,7 +36,7 @@ vdp1x_plain:
     nop
     .balign 4
 .L_pool_vdp1x_block_at:
-    .4byte 0x06015140
+    .4byte main_vdp1x_block
 .L_pool_vdp1x_fade_at:
     .4byte attract_attract_fade  /* attract's attract_fade */
 .L_wpool_vdp1x_magic:

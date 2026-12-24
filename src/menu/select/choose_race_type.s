@@ -81,7 +81,7 @@ choose_race_type:
 .L_link_error_0602C040:
     .4byte link_error
 .L_pool_0602C044:
-    .4byte 0x060072C4
+    .4byte main_pads
 .L_menu_state_0602C048:
     .4byte menu_state
 .L_select_substep_0602C04C:
@@ -177,7 +177,7 @@ choose_race_type:
 .L_pool_0602C0EC:
     .4byte 0x002FC21F
 .L_pool_0602C0F0:
-    .4byte 0x0600795A
+    .4byte main_play_sound
 .L_0602C0F4:
     mov.w @(2, r10), r0
     extu.w r0, r4
@@ -284,7 +284,7 @@ choose_race_type:
 .L_pool_0602C1B0:
     .4byte 0x0020DF00
 .L_pool_0602C1B4:
-    .4byte 0x060058B4
+    .4byte main_load_file
 .L_pool_0602C1B8:
     .4byte 0x002FC22F
 .L_DAT_06041178_0602C1BC:
@@ -415,7 +415,7 @@ choose_race_type:
 .L_DAT_060411A8_0602C2A0:
     .4byte DAT_060411A8
 .L_pool_0602C2A4:
-    .4byte 0x0600795A
+    .4byte main_play_sound
 .L_DAT_0604236E_0602C2A8:
     .4byte DAT_0604236E
 .L_DAT_06042370_0602C2AC:

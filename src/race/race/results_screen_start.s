@@ -145,13 +145,13 @@ results_screen_start:
 .L_hud_off_06032F4C:
     .4byte hud_off
 .L_pool_06032F50:
-    .4byte 0x06013AF4
+    .4byte main_tasks_init
 .L_pool_06032F54:
     .4byte 0x002B0000
 .L_pool_06032F58:
     .4byte DAT_0604F50C
 .L_pool_06032F5C:
-    .4byte 0x06007D94
+    .4byte main_load_blocks
 .L_SCENE_TICKS_06032F60:
     .4byte SCENE_TICKS
 .L_put_tiles_06032F64:
@@ -183,7 +183,7 @@ results_screen_start:
 .L_RACE_PLACE_06032F98:
     .4byte RACE_PLACE
 .L_pool_06032F9C:
-    .4byte 0x06008A5C
+    .4byte main_divide_long
 .L_pool_06032FA0:
     .4byte 0x002E3E2C
 .L_pool_06032FA4:
@@ -327,6 +327,6 @@ results_screen_start:
 .L_pool_060330A4:
     .4byte 0x002FC089
 .L_pool_060330A8:
-    .4byte 0x0600765C
+    .4byte main_load_sounds
 .L_pool_060330AC:
-    .4byte 0x06007900
+    .4byte main_start_song

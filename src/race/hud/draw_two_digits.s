@@ -72,13 +72,13 @@ draw_two_digits:
 .L_pool_0602E018:
     .4byte 0x002E124E
 .L_pool_0602E01C:
-    .4byte 0x06008B10
+    .4byte main_divide_unsigned
 .L_pool_0602E020:
     .4byte 0x25E6A004
 .L_pool_0602E024:
-    .4byte 0x06008BB8
+    .4byte main_modulo_unsigned
 .L_pool_0602E028:
-    .4byte 0x06008A5C
+    .4byte main_divide_long
 .L_pool_0602E02C:
     .2byte 0x25E6
 .L_0602E02E:

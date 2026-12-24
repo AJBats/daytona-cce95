@@ -582,7 +582,7 @@ CIRCUIT EDITION title crossfading in over the demo, is no longer used.
 Until then CCE's half was CCE's original file with CCE's three title
 routines carried to work RAM at 0x2DB000.
 patches/attract_choice.s sends the race start's load (06029272) to
-patches/attract_load.s, in the kernel's unused GFS_Load (0600A8B2), which
+src/main/load/load_attract_half.s, in the kernel's unused GFS_Load (0600A8B2), which
 reads only the chosen half (GFS_Seek to sector 56 for ours) and copies its
 blocks out as 06007D94 does. The fade-in hold (patches/attract.s) only acts
 on DUSA's song, so CCE's fade comes back by itself.

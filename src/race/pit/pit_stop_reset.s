@@ -117,4 +117,4 @@ pit_stop_reset:
 .L_pit_camera_task_0603A60C:
     .4byte pit_camera_task
 .L_pool_0603A610:
-    .4byte 0x06013B78
+    .4byte main_task_add

@@ -134,9 +134,9 @@ show_course_picture:
 .L_DAT_06054996_06036BE0:
     .4byte DAT_06054996
 .L_pool_06036BE4:
-    .4byte 0x0600795A
+    .4byte main_play_sound
 .L_pool_06036BE8:
-    .4byte 0x060058B4
+    .4byte main_load_file
 .L_pool_06036BEC:
     .4byte 0x00220000
 .L_pool_06036BF0:
@@ -282,4 +282,4 @@ show_course_picture:
 .L_start_fade_in_06036CF8:
     .4byte start_fade_in
 .L_pool_06036CFC:
-    .4byte 0x06005876
+    .4byte main_clear_vblank_routines

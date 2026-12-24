@@ -57,7 +57,7 @@ vblank_out:
     mov.w @r3, r0
     cmp/hs r0, r2
     bf .L_060056C6
-    mov.l .L_read_pads_0600573C, r3
+    mov.l vblank_read_pads, r3
     jsr @r3
     nop
     mov.l .L_check_soft_reset_06005740, r2

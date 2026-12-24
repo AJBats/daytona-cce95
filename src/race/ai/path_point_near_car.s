@@ -121,9 +121,9 @@ path_point_near_car:
 .L_transform_point_at_call_0603DC7C:
     .4byte transform_point_at_call
 .L_pool_0603DC80:
-    .4byte 0x06006888
+    .4byte main_text_address
 .L_pool_0603DC84:
-    .4byte 0x060068B8
+    .4byte main_print_hex
 .L_pool_0603DC88:
     .4byte 0x060529E0
 .L_CARS_0603DC8C:

@@ -22,19 +22,19 @@ link_pads:
 .L_pool_06037610:
     .4byte 0x0000F000
 .L_pool_06037614:
-    .4byte 0x060133DC
+    .4byte main_xband_repeat_counters
 .L_pool_06037618:
-    .4byte 0x060133B4
+    .4byte main_xband_records
 .L_pool_0603761C:
-    .4byte 0x0601336C
+    .4byte main_xband_on
 .L_pool_06037620:
     .4byte 0x06002FB8
 .L_pool_06037624:
-    .4byte 0x260133FC
+    .4byte main_link_state + 0x20000000
 .L_pool_06037628:
     .4byte 0x002FC21C
 .L_pool_0603762C:
-    .4byte 0x0601336E
+    .4byte main_link_send_value
 .L_06037630:
     mov.l .L_pool_06037664, r4
 .L_06037632:
@@ -66,6 +66,6 @@ link_pads:
     nop
     .balign 4
 .L_pool_06037664:
-    .4byte 0x0601348C
+    .4byte main_link_records
 .L_pool_06037668:
-    .4byte 0x060072C4
+    .4byte main_pads

@@ -27,7 +27,7 @@ render_start_both:
 .L_render_setup_two_player_slave_06045604:
     .4byte render_setup_two_player_slave
 .L_pool_06045608:
-    .4byte 0x06007500
+    .4byte main_run_on_slave
 .L_pool_0604560C:
     .4byte 0x06057800
 .L_pool_06045610:

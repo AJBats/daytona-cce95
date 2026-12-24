@@ -18,7 +18,7 @@ draw_best_lap:
     mov.l @r15+, r14
     .balign 4
 .L_pool_0602E5F0:
-    .4byte 0x06008A5C
+    .4byte main_divide_long
 .L_pool_0602E5F4:
     .4byte 0x002E1484
 .L_put_tiles_0602E5F8:

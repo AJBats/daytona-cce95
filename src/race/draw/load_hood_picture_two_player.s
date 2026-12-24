@@ -39,7 +39,7 @@ hoods_hood_none:
 .L_pool_hoods_buffer_at:
     .4byte 0x00220000  /* where both loads read the file */
 .L_pool_hoods_loads:
-    .4byte 0x06007D94  /* one player's */
+    .4byte main_load_blocks  /* one player's */
     .4byte unpack_hood_picture  /* two players' */
 .L_wpool_hoods_ours:  /* a byte a car from 0: the digit of our hood, or none */
     .2byte 0x3932  /* Hornet (DUSA's car, 9), Gallop */
@@ -59,7 +59,7 @@ hoods_hood_none:
 .L_pool_06033C34:
     .4byte 0x002F4000
 .L_pool_06033C38:
-    .4byte 0x060058B4
+    .4byte main_load_file
 .L_pool_06033C3C:
     .4byte DAT_0604F55A
 .L_TWO_PLAYER_06033C40:
@@ -71,7 +71,7 @@ hoods_hood_none:
 .L_pool_06033C4C:
     .4byte DAT_0604F575
 .L_pool_06033C50:
-    .4byte 0x06007D94
+    .4byte main_load_blocks
 .L_pool_06033C54:
     .4byte DAT_0604F57C
 .L_pool_06033C58:

@@ -37,7 +37,7 @@ lap_character_index:
     .2byte 0x00D0
     .balign 4
 .L_pool_06029B84:
-    .4byte 0x06008B10
+    .4byte main_divide_unsigned
 .L_pool_06029B88:
     .4byte 0x25F00000
 .L_pool_06029B8C:
@@ -45,4 +45,4 @@ lap_character_index:
 .L_pool_06029B90:
     .4byte 0x002707A4
 .L_pool_06029B94:
-    .4byte 0x06008BB8
+    .4byte main_modulo_unsigned

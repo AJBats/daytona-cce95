@@ -79,7 +79,7 @@ fade_out_hud_off_step:
 .L_GOAL_STEP_06031C6C:
     .4byte GOAL_STEP
 .L_pool_06031C70:
-    .4byte 0x06013AF4
+    .4byte main_tasks_init
 .L_CURRENT_PLAYER_06031C74:
     .4byte CURRENT_PLAYER
 .L_SCENE_TICKS_06031C78:

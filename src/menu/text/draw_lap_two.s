@@ -40,4 +40,4 @@ draw_lap_two:
 .L_divide_long_06029A78:
     .4byte divide_long
 .L_pool_06029A7C:
-    .4byte 0x06008A5C
+    .4byte main_divide_long

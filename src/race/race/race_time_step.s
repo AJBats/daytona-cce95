@@ -410,7 +410,7 @@ race_time_step:
 .L_play_voice_0602B9B4:
     .4byte play_voice
 .L_pool_0602B9B8:
-    .4byte 0x0600795A
+    .4byte main_play_sound
 .L_pool_0602B9BC:
     .4byte 0x06051CC1
 .L_pool_0602B9C0:

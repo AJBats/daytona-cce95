@@ -62,7 +62,7 @@ recording_step:
     .2byte 0xFFFF
     .balign 4
 .L_pool_060443B0:
-    .4byte 0x06008E48
+    .4byte main_fill_bytes
 .L_pool_060443B4:
     .4byte 0x060540D0
 .L_pool_060443B8:
@@ -72,7 +72,7 @@ recording_step:
 .L_TWO_CARS_060443C0:
     .4byte TWO_CARS
 .L_pool_060443C4:
-    .4byte 0x060131C4
+    .4byte main_pad_types
 .L_pool_060443C8:
     .4byte 0x002FC3A7
 .L_pool_060443CC:
@@ -120,7 +120,7 @@ recording_step:
 .L_pool_06044420:
     .4byte 0xFF00FFFF
 .L_pool_06044424:
-    .4byte 0x0601348C
+    .4byte main_link_records
 .L_06044428:
     mov r1, r0
     cmp/eq #0x4, r0

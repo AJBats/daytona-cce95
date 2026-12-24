@@ -33,7 +33,7 @@ two_player_goal_step:
 .L_goal_camera_step_06031A38:
     .4byte goal_camera_step
 .L_pool_06031A3C:
-    .4byte 0x06013AF4
+    .4byte main_tasks_init
 .L_pool_06031A40:
     .4byte 0x0605161B
 .L_COURSE_OBJECTS_ON_06031A44:

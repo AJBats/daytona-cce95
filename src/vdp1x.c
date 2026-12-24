@@ -45,7 +45,7 @@
 #define VRAM16(a) (*(volatile unsigned short *)(0x25C00000 + (a)))
 #define VRAM32(a) (*(volatile unsigned int *)(0x25C00000 + (a)))
 #define COURSE (*(volatile unsigned char *)0x06054920)
-#define DEMO (*(volatile unsigned char *)0x0601335C)    /* the attract's demo, 0 in races */
+#define DEMO (*(volatile unsigned char *)MAIN_is_attract)    /* the attract's demo, 0 in races */
 #define MODE (*(volatile unsigned char *)0x002FC233)    /* 2 in two-player */
 #define REPLAY (*(volatile unsigned char *)0x06054923)  /* 1 in a replay (from 06013360 at the race start) */
 #define FRC_HI (*(volatile unsigned char *)0xFFFFFE12)  /* the free-running timer, phi/128: its high byte latches its low */

@@ -78,7 +78,7 @@ horse_step:
 .L_camera_near_xz_06040F08:
     .4byte camera_near_xz
 .L_pool_06040F0C:
-    .4byte 0x0600795A
+    .4byte main_play_sound
 .L_06040F10:
     not r12, r12
     mov.l @(48, gbr), r0

@@ -262,7 +262,7 @@ ai_cars_place:
 .L_pool_0603D2A4:
     .4byte 0x060529E4
 .L_pool_0603D2A8:
-    .4byte 0x06008A5C
+    .4byte main_divide_long
 .L_0603D2AC:
     mov.l @r15, r1
     add #0xA, r1

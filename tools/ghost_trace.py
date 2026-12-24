@@ -18,10 +18,11 @@ import numpy as np
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, 'tools'))
+import main_syms  # noqa: E402
 import menu_syms  # noqa: E402
 from bot_med import Mednafen  # noqa: E402
 
-PROGRAM, TITLE_STATE = 0x06019A21, menu_syms.at(0x060418A2)
+PROGRAM, TITLE_STATE = main_syms.at('program_number') + 1, menu_syms.at(0x060418A2)
 CAR, PLAYER_REC = 0x0605224C, 0x06051CB0
 
 
@@ -54,7 +55,7 @@ def main():
         m.hold('C', 6, 6)
         m.send('input_release START', 'input_release')
         m.frames(400)
-        assert m.read(0x06013362, 1)[0] == 2, 'the replay didn\'t start'
+        assert m.read(main_syms.at('replay_kind'), 1)[0] == 2, 'the replay didn\'t start'
         for t in range(ticks):
             blocks.append(np.frombuffer(m.read(CAR, 0x200), 'u1'))
             rec_at = struct.unpack('>I', m.read(PLAYER_REC, 4))[0]

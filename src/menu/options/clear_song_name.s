@@ -34,11 +34,11 @@ clear_song_name:
     .2byte 0x0800
     .balign 4
 .L_pool_06031E1C:
-    .4byte 0x0600795A
+    .4byte main_play_sound
 .L_pad_layout_group_06031E20:
     .4byte pad_layout_group
 .L_pool_06031E24:
-    .4byte 0x060072C4
+    .4byte main_pads
 .L_select_state_06031E28:
     .4byte select_state
 .L_pool_06031E2C:

@@ -27,7 +27,7 @@ ai_face_along:
     .2byte 0x0000
     .balign 4
 .L_pool_0603F71C:
-    .4byte 0x06007500
+    .4byte main_run_on_slave
 .L_pool_0603F720:
     .4byte 0x00000800
 .L_ai_place_in_lane_0603F724:

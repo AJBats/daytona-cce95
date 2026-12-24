@@ -98,11 +98,11 @@ car_job_cars_body:
     /* it). The slave now purges its cache before it draws, as its AI update does. */
     .4byte attract_slave_draw  /* the slave's draw job, was 0603E60C */
 .L_pool_0603E4F4:
-    .4byte 0x06007500
+    .4byte main_run_on_slave
 .L_draw_ai_cars_0603E4F8:
     .4byte draw_ai_cars
 .L_pool_0603E4FC:
-    .4byte 0x0600751C
+    .4byte main_wait_slave
 .L_pool_0603E500:
     .4byte 0xFFFFFFD0
 .L_pool_0603E504:

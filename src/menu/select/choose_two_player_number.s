@@ -82,7 +82,7 @@ choose_two_player_number:
 .L_DAT_06052CA9_0602C7E0:
     .4byte DAT_06052CA9
 .L_pool_0602C7E4:
-    .4byte 0x060072C4
+    .4byte main_pads
 .L_select_state_0602C7E8:
     .4byte select_state
 .L_pool_0602C7EC:
@@ -239,7 +239,7 @@ choose_two_player_number:
 .L_select_substep_0602C8FC:
     .4byte select_substep
 .L_pool_0602C900:
-    .4byte 0x0600795A
+    .4byte main_play_sound
 .L_0602C904:
     mov.l .L_pool_0602C9E0, r4
     mov.w @(2, r4), r0
@@ -367,11 +367,11 @@ choose_two_player_number:
     .2byte 0xFFFF
     .balign 4
 .L_pool_0602C9E0:
-    .4byte 0x060072C4
+    .4byte main_pads
 .L_DAT_06041898_0602C9E4:
     .4byte DAT_06041898
 .L_pool_0602C9E8:
-    .4byte 0x0600795A
+    .4byte main_play_sound
 .L_select_substep_0602C9EC:
     .4byte select_substep
 .L_DAT_06053970_0602C9F0:
@@ -381,7 +381,7 @@ choose_two_player_number:
 .L_DAT_06053974_0602C9F8:
     .4byte DAT_06053974
 .L_pool_0602C9FC:
-    .4byte 0x060067BC
+    .4byte main_set_pad_repeat
 .L_pool_0602CA00:
     .4byte 0x002FD5B8
 .L_pool_0602CA04:

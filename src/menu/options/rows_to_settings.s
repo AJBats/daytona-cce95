@@ -93,7 +93,7 @@ rows_to_settings:
 .L_DAT_060539A4_06035744:
     .4byte DAT_060539A4
 .L_pool_06035748:
-    .4byte 0x060131CC
+    .4byte main_console_sound_setting
 .L_pool_0603574C:
     .4byte 0x002FC398
 .L_pool_06035750:

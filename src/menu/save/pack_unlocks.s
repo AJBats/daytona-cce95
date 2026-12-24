@@ -2,7 +2,7 @@
  * Packs the bits of 002FC087 on; our settings go in here. */
 
 /* Ultimate, save_ext_slct:
- * The records file's extension (patches/save_ext.s): SLCT.BIN's helper for the three bytes of
+ * The records file's extension (src/main/load/ext_pack.s): SLCT.BIN's helper for the three bytes of
  * 002FC087-002FC08A, one each way, now hands its stream pointer to the main program's, which packs
  * them as CCE did and then the 64 bytes of our settings.
  */
@@ -18,7 +18,7 @@ pack_unlocks:
 .L_DAT_060539CC_06037A2C:
     .4byte DAT_060539CC
 .L_pool_06037A30:
-    .4byte 0x060059D4  /* ext_pack */
+    .4byte main_ext_pack  /* ext_pack */
     shll2 r5
     shll r5
     shlr2 r2

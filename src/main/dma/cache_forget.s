@@ -1,4 +1,4 @@
-/* cache_forget: CCE's 06010A80-06010AAF
+/* cache_forget: CCE's 06010A80-06010AB7
  * Lets the CPU's cache forget the r5 bytes at r4. */
     .global cache_forget
 cache_forget:
@@ -30,3 +30,7 @@ cache_forget:
     .4byte 0x1FFFFFFF
 .L_pool_06010AAC:
     .4byte 0x40000000
+    /* Where in the driver's memory set_sound_values writes its two groups. */
+    .global sound_value_groups
+sound_value_groups:
+    .byte 0x25, 0xA0, 0x6F, 0x00, 0x25, 0xA0, 0x6F, 0x20

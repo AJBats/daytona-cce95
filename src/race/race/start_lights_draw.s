@@ -113,7 +113,7 @@ start_lights_draw:
 .L_pool_060432B4:
     .4byte 0x06054044
 .L_pool_060432B8:
-    .4byte 0x06008E48
+    .4byte main_fill_bytes
 .L_start_signal_lights_start_060432BC:
     /* == Ultimate: start_signal == */
 .L_pool_start_signal_lights_go:
@@ -121,7 +121,7 @@ start_lights_draw:
 .L_multiply_fixed_060432C0:
     .4byte multiply_fixed
 .L_pool_060432C4:
-    .4byte 0x06008A5C
+    .4byte main_divide_long
 .L_pool_060432C8:
     .4byte DAT_06051600
 .L_060432CC:

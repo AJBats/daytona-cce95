@@ -250,7 +250,7 @@ race_frame_two_player:
 .L_player_car_tick_06033F84:
     .4byte player_car_tick
 .L_pool_06033F88:
-    .4byte 0x0600751C
+    .4byte main_wait_slave
 .L_cache_clear_06033F8C:
     .4byte cache_clear
 .L_COURSE_OBJECTS_ON_06033F90:
@@ -561,7 +561,7 @@ race_frame_two_player:
     mov.b r12, @r10
     .balign 4
 .L_pool_060341B8:
-    .4byte 0x0601336C
+    .4byte main_xband_on
 .L_start_step_060341BC:
     .4byte start_step
 .L_pool_060341C0:
@@ -579,7 +579,7 @@ race_frame_two_player:
 .L_pool_060341D8:
     .4byte 0x06051F44
 .L_pool_060341DC:
-    .4byte 0x06013BB4
+    .4byte main_task_remove
 .L_SOUND_ON_060341E0:
     .4byte SOUND_ON
 .L_START_PAUSES_060341E4:
@@ -597,7 +597,7 @@ race_frame_two_player:
 .L_COURSE_OBJECTS_ON_060341FC:
     .4byte COURSE_OBJECTS_ON
 .L_pool_06034200:
-    .4byte 0x06007FEE
+    .4byte main_xband_exit
 .L_goal_step_06034204:
     .4byte goal_step
 .L_pool_06034208:
@@ -626,7 +626,7 @@ race_frame_two_player:
 .L_COURSE_OBJECTS_ON_06034230:
     .4byte COURSE_OBJECTS_ON
 .L_pool_06034234:
-    .4byte 0x0601336C
+    .4byte main_xband_on
 .L_06034238:
     bsr link_wait_ready
     nop
@@ -745,19 +745,19 @@ race_frame_two_player:
     .2byte 0xFFFF
     .balign 4
 .L_pool_06034310:
-    .4byte 0x060072C6
+    .4byte main_pads_pressed
 .L_START_PAUSES_06034314:
     .4byte START_PAUSES
 .L_PAUSED_06034318:
     .4byte PAUSED
 .L_pool_0603431C:
-    .4byte 0x06007BA0
+    .4byte main_pause_cd
 .L_pool_06034320:
-    .4byte 0x060078BC
+    .4byte main_run_sound_commands
 .L_stop_sounds_06034324:
     .4byte stop_sounds
 .L_pool_06034328:
-    .4byte 0x0600795A
+    .4byte main_play_sound
 .L_pool_0603432C:
     .4byte 0x06051652
 .L_PAUSED_BY_06034330:

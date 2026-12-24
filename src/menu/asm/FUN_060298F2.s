@@ -16,12 +16,12 @@ FUN_060298F2:
     .2byte 0xFFFF
     .balign 4
 .L_pool_06029908:
-    .4byte 0x06008B10
+    .4byte main_divide_unsigned
 .L_pool_0602990C:
-    .4byte 0x06008BB8
+    .4byte main_modulo_unsigned
 .L_divide_long_06029910:
     .4byte divide_long
 .L_pool_06029914:
-    .4byte 0x06008A5C
+    .4byte main_divide_long
 .L_pool_06029918:
     .4byte 0x25E60000

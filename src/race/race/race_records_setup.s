@@ -122,7 +122,7 @@ race_records_setup:
 .L_pool_0602B2FC:
     .4byte 0x002FC234
 .L_pool_0602B300:
-    .4byte 0x06013362
+    .4byte main_replay_kind
 .L_RACE_CLOCK_0602B304:
     .4byte RACE_CLOCK
 .L_pool_0602B308:

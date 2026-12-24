@@ -13,11 +13,11 @@ read_pads:
     sts.l macl, @-r15
     mov.l .L_DAT_06013200_06006520, r5
     add #-0x28, r15
-    mov.l .L_DAT_060131D0_06006524, r4
-    mov.l .L_pad_port_get_06006528, r3
+    mov.l .L_pad_port_data_06006524, r4
+    mov.l read_pads_get, r3
     jsr @r3
     nop
-    mov.l .L_DAT_060072C4_0600652C, r10
+    mov.l .L_pads_0600652C, r10
     mov #0x0, r7
     mov.l .L_pad_types_06006530, r6
     mov #0x2, r9
@@ -80,7 +80,7 @@ read_pads:
     mov.b r14, @r5
 .L_0600648E:
     mov #0x18, r0
-    mov.l .L_DAT_060131D0_06006524, r3
+    mov.l .L_pad_port_data_06006524, r3
     mov.l @r3, r2
     mov.l r2, @(4, r15)
     mov.b r14, @(r0, r15)
@@ -162,12 +162,14 @@ read_pads:
     .balign 4
 .L_DAT_06013200_06006520:
     .4byte DAT_06013200
-.L_DAT_060131D0_06006524:
-    .4byte DAT_060131D0
-.L_pad_port_get_06006528:
+.L_pad_port_data_06006524:
+    .4byte pad_port_data
+    /* read_pads's address of pad_port_get. The bot puts its own here. */
+    .global read_pads_get
+read_pads_get:
     .4byte pad_port_get
-.L_DAT_060072C4_0600652C:
-    .4byte DAT_060072C4
+.L_pads_0600652C:
+    .4byte pads
 .L_pad_types_06006530:
     .4byte pad_types
 .L_DAT_06013328_06006534:

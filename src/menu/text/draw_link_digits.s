@@ -48,7 +48,7 @@ draw_link_digits:
 .L_pool_06029E40:
     .4byte 0x00285C80
 .L_pool_06029E44:
-    .4byte 0x06008A5C
+    .4byte main_divide_long
 .L_divide_long_06029E48:
     .4byte divide_long
 .L_pool_06029E4C:

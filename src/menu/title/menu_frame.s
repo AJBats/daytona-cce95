@@ -174,19 +174,19 @@ menu_frame:
 .L_title_state_060280F8:
     .4byte title_state
 .L_pool_060280FC:
-    .4byte 0x0601335E
+    .4byte main_menu_start_over
 .L_pool_06028100:
-    .4byte 0x0600617C
+    .4byte main_init_vdp2
 .L_pool_06028104:
-    .4byte 0x06005876
+    .4byte main_clear_vblank_routines
 .L_clear_variables_06028108:
     .4byte clear_variables
 .L_pool_0602810C:
-    .4byte 0x0601336C
+    .4byte main_xband_on
 .L_find_save_devices_06028110:
     .4byte find_save_devices
 .L_pool_06028114:
-    .4byte 0x06007274
+    .4byte main_clear_vdp1_screen
 .L_menu_result_06028118:
     .4byte menu_result
 .L_save_output_setting_0602811C:
@@ -226,7 +226,7 @@ menu_frame:
 .L_menu_state_06028160:
     .4byte menu_state
 .L_pool_06028164:
-    .4byte 0x06005530
+    .4byte main_set_frame_rate
 .L_pool_06028168:
     .4byte 0x002FC233
 .L_pool_0602816C:
@@ -244,7 +244,7 @@ menu_frame:
 .L_pool_06028184:
     .4byte 0x002FD731
 .L_pool_06028188:
-    .4byte 0x060058B4
+    .4byte main_load_file
 .L_0602818C:
     bf .L_0602819C
     mov.b @r8, r0
@@ -695,9 +695,9 @@ DAT_06028278:
     .2byte 0x1F00
     .balign 4
 .L_pool_060284B4:
-    .4byte 0x060072C4
+    .4byte main_pads
 .L_pool_060284B8:
-    .4byte 0x0600795A
+    .4byte main_play_sound
 .L_DAT_0605294C_060284BC:
     .4byte DAT_0605294C
 .L_mode_fade_speed_060284C0:
@@ -803,7 +803,7 @@ DAT_06028278:
 .L_pool_06028578:
     .4byte 0x00242310  /* title_leave, was 06005876 (state 8) */
 .L_pool_0602857C:
-    .4byte 0x06005FC8
+    .4byte main_close_queued_files
 .L_fade_step_06028580:
     .4byte fade_step
 .L_course_picture_fade_step_06028584:

@@ -10,10 +10,10 @@ reset_program_flags:
     mov #0x1, r3
     mov.l .L_reset_leaves_game_060193A8, r0
     mov.l .L_is_replay_060193A4, r1
-    mov.l .L_DAT_0601335E_060193AC, r2
+    mov.l .L_menu_start_over_060193AC, r2
     mov.b r4, @r1
     mov.b r3, @r0
     mov.b r4, @r2
-    mov.l .L_DAT_0601335F_060193B0, r3
+    mov.l .L_race_was_left_060193B0, r3
     rts
     mov.b r4, @r3

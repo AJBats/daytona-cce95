@@ -32,13 +32,13 @@ player_camera_step:
 .L_hud_off_060349F4:
     .4byte hud_off
 .L_pool_060349F8:
-    .4byte 0x06013AF4
+    .4byte main_tasks_init
 .L_pool_060349FC:
     .4byte 0x002B0000
 .L_pool_06034A00:
     .4byte DAT_0604F678
 .L_pool_06034A04:
-    .4byte 0x06007D94
+    .4byte main_load_blocks
 .L_game_over_letters_start_06034A08:
     .4byte game_over_letters_start
 .L_play_song_other_way_06034A0C:

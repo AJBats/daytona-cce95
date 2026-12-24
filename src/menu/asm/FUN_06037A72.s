@@ -12,7 +12,7 @@ FUN_06037A72:
 .L_DAT_060539D0_06037A7C:
     .4byte DAT_060539D0
 .L_pool_06037A80:
-    .4byte 0x06005A10  /* ext_unpack */
+    .4byte main_ext_unpack  /* ext_unpack */
     mov r5, r3
     shar r3
     shar r3

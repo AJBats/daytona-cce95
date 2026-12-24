@@ -1,4 +1,4 @@
-/* clear_vdp1_screen: CCE's 06007274-060072C3
+/* clear_vdp1_screen: CCE's 06007274-060072DB
  * Writes a VDP1 list of one command: a polygon of colour 0, 160h x E0h. */
     .global clear_vdp1_screen
 clear_vdp1_screen:
@@ -45,3 +45,15 @@ clear_vdp1_screen:
     .4byte 0x25C00000
 .L_pool_060072C0:
     .4byte 0x00008000
+    /* Two records of 12 bytes, a pad each: held, pressed, repeating, the last held. */
+    .global pads
+pads:
+    .2byte 0x0000
+    /* The first pad's buttons pressed this frame. */
+    .global pads_pressed
+pads_pressed:
+    .byte 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+    /* The second pad's record. */
+    .global pad_2
+pad_2:
+    .byte 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00

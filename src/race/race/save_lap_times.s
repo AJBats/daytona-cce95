@@ -47,7 +47,7 @@ save_lap_times:
 .L_RACE_PLACE_0603358C:
     .4byte RACE_PLACE
 .L_pool_06033590:
-    .4byte 0x06007900
+    .4byte main_start_song
 .L_COURSE_OBJECTS_ON_06033594:
     .4byte COURSE_OBJECTS_ON
 .L_pool_06033598:

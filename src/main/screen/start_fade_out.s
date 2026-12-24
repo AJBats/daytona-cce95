@@ -13,8 +13,8 @@ start_fade_out:
     .balign 4
 .L_pool_0600627C:
     .4byte 0x25E00000
-.L_DAT_06010B40_06006280:
-    .4byte DAT_06010B40
+.L_vdp2_registers_06006280:
+    .4byte vdp2_registers
 .L_pool_06006284:
     .4byte 0x0000FFFF
 .L_pool_06006288:

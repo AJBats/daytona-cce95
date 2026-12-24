@@ -40,6 +40,6 @@ draw_link_number:
     mov.l @r15+, r14
     .balign 4
 .L_pool_06029EAC:
-    .4byte 0x06008A5C
+    .4byte main_divide_long
 .L_divide_long_06029EB0:
     .4byte divide_long

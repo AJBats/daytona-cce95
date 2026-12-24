@@ -93,7 +93,7 @@ time_lead_task:
 .L_time_lead_task_0602C9D4:
     .4byte time_lead_task
 .L_pool_0602C9D8:
-    .4byte 0x06013B78
+    .4byte main_task_add
 .L_pool_0602C9DC:
     .4byte 0x002FD5B8
 .L_CURRENT_PLAYER_0602C9E0:
@@ -103,7 +103,7 @@ time_lead_task:
 .L_pool_0602C9E8:
     .4byte DAT_0604EFB2
 .L_pool_0602C9EC:
-    .4byte 0x0600795A
+    .4byte main_play_sound
 .L_medium_digits_0602C9F0:
     .4byte medium_digits
 .L_pool_0602C9F4:
@@ -115,7 +115,7 @@ time_lead_task:
 .L_PAUSED_0602CA00:
     .4byte PAUSED
 .L_pool_0602CA04:
-    .4byte 0x06013BB4
+    .4byte main_task_remove
 .L_0602CA08:
     add #4, r15
     lds.l @r15+, macl

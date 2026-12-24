@@ -2,9 +2,9 @@
  * code does with it but isn't proven; what has no name here is still a number in the code. */
 
 /* Variables in Work RAM */
-    .set PADS, 0x060072C4  /* 12 bytes a pad: held, pressed */
-    .set IS_ATTRACT, 0x0601335C
-    .set SOUND_ON, 0x06013366  /* 0: engine_sound_step does nothing; so in the attract, in a replay and after the goal */
+    .set PADS, main_pads  /* 12 bytes a pad: held, pressed */
+    .set IS_ATTRACT, main_is_attract
+    .set SOUND_ON, main_sound_on  /* 0: engine_sound_step does nothing; so in the attract, in a replay and after the goal */
     .set PAUSED, 0x06051608  /* not 0 while the race is paused: the pause menu's step, 1 to 6 */
     .set RESTART_ASKED, 0x06051609  /* 1: race_frame restarts the race */
     .set PAUSED_BY, 0x06051613  /* the player who paused */

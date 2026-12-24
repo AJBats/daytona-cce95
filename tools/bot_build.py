@@ -16,6 +16,8 @@ import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, 'tools'))
+import main_syms  # noqa: E402
+
 GCC = os.path.join(ROOT, 'tools', 'sh-gcc', 'bin')
 SRC = os.path.join(ROOT, 'src', 'bot')
 WORK = os.path.join(ROOT, 'build', 'bot', 'obj')
@@ -54,11 +56,12 @@ def build():
     os.makedirs(WORK, exist_ok=True)
     gen = os.path.join(WORK, 'lines.c')
     open(gen, 'w').write(lines_c())
+    open(os.path.join(WORK, 'main_places.h'), 'w').write(main_syms.defines())
     env = dict(os.environ, PATH=GCC + os.pathsep + os.environ['PATH'])
     elf, binf = os.path.join(WORK, 'bot.elf'), os.path.join(WORK, 'bot.bin')
     run = lambda *cmd: subprocess.run(cmd, env=env, check=True)
     run(os.path.join(GCC, 'sh2eb-elf-gcc'), '-m2', '-mb', '-Os', '-fomit-frame-pointer', '-ffreestanding', '-nostdlib',
-        '-Wall', '-I', SRC, '-T', os.path.join(SRC, 'bot.ld'), '-Wl,-e,_bot_init', '-Wl,--no-warn-rwx-segments',
+        '-Wall', '-I', SRC, '-I', WORK, '-T', os.path.join(SRC, 'bot.ld'), '-Wl,-e,_bot_init', '-Wl,--no-warn-rwx-segments',
         '-Wl,-Map,' + os.path.join(WORK, 'bot.map'), '-o', elf,
         os.path.join(SRC, 'bot.c'), os.path.join(SRC, 'drive.c'), gen, '-lgcc')
     run(os.path.join(GCC, 'sh2eb-elf-objcopy'), '-O', 'binary', '-j', '.blob', elf, binf)

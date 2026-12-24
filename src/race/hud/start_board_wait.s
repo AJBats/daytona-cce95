@@ -80,7 +80,7 @@ start_board_wait:
 .L_pool_0602F0FC:
     .4byte 0x002E18A2
 .L_pool_0602F100:
-    .4byte 0x06013BB4
+    .4byte main_task_remove
 .L_pool_0602F104:
     .4byte DAT_0604D180
 .L_pool_0602F108:

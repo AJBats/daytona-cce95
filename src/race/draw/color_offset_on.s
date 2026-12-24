@@ -22,13 +22,13 @@ color_offset_on:
     .2byte 0xFFFF
     .balign 4
 .L_pool_0602E754:
-    .4byte 0x06008B10
+    .4byte main_divide_unsigned
 .L_pool_0602E758:
-    .4byte 0x06008A5C
+    .4byte main_divide_long
 .L_put_tiles_0602E75C:
     .4byte put_tiles
 .L_pool_0602E760:
-    .4byte 0x06008BB8
+    .4byte main_modulo_unsigned
 .L_clear_screens_0602E764:
     .4byte clear_screens
 .L_pool_0602E768:

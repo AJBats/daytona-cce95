@@ -43,7 +43,7 @@ init_vdp2:
     cmp/ge r7, r3
     bf/s .L_06006184
     add #0x4, r5
-    mov.l .L_DAT_06010B40_06006280, r5
+    mov.l .L_vdp2_registers_06006280, r5
     mov.l .L_pool_06006284, r7
     mov.l .L_pool_06006288, r6
     bra .L_060061E2

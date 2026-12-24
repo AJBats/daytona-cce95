@@ -86,7 +86,7 @@ unused_link_buckets_slave:
 .L_DAT_06057938_0603A628:
     .4byte DAT_06057938
 .L_pool_0603A62C:
-    .4byte 0x0600751C
+    .4byte main_wait_slave
 .L_pool_0603A630:
     .4byte 0xFFFFFE92
 .L_DAT_06057940_0603A634:
@@ -96,7 +96,7 @@ unused_link_buckets_slave:
 .L_unused_link_buckets_slave_0603A63C:
     .4byte unused_link_buckets_slave
 .L_pool_0603A640:
-    .4byte 0x06007500
+    .4byte main_run_on_slave
 .L_pool_0603A644:
     .4byte 0x260627FC
 .L_pool_0603A648:

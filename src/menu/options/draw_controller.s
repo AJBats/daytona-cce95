@@ -40,7 +40,7 @@ draw_controller:
 .L_DAT_0603F950_0603221C:
     .4byte DAT_0603F950
 .L_pool_06032220:
-    .4byte 0x06008A5C
+    .4byte main_divide_long
 .L_DAT_060536A9_06032224:
     .4byte DAT_060536A9
 .L_06032228:

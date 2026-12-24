@@ -73,7 +73,7 @@ ai_car_detail_for:
 .L_ai_cars_slave_0603E138:
     .4byte ai_cars_slave
 .L_pool_0603E13C:
-    .4byte 0x06007500
+    .4byte main_run_on_slave
 .L_sectors_between_0603E140:
     .4byte sectors_between
 .L_quick_distance_0603E144:

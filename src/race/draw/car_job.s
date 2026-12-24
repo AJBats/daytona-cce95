@@ -47,7 +47,7 @@ car_job_share_wait:
 .L_pool_0603E65C:
     /* == Ultimate: car_job == */
 .L_pool_car_job_job_start_at:
-    .4byte 0x06007500
+    .4byte main_run_on_slave
 .L_pool_car_job_slave_wait_at:
-    .4byte 0x0600751C
+    .4byte main_wait_slave
     .balign 4

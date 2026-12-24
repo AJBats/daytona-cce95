@@ -152,7 +152,7 @@ reflection_out:
 .L_pool_reflection_vram:
     .4byte 0x25C00000  /* VDP1 VRAM */
 .L_pool_reflection_block_at:
-    .4byte 0x06018700  /* src/race_block.s */
+    .4byte main_race_block  /* src/race_block.s */
 .L_pool_reflection_win_copy_at:
     .4byte reflection_win_copy
     /* == Ultimate: reflection == */
@@ -176,7 +176,7 @@ reflection_no_block_2p:
     .2byte 0x5232
     .balign 4
 .L_pool_reflection_block_2p_at:
-    .4byte 0x06018700
+    .4byte main_race_block
     /* == Ultimate: reflection == */
     /* The window copied by the slave (the attract before the first race): the */
     /* master leaves the source, the window and the count in the job's words */
@@ -215,7 +215,7 @@ reflection_slave_copy_byte:
 .L_pool_reflection_slave_copy_at:
     .4byte reflection_slave_copy
 .L_pool_reflection_job_start2_at:
-    .4byte 0x06007500
+    .4byte main_run_on_slave
 .L_pool_reflection_ccr_at2:
     .4byte 0xFFFFFE92
     .balign 4

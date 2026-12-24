@@ -366,7 +366,7 @@ loose_things_step:
     .2byte 0x8000
     .balign 4
 .L_pool_060428F0:
-    .4byte 0x0600795A
+    .4byte main_play_sound
 .L_cosine_060428F4:
     .4byte cosine
 .L_multiply_fixed_060428F8:

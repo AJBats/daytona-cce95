@@ -1,4 +1,4 @@
-# Any button hurries the logos before the backup check (patches/logo_skip.s):
+# Any button hurries the logos before the backup check (src/main/main/hurry_logos.s):
 # BKUP.BIN's side. Assembled into patches/logo_skip_bkup.patch by
 # tools/mkpatch.py.
 #

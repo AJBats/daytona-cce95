@@ -48,6 +48,6 @@ unused_debug_number:
     nop
     .balign 4
 .L_pool_0602A950:
-    .4byte 0x06006888
+    .4byte main_text_address
 .L_pool_0602A954:
-    .4byte 0x060068B8
+    .4byte main_print_hex

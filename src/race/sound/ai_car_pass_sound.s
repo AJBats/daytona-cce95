@@ -105,7 +105,7 @@ ai_car_pass_sound:
 .L_pool_0603DE54:
     .4byte 0x002FD728
 .L_pool_0603DE58:
-    .4byte 0x0600795A
+    .4byte main_play_sound
 .L_0603DE5C:
     lds.l @r15+, macl
     lds.l @r15+, pr

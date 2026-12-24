@@ -17,6 +17,7 @@ import subprocess
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import main_syms  # noqa: E402
 from build_prog import BASES, OVERLAY  # noqa: E402
 from build_race import ROOT, TOOLS  # noqa: E402
 from race_syms import elf_labels  # noqa: E402
@@ -57,15 +58,17 @@ def main():
             pads[files[min(left, key=lambda i: abs(i - n - .5))]] = 0
     if r.returncode:
         sys.exit(r.stderr[:3000])
-    for cmd in ([a.tools + 'ld', f'--defsym=program_base={base:#x}', '-T', os.path.join(ROOT, 'src', 'overlay.ld'), stem + '.o', '-o', stem + '.elf'],
+    names = [] if a.name == 'main' else [main_syms.linker_names(stem + '_main.ld')]
+    for cmd in ([a.tools + 'ld', f'--defsym=program_base={base:#x}', '-T', os.path.join(ROOT, 'src', 'overlay.ld'), stem + '.o', *names, '-o', stem + '.elf'],
                 [a.tools + 'objcopy', '-O', 'binary', stem + '.elf', stem + '.bin']):
         subprocess.run(cmd, check=True)
     data = open(stem + '.bin', 'rb').read()
     data = data[:elf_labels(stem + '.elf')['program_end'] - base]
     open(stem + '.bin', 'wb').write(data)
     kept = [lines[i].split('"')[1] for i in files[1:] if not pads[i]]
+    names = [os.path.basename(k)[:-2] for k in kept]
     print(f'{stem}.bin: {len(data)} bytes; {len(files) - 1 - len(kept)} files moved apart, '
-          f'{len(kept)} beside the one before: {" ".join(os.path.basename(k)[:-2] for k in kept)}')
+          f'{len(kept)} beside the one before: {" ".join(names[:30])}{" ..." if names[30:] else ""}')
 
 
 if __name__ == '__main__':

@@ -43,11 +43,11 @@ wait_for_button_two_player:
 .L_pool_060348EC:
     .4byte 0x06051BC4
 .L_pool_060348F0:
-    .4byte 0x06007FE4
+    .4byte main_xband_end_call
 .L_SCENE_TICKS_060348F4:
     .4byte SCENE_TICKS
 .L_pool_060348F8:
-    .4byte 0x06013374
+    .4byte main_DAT_06013374
 .L_pool_060348FC:
     .4byte 0x002FC21C
 .L_PADS_06034900:

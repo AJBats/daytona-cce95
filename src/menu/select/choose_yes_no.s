@@ -74,9 +74,9 @@ choose_yes_no:
 .L_pool_0602CC6C:
     .4byte 0x00285FD4
 .L_pool_0602CC70:
-    .4byte 0x060072C4
+    .4byte main_pads
 .L_pool_0602CC74:
-    .4byte 0x060072D0
+    .4byte main_pad_2
 .L_DAT_06053970_0602CC78:
     .4byte DAT_06053970
 .L_DAT_06052CB4_0602CC7C:
@@ -247,7 +247,7 @@ choose_yes_no:
 .L_DAT_0604189C_0602CDB4:
     .4byte DAT_0604189C
 .L_pool_0602CDB8:
-    .4byte 0x06008A5C
+    .4byte main_divide_long
 .L_0602CDBC:
     mov.l @r15, r3
     mov.w .L_wpool_0602CE60, r2
@@ -349,9 +349,9 @@ choose_yes_no:
     .2byte 0x0200
     .balign 4
 .L_pool_0602CE68:
-    .4byte 0x0600795A
+    .4byte main_play_sound
 .L_pool_0602CE6C:
-    .4byte 0x060072C4
+    .4byte main_pads
 .L_DAT_06041898_0602CE70:
     .4byte DAT_06041898
 .L_DAT_0604189C_0602CE74:
@@ -487,7 +487,7 @@ choose_yes_no:
 .L_select_substep_0602CF60:
     .4byte select_substep
 .L_pool_0602CF64:
-    .4byte 0x0600795A
+    .4byte main_play_sound
 .L_0602CF68:
     mov.l @(4, r15), r3
     mov.w .L_wpool_0602D036, r1
@@ -611,9 +611,9 @@ choose_yes_no:
     .2byte 0x0200
     .balign 4
 .L_pool_0602D03C:
-    .4byte 0x0600795A
+    .4byte main_play_sound
 .L_pool_0602D040:
-    .4byte 0x060072D0
+    .4byte main_pad_2
 .L_DAT_0604189C_0602D044:
     .4byte DAT_0604189C
 .L_DAT_06052CB6_0602D048:
@@ -762,9 +762,9 @@ choose_yes_no:
 .L_pool_0602D140:
     .4byte 0x002FD5BA
 .L_pool_0602D144:
-    .4byte 0x0600795A
+    .4byte main_play_sound
 .L_pool_0602D148:
-    .4byte 0x060072C4
+    .4byte main_pads
 .L_DAT_06041898_0602D14C:
     .4byte DAT_06041898
 .L_select_substep_0602D150:

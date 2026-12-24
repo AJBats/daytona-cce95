@@ -416,7 +416,7 @@ es_run:                     ; the chosen song's track, the run's first and last
 es_type_at:
     .long  0x002FC233
 es_on_at:
-    .long  0x06013367
+    .long  MAIN_cd_music_on
 es_course_at:
     .long  0x06054920
 es_bgm_at:
@@ -424,25 +424,25 @@ es_bgm_at:
 es_songs_at:
     .long  RACE_BGM_SONGS   ; 0603CB30, patches/bgm_tables.s, the songs by choice
 es_track_at:
-    .long  0x06013364
+    .long  MAIN_cd_track
 es_task_at:
     .long  es_task
 es_add_at:
-    .long  0x06013B78
+    .long  MAIN_task_add
 es_volume_at:
     .long  0x002FC3A1
 es_set_volume_at:
-    .long  0x06007C90
+    .long  MAIN_set_cd_volume
 es_song_at:
     .long  RACE_SONG_START  ; 06030B7C
 es_status_at:
-    .long  0x06009BD8
+    .long  MAIN_cd_get_status
 es_seek_at:
-    .long  0x06009FAE
+    .long  MAIN_cd_seek
 es_play_at:
-    .long  0x06009F10
+    .long  MAIN_cd_play
 es_remove_at:
-    .long  0x06013BB4
+    .long  MAIN_task_remove
 
 ; Camera 1's blend state (patches/camera.s, pick_chase / pick_script), at
 ; 060189DC: in Link Battle each Saturn runs both cameras and camera 1 is

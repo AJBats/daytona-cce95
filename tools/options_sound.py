@@ -25,7 +25,7 @@ after it load their own. src/menu (attract_menu) points SLCT.BIN's Sound
 page at it: the draw (060312D0) draws the row after its own, and the input
 (0603182E) moves the cursor through it (rows 10-19 were SOUND MODE to
 EXIT; ATTRACT is row 20, drawn between S.E. TEST and EXIT, which moves a
-row down) and flips 002FC3AB (0 ORIGINAL, 1 CCE, patches/attract_load.s)
+row down) and flips 002FC3AB (0 ORIGINAL, 1 CCE, src/main/load/load_attract_half.s)
 with left and right.
 
 The BGM list: the page draws a course's choice (rows 12-16) and the BGM

@@ -6,7 +6,7 @@
 ! CPU's exception frame (PC, SR), 21 words from the stack pointer up:
 ! MACH, MACL, GBR, R0-R13, PR, R14, PC, SR. R15 as it was is past them.
 
-! The header patches/crash.s reads: a magic word, crash_init, and
+! The header src/main/main/init_and_load_crash_screen.s reads: a magic word, crash_init, and
 ! crash_max_still for tests (tools/crash.py prints their addresses).
     .section .text.entry
     .align 2
@@ -135,4 +135,4 @@ _crash_vbl_entry:
 crash_vbl:
     .long   _crash_vbl
 cce_vbl:
-    .long   0x06005568
+    .long   MAIN_vblank_in

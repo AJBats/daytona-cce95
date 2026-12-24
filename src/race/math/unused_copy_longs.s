@@ -30,4 +30,4 @@ unused_copy_longs:
 .L_transform_point_at_call_0603DF20:
     .4byte transform_point_at_call
 .L_pool_0603DF24:
-    .4byte 0x0600795A
+    .4byte main_play_sound

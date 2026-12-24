@@ -5,7 +5,8 @@ usage: build_race.py [--tools PREFIX] [--master FILE] [--out FILE] [--expect SHA
 
 Assembles src/race/race.s, which includes the rest, and links it with src/race/race.ld,
 with the SH-2 binutils (PREFIX: their path and prefix; tools/sh-gcc's by default). It
-needs no file from CCE's disc. The .elf beside the .bin holds every label, where
+needs no file from CCE's disc, only the main program's build, for where things are in it
+(tools/main_syms.py). The .elf beside the .bin holds every label, where
 tools/race_syms.py looks addresses up.
 """
 import argparse
@@ -13,6 +14,9 @@ import hashlib
 import os
 import subprocess
 import sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import main_syms  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 TOOLS = os.path.join(ROOT, 'tools', 'sh-gcc', 'bin', 'sh2eb-elf-')
@@ -29,6 +33,7 @@ def main():
     stem = os.path.splitext(a.out)[0]
     for cmd in ([a.tools + 'as', '-big', '-L', '-I', ROOT, a.master, '-o', stem + '.o'],
                 [a.tools + 'ld', '-T', os.path.join(ROOT, 'src', 'race', 'race.ld'), stem + '.o',
+                 main_syms.linker_names(stem + '_main.ld'),
                  '-o', stem + '.elf'],
                 [a.tools + 'objcopy', '-O', 'binary', stem + '.elf', a.out]):
         r = subprocess.run(cmd)

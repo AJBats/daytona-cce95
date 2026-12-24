@@ -67,7 +67,7 @@ set_color_offsets:
 .L_pool_0602F3B8:
     .4byte 0x06051F2C
 .L_pool_0602F3BC:
-    .4byte 0x06013BB4
+    .4byte main_task_remove
 .L_pool_0602F3C0:
     .4byte 0x06051F48
 .L_pool_0602F3C4:
@@ -85,7 +85,7 @@ set_color_offsets:
 .L_pool_0602F3DC:
     .4byte 0x002E3B88
 .L_pool_0602F3E0:
-    .4byte 0x060131BE
+    .4byte main_fade_level
 .L_pool_0602F3E4:
     .4byte 0x25F80110
 .L_pool_0602F3E8:

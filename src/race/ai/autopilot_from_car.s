@@ -186,7 +186,7 @@ autopilot_from_car:
 .L_COURSE_0603D840:
     .4byte COURSE
 .L_pool_0603D844:
-    .4byte 0x06008F54
+    .4byte main_move_bytes
 .L_matrix_identity_0603D848:
     .4byte matrix_identity
 .L_pool_0603D84C:

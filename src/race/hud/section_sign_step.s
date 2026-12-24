@@ -153,11 +153,11 @@ section_sign_step:
 .L_pool_0602E50C:
     .4byte 0x25E6A596
 .L_pool_0602E510:
-    .4byte 0x06008B10
+    .4byte main_divide_unsigned
 .L_pool_0602E514:
     .4byte 0x25E6A5A2
 .L_pool_0602E518:
-    .4byte 0x06008BB8
+    .4byte main_modulo_unsigned
 .L_pool_0602E51C:
     .4byte 0x25E6A5AE
 .L_pool_0602E520:

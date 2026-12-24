@@ -1,7 +1,7 @@
-/* unused_gfs_seek: CCE's 0600A64A-0600A6E5
+/* gfs_seek: CCE's 0600A64A-0600A6E5
  * Moves the file r4's place by r5 sectors, from where r6 says (0 start, 1 here, 2 end). */
-    .global unused_gfs_seek
-unused_gfs_seek:
+    .global gfs_seek
+gfs_seek:
     tst r4, r4
     mov.l r14, @-r15
     mov r5, r14

@@ -100,6 +100,6 @@ ending_tick:
 .L_play_ending_song_06032340:
     .4byte play_ending_song
 .L_pool_06032344:
-    .4byte 0x06007900
+    .4byte main_start_song
 .L_PADS_06032348:
     .4byte PADS

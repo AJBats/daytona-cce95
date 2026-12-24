@@ -1,4 +1,4 @@
-# The records file's extension (patches/save_ext.s): BKUP.BIN's helper for the
+# The records file's extension (src/main/load/ext_pack.s): BKUP.BIN's helper for the
 # three bytes of 002FC087-002FC08A, one each way, now hands its stream
 # pointer to the main program's, which packs them as CCE did and then the
 # 64 bytes of our settings. Assembled into patches/save_ext_bkup.patch by

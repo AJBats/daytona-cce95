@@ -109,7 +109,7 @@ shots_step:
     .2byte 0xFFFF
     .balign 4
 .L_pool_06031FE8:
-    .4byte 0x06007CCC
+    .4byte main_fade_cd_out
 .L_pool_06031FEC:
     .4byte 0x060520D1
 .L_pool_06031FF0:

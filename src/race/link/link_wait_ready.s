@@ -68,7 +68,7 @@ link_wait_ready:
 .L_screen_on_06034CD8:
     .4byte screen_on
 .L_pool_06034CDC:
-    .4byte 0x0601336E
+    .4byte main_link_send_value
 .L_pool_06034CE0:
     .2byte 0x0601
 .L_06034CE2:

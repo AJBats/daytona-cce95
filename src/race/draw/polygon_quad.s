@@ -142,4 +142,4 @@ vdp1x_face_marked:
     .2byte 0x5658
     .balign 4
 .L_pool_vdp1x_vx_block:
-    .4byte 0x06015140
+    .4byte main_vdp1x_block

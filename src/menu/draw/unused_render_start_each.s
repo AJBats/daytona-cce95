@@ -19,6 +19,6 @@ unused_render_start_each:
 .L_unused_render_start_slave_060383E4:
     .4byte unused_render_start_slave
 .L_pool_060383E8:
-    .4byte 0x06007500
+    .4byte main_run_on_slave
 .L_unused_render_start_master_060383EC:
     .4byte unused_render_start_master

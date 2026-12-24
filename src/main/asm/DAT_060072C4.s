@@ -1,4 +1,0 @@
-/* DAT_060072C4: CCE's 060072C4-060072C5, data */
-    .global DAT_060072C4
-DAT_060072C4:
-    .2byte 0x0000

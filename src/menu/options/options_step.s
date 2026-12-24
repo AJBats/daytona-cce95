@@ -65,13 +65,13 @@ options_step:
     .2byte 0xFFFF
     .balign 4
 .L_pool_06030764:
-    .4byte 0x060072C4
+    .4byte main_pads
 .L_save_output_setting_06030768:
     .4byte save_output_setting
 .L_DAT_0605394C_0603076C:
     .4byte DAT_0605394C
 .L_pool_06030770:
-    .4byte 0x0600795A
+    .4byte main_play_sound
 .L_DAT_060536A1_06030774:
     .4byte DAT_060536A1
 .L_option_cursor_06030778:
@@ -254,15 +254,15 @@ options_step:
     .2byte 0x0280
     .balign 4
 .L_pool_060308C4:
-    .4byte 0x060079E8
+    .4byte main_stop_sound
 .L_pool_060308C8:
     .4byte 0x002FC3A1
 .L_pool_060308CC:
-    .4byte 0x06007C90
+    .4byte main_set_cd_volume
 .L_pool_060308D0:
-    .4byte 0x060131C4
+    .4byte main_pad_types
 .L_pool_060308D4:
-    .4byte 0x060067BC
+    .4byte main_set_pad_repeat
 .L_clear_layers_060308D8:
     .4byte clear_layers
 .L_set_window_060308DC:
@@ -503,7 +503,7 @@ options_step:
 .L_option_colours_06030AA4:
     .4byte option_colours
 .L_pool_06030AA8:
-    .4byte 0x0600581A
+    .4byte main_add_vblank_routine
 .L_pool_06030AAC:
     .4byte 0x25F8010A
 .L_start_fade_in_06030AB0:
@@ -836,6 +836,6 @@ options_step:
 .L_option_colours_06030D04:
     .4byte option_colours
 .L_pool_06030D08:
-    .4byte 0x0600584C
+    .4byte main_remove_vblank_routine
 .L_pool_06030D0C:
-    .4byte 0x060079E8
+    .4byte main_stop_sound

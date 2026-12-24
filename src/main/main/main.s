@@ -107,6 +107,9 @@ main:
     mov #0x1, r3
     jsr @r8
     mov.b r3, @r11
+    /* The main loop's adding to frame_count. The crash test puts its crash here. */
+    .global count_a_frame
+count_a_frame:
     mov.l @r10, r2
     add #0x1, r2
     mov.l r2, @r10

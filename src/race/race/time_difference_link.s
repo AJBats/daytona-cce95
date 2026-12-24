@@ -83,7 +83,7 @@ time_difference_link:
 .L_time_difference_task_0602C62C:
     .4byte time_difference_task
 .L_pool_0602C630:
-    .4byte 0x06013B78
+    .4byte main_task_add
 .L_time_difference_task_setup_0602C634:
     .4byte time_difference_task_setup
 .L_pool_0602C638:

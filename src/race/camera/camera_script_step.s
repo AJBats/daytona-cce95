@@ -179,7 +179,7 @@ DAT_060308CC:
 .L_CAMERA_06030A08:
     .4byte CAMERA
 .L_pool_06030A0C:
-    .4byte 0x06008A5C
+    .4byte main_divide_long
 .L_absolute_06030A10:
     .4byte absolute
 .L_pool_06030A14:

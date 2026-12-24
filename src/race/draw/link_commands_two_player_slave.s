@@ -38,7 +38,7 @@ link_commands_two_player_slave:
 .L_link_commands_two_player_slave_0604794C:
     .4byte link_commands_two_player_slave
 .L_pool_06047950:
-    .4byte 0x06007500
+    .4byte main_run_on_slave
 .L_pool_06047954:
     .4byte 0x260627FC
 .L_pool_06047958:

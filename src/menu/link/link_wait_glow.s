@@ -72,10 +72,10 @@ link_wait_glow:
 .L_DAT_0604189C_0602DD58:
     .4byte DAT_0604189C
 .L_pool_0602DD5C:
-    .4byte 0x06008A5C
+    .4byte main_divide_long
 .L_DAT_06052CBC_0602DD60:
     .4byte DAT_06052CBC
 .L_DAT_06052CAC_0602DD64:
     .4byte DAT_06052CAC
 .L_pool_0602DD68:
-    .4byte 0x06008B10
+    .4byte main_divide_unsigned

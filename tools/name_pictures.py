@@ -31,7 +31,7 @@ NAME95.BIN holds them all, PICTURE_SECTORS apart: picture n of kind k at
 (8k + n) x PICTURE_SECTORS, n the car from 0 (0 DUSA's car), kind 0 the
 name entry's, 1 and 2 the winner's place (player 1) automatic and manual,
 3 and 4 the loser's (player 2). The code reads only the ones it shows
-(GFS_Seek and GFS_Fread, as patches/attract_load.s does): all of them
+(GFS_Seek and GFS_Fread, as src/main/load/load_attract_half.s does): all of them
 would add 1 MB to a load, and the disc's DAYTONA directory had room for one
 more file, not eight.
 
@@ -56,6 +56,7 @@ from PIL import Image, ImageFilter
 sys.path.insert(0, os.path.dirname(__file__))
 import car_pictures as cp  # noqa: E402
 import liveries  # noqa: E402
+import main_syms  # noqa: E402
 import sh2asm  # noqa: E402
 
 LOAD = 0x00220000                       # NAMED.BIN's place
@@ -175,17 +176,17 @@ choice_at:
 gear_at:
     .long  0x002FC3A7           ; each player's gearbox: 0 automatic
 busy_at:
-    .long  0x06011FB8           ; 0 while the disc is read
+    .long  MAIN_not_loading  ; 0 while the disc is read
 gfs_id:
-    .long  0x0600A3E4           ; GFS_NameToId (name) -> id
+    .long  MAIN_gfs_name_to_id  ; GFS_NameToId (name) -> id
 gfs_open:
-    .long  0x0600A582           ; GFS_Open (id) -> file
+    .long  MAIN_gfs_open  ; GFS_Open (id) -> file
 gfs_seek:
-    .long  0x0600A64A           ; GFS_Seek (file, sector, 0)
+    .long  MAIN_gfs_seek  ; GFS_Seek (file, sector, 0)
 gfs_read:
-    .long  0x0600A95C           ; GFS_Fread (file, sectors, address, most bytes)
+    .long  MAIN_gfs_read  ; GFS_Fread (file, sectors, address, most bytes)
 gfs_close:
-    .long  0x0600A62C           ; GFS_Close (file)
+    .long  MAIN_gfs_close  ; GFS_Close (file)
 tag:
     .long  {tag:#x}
 name_at:
@@ -455,7 +456,7 @@ class Car:
 
 def assemble(text, **fields):
     """Code at its .orgs -> {address: bytes}."""
-    return dict(sh2asm.assemble(text.format(**fields).splitlines()))
+    return dict(sh2asm.assemble(main_syms.named(text.format(**fields)).splitlines()))
 
 
 def place(blocks, start, end):
@@ -469,7 +470,7 @@ def place(blocks, start, end):
 
 def label(text, name, **fields):
     """A label's address in assembled text."""
-    lines = text.format(**fields).splitlines()
+    lines = main_syms.named(text.format(**fields)).splitlines()
     marker = f'{name}:'
     assert marker in [line.strip() for line in lines]
     probe = '\n'.join(lines) + f'\n.align 4\n_probe_:\n    .long  {name}\n'

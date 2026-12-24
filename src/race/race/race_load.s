@@ -52,7 +52,7 @@ race_load:
 .L_pool_06028E1C:
     .4byte 0x002FC236
 .L_pool_06028E20:
-    .4byte 0x0600751C
+    .4byte main_wait_slave
 .L_link_commands_call_06028E24:
     .4byte link_commands_call
 .L_RESTART_ASKED_06028E28:
@@ -66,13 +66,13 @@ race_load:
 .L_pool_06028E38:
     .4byte 0x002FC233
 .L_pool_06028E3C:
-    .4byte 0x06013360
+    .4byte main_is_replay
 .L_pool_06028E40:
     .4byte 0x06051F41
 .L_save_result_06028E44:
     .4byte save_result
 .L_pool_06028E48:
-    .4byte 0x06013362
+    .4byte main_replay_kind
 .L_IS_REPLAY_06028E4C:
     .4byte IS_REPLAY
 .L_save_result_and_record_06028E50:
@@ -80,15 +80,15 @@ race_load:
 .L_ATTRACT_RESULT_06028E54:
     .4byte ATTRACT_RESULT
 .L_pool_06028E58:
-    .4byte 0x06005876
+    .4byte main_clear_vblank_routines
 .L_pool_06028E5C:
-    .4byte 0x06005530
+    .4byte main_set_frame_rate
 .L_pool_06028E60:
-    .4byte 0x06013AF4
+    .4byte main_tasks_init
 .L_pool_06028E64:
-    .4byte 0x06007BA0
+    .4byte main_pause_cd
 .L_pool_06028E68:
-    .4byte 0x06007C90
+    .4byte main_set_cd_volume
 .L_title_title_leave_06028E6C:
     /* == Ultimate: title == */
     .4byte title_title_leave  /* was 0602E732, in the race's teardown */
@@ -97,7 +97,7 @@ race_load:
 .L_SOUND_ON_06028E74:
     .4byte SOUND_ON
 .L_pool_06028E78:
-    .4byte 0x06007274
+    .4byte main_clear_vdp1_screen
 .L_pool_06028E7C:
     .4byte 0x002FC21F
 .L_IS_ATTRACT_06028E80:
@@ -120,9 +120,9 @@ race_load:
     /* == Ultimate: attract == */
     .4byte vdp1x_block  /* was 0602F8E8, the fade engine: vdp1x's pass, then attract_fade */
 .L_pool_06028EA4:
-    .4byte 0x06011F98
+    .4byte main_pads_off
 .L_pool_06028EA8:
-    .4byte 0x06011FB8
+    .4byte main_not_loading
 .L_pool_06028EAC:
     .4byte 0x002FC21C
 .L_pool_06028EB0:
@@ -347,11 +347,11 @@ race_load:
 .L_IS_REPLAY_06029030:
     .4byte IS_REPLAY
 .L_pool_06029034:
-    .4byte 0x06013360
+    .4byte main_is_replay
 .L_COURSE_06029038:
     .4byte COURSE
 .L_pool_0602903C:
-    .4byte 0x06013362
+    .4byte main_replay_kind
 .L_load_course_gst_06029040:
     .4byte load_course_gst
 .L_pool_06029044:
@@ -369,11 +369,11 @@ race_load:
 .L_IS_ATTRACT_0602905C:
     .4byte IS_ATTRACT
 .L_pool_06029060:
-    .4byte 0x0601336C
+    .4byte main_xband_on
 .L_PADS_06029064:
     .4byte PADS
 .L_pool_06029068:
-    .4byte 0x06005530
+    .4byte main_set_frame_rate
 .L_set_background_priority_0602906C:
     .4byte set_background_priority
 .L_draw_setup_06029070:
@@ -541,13 +541,13 @@ race_load:
 .L_pool_06029194:
     .4byte 0x060540BB
 .L_pool_06029198:
-    .4byte 0x0601336C
+    .4byte main_xband_on
 .L_pool_0602919C:
     .4byte 0x002BB000
 .L_pool_060291A0:
     .4byte DAT_0604ECE0
 .L_pool_060291A4:
-    .4byte 0x060058B4
+    .4byte main_load_file
 .L_pool_060291A8:
     .4byte 0x0605492C
 .L_pool_060291AC:
@@ -555,7 +555,7 @@ race_load:
 .L_pool_060291B0:
     .4byte 0x2010001F
 .L_pool_060291B4:
-    .4byte 0x0600765C
+    .4byte main_load_sounds
 .L_vdp1x_list_copy_060291B8:
     /* == Ultimate: vdp1x == */
     /* Whether VDP1 drew each list to its end: the race registers its list copy */
@@ -571,13 +571,13 @@ race_load:
     /* reflection's uploads, src/race_block.s), which goes on to the copy. */
     .4byte vdp1x_list_copy  /* was 06047B90 */
 .L_pool_060291BC:
-    .4byte 0x0600581A
+    .4byte main_add_vblank_routine
 .L_load_records_060291C0:
     .4byte load_records
 .L_pool_060291C4:
     .4byte 0x002FC21D
 .L_pool_060291C8:
-    .4byte 0x06013362
+    .4byte main_replay_kind
 .L_IS_ATTRACT_060291CC:
     .4byte IS_ATTRACT
 .L_pool_060291D0:

@@ -350,7 +350,7 @@ flip_step:
 .L_pool_0603A144:
     .4byte 0x002FC21D
 .L_pool_0603A148:
-    .4byte 0x06008B10
+    .4byte main_divide_unsigned
 .L_0603A14C:
     mov.w .L_wpool_0603A1A0, r0
     mov r3, r5

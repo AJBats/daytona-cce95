@@ -20,7 +20,7 @@ endurance_ee_plain:
     .2byte 0x5232
     .balign 4
 .L_pool_endurance_ee_block_at:
-    .4byte 0x06018700
+    .4byte main_race_block
 .L_pool_endurance_ee_song_at:
     .4byte play_course_song
     .balign 4

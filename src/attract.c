@@ -44,7 +44,7 @@ typedef struct {
 } cam_t;
 
 #define CAM (*(cam_t *volatile *)0x06052094)
-#define ATTRACT (*(volatile unsigned char *)0x0601335C)
+#define ATTRACT (*(volatile unsigned char *)MAIN_is_attract)
 #define COURSE (*(volatile unsigned char *)0x06054920)    /* 0 Three Seven, 1 Dinosaur Canyon, 2 Seaside Galaxy */
 #define FADE_R (*(volatile short *)0x06051F58)     /* colour offset, < 0 while the screen is dark */
 #define P1 ((unsigned char *)0x0605224C)
@@ -61,9 +61,9 @@ typedef struct {
 #define CCE_TICK (*(volatile unsigned short *)0x060520D6)   /* CCE's attract tick: the title at 1407 */
 #define AI_HOLD (*(volatile int *)(RACE_AI_HOLD | 0x20000000))   /* patches/attract.s: CCE's AI update keeps the placed cars */
 #define COURSE_LIST (*(short *volatile *)(RACE_COURSE_LIST | 0x20000000))    /* patches/course_list.s: the course blocks to draw */
-#define PAD_PRESSED (*(volatile unsigned short *)0x060072C6)  /* player 1's buttons pressed this frame */
-#define MUSIC_FADE (*(volatile unsigned char *)0x06013368)    /* the kernel's CD audio fade: 0 none */
-#define cd_volume ((void (*)(int level))0x06007C90)          /* CD audio volume, level 0 (silent) to 7 */
+#define PAD_PRESSED (*(volatile unsigned short *)MAIN_pads_pressed)  /* player 1's buttons pressed this frame */
+#define MUSIC_FADE (*(volatile unsigned char *)MAIN_cd_fade_state)    /* the kernel's CD audio fade: 0 none */
+#define cd_volume ((void (*)(int level))MAIN_set_cd_volume)          /* CD audio volume, level 0 (silent) to 7 */
 #define START 0x0800
 #define DEMO_END 2762           /* frames from the cut to the tick that starts the title at 30 Hz */
 #define SEASIDE_SHORT 180       /* DUSA's demo is 920 ticks, 60 fewer on Seaside Galaxy (06008984) */

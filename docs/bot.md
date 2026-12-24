@@ -10,7 +10,7 @@ and in Mednafen the same way. It wins by driving: no memory writes to laps, plac
   screen's 1960 bytes are the only spare stretch that lasts through every program. The cart holds the
   bot's code, the courses' racing lines and the script, and a telemetry ring at 02700000 (1 MB).
 - **The loader** (src/bot/loader.c, 80 bytes) takes the crash screen's place on a bot disc:
-  patches/crash.s loads CRASH.BIN at boot and calls it. It checks the cart's ID (04FFFFFF reads
+  src/main/main/init_and_load_crash_screen.s loads CRASH.BIN at boot and calls it. It checks the cart's ID (04FFFFFF reads
   0x5C for the 4 MB cart), loads DAYTONA/BOT.BIN into the cart through the kernel's file load
   (060058B4) and calls the bot's init. Without the cart the game runs as it is.
 - **The bot** (src/bot/bot.c) repoints the kernel's raw controller refresh (its call of 0600BBC4,

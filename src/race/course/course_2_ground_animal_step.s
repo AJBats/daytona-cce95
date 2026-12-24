@@ -117,7 +117,7 @@ course_2_ground_animal_step:
 .L_pool_06042A98:
     .4byte DAT_060512BC
 .L_pool_06042A9C:
-    .4byte 0x06008E48
+    .4byte main_fill_bytes
 .L_pool_06042AA0:
     .4byte 0x06053D24
 .L_pool_06042AA4:

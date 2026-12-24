@@ -73,7 +73,7 @@ SH2 = {
     'DAYTONA/RESULT2P.BIN': 0x06028000,
 }
 KERNEL = 'DAYTONA/0'
-OWN_SOURCE = ('DAYTONA/RACE.BIN', 'DAYTONA/SLCT.BIN')     # built from src/race and src/menu: no patches to check
+OWN_SOURCE = (KERNEL, 'DAYTONA/RACE.BIN', 'DAYTONA/SLCT.BIN')     # built from src/main, src/race and src/menu: no patches to check
 PATCH_GLOBS = ['patches/*.patch', 'patches/options/*.patch']
 
 _valid = None

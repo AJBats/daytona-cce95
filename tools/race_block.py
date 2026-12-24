@@ -28,19 +28,20 @@ import struct
 import sys
 
 sys.path.insert(0, os.path.dirname(__file__))
+import main_syms  # noqa: E402
 import race_syms  # noqa: E402
 import sh2asm  # noqa: E402
 
-BLOCK_AT = 0x06018700                   # tools/vdp1x.py keeps its block and work areas below
-BLOCK_END = 0x06018A00                  # tools/crash.py's CRASH_AT
+BLOCK_AT = main_syms.at('race_block')                   # tools/vdp1x.py keeps its block and work areas below
+BLOCK_END = main_syms.at('crash_screen')                  # tools/crash.py's CRASH_AT
 MAGIC = 0x5232                          # the trampolines check it
-SLOTS_AT, SLOTS_SIZE = 0x06018710, 48   # the window slots: four of (source, window, bytes)
-BLEND_CAM1 = 0x060189DC                 # camera 1's blend state, the block's last 8 bytes (patches/camera.s)
+SLOTS_AT, SLOTS_SIZE = BLOCK_AT + 0x10, 48   # the window slots: four of (source, window, bytes)
+BLEND_CAM1 = main_syms.at('race_block_blend')                 # camera 1's blend state, the block's last 8 bytes (patches/camera.s)
 
 
 def build():
     src = open(os.path.join(os.path.dirname(__file__), '..', 'src', 'race_block.s')).read()
-    (org, code), = sh2asm.assemble(race_syms.named(src).splitlines())
+    (org, code), = sh2asm.assemble(main_syms.named(race_syms.named(src)).splitlines())
     assert org == BLOCK_AT and struct.unpack_from('>H', code)[0] == MAGIC, hex(org)
     assert BLOCK_AT + len(code) <= BLOCK_END, f'{len(code)} bytes'
     # the window slots, which patches/reflection.s writes by their offsets: zeros at

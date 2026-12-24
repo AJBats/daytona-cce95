@@ -3,7 +3,7 @@
     .global link_send_pads
 link_send_pads:
     mov.l .L_link_pads_out_06008614, r3
-    mov.l .L_DAT_060072C4_06008618, r2
+    mov.l .L_pads_06008618, r2
     mov r3, r5
     mov.w @r2, r0
     mov.w r0, @r3
@@ -42,7 +42,7 @@ link_send_pads:
     .4byte link_state
 .L_link_pads_out_06008614:
     .4byte link_pads_out
-.L_DAT_060072C4_06008618:
-    .4byte DAT_060072C4
+.L_pads_06008618:
+    .4byte pads
 .L_pad_types_0600861C:
     .4byte pad_types

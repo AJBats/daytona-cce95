@@ -72,9 +72,9 @@ link_wait:
 .L_DAT_06052CB0_0602D594:
     .4byte DAT_06052CB0
 .L_pool_0602D598:
-    .4byte 0x0600581A
+    .4byte main_add_vblank_routine
 .L_pool_0602D59C:
-    .4byte 0x0600584C
+    .4byte main_remove_vblank_routine
 .L_DAT_06052CAA_0602D5A0:
     .4byte DAT_06052CAA
 .L_DAT_06052CAC_0602D5A4:
@@ -441,11 +441,11 @@ link_wait:
 .L_DAT_06057134_0602D858:
     .4byte DAT_06057134
 .L_pool_0602D85C:
-    .4byte 0x06008A5C
+    .4byte main_divide_long
 .L_pool_0602D860:
-    .4byte 0x0600795A
+    .4byte main_play_sound
 .L_pool_0602D864:
-    .4byte 0x060072C4
+    .4byte main_pads
 .L_link_wait_glow_0602D868:
     .4byte link_wait_glow
 .L_link_found_flash_0602D86C:

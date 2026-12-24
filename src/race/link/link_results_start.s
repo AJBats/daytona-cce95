@@ -46,17 +46,17 @@ link_results_start:
     .2byte 0xFFFF
     .balign 4
 .L_pool_06034784:
-    .4byte 0x0601336E
+    .4byte main_link_send_value
 .L_pool_06034788:
     .4byte 0x06052240
 .L_pool_0603478C:
     .4byte 0x20000000
 .L_pool_06034790:
-    .4byte 0x060133FC
+    .4byte main_link_state
 .L_pool_06034794:
-    .4byte 0x0601348C
+    .4byte main_link_records
 .L_pool_06034798:
-    .4byte 0x060134A0
+    .4byte main_link_records + 0x14
 .L_pool_0603479C:
     .4byte 0x002FC21C
 .L_save_results_two_player_060347A0:
@@ -68,7 +68,7 @@ link_results_start:
 .L_pool_060347AC:
     .4byte 0x002FC233
 .L_pool_060347B0:
-    .4byte 0x06013374
+    .4byte main_DAT_06013374
 .L_060347B4:
     mov.l r14, @r4
     mov.l r11, @(4, r4)

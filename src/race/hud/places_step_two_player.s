@@ -59,7 +59,7 @@ places_step_two_player:
     .2byte 0xFFFF
     .balign 4
 .L_pool_0602DEC4:
-    .4byte 0x06008A5C
+    .4byte main_divide_long
 .L_pool_0602DEC8:
     .4byte 0x25E6A000
 .L_pool_0602DECC:

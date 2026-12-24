@@ -71,9 +71,9 @@ scroll_records:
     .2byte 0xFF48
     .balign 4
 .L_pool_060340A0:
-    .4byte 0x060072C4
+    .4byte main_pads
 .L_pool_060340A4:
-    .4byte 0x0600584C
+    .4byte main_remove_vblank_routine
 .L_DAT_060427F2_060340A8:
     .4byte DAT_060427F2
 .L_records_scroll_060340AC:
@@ -388,9 +388,9 @@ scroll_records:
 .L_pool_060342F4:
     .4byte 0x002FD2E8
 .L_pool_060342F8:
-    .4byte 0x0600795A
+    .4byte main_play_sound
 .L_pool_060342FC:
-    .4byte 0x0600581A
+    .4byte main_add_vblank_routine
 .L_06034300:
     mov.w @(4, r5), r0
     extu.w r0, r0
@@ -548,7 +548,7 @@ scroll_records:
     .2byte 0xFFFF
     .balign 4
 .L_pool_06034414:
-    .4byte 0x0600795A
+    .4byte main_play_sound
 .L_divide_long_06034418:
     .4byte divide_long
 .L_set_window_0603441C:

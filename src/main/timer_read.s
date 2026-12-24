@@ -1,7 +1,12 @@
-/* unused_timer_read: CCE's 06007324-0600735B
- * r0 = the timer, with its overflow as bit 16. */
-    .global unused_timer_read
-unused_timer_read:
+/* timer_read: CCE's 06007322-0600735B
+ * r0 = the timer that timer_start started, with its overflow as bit 16. Its first instruction is
+ * also timer_start's last. */
+    .global timer_read
+timer_read:
+    mov #0x0, r0
+    /* timer_read from its second instruction on. */
+    .global timer_read_rest
+timer_read_rest:
     mov #0x0, r1
     mov.l .L_pool_06007354, r2
     mov.b @r2+, r0

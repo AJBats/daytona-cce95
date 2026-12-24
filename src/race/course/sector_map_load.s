@@ -156,7 +156,7 @@ sector_map_load:
 .L_SECTOR_MAP_06029924:
     .4byte SECTOR_MAP
 .L_pool_06029928:
-    .4byte 0x060058B4
+    .4byte main_load_file
 .L_COURSE_0602992C:
     .4byte COURSE
 .L_pool_06029930:

@@ -13,30 +13,30 @@ unused_link_clear:
     mov.w r4, @r1
     .balign 4
 .L_pool_060345C8:
-    .4byte 0x060133F6
+    .4byte main_link_on
 .L_pool_060345CC:
     .4byte 0x0000FFFF
 .L_pool_060345D0:
-    .4byte 0x06013370
+    .4byte main_link_error
 .L_pool_060345D4:
     .4byte 0x002FC233
 .L_pool_060345D8:
-    .4byte 0x06008442
+    .4byte main_link_clear
 .L_pool_060345DC:
-    .4byte 0x0601348C
+    .4byte main_link_records
 .L_pool_060345E0:
     .4byte 0x002FC21C
 .L_pool_060345E4:
-    .4byte 0x060133F7
+    .4byte main_link_mode_on
 .L_pool_060345E8:
-    .4byte 0x06009738
+    .4byte main_leave_game
 .L_pool_060345EC:
-    .4byte 0x0601336E
+    .4byte main_link_send_value
 .L_pool_060345F0:
-    .4byte 0x260133FC
+    .4byte main_link_state + 0x20000000
 .L_pool_060345F4:
-    .4byte 0x0601349C
+    .4byte main_link_records + 0x10
 .L_pool_060345F8:
     .4byte 0x0605492B
 .L_pool_060345FC:
-    .4byte 0x060133C4
+    .4byte main_xband_records + 0x10

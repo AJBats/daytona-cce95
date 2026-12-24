@@ -134,7 +134,7 @@ def check_data(files):
         data = bytearray(open(path, 'rb').read())
         if want is None:
             want = MAIN
-            for at in race.race_syms.KERNEL_WORDS:
+            for at in race.race_syms.kernel_words():
                 data[at - MAIN_AT:at - MAIN_AT + 4] = bytes(4)
         if hashlib.sha1(data).hexdigest() != want:
             bad.append(f'{path} is not the before\'s')

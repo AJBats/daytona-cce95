@@ -62,11 +62,11 @@ records_step:
 .L_pool_060330B4:
     .4byte 0x002FC234
 .L_pool_060330B8:
-    .4byte 0x060072C4
+    .4byte main_pads
 .L_DAT_0603F610_060330BC:
     .4byte DAT_0603F610
 .L_pool_060330C0:
-    .4byte 0x0600795A
+    .4byte main_play_sound
 .L_DAT_06053968_060330C4:
     .4byte DAT_06053968
 .L_DAT_0605396D_060330C8:
@@ -260,7 +260,7 @@ records_step:
     .2byte 0x00B0
     .balign 4
 .L_pool_06033234:
-    .4byte 0x060079E8
+    .4byte main_stop_sound
 .L_pool_06033238:
     .4byte 0x25F80020
 .L_pool_0603323C:
@@ -276,9 +276,9 @@ records_step:
 .L_set_nbg1_maps_06033250:
     .4byte set_nbg1_maps
 .L_pool_06033254:
-    .4byte 0x060131C4
+    .4byte main_pad_types
 .L_pool_06033258:
-    .4byte 0x060067BC
+    .4byte main_set_pad_repeat
 .L_DAT_0604256C_0603325C:
     .4byte DAT_0604256C
 .L_pool_06033260:
@@ -608,7 +608,7 @@ records_step:
 .L_records_colours_060334C0:
     .4byte records_colours
 .L_pool_060334C4:
-    .4byte 0x0600581A
+    .4byte main_add_vblank_routine
 .L_DAT_0605395D_060334C8:
     .4byte DAT_0605395D
 .L_DAT_06053964_060334CC:
@@ -892,7 +892,7 @@ records_step:
 .L_show_course_picture_060336C8:
     .4byte show_course_picture
 .L_pool_060336CC:
-    .4byte 0x06005876
+    .4byte main_clear_vblank_routines
 .L_pool_060336D0:
     .4byte 0x002FC233
 .L_menu_result_060336D4:

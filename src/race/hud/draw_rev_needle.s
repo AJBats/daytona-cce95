@@ -219,7 +219,7 @@ draw_rev_needle:
 .L_pool_060324D4:
     .4byte 0x0000E666
 .L_pool_060324D8:
-    .4byte 0x06008A5C
+    .4byte main_divide_long
 .L_pool_060324DC:
     .4byte 0x06054910
 .L_sine_cosine_store_060324E0:

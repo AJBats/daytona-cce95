@@ -44,7 +44,7 @@ set_race_layouts:
     .2byte 0xFFFF
     .balign 4
 .L_pool_06032FE4:
-    .4byte 0x060131C4
+    .4byte main_pad_types
 .L_pool_06032FE8:
     .4byte 0x002FD72B
 .L_pool_06032FEC:

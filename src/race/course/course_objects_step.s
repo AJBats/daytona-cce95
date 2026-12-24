@@ -259,7 +259,7 @@ course_objects_step:
     mov #0x7, r2
     .balign 4
 .L_pool_06041948:
-    .4byte 0x0600795A
+    .4byte main_play_sound
 .L_pool_0604194C:
     .4byte 0x002FC233
 .L_RACE_CLOCK_06041950:
@@ -736,7 +736,7 @@ course_objects_step:
 .L_pool_06041CA0:
     .4byte 0x00010000
 .L_pool_06041CA4:
-    .4byte 0x06008A5C
+    .4byte main_divide_long
 .L_06041CA8:
     mov.w @(18, r4), r0
     add #-0x1, r0
@@ -1088,7 +1088,7 @@ course_objects_step:
     .2byte 0x0300
     .balign 4
 .L_pool_06041F1C:
-    .4byte 0x0600795A
+    .4byte main_play_sound
 .L_pool_06041F20:
     .4byte 0x06052EA8
 .L_pool_06041F24:
@@ -1259,9 +1259,9 @@ course_objects_step:
 .L_pool_06042058:
     .4byte 0x06056A4C
 .L_pool_0604205C:
-    .4byte 0x0600795A
+    .4byte main_play_sound
 .L_pool_06042060:
-    .4byte 0x060079E8
+    .4byte main_stop_sound
 .L_pool_06042064:
     .4byte DAT_06050D2C
 .L_pool_06042068:

@@ -105,13 +105,13 @@ save_output_setting:
     .2byte 0x0200
     .balign 4
 .L_pool_06035830:
-    .4byte 0x060131C8
+    .4byte main_console_settings
 .L_pool_06035834:
     .4byte 0x20100063
 .L_pool_06035838:
     .4byte 0x002FC3A0
 .L_pool_0603583C:
-    .4byte 0x06007BE6
+    .4byte main_set_sound_output
 .L_pool_06035840:
     .4byte 0x20100001
 .L_pool_06035844:

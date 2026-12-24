@@ -265,7 +265,7 @@ title_vbl_done:
 .L_pool_title_fade_cur:
     .4byte FADE_OFFSETS
 .L_pool_title_vdp1_mode:
-    .4byte 0x06005530
+    .4byte main_set_frame_rate
 .L_pool_title_teardown_at:
     .4byte unused_clear_screens_call
 .L_wpool_title_k_8000:

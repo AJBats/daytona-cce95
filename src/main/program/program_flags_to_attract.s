@@ -11,6 +11,6 @@ program_flags_to_attract:
     mov.b r3, @r0
     mov.l .L_reset_leaves_game_060194AC, r3
     mov.b r4, @r3
-    mov.l .L_DAT_0601335E_060194DC, r2
+    mov.l .L_menu_start_over_060194DC, r2
     rts
     mov.b r4, @r2

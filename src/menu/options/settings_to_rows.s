@@ -34,7 +34,7 @@ settings_to_rows:
 .L_DAT_0603FC7C_060324D0:
     .4byte DAT_0603FC7C
 .L_pool_060324D4:
-    .4byte 0x060131C4
+    .4byte main_pad_types
 .L_pool_060324D8:
     .4byte 0x002FD72B
 .L_pool_060324DC:

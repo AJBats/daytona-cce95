@@ -24,30 +24,30 @@ link_is_starting:
 .L_pool_060346AC:
     .4byte 0x0000FFFF
 .L_pool_060346B0:
-    .4byte 0x060133C4
+    .4byte main_xband_records + 0x10
 .L_pool_060346B4:
-    .4byte 0x060133F6
+    .4byte main_link_on
 .L_pool_060346B8:
     .4byte 0x06052248
 .L_PADS_060346BC:
     .4byte PADS
 .L_pool_060346C0:
-    .4byte 0x06007F80
+    .4byte main_xband_leave
 .L_pool_060346C4:
-    .4byte 0x06007BA0
+    .4byte main_pause_cd
 .L_pool_060346C8:
-    .4byte 0x060078BC
+    .4byte main_run_sound_commands
 .L_stop_sounds_060346CC:
     .4byte stop_sounds
 .L_pool_060346D0:
-    .4byte 0x06013AF4
+    .4byte main_tasks_init
 .L_pool_060346D4:
     .4byte 0x20100063
 .L_pool_060346D8:
     .4byte 0x2010001F
 .L_pool_060346DC:
-    .4byte 0x06011F91
+    .4byte main_soft_reset_on
 .L_pool_060346E0:
-    .4byte 0x260133FC
+    .4byte main_link_state + 0x20000000
 .L_pool_060346E4:
-    .4byte 0x0601336E
+    .4byte main_link_send_value
