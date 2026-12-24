@@ -221,7 +221,7 @@ DAT_060410D8:
     .byte 0x00, 0x00, 0x00
     .balign 4
 DAT_060410EC:
-    .4byte DAT_06041880
+    .4byte save_names
     .4byte DAT_0604188C
 DAT_060410F4:
     .asciz "TITLED.BIN"

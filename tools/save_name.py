@@ -21,12 +21,14 @@ import os
 import re
 import sys
 
+import menu_syms
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BASE = 0x06028000
 NAMES = {                                   # program: where its two names are
     'BKUP.BIN': 0x06036808,
     'NAME.BIN': 0x0603BD38,
-    'SLCT.BIN': 0x06041880,
+    'SLCT.BIN': menu_syms.at(0x06041880),
 }
 CCE = [b'DAYTONA96_0', b'DAYTONA96_1']
 

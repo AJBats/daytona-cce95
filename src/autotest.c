@@ -20,6 +20,8 @@
  * Player 1's record at 060072C4 (held, pressed, repeat, held last frame)
  * gets the script's buttons in place of the pad's. */
 
+#include "menu_places.h"      /* where things are in the menu, from tools/menu_syms.py */
+
 #define U8(a)  (*(volatile unsigned char *)(a))
 #define U16(a) (*(volatile unsigned short *)(a))
 #define U32(a) (*(volatile unsigned int *)(a))
@@ -29,8 +31,8 @@
 #define PAD          ((volatile unsigned short *)0x060072C4)
 
 #define PROGRAM      U8(0x06019A21)
-#define TITLE_STATE  U8(0x060418A2)     /* the menu's title: 7 once the main menu is up */
-#define SCREEN       U8(0x0604236A)     /* the menu's screen: 0 main, 17 course, 19 car */
+#define TITLE_STATE  U8(MENU_title_state)     /* the menu's title: 7 once the main menu is up */
+#define SCREEN       U8(MENU_select_state)     /* the menu's screen: 0 main, 17 course, 19 car */
 #define COURSE       U8(0x002FC22F)     /* follows the course cursor */
 #define GAME_TYPE    U8(0x002FC233)     /* 0 Arcade */
 #define GAME_MODE    U8(0x002FC234)     /* 0 NORMAL, 1 GRANDPRIX, 2 ENDURANCE */

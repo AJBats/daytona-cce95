@@ -635,7 +635,9 @@ class Listing:
                 out.insert(0, '    .balign 4')
             after_long = long
             if a in self.names and a not in self.funcs:         # an entry inside a function, or data with a name
-                out += [f'    /* {x}' for x in textwrap.wrap(f'{self.names[a][2]} */', 97)] + [f'    .global {self.label[a]}']
+                about = textwrap.wrap(self.names[a][2], 94)
+                out += [f'    {"/*" if i == 0 else " *"} {x}{" */" if i == len(about) - 1 else ""}'
+                        for i, x in enumerate(about)] + [f'    .global {self.label[a]}']
             if a in self.label:
                 out.append(self.label[a] + ':')
             if beside:

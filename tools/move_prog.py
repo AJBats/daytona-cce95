@@ -1,0 +1,72 @@
+#!/usr/bin/env python3
+"""Build a program with everything in it moved, to test that its source has every address right.
+
+usage: move_prog.py <name> [--seed N] [--tools PREFIX]
+
+Writes build/<name>_moved/<name>.bin and .elf: src/<name> with 4 to 60 bytes put in front of each file after the
+first. They hold FFFF, which is no instruction, so code that goes where something was stops the program at
+once, with the crash screen. An address the source has as a number still leads to the old place, and shows.
+Where the assembler can't reach over the bytes, because the two files share constants or branch to each
+other, none are put; how many is printed. The result is for a test disc: make disc MENU=build/menu_moved/menu.bin
+"""
+import argparse
+import os
+import random
+import re
+import subprocess
+import sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from build_race import ROOT, TOOLS  # noqa: E402
+from race_syms import elf_labels  # noqa: E402
+
+BASE = 0x06028000
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument('name')
+    ap.add_argument('--seed', type=int, default=1)
+    ap.add_argument('--tools', default=TOOLS)
+    a = ap.parse_args()
+    lines = open(os.path.join(ROOT, 'src', a.name, a.name + '.s')).read().splitlines()
+    files = [i for i, line in enumerate(lines) if '.include' in line]
+    rnd = random.Random(a.seed)
+    pads = {i: 4 * rnd.randint(1, 15) for i in files[1:]}
+    out = os.path.join(ROOT, 'build', a.name + '_moved')
+    os.makedirs(out, exist_ok=True)
+    stem = os.path.join(out, a.name)
+    at = {re.search(r'"(.*)"', lines[i])[1]: n for n, i in enumerate(files)}
+    while True:
+        text = []
+        for i, line in enumerate(lines):
+            if pads.get(i):
+                text += ['    .balign 4, 0xFF', f'    .fill {pads[i] // 2}, 2, 0xFFFF']
+            text.append(line)
+        open(stem + '.s', 'w').write('\n'.join(text) + '\n')
+        r = subprocess.run([a.tools + 'as', '-big', '-L', '-I', ROOT, stem + '.s', '-o', stem + '.o'],
+                           capture_output=True, text=True)
+        # a branch or a constant too far away, or a branch the assembler made longer: less in between
+        bad = {at[f] for f in re.findall(r'(src/\S+\.s):\d+: (?:Error|Warning: overflow)', r.stderr) if f in at}
+        if not bad:
+            break
+        for n in bad:
+            left = [i for i in range(len(files)) if pads.get(files[i])]
+            if not left:
+                sys.exit(r.stderr[:3000])
+            pads[files[min(left, key=lambda i: abs(i - n - .5))]] = 0
+    if r.returncode:
+        sys.exit(r.stderr[:3000])
+    for cmd in ([a.tools + 'ld', '-T', os.path.join(ROOT, 'src', 'overlay.ld'), stem + '.o', '-o', stem + '.elf'],
+                [a.tools + 'objcopy', '-O', 'binary', stem + '.elf', stem + '.bin']):
+        subprocess.run(cmd, check=True)
+    data = open(stem + '.bin', 'rb').read()
+    data = data[:elf_labels(stem + '.elf')['program_end'] - BASE]
+    open(stem + '.bin', 'wb').write(data)
+    kept = [lines[i].split('"')[1] for i in files[1:] if not pads[i]]
+    print(f'{stem}.bin: {len(data)} bytes; {len(files) - 1 - len(kept)} files moved apart, '
+          f'{len(kept)} beside the one before: {" ".join(os.path.basename(k)[:-2] for k in kept)}')
+
+
+if __name__ == '__main__':
+    main()

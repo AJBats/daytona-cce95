@@ -66,6 +66,7 @@ import sys
 import numpy as np
 
 sys.path.insert(0, os.path.dirname(__file__))
+import menu_syms  # noqa: E402
 import race_syms  # noqa: E402
 import sh2asm  # noqa: E402
 
@@ -446,7 +447,7 @@ sides_done:
 
 .align 4
 state_at_a:
-    .long  0x06042554
+    .long  MENU_06042554
 editing_at_a:
     .long  editing
 blink_at_a:
@@ -1021,15 +1022,15 @@ kl_left:
 kl_right:
     .long  0x8000
 state_at:
-    .long  0x06042554
+    .long  MENU_06042554
 ports_at:
     .long  0x060072C4
 smpc_at:
     .long  0x060131C4
 device_at:
-    .long  0x06032F74
+    .long  MENU_06032F74
 labels_at:
-    .long  0x060325D4
+    .long  MENU_060325D4
 types_at:
     .long  0x002FD72B
 choice_at:
@@ -1039,9 +1040,9 @@ layouts_at:
 sound_at:
     .long  0x0600795A
 text_at:
-    .long  0x0602991C
+    .long  MENU_0602991C
 clear_at:
-    .long  0x06028B80
+    .long  MENU_06028B80
 lchars_at:
     .long  0x25E00000
 lmap_at:
@@ -1274,7 +1275,7 @@ def build(opt, race):
 
     defaults = type_e_jobs(race)
     positions = [b for dev in POSITIONS for p in dev for b in (p if p else (0, 0))]
-    src = CODE.format(keys_at=KEYS_AT, code_at=CODE_AT, edit_at=EDIT_AT, blink=BLINK, label_x=LABEL_X,
+    src = menu_syms.named(CODE).format(keys_at=KEYS_AT, code_at=CODE_AT, edit_at=EDIT_AT, blink=BLINK, label_x=LABEL_X,
                       label_w=label_w, value_x=VALUE_X, value_w=value_w, value_bytes=6 * value_w,
                       lnew_longs=8 * len(lchars.new), tnew_longs=8 * len(tchars.new),
                       lnew_to=0x25E00000 + 32 * NEW_CELL, tnew_to=0x25E0A000 + 32 * TNEW_CELL,

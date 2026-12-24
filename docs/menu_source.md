@@ -10,6 +10,9 @@ of data, `== Ultimate: <change> ==` marks our changes. What differs:
 - **Nothing has moved yet.** The build is the same, byte for byte, as the patched SLCT.BIN before it (SHA-1
   6f138ad9b588ce4996d21e7c3d47646b94327ebc, before tools/save_name.py puts the release's save names in). So our changes
   still jump to where the patches had room for them.
+- **Anything can move:** code and tools outside src/menu look up what they need from it by label (tools/menu_syms.py).
+  `python3 tools/move_prog.py menu` builds a menu with 404 of its 508 files pushed apart by 4 to 60 bytes that aren't code, and
+  `make disc MENU=build/menu_moved/menu.bin` makes a disc with it: if an address in the source were wrong, it would show there.
 - **tools/disasm_prog.py made the first version** (docs/program_maps.md says how good its maps are). The functions the
   menu uses then got names from reading their code; the first line of each file says what the code does. Where the
   code cannot tell (what a picture says, what a number stands for) the note says "a guess" or "not in the code".

@@ -4,7 +4,7 @@
 write_save_file:
     mov.l r14, @-r15
     mov r4, r0
-    mov.l .L_DAT_06041880_060370E0, r5
+    mov.l .L_save_names_060370E0, r5
     mov.l r13, @-r15
     sts.l pr, @-r15
     sts.l macl, @-r15
@@ -122,8 +122,8 @@ write_save_file:
 .L_wpool_060370DE:
     .2byte 0x0FC1
     .balign 4
-.L_DAT_06041880_060370E0:
-    .4byte DAT_06041880
+.L_save_names_060370E0:
+    .4byte save_names
 .L_copy_name_060370E4:
     .4byte copy_name
 .L_DAT_0605712C_060370E8:

@@ -19,7 +19,7 @@ FUN_060366B2:
     extu.b r0, r0
     tst r4, r0
     bf .L_060366C8
-    mov.l .L_DAT_06041880_06036794, r5
+    mov.l .L_save_names_06036794, r5
     mov.l .L_FUN_06057BA2_06036798, r3
     jmp @r3
     mov #0x1, r4

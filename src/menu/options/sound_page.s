@@ -114,14 +114,17 @@ sound_page:
     mov.b r1, @r14
     mov.b @r14, r2
     cmp/ge r8, r2
-    bt .L_06031846
+    bt sound_page_moved
     mov.b r4, @r14
-.L_06031846:
+    /* The Sound page's input after the cursor has moved. tools/options_sound.py's code comes back
+     * here. */
+    .global sound_page_moved
+sound_page_moved:
     mov.b @r14, r0
     add #-0xA, r0
     mov.b @(r0, r11), r3
     mov.b r3, @r13
-    bra .L_060318E4
+    bra sound_page_redraw
     nop
 .L_wpool_06031852:
     .2byte 0x00C0
@@ -184,7 +187,7 @@ sound_page:
     .4byte DAT_060539A4
     mov.w .L_wpool_0603198A, r2
     tst r5, r2
-    bt .L_060318F8
+    bt sound_page_buttons
     mov.b @r14, r1
     add #0x1, r1
     mov.b r1, @r14
@@ -197,7 +200,10 @@ sound_page:
     add #-0xA, r0
     mov.b @(r0, r11), r3
     mov.b r3, @r13
-.L_060318E4:
+    /* The Sound page's input, on to drawing the page again. tools/options_sound.py's code comes back
+     * here. */
+    .global sound_page_redraw
+sound_page_redraw:
     mov.b @r14, r4
     lds.l @r15+, pr
     mov.l @r15+, r8
@@ -208,7 +214,10 @@ sound_page:
     mov.l @r15+, r13
     bra light_sound_rows
     mov.l @r15+, r14
-.L_060318F8:
+    /* The Sound page's input when neither up nor down is pressed. tools/options_sound.py's code
+     * comes back here. */
+    .global sound_page_buttons
+sound_page_buttons:
     mov.w @(2, r6), r0
     extu.w r0, r7
     mov.w .L_wpool_0603198C, r2
@@ -327,13 +336,16 @@ sound_page:
 .L_060319C2:
     mov.b @r13, r2
     cmp/pz r2
-    bt .L_060319D2
+    bt sound_page_stored
     mov.b @r14, r2
     add #-0xA, r2
     mov.l .L_DAT_06042562_06031A94, r0
     mov.b @(r0, r2), r3
     mov.b r3, @r13
-.L_060319D2:
+    /* The Sound page's input after a row's choice is stored. tools/options_sound.py's code comes
+     * back here. */
+    .global sound_page_stored
+sound_page_stored:
     mov.b @r14, r0
     mov.b @r13, r3
     add #-0xA, r0

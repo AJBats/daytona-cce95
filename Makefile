@@ -97,7 +97,8 @@ endif
 RACE ?= build/race/race.bin
 export RACE
 # The menu (DAYTONA/SLCT.BIN) is built from src/menu.
-MENU := build/menu/menu.bin
+MENU ?= build/menu/menu.bin
+export MENU
 ifneq ($(MUSIC),95)
 PATCHES += patches/options/music_$(MUSIC).patch
 FILES := $(FILES)_music_$(MUSIC)
@@ -162,7 +163,7 @@ build/race/race.bin: tools/build_race.py $(wildcard src/race/*.* src/race/*/*.s)
 
 menu: $(MENU)
 
-$(MENU): tools/build_prog.py src/overlay.ld $(wildcard src/menu/*.s src/menu/*/*.s)
+build/menu/menu.bin: tools/build_prog.py src/overlay.ld $(wildcard src/menu/*.s src/menu/*/*.s)
 	$(PY) tools/build_prog.py menu
 
 # DUSA's attract cars, recorded once from DUSA running in the debugger (about a minute)

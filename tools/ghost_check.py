@@ -22,9 +22,10 @@ import numpy as np
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, 'tools'))
+import menu_syms  # noqa: E402
 from bot_med import Mednafen  # noqa: E402
 
-PROGRAM, TITLE_STATE = 0x06019A21, 0x060418A2
+PROGRAM, TITLE_STATE = 0x06019A21, menu_syms.at(0x060418A2)
 CAR, KMH = 0x0605224C, 0x06052280
 
 

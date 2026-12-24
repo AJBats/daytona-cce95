@@ -117,17 +117,21 @@ draw_car_picture:
     /* drawn before them (a '95 car's or the Gallop's): Uma's picture came out */
     /* in another car's palette (Reddit, 2026-11-09). */
 DAT_0602F900:
-    .2byte .L_0602FA06 - .L_base_0602F8E8  /* the Hornet, was 0x006A */
-    .2byte .L_0602FA06 - .L_base_0602F8E8  /* the Gallop, was 0x004C */
-    .2byte .L_0602FA06 - .L_base_0602F8E8  /* Max, was 0x00C4 */
-    .2byte .L_0602FA06 - .L_base_0602F8E8  /* Phoenix, was 0x0100 */
-    .2byte .L_0602FA06 - .L_base_0602F8E8  /* Oriole, was 0x00E2 */
-    .2byte .L_0602FA06 - .L_base_0602F8E8  /* Magic, was 0x00A6 */
-    .2byte .L_0602FA06 - .L_base_0602F8E8  /* Wolf, was 0x0088 */
-    .2byte .L_0602FA06 - .L_base_0602F8E8  /* Balance, was 0x002E */
-    .2byte .L_0602FA06 - .L_base_0602F8E8  /* the Daytona, as it was */
-    .2byte .L_0602FA06 - .L_base_0602F8E8  /* horse 1, was 0x01A8 */
-    .2byte .L_0602FA06 - .L_base_0602F8E8  /* horse 2, was 0x01C6 */
+    .2byte car_picture_all - .L_base_0602F8E8  /* the Hornet, was 0x006A */
+    .2byte car_picture_all - .L_base_0602F8E8  /* the Gallop, was 0x004C */
+    .2byte car_picture_all - .L_base_0602F8E8  /* Max, was 0x00C4 */
+    .2byte car_picture_all - .L_base_0602F8E8  /* Phoenix, was 0x0100 */
+    .2byte car_picture_all - .L_base_0602F8E8  /* Oriole, was 0x00E2 */
+    .2byte car_picture_all - .L_base_0602F8E8  /* Magic, was 0x00A6 */
+    .2byte car_picture_all - .L_base_0602F8E8  /* Wolf, was 0x0088 */
+    .2byte car_picture_all - .L_base_0602F8E8  /* Balance, was 0x002E */
+    .2byte car_picture_all - .L_base_0602F8E8  /* the Daytona, as it was */
+    .2byte car_picture_all - .L_base_0602F8E8  /* horse 1, was 0x01A8 */
+    .2byte car_picture_all - .L_base_0602F8E8  /* horse 2, was 0x01C6 */
+    /* draw_car_picture's case for car 7 (002FC230 + player). tools/car_pictures.py's code comes here
+     * for a car that isn't on DUSA's body. */
+    .global car_picture_7
+car_picture_7:
     mov.l .L_pool_0602FA24, r3
     mov.l .L_pool_0602FA28, r4
     mov.l @r3, r6
@@ -141,8 +145,12 @@ DAT_0602F900:
     mov r13, r6
     mov.l r9, @-r15
     mov.l r2, @-r15
-    bra .L_0602FACA
+    bra car_picture_put
     mov r11, r5
+    /* draw_car_picture's case for car 1 (002FC230 + player). tools/car_pictures.py's code comes here
+     * for a car that isn't on DUSA's body. */
+    .global car_picture_1
+car_picture_1:
     mov.l .L_pool_0602FA30, r3
     mov.l @r3, r6
     mov.l .L_pool_0602FA34, r4
@@ -156,8 +164,12 @@ DAT_0602F900:
     mov.l r14, @-r15
     mov.l r9, @-r15
     mov.l r2, @-r15
-    bra .L_0602FACA
+    bra car_picture_put
     mov r11, r5
+    /* draw_car_picture's case for car 0 (002FC230 + player). tools/car_pictures.py's code comes here
+     * for a car that isn't on DUSA's body. */
+    .global car_picture_0
+car_picture_0:
     mov.l .L_pool_0602FA3C, r3
     mov.l .L_pool_0602FA40, r4
     mov.l @r3, r6
@@ -171,8 +183,12 @@ DAT_0602F900:
     mov r13, r6
     mov.l r9, @-r15
     mov.l r2, @-r15
-    bra .L_0602FACA
+    bra car_picture_put
     mov r11, r5
+    /* draw_car_picture's case for car 6 (002FC230 + player). tools/car_pictures.py's code comes here
+     * for a car that isn't on DUSA's body. */
+    .global car_picture_6
+car_picture_6:
     mov.l .L_pool_0602FA48, r3
     mov.l @r3, r6
     mov.l .L_pool_0602FA4C, r4
@@ -186,8 +202,12 @@ DAT_0602F900:
     mov.l r14, @-r15
     mov.l r9, @-r15
     mov.l r2, @-r15
-    bra .L_0602FACA
+    bra car_picture_put
     mov r11, r5
+    /* draw_car_picture's case for car 5 (002FC230 + player). tools/car_pictures.py's code comes here
+     * for a car that isn't on DUSA's body. */
+    .global car_picture_5
+car_picture_5:
     mov.l .L_pool_0602FA54, r3
     mov.l .L_pool_0602FA58, r4
     mov.l @r3, r6
@@ -201,8 +221,12 @@ DAT_0602F900:
     mov r13, r6
     mov.l r9, @-r15
     mov.l r2, @-r15
-    bra .L_0602FACA
+    bra car_picture_put
     mov r11, r5
+    /* draw_car_picture's case for car 2 (002FC230 + player). tools/car_pictures.py's code comes here
+     * for a car that isn't on DUSA's body. */
+    .global car_picture_2
+car_picture_2:
     mov.l .L_pool_0602FA60, r3
     mov.l @r3, r6
     mov.l .L_pool_0602FA64, r4
@@ -216,8 +240,12 @@ DAT_0602F900:
     mov.l r14, @-r15
     mov.l r9, @-r15
     mov.l r2, @-r15
-    bra .L_0602FACA
+    bra car_picture_put
     mov r11, r5
+    /* draw_car_picture's case for car 4 (002FC230 + player). tools/car_pictures.py's code comes here
+     * for a car that isn't on DUSA's body. */
+    .global car_picture_4
+car_picture_4:
     mov.l .L_pool_0602FA6C, r3
     mov.l .L_pool_0602FA70, r4
     mov.l @r3, r6
@@ -231,8 +259,12 @@ DAT_0602F900:
     mov r13, r6
     mov.l r9, @-r15
     mov.l r2, @-r15
-    bra .L_0602FACA
+    bra car_picture_put
     mov r11, r5
+    /* draw_car_picture's case for car 3 (002FC230 + player). tools/car_pictures.py's code comes here
+     * for a car that isn't on DUSA's body. */
+    .global car_picture_3
+car_picture_3:
     mov.l .L_pool_0602FA78, r3
     mov.l @r3, r6
     mov.l .L_pool_0602FA7C, r4
@@ -246,10 +278,13 @@ DAT_0602F900:
     mov.l r14, @-r15
     mov.l r9, @-r15
     mov.l r2, @-r15
-    bra .L_0602FACA
+    bra car_picture_put
     mov r11, r5
     /* == Ultimate: car_pictures == */
-.L_0602FA06:
+    /* Where draw_car_picture sends every car: tools/car_pictures.py's code draws a car on DUSA's
+     * body and sends any other to its own case, car_picture_0 to car_picture_10. */
+    .global car_picture_all
+car_picture_all:
     mov.l .L_pool_0602FA0C, r0  /* was case 8's draw of Sega's picture */
     jmp @r0
     nop
@@ -264,7 +299,7 @@ DAT_0602F900:
     mov r13, r6
     mov.l r9, @-r15
     mov.l r2, @-r15
-    bra .L_0602FACA
+    bra car_picture_put
     mov r11, r5
     .balign 4
 .L_pool_0602FA24:
@@ -321,6 +356,10 @@ DAT_0602FA84:
     .balign 4
 .L_pool_0602FA8C:
     .4byte 0x494E0000
+    /* draw_car_picture's case for car 9 (002FC230 + player). tools/car_pictures.py's code comes here
+     * for a car that isn't on DUSA's body. */
+    .global car_picture_9
+car_picture_9:
     mov.l .L_pool_0602FD18, r3
     mov.l @r3, r6
     mov.l .L_pool_0602FD1C, r4
@@ -334,8 +373,12 @@ DAT_0602FA84:
     mov.l r14, @-r15
     mov.l r9, @-r15
     mov.l r2, @-r15
-    bra .L_0602FACA
+    bra car_picture_put
     mov r11, r5
+    /* draw_car_picture's case for car 10 (002FC230 + player). tools/car_pictures.py's code comes
+     * here for a car that isn't on DUSA's body. */
+    .global car_picture_10
+car_picture_10:
     mov.l .L_pool_0602FD24, r3
     mov.l .L_pool_0602FD28, r4
     mov.l @r3, r6
@@ -350,7 +393,10 @@ DAT_0602FA84:
     mov.l r9, @-r15
     mov r11, r5
     mov.l r2, @-r15
-.L_0602FACA:
+    /* The end of the car's picture: put_box, and the frame given back. tools/car_pictures.py's code
+     * comes back here. */
+    .global car_picture_put
+car_picture_put:
     mov.l .L_put_box_256_0602FD30, r3
     jsr @r3
     nop

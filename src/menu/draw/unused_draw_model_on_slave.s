@@ -97,8 +97,8 @@ unused_draw_model_call:
     mov.l @r15+, r13
     rts
     nop
-    /* Draws the model at r5 with the matrix at r4: transforms its points, lights it, then makes a VDP1
-    /* command of each polygon that faces the camera, while there is room. */
+    /* Draws the model at r5 with the matrix at r4: transforms its points, lights it, then makes a
+     * VDP1 command of each polygon that faces the camera, while there is room. */
     .global unused_draw_model
 unused_draw_model:
     stc.l gbr, @-r15

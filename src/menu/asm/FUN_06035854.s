@@ -4,7 +4,7 @@
 FUN_06035854:
     sts.l pr, @-r15
     mov.l .L_DAT_060539D4_06035970, r6
-    mov.l .L_DAT_06041880_06035974, r5
+    mov.l .L_save_names_06035974, r5
     mov.l .L_DAT_06056A44_06035978, r4
     mov.l .L_FUN_06057B70_0603597C, r3
     mov.w @r4, r4

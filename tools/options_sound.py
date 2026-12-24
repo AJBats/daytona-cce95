@@ -70,6 +70,7 @@ import sys
 import numpy as np
 
 sys.path.insert(0, os.path.dirname(__file__))
+import menu_syms  # noqa: E402
 import sh2asm  # noqa: E402
 import sound_names  # noqa: E402
 from sound_names import name_entry, bare_cut  # noqa: E402
@@ -467,11 +468,11 @@ bgm_prev:
 after_at:
     .long  draw_after
 rest_at:
-    .long  0x060312DC
+    .long  MENU_060312DC
 boxes_at:
     .long  boxes
 row_at:
-    .long  0x06053954
+    .long  MENU_06053954
 choice_at:
     .long  0x002FC3AB
 char_base:
@@ -479,17 +480,17 @@ char_base:
 map_at:
     .long  0x25E60000
 text_at:
-    .long  0x0602991C
+    .long  MENU_0602991C
 values_at:
-    .long  0x060539A4
+    .long  MENU_060539A4
 redraw_at:
-    .long  0x060318E4
+    .long  MENU_060318E4
 moved_at:
-    .long  0x06031846
+    .long  MENU_06031846
 buttons_at:
-    .long  0x060318F8
+    .long  MENU_060318F8
 stored_at:
-    .long  0x060319D2
+    .long  MENU_060319D2
 boxes:                      ; as the page's own: cells, x, y, colour, width
     .long  label_cells
     .word  0
@@ -582,7 +583,7 @@ def build(opt, slct, music='95'):
     test_next, test_prev = steps(TEST_ORDER, STEP_SPAN, ALIASES)
     bgm_next = course_next + [0] * (span - 13) + test_next
     bgm_prev = course_prev + [0] * (span - 13) + test_prev
-    src = CODE.format(base=base, code_at=CODE_AT, original_w=original.shape[1] << 8,
+    src = menu_syms.named(CODE).format(base=base, code_at=CODE_AT, original_w=original.shape[1] << 8,
                       cce_x=0x11 + original.shape[1] + 1, cce_w=cce.shape[1] << 8,
                       high_to=HIGH_TO, high_longs=8 * len(chars.high),
                       span=span, bgm_next=', '.join(map(str, bgm_next)),

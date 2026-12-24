@@ -21,6 +21,9 @@ light_sound_rows:
     .balign 4
 .L_pool_060312D8:
     .4byte 0x002AD468
+    /* The Sound page's draw after its first steps, which tools/options_sound.py's code has done. */
+    .global sound_rows_rest
+sound_rows_rest:
     mov.l .L_DAT_0603FB20_060313AC, r14
     mov r12, r7
     mov.l r11, @-r15

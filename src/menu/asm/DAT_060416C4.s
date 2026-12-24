@@ -45,7 +45,9 @@ DAT_06041868:
 DAT_06041874:
     .asciz "START4.BIN"
     .byte 0x00
-DAT_06041880:
+    /* The names of the two save files, 12 bytes each. tools/save_name.py writes them. */
+    .global save_names
+save_names:
     .asciz "DAYTONA96_0"
 DAT_0604188C:
     .asciz "DAYTONA96_1"

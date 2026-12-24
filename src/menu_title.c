@@ -33,8 +33,8 @@
 #define VRAM32(a) (*(volatile unsigned int *)(0x25E00000 + (a)))
 #define CRAM16(i) (*(volatile unsigned short *)(0x25F00000 + 2 * (i)))
 #define VBL_VECTOR (*(void *volatile *)0x06000100)
-#define FADE_STATE (*(volatile unsigned char *)0x0605397C)  /* the menu's colour offset fade: 1 in, 3 out, 0 none */
-#define FADE_OFFSET (*(volatile short *)0x0605397E)
+#define FADE_STATE (*(volatile unsigned char *)MENU_fade_state)  /* the menu's colour offset fade: 1 in, 3 out, 0 none */
+#define FADE_OFFSET (*(volatile short *)MENU_fade_level)
 
 #define CHARS 0x40000           /* bank B0: the doubled characters */
 #define CHAR_BASE 0x2000        /* their numbers (CHARS / 32), as PNCN's supplement gives them */
@@ -130,7 +130,7 @@ static void press_start(int shown)
 void title_on(void)
 {
     int i, r, c;
-    ((void (*)(void))0x06034CC2)();
+    ((void (*)(void))MENU_start_mode_fade_out)();
     double_chars();
     clear(BG_MAP, 0x4000);
     clear(LOGO_MAP, 0x8000);
@@ -214,7 +214,7 @@ static void off(void)
 void title_menu(void)
 {
     off();
-    ((void (*)(void))0x0602A800)();
+    ((void (*)(void))MENU_draw_modes)();
 }
 
 /* In place of the menu's call as it leaves after the timeout (06005876), the

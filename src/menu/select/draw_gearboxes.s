@@ -9,6 +9,9 @@ draw_gearboxes:
     .balign 4
 .L_pool_0602FAEC:
     .4byte 0x002BA004
+    /* draw_gearboxes after its first steps, which tools/car_pictures.py's code has done. */
+    .global draw_gearboxes_rest
+draw_gearboxes_rest:
     mov.l .L_secret_cars_open_0602FD38, r3
     mov.l r10, @-r15
     mov.l r9, @-r15

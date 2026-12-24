@@ -24,6 +24,8 @@ import struct
 import subprocess
 import sys
 
+import menu_syms
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 GCC = os.path.join(ROOT, 'tools', 'sh-gcc', 'bin')
 CRASH_AT = 0x06018A00
@@ -56,6 +58,7 @@ def build(work):
         entry, sources = '_loader_init', [os.path.join(src, 'bot', 'loader.c')]
     elif os.environ.get('AUTOTEST'):
         entry, sources = '_autotest_init', [os.path.join(src, 'autotest.c')]
+        open(os.path.join(work, 'menu_places.h'), 'w').write(menu_syms.defines())
     else:
         entry, sources = '_crash_init', [os.path.join(src, 'crash.c'), os.path.join(src, 'crash_entry.s')]
     run(os.path.join(GCC, 'sh2eb-elf-gcc'), *tests, '-m2', '-mb', '-Os', '-fomit-frame-pointer', '-ffreestanding',

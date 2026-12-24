@@ -60,6 +60,7 @@ from PIL import Image, ImageFilter
 sys.path.insert(0, os.path.dirname(__file__))
 import car_convert as cc  # noqa: E402
 import liveries  # noqa: E402
+import menu_syms  # noqa: E402
 import sh2asm  # noqa: E402
 from dusa_lzss import decompress  # noqa: E402
 
@@ -440,27 +441,27 @@ k_sides:
     .word  0xC000
 .align 4
 map_draw:
-    .long  0x0602FACA
+    .long  MENU_0602FACA
 gear_back:
-    .long  0x0602FAF0
+    .long  MENU_0602FAF0
 up_1p:
-    .long  0x0602EE38
+    .long  MENU_0602EE38
 down_1p:
-    .long  0x0602EEB8
+    .long  MENU_0602EEB8
 done_1p:
-    .long  0x0602F198
+    .long  MENU_0602F198
 up_2p:
-    .long  0x0602F1DE
+    .long  MENU_0602F1DE
 down_2p:
-    .long  0x0602F210
+    .long  MENU_0602F210
 done_2p:
-    .long  0x0602F508
+    .long  MENU_0602F508
 pad_2p:
     .long  0x060072D0       ; player 2's pad
 picture_draw:
-    .long  0x0602F83E
+    .long  MENU_0602F83E
 mode:
-    .long  0x06042369       ; 12 or 13 in two-player modes
+    .long  MENU_06042369       ; 12 or 13 in two-player modes
 cars:
     .long  0x002FC230
 gears:
@@ -882,8 +883,8 @@ def build(dusa, cce):
         pictures[number - 1] = picture(poly, paint_textures(p, False, art[0]), paint_textures(p, True, art[1]), pal)
     flip_cars = ''.join(f'    cmp/eq #{n - 1},r0\n    bt     can_flip\n' for n in liveries.NINETY_FIVE)
     words = struct.unpack_from('>11H', slct, SWITCH - 0x06028000)
-    cases = ''.join(f'    .long  {SWITCH_BASE + w:#x}\n' for w in words)
-    (org, code), = sh2asm.assemble(CODE.format(code_at=CODE_AT, n_words=len(chars) // 2, flip_cars=flip_cars,
+    cases = ''.join(f'    .long  {menu_syms.at(SWITCH_BASE + w):#x}\n' for w in words)
+    (org, code), = sh2asm.assemble(menu_syms.named(CODE).format(code_at=CODE_AT, n_words=len(chars) // 2, flip_cars=flip_cars,
                                                map_at=MAP_AT, chars_at=CHARS_AT, cases=cases,
                                                pics_at=PICS_AT, tag=PICS_TAG,
                                                cce_colours=LOADED_AT + PALETTE + 2 * OWN[0]).splitlines())

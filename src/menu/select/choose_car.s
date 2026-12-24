@@ -57,10 +57,10 @@ choose_car:
 .L_0602ED62:
     cmp/eq #0x6, r0
     bf .L_0602ED6A
-    bra .L_0602F508
+    bra car_list_2p_done
     nop
 .L_0602ED6A:
-    bra .L_0602F508
+    bra car_list_2p_done
     nop
 .L_0602ED6E:
     mov r4, r0
@@ -99,7 +99,7 @@ choose_car:
     mov #0x1, r2
     mov.w .L_wpool_0602EDB4, r1
     mov.b r2, @r3
-    bra .L_0602F508
+    bra car_list_2p_done
     mov.l r1, @r13
 .L_wpool_0602EDB4:
     .2byte 0x0384
@@ -166,7 +166,7 @@ choose_car:
     bra .L_0602F0F2
     nop
 .L_0602EE28:
-    bra .L_0602F198
+    bra car_list_1p_done
     nop
     /* == Ultimate: car_pictures == */
 .L_0602EE2C:
@@ -177,6 +177,10 @@ choose_car:
     .balign 4
 .L_pool_0602EE34:
     .4byte 0x002BA008
+    /* Player 1's car list after up is pressed. tools/car_pictures.py's code comes back here, and at
+     * the next names that say so. */
+    .global car_list_1p_up
+car_list_1p_up:
     mov #0x1, r6
     mov r6, r5
     jsr @r13
@@ -226,7 +230,7 @@ choose_car:
 .L_0602EE8C:
     bsr draw_car_picture
     mov #0x0, r4
-    bra .L_0602F198
+    bra car_list_1p_done
     nop
     .byte 0x10, 0x00, 0xFF, 0xFF
     .balign 4
@@ -246,6 +250,9 @@ choose_car:
     .4byte menu_state
 .L_draw_car_cursor_0602EEB4:
     .4byte draw_car_cursor
+    /* Player 1's car list when up isn't pressed. tools/car_pictures.py's code comes back here. */
+    .global car_list_1p_not_up
+car_list_1p_not_up:
     mov.l @(4, r15), r1
     mov.w @r1, r3
     mov.w .L_wpool_0602EF9E, r1
@@ -294,7 +301,7 @@ choose_car:
 .L_0602EF0C:
     bsr draw_car_picture
     mov #0x0, r4
-    bra .L_0602F198
+    bra car_list_1p_done
     nop
 .L_0602EF14:
     mov.l .L_pool_0602EFB4, r4
@@ -334,7 +341,7 @@ choose_car:
     mov #0x1, r3
     mov.l .L_DAT_0605368C_0602EFD0, r0
     mov.l r2, @r1
-    bra .L_0602F198
+    bra car_list_1p_done
     mov.l r3, @r0
 .L_0602EF60:
     mov.l .L_pool_0602EFB4, r1
@@ -343,14 +350,14 @@ choose_car:
     extu.w r0, r0
     tst r3, r0
     bf .L_0602EF70
-    bra .L_0602F198
+    bra car_list_1p_done
     nop
 .L_0602EF70:
     mov.l .L_pool_0602EFD4, r2
     mov.b @r2, r0
     cmp/eq #0x4, r0
     bf .L_0602EF7C
-    bra .L_0602F198
+    bra car_list_1p_done
     nop
 .L_0602EF7C:
     mov.l .L_car_2_colours_0602EFD8, r4
@@ -368,7 +375,7 @@ choose_car:
     mov.l .L_select_substep_0602EFE4, r0
     mov #0xF, r3
     mov.w r3, @r2
-    bra .L_0602F198
+    bra car_list_1p_done
     mov.b r1, @r0
 .L_wpool_0602EF9E:
     .2byte 0x2000
@@ -437,7 +444,7 @@ choose_car:
 .L_0602F010:
     bsr draw_gearboxes
     mov #0x0, r4
-    bra .L_0602F198
+    bra car_list_1p_done
     nop
 .L_0602F018:
     mov.l @(4, r15), r3
@@ -464,7 +471,7 @@ choose_car:
 .L_0602F040:
     bsr draw_gearboxes
     mov #0x0, r4
-    bra .L_0602F198
+    bra car_list_1p_done
     nop
 .L_0602F048:
     mov.l .L_pool_0602F0AC, r4
@@ -513,7 +520,7 @@ choose_car:
     mov.l r2, @r3
     mov.l r14, @r1
     mov.l .L_DAT_0605367C_0602F0C4, r2
-    bra .L_0602F198
+    bra car_list_1p_done
     mov.l r14, @r2
 .L_wpool_0602F0A0:
     .2byte 0x1000
@@ -546,7 +553,7 @@ choose_car:
     mov.w .L_wpool_0602F154, r3
     extu.w r0, r0
     tst r3, r0
-    bt .L_0602F198
+    bt car_list_1p_done
     mov #0x0, r6
     mov #0x1, r5
     jsr @r13
@@ -560,7 +567,7 @@ choose_car:
     mov.l .L_car_1_colours_0602F160, r4
     jsr @r10
     nop
-    bra .L_0602F198
+    bra car_list_1p_done
     nop
 .L_0602F0F2:
     mov.l .L_pool_0602F158, r3
@@ -579,7 +586,7 @@ choose_car:
     mov.l .L_car_1_colours_0602F160, r4
     jsr @r10
     nop
-    bra .L_0602F198
+    bra car_list_1p_done
     nop
 .L_0602F116:
     mov.l .L_DAT_06042370_0602F164, r4
@@ -594,14 +601,14 @@ choose_car:
 .L_0602F128:
     mov.b @(1, r12), r0
     cmp/eq #0x3, r0
-    bf .L_0602F198
+    bf car_list_1p_done
     mov #0x3, r2
     mov.l .L_select_substep_0602F16C, r3
     mov.b r14, @r4
     mov.b r2, @r3
     mov.w r14, @r9
     mov.l .L_DAT_0605369C_0602F170, r2
-    bra .L_0602F198
+    bra car_list_1p_done
     mov.b r14, @r2
 .L_0602F13E:
     mov #0x3, r2
@@ -613,7 +620,7 @@ choose_car:
     mov.w r14, @r9
     mov.l .L_DAT_0605369C_0602F170, r2
     mov.b r14, @r2
-    bra .L_0602F198
+    bra car_list_1p_done
     mov.l r1, @r0
 .L_wpool_0602F154:
     .2byte 0x0100
@@ -639,20 +646,22 @@ choose_car:
     mov.l .L_DAT_0605367C_0602F260, r3
     mov.l @r3, r2
     tst r2, r2
-    bf .L_0602F198
+    bf car_list_1p_done
     mov.l .L_DAT_06053684_0602F264, r2
     mov.l @r2, r1
     add #0x1, r1
     mov r1, r0
     mov.l r1, @r2
     cmp/eq #0x3, r0
-    bf .L_0602F198
+    bf car_list_1p_done
     mov.l .L_car_1_colours_0602F268, r4
     jsr @r10
     nop
     mov #0x3, r3
     mov.b r3, @r12
-.L_0602F198:
+    /* After player 1's car list. tools/car_pictures.py's code comes back here. */
+    .global car_list_1p_done
+car_list_1p_done:
     mov.l .L_menu_state_0602F26C, r1
     mov.b @r1, r0
     cmp/eq #0xC, r0
@@ -661,7 +670,7 @@ choose_car:
     mov r4, r0
     cmp/eq #0xD, r0
     bt .L_0602F1AC
-    bra .L_0602F508
+    bra car_list_2p_done
     nop
 .L_0602F1AC:
     mov.l .L_DAT_06053688_0602F270, r9
@@ -684,7 +693,7 @@ choose_car:
     bra .L_0602F3B4
     nop
 .L_0602F1CE:
-    bra .L_0602F508
+    bra car_list_2p_done
     nop
     /* == Ultimate: car_pictures == */
 .L_0602F1D2:
@@ -694,7 +703,10 @@ choose_car:
     .balign 4
 .L_pool_0602F1D8:
     .4byte 0x002BA00C
-    bt .L_0602F210
+    bt car_list_2p_not_up
+    /* Player 2's car list after up is pressed. tools/car_pictures.py's code comes back here. */
+    .global car_list_2p_up
+car_list_2p_up:
     mov #0x1, r6
     mov r6, r5
     jsr @r13
@@ -721,7 +733,9 @@ choose_car:
     nop
     bra .L_0602F24E
     nop
-.L_0602F210:
+    /* Player 2's car list when up isn't pressed. tools/car_pictures.py's code comes back here. */
+    .global car_list_2p_not_up
+car_list_2p_not_up:
     mov.l @r15, r2
     mov.w @r2, r1
     mov.w .L_wpool_0602F25C, r2
@@ -759,7 +773,7 @@ choose_car:
     mov #0x49, r5
     bsr draw_car_picture
     mov #0x1, r4
-    bra .L_0602F508
+    bra car_list_2p_done
     nop
     .2byte 0x1000
 .L_wpool_0602F25C:
@@ -797,7 +811,7 @@ choose_car:
     mov.l @r3, r0
     tst r0, r0
     bt .L_0602F2A0
-    bra .L_0602F508
+    bra car_list_2p_done
     nop
 .L_0602F2A0:
     mov #0x3, r6
@@ -818,7 +832,7 @@ choose_car:
     mov #0x0, r3
     mov.l r3, @r9
     mov.l r3, @r2
-    bra .L_0602F508
+    bra car_list_2p_done
     mov.l r1, @r0
 .L_0602F2C8:
     mov.l .L_pool_0602F348, r11
@@ -845,7 +859,7 @@ choose_car:
 .L_0602F2F0:
     bsr draw_gearboxes
     mov #0x1, r4
-    bra .L_0602F508
+    bra car_list_2p_done
     nop
 .L_0602F2F8:
     mov.l @r15, r3
@@ -872,7 +886,7 @@ choose_car:
 .L_0602F320:
     bsr draw_gearboxes
     mov #0x1, r4
-    bra .L_0602F508
+    bra car_list_2p_done
     nop
 .L_wpool_0602F328:
     .2byte 0x0400
@@ -929,7 +943,7 @@ choose_car:
     mov.l r1, @r9
     mov.l .L_DAT_06053680_0602F44C, r2
     mov.l r1, @r2
-    bra .L_0602F508
+    bra car_list_2p_done
     mov.b r0, @(1, r12)
 .L_0602F38C:
     mov.w @(2, r4), r0
@@ -937,7 +951,7 @@ choose_car:
     mov.w .L_wpool_0602F43C, r3
     tst r3, r0
     bf .L_0602F39A
-    bra .L_0602F508
+    bra car_list_2p_done
     nop
 .L_0602F39A:
     mov #0x0, r6
@@ -951,7 +965,7 @@ choose_car:
     mov.l .L_car_2_colours_0602F450, r4
     jsr @r10
     nop
-    bra .L_0602F508
+    bra car_list_2p_done
     nop
 .L_0602F3B4:
     mov.w @(2, r4), r0
@@ -959,7 +973,7 @@ choose_car:
     mov.w .L_wpool_0602F43C, r3
     tst r3, r0
     bf .L_0602F3C2
-    bra .L_0602F508
+    bra car_list_2p_done
     nop
 .L_0602F3C2:
     mov #0x0, r6
@@ -973,14 +987,14 @@ choose_car:
     mov.l .L_car_2_colours_0602F450, r4
     jsr @r10
     nop
-    bra .L_0602F508
+    bra car_list_2p_done
     nop
 .L_0602F3DC:
     mov.l .L_DAT_06053680_0602F44C, r3
     mov.l @r3, r0
     tst r0, r0
     bt .L_0602F3E8
-    bra .L_0602F508
+    bra car_list_2p_done
     nop
 .L_0602F3E8:
     mov.l @r9, r2
@@ -989,14 +1003,14 @@ choose_car:
     cmp/eq #0x3, r0
     bt/s .L_0602F3F8
     mov.l r2, @r9
-    bra .L_0602F508
+    bra car_list_2p_done
     nop
 .L_0602F3F8:
     mov.l .L_car_2_colours_0602F450, r4
     jsr @r10
     nop
     mov #0x3, r0
-    bra .L_0602F508
+    bra car_list_2p_done
     mov.b r0, @(1, r12)
 .L_0602F404:
     mov.l .L_DAT_06053984_0602F454, r3
@@ -1019,13 +1033,13 @@ choose_car:
     mov.w r14, @r0
     mov #0x10, r3
     mov.l .L_select_state_0602F460, r2
-    bra .L_0602F508
+    bra car_list_2p_done
     mov.b r3, @r2
 .L_0602F42E:
     mov.l .L_DAT_06053984_0602F454, r0
     mov.w @r0, r1
     add #-0x3, r1
-    bra .L_0602F508
+    bra car_list_2p_done
     mov.w r1, @r0
 .L_wpool_0602F438:
     .2byte 0x0400
@@ -1083,7 +1097,7 @@ choose_car:
     mov.l .L_car_2_colours_0602F528, r4
     jsr @r10
     nop
-    bra .L_0602F508
+    bra car_list_2p_done
     nop
 .L_0602F49C:
     mov.w @r9, r3
@@ -1093,7 +1107,7 @@ choose_car:
     mov.w @r9, r2
     extu.w r2, r2
     cmp/gt r3, r2
-    bf .L_0602F508
+    bf car_list_2p_done
     mov.w r14, @r9
     mov.l .L_DAT_0605369C_0602F52C, r1
     mov.b @r1, r2
@@ -1101,7 +1115,7 @@ choose_car:
     mov.b r2, @r1
     exts.b r2, r0
     cmp/eq #0x3, r0
-    bf .L_0602F508
+    bf car_list_2p_done
     mov.l .L_car_1_colours_0602F524, r4
     jsr @r10
     nop
@@ -1114,7 +1128,7 @@ choose_car:
     bt .L_0602F4D8
     cmp/eq #0xB, r0
     bt .L_0602F4E8
-    bra .L_0602F508
+    bra car_list_2p_done
     nop
 .L_0602F4D8:
     mov.l .L_select_substep_0602F534, r0
@@ -1123,14 +1137,14 @@ choose_car:
     mov.l .L_start_fade_out_0602F538, r3
     jsr @r3
     mov.w r14, @r9
-    bra .L_0602F508
+    bra car_list_2p_done
     nop
 .L_0602F4E8:
     mov.l .L_select_state_0602F520, r0
     mov #0x14, r3
     bsr clear_car_details
     mov.b r3, @r0
-    bra .L_0602F508
+    bra car_list_2p_done
     nop
 .L_0602F4F4:
     mov.w @r9, r3
@@ -1139,11 +1153,13 @@ choose_car:
     mov.w @r9, r0
     extu.w r0, r0
     cmp/eq #0x55, r0
-    bf .L_0602F508
+    bf car_list_2p_done
     mov #0x1C, r0
     mov.l .L_select_state_0602F520, r3
     mov.b r0, @r3
-.L_0602F508:
+    /* After player 2's car list. tools/car_pictures.py's code comes back here. */
+    .global car_list_2p_done
+car_list_2p_done:
     add #0xC, r15
     lds.l @r15+, pr
     mov.l @r15+, r8

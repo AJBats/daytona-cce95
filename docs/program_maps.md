@@ -75,4 +75,4 @@ These all happened on the race, by hand or by the tool.
 8. **Code that writes code.** The program copies instructions over others. The copies have to stay in one piece, and the
    place they go is an address. The drawing library has this, and it is in every program that has the library.
 9. **Addresses other programs know.** The main program enters each of these at 06028000 and knows no other address in the
-   menu. Our own code does: tools/car_pictures.py, options_keys.py, options_sound.py, src/menu_title.c, src/autotest.c.
+   menu. Our own code does (tools/menu_syms.py has the list). An address may also be in a file the program loads.
