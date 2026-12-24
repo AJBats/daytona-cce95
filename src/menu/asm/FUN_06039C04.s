@@ -1,5 +1,5 @@
 /* FUN_06039C04: CCE's 06039C04-06039C5B
- * Nothing in the program leads here. */
+ * Not a function: a piece of FUN_06039888. Nothing in the program leads here. */
     .global FUN_06039C04
 FUN_06039C04:
     sts.l pr, @-r15

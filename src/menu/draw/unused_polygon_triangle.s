@@ -1,5 +1,8 @@
 /* unused_polygon_triangle: CCE's 06038940-06038963
- * ? */
+ * ? It goes on, its registers still on the stack, in FUN_060389A0 at 060389A2 and FUN_060389A0 at
+ * 060389AC and FUN_060389A0 at 060389D4 and unused_light_normal at 06039024 and unused_light_normal
+ * at 06039048 and unused_light_normal at 06039070 and unused_light_normal at 06039098 and
+ * unused_light_normal at 060390BC and unused_light_normal at 060390E4. */
     .global unused_polygon_triangle
 unused_polygon_triangle:
     bt FUN_060389A0

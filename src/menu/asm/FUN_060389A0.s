@@ -1,5 +1,5 @@
 /* FUN_060389A0: CCE's 060389A0-060389DB
- * Nothing in the program leads here. */
+ * Not a function: a piece of unused_polygon_triangle. Nothing in the program leads here. */
     .global FUN_060389A0
 FUN_060389A0:
     sts.l pr, @-r15

@@ -31,6 +31,7 @@ import sys
 import textwrap
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import byte_march
 import cave_check  # noqa: E402
 from cave_check import s8, s12  # noqa: E402
 
@@ -313,6 +314,45 @@ class Listing:
                         self.switches[e] = pc + 4, pc + 4 + (v - 0x10000 if v & 0x8000 else v)
         self.find_pointers()
         self.name_places()
+        self.join_pieces(original)
+
+    def join_pieces(self, original):
+        """Put back together what the cuts so far took apart, by the original's stack (tools/byte_march.py): a start
+        that takes from the stack what it never put there, or that the function before runs on into, or that is
+        reached with that function's frame still on the stack, is the middle of a function."""
+        self.piece_of, self.shares = {}, collections.defaultdict(set)
+        while True:
+            funcs = sorted(self.funcs)
+            ends = dict(zip(funcs, [*funcs[1:], self.end]))
+            m = byte_march.March(original, [(a, ends[a], 'code', self.label[a]) for a in funcs])
+            m.walk_all()
+            before = dict(zip(funcs[1:], funcs))
+            owner = lambda x: funcs[bisect.bisect_right(funcs, x) - 1]
+            join = {ends[a] for a in m.runs if ends[a] in self.funcs}
+            for a, to in m.open:
+                lo, hi = sorted((a, owner(to)))
+                between = [x for x in funcs if lo < x <= hi]
+                if BASE <= to < self.end and lo != hi:
+                    if any(m.calls[x] for x in between if x != hi):     # a function of its own lies between them
+                        if m.calls[owner(to)] or to not in self.funcs:
+                            self.shares[a].add(to)
+                        else:
+                            self.piece_of[owner(to)] = a
+                    else:
+                        join.update(between)
+            for a in m.pops:
+                jumpers = {j for x in m.jumps if a <= x < ends[a] for j in m.jumps[x]}
+                if m.calls[a] or a not in before:
+                    continue
+                if jumpers and before[a] not in jumpers and a not in join:
+                    self.piece_of.setdefault(a, min(jumpers, key=lambda j: abs(j - a)))
+                else:
+                    join.add(a)
+            join -= {BASE} | {a for a in join if m.calls[a]}        # what something calls is a function, whoever runs into it
+            if not join:
+                break
+            self.funcs -= join
+        self.used = self.find_used(self.entries)
 
     def add_patched(self, data, entries):
         """Turn the trace of the original into the patched program's: what the patches left of it, and theirs."""
@@ -665,6 +705,11 @@ class Listing:
         for label, a, end, lines in files:
             _, folder, about = self.names.get(a, (label, 'asm', ''))
             first = f'/* {label}: CCE\'s {a:08X}-{end - 1:08X}' + ('' if a in self.funcs else ', data')
+            if a in self.piece_of:
+                about = (about + ' ' if about else '') + f'Not a function: a piece of {self.label[self.piece_of[a]]}.'
+            if self.shares.get(a):
+                about = (about + ' ' if about else '') + 'It goes on, its registers still on the stack, in ' + ' and '.join(
+                    f'{self.label[max(x for x in self.funcs if x <= to)]} at {to:08X}' for to in sorted(self.shares[a])) + '.'
             if a in self.funcs and a not in self.used and not label.startswith('unused_'):
                 about = (about + ' ' if about else '') + 'Nothing in the program leads here.'
             first = '\n'.join([first, *(' * ' + x for x in textwrap.wrap(about, 97))]) + ' */'

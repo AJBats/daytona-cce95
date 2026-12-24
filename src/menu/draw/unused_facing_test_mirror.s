@@ -1,4 +1,4 @@
-/* unused_facing_test_mirror: CCE's 06038A6C-06038A8F
+/* unused_facing_test_mirror: CCE's 06038A6C-06038AA3
  * Rewrites the instructions of facing_test (and one of the clipper's) for the mirrored course or
  * the normal one, by r4. */
     .global unused_facing_test_mirror
@@ -24,3 +24,16 @@ unused_facing_test_mirror:
     .balign 4
 DAT_06038A8C:
     .byte 0x40, 0x11, 0x8B, 0x00
+FUN_06038A90:
+    lds.l @r15+, pr
+    rts
+    nop
+    .2byte 0x6863
+    .balign 4
+DAT_06038A98:
+    .byte 0x40, 0x15, 0x89, 0x00
+FUN_06038A9C:
+    lds.l @r15+, pr
+    rts
+    nop
+    .2byte 0x686B

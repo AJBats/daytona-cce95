@@ -1,5 +1,6 @@
 /* FUN_06037FB8: CCE's 06037FB8-06037FD7
- * Nothing in the program leads here. */
+ * It goes on, its registers still on the stack, in unused_matrix_rotate_y at 06037E44. Nothing in
+ * the program leads here. */
     .global FUN_06037FB8
 FUN_06037FB8:
     mov r5, r0

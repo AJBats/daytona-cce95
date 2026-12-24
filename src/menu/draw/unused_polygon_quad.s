@@ -1,5 +1,14 @@
 /* unused_polygon_quad: CCE's 06038914-0603893F
- * A four-cornered polygon by its clip result (a jump table), then its commands. */
+ * A four-cornered polygon by its clip result (a jump table), then its commands. It goes on, its
+ * registers still on the stack, in FUN_06038964 at 06038964 and FUN_06038964 at 06038966 and
+ * FUN_06038964 at 06038970 and FUN_06038964 at 06038998 and FUN_060389A0 at 060389A2 and
+ * FUN_060389A0 at 060389AC and FUN_060389A0 at 060389D4 and unused_light_normal at 06038DC4 and
+ * unused_light_normal at 06038DFC and unused_light_normal at 06038E14 and unused_light_normal at
+ * 06038E48 and unused_light_normal at 06038E60 and unused_light_normal at 06038E80 and
+ * unused_light_normal at 06038EB8 and unused_light_normal at 06038ED4 and unused_light_normal at
+ * 06038EF4 and unused_light_normal at 06038F1C and unused_light_normal at 06038F54 and
+ * unused_light_normal at 06038F6C and unused_light_normal at 06038F8C and unused_light_normal at
+ * 06038FB4 and unused_light_normal at 06038FD4 and unused_light_normal at 06038FFC. */
     .global unused_polygon_quad
 unused_polygon_quad:
     bt FUN_06038964

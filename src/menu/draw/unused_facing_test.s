@@ -1,4 +1,4 @@
-/* unused_facing_test: CCE's 06038A3C-06038A61
+/* unused_facing_test: CCE's 06038A3C-06038A6B
  * Whether a polygon faces the camera, from its corners on the screen; facing_test_mirror turns it
  * round for a mirrored view. */
     .global unused_facing_test
@@ -22,3 +22,10 @@ unused_facing_test:
     mac.w @r7+, @r7+
     add #0x4, r15
     sts macl, r0
+FUN_06038A62:
+    cmp/pz r0
+    bf .L_06038A68
+    lds.l @r15+, pr
+.L_06038A68:
+    rts
+    nop

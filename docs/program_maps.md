@@ -10,16 +10,49 @@ says how well it can do, not how well it does on a program nobody has mapped. Th
 |---|---|---|---|
 | Addresses (words that move when code does) | 1,504 | 1,504 | 1,504 |
 | Instructions | 57,021 | 56,970 | 56,950 |
-| Function starts | 753 | 823 | 737 |
+| Function starts | 753 | 782 | 733 |
 
 - **Addresses:** none missed, none that is only a number. A wrong one here is what breaks a game when code moves.
 - **Instructions:** of the 71 the tool leaves as data, 46 are in tables the hand map has as instructions, and the rest
   is in code nothing calls, or is code the program copies over other code. Of the 20 only the tool has, one is a branch
   in unused code (0604573E) that the hand map keeps as a number.
-- **Function starts:** where the maps differ, the bytes and the addresses are the same and only the cut differs.
-  Seven places in use are blocks of handwritten drawing and arithmetic code that several functions jump into: functions in the hand map,
-  labels in the tool's. The tool has more starts because it gives a file of its own to each handler a table names,
-  to each routine a `bsrf` calls, and to pieces nothing calls.
+- **Function starts:** the 20 only the hand map has are places nothing calls: unused code after a return, and pieces
+  another function jumps to. Of the 49 only the tool has, 23 are called, most of them a second way into a function of the
+  drawing library that the hand map keeps as a label. The rest is unused code, handlers a table names, and pieces.
+
+## The march: no byte unexplained
+
+The rule, Alan's, that kept the race's map honest: start at the first byte, go forward, and leave no gap that isn't
+explained. Then a place in the middle of a function, such as a case of a switch, can't pass for a start. `tools/byte_march.py`
+checks it. It takes nothing from the tool that made the map but the cuts, and has a decoder of its own.
+It goes over the program's bytes as CCE shipped them, because our patches jump from one function's middle into another file:
+
+    python3 tools/byte_march.py <CCE's SLCT.BIN> src/menu --list
+
+- **Blocks:** each starts where the one before ends, from the first byte to the last.
+- **Bytes:** every byte of a function is code that is reached from its start, a constant that code loads, a jump table that
+  code uses, or filler. What is left is listed with what it is, or as left over if that can't be said.
+- **Starts:** a function is followed along every way through it with its stack. If it takes from the stack what
+  it never put there, or is reached with another function's registers still on it, it is a piece of that function.
+- **Ends:** every way out has put the stack and r8-r14 back, or is listed.
+
+| | bytes | functions | bytes nothing leads to, listed with what they are | left over |
+|---|---|---|---|---|
+| Menu | 195,761 | 491 (217 in use) | 264 in 19 places | 0 |
+| Race, the tool's map | 169,480 | 782 | see the list | 0 |
+
+In the menu, 2 of the 19 places are in functions that are in use: 4 bytes after copy_name's constants (0603F5E4, `25C1 8000`, which
+nothing loads), and the text `BUP Version 1.21` at 06057C90. The others are in the drawing library's unused part.
+"Explained" is not "used": 125 of the menu's functions have nothing leading to them. The 17 data blocks each have
+something in the program that points into them, but what each byte in them means is not checked.
+
+The march took back 15 starts in the menu and 41 in the race that the tool had put in the middle of functions, all of the
+menu's in unused code. What is too far from its function to be joined to it, because functions of their own lie between,
+keeps its own file, which says "Not a function: a piece of ...". The race has the best examples:
+
+- car_contact_faster (0603A784) jumps to 0603AB66 with its registers on the stack, over a helper that others call,
+  and 0603AF00 ends in 0603A784's last lines.
+- 060352E8 goes by a table to the entries of 0604D380, 100 KB further on.
 
 ## What goes wrong, and the check for it
 

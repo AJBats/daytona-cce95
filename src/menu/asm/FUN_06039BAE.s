@@ -1,5 +1,5 @@
 /* FUN_06039BAE: CCE's 06039BAE-06039C03
- * Nothing in the program leads here. */
+ * Not a function: a piece of unused_triangle_to_screen. Nothing in the program leads here. */
     .global FUN_06039BAE
 FUN_06039BAE:
     sts.l pr, @-r15
