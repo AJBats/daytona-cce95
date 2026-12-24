@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
 """Build a program with everything in it moved, to test that its source has every address right.
 
-usage: move_prog.py <name> [--seed N] [--tools PREFIX]
+usage: move_prog.py <name> [--seed N] [--most BYTES] [--tools PREFIX]
 
-Writes build/<name>_moved/<name>.bin and .elf: src/<name> with 4 to 60 bytes put in front of each file after the
+Writes build/<name>_moved/<name>.bin and .elf: src/<name> with 4 to 60 bytes (--most) put in front of each file after the
 first. They hold FFFF, which is no instruction, so code that goes where something was stops the program at
 once, with the crash screen. An address the source has as a number still leads to the old place, and shows.
 Where the assembler can't reach over the bytes, because the two files share constants or branch to each
-other, none are put; how many is printed. The result is for a test disc: make disc MENU=build/menu_moved/menu.bin
+other, none are put; how many is printed. The result is for a test disc: make moved, or make disc MENU=build/menu_moved/menu.bin
 """
 import argparse
 import os
@@ -23,17 +23,23 @@ from build_race import ROOT, TOOLS  # noqa: E402
 from race_syms import elf_labels  # noqa: E402
 
 
+# what stands past a program's end and doesn't move with it: where, and what of the program's own is before it
+WALLS = {'main': (0x0601B000, 2, 'the race\'s drawing lists'),
+         'result2p': (0x0609B000, 0x9C, 'our pictures\' code (tools/name_pictures.py)')}
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument('name')
     ap.add_argument('--seed', type=int, default=1)
+    ap.add_argument('--most', type=int, default=60, help='the most bytes between two files, 60 unless given')
     ap.add_argument('--tools', default=TOOLS)
     a = ap.parse_args()
     base = BASES.get(a.name, OVERLAY)
     lines = open(os.path.join(ROOT, 'src', a.name, a.name + '.s')).read().splitlines()
     files = [i for i, line in enumerate(lines) if '.include' in line]
     rnd = random.Random(a.seed)
-    pads = {i: 4 * rnd.randint(1, 15) for i in files[1:]}
+    pads = {i: 4 * rnd.randint(1, a.most // 4) for i in files[1:]}
     out = os.path.join(ROOT, 'build', a.name + '_moved')
     os.makedirs(out, exist_ok=True)
     stem = os.path.join(out, a.name)
@@ -65,6 +71,9 @@ def main():
     data = open(stem + '.bin', 'rb').read()
     data = data[:elf_labels(stem + '.elf')['program_end'] - base]
     open(stem + '.bin', 'wb').write(data)
+    wall, own, what = WALLS.get(a.name, (0, 0, ''))
+    if wall and base + len(data) + own > wall:
+        sys.exit(f'{len(data)} bytes run into {what} at {wall:08X}: use a smaller --most')
     kept = [lines[i].split('"')[1] for i in files[1:] if not pads[i]]
     names = [os.path.basename(k)[:-2] for k in kept]
     print(f'{stem}.bin: {len(data)} bytes; {len(files) - 1 - len(kept)} files moved apart, '

@@ -63,6 +63,13 @@ keeps its own file, which says "Not a function: a piece of ...". The race has th
   worst of the hand mapping, and the case to try after every change to the tools: the march must say that 0604D380 is a
   piece of 060352E8.
 
+## The moved disc
+
+`make moved` builds a disc in build/disc_moved with the files of five programs pushed apart by bytes that aren't code: 707 of the main
+program's 759 files, 404 of the menu's, 310 of the name entry's, 312 of the backup check's and 229 of the two-player result's. The race's
+code is where it was, but finds the main program's in its new places. The main program and the two-player result have little room after
+them, so their files move by at most 8 and 28 bytes, the others' by up to 60.
+
 ## What goes wrong, and the check for it
 
 These all happened on the race, by hand or by the tool.

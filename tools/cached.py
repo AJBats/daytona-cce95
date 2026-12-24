@@ -16,7 +16,9 @@ printout repeated; otherwise the step runs again and its record is replaced.
 
 The step's last argument is its output folder (build/cce_files, or a test
 disc's): paths in it are kept as <out>/..., and the record's key names it
-<out>, so the same step for another folder finds the same record.
+<out>, so the same step for another folder finds the same record. Another build of
+one of the programs (make disc MENU=...) has records of its own, because the steps
+find it through the environment.
 
 For the art steps, which take minutes and whose inputs (DUSA's and CCE's
 files, the liveries, the tools themselves) rarely change.
@@ -44,6 +46,9 @@ def file_hash(path):
     return h.hexdigest()
 
 
+# the programs' builds, where another one than build/<name>/<name>.bin can stand (Makefile)
+PROGRAMS = {'MAIN': 'main', 'RACE': 'race', 'MENU': 'menu', 'NAME_BIN': 'name', 'BACKUP_BIN': 'backup',
+            'RESULT2P_BIN': 'result2p'}
 OUT = [None]        # the step's output folder
 
 
@@ -172,8 +177,10 @@ def run(tool, args):
 def main():
     tool, args = os.path.abspath(sys.argv[1]), sys.argv[2:]
     OUT[0] = os.path.abspath(args[-1])
+    others = [f'{v}={rel(os.environ[v])}' for v, name in PROGRAMS.items()
+              if os.environ.get(v) and rel(os.environ[v]) != f'build/{name}/{name}.bin']
     key = hashlib.sha1(json.dumps([rel(tool)] + [rel(a) if os.path.exists(a) or a == args[-1] else a
-                                                 for a in args]).encode()).hexdigest()[:16]
+                                                 for a in args] + others).encode()).hexdigest()[:16]
     record_path = os.path.join(CACHE, f'{os.path.splitext(os.path.basename(tool))[0]}-{key}.json')
     if os.path.exists(record_path):
         with open(record_path) as f:

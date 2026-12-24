@@ -28,7 +28,7 @@ DUSA_TRACKS += 23=6 24=7 25=8 26=10 27=11 28=12 29=14 30=15 31=16
 endif
 CCE     := $(ER)/Daytona USA - Circuit Edition (Japan)/Daytona USA - Circuit Edition (Japan) (Track 01).bin
 
-.PHONY: all extract disc main race menu name backup result2p test driving-test clean-disc attract-vis release-patch release release-zip stickviz probe-cce
+.PHONY: all extract disc main race menu name backup result2p test driving-test clean-disc attract-vis release-patch release release-zip stickviz moved moved-others probe-cce
 
 all: disc
 
@@ -167,6 +167,23 @@ disc: extract build/attract/dusa_cars.npz $(MAIN) $(RACE) $(MENU) $(NAME_BIN) $(
 	$(PY) tools/save_name.py $(FILES)
 	$(PY) tools/cave_check.py check extracted/cce $(FILES)
 	$(PY) tools/mkdisc.py "$(CCE_CUE)" $(FILES) $(DISC_OUT) --from "$(DUSA_CUE)" $(DUSA_TRACKS)
+
+# A disc with everything in our programs moved, in build/disc_moved (tools/move_prog.py): if the source
+# had an address wrong, it would show there. The main program goes first, for the others to find it.
+MOVED := MAIN=build/main_moved/main.bin RACE=build/race_moved/race.bin MENU=build/menu_moved/menu.bin \
+	NAME_BIN=build/name_moved/name.bin BACKUP_BIN=build/backup_moved/backup.bin \
+	RESULT2P_BIN=build/result2p_moved/result2p.bin
+moved:
+	$(PY) tools/move_prog.py main --most 8
+	$(MAKE) moved-others $(MOVED)
+	$(MAKE) disc $(MOVED) FILES=build/cce_files_moved DISC_OUT=build/disc_moved
+
+moved-others:
+	$(PY) tools/build_race.py --out $(RACE)
+	$(PY) tools/move_prog.py menu
+	$(PY) tools/move_prog.py name
+	$(PY) tools/move_prog.py backup
+	$(PY) tools/move_prog.py result2p --most 28
 
 race: build/race/race.bin
 

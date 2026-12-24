@@ -13,7 +13,8 @@ It is laid out as src/race is (docs/race_source.md). What differs:
   assemble write `MAIN_<label>`. So this program is built first.
 - **ENDING.BIN is still CCE's file,** and knows this program by number. Until it is source too, a disc whose main
   program has moved can't show the staff roll.
-- **Its end is a wall:** 06019A20, straight after it, is where it keeps the number of the program that runs.
+- **It can grow by 5,598 bytes.** The word straight after it (program_number) is the number of the program that runs, and goes
+  with its end; 0601B000 is where the race builds its drawing lists.
 - **tools/disasm_prog.py made the first version** (docs/program_maps.md says how good its maps are). The names come from
   reading the code, none from an older map. The first line of each file says what the code does. Where the
   library is Sega's, the note gives Sega's name for the routine if what it does and gives back shows which it is; "a guess" marks the rest.
