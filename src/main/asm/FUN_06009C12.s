@@ -1,6 +1,0 @@
-/* FUN_06009C12: CCE's 06009C12-06009C17 */
-    .global FUN_06009C12
-FUN_06009C12:
-    mov.l .L_FUN_0600CA38_06009D34, r3
-    jmp @r3
-    nop

@@ -1,5 +1,0 @@
-/* FUN_0600B1A4: CCE's 0600B1A4-0600B1A7 */
-    .global FUN_0600B1A4
-FUN_0600B1A4:
-    rts
-    mov #0x0, r0

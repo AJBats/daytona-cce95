@@ -1,5 +1,5 @@
 /* FUN_060096D4: CCE's 060096D4-06009737
- * Not a function: a piece of FUN_060095F0. */
+ * Not a function: a piece of copy_text. */
     .global FUN_060096D4
 FUN_060096D4:
     mov.l r5, @-r15

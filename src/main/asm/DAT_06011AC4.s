@@ -15,322 +15,358 @@ DAT_06011B20:
     .byte 0x2E, 0x2E, 0x00, 0x00
     .balign 4
 DAT_06011B24:
-    .4byte FUN_0600E57C
+    .4byte drive_sectors_in
 DAT_06011B28:
-    .4byte FUN_0600E7E4
+    .4byte drive_get_block
 DAT_06011B2C:
-    .4byte FUN_0600E8A8
+    .4byte drive_start_copy
 DAT_06011B30:
-    .4byte FUN_0600E908
+    .4byte drive_end_copy
     .space 32
     .balign 4
 DAT_06011B54:
-    .4byte FUN_0600D744
+    .4byte copy_dma_ready
 DAT_06011B58:
-    .4byte FUN_0600D748
+    .4byte copy_dma_start
 DAT_06011B5C:
-    .4byte FUN_0600D7DE
-    .4byte FUN_0600D93E
-    .4byte FUN_0600D942
-    .4byte FUN_0600D968
-    .4byte FUN_0600D96C
-    .4byte FUN_0600D970
-    .4byte FUN_0600D996
-    .4byte FUN_0600D99A
-    .4byte FUN_0600D99E
-    .4byte FUN_0600D9DC
+    .4byte copy_dma_done
+    .4byte copy_cpu_dma0_ready
+    .4byte copy_cpu_dma0_start
+    .4byte copy_cpu_dma0_done
+    .4byte copy_cpu_dma1_ready
+    .4byte copy_cpu_dma1_start
+    .4byte copy_cpu_dma1_done
+    .4byte copy_words_ready
+    .4byte copy_words_start
+    .4byte copy_words_done
 DAT_06011B84:
-    .4byte FUN_06008F98
-    .4byte FUN_06008F9E
-    .4byte FUN_06008FA4
-    .4byte FUN_06008FAA
-    .4byte FUN_06008FB0
-    .4byte FUN_06008FB6
-    .4byte FUN_06008FBC
-    .4byte FUN_06008FC2
-    .4byte FUN_06008FC8
-    .4byte FUN_06008FCE
-    .4byte FUN_06008FD4
-    .4byte FUN_06008FDA
-    .4byte FUN_06008FE0
-    .4byte FUN_06008FE6
-    .4byte FUN_06008FEC
-    .4byte FUN_06008FF2
-    .4byte FUN_06008FF8
-    .4byte FUN_06008FFE
-    .4byte FUN_06009004
-    .4byte FUN_0600900A
-    .4byte FUN_06009010
-    .4byte FUN_06009016
-    .4byte FUN_0600901C
-    .4byte FUN_06009022
-    .4byte FUN_06009028
-    .4byte FUN_0600902E
-    .4byte FUN_06009034
-    .4byte FUN_0600903A
-    .4byte FUN_06009040
-    .4byte FUN_06009046
-    .4byte FUN_0600904C
-    .4byte FUN_06009052
-    .4byte FUN_06009058
-    .4byte FUN_0600905E
-    .4byte FUN_06009064
-    .4byte FUN_0600906A
-    .4byte FUN_06009070
-    .4byte FUN_06009076
-    .4byte FUN_0600907C
-    .4byte FUN_06009082
-    .4byte FUN_06009088
-    .4byte FUN_0600908E
-    .4byte FUN_06009094
-    .4byte FUN_0600909A
-    .4byte FUN_060090A0
-    .4byte FUN_060090A6
-    .4byte FUN_060090AC
-    .4byte FUN_060090B2
-    .4byte FUN_060090B8
-    .4byte FUN_060090BE
-    .4byte FUN_060090C4
-    .4byte FUN_060090CA
-    .4byte FUN_060090D0
-    .4byte FUN_060090D6
-    .4byte FUN_060090DC
-    .4byte FUN_060090E2
-    .4byte FUN_060090E8
-    .4byte FUN_060090EE
-    .4byte FUN_060090F4
-    .4byte FUN_060090FA
-    .4byte FUN_06009100
-    .4byte FUN_06009106
-    .4byte FUN_0600910C
-    .4byte FUN_06009112
-    .4byte FUN_06009118
-    .4byte FUN_0600911E
-    .4byte FUN_06009124
-    .4byte FUN_0600912A
-    .4byte FUN_06009130
-    .4byte FUN_06009136
-    .4byte FUN_0600913C
-    .4byte FUN_06009142
-    .4byte FUN_06009148
-    .4byte FUN_0600914E
-    .4byte FUN_06009154
-    .4byte FUN_0600915A
-    .4byte FUN_06009160
-    .4byte FUN_06009166
-    .4byte FUN_0600916C
-    .4byte FUN_06009172
-    .4byte FUN_06009178
-    .4byte FUN_0600917E
-    .4byte FUN_06009184
-    .4byte FUN_0600918A
-    .4byte FUN_06009190
-    .4byte FUN_06009196
-    .4byte FUN_0600919C
-    .4byte FUN_060091A2
-    .4byte FUN_060091A8
-    .4byte FUN_060091AE
-    .4byte FUN_060091B4
-    .4byte FUN_060091BA
-    .4byte FUN_060091C0
-    .4byte FUN_060091C6
-    .4byte FUN_060091CC
-    .4byte FUN_060091D2
-    .4byte FUN_060091D8
-    .4byte FUN_060091DE
-    .4byte FUN_060091E4
-    .4byte FUN_060091EA
-    .4byte FUN_060091F0
-    .4byte FUN_060091F6
-    .4byte FUN_060091FC
-    .4byte FUN_06009202
-    .4byte FUN_06009208
-    .4byte FUN_0600920E
-    .4byte FUN_06009214
-    .4byte FUN_0600921A
-    .4byte FUN_06009220
-    .4byte FUN_06009226
-    .4byte FUN_0600922C
-    .4byte FUN_06009232
-    .4byte FUN_06009238
-    .4byte FUN_0600923E
-    .4byte FUN_06009244
-    .4byte FUN_0600924A
-    .4byte FUN_06009250
-    .4byte FUN_06009256
-    .4byte FUN_0600925C
-    .4byte FUN_06009262
-    .4byte FUN_06009268
-    .4byte FUN_0600926E
-    .4byte FUN_06009274
-    .4byte FUN_0600927A
-    .4byte FUN_06009280
-    .4byte FUN_06009286
-    .4byte FUN_0600928C
-    .4byte FUN_06009292
-    .4byte FUN_06009298
-    .4byte FUN_0600929E
-    .4byte FUN_060092A4
-    .4byte FUN_060092AA
-    .4byte FUN_060092B0
-    .4byte FUN_060092B6
-    .4byte FUN_060092BC
-    .4byte FUN_060092C2
-    .4byte FUN_060092C8
-    .4byte FUN_060092CE
-    .4byte FUN_060092D4
-    .4byte FUN_060092DA
-    .4byte FUN_060092E0
-    .4byte FUN_060092E6
-    .4byte FUN_060092EC
-    .4byte FUN_060092F2
-    .4byte FUN_060092F8
-    .4byte FUN_060092FE
-    .4byte FUN_06009304
-    .4byte FUN_0600930A
-    .4byte FUN_06009310
-    .4byte FUN_06009316
-    .4byte FUN_0600931C
-    .4byte FUN_06009322
-    .4byte FUN_06009328
-    .4byte FUN_0600932E
-    .4byte FUN_06009334
-    .4byte FUN_0600933A
-    .4byte FUN_06009340
-    .4byte FUN_06009346
-    .4byte FUN_0600934C
-    .4byte FUN_06009352
-    .4byte FUN_06009358
-    .4byte FUN_0600935E
-    .4byte FUN_06009364
-    .4byte FUN_0600936A
-    .4byte FUN_06009370
-    .4byte FUN_06009376
-    .4byte FUN_0600937C
-    .4byte FUN_06009382
-    .4byte FUN_06009388
-    .4byte FUN_0600938E
-    .4byte FUN_06009394
-    .4byte FUN_0600939A
-    .4byte FUN_060093A0
-    .4byte FUN_060093A6
-    .4byte FUN_060093AC
-    .4byte FUN_060093B2
-    .4byte FUN_060093B8
-    .4byte FUN_060093BE
-    .4byte FUN_060093C4
-    .4byte FUN_060093CA
-    .4byte FUN_060093D0
-    .4byte FUN_060093D6
-    .4byte FUN_060093DC
-    .4byte FUN_060093E2
-    .4byte FUN_060093E8
-    .4byte FUN_060093EE
-    .4byte FUN_060093F4
-    .4byte FUN_060093FA
-    .4byte FUN_06009400
-    .4byte FUN_06009406
-    .4byte FUN_0600940C
-    .4byte FUN_06009412
-    .4byte FUN_06009418
-    .4byte FUN_0600941E
-    .4byte FUN_06009424
-    .4byte FUN_0600942A
-    .4byte FUN_06009430
-    .4byte FUN_06009436
-    .4byte FUN_0600943C
-    .4byte FUN_06009442
-    .4byte FUN_06009448
-    .4byte FUN_0600944E
-    .4byte FUN_06009454
-    .4byte FUN_0600945A
-    .4byte FUN_06009460
-    .4byte FUN_06009466
-    .4byte FUN_0600946C
-    .4byte FUN_06009472
-    .4byte FUN_06009478
-    .4byte FUN_0600947E
-    .4byte FUN_06009484
-    .4byte FUN_0600948A
-    .4byte FUN_06009490
-    .4byte FUN_06009496
-    .4byte FUN_0600949C
-    .4byte FUN_060094A2
-    .4byte FUN_060094A8
-    .4byte FUN_060094AE
-    .4byte FUN_060094B4
-    .4byte FUN_060094BA
-    .4byte FUN_060094C0
-    .4byte FUN_060094C6
-    .4byte FUN_060094CC
-    .4byte FUN_060094D2
-    .4byte FUN_060094D8
-    .4byte FUN_060094DE
-    .4byte FUN_060094E4
-    .4byte FUN_060094EA
-    .4byte FUN_060094F0
-    .4byte FUN_060094F6
-    .4byte FUN_060094FC
-    .4byte FUN_06009502
-    .4byte FUN_06009508
-    .4byte FUN_0600950E
-    .4byte FUN_06009514
-    .4byte FUN_0600951A
-    .4byte FUN_06009520
-    .4byte FUN_06009526
-    .4byte FUN_0600952C
-    .4byte FUN_06009532
-    .4byte FUN_06009538
-    .4byte FUN_0600953E
-    .4byte FUN_06009544
-    .4byte FUN_0600954A
-    .4byte FUN_06009550
-    .4byte FUN_06009556
-    .4byte FUN_0600955C
-    .4byte FUN_06009562
-    .4byte FUN_06009568
-    .4byte FUN_0600956E
-    .4byte FUN_06009574
-    .4byte FUN_0600957A
-    .4byte FUN_06009580
-    .4byte FUN_06009586
-    .4byte FUN_0600958C
-    .4byte FUN_06009592
-DAT_06011F84:
+    .4byte interrupt_00
+    .4byte interrupt_01
+    .4byte interrupt_02
+    .4byte interrupt_03
+    .4byte interrupt_04
+    .4byte interrupt_05
+    .4byte interrupt_06
+    .4byte interrupt_07
+    .4byte interrupt_08
+    .4byte interrupt_09
+    .4byte interrupt_0a
+    .4byte interrupt_0b
+    .4byte interrupt_0c
+    .4byte interrupt_0d
+    .4byte interrupt_0e
+    .4byte interrupt_0f
+    .4byte interrupt_10
+    .4byte interrupt_11
+    .4byte interrupt_12
+    .4byte interrupt_13
+    .4byte interrupt_14
+    .4byte interrupt_15
+    .4byte interrupt_16
+    .4byte interrupt_17
+    .4byte interrupt_18
+    .4byte interrupt_19
+    .4byte interrupt_1a
+    .4byte interrupt_1b
+    .4byte interrupt_1c
+    .4byte interrupt_1d
+    .4byte interrupt_1e
+    .4byte interrupt_1f
+    .4byte interrupt_20
+    .4byte interrupt_21
+    .4byte interrupt_22
+    .4byte interrupt_23
+    .4byte interrupt_24
+    .4byte interrupt_25
+    .4byte interrupt_26
+    .4byte interrupt_27
+    .4byte interrupt_28
+    .4byte interrupt_29
+    .4byte interrupt_2a
+    .4byte interrupt_2b
+    .4byte interrupt_2c
+    .4byte interrupt_2d
+    .4byte interrupt_2e
+    .4byte interrupt_2f
+    .4byte interrupt_30
+    .4byte interrupt_31
+    .4byte interrupt_32
+    .4byte interrupt_33
+    .4byte interrupt_34
+    .4byte interrupt_35
+    .4byte interrupt_36
+    .4byte interrupt_37
+    .4byte interrupt_38
+    .4byte interrupt_39
+    .4byte interrupt_3a
+    .4byte interrupt_3b
+    .4byte interrupt_3c
+    .4byte interrupt_3d
+    .4byte interrupt_3e
+    .4byte interrupt_3f
+    .4byte interrupt_40
+    .4byte interrupt_41
+    .4byte interrupt_42
+    .4byte interrupt_43
+    .4byte interrupt_44
+    .4byte interrupt_45
+    .4byte interrupt_46
+    .4byte interrupt_47
+    .4byte interrupt_48
+    .4byte interrupt_49
+    .4byte interrupt_4a
+    .4byte interrupt_4b
+    .4byte interrupt_4c
+    .4byte interrupt_4d
+    .4byte interrupt_4e
+    .4byte interrupt_4f
+    .4byte interrupt_50
+    .4byte interrupt_51
+    .4byte interrupt_52
+    .4byte interrupt_53
+    .4byte interrupt_54
+    .4byte interrupt_55
+    .4byte interrupt_56
+    .4byte interrupt_57
+    .4byte interrupt_58
+    .4byte interrupt_59
+    .4byte interrupt_5a
+    .4byte interrupt_5b
+    .4byte interrupt_5c
+    .4byte interrupt_5d
+    .4byte interrupt_5e
+    .4byte interrupt_5f
+    .4byte interrupt_60
+    .4byte interrupt_61
+    .4byte interrupt_62
+    .4byte interrupt_63
+    .4byte interrupt_64
+    .4byte interrupt_65
+    .4byte interrupt_66
+    .4byte interrupt_67
+    .4byte interrupt_68
+    .4byte interrupt_69
+    .4byte interrupt_6a
+    .4byte interrupt_6b
+    .4byte interrupt_6c
+    .4byte interrupt_6d
+    .4byte interrupt_6e
+    .4byte interrupt_6f
+    .4byte interrupt_70
+    .4byte interrupt_71
+    .4byte interrupt_72
+    .4byte interrupt_73
+    .4byte interrupt_74
+    .4byte interrupt_75
+    .4byte interrupt_76
+    .4byte interrupt_77
+    .4byte interrupt_78
+    .4byte interrupt_79
+    .4byte interrupt_7a
+    .4byte interrupt_7b
+    .4byte interrupt_7c
+    .4byte interrupt_7d
+    .4byte interrupt_7e
+    .4byte interrupt_7f
+    .4byte interrupt_80
+    .4byte interrupt_81
+    .4byte interrupt_82
+    .4byte interrupt_83
+    .4byte interrupt_84
+    .4byte interrupt_85
+    .4byte interrupt_86
+    .4byte interrupt_87
+    .4byte interrupt_88
+    .4byte interrupt_89
+    .4byte interrupt_8a
+    .4byte interrupt_8b
+    .4byte interrupt_8c
+    .4byte interrupt_8d
+    .4byte interrupt_8e
+    .4byte interrupt_8f
+    .4byte interrupt_90
+    .4byte interrupt_91
+    .4byte interrupt_92
+    .4byte interrupt_93
+    .4byte interrupt_94
+    .4byte interrupt_95
+    .4byte interrupt_96
+    .4byte interrupt_97
+    .4byte interrupt_98
+    .4byte interrupt_99
+    .4byte interrupt_9a
+    .4byte interrupt_9b
+    .4byte interrupt_9c
+    .4byte interrupt_9d
+    .4byte interrupt_9e
+    .4byte interrupt_9f
+    .4byte interrupt_a0
+    .4byte interrupt_a1
+    .4byte interrupt_a2
+    .4byte interrupt_a3
+    .4byte interrupt_a4
+    .4byte interrupt_a5
+    .4byte interrupt_a6
+    .4byte interrupt_a7
+    .4byte interrupt_a8
+    .4byte interrupt_a9
+    .4byte interrupt_aa
+    .4byte interrupt_ab
+    .4byte interrupt_ac
+    .4byte interrupt_ad
+    .4byte interrupt_ae
+    .4byte interrupt_af
+    .4byte interrupt_b0
+    .4byte interrupt_b1
+    .4byte interrupt_b2
+    .4byte interrupt_b3
+    .4byte interrupt_b4
+    .4byte interrupt_b5
+    .4byte interrupt_b6
+    .4byte interrupt_b7
+    .4byte interrupt_b8
+    .4byte interrupt_b9
+    .4byte interrupt_ba
+    .4byte interrupt_bb
+    .4byte interrupt_bc
+    .4byte interrupt_bd
+    .4byte interrupt_be
+    .4byte interrupt_bf
+    .4byte interrupt_c0
+    .4byte interrupt_c1
+    .4byte interrupt_c2
+    .4byte interrupt_c3
+    .4byte interrupt_c4
+    .4byte interrupt_c5
+    .4byte interrupt_c6
+    .4byte interrupt_c7
+    .4byte interrupt_c8
+    .4byte interrupt_c9
+    .4byte interrupt_ca
+    .4byte interrupt_cb
+    .4byte interrupt_cc
+    .4byte interrupt_cd
+    .4byte interrupt_ce
+    .4byte interrupt_cf
+    .4byte interrupt_d0
+    .4byte interrupt_d1
+    .4byte interrupt_d2
+    .4byte interrupt_d3
+    .4byte interrupt_d4
+    .4byte interrupt_d5
+    .4byte interrupt_d6
+    .4byte interrupt_d7
+    .4byte interrupt_d8
+    .4byte interrupt_d9
+    .4byte interrupt_da
+    .4byte interrupt_db
+    .4byte interrupt_dc
+    .4byte interrupt_dd
+    .4byte interrupt_de
+    .4byte interrupt_df
+    .4byte interrupt_e0
+    .4byte interrupt_e1
+    .4byte interrupt_e2
+    .4byte interrupt_e3
+    .4byte interrupt_e4
+    .4byte interrupt_e5
+    .4byte interrupt_e6
+    .4byte interrupt_e7
+    .4byte interrupt_e8
+    .4byte interrupt_e9
+    .4byte interrupt_ea
+    .4byte interrupt_eb
+    .4byte interrupt_ec
+    .4byte interrupt_ed
+    .4byte interrupt_ee
+    .4byte interrupt_ef
+    .4byte interrupt_f0
+    .4byte interrupt_f1
+    .4byte interrupt_f2
+    .4byte interrupt_f3
+    .4byte interrupt_f4
+    .4byte interrupt_f5
+    .4byte interrupt_f6
+    .4byte interrupt_f7
+    .4byte interrupt_f8
+    .4byte interrupt_f9
+    .4byte interrupt_fa
+    .4byte interrupt_fb
+    .4byte interrupt_fc
+    .4byte interrupt_fd
+    .4byte interrupt_fe
+    .4byte interrupt_ff
+    /* Frames since the start. */
+    .global frame_count
+frame_count:
     .byte 0x00, 0x00, 0x00, 0x00
 DAT_06011F88:
     .byte 0x00
-DAT_06011F89:
+    /* 1 when the main loop has finished a frame, 0 while it works. */
+    .global frame_ready
+frame_ready:
     .byte 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
-DAT_06011F90:
+    /* 1: do_soft_reset is to run. */
+    .global soft_reset_asked
+soft_reset_asked:
     .byte 0x00
-DAT_06011F91:
+    /* 0: do_soft_reset does nothing. */
+    .global soft_reset_on
+soft_reset_on:
     .byte 0x00, 0x00, 0x00
-DAT_06011F94:
+    /* How far the start has come, for looking at with a debugger. */
+    .global boot_step
+boot_step:
     .byte 0x00, 0x00, 0x00, 0x00
-DAT_06011F98:
+    /* Bit 0: vblank_out doesn't read the pads. */
+    .global pads_off
+pads_off:
     .byte 0x00
-DAT_06011F99:
+    /* 1: this VBlank shows a new frame. */
+    .global frame_shown
+frame_shown:
     .byte 0x00
-DAT_06011F9A:
+    /* Set to 1 to wait; vblank_in clears it. */
+    .global vblank_in_wait
+vblank_in_wait:
     .byte 0x00
-DAT_06011F9B:
+    /* The same for vblank_out. */
+    .global vblank_out_wait
+vblank_out_wait:
     .byte 0x00
-DAT_06011F9C:
+    /* 1 a frame each VBlank, 2 each two; vblank_in's. */
+    .global vblank_in_mode
+vblank_in_mode:
     .byte 0x00
-DAT_06011F9D:
+    /* The same, vblank_out's. */
+    .global vblank_out_mode
+vblank_out_mode:
     .byte 0x00, 0x00
-DAT_06011F9F:
+    /* 0: run_vblank_routines does nothing. */
+    .global vblank_routines_on
+vblank_routines_on:
     .byte 0x00, 0x00, 0x00, 0x00, 0x00
-DAT_06011FA4:
+    /* VBlanks since the last frame. */
+    .global ticks
+ticks:
     .2byte 0x0000
-DAT_06011FA6:
+    /* 1 or 2. */
+    .global ticks_per_frame
+ticks_per_frame:
     .2byte 0x0000
-DAT_06011FA8:
+    /* Four addresses, 0 = free. */
+    .global vblank_routines
+vblank_routines:
     .byte 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
-DAT_06011FB8:
+    /* 0 while a file is loading. */
+    .global not_loading
+not_loading:
     .2byte 0x0000
-DAT_06011FBA:
+    /* The HIRQ flags when watch_cd_drive saw the disc changed. */
+    .global cd_flags_at_change
+cd_flags_at_change:
     .2byte 0x0000
-DAT_06011FBC:
+    /* The file library's memory, for eight open files. */
+    .global gfs_memory_area
+gfs_memory_area:
     .space 4512

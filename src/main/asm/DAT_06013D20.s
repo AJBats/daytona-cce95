@@ -8,9 +8,13 @@ DAT_06013D24:
     .2byte 0x0100
 DAT_06013D26:
     .2byte 0x0040
-DAT_06013D28:
+    /* The free task records. */
+    .global free_tasks
+free_tasks:
     .space 128
-DAT_06013DA8:
+    /* The free blocks. */
+    .global free_blocks
+free_blocks:
     .space 1024
 DAT_060141A8:
     .space 4096

@@ -1,0 +1,26 @@
+/* xband_vblank: CCE's 06007FBA-06007FE3
+ * The modem library's work in VBlank. */
+    .global xband_vblank
+xband_vblank:
+    mov.l .L_pool_06007FE0, r1
+    mov.l @r1, r2
+    jmp @r2
+    nop
+    .2byte 0xFFFF
+    .balign 4
+.L_pool_06007FC4:
+    .4byte 0x06002FC8
+.L_xband_error_06007FC8:
+    .4byte xband_error
+.L_DAT_06013374_06007FCC:
+    .4byte DAT_06013374
+.L_pool_06007FD0:
+    .4byte 0x20100063
+.L_pool_06007FD4:
+    .4byte 0x2010001F
+.L_leave_game_06007FD8:
+    .4byte leave_game
+.L_link_error_06007FDC:
+    .4byte link_error
+.L_pool_06007FE0:
+    .4byte 0x06002FDC
