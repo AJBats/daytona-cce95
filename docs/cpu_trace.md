@@ -47,9 +47,9 @@ as above. Ms a tick:
 | slave, work | 20.0 | 19.7 | 27.0 | 29.1 |
 | slave idle before the master is done | 8.7 | 8.6 | 12.9 | 13.6 |
 
-16 ticks were late: 10 on the first lap, 8 of those in one stretch where every other tick was, 5 on the second lap and
-one on the third. An untouched disc on the same drive had 10 late in the first 640 ticks, as the trace disc did, 8 of
-them in the same places.
+16 ticks were late, nearly all at one place, points 348 to 361 of the racing line's 614, on each of the three laps, where every
+other tick is late with cars close by; two came just after the start. An untouched disc on the same drive had 11 (the
+trace's own 0.6 ms makes the difference), 7 of them in that place on the first lap.
 
 Every late tick is the same story (`line ... 84 87` shows it). ai_cars_slave, the computer's cars' driving, is the slave's
 last job: it starts after the master's own share, some 29 ms into a heavy tick, takes 4.5 ms and more, and is still running when
@@ -60,3 +60,26 @@ job, and while the master draws the player's car and its share of the others.
 Largest stages, ms a tick: the course 13.6 on the master and 12.9 on the slave; the player's car drawn 2.3; the computer's
 cars drawn 1.4 and 1.3; their driving 1.9 and 4.5; linking the list 1.2 and 1.2; contacts 1.3; the player's
 driving 1.2.
+
+Dinosaur Canyon and Desert City, 1,300 ticks each, had no late tick. Desert City came near, 30.7 ms of the master's work at most.
+
+## The arcade AI's disc
+
+The arcade-ai branch at e76b579 on its own disc of that day (disc_ai2), the same drives:
+
+| | today | arcade AI |
+|---|---|---|
+| Three Seven, late of 1,300, nothing stamped | 11 | 23 |
+| the computer's cars' driving, master | 1.89 | 2.32 |
+| the same, slave | 4.53 | 4.80 |
+| master done after, mean | 25.7 | 26.2 |
+
+The cars drive differently, so the two races aren't the same race: one run each says which way it goes, not how far.
+
+## The slow place on Dinosaur Canyon
+
+Near x 44, z -485 (racing line points 1107 to 1127) 6 ticks in a row are late today, 14 with the arcade AI (1,500 ticks, traced). It is
+the player's own car: player_car_tick goes from 1.4 ms to between 8 and 17. cpu_prof on the untouched disc at tick 1393: 13.8 ms in
+ground_find_in_list, which tries a map square's pieces of ground one by one: four times for the corners (corner_contact), four
+for the wheels (car_on_ground), once for the road's direction, 1.5 ms each. The arcade AI adds
+about 1.5 ms to those ticks, mostly the cars drawn close by (1.1) and their driving (0.3).
