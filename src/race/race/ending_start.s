@@ -160,7 +160,7 @@ ending_start:
 .L_pool_060321C0:
     .4byte 0x002B0000
 .L_pool_060321C4:
-    .4byte DAT_0604F4C8
+    .4byte s_end_bin_name
 .L_pool_060321C8:
     .4byte main_load_blocks
 .L_COURSE_060321CC:

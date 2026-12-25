@@ -545,7 +545,7 @@ race_load:
 .L_pool_0602919C:
     .4byte 0x002BB000
 .L_pool_060291A0:
-    .4byte DAT_0604ECE0
+    .4byte xberr_bin_name
 .L_pool_060291A4:
     .4byte main_load_file
 .L_pool_060291A8:

@@ -340,13 +340,13 @@ race_start_loaded:  /* load_attract_half in src/main comes back here */
 .L_IS_ATTRACT_060293D4:
     .4byte IS_ATTRACT
 .L_pool_060293D8:
-    .4byte DAT_0604ECF0
+    .4byte rank_bin_name
 .L_pool_060293DC:
     /* == Ultimate: attract_choice == */
 .L_pool_attract_choice_demo_load_at:
     .4byte main_load_attract_half  /* was 0604ECFC, "DEMOTTL.BIN" */
 .L_pool_060293E0:
-    .4byte DAT_0604ED08
+    .4byte screen_bin_name
 .L_COURSE_060293E4:
     .4byte COURSE
 .L_load_ground_060293E8:
@@ -354,7 +354,7 @@ race_start_loaded:  /* load_attract_half in src/main comes back here */
 .L_tuning_tables_060293EC:
     .4byte tuning_tables
 .L_pool_060293F0:
-    .4byte DAT_0604ED14
+    .4byte cmvdata_bin_name
 .L_pool_060293F4:
     .4byte main_load_file
 .L_recording_start_060293F8:

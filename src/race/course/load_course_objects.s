@@ -105,9 +105,9 @@ load_course_objects:
 .L_pool_06041170:
     .4byte COURSE_MODEL_15D
 .L_pool_06041174:
-    .4byte DAT_0604EC56
+    .4byte obj_mdl_text
 .L_pool_06041178:
-    .4byte DAT_0604EC61
+    .4byte obj_tex_text
 .L_COURSE_0604117C:
     .4byte COURSE
 .L_pool_06041180:

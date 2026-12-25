@@ -58,9 +58,9 @@ load_sector_map:
 .L_TWO_PLAYER_060339CC:
     .4byte TWO_PLAYER
 .L_pool_060339D0:
-    .4byte DAT_0604F518
+    .4byte coursex_mdl_text
 .L_pool_060339D4:
-    .4byte DAT_0604F524
+    .4byte csx_2_mdl_text
 .L_pool_060339D8:
     .4byte COURSE_MODELS
 .L_load_models_060339DC:
@@ -132,11 +132,11 @@ load_sector_map:
 .L_pool_06033A60:
     .4byte SHARED_MODE
 .L_pool_06033A64:
-    .4byte DAT_0604F52E
+    .4byte csx_blk_bin_text
 .L_pool_06033A68:
-    .4byte DAT_0604F53A
+    .4byte csx_1_blk_text
 .L_pool_06033A6C:
-    .4byte DAT_0604F544
+    .4byte csx_2_blk_text
 .L_pool_06033A70:
     .4byte 0x060ED100
 .L_sector_map_load_06033A74:

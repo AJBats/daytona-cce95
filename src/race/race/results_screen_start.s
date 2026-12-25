@@ -149,7 +149,7 @@ results_screen_start:
 .L_pool_06032F54:
     .4byte 0x002B0000
 .L_pool_06032F58:
-    .4byte DAT_0604F50C
+    .4byte result_bin_name
 .L_pool_06032F5C:
     .4byte main_load_blocks
 .L_SCENE_TICKS_06032F60:

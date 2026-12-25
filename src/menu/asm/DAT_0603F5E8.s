@@ -1233,7 +1233,7 @@ DAT_06057944:
     .byte 0x00, 0x00, 0x00, 0x00
 TEXTURE_SPACE:
     .byte 0x00, 0x00, 0x00, 0x00
-    /* The kernel's interrupt vectors the backup library changes, meanwhile. */
+    /* The kernel's routine at 06000340 (SCU interrupt mask), put aside while the backup library runs. */
 backup_vector_1:
     .byte 0x00, 0x00, 0x00, 0x00
 backup_vector_2:

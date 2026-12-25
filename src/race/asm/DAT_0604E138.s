@@ -2822,32 +2822,15 @@ DAT_0604EC50:
 DAT_0604EC54:
     .2byte 0x4353
 .L_wpool_0604EC56:
-DAT_0604EC56:
-    .2byte 0x3F4F
-.L_wpool_0604EC58:
-    .2byte 0x424A
-.L_wpool_0604EC5A:
-    .2byte 0x2E4D
-.L_wpool_0604EC5C:
-    .2byte 0x444C
-.L_wpool_0604EC5E:
-    .byte 0x00
+obj_mdl_text:
+    .asciz "?OBJ.MDL"
 DAT_0604EC5F:
     .byte 0x43
 .L_wpool_0604EC60:
     .byte 0x53
-DAT_0604EC61:
-    .byte 0x3F
-.L_wpool_0604EC62:
-    .2byte 0x4F42
-.L_wpool_0604EC64:
-    .2byte 0x4A2E
-.L_wpool_0604EC66:
-    .2byte 0x5445
-.L_wpool_0604EC68:
-    .2byte 0x5800
-.L_wpool_0604EC6A:
-    .2byte 0x0000
+obj_tex_text:
+    .asciz "?OBJ.TEX"
+    .byte 0x00, 0x00
     .balign 4
 .L_pool_0604EC6C:
 DAT_0604EC6C:
@@ -2958,17 +2941,8 @@ DAT_0604ECC8:
 .L_wpool_0604ECDE:
     .2byte 0x0000
 .L_wpool_0604ECE0:
-DAT_0604ECE0:
-    .2byte 0x5842
-.L_wpool_0604ECE2:
-    .2byte 0x4552
-.L_wpool_0604ECE4:
-    .2byte 0x522E
-.L_wpool_0604ECE6:
-    .2byte 0x4249
-.L_wpool_0604ECE8:
-    .2byte 0x4E00
-.L_wpool_0604ECEA:
+xberr_bin_name:
+    .asciz "XBERR.BIN"
 DAT_0604ECEA:
     .2byte 0x0001
 .L_wpool_0604ECEC:
@@ -2976,58 +2950,16 @@ DAT_0604ECEA:
 .L_wpool_0604ECEE:
     .2byte 0x04FF
 .L_wpool_0604ECF0:
-DAT_0604ECF0:
-    .2byte 0x5241
-.L_wpool_0604ECF2:
-    .2byte 0x4E4B
-.L_wpool_0604ECF4:
-    .2byte 0x2E42
-.L_wpool_0604ECF6:
-    .2byte 0x494E
-.L_wpool_0604ECF8:
-    .2byte 0x00FF
-.L_wpool_0604ECFA:
-    .2byte 0xFFFF
-.L_wpool_0604ECFC:
-DAT_0604ECFC:
-    .2byte 0x4445
-.L_wpool_0604ECFE:
-    .2byte 0x4D4F
-.L_wpool_0604ED00:
-    .2byte 0x5454
-.L_wpool_0604ED02:
-    .2byte 0x4C2E
-.L_wpool_0604ED04:
-    .2byte 0x4249
-.L_wpool_0604ED06:
-    .2byte 0x4E00
-.L_wpool_0604ED08:
-DAT_0604ED08:
-    .2byte 0x5343
-.L_wpool_0604ED0A:
-    .2byte 0x5245
-.L_wpool_0604ED0C:
-    .2byte 0x454E
-.L_wpool_0604ED0E:
-    .2byte 0x2E42
-.L_wpool_0604ED10:
-    .2byte 0x494E
-.L_wpool_0604ED12:
-    .2byte 0x00FF
-.L_wpool_0604ED14:
-DAT_0604ED14:
-    .2byte 0x434D
-.L_wpool_0604ED16:
-    .2byte 0x5644
-.L_wpool_0604ED18:
-    .2byte 0x4154
-.L_wpool_0604ED1A:
-    .2byte 0x412E
-.L_wpool_0604ED1C:
-    .2byte 0x4249
-.L_wpool_0604ED1E:
-    .2byte 0x4E00
-.L_wpool_0604ED20:
+rank_bin_name:
+    .asciz "RANK.BIN"
+    .byte 0xFF, 0xFF, 0xFF
+demottl_bin_name:
+    .asciz "DEMOTTL.BIN"
+screen_bin_name:
+    .asciz "SCREEN.BIN"
+    .byte 0xFF
+cmvdata_bin_name:
+    .asciz "CMVDATA.BIN"
 DAT_0604ED20:
     .2byte 0x007F
 .L_wpool_0604ED22:
@@ -4794,36 +4726,12 @@ DAT_0604F3CE:
 .L_wpool_0604F3D6:
     .2byte 0x1FFF
 .L_wpool_0604F3D8:
-DAT_0604F3D8:
-    .2byte 0x4348
-.L_wpool_0604F3DA:
-    .2byte 0x414E
-.L_wpool_0604F3DC:
-    .2byte 0x4745
-.L_wpool_0604F3DE:
-    .2byte 0x4421
-.L_wpool_0604F3E0:
-    .2byte 0x00FF
-.L_wpool_0604F3E2:
-    .2byte 0xFFFF
-.L_wpool_0604F3E4:
-DAT_0604F3E4:
-    .2byte 0x536C
-.L_wpool_0604F3E6:
-    .2byte 0x762D
-.L_wpool_0604F3E8:
-    .2byte 0x4348
-.L_wpool_0604F3EA:
-    .2byte 0x414E
-.L_wpool_0604F3EC:
-    .2byte 0x4745
-.L_wpool_0604F3EE:
-    .2byte 0x4421
-.L_wpool_0604F3F0:
-    .2byte 0x0000
-.L_wpool_0604F3F2:
-    .2byte 0x0000
-.L_wpool_0604F3F4:
+changed_text:
+    .asciz "CHANGED!"
+    .byte 0xFF, 0xFF, 0xFF
+slv_changed_text:
+    .asciz "Slv-CHANGED!"
+    .byte 0x00, 0x00, 0x00
 DAT_0604F3F4:
     .2byte 0x1413
 .L_wpool_0604F3F6:
@@ -5045,19 +4953,9 @@ DAT_0604F4B6:
 .L_wpool_0604F4C6:
     .2byte 0x03DE
 .L_wpool_0604F4C8:
-DAT_0604F4C8:
-    .2byte 0x535F
-.L_wpool_0604F4CA:
-    .2byte 0x454E
-.L_wpool_0604F4CC:
-    .2byte 0x442E
-.L_wpool_0604F4CE:
-    .2byte 0x4249
-.L_wpool_0604F4D0:
-    .2byte 0x4E00
-.L_wpool_0604F4D2:
-    .2byte 0x0000
-.L_wpool_0604F4D4:
+s_end_bin_name:
+    .asciz "S_END.BIN"
+    .byte 0x00, 0x00
 DAT_0604F4D4:
     .2byte 0x01A0
 .L_wpool_0604F4D6:
@@ -5118,409 +5016,81 @@ DAT_0604F504:
 .L_wpool_0604F50A:
     .2byte 0x1C20
 .L_wpool_0604F50C:
-DAT_0604F50C:
-    .2byte 0x5245
-.L_wpool_0604F50E:
-    .2byte 0x5355
-.L_wpool_0604F510:
-    .2byte 0x4C54
-.L_wpool_0604F512:
-    .2byte 0x2E42
-.L_wpool_0604F514:
-    .2byte 0x494E
-.L_wpool_0604F516:
-    .2byte 0x0000
-.L_wpool_0604F518:
-DAT_0604F518:
-    .2byte 0x434F
-.L_wpool_0604F51A:
-    .2byte 0x5552
-.L_wpool_0604F51C:
-    .2byte 0x5345
-.L_wpool_0604F51E:
-    .2byte 0x782E
-.L_wpool_0604F520:
-    .2byte 0x4D44
-.L_wpool_0604F522:
-    .2byte 0x4C00
-.L_wpool_0604F524:
-DAT_0604F524:
-    .2byte 0x4353
-.L_wpool_0604F526:
-    .2byte 0x785F
-.L_wpool_0604F528:
-    .2byte 0x322E
-.L_wpool_0604F52A:
-    .2byte 0x4D44
-.L_wpool_0604F52C:
-    .2byte 0x4C00
-.L_wpool_0604F52E:
-DAT_0604F52E:
-    .2byte 0x4353
-.L_wpool_0604F530:
-    .2byte 0x785F
-.L_wpool_0604F532:
-    .2byte 0x424C
-.L_wpool_0604F534:
-    .2byte 0x4B2E
-.L_wpool_0604F536:
-    .2byte 0x4249
-.L_wpool_0604F538:
-    .2byte 0x4E00
-.L_wpool_0604F53A:
-DAT_0604F53A:
-    .2byte 0x4353
-.L_wpool_0604F53C:
-    .2byte 0x785F
-.L_wpool_0604F53E:
-    .2byte 0x312E
-.L_wpool_0604F540:
-    .2byte 0x424C
-.L_wpool_0604F542:
-    .2byte 0x4B00
-.L_wpool_0604F544:
-DAT_0604F544:
-    .2byte 0x4353
-.L_wpool_0604F546:
-    .2byte 0x785F
-.L_wpool_0604F548:
-    .2byte 0x322E
-.L_wpool_0604F54A:
-    .2byte 0x424C
-.L_wpool_0604F54C:
-    .2byte 0x4B00
-.L_wpool_0604F54E:
-DAT_0604F54E:
-    .2byte 0x4F54
-.L_wpool_0604F550:
-    .2byte 0x4C49
-.L_wpool_0604F552:
-    .2byte 0x4E45
-.L_wpool_0604F554:
-    .2byte 0x782E
-.L_wpool_0604F556:
-    .2byte 0x4249
-.L_wpool_0604F558:
-    .2byte 0x4E00
-.L_wpool_0604F55A:
-DAT_0604F55A:
-    .2byte 0x4353
-.L_wpool_0604F55C:
-    .2byte 0x785F
-.L_wpool_0604F55E:
-    .2byte 0x434F
-.L_wpool_0604F560:
-    .2byte 0x4C2E
-.L_wpool_0604F562:
-    .2byte 0x4249
-.L_wpool_0604F564:
-    .2byte 0x4E00
-.L_wpool_0604F566:
-    .2byte 0xFFFF
-.L_wpool_0604F568:
-DAT_0604F568:
-    .2byte 0x4353
-.L_wpool_0604F56A:
-    .2byte 0x3132
-.L_wpool_0604F56C:
-    .2byte 0x5F43
-.L_wpool_0604F56E:
-    .2byte 0x4F4C
-.L_wpool_0604F570:
-    .2byte 0x2E42
-.L_wpool_0604F572:
-    .2byte 0x494E
-.L_wpool_0604F574:
+result_bin_name:
+    .asciz "RESULT.BIN"
     .byte 0x00
-DAT_0604F575:
-    .byte 0x43
-.L_wpool_0604F576:
-    .2byte 0x5378
-.L_wpool_0604F578:
-    .2byte 0x2E42
-.L_wpool_0604F57A:
-    .2byte 0x4700
-.L_wpool_0604F57C:
-DAT_0604F57C:
-    .2byte 0x4353
-.L_wpool_0604F57E:
-    .2byte 0x785F
-.L_wpool_0604F580:
-    .2byte 0x4753
-.L_wpool_0604F582:
-    .2byte 0x542E
-.L_wpool_0604F584:
-    .2byte 0x5041
-.L_wpool_0604F586:
-    .2byte 0x4400
-.L_wpool_0604F588:
-DAT_0604F588:
-    .2byte 0x4241
-.L_wpool_0604F58A:
-    .2byte 0x4C41
-.L_wpool_0604F58C:
-    .2byte 0x4E43
-.L_wpool_0604F58E:
-    .2byte 0x452E
-.L_wpool_0604F590:
-    .2byte 0x4249
-.L_wpool_0604F592:
-    .2byte 0x4E00
-.L_wpool_0604F594:
-DAT_0604F594:
-    .2byte 0x4741
-.L_wpool_0604F596:
-    .2byte 0x4C4C
-.L_wpool_0604F598:
-    .2byte 0x4F50
-.L_wpool_0604F59A:
-    .2byte 0x2E42
-.L_wpool_0604F59C:
-    .2byte 0x494E
-.L_wpool_0604F59E:
-    .2byte 0x00FF
-.L_wpool_0604F5A0:
-DAT_0604F5A0:
-    .2byte 0x484F
-.L_wpool_0604F5A2:
-    .2byte 0x524E
-.L_wpool_0604F5A4:
-    .2byte 0x4554
-.L_wpool_0604F5A6:
-    .2byte 0x2E42
-.L_wpool_0604F5A8:
-    .2byte 0x494E
-.L_wpool_0604F5AA:
-    .2byte 0x00FF
-.L_wpool_0604F5AC:
-DAT_0604F5AC:
-    .2byte 0x574F
-.L_wpool_0604F5AE:
-    .2byte 0x4C46
-.L_wpool_0604F5B0:
-    .2byte 0x2E42
-.L_wpool_0604F5B2:
-    .2byte 0x494E
-.L_wpool_0604F5B4:
-    .2byte 0x00FF
-.L_wpool_0604F5B6:
-    .2byte 0xFFFF
-.L_wpool_0604F5B8:
-DAT_0604F5B8:
-    .2byte 0x4D41
-.L_wpool_0604F5BA:
-    .2byte 0x4749
-.L_wpool_0604F5BC:
-    .2byte 0x432E
-.L_wpool_0604F5BE:
-    .2byte 0x4249
-.L_wpool_0604F5C0:
-    .2byte 0x4E00
-.L_wpool_0604F5C2:
-    .2byte 0xFFFF
-.L_wpool_0604F5C4:
-DAT_0604F5C4:
-    .2byte 0x4F52
-.L_wpool_0604F5C6:
-    .2byte 0x494F
-.L_wpool_0604F5C8:
-    .2byte 0x4C45
-.L_wpool_0604F5CA:
-    .2byte 0x2E42
-.L_wpool_0604F5CC:
-    .2byte 0x494E
-.L_wpool_0604F5CE:
-    .2byte 0x00FF
-.L_wpool_0604F5D0:
-DAT_0604F5D0:
-    .2byte 0x5048
-.L_wpool_0604F5D2:
-    .2byte 0x454E
-.L_wpool_0604F5D4:
-    .2byte 0x4958
-.L_wpool_0604F5D6:
-    .2byte 0x2E42
-.L_wpool_0604F5D8:
-    .2byte 0x494E
-.L_wpool_0604F5DA:
-    .2byte 0x00FF
-.L_wpool_0604F5DC:
-DAT_0604F5DC:
-    .2byte 0x4D41
-.L_wpool_0604F5DE:
-    .2byte 0x582E
-.L_wpool_0604F5E0:
-    .2byte 0x4249
-.L_wpool_0604F5E2:
-    .2byte 0x4E00
-.L_wpool_0604F5E4:
-DAT_0604F5E4:
-    .2byte 0x4F4C
-.L_wpool_0604F5E6:
-    .2byte 0x445F
-.L_wpool_0604F5E8:
-    .2byte 0x4441
-.L_wpool_0604F5EA:
-    .2byte 0x5954
-.L_wpool_0604F5EC:
-    .2byte 0x2E42
-.L_wpool_0604F5EE:
-    .2byte 0x494E
-.L_wpool_0604F5F0:
-    .2byte 0x00FF
-.L_wpool_0604F5F2:
-    .2byte 0xFFFF
-.L_wpool_0604F5F4:
-DAT_0604F5F4:
-    .2byte 0x4241
-.L_wpool_0604F5F6:
-    .2byte 0x4C41
-.L_wpool_0604F5F8:
-    .2byte 0x4E43
-.L_wpool_0604F5FA:
-    .2byte 0x3250
-.L_wpool_0604F5FC:
-    .2byte 0x2E42
-.L_wpool_0604F5FE:
-    .2byte 0x494E
-.L_wpool_0604F600:
-    .2byte 0x00FF
-.L_wpool_0604F602:
-    .2byte 0xFFFF
-.L_wpool_0604F604:
-DAT_0604F604:
-    .2byte 0x4741
-.L_wpool_0604F606:
-    .2byte 0x4C4C
-.L_wpool_0604F608:
-    .2byte 0x4F50
-.L_wpool_0604F60A:
-    .2byte 0x3250
-.L_wpool_0604F60C:
-    .2byte 0x2E42
-.L_wpool_0604F60E:
-    .2byte 0x494E
-.L_wpool_0604F610:
-    .2byte 0x00FF
-.L_wpool_0604F612:
-    .2byte 0xFFFF
-.L_wpool_0604F614:
-DAT_0604F614:
-    .2byte 0x484F
-.L_wpool_0604F616:
-    .2byte 0x524E
-.L_wpool_0604F618:
-    .2byte 0x4554
-.L_wpool_0604F61A:
-    .2byte 0x3250
-.L_wpool_0604F61C:
-    .2byte 0x2E42
-.L_wpool_0604F61E:
-    .2byte 0x494E
-.L_wpool_0604F620:
-    .2byte 0x00FF
-.L_wpool_0604F622:
-    .2byte 0xFFFF
-.L_wpool_0604F624:
-DAT_0604F624:
-    .2byte 0x574F
-.L_wpool_0604F626:
-    .2byte 0x4C46
-.L_wpool_0604F628:
-    .2byte 0x3250
-.L_wpool_0604F62A:
-    .2byte 0x2E42
-.L_wpool_0604F62C:
-    .2byte 0x494E
-.L_wpool_0604F62E:
-    .2byte 0x00FF
-.L_wpool_0604F630:
-DAT_0604F630:
-    .2byte 0x4D41
-.L_wpool_0604F632:
-    .2byte 0x4749
-.L_wpool_0604F634:
-    .2byte 0x4332
-.L_wpool_0604F636:
-    .2byte 0x502E
-.L_wpool_0604F638:
-    .2byte 0x4249
-.L_wpool_0604F63A:
-    .2byte 0x4E00
-.L_wpool_0604F63C:
-DAT_0604F63C:
-    .2byte 0x4F52
-.L_wpool_0604F63E:
-    .2byte 0x494F
-.L_wpool_0604F640:
-    .2byte 0x4C45
-.L_wpool_0604F642:
-    .2byte 0x3250
-.L_wpool_0604F644:
-    .2byte 0x2E42
-.L_wpool_0604F646:
-    .2byte 0x494E
-.L_wpool_0604F648:
-    .2byte 0x00FF
-.L_wpool_0604F64A:
-    .2byte 0xFFFF
-.L_wpool_0604F64C:
-DAT_0604F64C:
-    .2byte 0x5048
-.L_wpool_0604F64E:
-    .2byte 0x454E
-.L_wpool_0604F650:
-    .2byte 0x4958
-.L_wpool_0604F652:
-    .2byte 0x3250
-.L_wpool_0604F654:
-    .2byte 0x2E42
-.L_wpool_0604F656:
-    .2byte 0x494E
-.L_wpool_0604F658:
-    .2byte 0x00FF
-.L_wpool_0604F65A:
-    .2byte 0xFFFF
-.L_wpool_0604F65C:
-DAT_0604F65C:
-    .2byte 0x4D41
-.L_wpool_0604F65E:
-    .2byte 0x5832
-.L_wpool_0604F660:
-    .2byte 0x502E
-.L_wpool_0604F662:
-    .2byte 0x4249
-.L_wpool_0604F664:
-    .2byte 0x4E00
-.L_wpool_0604F666:
-    .2byte 0xFFFF
-.L_wpool_0604F668:
-DAT_0604F668:
-    .2byte 0x4F4C
-.L_wpool_0604F66A:
-    .2byte 0x445F
-.L_wpool_0604F66C:
-    .2byte 0x4441
-.L_wpool_0604F66E:
-    .2byte 0x5932
-.L_wpool_0604F670:
-    .2byte 0x2E42
-.L_wpool_0604F672:
-    .2byte 0x494E
-.L_wpool_0604F674:
-    .2byte 0x0000
-.L_wpool_0604F676:
-    .2byte 0x0000
-.L_wpool_0604F678:
-DAT_0604F678:
-    .2byte 0x5245
-.L_wpool_0604F67A:
-    .2byte 0x5355
-.L_wpool_0604F67C:
-    .2byte 0x4C54
-.L_wpool_0604F67E:
-    .2byte 0x2E42
-.L_wpool_0604F680:
-    .2byte 0x494E
-.L_wpool_0604F682:
-    .2byte 0x0000
+coursex_mdl_text:
+    .asciz "COURSEx.MDL"
+csx_2_mdl_text:
+    .asciz "CSx_2.MDL"
+csx_blk_bin_text:
+    .asciz "CSx_BLK.BIN"
+csx_1_blk_text:
+    .asciz "CSx_1.BLK"
+csx_2_blk_text:
+    .asciz "CSx_2.BLK"
+otlinex_bin_text:
+    .asciz "OTLINEx.BIN"
+csx_col_bin_text:
+    .asciz "CSx_COL.BIN"
+    .byte 0xFF, 0xFF
+cs12_col_bin_name:
+    .asciz "CS12_COL.BIN"
+csx_bg_text:
+    .asciz "CSx.BG"
+csx_gst_pad_text:
+    .asciz "CSx_GST.PAD"
+balance_bin_name:
+    .asciz "BALANCE.BIN"
+gallop_bin_name:
+    .asciz "GALLOP.BIN"
+    .byte 0xFF
+hornet_bin_name:
+    .asciz "HORNET.BIN"
+    .byte 0xFF
+wolf_bin_name:
+    .asciz "WOLF.BIN"
+    .byte 0xFF, 0xFF, 0xFF
+magic_bin_name:
+    .asciz "MAGIC.BIN"
+    .byte 0xFF, 0xFF
+oriole_bin_name:
+    .asciz "ORIOLE.BIN"
+    .byte 0xFF
+phenix_bin_name:
+    .asciz "PHENIX.BIN"
+    .byte 0xFF
+max_bin_name:
+    .asciz "MAX.BIN"
+old_dayt_bin_name:
+    .asciz "OLD_DAYT.BIN"
+    .byte 0xFF, 0xFF, 0xFF
+balanc2p_bin_name:
+    .asciz "BALANC2P.BIN"
+    .byte 0xFF, 0xFF, 0xFF
+gallop2p_bin_name:
+    .asciz "GALLOP2P.BIN"
+    .byte 0xFF, 0xFF, 0xFF
+hornet2p_bin_name:
+    .asciz "HORNET2P.BIN"
+    .byte 0xFF, 0xFF, 0xFF
+wolf2p_bin_name:
+    .asciz "WOLF2P.BIN"
+    .byte 0xFF
+magic2p_bin_name:
+    .asciz "MAGIC2P.BIN"
+oriole2p_bin_name:
+    .asciz "ORIOLE2P.BIN"
+    .byte 0xFF, 0xFF, 0xFF
+phenix2p_bin_name:
+    .asciz "PHENIX2P.BIN"
+    .byte 0xFF, 0xFF, 0xFF
+max2p_bin_name:
+    .asciz "MAX2P.BIN"
+    .byte 0xFF, 0xFF
+old_day2_bin_name:
+    .asciz "OLD_DAY2.BIN"
+    .byte 0x00, 0x00, 0x00
+result_bin_name_F678:
+    .asciz "RESULT.BIN"
+    .byte 0x00

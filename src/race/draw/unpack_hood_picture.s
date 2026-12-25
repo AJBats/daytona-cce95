@@ -128,13 +128,13 @@ unpack_hood_picture:
     .2byte 0xFFFF
     .balign 4
 .L_pool_06033D9C:
-    .4byte DAT_0604F63C
+    .4byte oriole2p_bin_name
 .L_pool_06033DA0:
-    .4byte DAT_0604F64C
+    .4byte phenix2p_bin_name
 .L_pool_06033DA4:
-    .4byte DAT_0604F65C
+    .4byte max2p_bin_name
 .L_pool_06033DA8:
-    .4byte DAT_0604F668
+    .4byte old_day2_bin_name
 .L_pool_06033DAC:
     .4byte main_load_file
 .L_pool_06033DB0:

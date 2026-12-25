@@ -35,7 +35,7 @@ hoods_hood_none:
 .L_pool_hoods_name_at:
     .4byte .L_pool_hoods_name
 .L_pool_hoods_names_at:
-    .4byte DAT_0604F588  /* CCE's first hood name, BALANCE.BIN */
+    .4byte balance_bin_name  /* CCE's first hood name, BALANCE.BIN */
 .L_pool_hoods_buffer_at:
     .4byte 0x00220000  /* where both loads read the file */
 .L_pool_hoods_loads:
@@ -55,25 +55,25 @@ hoods_hood_none:
     mov r14, r5
     .balign 4
 .L_pool_06033C30:
-    .4byte DAT_0604F54E
+    .4byte otlinex_bin_text
 .L_pool_06033C34:
     .4byte 0x002F4000
 .L_pool_06033C38:
     .4byte main_load_file
 .L_pool_06033C3C:
-    .4byte DAT_0604F55A
+    .4byte csx_col_bin_text
 .L_TWO_PLAYER_06033C40:
     .4byte TWO_PLAYER
 .L_pool_06033C44:
     .4byte 0x00220000
 .L_pool_06033C48:
-    .4byte DAT_0604F568
+    .4byte cs12_col_bin_name
 .L_pool_06033C4C:
-    .4byte DAT_0604F575
+    .4byte csx_bg_text
 .L_pool_06033C50:
     .4byte main_load_blocks
 .L_pool_06033C54:
-    .4byte DAT_0604F57C
+    .4byte csx_gst_pad_text
 .L_pool_06033C58:
     .4byte 0x0020DF00
 .L_pool_06033C5C:
@@ -96,15 +96,15 @@ hoods_hood_none:
     .2byte 0xF5E4
     .balign 4
 .L_pool_06033C80:
-    .4byte DAT_0604F5F4
+    .4byte balanc2p_bin_name
 .L_pool_06033C84:
-    .4byte DAT_0604F604
+    .4byte gallop2p_bin_name
 .L_pool_06033C88:
-    .4byte DAT_0604F614
+    .4byte hornet2p_bin_name
 .L_pool_06033C8C:
-    .4byte DAT_0604F624
+    .4byte wolf2p_bin_name
 .L_pool_06033C90:
-    .4byte DAT_0604F630
+    .4byte magic2p_bin_name
 .L_06033C94:
     mov.l .L_pool_06033D9C, r4
     mov r13, r6

@@ -58,7 +58,7 @@ unused_debug_changed_setup:
 .L_pool_06030EA8:
     .4byte main_text_address
 .L_pool_06030EAC:
-    .4byte DAT_0604F3D8
+    .4byte changed_text
 .L_pool_06030EB0:
     .4byte main_print_text
 .L_pool_06030EB4:
@@ -66,7 +66,7 @@ unused_debug_changed_setup:
 .L_pool_06030EB8:
     .4byte main_print_signed
 .L_pool_06030EBC:
-    .4byte DAT_0604F3E4
+    .4byte slv_changed_text
 .L_pool_06030EC0:
     .4byte main_wait_slave
 .L_unused_debug_changed_06030EC4:
