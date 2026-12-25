@@ -346,7 +346,7 @@ make_select_colours:
 .L_DAT_06041B58_0602ABE8:
     .4byte DAT_06041B58
 .L_pool_0602ABEC:
-    .4byte 0x002FC233
+    .4byte SHARED_MODE
 .L_pool_0602ABF0:
     .4byte 0x0028CEC0
 .L_0602ABF4:

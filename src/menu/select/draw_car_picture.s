@@ -38,13 +38,13 @@ draw_car_picture:
 .L_draw_course_times_0602F87C:
     .4byte draw_course_times
 .L_pool_0602F880:
-    .4byte 0x002FD728
+    .4byte SHARED_MIRRORED
 .L_draw_mirror_mark_0602F884:
     .4byte draw_mirror_mark
 .L_pool_0602F888:
-    .4byte 0x002FC233
+    .4byte SHARED_MODE
 .L_pool_0602F88C:
-    .4byte 0x002FD731
+    .4byte SHARED_MENU_PLAYER
 .L_pool_0602F890:
     .4byte 0x25E10000
 .L_0602F894:
@@ -107,7 +107,7 @@ draw_car_picture:
 .L_copy_bytes_0602F8F8:
     .4byte copy_bytes
 .L_pool_0602F8FC:
-    .4byte 0x002FC230
+    .4byte SHARED_CAR_1
     .balign 4
     /* == Ultimate: car_pictures == */
     /* Every car's picture case (0-7 and the horses 9-10, as 8 already) goes */

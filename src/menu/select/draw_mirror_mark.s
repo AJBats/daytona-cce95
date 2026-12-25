@@ -59,7 +59,7 @@ draw_mirror_mark:
 .L_draw_picture_0602EB3C:
     .4byte draw_picture
 .L_pool_0602EB40:
-    .4byte 0x002FC22F
+    .4byte SHARED_COURSE
 .L_menu_state_0602EB44:
     .4byte menu_state
 .L_DAT_0604236C_0602EB48:
@@ -79,4 +79,4 @@ draw_mirror_mark:
 .L_pool_0602EB64:
     .4byte 0x00284EFA
 .L_pool_0602EB68:
-    .4byte 0x002FC233
+    .4byte SHARED_MODE

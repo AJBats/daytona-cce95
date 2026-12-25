@@ -102,7 +102,7 @@ wu_scu:
 wu_dsta:
     .long  0x25FE007C
 wu_mode:
-    .long  0x002FC233       ; 2 in two-player races
+    .long  SHARED_MODE       ; 2 in two-player races
 wu_copy:
     .long  RACE_LIST_COPY   ; 06047B90, CCE's list copy
 
@@ -414,13 +414,13 @@ es_mode:
 es_run:                     ; the chosen song's track, the run's first and last
     .long  0
 es_type_at:
-    .long  0x002FC233
+    .long  SHARED_MODE
 es_on_at:
     .long  MAIN_cd_music_on
 es_course_at:
     .long  RACE_VAR_COURSE
 es_bgm_at:
-    .long  0x002FC3A2
+    .long  SHARED_SONGS
 es_songs_at:
     .long  RACE_BGM_SONGS   ; 0603CB30, patches/bgm_tables.s, the songs by choice
 es_track_at:
@@ -430,7 +430,7 @@ es_task_at:
 es_add_at:
     .long  MAIN_task_add
 es_volume_at:
-    .long  0x002FC3A1
+    .long  SHARED_MUSIC_VOLUME
 es_set_volume_at:
     .long  MAIN_set_cd_volume
 es_song_at:

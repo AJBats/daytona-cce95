@@ -89,9 +89,9 @@ autopilot_place_rolling:
 .L_COURSE_0603D5F8:
     .4byte COURSE
 .L_pool_0603D5FC:
-    .4byte 0x002FC233
+    .4byte SHARED_MODE
 .L_pool_0603D600:
-    .4byte 0x002FD5B9
+    .4byte SHARED_HANDICAP
 .L_0603D604:
     cmp/pz r13
     bt .L_0603D62C

@@ -27,7 +27,7 @@ hoods_hood_none:
     nop  /* align */
     .balign 4
 .L_pool_hoods_racer_at:
-    .4byte 0x002FC21C  /* the player racing, one player */
+    .4byte SHARED_LINK_PLAYER  /* the player racing, one player */
 .L_pool_hoods_is_dusa_at:
     .4byte car_choice_is_dusa  /* car_choice: T = player r1's car on DUSA's body */
 .L_pool_hoods_gears_at:

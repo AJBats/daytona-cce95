@@ -45,7 +45,7 @@ hood_lines_clear:
 .L_TWO_PLAYER_0602E968:
     .4byte TWO_PLAYER
 .L_pool_0602E96C:
-    .4byte 0x002FC21C
+    .4byte SHARED_LINK_PLAYER
 .L_pool_0602E970:
     .4byte UNDER_ROOF_CHANGED
 .L_pool_0602E974:

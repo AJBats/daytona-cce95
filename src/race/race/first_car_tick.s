@@ -109,7 +109,7 @@ first_car_tick:
 .L_pool_06034D74:
     .4byte CONTACT_SOUND_WAIT_B
 .L_pool_06034D78:
-    .4byte 0x002FC233
+    .4byte SHARED_MODE
 .L_TWO_CARS_06034D7C:
     .4byte TWO_CARS
 .L_set_lens_06034D80:

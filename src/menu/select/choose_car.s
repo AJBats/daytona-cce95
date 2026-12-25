@@ -118,15 +118,15 @@ choose_car:
 .L_pool_0602EDCC:
     .4byte main_remove_vblank_routine
 .L_pool_0602EDD0:
-    .4byte 0x002FC230
+    .4byte SHARED_CAR_1
 .L_car_step_0602EDD4:
     .4byte car_step
 .L_pool_0602EDD8:
-    .4byte 0x002FC233
+    .4byte SHARED_MODE
 .L_select_substep_0602EDDC:
     .4byte select_substep
 .L_pool_0602EDE0:
-    .4byte 0x002FC221
+    .4byte SHARED_LINK_CARS_OPEN
 .L_0602EDE4:
     mov r4, r0
     cmp/eq #0x4, r0
@@ -241,7 +241,7 @@ car_list_1p_up:
 .L_pool_0602EEA0:
     .4byte main_play_sound
 .L_pool_0602EEA4:
-    .4byte 0x002FD728
+    .4byte SHARED_MIRRORED
 .L_draw_mirror_mark_0602EEA8:
     .4byte draw_mirror_mark
 .L_draw_car_details_0602EEAC:
@@ -410,7 +410,7 @@ car_list_1p_not_up:
 .L_DAT_0605368C_0602EFD0:
     .4byte DAT_0605368C
 .L_pool_0602EFD4:
-    .4byte 0x002FC233
+    .4byte SHARED_MODE
 .L_car_2_colours_0602EFD8:
     .4byte car_2_colours
 .L_clear_car_details_0602EFDC:
@@ -532,7 +532,7 @@ car_list_1p_not_up:
     .2byte 0x0200
     .balign 4
 .L_pool_0602F0A8:
-    .4byte 0x002FC3A7
+    .4byte SHARED_GEARBOX_1
 .L_pool_0602F0AC:
     .4byte main_pads
 .L_DAT_06041898_0602F0B0:
@@ -909,7 +909,7 @@ car_list_2p_not_up:
 .L_DAT_06053690_0602F344:
     .4byte DAT_06053690
 .L_pool_0602F348:
-    .4byte 0x002FC3A8
+    .4byte SHARED_GEARBOX_2
 .L_0602F34C:
     mov.w @(2, r4), r0
     extu.w r0, r5

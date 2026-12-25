@@ -40,9 +40,9 @@ car_sound_stop:
 .L_TWO_CARS_06039BCC:
     .4byte TWO_CARS
 .L_pool_06039BD0:
-    .4byte 0x002FC233
+    .4byte SHARED_MODE
 .L_pool_06039BD4:
-    .4byte 0x002FC21C
+    .4byte SHARED_LINK_PLAYER
 .L_MIRRORED_06039BD8:
     .4byte MIRRORED
 .L_pool_06039BDC:

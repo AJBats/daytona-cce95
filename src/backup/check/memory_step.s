@@ -99,7 +99,7 @@ memory_step:
 .L_pool_060283A4:
     .4byte main_clear_vblank_routines
 .L_pool_060283A8:
-    .4byte 0x002FD5BB
+    .4byte SHARED_LOGOS_SEEN
 .L_fade_step_060283AC:
     .4byte fade_step
 .L_memory_state_060283B0:

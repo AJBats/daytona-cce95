@@ -146,23 +146,23 @@ pack_options:
 .L_save_place_0602A864:
     .4byte save_place
 .L_pool_0602A868:
-    .4byte 0x002FC398
+    .4byte SHARED_HANDLING_1
 .L_pool_0602A86C:
-    .4byte 0x002FC234
+    .4byte SHARED_ARCADE_TYPE
 .L_pool_0602A870:
-    .4byte 0x002FC39A
+    .4byte SHARED_SKILL
 .L_pool_0602A874:
-    .4byte 0x002FC39B
+    .4byte SHARED_DIFFERENCES
 .L_pool_0602A878:
-    .4byte 0x002FC39D
+    .4byte SHARED_SECTIONS_SHOWN
     /* == Ultimate: attract_save_name == */
 .L_pool_0602A87C:
-    .4byte 0x002FC39F
+    .4byte SHARED_GHOST_CAR
 .L_pool_0602A880:
-    .4byte 0x002FC3A2
+    .4byte SHARED_SONGS
 .L_pool_0602A884:
-    .4byte 0x002FC3A0
+    .4byte SHARED_SOUND_OUTPUT
 .L_pool_0602A888:
-    .4byte 0x002FC3A1
+    .4byte SHARED_MUSIC_VOLUME
 .L_pool_0602A88C:
-    .4byte 0x002FD72B
+    .4byte SHARED_LAYOUTS_BY_PAD

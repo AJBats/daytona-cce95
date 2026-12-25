@@ -170,7 +170,7 @@ menu_frame:
     .2byte 0xFF01
     .balign 4
 .L_pool_060280F4:
-    .4byte 0x002FD5BE
+    .4byte SHARED_CAME_FROM
 .L_title_state_060280F8:
     .4byte title_state
 .L_pool_060280FC:
@@ -228,13 +228,13 @@ menu_frame:
 .L_pool_06028164:
     .4byte main_set_frame_rate
 .L_pool_06028168:
-    .4byte 0x002FC233
+    .4byte SHARED_MODE
 .L_pool_0602816C:
-    .4byte 0x002FC232
+    .4byte SHARED_CHOSEN
 .L_pool_06028170:
-    .4byte 0x002FC22F
+    .4byte SHARED_COURSE
 .L_pool_06028174:
-    .4byte 0x002FC230
+    .4byte SHARED_CAR_1
 .L_init_options_06028178:
     .4byte init_options
 .L_set_records_page_0602817C:
@@ -242,7 +242,7 @@ menu_frame:
 .L_link_player_06028180:
     .4byte link_player
 .L_pool_06028184:
-    .4byte 0x002FD731
+    .4byte SHARED_MENU_PLAYER
 .L_pool_06028188:
     .4byte main_load_file
 .L_0602818C:

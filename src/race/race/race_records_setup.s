@@ -120,17 +120,17 @@ race_records_setup:
     .2byte 0x014D
     .balign 4
 .L_pool_0602B2FC:
-    .4byte 0x002FC234
+    .4byte SHARED_ARCADE_TYPE
 .L_pool_0602B300:
     .4byte main_replay_kind
 .L_RACE_CLOCK_0602B304:
     .4byte RACE_CLOCK
 .L_pool_0602B308:
-    .4byte 0x002FC233
+    .4byte SHARED_MODE
 .L_COURSE_0602B30C:
     .4byte COURSE
 .L_pool_0602B310:
-    .4byte 0x002FC39A
+    .4byte SHARED_SKILL
 .L_pool_0602B314:
     .4byte DAT_0604EF4E
 .L_pool_0602B318:
@@ -144,9 +144,9 @@ race_records_setup:
 .L_pool_0602B328:
     .4byte RACE_HAS_NO_END
 .L_pool_0602B32C:
-    .4byte 0x002FC235
+    .4byte SHARED_TIME_ATTACK_TYPE
 .L_pool_0602B330:
-    .4byte 0x002FC236
+    .4byte SHARED_TWO_PLAYER_TYPE
 .L_0602B334:
     mov #0x6, r6
 .L_0602B336:
@@ -310,9 +310,9 @@ race_records_setup:
 .L_pool_0602B460:
     .4byte HUD_ON
 .L_pool_0602B464:
-    .4byte 0x002FC39D
+    .4byte SHARED_SECTIONS_SHOWN
 .L_pool_0602B468:
-    .4byte 0x002FC39B
+    .4byte SHARED_DIFFERENCES
 .L_pool_0602B46C:
     .4byte RACE_HAS_NO_END
 .L_pool_0602B470:
@@ -584,13 +584,13 @@ race_records_setup:
 .L_pool_0602B650:
     .4byte SECTION_TIMES_TO_BEAT
 .L_pool_0602B654:
-    .4byte 0x002FC334
+    .4byte SHARED_TOP_LAP + 0x8
 .L_pool_0602B658:
     .4byte SECTION_PASSED
 .L_pool_0602B65C:
     .4byte RACE_SECTION_TIMES
 .L_pool_0602B660:
-    .4byte 0x002FC20C
+    .4byte SHARED_RACE_SECTIONS
 .L_pool_0602B664:
     .4byte 0x7FFFFFFF
 .L_pool_0602B668:
@@ -598,21 +598,21 @@ race_records_setup:
 .L_pool_0602B66C:
     .4byte 0x00210F00
 .L_pool_0602B670:
-    .4byte 0x002FC21F
+    .4byte SHARED_DISC_GHOST
 .L_pool_0602B674:
-    .4byte 0x002FC39F
+    .4byte SHARED_GHOST_CAR
 .L_pool_0602B678:
     .4byte DAT_0604D158
 .L_pool_0602B67C:
-    .4byte 0x002FC0A0
+    .4byte SHARED_GHOST_SECTIONS
 .L_pool_0602B680:
-    .4byte 0x002FD5C0
+    .4byte SHARED_LAST_SECTIONS
 .L_pool_0602B684:
     .4byte DAT_0604EF08
 .L_RACE_LAPS_0602B688:
     .4byte RACE_LAPS
 .L_pool_0602B68C:
-    .4byte 0x002FC23C
+    .4byte SHARED_TOP_RECORDS
 .L_pool_0602B690:
     .4byte RECORD_TIME
 .L_pool_0602B694:
@@ -624,7 +624,7 @@ race_records_setup:
 .L_pool_0602B6A0:
     .4byte TIME_LEAD_SECTION
 .L_pool_0602B6A4:
-    .4byte 0x002FD5B9
+    .4byte SHARED_HANDICAP
 .L_pool_0602B6A8:
     .4byte HANDICAP_LEFT
 .L_PLAYER_RECORDS_0602B6AC:

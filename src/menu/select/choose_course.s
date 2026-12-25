@@ -133,7 +133,7 @@ choose_course:
 .L_pool_0602E130:
     .4byte main_pad_2
 .L_pool_0602E134:
-    .4byte 0x002FC233
+    .4byte SHARED_MODE
 .L_DAT_060532A8_0602E138:
     .4byte DAT_060532A8
 .L_DAT_0604189C_0602E13C:
@@ -147,7 +147,7 @@ choose_course:
 .L_select_substep_0602E14C:
     .4byte select_substep
 .L_pool_0602E150:
-    .4byte 0x002FC22F
+    .4byte SHARED_COURSE
 .L_DAT_0603F615_0602E154:
     .4byte DAT_0603F615
 .L_DAT_060532B4_0602E158:
@@ -301,7 +301,7 @@ choose_course:
 .L_DAT_0603F610_0602E26C:
     .4byte DAT_0603F610
 .L_pool_0602E270:
-    .4byte 0x002FC22F
+    .4byte SHARED_COURSE
 .L_menu_state_0602E274:
     .4byte menu_state
 .L_start_course_picture_out_0602E278:
@@ -429,11 +429,11 @@ choose_course:
 .L_DAT_0604189C_0602E35C:
     .4byte DAT_0604189C
 .L_pool_0602E360:
-    .4byte 0x002FD728
+    .4byte SHARED_MIRRORED
 .L_pool_0602E364:
-    .4byte 0x002FC220
+    .4byte SHARED_LINK_NO_RIVALS
 .L_pool_0602E368:
-    .4byte 0x002FC233
+    .4byte SHARED_MODE
 .L_select_substep_0602E36C:
     .4byte select_substep
 .L_DAT_06053978_0602E370:
@@ -551,7 +551,7 @@ choose_course:
 .L_pool_0602E43C:
     .4byte main_pads
 .L_pool_0602E440:
-    .4byte 0x002FC233
+    .4byte SHARED_MODE
 .L_link_close_0602E444:
     .4byte link_close
 .L_start_fade_out_0602E448:
@@ -678,7 +678,7 @@ choose_course:
 .L_fill_map_char_0602E520:
     .4byte fill_map_char
 .L_pool_0602E524:
-    .4byte 0x002FC22F
+    .4byte SHARED_COURSE
 .L_start_course_picture_in_0602E528:
     .4byte start_course_picture_in
 .L_pool_0602E52C:
@@ -819,7 +819,7 @@ choose_course:
 .L_fill_map_char_0602E628:
     .4byte fill_map_char
 .L_pool_0602E62C:
-    .4byte 0x002FC22F
+    .4byte SHARED_COURSE
 .L_start_course_picture_in_0602E630:
     .4byte start_course_picture_in
 .L_write_course_picture_fade_0602E634:

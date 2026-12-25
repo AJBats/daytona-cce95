@@ -195,11 +195,11 @@ set_default_records:
 .L_DAT_06040C5C_060351D8:
     .4byte DAT_06040C5C
 .L_pool_060351DC:
-    .4byte 0x002FC3AC
+    .4byte SHARED_ARCADE_RECORDS
 .L_DAT_06040DC4_060351E0:
     .4byte DAT_06040DC4
 .L_pool_060351E4:
-    .4byte 0x002FD1BC
+    .4byte SHARED_ATTACK_RECORDS
 .L_DAT_0603FD48_060351E8:
     .4byte DAT_0603FD48
 .L_DAT_0603FDAC_060351EC:
@@ -207,7 +207,7 @@ set_default_records:
 .L_DAT_06040DD8_060351F0:
     .4byte DAT_06040DD8
 .L_pool_060351F4:
-    .4byte 0x002FD2E8
+    .4byte SHARED_LAP_RECORDS
 .L_060351F8:
     add r10, r1
     add #0x1, r7
@@ -349,10 +349,10 @@ set_default_records:
     .2byte 0xFFFF
     .balign 4
 .L_pool_06035304:
-    .4byte 0x002FD3D8
+    .4byte SHARED_SECTION_RECORDS
 .L_DAT_060410A8_06035308:
     .4byte DAT_060410A8
 .L_DAT_060416C4_0603530C:
     .4byte DAT_060416C4
 .L_pool_06035310:
-    .4byte 0x002FD5C0
+    .4byte SHARED_LAST_SECTIONS

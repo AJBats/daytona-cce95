@@ -181,23 +181,23 @@ FUN_06036288:
 .L_DAT_060539D0_060363E4:
     .4byte DAT_060539D0
 .L_pool_060363E8:
-    .4byte 0x002FC398
+    .4byte SHARED_HANDLING_1
 .L_pool_060363EC:
-    .4byte 0x002FC234
+    .4byte SHARED_ARCADE_TYPE
 .L_pool_060363F0:
-    .4byte 0x002FC39A
+    .4byte SHARED_SKILL
 .L_pool_060363F4:
-    .4byte 0x002FC39B
+    .4byte SHARED_DIFFERENCES
     .balign 4
     /* == Ultimate: attract_save_slct == */
 .L_pool_060363FC:
-    .4byte 0x002FC39F
+    .4byte SHARED_GHOST_CAR
 .L_pool_06036400:
-    .4byte 0x002FC3A0
+    .4byte SHARED_SOUND_OUTPUT
 .L_pool_06036404:
-    .4byte 0x002FC3A1
+    .4byte SHARED_MUSIC_VOLUME
     /* == Ultimate: attract_save_slct == */
 .L_pool_06036408:
-    .4byte 0x002FC3A2
+    .4byte SHARED_SONGS
 .L_pool_0603640C:
-    .4byte 0x002FD72B
+    .4byte SHARED_LAYOUTS_BY_PAD

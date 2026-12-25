@@ -23,21 +23,21 @@ draw_button_words:
     .2byte 0x00DD
     .balign 4
 .L_pool_060325F8:
-    .4byte 0x002FC39D
+    .4byte SHARED_SECTIONS_SHOWN
 .L_pool_060325FC:
-    .4byte 0x002FC39F
+    .4byte SHARED_GHOST_CAR
 .L_pool_06032600:
-    .4byte 0x002FC39C
+    .4byte SHARED_DIFFERENCES_ATTACK
 .L_pool_06032604:
-    .4byte 0x002FC39E
+    .4byte SHARED_SECTIONS_SHOWN_ATTACK
 .L_DAT_060539A4_06032608:
     .4byte DAT_060539A4
 .L_pool_0603260C:
-    .4byte 0x002FC3A0
+    .4byte SHARED_SOUND_OUTPUT
 .L_pool_06032610:
-    .4byte 0x002FC3A1
+    .4byte SHARED_MUSIC_VOLUME
 .L_pool_06032614:
-    .4byte 0x002FC3A2
+    .4byte SHARED_SONGS
 .L_pool_06032618:
     .4byte main_pause_cd
 .L_DAT_060536A3_0603261C:
@@ -212,7 +212,7 @@ draw_button_words:
 .L_pool_06032758:
     .4byte main_pad_types
 .L_pool_0603275C:
-    .4byte 0x002FD72B
+    .4byte SHARED_LAYOUTS_BY_PAD
 .L_pool_06032760:
     .4byte 0x00296EA0
 .L_pool_06032764:

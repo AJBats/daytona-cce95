@@ -28,11 +28,11 @@ link_agree:
 .L_DAT_06057134_060374CC:
     .4byte DAT_06057134
 .L_pool_060374D0:
-    .4byte 0x002FC221
+    .4byte SHARED_LINK_CARS_OPEN
 .L_pool_060374D4:
     .4byte main_xband_on
 .L_pool_060374D8:
-    .4byte 0x002FC21C
+    .4byte SHARED_LINK_PLAYER
 .L_pool_060374DC:
     .4byte main_link_error
 .L_pool_060374E0:

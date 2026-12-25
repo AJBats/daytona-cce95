@@ -82,7 +82,7 @@ tow_check:
     .2byte 0x0008
     .balign 4
 .L_pool_0604DDBC:
-    .4byte 0x002FC233
+    .4byte SHARED_MODE
 .L_AI_CAR_COUNT_0604DDC0:
     .4byte AI_CAR_COUNT
 .L_pool_0604DDC4:
@@ -117,7 +117,7 @@ tow_check:
     .2byte 0x0084
     .balign 4
 .L_pool_0604DDF8:
-    .4byte 0x002FC233
+    .4byte SHARED_MODE
 .L_0604DDFC:
     mov.w .L_wpool_0604DE0E, r6
     mov.b @(r0, r6), r5

@@ -141,7 +141,7 @@ times_task:
 .L_pool_06028214:
     .4byte main_fade_state
 .L_pool_06028218:
-    .4byte 0x002FC233
+    .4byte SHARED_MODE
 .L_at_rest_0602821C:
     .4byte at_rest
 .L_pool_06028220:
@@ -163,7 +163,7 @@ times_task:
 .L_pool_06028240:
     .4byte main_play_sound
 .L_pool_06028244:
-    .4byte 0x002FC21C
+    .4byte SHARED_LINK_PLAYER
 .L_pool_06028248:
     .4byte main_pads
 .L_0602824C:
@@ -308,9 +308,9 @@ times_task:
     .2byte 0xFFFF
     .balign 4
 .L_pool_06028348:
-    .4byte 0x002FC084
+    .4byte SHARED_RACE_LAPS
 .L_pool_0602834C:
-    .4byte 0x002FC21C
+    .4byte SHARED_LINK_PLAYER
 .L_pool_06028350:
     .4byte main_fade_cd_out
 .L_pool_06028354:

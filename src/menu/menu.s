@@ -1,4 +1,5 @@
 /* The menu program, its files in order. */
+    .include "src/shared.s"
     .text
     .include "src/menu/title/menu_frame.s"
     .include "src/menu/screen/setup_vdp2.s"

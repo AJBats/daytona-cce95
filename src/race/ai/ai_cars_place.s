@@ -132,7 +132,7 @@ ai_cars_place:
 .L_pool_0603D1B4:
     .4byte AI_DRAW_ALL
 .L_pool_0603D1B8:
-    .4byte 0x002FC21C
+    .4byte SHARED_LINK_PLAYER
 .L_CARS_0603D1BC:
     .4byte CARS
 .L_pool_0603D1C0:
@@ -146,7 +146,7 @@ ai_cars_place:
 .L_pool_0603D1D0:
     .4byte AI_PATH_1
 .L_pool_0603D1D4:
-    .4byte 0x002FC233
+    .4byte SHARED_MODE
 .L_pool_0603D1D8:
     .4byte RIVALS_ON
 .L_0603D1DC:
@@ -252,7 +252,7 @@ ai_cars_place:
     .2byte 0x0080
     .balign 4
 .L_pool_0603D294:
-    .4byte 0x002FC233
+    .4byte SHARED_MODE
 .L_pool_0603D298:
     .4byte AI_CARS_ORDER
 .L_AI_CAR_COUNT_0603D29C:

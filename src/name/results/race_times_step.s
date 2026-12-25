@@ -135,13 +135,13 @@ race_times_step:
 .L_times_state_06029278:
     .4byte times_state
 .L_pool_0602927C:
-    .4byte 0x002FC234
+    .4byte SHARED_ARCADE_TYPE
 .L_replay_chosen_06029280:
     .4byte replay_chosen
 .L_pool_06029284:
-    .4byte 0x002FC080
+    .4byte SHARED_LAPS_DONE
 .L_pool_06029288:
-    .4byte 0x002FC084
+    .4byte SHARED_RACE_LAPS
 .L_pool_0602928C:
     .4byte main_is_replay
 .L_pool_06029290:
@@ -276,9 +276,9 @@ race_times_step:
 .L_pool_06029370:
     .4byte main_play_sound
 .L_pool_06029374:
-    .4byte 0x002FC080
+    .4byte SHARED_LAPS_DONE
 .L_pool_06029378:
-    .4byte 0x002FC084
+    .4byte SHARED_RACE_LAPS
 .L_pool_0602937C:
     .4byte 0x00008000
 .L_colour_cycle_speed_06029380:

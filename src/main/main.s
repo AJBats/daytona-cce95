@@ -1,4 +1,5 @@
 /* The main program, its files in order. */
+    .include "src/shared.s"
     .include "src/main/names.s"
     .text
     .include "src/main/main/main.s"

@@ -44,9 +44,9 @@ draw_course_names:
     .2byte 0x00D0
     .balign 4
 .L_pool_0602E744:
-    .4byte 0x002FD2E8
+    .4byte SHARED_LAP_RECORDS
 .L_pool_0602E748:
-    .4byte 0x002FC22F
+    .4byte SHARED_COURSE
 .L_menu_state_0602E74C:
     .4byte menu_state
 .L_pool_0602E750:
@@ -54,11 +54,11 @@ draw_course_names:
 .L_draw_select_time_0602E754:
     .4byte draw_select_time
 .L_pool_0602E758:
-    .4byte 0x002FC3B4
+    .4byte SHARED_ARCADE_RECORDS + 0x8
 .L_pool_0602E75C:
-    .4byte 0x002FD1C4
+    .4byte SHARED_ATTACK_RECORDS + 0x8
 .L_pool_0602E760:
-    .4byte 0x002FD731
+    .4byte SHARED_MENU_PLAYER
 .L_0602E764:
     mov.w .L_wpool_0602E85C, r6
     cmp/hs r13, r5

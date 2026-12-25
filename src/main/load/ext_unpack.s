@@ -39,6 +39,6 @@ ext_unpack:
     mov.l r6, @r4
     .balign 4
 .L_pool_06005A54:
-    .4byte 0x002FC087
+    .4byte SHARED_WON_SKILL_1
 .L_pool_06005A58:
-    .4byte 0x002FE7C0
+    .4byte SHARED_STEERING

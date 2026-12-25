@@ -34,7 +34,7 @@ draw_setup:
     .2byte 0x0000
     .balign 4
 .L_pool_060299D0:
-    .4byte 0x002FC233
+    .4byte SHARED_MODE
 .L_render_setup_one_player_060299D4:
     .4byte render_setup_one_player
 .L_060299D8:

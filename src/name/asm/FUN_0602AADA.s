@@ -57,9 +57,9 @@ FUN_0602AADA:
 .L_load_place_0602AB34:
     .4byte load_place
 .L_pool_0602AB38:
-    .4byte 0x002FC3AC
+    .4byte SHARED_ARCADE_RECORDS
 .L_pool_0602AB3C:
-    .4byte 0x002FD1BC
+    .4byte SHARED_ATTACK_RECORDS
 .L_0602AB40:
     mov r13, r11
     mov r12, r14

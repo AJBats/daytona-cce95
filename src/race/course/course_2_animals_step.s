@@ -130,7 +130,7 @@ course_2_animals_step:
 .L_pool_06042C44:
     .4byte COURSE_2_ANIMALS
 .L_pool_06042C48:
-    .4byte 0x002FC233
+    .4byte SHARED_MODE
 .L_car_in_blocks_06042C4C:
     .4byte car_in_blocks
 .L_pool_06042C50:

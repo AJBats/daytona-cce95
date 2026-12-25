@@ -48,7 +48,7 @@ name_frame:
 .L_name_setup_06028048:
     .4byte name_setup
 .L_pool_0602804C:
-    .4byte 0x002FD5BC
+    .4byte SHARED_NEW_PLACE
 .L_state_ticks_06028050:
     .4byte state_ticks
 .L_state_start_06028054:
@@ -209,33 +209,33 @@ DAT_0602805C:
 .L_colour_cycle_speed_06028170:
     .4byte colour_cycle_speed
 .L_pool_06028174:
-    .4byte 0x002FC374
+    .4byte SHARED_NEW_RECORD
 .L_pool_06028178:
-    .4byte 0x002FC230
+    .4byte SHARED_CAR_1
 .L_pool_0602817C:
-    .4byte 0x002FC384
+    .4byte SHARED_NEW_LAP + 0x4
 .L_pool_06028180:
-    .4byte 0x002FC3A7
+    .4byte SHARED_GEARBOX_1
 .L_pool_06028184:
-    .4byte 0x002FC385
+    .4byte SHARED_NEW_LAP + 0x5
 .L_pool_06028188:
-    .4byte 0x002FD729
+    .4byte SHARED_WENT_BACK
 .L_pool_0602818C:
     .4byte main_is_replay
 .L_pool_06028190:
-    .4byte 0x002FC233
+    .4byte SHARED_MODE
 .L_insert_best_sections_06028194:
     .4byte insert_best_sections
 .L_rank_last_race_06028198:
     .4byte rank_last_race
 .L_pool_0602819C:
-    .4byte 0x002FD5BD
+    .4byte SHARED_NEW_LAP_IS
 .L_pool_060281A0:
-    .4byte 0x002FC235
+    .4byte SHARED_TIME_ATTACK_TYPE
 .L_pool_060281A4:
-    .4byte 0x002FC080
+    .4byte SHARED_LAPS_DONE
 .L_pool_060281A8:
-    .4byte 0x002FC084
+    .4byte SHARED_RACE_LAPS
 .L_060281AC:
     mov.b r8, @r14
 .L_060281AE:
@@ -371,15 +371,15 @@ DAT_0602805C:
 .L_insert_record_06028290:
     .4byte insert_record
 .L_pool_06028294:
-    .4byte 0x002FD5BD
+    .4byte SHARED_NEW_LAP_IS
 .L_pool_06028298:
-    .4byte 0x002FC380
+    .4byte SHARED_NEW_LAP
 .L_pool_0602829C:
-    .4byte 0x002FC32C
+    .4byte SHARED_TOP_LAP
 .L_pool_060282A0:
     .4byte main_race_was_left
 .L_pool_060282A4:
-    .4byte 0x002FC233
+    .4byte SHARED_MODE
 .L_store_records_060282A8:
     .4byte store_records
 .L_write_save_060282AC:
@@ -518,13 +518,13 @@ DAT_0602805C:
 .L_rank_last_race_06028398:
     .4byte rank_last_race
 .L_pool_0602839C:
-    .4byte 0x002FC233
+    .4byte SHARED_MODE
 .L_save_ghost_060283A0:
     .4byte save_ghost
 .L_replay_chosen_060283A4:
     .4byte replay_chosen
 .L_pool_060283A8:
-    .4byte 0x002FD5BE
+    .4byte SHARED_CAME_FROM
 .L_pool_060283AC:
     .4byte main_clear_vblank_routines
 .L_render_start_both_060283B0:

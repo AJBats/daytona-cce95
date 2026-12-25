@@ -348,7 +348,7 @@ flip_step:
     .2byte 0xFFFF
     .balign 4
 .L_pool_0603A144:
-    .4byte 0x002FC21D
+    .4byte SHARED_HELD_BUTTONS_CODE
 .L_pool_0603A148:
     .4byte main_divide_unsigned
 .L_0603A14C:

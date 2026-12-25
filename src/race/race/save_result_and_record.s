@@ -23,23 +23,23 @@ save_result_and_record:
     mov.l r3, @r5
     .balign 4
 .L_pool_06033134:
-    .4byte 0x002FC000
+    .4byte SHARED_RACE_TIME
 .L_PLAYER_RECORD_06033138:
     .4byte PLAYER_RECORD
 .L_pool_0603313C:
-    .4byte 0x002FC008
+    .4byte SHARED_LAP_TIMES
 .L_pool_06033140:
     .4byte LAP_TIMES
 .L_pool_06033144:
-    .4byte 0x002FC080
+    .4byte SHARED_LAPS_DONE
 .L_RACE_LAPS_06033148:
     .4byte RACE_LAPS
 .L_pool_0603314C:
-    .4byte 0x002FC084
+    .4byte SHARED_RACE_LAPS
 .L_pool_06033150:
     .4byte WENT_BACK
 .L_pool_06033154:
-    .4byte 0x002FD729
+    .4byte SHARED_WENT_BACK
 .L_game_over_letters_start_06033158:
     .4byte game_over_letters_start
 .L_0603315C:
@@ -193,29 +193,29 @@ save_result_and_record:
     .2byte 0xFFFF
     .balign 4
 .L_pool_0603326C:
-    .4byte 0x002FC008
+    .4byte SHARED_LAP_TIMES
 .L_pool_06033270:
     .4byte LAP_TIMES
 .L_pool_06033274:
-    .4byte 0x002FC080
+    .4byte SHARED_LAPS_DONE
 .L_pool_06033278:
-    .4byte 0x002FC084
+    .4byte SHARED_RACE_LAPS
 .L_pool_0603327C:
     .4byte WENT_BACK
 .L_pool_06033280:
-    .4byte 0x002FD729
+    .4byte SHARED_WENT_BACK
 .L_pool_06033284:
-    .4byte 0x002FC23C
+    .4byte SHARED_TOP_RECORDS
 .L_COURSE_06033288:
     .4byte COURSE
 .L_pool_0603328C:
     .4byte 0x00210F00
 .L_pool_06033290:
-    .4byte 0x002FC08C
+    .4byte SHARED_GHOST_TIMES
 .L_ghost_save_06033294:
     .4byte ghost_save
 .L_pool_06033298:
-    .4byte 0x002FC0A0
+    .4byte SHARED_GHOST_SECTIONS
 .L_pool_0603329C:
     .4byte RACE_SECTION_TIMES
 .L_pool_060332A0:

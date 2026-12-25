@@ -308,7 +308,7 @@ race_frame:
 .L_pool_060281CC:
     .4byte main_not_loading
 .L_pool_060281D0:
-    .4byte 0x002FC233
+    .4byte SHARED_MODE
 .L_pads_read_060281D4:
     .4byte pads_read
 .L_link_check_step_060281D8:
@@ -316,7 +316,7 @@ race_frame:
 .L_FADE_STATE_060281DC:
     .4byte FADE_STATE
 .L_pool_060281E0:
-    .4byte 0x002FD5BE
+    .4byte SHARED_CAME_FROM
 .L_IS_ATTRACT_060281E4:
     .4byte IS_ATTRACT
 .L_attract_settings_060281E8:
@@ -330,7 +330,7 @@ race_frame:
 .L_pool_060281F8:
     .4byte main_link_mode_on
 .L_pool_060281FC:
-    .4byte 0x002FC22F
+    .4byte SHARED_COURSE
 .L_COURSE_06028200:
     .4byte COURSE
 .L_pool_06028204:
@@ -834,7 +834,7 @@ race_frame:
 .L_goal_step_0602858C:
     .4byte goal_step
 .L_pool_06028590:
-    .4byte 0x002FC233
+    .4byte SHARED_MODE
 .L_results_screen_start_06028594:
     .4byte results_screen_start
 .L_play_song_other_way_06028598:
@@ -1321,7 +1321,7 @@ race_frame:
 .L_autopilot_step_060288F4:
     .4byte autopilot_step
 .L_pool_060288F8:
-    .4byte 0x002FC236
+    .4byte SHARED_TWO_PLAYER_TYPE
 .L_COURSE_OBJECTS_ON_060288FC:
     .4byte COURSE_OBJECTS_ON
 .L_CAMERA_06028900:
@@ -1576,7 +1576,7 @@ race_frame:
 .L_start_step_06028AC4:
     .4byte start_step
 .L_pool_06028AC8:
-    .4byte 0x002FD5B9
+    .4byte SHARED_HANDICAP
 .L_pool_06028ACC:
     .4byte PLAYERS_STARTED
 .L_shift_left_06028AD0:

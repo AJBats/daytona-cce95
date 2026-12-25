@@ -67,9 +67,9 @@ time_lead_task:
 .L_pool_0602C9A0:
     .4byte PLAYER_AHEAD
 .L_pool_0602C9A4:
-    .4byte 0x002FC233
+    .4byte SHARED_MODE
 .L_pool_0602C9A8:
-    .4byte 0x002FC21C
+    .4byte SHARED_LINK_PLAYER
 .L_pool_0602C9AC:
     .4byte WIN_PICTURE
 .L_pool_0602C9B0:
@@ -79,7 +79,7 @@ time_lead_task:
 .L_RACE_LAPS_0602C9B8:
     .4byte RACE_LAPS
 .L_pool_0602C9BC:
-    .4byte 0x002FC236
+    .4byte SHARED_TWO_PLAYER_TYPE
 .L_PLAYER_RECORD_0602C9C0:
     .4byte PLAYER_RECORD
 .L_pool_0602C9C4:
@@ -95,7 +95,7 @@ time_lead_task:
 .L_pool_0602C9D8:
     .4byte main_task_add
 .L_pool_0602C9DC:
-    .4byte 0x002FD5B8
+    .4byte SHARED_LEAD_SECONDS
 .L_CURRENT_PLAYER_0602C9E0:
     .4byte CURRENT_PLAYER
 .L_pool_0602C9E4:

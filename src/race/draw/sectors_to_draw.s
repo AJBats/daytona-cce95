@@ -53,7 +53,7 @@ sectors_to_draw:
     nop
     .balign 4
 .L_pool_06029FD4:
-    .4byte 0x002FC233
+    .4byte SHARED_MODE
 .L_pool_06029FD8:
     .4byte AI_CARS_DRAWN
 .L_COURSE_06029FDC:

@@ -133,7 +133,7 @@ one_player_cars_step:
 .L_tow_check_06039850:
     .4byte tow_check
 .L_pool_06039854:
-    .4byte 0x002FC233
+    .4byte SHARED_MODE
 .L_AI_CAR_COUNT_06039858:
     .4byte AI_CAR_COUNT
 .L_pool_0603985C:

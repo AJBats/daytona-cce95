@@ -74,7 +74,7 @@ draw_chosen_gearbox:
 .L_put_box_256_0602FD30:
     .4byte put_box_256
 .L_pool_0602FD34:
-    .4byte 0x002FC230
+    .4byte SHARED_CAR_1
 .L_secret_cars_open_0602FD38:
     .4byte secret_cars_open
 .L_DAT_0603F61C_0602FD3C:
@@ -82,7 +82,7 @@ draw_chosen_gearbox:
 .L_pool_0602FD40:
     .4byte 0x0000FFFD
 .L_pool_0602FD44:
-    .4byte 0x002FC3A7
+    .4byte SHARED_GEARBOX_1
 .L_menu_state_0602FD48:
     .4byte menu_state
 .L_pool_0602FD4C:
@@ -92,7 +92,7 @@ draw_chosen_gearbox:
 .L_pool_0602FD54:
     .4byte 0x00284E28
 .L_pool_0602FD58:
-    .4byte 0x002FD731
+    .4byte SHARED_MENU_PLAYER
 .L_pool_0602FD5C:
     .4byte 0x25E00000
 .L_pool_0602FD60:

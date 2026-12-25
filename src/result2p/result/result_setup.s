@@ -495,7 +495,7 @@ r2p_car_2_at:
 .L_pool_0602930C:
     .4byte 0x000141E0
 .L_pool_06029310:
-    .4byte 0x002FC22F
+    .4byte SHARED_COURSE
 .L_course_names_06029314:
     .4byte course_names
 .L_pool_06029318:

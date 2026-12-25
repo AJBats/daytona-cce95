@@ -18,7 +18,7 @@ link_pads:
     .2byte 0x1000
     .balign 4
 .L_pool_06035238:
-    .4byte 0x002FC08A
+    .4byte SHARED_CARS_OPEN
 .L_pool_0603523C:
     .4byte 0x0000F000
 .L_pool_06035240:
@@ -32,7 +32,7 @@ link_pads:
 .L_pool_06035250:
     .4byte main_link_state + 0x20000000
 .L_pool_06035254:
-    .4byte 0x002FC21C
+    .4byte SHARED_LINK_PLAYER
 .L_pool_06035258:
     .4byte main_link_send_value
 .L_0603525C:

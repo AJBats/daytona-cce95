@@ -58,7 +58,7 @@ link_results_start:
 .L_pool_06034798:
     .4byte main_link_records + 0x14
 .L_pool_0603479C:
-    .4byte 0x002FC21C
+    .4byte SHARED_LINK_PLAYER
 .L_save_results_two_player_060347A0:
     .4byte save_results_two_player
 .L_pool_060347A4:
@@ -66,7 +66,7 @@ link_results_start:
 .L_draw_win_or_lose_060347A8:
     .4byte draw_win_or_lose
 .L_pool_060347AC:
-    .4byte 0x002FC233
+    .4byte SHARED_MODE
 .L_pool_060347B0:
     .4byte main_xband_call_data
 .L_060347B4:

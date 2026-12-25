@@ -273,7 +273,7 @@ load_course_objects:
 .L_pool_060412B8:
     .4byte COURSE_MODEL_AA
 .L_pool_060412BC:
-    .4byte 0x002FC233
+    .4byte SHARED_MODE
 .L_pool_060412C0:
     .4byte BOARD_DIGITS
 .L_pool_060412C4:

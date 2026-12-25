@@ -46,7 +46,7 @@ check_all_courses_won:
 .L_COURSE_060336A0:
     .4byte COURSE
 .L_pool_060336A4:
-    .4byte 0x002FD5C0
+    .4byte SHARED_LAST_SECTIONS
 .L_pool_060336A8:
     .4byte RACE_SECTION_TIMES
 .L_RACE_LAPS_060336AC:
@@ -54,12 +54,12 @@ check_all_courses_won:
 .L_pool_060336B0:
     .4byte DAT_0604EF08
 .L_pool_060336B4:
-    .4byte 0x002FC233
+    .4byte SHARED_MODE
 .L_RACE_PLACE_060336B8:
     .4byte RACE_PLACE
 .L_pool_060336BC:
-    .4byte 0x002FC39A
+    .4byte SHARED_SKILL
 .L_pool_060336C0:
-    .4byte 0x002FC208
+    .4byte SHARED_ALL_WON_SEEN
 .L_pool_060336C4:
-    .4byte 0x002FC087
+    .4byte SHARED_WON_SKILL_1

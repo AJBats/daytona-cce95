@@ -87,7 +87,7 @@ ending_tick:
 .L_draw_ending_text_0603232C:
     .4byte draw_ending_text
 .L_pool_06032330:
-    .4byte 0x002FC3A2
+    .4byte SHARED_SONGS
 .L_pool_06032334:
     /* == Ultimate: bgm_tables == */
     .4byte .L_wpool_bgm_tables_bgm_ending_ticks  /* was 0604F4B6 */

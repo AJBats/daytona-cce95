@@ -165,13 +165,13 @@ camera_setup:
 .L_pool_0602FCB0:
     .4byte VIEW_BLOCK
 .L_pool_0602FCB4:
-    .4byte 0x002FC233
+    .4byte SHARED_MODE
 .L_PLAYER_CONFIG_0602FCB8:
     .4byte PLAYER_CONFIG
 .L_pool_0602FCBC:
     .4byte LINK_PAD_TYPES
 .L_pool_0602FCC0:
-    .4byte 0x002FC237
+    .4byte SHARED_LAYOUTS
 .L_pool_0602FCC4:
     .4byte DAT_0604F028
 .L_pool_0602FCC8:

@@ -73,13 +73,13 @@ draw_times_page:
 .L_pool_060287E0:
     .4byte main_pads
 .L_pool_060287E4:
-    .4byte 0x002FC21C
+    .4byte SHARED_LINK_PLAYER
 .L_time_left_060287E8:
     .4byte time_left
 .L_pool_060287EC:
     .4byte 0x00020000
 .L_pool_060287F0:
-    .4byte 0x002FC080
+    .4byte SHARED_LAPS_DONE
 .L_lap_times_060287F4:
     .4byte lap_times
 .L_draw_time_060287F8:
@@ -207,9 +207,9 @@ draw_times_page:
 .L_draw_number_060288D0:
     .4byte draw_number
 .L_pool_060288D4:
-    .4byte 0x002FC084
+    .4byte SHARED_RACE_LAPS
 .L_pool_060288D8:
-    .4byte 0x002FC086
+    .4byte SHARED_PLAYER_AHEAD
 .L_pool_060288DC:
     .4byte 0x00011480
 .L_pool_060288E0:
@@ -221,7 +221,7 @@ draw_times_page:
 .L_put_box_060288EC:
     .4byte put_box
 .L_pool_060288F0:
-    .4byte 0x002FC233
+    .4byte SHARED_MODE
 .L_pool_060288F4:
     .4byte 0x00013640
 .L_player_1_map_060288F8:

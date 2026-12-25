@@ -20,7 +20,7 @@ link_is_starting:
     .2byte 0x01C2
     .balign 4
 .L_pool_060346A8:
-    .4byte 0x002FC21C
+    .4byte SHARED_LINK_PLAYER
 .L_pool_060346AC:
     .4byte 0x0000FFFF
 .L_pool_060346B0:

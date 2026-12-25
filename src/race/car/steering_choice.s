@@ -68,7 +68,7 @@ steering_choice_sd_wheel:
     nop
     .balign 4
 .L_pool_steering_choice_sm_choice:
-    .4byte 0x002FE7C0
+    .4byte SHARED_STEERING
 .L_pool_steering_choice_sd_stick:
     .4byte steer_stick
 .L_pool_steering_choice_sd_wheel_at:

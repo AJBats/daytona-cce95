@@ -62,7 +62,7 @@ choose_yes_no:
     .2byte 0xFFFF
     .balign 4
 .L_pool_0602CC58:
-    .4byte 0x002FD5BA
+    .4byte SHARED_CATCH_UP
 .L_pool_0602CC5C:
     .4byte 0x25E00000
 .L_pool_0602CC60:
@@ -233,7 +233,7 @@ choose_yes_no:
 .L_draw_picture_0602CD98:
     .4byte draw_picture
 .L_pool_0602CD9C:
-    .4byte 0x002FC233
+    .4byte SHARED_MODE
 .L_draw_number_0602CDA0:
     .4byte draw_number
 .L_pool_0602CDA4:
@@ -359,7 +359,7 @@ choose_yes_no:
 .L_DAT_06052CB7_0602CE78:
     .4byte DAT_06052CB7
 .L_pool_0602CE7C:
-    .4byte 0x002FD731
+    .4byte SHARED_MENU_PLAYER
 .L_DAT_06053974_0602CE80:
     .4byte DAT_06053974
 .L_DAT_06053978_0602CE84:
@@ -471,7 +471,7 @@ choose_yes_no:
 .L_DAT_06052CB7_0602CF40:
     .4byte DAT_06052CB7
 .L_pool_0602CF44:
-    .4byte 0x002FD731
+    .4byte SHARED_MENU_PLAYER
 .L_DAT_06053974_0602CF48:
     .4byte DAT_06053974
 .L_DAT_0604236C_0602CF4C:
@@ -481,7 +481,7 @@ choose_yes_no:
 .L_DAT_0604236D_0602CF54:
     .4byte DAT_0604236D
 .L_pool_0602CF58:
-    .4byte 0x002FD5BA
+    .4byte SHARED_CATCH_UP
 .L_start_fade_out_0602CF5C:
     .4byte start_fade_out
 .L_select_substep_0602CF60:
@@ -619,7 +619,7 @@ choose_yes_no:
 .L_DAT_06052CB6_0602D048:
     .4byte DAT_06052CB6
 .L_pool_0602D04C:
-    .4byte 0x002FD731
+    .4byte SHARED_MENU_PLAYER
 .L_DAT_06053978_0602D050:
     .4byte DAT_06053978
 .L_DAT_06053974_0602D054:
@@ -760,7 +760,7 @@ choose_yes_no:
 .L_DAT_06052CB6_0602D13C:
     .4byte DAT_06052CB6
 .L_pool_0602D140:
-    .4byte 0x002FD5BA
+    .4byte SHARED_CATCH_UP
 .L_pool_0602D144:
     .4byte main_play_sound
 .L_pool_0602D148:

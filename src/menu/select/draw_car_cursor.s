@@ -108,13 +108,13 @@ draw_car_cursor:
 .L_clear_box_06030030:
     .4byte clear_box
 .L_pool_06030034:
-    .4byte 0x002FD731
+    .4byte SHARED_MENU_PLAYER
 .L_secret_cars_open_06030038:
     .4byte secret_cars_open
 .L_DAT_0603F61C_0603003C:
     .4byte DAT_0603F61C
 .L_pool_06030040:
-    .4byte 0x002FC230
+    .4byte SHARED_CAR_1
 .L_draw_picture_06030044:
     .4byte draw_picture
 .L_menu_state_06030048:

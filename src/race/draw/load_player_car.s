@@ -183,7 +183,7 @@ load_player_car:
     /* == Ultimate: car_choice == */
     .4byte car_choice_car_number  /* was 060540B6, the config's car bytes */
 .L_pool_06040380:
-    .4byte 0x002FC233
+    .4byte SHARED_MODE
 .L_pool_06040384:
     .4byte DAT_0604EC50
 .L_pool_06040388:

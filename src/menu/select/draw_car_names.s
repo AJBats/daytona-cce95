@@ -93,11 +93,11 @@ draw_car_names:
 .L_DAT_0603F61C_0602F5DC:
     .4byte DAT_0603F61C
 .L_pool_0602F5E0:
-    .4byte 0x002FC230
+    .4byte SHARED_CAR_1
 .L_menu_state_0602F5E4:
     .4byte menu_state
 .L_pool_0602F5E8:
-    .4byte 0x002FD731
+    .4byte SHARED_MENU_PLAYER
 .L_0602F5EC:
     mov.b @r13, r0
     shll r0

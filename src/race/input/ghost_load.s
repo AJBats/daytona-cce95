@@ -47,7 +47,7 @@ ghost_load:
 .L_pool_060446E4:
     .4byte 0x00200000
 .L_pool_060446E8:
-    .4byte 0x002FC21F
+    .4byte SHARED_DISC_GHOST
 .L_pool_060446EC:
     .4byte 0x0020DF00
 .L_VIEW_MIRRORED_060446F0:

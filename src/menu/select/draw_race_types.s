@@ -149,7 +149,7 @@ draw_race_types:
 .L_menu_state_0602C3D0:
     .4byte menu_state
 .L_pool_0602C3D4:
-    .4byte 0x002FC22F
+    .4byte SHARED_COURSE
 .L_DAT_0603F600_0602C3D8:
     .4byte DAT_0603F600
 .L_draw_number_0602C3DC:
@@ -157,7 +157,7 @@ draw_race_types:
 .L_pool_0602C3E0:
     .4byte 0x00285F44
 .L_pool_0602C3E4:
-    .4byte 0x002FD731
+    .4byte SHARED_MENU_PLAYER
 .L_0602C3E8:
     cmp/hs r12, r5
     bt .L_0602C3FC

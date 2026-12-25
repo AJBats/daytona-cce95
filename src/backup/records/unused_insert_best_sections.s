@@ -125,12 +125,12 @@ unused_insert_best_sections:
     .2byte 0xFFFF
     .balign 4
 .L_pool_0602AF68:
-    .4byte 0x002FC380
+    .4byte SHARED_NEW_LAP
 .L_pool_0602AF6C:
-    .4byte 0x002FC32C
+    .4byte SHARED_TOP_LAP
 .L_pool_0602AF70:
     .4byte 0x80000000
 .L_pool_0602AF74:
-    .4byte 0x002FC20C
+    .4byte SHARED_RACE_SECTIONS
 .L_pool_0602AF78:
-    .4byte 0x002FC344
+    .4byte SHARED_TOP_SECTIONS

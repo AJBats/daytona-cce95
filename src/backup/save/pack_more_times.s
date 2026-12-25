@@ -16,13 +16,13 @@ pack_more_times:
     .2byte 0x0168
     .balign 4
 .L_pool_060291E4:
-    .4byte 0x002FC08C
+    .4byte SHARED_GHOST_TIMES
 .L_save_place_060291E8:
     .4byte save_place
 .L_pool_060291EC:
-    .4byte 0x002FC0A0
+    .4byte SHARED_GHOST_SECTIONS
 .L_pool_060291F0:
-    .4byte 0x002FD5C0
+    .4byte SHARED_LAST_SECTIONS
 .L_060291F4:
     mov r11, r6
     mov r7, r5

@@ -82,7 +82,7 @@ records_task:
 .L_pool_0603BA04:
     .4byte ATTRACT_TASK
 .L_pool_0603BA08:
-    .4byte 0x002FC23C
+    .4byte SHARED_TOP_RECORDS
 .L_pool_0603BA0C:
     .4byte 0x25E6A200
 .L_pool_0603BA10:

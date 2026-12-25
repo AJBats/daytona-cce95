@@ -46,7 +46,7 @@ mode_menu:
 .L_pool_06029EFC:
     .4byte main_reset_leaves_game
 .L_pool_06029F00:
-    .4byte 0x002FC08A
+    .4byte SHARED_CARS_OPEN
 .L_secret_cars_open_06029F04:
     .4byte secret_cars_open
 .L_menu_state_06029F08:
@@ -187,11 +187,11 @@ DAT_06029F18:
 .L_pool_0602A000:
     .4byte main_set_pad_repeat
 .L_pool_0602A004:
-    .4byte 0x002FD5BE
+    .4byte SHARED_CAME_FROM
 .L_pool_0602A008:
     .4byte main_play_sound
 .L_pool_0602A00C:
-    .4byte 0x002FC233
+    .4byte SHARED_MODE
 .L_DAT_06052A20_0602A010:
     .4byte DAT_06052A20
 .L_select_state_0602A014:
@@ -663,17 +663,17 @@ DAT_06029F18:
 .L_pool_0602A374:
     .4byte main_pads
 .L_pool_0602A378:
-    .4byte 0x002FD5BE
+    .4byte SHARED_CAME_FROM
 .L_pool_0602A37C:
     .4byte main_xband_on
 .L_pool_0602A380:
-    .4byte 0x002FC221
+    .4byte SHARED_LINK_CARS_OPEN
 .L_link_close_0602A384:
     .4byte link_close
 .L_pool_0602A388:
-    .4byte 0x002FC089
+    .4byte SHARED_WON_CAR_9
 .L_pool_0602A38C:
-    .4byte 0x002FC088
+    .4byte SHARED_WON_SKILL_2
 .L_write_save_0602A390:
     .4byte write_save
 .L_0602A394:
@@ -767,7 +767,7 @@ DAT_06029F18:
     .4byte 0x060B0000
     .balign 4
 .L_pool_0602A434:
-    .4byte 0x002FC087
+    .4byte SHARED_WON_SKILL_1
 .L_write_save_0602A438:
     .4byte write_save
 .L_pool_0602A43C:
@@ -938,7 +938,7 @@ DAT_0602A450:
 .L_start_fade_out_0602A570:
     .4byte start_fade_out
 .L_pool_0602A574:
-    .4byte 0x002FD5BE
+    .4byte SHARED_CAME_FROM
 .L_start_mode_fade_out_0602A578:
     .4byte start_mode_fade_out
 .L_start_mode_fade_in_0602A57C:
@@ -1127,4 +1127,4 @@ DAT_0602A450:
 .L_start_fade_in_0602A6DC:
     .4byte start_fade_in
 .L_pool_0602A6E0:
-    .4byte 0x002FC233
+    .4byte SHARED_MODE

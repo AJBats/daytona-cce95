@@ -193,9 +193,9 @@ pit_crew_step:
 .L_TWO_CARS_06043068:
     .4byte TWO_CARS
 .L_pool_0604306C:
-    .4byte 0x002FC233
+    .4byte SHARED_MODE
 .L_pool_06043070:
-    .4byte 0x002FC21C
+    .4byte SHARED_LINK_PLAYER
 .L_pool_06043074:
     .4byte main_play_sound
 .L_06043078:

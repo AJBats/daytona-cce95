@@ -182,7 +182,7 @@ trackside_camera_step:
 .L_store_angles_to_look_at_0603B848:
     .4byte store_angles_to_look_at
 .L_pool_0603B84C:
-    .4byte 0x002FC233
+    .4byte SHARED_MODE
 .L_distance_0603B850:
     .4byte distance
 .L_0603B854:

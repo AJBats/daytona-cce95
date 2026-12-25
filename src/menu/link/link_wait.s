@@ -423,7 +423,7 @@ link_wait:
 .L_link_player_0602D834:
     .4byte link_player
 .L_pool_0602D838:
-    .4byte 0x002FD731
+    .4byte SHARED_MENU_PLAYER
 .L_pool_0602D83C:
     .4byte 0x25E01000
 .L_pool_0602D840:

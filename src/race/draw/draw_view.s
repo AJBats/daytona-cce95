@@ -289,7 +289,7 @@ car_job_view2:
 .L_pool_06029C60:
     /* == Ultimate: car_job == */
 .L_pool_car_job_mode_at:
-    .4byte 0x002FC233
+    .4byte SHARED_MODE
 .L_pool_car_job_car2_at:
     .4byte OTHER_CAR
 .L_pool_car_job_draw_at:

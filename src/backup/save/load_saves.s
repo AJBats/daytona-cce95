@@ -265,7 +265,7 @@ load_saves:
 .L_DAT_06039F9C_06034CA0:
     .4byte DAT_06039F9C
 .L_pool_06034CA4:
-    .4byte 0x002FD72A
+    .4byte SHARED_SAVE_FLAGS
 .L_pack_save_06034CA8:
     .4byte pack_save
 .L_set_defaults_06034CAC:

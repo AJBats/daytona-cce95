@@ -97,19 +97,19 @@ draw_yes_no:
 .L_DAT_06053974_0602CB14:
     .4byte DAT_06053974
 .L_pool_0602CB18:
-    .4byte 0x002FD5B8
+    .4byte SHARED_LEAD_SECONDS
 .L_pool_0602CB1C:
-    .4byte 0x002FD5B9
+    .4byte SHARED_HANDICAP
 .L_pool_0602CB20:
-    .4byte 0x002FD5BA
+    .4byte SHARED_CATCH_UP
 .L_start_fade_out_0602CB24:
     .4byte start_fade_out
 .L_select_substep_0602CB28:
     .4byte select_substep
 .L_pool_0602CB2C:
-    .4byte 0x002FC233
+    .4byte SHARED_MODE
 .L_pool_0602CB30:
-    .4byte 0x002FD731
+    .4byte SHARED_MENU_PLAYER
 .L_DAT_06052CB6_0602CB34:
     .4byte DAT_06052CB6
 .L_0602CB38:

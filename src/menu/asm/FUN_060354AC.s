@@ -74,15 +74,15 @@ FUN_060354AC:
     .2byte 0x00F0
     .balign 4
 .L_pool_06035534:
-    .4byte 0x002FC23C
+    .4byte SHARED_TOP_RECORDS
 .L_pool_06035538:
-    .4byte 0x002FC233
+    .4byte SHARED_MODE
 .L_pool_0603553C:
-    .4byte 0x002FC22F
+    .4byte SHARED_COURSE
 .L_pool_06035540:
-    .4byte 0x002FC234
+    .4byte SHARED_ARCADE_TYPE
 .L_pool_06035544:
-    .4byte 0x002FC3AC
+    .4byte SHARED_ARCADE_RECORDS
 .L_06035548:
     mov r7, r5
     mov r7, r13
@@ -205,12 +205,12 @@ FUN_060354AC:
     mov.l @r15+, r14
     .balign 4
 .L_pool_06035630:
-    .4byte 0x002FD1BC
+    .4byte SHARED_ATTACK_RECORDS
 .L_pool_06035634:
-    .4byte 0x002FC32C
+    .4byte SHARED_TOP_LAP
 .L_pool_06035638:
-    .4byte 0x002FD2E8
+    .4byte SHARED_LAP_RECORDS
 .L_pool_0603563C:
-    .4byte 0x002FC344
+    .4byte SHARED_TOP_SECTIONS
 .L_pool_06035640:
-    .4byte 0x002FD3D8
+    .4byte SHARED_SECTION_RECORDS

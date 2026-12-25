@@ -49,6 +49,6 @@ wait_for_button_two_player:
 .L_pool_060348F8:
     .4byte main_xband_call_data
 .L_pool_060348FC:
-    .4byte 0x002FC21C
+    .4byte SHARED_LINK_PLAYER
 .L_PADS_06034900:
     .4byte PADS

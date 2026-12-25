@@ -256,7 +256,7 @@ options_step:
 .L_pool_060308C4:
     .4byte main_stop_sound
 .L_pool_060308C8:
-    .4byte 0x002FC3A1
+    .4byte SHARED_MUSIC_VOLUME
 .L_pool_060308CC:
     .4byte main_set_cd_volume
 .L_pool_060308D0:
@@ -509,7 +509,7 @@ options_step:
 .L_start_fade_in_06030AB0:
     .4byte start_fade_in
 .L_pool_06030AB4:
-    .4byte 0x002FC398
+    .4byte SHARED_HANDLING_1
 .L_select_state_06030AB8:
     .4byte select_state
 .L_find_save_devices_06030ABC:

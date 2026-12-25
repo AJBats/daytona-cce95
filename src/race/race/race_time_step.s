@@ -400,7 +400,7 @@ race_time_step:
 .L_pool_0602B9A0:
     .4byte BLOCK_SECONDS
 .L_pool_0602B9A4:
-    .4byte 0x002FC233
+    .4byte SHARED_MODE
 .L_RACE_LAPS_0602B9A8:
     .4byte RACE_LAPS
 .L_pool_0602B9AC:

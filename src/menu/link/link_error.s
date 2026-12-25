@@ -185,7 +185,7 @@ link_error:
 .L_start_fade_out_0602DF14:
     .4byte start_fade_out
 .L_pool_0602DF18:
-    .4byte 0x002FC233
+    .4byte SHARED_MODE
 .L_pool_0602DF1C:
     .4byte 0x00008001
 .L_pool_0602DF20:
@@ -327,7 +327,7 @@ link_error:
 .L_start_fade_out_0602E020:
     .4byte start_fade_out
 .L_pool_0602E024:
-    .4byte 0x002FC233
+    .4byte SHARED_MODE
 .L_pool_0602E028:
     .4byte main_xband_leave
 .L_pool_0602E02C:

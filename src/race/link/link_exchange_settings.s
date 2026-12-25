@@ -119,9 +119,9 @@ link_exchange_settings:
 .L_pool_06034B78:
     .4byte main_pad_types
 .L_pool_06034B7C:
-    .4byte 0x002FC237
+    .4byte SHARED_LAYOUTS
 .L_pool_06034B80:
-    .4byte 0x002FC398
+    .4byte SHARED_HANDLING_1
 .L_pool_06034B84:
     .4byte main_link_send_value
 .L_pool_06034B88:

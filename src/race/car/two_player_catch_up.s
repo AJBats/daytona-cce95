@@ -44,7 +44,7 @@ two_player_catch_up:
     /* == Ultimate: slipstream == */
     .4byte 0x0000071C  /* the window, +-10 degrees; was 0x38E */
 .L_pool_0604DF34:
-    .4byte 0x002FC233
+    .4byte SHARED_MODE
 .L_pool_0604DF38:
     .4byte 0x00010000
 .L_0604DF3C:
@@ -115,7 +115,7 @@ two_player_catch_up:
     .2byte 0x0000
     .balign 4
 .L_pool_0604DFB4:
-    .4byte 0x002FD5BA
+    .4byte SHARED_CATCH_UP
 .L_pool_0604DFB8:
     .4byte HANDICAP_LEFT
 .L_pool_0604DFBC:

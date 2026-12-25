@@ -16,13 +16,13 @@ unpack_last_times:
     .2byte 0x0168
     .balign 4
 .L_pool_060297D4:
-    .4byte 0x002FC08C
+    .4byte SHARED_GHOST_TIMES
 .L_load_place_060297D8:
     .4byte load_place
 .L_pool_060297DC:
-    .4byte 0x002FC0A0
+    .4byte SHARED_GHOST_SECTIONS
 .L_pool_060297E0:
-    .4byte 0x002FD5C0
+    .4byte SHARED_LAST_SECTIONS
 .L_060297E4:
     mov r12, r6
     mov r7, r5

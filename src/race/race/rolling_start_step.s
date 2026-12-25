@@ -141,7 +141,7 @@ rolling_start_step:
 .L_TWO_PLAYER_060313D4:
     .4byte TWO_PLAYER
 .L_pool_060313D8:
-    .4byte 0x002FC21C
+    .4byte SHARED_LINK_PLAYER
 .L_draw_gas_sign_060313DC:
     .4byte draw_gas_sign
 .L_draw_gas_sign_two_player_060313E0:

@@ -53,7 +53,7 @@ choose_race_type:
 .L_clear_nbg2_0602C008:
     .4byte clear_nbg2
 .L_pool_0602C00C:
-    .4byte 0x002FC233
+    .4byte SHARED_MODE
 .L_pool_0602C010:
     .4byte 0x25E10000
 .L_pool_0602C014:
@@ -87,7 +87,7 @@ choose_race_type:
 .L_select_substep_0602C04C:
     .4byte select_substep
 .L_pool_0602C050:
-    .4byte 0x002FC234
+    .4byte SHARED_ARCADE_TYPE
 .L_DAT_06053294_0602C054:
     .4byte DAT_06053294
 .L_DAT_06053297_0602C058:
@@ -173,9 +173,9 @@ choose_race_type:
 .L_DAT_06053296_0602C0E4:
     .4byte DAT_06053296
 .L_pool_0602C0E8:
-    .4byte 0x002FC233
+    .4byte SHARED_MODE
 .L_pool_0602C0EC:
-    .4byte 0x002FC21F
+    .4byte SHARED_DISC_GHOST
 .L_pool_0602C0F0:
     .4byte main_play_sound
 .L_0602C0F4:
@@ -274,19 +274,19 @@ choose_race_type:
 .L_DAT_06041898_0602C19C:
     .4byte DAT_06041898
 .L_pool_0602C1A0:
-    .4byte 0x002FC233
+    .4byte SHARED_MODE
 .L_DAT_06053297_0602C1A4:
     .4byte DAT_06053297
 .L_pool_0602C1A8:
-    .4byte 0x002FC234
+    .4byte SHARED_ARCADE_TYPE
 .L_pool_0602C1AC:
-    .4byte 0x002FC21F
+    .4byte SHARED_DISC_GHOST
 .L_pool_0602C1B0:
     .4byte 0x0020DF00
 .L_pool_0602C1B4:
     .4byte main_load_file
 .L_pool_0602C1B8:
-    .4byte 0x002FC22F
+    .4byte SHARED_COURSE
 .L_DAT_06041178_0602C1BC:
     .4byte DAT_06041178
 .L_DAT_06041184_0602C1C0:

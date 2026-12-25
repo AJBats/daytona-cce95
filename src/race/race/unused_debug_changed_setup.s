@@ -15,7 +15,7 @@ unused_debug_changed_setup:
 .L_COURSE_06030E54:
     .4byte COURSE
 .L_pool_06030E58:
-    .4byte 0x002FC3A2
+    .4byte SHARED_SONGS
 .L_bgm_tables_bgm_endings_06030E5C:
     /* == Ultimate: bgm_tables == */
     .4byte bgm_tables_bgm_endings  /* was 0604F3CE */

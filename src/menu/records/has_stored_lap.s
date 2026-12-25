@@ -49,6 +49,6 @@ has_stored_lap:
 .L_draw_two_digits_spaced_060348A0:
     .4byte draw_two_digits_spaced
 .L_pool_060348A4:
-    .4byte 0x002FD1BC
+    .4byte SHARED_ATTACK_RECORDS
 .L_pool_060348A8:
     .4byte 0x00210F00

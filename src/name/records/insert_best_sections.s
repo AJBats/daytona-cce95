@@ -125,12 +125,12 @@ insert_best_sections:
     .2byte 0xFFFF
     .balign 4
 .L_pool_0602C088:
-    .4byte 0x002FC380
+    .4byte SHARED_NEW_LAP
 .L_pool_0602C08C:
-    .4byte 0x002FC32C
+    .4byte SHARED_TOP_LAP
 .L_pool_0602C090:
     .4byte 0x80000000
 .L_pool_0602C094:
-    .4byte 0x002FC20C
+    .4byte SHARED_RACE_SECTIONS
 .L_pool_0602C098:
-    .4byte 0x002FC344
+    .4byte SHARED_TOP_SECTIONS

@@ -95,24 +95,24 @@ rows_to_settings:
 .L_pool_06035748:
     .4byte main_console_sound_setting
 .L_pool_0603574C:
-    .4byte 0x002FC398
+    .4byte SHARED_HANDLING_1
 .L_pool_06035750:
-    .4byte 0x002FC234
+    .4byte SHARED_ARCADE_TYPE
 .L_pool_06035754:
-    .4byte 0x002FC39A
+    .4byte SHARED_SKILL
 .L_pool_06035758:
-    .4byte 0x002FC39B
+    .4byte SHARED_DIFFERENCES
 .L_pool_0603575C:
-    .4byte 0x002FC39D
+    .4byte SHARED_SECTIONS_SHOWN
 .L_pool_06035760:
-    .4byte 0x002FC39F
+    .4byte SHARED_GHOST_CAR
 .L_pool_06035764:
-    .4byte 0x002FC39C
+    .4byte SHARED_DIFFERENCES_ATTACK
 .L_pool_06035768:
-    .4byte 0x002FC39E
+    .4byte SHARED_SECTIONS_SHOWN_ATTACK
 .L_pool_0603576C:
-    .4byte 0x002FC3A0
+    .4byte SHARED_SOUND_OUTPUT
 .L_pool_06035770:
-    .4byte 0x002FC3A1
+    .4byte SHARED_MUSIC_VOLUME
 .L_pool_06035774:
-    .4byte 0x002FC3A2
+    .4byte SHARED_SONGS

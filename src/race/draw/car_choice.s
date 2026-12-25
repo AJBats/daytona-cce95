@@ -41,7 +41,7 @@ car_choice_is_done:
 .L_pool_car_choice_demo_at:
     .4byte IS_ATTRACT  /* the attract's demo, 0 outside it */
 .L_pool_car_choice_choice_at:
-    .4byte 0x002FC3A9
+    .4byte SHARED_LIVERIES
     /* == Ultimate: car_choice == */
     /* The TEX load (r4 the TEX file's name, r5 where it goes, r12 the player): */
     /* a '95 car on DUSA's body loads its own paint, PLCAR3n (PLCAR5n in */
@@ -84,7 +84,7 @@ car_choice_tex_go:
 .L_pool_car_choice_cars_at2:
     .4byte PLAYER_CONFIG_CAR
 .L_pool_car_choice_mode_at:
-    .4byte 0x002FC233  /* 2 in two-player */
+    .4byte SHARED_MODE  /* 2 in two-player */
 .L_pool_car_choice_tex_loader:
     .4byte load_textures
     /* == Ultimate: car_choice == */

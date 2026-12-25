@@ -91,11 +91,11 @@ pack_save:
 .L_DAT_060539CC_06035A84:
     .4byte DAT_060539CC
 .L_pool_06035A88:
-    .4byte 0x002FC3AC
+    .4byte SHARED_ARCADE_RECORDS
 .L_pool_06035A8C:
-    .4byte 0x002FD1BC
+    .4byte SHARED_ATTACK_RECORDS
 .L_pool_06035A90:
-    .4byte 0x002FD3D8
+    .4byte SHARED_SECTION_RECORDS
 .L_06035A94:
     mov r13, r11
     mov r10, r14

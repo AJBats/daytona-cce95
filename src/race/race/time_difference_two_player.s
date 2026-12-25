@@ -75,7 +75,7 @@ time_difference_two_player:
 .L_RACE_LAPS_0602C4DC:
     .4byte RACE_LAPS
 .L_pool_0602C4E0:
-    .4byte 0x002FC233
+    .4byte SHARED_MODE
 .L_RACE_CLOCK_0602C4E4:
     .4byte RACE_CLOCK
 .L_pool_0602C4E8:
@@ -97,7 +97,7 @@ time_difference_two_player:
 .L_pool_0602C508:
     .4byte WENT_BACK
 .L_pool_0602C50C:
-    .4byte 0x002FC236
+    .4byte SHARED_TWO_PLAYER_TYPE
 .L_CURRENT_PLAYER_0602C510:
     .4byte CURRENT_PLAYER
 .L_pool_0602C514:

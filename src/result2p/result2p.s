@@ -1,4 +1,5 @@
 /* The result2p program, its files in order. */
+    .include "src/shared.s"
     .include "src/result2p/names.s"
     .text
     .include "src/result2p/result/result_frame.s"

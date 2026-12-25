@@ -110,7 +110,7 @@ lap_done:
     nop
     .balign 4
 .L_pool_0602BB80:
-    .4byte 0x002FC21C
+    .4byte SHARED_LINK_PLAYER
 .L_draw_clock_0602BB84:
     .4byte draw_clock
 .L_pool_0602BB88:
@@ -132,7 +132,7 @@ lap_done:
 .L_pool_0602BBA8:
     .4byte LAST_LAP_TIME
 .L_pool_0602BBAC:
-    .4byte 0x002FC233
+    .4byte SHARED_MODE
 .L_COURSE_0602BBB0:
     .4byte COURSE
 .L_pool_0602BBB4:
@@ -251,7 +251,7 @@ lap_done:
 .L_pool_0602BC88:
     .4byte RACE_HAS_NO_END
 .L_pool_0602BC8C:
-    .4byte 0x002FC21C
+    .4byte SHARED_LINK_PLAYER
 .L_pool_0602BC90:
     .4byte HUD_ON
 .L_draw_lap_list_number_0602BC94:

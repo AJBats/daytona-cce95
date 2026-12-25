@@ -242,7 +242,7 @@ draw_sparks_and_smoke:
 .L_matrix_scale_06040A14:
     .4byte matrix_scale
 .L_pool_06040A18:
-    .4byte 0x002FC21D
+    .4byte SHARED_HELD_BUTTONS_CODE
 .L_matrix_translate_by_06040A1C:
     .4byte matrix_translate_by
 .L_pool_06040A20:

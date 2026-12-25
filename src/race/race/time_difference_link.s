@@ -89,7 +89,7 @@ time_difference_link:
 .L_pool_0602C638:
     .4byte WENT_BACK
 .L_pool_0602C63C:
-    .4byte 0x002FC236
+    .4byte SHARED_TWO_PLAYER_TYPE
 .L_pool_0602C640:
     .4byte HANDICAP_LEFT
 .L_PLAYER_RECORD_0602C644:

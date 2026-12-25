@@ -27,6 +27,6 @@ draw_ghost_car:
     .2byte 0x0000
     .balign 4
 .L_pool_060405F0:
-    .4byte 0x002FC39F
+    .4byte SHARED_GHOST_CAR
 .L_pool_060405F4:
     .4byte COURSE_TICKS

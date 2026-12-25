@@ -28,11 +28,11 @@ unused_link_agree:
 .L_pool_06029FE0:
     .4byte program_end + 0x94
 .L_pool_06029FE4:
-    .4byte 0x002FC221
+    .4byte SHARED_LINK_CARS_OPEN
 .L_pool_06029FE8:
     .4byte main_xband_on
 .L_pool_06029FEC:
-    .4byte 0x002FC21C
+    .4byte SHARED_LINK_PLAYER
 .L_pool_06029FF0:
     .4byte main_link_error
 .L_pool_06029FF4:

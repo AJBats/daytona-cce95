@@ -72,9 +72,9 @@ FUN_0602ABBA:
     .2byte 0x01E0
     .balign 4
 .L_pool_0602AC40:
-    .4byte 0x002FD3D8
+    .4byte SHARED_SECTION_RECORDS
 .L_pool_0602AC44:
-    .4byte 0x002FD2E8
+    .4byte SHARED_LAP_RECORDS
 .L_FUN_0602E862_0602AC48:
     .4byte FUN_0602E862
 .L_load_place_0602AC4C:

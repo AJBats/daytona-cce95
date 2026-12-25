@@ -113,7 +113,7 @@ draw_course_2_animals:
 .L_draw_course_2_animal_06042DA4:
     .4byte draw_course_2_animal
 .L_pool_06042DA8:
-    .4byte 0x002FC233
+    .4byte SHARED_MODE
 .L_pool_06042DAC:
     .4byte COURSE_2_ANIMALS_NEAR
 .L_pool_06042DB0:

@@ -77,17 +77,17 @@ draw_continue_page:
 .L_pool_06028A1C:
     .4byte 0x00024000
 .L_pool_06028A20:
-    .4byte 0x002FC086
+    .4byte SHARED_PLAYER_AHEAD
 .L_pool_06028A24:
-    .4byte 0x002FC000
+    .4byte SHARED_RACE_TIME
 .L_draw_time_06028A28:
     .4byte draw_time
 .L_lap_times_06028A2C:
     .4byte lap_times
 .L_pool_06028A30:
-    .4byte 0x002FC008
+    .4byte SHARED_LAP_TIMES
 .L_pool_06028A34:
-    .4byte 0x002FC084
+    .4byte SHARED_RACE_LAPS
 .L_player_1_map_06028A38:
     .4byte player_1_map
 .L_06028A3C:
@@ -211,7 +211,7 @@ draw_continue_page:
 .L_player_2_map_06028B10:
     .4byte player_2_map
 .L_pool_06028B14:
-    .4byte 0x002FC086
+    .4byte SHARED_PLAYER_AHEAD
 .L_06028B18:
     mov.l .L_DAT_06032926_06028C40, r4
 .L_06028B1A:

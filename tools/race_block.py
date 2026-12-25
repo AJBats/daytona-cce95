@@ -31,6 +31,7 @@ sys.path.insert(0, os.path.dirname(__file__))
 import main_syms  # noqa: E402
 import race_syms  # noqa: E402
 import sh2asm  # noqa: E402
+import shared_syms  # noqa: E402
 
 BLOCK_AT = main_syms.at('race_block')                   # tools/vdp1x.py keeps its block and work areas below
 BLOCK_END = main_syms.at('crash_screen')                  # tools/crash.py's CRASH_AT
@@ -41,7 +42,7 @@ BLEND_CAM1 = main_syms.at('race_block_blend')                 # camera 1's blend
 
 def build():
     src = open(os.path.join(os.path.dirname(__file__), '..', 'src', 'race_block.s')).read()
-    (org, code), = sh2asm.assemble(main_syms.named(race_syms.named(src)).splitlines())
+    (org, code), = sh2asm.assemble(shared_syms.named(main_syms.named(race_syms.named(src))).splitlines())
     assert org == BLOCK_AT and struct.unpack_from('>H', code)[0] == MAGIC, hex(org)
     assert BLOCK_AT + len(code) <= BLOCK_END, f'{len(code)} bytes'
     # the window slots, which patches/reflection.s writes by their offsets: zeros at

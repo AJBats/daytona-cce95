@@ -38,7 +38,7 @@ wrong_way_step:
 .L_pool_0602D2AC:
     .4byte CARS_PLACE
 .L_pool_0602D2B0:
-    .4byte 0x002FC21C
+    .4byte SHARED_LINK_PLAYER
 .L_draw_radar_0602D2B4:
     .4byte draw_radar
 .L_draw_map_cars_0602D2B8:

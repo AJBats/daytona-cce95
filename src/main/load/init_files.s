@@ -85,7 +85,7 @@ init_files:
 .L_gfs_directory_record_06019244:
     .4byte gfs_directory_record
 .L_pool_06019248:
-    .4byte 0x002FE800
+    .4byte DISC_DIRECTORY
 .L_watch_cd_drive_0601924C:
     .4byte watch_cd_drive
 .L_gfs_memory_area_06019250:

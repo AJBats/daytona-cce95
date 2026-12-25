@@ -160,7 +160,7 @@ arcade_list_step:
 .L_records_scroll_y_06028AEC:
     .4byte records_scroll_y
 .L_pool_06028AF0:
-    .4byte 0x002FD5BC
+    .4byte SHARED_NEW_PLACE
 .L_set_nbg3_scroll_06028AF4:
     .4byte set_nbg3_scroll
 .L_set_window_06028AF8:
@@ -469,9 +469,9 @@ arcade_list_step:
 .L_draw_picture_06028D28:
     .4byte draw_picture
 .L_pool_06028D2C:
-    .4byte 0x002FC23C
+    .4byte SHARED_TOP_RECORDS
 .L_pool_06028D30:
-    .4byte 0x002FD5BC
+    .4byte SHARED_NEW_PLACE
 .L_06028D34:
     mov.l .L_pool_06028E28, r4
 .L_06028D36:
@@ -611,13 +611,13 @@ arcade_list_step:
 .L_draw_picture_06028E2C:
     .4byte draw_picture
 .L_pool_06028E30:
-    .4byte 0x002FC23C
+    .4byte SHARED_TOP_RECORDS
 .L_pool_06028E34:
-    .4byte 0x002FC234
+    .4byte SHARED_ARCADE_TYPE
 .L_pool_06028E38:
-    .4byte 0x002FC080
+    .4byte SHARED_LAPS_DONE
 .L_pool_06028E3C:
-    .4byte 0x002FC084
+    .4byte SHARED_RACE_LAPS
 .L_pool_06028E40:
     .4byte main_is_replay
 .L_replay_chosen_06028E44:
@@ -770,11 +770,11 @@ arcade_list_step:
 .L_replay_chosen_06028F48:
     .4byte replay_chosen
 .L_pool_06028F4C:
-    .4byte 0x002FC234
+    .4byte SHARED_ARCADE_TYPE
 .L_pool_06028F50:
-    .4byte 0x002FC080
+    .4byte SHARED_LAPS_DONE
 .L_pool_06028F54:
-    .4byte 0x002FC084
+    .4byte SHARED_RACE_LAPS
 .L_pool_06028F58:
     .4byte main_is_replay
 .L_pool_06028F5C:

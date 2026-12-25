@@ -118,7 +118,7 @@ ai_cars_task:
 .L_CARS_0603C68C:
     .4byte CARS
 .L_pool_0603C690:
-    .4byte 0x002FC233
+    .4byte SHARED_MODE
 .L_pool_0603C694:
     .4byte RIVALS_ON
 .L_ai_cars_step_call_0603C698:

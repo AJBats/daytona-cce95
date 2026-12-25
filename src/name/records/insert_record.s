@@ -46,19 +46,19 @@ insert_record:
     .2byte 0x00FF
     .balign 4
 .L_pool_0602BEC4:
-    .4byte 0x002FC233
+    .4byte SHARED_MODE
 .L_pool_0602BEC8:
-    .4byte 0x002FC23C
+    .4byte SHARED_TOP_RECORDS
 .L_pool_0602BECC:
-    .4byte 0x002FC37C
+    .4byte SHARED_NEW_RECORD + 0x8
 .L_pool_0602BED0:
-    .4byte 0x002FC32C
+    .4byte SHARED_TOP_LAP
 .L_pool_0602BED4:
-    .4byte 0x002FC380
+    .4byte SHARED_NEW_LAP
 .L_pool_0602BED8:
     .4byte 0x80000000
 .L_pool_0602BEDC:
-    .4byte 0x002FC374
+    .4byte SHARED_NEW_RECORD
 .L_0602BEE0:
     mov r4, r3
     mov r4, r2

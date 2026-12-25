@@ -98,7 +98,7 @@ race_frame_two_player:
     nop
     .balign 4
 .L_pool_06033E78:
-    .4byte 0x002FC21C
+    .4byte SHARED_LINK_PLAYER
 .L_RACE_STATE_06033E7C:
     .4byte RACE_STATE
 .L_PAUSED_06033E80:
@@ -565,9 +565,9 @@ race_frame_two_player:
 .L_start_step_060341BC:
     .4byte start_step
 .L_pool_060341C0:
-    .4byte 0x002FC233
+    .4byte SHARED_MODE
 .L_pool_060341C4:
-    .4byte 0x002FD5B9
+    .4byte SHARED_HANDICAP
 .L_shift_left_060341C8:
     .4byte shift_left
 .L_race_time_step_060341CC:
@@ -763,7 +763,7 @@ race_frame_two_player:
 .L_PAUSED_BY_06034330:
     .4byte PAUSED_BY
 .L_pool_06034334:
-    .4byte 0x002FC21C
+    .4byte SHARED_LINK_PLAYER
 .L_engine_sound_step_06034338:
     .4byte engine_sound_step
 .L_pool_0603433C:

@@ -29,7 +29,7 @@ draw_car_class:
     .2byte 0xFFFF
     .balign 4
 .L_pool_060302C8:
-    .4byte 0x002FD731
+    .4byte SHARED_MENU_PLAYER
 .L_pool_060302CC:
     .4byte 0x25E0C000
 .L_pool_060302D0:
@@ -47,7 +47,7 @@ draw_car_class:
 .L_menu_state_060302E8:
     .4byte menu_state
 .L_pool_060302EC:
-    .4byte 0x002FC230
+    .4byte SHARED_CAR_1
 .L_pool_060302F0:
     .4byte 0x0028516A
 .L_draw_picture_060302F4:
@@ -90,7 +90,7 @@ draw_car_class:
 .L_pool_06030334:
     .4byte 0x00285356
 .L_pool_06030338:
-    .4byte 0x002FC230
+    .4byte SHARED_CAR_1
     .balign 4
 DAT_0603033C:
     .2byte .L_0603035C - .L_base_0603032A

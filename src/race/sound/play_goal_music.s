@@ -57,14 +57,14 @@ play_goal_music:
 .L_COURSE_06030BFC:
     .4byte COURSE
 .L_pool_06030C00:
-    .4byte 0x002FC3A2
+    .4byte SHARED_SONGS
 .L_bgm_tables_bgm_songs_06030C04:
     /* == Ultimate: bgm_tables == */
     .4byte bgm_tables_bgm_songs  /* was 0604F3BC */
 .L_pool_06030C08:
     .4byte main_play_cd_loop_keep_volume
 .L_pool_06030C0C:
-    .4byte 0x002FC3A1
+    .4byte SHARED_MUSIC_VOLUME
 .L_pool_06030C10:
     .4byte main_set_cd_volume
 .L_pool_06030C14:

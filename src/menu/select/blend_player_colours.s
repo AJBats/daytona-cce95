@@ -462,7 +462,7 @@ blend_player_colours:
 .L_pool_0602B060:
     .4byte 0x00008000
 .L_pool_0602B064:
-    .4byte 0x002FC233
+    .4byte SHARED_MODE
 .L_pool_0602B068:
     .4byte 0x0028CEDC
 .L_DAT_06041B38_0602B06C:

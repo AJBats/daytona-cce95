@@ -121,7 +121,7 @@ surfaces_d_c4:
 .L_pool_0604DCD4:
     /* == Ultimate: surfaces == */
 .L_pool_surfaces_d_mode:
-    .4byte 0x002FC21D
+    .4byte SHARED_HELD_BUTTONS_CODE
 .L_pool_surfaces_d_heavy:
     .4byte tuning_grass_drag_heavy
     /* == Ultimate: surfaces == */

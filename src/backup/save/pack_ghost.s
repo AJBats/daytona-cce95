@@ -111,10 +111,10 @@ pack_ghost:
 .L_write_ghost_file_06029BCC:
     .4byte write_ghost_file
 .L_pool_06029BD0:
-    .4byte 0x002FD72A
+    .4byte SHARED_SAVE_FLAGS
 .L_save_place_06029BD4:
     .4byte save_place
 .L_pool_06029BD8:
     .4byte 0x0021FF00
 .L_pool_06029BDC:
-    .4byte 0x002FC08C
+    .4byte SHARED_GHOST_TIMES

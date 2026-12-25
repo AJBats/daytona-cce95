@@ -27,13 +27,13 @@ draw_best_lap:
 .L_draw_picture_06029544:
     .4byte draw_picture
 .L_pool_06029548:
-    .4byte 0x002FC080
+    .4byte SHARED_LAPS_DONE
 .L_pool_0602954C:
-    .4byte 0x002FC084
+    .4byte SHARED_RACE_LAPS
 .L_pool_06029550:
     .4byte main_is_replay
 .L_pool_06029554:
-    .4byte 0x002FC000
+    .4byte SHARED_RACE_TIME
 .L_draw_time_06029558:
     .4byte draw_time
 .L_no_time_text_0602955C:
@@ -41,7 +41,7 @@ draw_best_lap:
 .L_draw_text_06029560:
     .4byte draw_text
 .L_pool_06029564:
-    .4byte 0x002FD5BC
+    .4byte SHARED_NEW_PLACE
 .L_pool_06029568:
     .4byte 0x00269750
 .L_pool_0602956C:
@@ -55,11 +55,11 @@ draw_best_lap:
 .L_pool_0602957C:
     .4byte 0x00269F66
 .L_pool_06029580:
-    .4byte 0x002FC008
+    .4byte SHARED_LAP_TIMES
 .L_divide_long_06029584:
     .4byte divide_long
 .L_pool_06029588:
-    .4byte 0x002FC235
+    .4byte SHARED_TIME_ATTACK_TYPE
 .L_0602958C:
     mov r5, r12
     mov #0xF, r13

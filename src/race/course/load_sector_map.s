@@ -130,7 +130,7 @@ load_sector_map:
 .L_pool_06033A5C:
     .4byte COURSE_MODEL_705
 .L_pool_06033A60:
-    .4byte 0x002FC233
+    .4byte SHARED_MODE
 .L_pool_06033A64:
     .4byte DAT_0604F52E
 .L_pool_06033A68:

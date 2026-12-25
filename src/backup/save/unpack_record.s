@@ -72,9 +72,9 @@ unpack_record:
     .2byte 0x01E0
     .balign 4
 .L_pool_06029454:
-    .4byte 0x002FD3D8
+    .4byte SHARED_SECTION_RECORDS
 .L_pool_06029458:
-    .4byte 0x002FD2E8
+    .4byte SHARED_LAP_RECORDS
 .L_unpack_unlocks_0602945C:
     .4byte unpack_unlocks
 .L_load_place_06029460:

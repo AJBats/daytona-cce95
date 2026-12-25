@@ -52,15 +52,15 @@ records_step:
 .L_records_page_060330A0:
     .4byte records_page
 .L_pool_060330A4:
-    .4byte 0x002FC232
+    .4byte SHARED_CHOSEN
 .L_DAT_0603FD1B_060330A8:
     .4byte DAT_0603FD1B
 .L_pool_060330AC:
-    .4byte 0x002FC233
+    .4byte SHARED_MODE
 .L_pool_060330B0:
-    .4byte 0x002FC22F
+    .4byte SHARED_COURSE
 .L_pool_060330B4:
-    .4byte 0x002FC234
+    .4byte SHARED_ARCADE_TYPE
 .L_pool_060330B8:
     .4byte main_pads
 .L_DAT_0603F610_060330BC:
@@ -872,7 +872,7 @@ records_step:
     .2byte 0xFFFF
     .balign 4
 .L_pool_060336A4:
-    .4byte 0x002FD5BE
+    .4byte SHARED_CAME_FROM
 .L_select_state_060336A8:
     .4byte select_state
 .L_start_fade_out_060336AC:
@@ -886,7 +886,7 @@ records_step:
 .L_clear_records_race_types_060336BC:
     .4byte clear_records_race_types
 .L_pool_060336C0:
-    .4byte 0x002FC22F
+    .4byte SHARED_COURSE
 .L_DAT_0605396E_060336C4:
     .4byte DAT_0605396E
 .L_show_course_picture_060336C8:
@@ -894,13 +894,13 @@ records_step:
 .L_pool_060336CC:
     .4byte main_clear_vblank_routines
 .L_pool_060336D0:
-    .4byte 0x002FC233
+    .4byte SHARED_MODE
 .L_menu_result_060336D4:
     .4byte menu_result
 .L_DAT_0605396C_060336D8:
     .4byte DAT_0605396C
 .L_pool_060336DC:
-    .4byte 0x002FC232
+    .4byte SHARED_CHOSEN
 .L_060336E0:
     mov.l @r9, r0
     add #0x1, r0

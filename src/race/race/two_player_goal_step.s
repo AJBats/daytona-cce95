@@ -39,7 +39,7 @@ two_player_goal_step:
 .L_COURSE_OBJECTS_ON_06031A44:
     .4byte COURSE_OBJECTS_ON
 .L_pool_06031A48:
-    .4byte 0x002FC21C
+    .4byte SHARED_LINK_PLAYER
 .L_goal_letters_step_06031A4C:
     .4byte goal_letters_step
 .L_PADS_06031A50:

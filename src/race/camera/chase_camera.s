@@ -137,7 +137,7 @@ camera_set_pitch:
     nop  /* align */
     .balign 4
 .L_pool_camera_chase_mode_at:
-    .4byte 0x002FC233
+    .4byte SHARED_MODE
 .L_pool_camera_pitch_gain:
     .4byte 0x0000E100  /* 0x384 / 1024 = 0.879 */
 .L_pool_camera_pitch_step:

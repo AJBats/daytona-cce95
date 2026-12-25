@@ -264,7 +264,7 @@ hud_setup_two_player:
 .L_pool_0602D988:
     .4byte CLOCK_BLINK_TICKS
 .L_pool_0602D98C:
-    .4byte 0x002FC236
+    .4byte SHARED_TWO_PLAYER_TYPE
 .L_pool_0602D990:
     .4byte 0x25E6A01A
 .L_pool_0602D994:
@@ -276,7 +276,7 @@ hud_setup_two_player:
 .L_pool_0602D9A0:
     .4byte 0x002E16E6
 .L_pool_0602D9A4:
-    .4byte 0x002FD5B8
+    .4byte SHARED_LEAD_SECONDS
 .L_pool_0602D9A8:
     .4byte 0x002E16F2
 .L_pool_0602D9AC:

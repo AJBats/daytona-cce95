@@ -148,7 +148,7 @@ check_frame:
 .L_state_ticks_060280F4:
     .4byte state_ticks
 .L_pool_060280F8:
-    .4byte 0x002FD5BB
+    .4byte SHARED_LOGOS_SEEN
     .balign 4
 DAT_060280FC:
     .2byte .L_0602811A - .L_base_060280E0

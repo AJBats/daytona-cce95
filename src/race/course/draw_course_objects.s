@@ -128,7 +128,7 @@ draw_course_objects:
     .2byte 0xFFFF
     .balign 4
 .L_pool_06042170:
-    .4byte 0x002FC233
+    .4byte SHARED_MODE
 .L_pool_06042174:
     .4byte TRAIN_PLACE
 .L_COURSE_06042178:

@@ -165,7 +165,7 @@ time_at_line:
     .2byte 0xFFFF
     .balign 4
 .L_pool_0602CC5C:
-    .4byte 0x002FC233
+    .4byte SHARED_MODE
 .L_CAMERA_CAR_0602CC60:
     .4byte CAMERA_CAR
 .L_pool_0602CC64:

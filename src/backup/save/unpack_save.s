@@ -58,9 +58,9 @@ unpack_save:
 .L_load_place_06029348:
     .4byte load_place
 .L_pool_0602934C:
-    .4byte 0x002FC3AC
+    .4byte SHARED_ARCADE_RECORDS
 .L_pool_06029350:
-    .4byte 0x002FD1BC
+    .4byte SHARED_ATTACK_RECORDS
 .L_06029354:
     mov r13, r11
     mov r12, r14

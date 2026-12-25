@@ -19,7 +19,7 @@ FUN_0602B1E6:
     mov.b r2, @r5
     .balign 4
 .L_pool_0602B204:
-    .4byte 0x002FD72A
+    .4byte SHARED_SAVE_FLAGS
 .L_DAT_0603A944_0602B208:
     .4byte DAT_0603A944
 .L_DAT_0603C880_0602B20C:
@@ -49,7 +49,7 @@ FUN_0602B1E6:
 .L_pool_0602B23C:
     .4byte 0x0021FF00
 .L_pool_0602B240:
-    .4byte 0x002FC08C
+    .4byte SHARED_GHOST_TIMES
 .L_pool_0602B244:
     .4byte 0x00210F00
 .L_ghost_data_0602B248:

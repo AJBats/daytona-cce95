@@ -92,7 +92,7 @@ hud_step:
 .L_pool_0602D1D8:
     .4byte PLACE_TICKS
 .L_pool_0602D1DC:
-    .4byte 0x002FC233
+    .4byte SHARED_MODE
 .L_section_sign_step_0602D1E0:
     .4byte section_sign_step
 .L_draw_radar_0602D1E4:

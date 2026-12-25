@@ -16,13 +16,13 @@ FUN_0603651A:
     .2byte 0x0168
     .balign 4
 .L_pool_06036530:
-    .4byte 0x002FC08C
+    .4byte SHARED_GHOST_TIMES
 .L_DAT_060539D0_06036534:
     .4byte DAT_060539D0
 .L_pool_06036538:
-    .4byte 0x002FC0A0
+    .4byte SHARED_GHOST_SECTIONS
 .L_pool_0603653C:
-    .4byte 0x002FD5C0
+    .4byte SHARED_LAST_SECTIONS
 .L_06036540:
     mov r12, r6
     mov r7, r5

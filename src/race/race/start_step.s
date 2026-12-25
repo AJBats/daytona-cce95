@@ -73,9 +73,9 @@ start_step:
 .L_CAMERA_CAR_06031084:
     .4byte CAMERA_CAR
 .L_pool_06031088:
-    .4byte 0x002FC233
+    .4byte SHARED_MODE
 .L_pool_0603108C:
-    .4byte 0x002FD5B9
+    .4byte SHARED_HANDICAP
 .L_pool_06031090:
     .4byte PLAYERS_STARTED
 .L_GOAL_STEP_06031094:

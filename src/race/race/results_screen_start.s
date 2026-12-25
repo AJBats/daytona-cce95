@@ -311,21 +311,21 @@ results_screen_start:
 .L_pool_06033084:
     .4byte 0x002E431C
 .L_pool_06033088:
-    .4byte 0x002FC08A
+    .4byte SHARED_CARS_OPEN
 .L_pool_0603308C:
-    .4byte 0x002FC39A
+    .4byte SHARED_SKILL
 .L_COURSE_06033090:
     .4byte COURSE
 .L_shift_left_06033094:
     .4byte shift_left
 .L_pool_06033098:
-    .4byte 0x002FC087
+    .4byte SHARED_WON_SKILL_1
 .L_pool_0603309C:
-    .4byte 0x002FC088
+    .4byte SHARED_WON_SKILL_2
 .L_pool_060330A0:
-    .4byte 0x002FC230
+    .4byte SHARED_CAR_1
 .L_pool_060330A4:
-    .4byte 0x002FC089
+    .4byte SHARED_WON_CAR_9
 .L_pool_060330A8:
     .4byte main_load_sounds
 .L_pool_060330AC:

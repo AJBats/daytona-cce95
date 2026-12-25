@@ -124,12 +124,12 @@ FUN_06034F76:
     .2byte 0xFFFF
     .balign 4
 .L_pool_0603505C:
-    .4byte 0x002FC380
+    .4byte SHARED_NEW_LAP
 .L_pool_06035060:
-    .4byte 0x002FC32C
+    .4byte SHARED_TOP_LAP
 .L_pool_06035064:
     .4byte 0x80000000
 .L_pool_06035068:
-    .4byte 0x002FC20C
+    .4byte SHARED_RACE_SECTIONS
 .L_pool_0603506C:
-    .4byte 0x002FC344
+    .4byte SHARED_TOP_SECTIONS

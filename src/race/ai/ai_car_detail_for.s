@@ -57,7 +57,7 @@ ai_car_detail_for:
 .L_CARS_0603E118:
     .4byte CARS
 .L_pool_0603E11C:
-    .4byte 0x002FC21C
+    .4byte SHARED_LINK_PLAYER
 .L_pool_0603E120:
     .4byte DAT_0604FE5C
 .L_pool_0603E124:

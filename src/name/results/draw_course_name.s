@@ -70,9 +70,9 @@ draw_course_name:
 .L_pool_06029FDC:
     .4byte 0x25E60000
 .L_pool_06029FE0:
-    .4byte 0x002FC080
+    .4byte SHARED_LAPS_DONE
 .L_pool_06029FE4:
-    .4byte 0x002FC380
+    .4byte SHARED_NEW_LAP
 .L_draw_time_06029FE8:
     .4byte draw_time
 .L_no_time_text_06029FEC:
@@ -86,11 +86,11 @@ draw_course_name:
 .L_draw_picture_06029FFC:
     .4byte draw_picture
 .L_pool_0602A000:
-    .4byte 0x002FC22F
+    .4byte SHARED_COURSE
 .L_course_sections_0602A004:
     .4byte course_sections
 .L_pool_0602A008:
-    .4byte 0x002FC32C
+    .4byte SHARED_TOP_LAP
 .L_pool_0602A00C:
     .4byte 0x00269798
 .L_pool_0602A010:

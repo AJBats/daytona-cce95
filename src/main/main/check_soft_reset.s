@@ -55,7 +55,7 @@ check_soft_reset:
 .L_pool_06005440:
     .4byte 0x00008000
 .L_pool_06005444:
-    .4byte 0x002FC000
+    .4byte SHARED_RACE_TIME
 .L_link_find_modem_06005448:
     .4byte link_find_modem
 .L_init_vdp2_0600544C:

@@ -109,7 +109,7 @@ unused_save_output_setting:
 .L_pool_0602C860:
     .4byte 0x20100063
 .L_pool_0602C864:
-    .4byte 0x002FC3A0
+    .4byte SHARED_SOUND_OUTPUT
 .L_pool_0602C868:
     .4byte main_set_sound_output
 .L_pool_0602C86C:

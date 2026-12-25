@@ -135,7 +135,7 @@ load_start_picture:
     mov.l @r2, r6
     .balign 4
 .L_pool_0602D290:
-    .4byte 0x002FD5B8
+    .4byte SHARED_LEAD_SECONDS
 .L_start_fade_out_0602D294:
     .4byte start_fade_out
 .L_select_substep_0602D298:
@@ -145,7 +145,7 @@ load_start_picture:
 .L_DAT_06053974_0602D2A0:
     .4byte DAT_06053974
 .L_pool_0602D2A4:
-    .4byte 0x002FC232
+    .4byte SHARED_CHOSEN
 .L_menu_result_0602D2A8:
     .4byte menu_result
 .L_menu_ticks_0602D2AC:
@@ -159,7 +159,7 @@ load_start_picture:
 .L_pool_0602D2BC:
     .4byte main_load_file
 .L_pool_0602D2C0:
-    .4byte 0x002FC22F
+    .4byte SHARED_COURSE
 .L_DAT_060411B4_0602D2C4:
     .4byte DAT_060411B4
 .L_DAT_060411C0_0602D2C8:

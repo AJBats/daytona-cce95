@@ -50,7 +50,7 @@ race_load:
 .L_race_frame_two_player_06028E18:
     .4byte race_frame_two_player
 .L_pool_06028E1C:
-    .4byte 0x002FC236
+    .4byte SHARED_TWO_PLAYER_TYPE
 .L_pool_06028E20:
     .4byte main_wait_slave
 .L_link_commands_call_06028E24:
@@ -64,7 +64,7 @@ race_load:
 .L_fade_in_06028E34:
     .4byte fade_in
 .L_pool_06028E38:
-    .4byte 0x002FC233
+    .4byte SHARED_MODE
 .L_pool_06028E3C:
     .4byte main_is_replay
 .L_pool_06028E40:
@@ -99,21 +99,21 @@ race_load:
 .L_pool_06028E78:
     .4byte main_clear_vdp1_screen
 .L_pool_06028E7C:
-    .4byte 0x002FC21F
+    .4byte SHARED_DISC_GHOST
 .L_IS_ATTRACT_06028E80:
     .4byte IS_ATTRACT
 .L_pool_06028E84:
     .4byte SAVED_LEVEL
 .L_pool_06028E88:
-    .4byte 0x002FC39A
+    .4byte SHARED_SKILL
 .L_pool_06028E8C:
-    .4byte 0x002FC234
+    .4byte SHARED_ARCADE_TYPE
 .L_pool_06028E90:
     .4byte SAVED_RACE_TYPE
 .L_pool_06028E94:
     .4byte SAVED_COURSE
 .L_pool_06028E98:
-    .4byte 0x002FC22F
+    .4byte SHARED_COURSE
 .L_pool_06028E9C:
     .4byte SAVED_MODE
 .L_pool_06028EA0:
@@ -124,7 +124,7 @@ race_load:
 .L_pool_06028EA8:
     .4byte main_not_loading
 .L_pool_06028EAC:
-    .4byte 0x002FC21C
+    .4byte SHARED_LINK_PLAYER
 .L_pool_06028EB0:
     .4byte 0x06002FB8
 .L_TWO_PLAYER_06028EB4:
@@ -355,15 +355,15 @@ race_load:
 .L_load_course_gst_06029040:
     .4byte load_course_gst
 .L_pool_06029044:
-    .4byte 0x002FC21F
+    .4byte SHARED_DISC_GHOST
 .L_ghost_load_06029048:
     .4byte ghost_load
 .L_pool_0602904C:
-    .4byte 0x002FD728
+    .4byte SHARED_MIRRORED
 .L_VIEW_MIRRORED_06029050:
     .4byte VIEW_MIRRORED
 .L_pool_06029054:
-    .4byte 0x002FC21E
+    .4byte SHARED_BACKGROUND
 .L_pool_06029058:
     .4byte BACKGROUND_CHOICE
 .L_IS_ATTRACT_0602905C:
@@ -401,7 +401,7 @@ race_load:
 .L_load_cars_0602909C:
     .4byte load_cars
 .L_pool_060290A0:
-    .4byte 0x002FC233
+    .4byte SHARED_MODE
 .L_load_ai_cars_060290A4:
     .4byte load_ai_cars
 .L_load_far_background_060290A8:
@@ -575,16 +575,16 @@ race_load:
 .L_load_records_060291C0:
     .4byte load_records
 .L_pool_060291C4:
-    .4byte 0x002FC21D
+    .4byte SHARED_HELD_BUTTONS_CODE
 .L_pool_060291C8:
     .4byte main_replay_kind
 .L_IS_ATTRACT_060291CC:
     .4byte IS_ATTRACT
 .L_pool_060291D0:
-    .4byte 0x002FC233
+    .4byte SHARED_MODE
 .L_PLAYER_CONFIG_060291D4:
     .4byte PLAYER_CONFIG
 .L_PADS_060291D8:
     .4byte PADS
 .L_pool_060291DC:
-    .4byte 0x002FD5BE
+    .4byte SHARED_CAME_FROM

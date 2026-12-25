@@ -140,7 +140,7 @@ show_course_picture:
 .L_pool_0602B67C:
     .4byte 0x00220000
 .L_pool_0602B680:
-    .4byte 0x002FC22F
+    .4byte SHARED_COURSE
 .L_DAT_0603BCFC_0602B684:
     .4byte DAT_0603BCFC
 .L_DAT_0603BD08_0602B688:

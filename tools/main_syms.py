@@ -12,6 +12,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import race_syms  # noqa: E402
+import shared_syms  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 MAIN = os.environ.get('MAIN') or os.path.join(ROOT, 'build', 'main', 'main.bin')
@@ -38,8 +39,8 @@ def named(asm):
 
 
 def defines():
-    """The labels as C macros, MAIN_<label>."""
-    return ''.join(f'#define MAIN_{n} 0x{a:08X}\n' for n, a in sorted(labels().items()))
+    """The labels as C macros, MAIN_<label>, and the names of src/shared.s."""
+    return ''.join(f'#define MAIN_{n} 0x{a:08X}\n' for n, a in sorted(labels().items())) + shared_syms.defines()
 
 
 def linker_names(path):

@@ -86,29 +86,29 @@ FUN_0602A020:
     .2byte 0x0AF0
     .balign 4
 .L_pool_0602A0BC:
-    .4byte 0x002FC233
+    .4byte SHARED_MODE
 .L_pool_0602A0C0:
-    .4byte 0x002FC230
+    .4byte SHARED_CAR_1
 .L_pool_0602A0C4:
-    .4byte 0x002FC22F
+    .4byte SHARED_COURSE
 .L_pool_0602A0C8:
-    .4byte 0x002FC235
+    .4byte SHARED_TIME_ATTACK_TYPE
 .L_pool_0602A0CC:
     .4byte main_is_replay
 .L_pool_0602A0D0:
-    .4byte 0x002FC000
+    .4byte SHARED_RACE_TIME
 .L_pool_0602A0D4:
-    .4byte 0x002FC008
+    .4byte SHARED_LAP_TIMES
 .L_pool_0602A0D8:
-    .4byte 0x002FC380
+    .4byte SHARED_NEW_LAP
 .L_pool_0602A0DC:
     .4byte main_divide_unsigned
 .L_pool_0602A0E0:
-    .4byte 0x002FC37C
+    .4byte SHARED_NEW_RECORD + 0x8
 .L_pool_0602A0E4:
-    .4byte 0x002FC080
+    .4byte SHARED_LAPS_DONE
 .L_pool_0602A0E8:
-    .4byte 0x002FC084
+    .4byte SHARED_RACE_LAPS
 .L_unused_set_default_records_0602A0EC:
     .4byte unused_set_default_records
 .L_unused_load_records_0602A0F0:

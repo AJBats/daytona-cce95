@@ -28,9 +28,9 @@
 #define TITLE_STATE  U8(MENU_title_state)     /* the menu's title: 7 once the main menu is up */
 #define SCREEN       U8(MENU_select_state)     /* the menu's screen: 0 main, 17 course, 19 car */
 #define MENU_CURSOR  U8(MENU_mode_cursor)     /* the main menu's: 10 ARCADE, 11 TIME ATTACK, 12 2PLAYER... */
-#define COURSE       U8(0x002FC22F)     /* follows the course cursor; the race's course */
-#define GAME_TYPE    U8(0x002FC233)     /* 0 Arcade */
-#define GAME_MODE    U8(0x002FC234)     /* 0 NORMAL, 1 GRANDPRIX, 2 ENDURANCE */
+#define COURSE       U8(SHARED_COURSE)     /* follows the course cursor; the race's course */
+#define GAME_TYPE    U8(SHARED_MODE)     /* 0 Arcade */
+#define GAME_MODE    U8(SHARED_ARCADE_TYPE)     /* 0 NORMAL, 1 GRANDPRIX, 2 ENDURANCE */
 #define RACE_STATE   U8(RACE_VAR_RACE_STATE)     /* 0 rolling start, 1 racing, 3 goal, 6 results, 8 ending */
 #define PLACE        U8(RACE_VAR_RACE_PLACE)     /* 1-based */
 #define PLAYER_REC   U32(RACE_VAR_PLAYER_RECORD)    /* laps: the word at +8 */

@@ -60,11 +60,11 @@ clear_records:
 .L_DAT_0603FD24_060346E0:
     .4byte DAT_0603FD24
 .L_pool_060346E4:
-    .4byte 0x002FC374
+    .4byte SHARED_NEW_RECORD
 .L_DAT_0603FD30_060346E8:
     .4byte DAT_0603FD30
 .L_pool_060346EC:
-    .4byte 0x002FC380
+    .4byte SHARED_NEW_LAP
 .L_DAT_06053960_060346F0:
     .4byte DAT_06053960
 .L_rank_last_race_060346F4:

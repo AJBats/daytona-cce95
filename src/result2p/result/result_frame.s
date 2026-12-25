@@ -143,7 +143,7 @@ result_frame:
 .L_link_lost_ticks_06028100:
     .4byte link_lost_ticks
 .L_pool_06028104:
-    .4byte 0x002FC233
+    .4byte SHARED_MODE
 .L_link_close_06028108:
     .4byte link_close
 .L_pool_0602810C:

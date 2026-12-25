@@ -64,7 +64,7 @@ link_wait_colours:
 .L_link_close_0602D980:
     .4byte link_close
 .L_pool_0602D984:
-    .4byte 0x002FC236
+    .4byte SHARED_TWO_PLAYER_TYPE
 .L_select_state_0602D988:
     .4byte select_state
 .L_link_wait_glow_0602D98C:

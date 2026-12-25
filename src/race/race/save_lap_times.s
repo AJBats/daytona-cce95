@@ -41,7 +41,7 @@ save_lap_times:
 .L_FADE_STATE_06033580:
     .4byte FADE_STATE
 .L_pool_06033584:
-    .4byte 0x002FC233
+    .4byte SHARED_MODE
 .L_game_over_letters_step_06033588:
     .4byte game_over_letters_step
 .L_RACE_PLACE_0603358C:
@@ -61,6 +61,6 @@ save_lap_times:
 .L_PLAYER_RECORD_060335A8:
     .4byte PLAYER_RECORD
 .L_pool_060335AC:
-    .4byte 0x002FC37C
+    .4byte SHARED_NEW_RECORD + 0x8
 .L_pool_060335B0:
-    .4byte 0x002FC380
+    .4byte SHARED_NEW_LAP

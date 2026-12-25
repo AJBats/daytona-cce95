@@ -142,9 +142,9 @@ car_course_position:
 .L_COURSE_06038B78:
     .4byte COURSE
 .L_pool_06038B7C:
-    .4byte 0x002FC233
+    .4byte SHARED_MODE
 .L_pool_06038B80:
-    .4byte 0x002FC21C
+    .4byte SHARED_LINK_PLAYER
 .L_06038B84:
     mov.w .L_CAR_SECTOR_06038C96, r0
     mov.w @(r0, r14), r0

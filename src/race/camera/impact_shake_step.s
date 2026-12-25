@@ -151,9 +151,9 @@ impact_shake_step:
 .L_pool_06039CEC:
     .4byte 0x25F80090
 .L_pool_06039CF0:
-    .4byte 0x002FC233
+    .4byte SHARED_MODE
 .L_pool_06039CF4:
-    .4byte 0x002FC21C
+    .4byte SHARED_LINK_PLAYER
 .L_pool_06039CF8:
     .4byte DAT_0604F9F8
 .L_pool_06039CFC:
@@ -268,4 +268,4 @@ impact_shake_step:
 .L_IS_REPLAY_06039DC4:
     .4byte IS_REPLAY
 .L_pool_06039DC8:
-    .4byte 0x002FC21C
+    .4byte SHARED_LINK_PLAYER

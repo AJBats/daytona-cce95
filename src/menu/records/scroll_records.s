@@ -251,7 +251,7 @@ scroll_records:
 .L_draw_two_digits_spaced_060341F4:
     .4byte draw_two_digits_spaced
 .L_pool_060341F8:
-    .4byte 0x002FC3AC
+    .4byte SHARED_ARCADE_RECORDS
 .L_060341FC:
     bsr draw_time_attack_records
     nop
@@ -386,7 +386,7 @@ scroll_records:
 .L_DAT_060427ED_060342F0:
     .4byte DAT_060427ED
 .L_pool_060342F4:
-    .4byte 0x002FD2E8
+    .4byte SHARED_LAP_RECORDS
 .L_pool_060342F8:
     .4byte main_play_sound
 .L_pool_060342FC:

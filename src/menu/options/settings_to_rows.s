@@ -36,7 +36,7 @@ settings_to_rows:
 .L_pool_060324D4:
     .4byte main_pad_types
 .L_pool_060324D8:
-    .4byte 0x002FD72B
+    .4byte SHARED_LAYOUTS_BY_PAD
 .L_pool_060324DC:
     .4byte 0x25E0A000
 .L_pool_060324E0:
@@ -50,15 +50,15 @@ settings_to_rows:
 .L_set_cycled_colour_060324F0:
     .4byte set_cycled_colour
 .L_pool_060324F4:
-    .4byte 0x002FC398
+    .4byte SHARED_HANDLING_1
 .L_DAT_06053998_060324F8:
     .4byte DAT_06053998
 .L_pool_060324FC:
-    .4byte 0x002FC234
+    .4byte SHARED_ARCADE_TYPE
 .L_pool_06032500:
-    .4byte 0x002FC39A
+    .4byte SHARED_SKILL
 .L_pool_06032504:
-    .4byte 0x002FC39B
+    .4byte SHARED_DIFFERENCES
 .L_06032508:
     mov.b r5, @r7
 .L_0603250A:

@@ -472,7 +472,7 @@ player_car_tick:
 .L_pit_stop_reset_06038160:
     .4byte pit_stop_reset
 .L_pool_06038164:
-    .4byte 0x002FC233
+    .4byte SHARED_MODE
 .L_06038168:
     mov.w .L_wpool_06038252, r4
 .L_0603816A:
@@ -636,7 +636,7 @@ player_car_tick:
 .L_pit_stop_reset_06038274:
     .4byte pit_stop_reset
 .L_pool_06038278:
-    .4byte 0x002FC233
+    .4byte SHARED_MODE
 .L_0603827C:
     mov.w .L_wpool_06038378, r4
 .L_0603827E:

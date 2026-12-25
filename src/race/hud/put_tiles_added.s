@@ -25,7 +25,7 @@ put_tiles_added:
 .L_pool_0602D0B0:
     .4byte 0x002E12E0
 .L_pool_0602D0B4:
-    .4byte 0x002FC233
+    .4byte SHARED_MODE
 .L_pool_0602D0B8:
     .4byte 0x25E6A54A
 .L_pool_0602D0BC:

@@ -126,7 +126,7 @@ sound_page_moved:
 .L_pool_06031858:
     .4byte main_pads
 .L_pool_0603185C:
-    .4byte 0x002FC3A0
+    .4byte SHARED_SOUND_OUTPUT
 .L_save_output_setting_06031860:
     .4byte save_output_setting
 .L_DAT_06053955_06031864:
@@ -425,7 +425,7 @@ sound_page_stored:
     .2byte 0xFFFF
     .balign 4
 .L_pool_06031A8C:
-    .4byte 0x002FC3A1
+    .4byte SHARED_MUSIC_VOLUME
 .L_is_skipped_test_06031A90:
     .4byte is_skipped_test
 .L_DAT_06042562_06031A94:

@@ -86,7 +86,7 @@ set_layer_priorities:
 .L_clear_layers_060286E4:
     .4byte clear_layers
 .L_pool_060286E8:
-    .4byte 0x002FD5BE
+    .4byte SHARED_CAME_FROM
 .L_pool_060286EC:
     .4byte 0x25E62000
 .L_pool_060286F0:

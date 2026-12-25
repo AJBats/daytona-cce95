@@ -67,7 +67,7 @@ leave_sound_page:
 .L_pool_06032F38:
     .4byte main_play_cd_once
 .L_pool_06032F3C:
-    .4byte 0x002FC3A1
+    .4byte SHARED_MUSIC_VOLUME
 .L_pool_06032F40:
     .4byte main_set_cd_volume
 .L_save_output_setting_06032F44:

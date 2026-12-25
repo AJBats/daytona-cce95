@@ -46,6 +46,6 @@ set_race_layouts:
 .L_pool_06032FE4:
     .4byte main_pad_types
 .L_pool_06032FE8:
-    .4byte 0x002FD72B
+    .4byte SHARED_LAYOUTS_BY_PAD
 .L_pool_06032FEC:
-    .4byte 0x002FC237
+    .4byte SHARED_LAYOUTS

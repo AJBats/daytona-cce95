@@ -217,11 +217,11 @@ ai_cars_setup:
 .L_pool_0603D01C:
     .4byte AI_RACE_TYPE
 .L_pool_0603D020:
-    .4byte 0x002FC234
+    .4byte SHARED_ARCADE_TYPE
 .L_pool_0603D024:
     .4byte AI_LEVEL
 .L_pool_0603D028:
-    .4byte 0x002FC39A
+    .4byte SHARED_SKILL
 .L_pool_0603D02C:
     .4byte 0x002F4000
 .L_pool_0603D030:
@@ -261,7 +261,7 @@ ai_cars_setup:
 .L_pool_0603D074:
     .4byte RIVALS_ON
 .L_pool_0603D078:
-    .4byte 0x002FC233
+    .4byte SHARED_MODE
 .L_pool_0603D07C:
     .4byte DAT_060504DC
 .L_pool_0603D080:

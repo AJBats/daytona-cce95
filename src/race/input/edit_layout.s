@@ -304,7 +304,7 @@ edit_keys_ec_done:
 .L_pool_edit_keys_ef_triggers:
     .4byte PAD_COPIES_LAST
 .L_pool_edit_keys_ef_layouts:
-    .4byte 0x002FE7C2
+    .4byte SHARED_EDIT_LAYOUTS
 .L_pool_edit_keys_ef_next_at:
     .4byte car_course_position
 .L_pool_edit_keys_ec_tables:

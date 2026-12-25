@@ -102,7 +102,7 @@ camera_keyframe_next:
 .L_pool_camera_demo_at:
     .4byte IS_ATTRACT  /* the attract's demo (1-5), 0 in races */
 .L_pool_camera_choice_at:
-    .4byte 0x002FC3AB  /* ATTRACT : 0 ORIGINAL, 1 CCE */
+    .4byte SHARED_ATTRACT  /* ATTRACT : 0 ORIGINAL, 1 CCE */
 .L_pool_camera_course_at:
     .4byte COURSE  /* 3, 4: National Park, Desert City */
 .L_pool_camera_lens_at:

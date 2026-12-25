@@ -19,13 +19,13 @@ unused_link_clear:
 .L_pool_060345D0:
     .4byte main_link_error
 .L_pool_060345D4:
-    .4byte 0x002FC233
+    .4byte SHARED_MODE
 .L_pool_060345D8:
     .4byte main_link_clear
 .L_pool_060345DC:
     .4byte main_link_records
 .L_pool_060345E0:
-    .4byte 0x002FC21C
+    .4byte SHARED_LINK_PLAYER
 .L_pool_060345E4:
     .4byte main_link_mode_on
 .L_pool_060345E8:

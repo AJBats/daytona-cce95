@@ -1,4 +1,5 @@
 /* The name program, its files in order. */
+    .include "src/shared.s"
     .text
     .include "src/name/name/name_frame.s"
     .include "src/name/name/enter_initials.s"

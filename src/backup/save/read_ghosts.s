@@ -19,7 +19,7 @@ read_ghosts:
     mov.b r2, @r5
     .balign 4
 .L_pool_06029A18:
-    .4byte 0x002FD72A
+    .4byte SHARED_SAVE_FLAGS
 .L_DAT_060353B4_06029A1C:
     .4byte DAT_060353B4
 .L_save_buffer_06029A20:
@@ -49,7 +49,7 @@ read_ghosts:
 .L_pool_06029A50:
     .4byte 0x0021FF00
 .L_pool_06029A54:
-    .4byte 0x002FC08C
+    .4byte SHARED_GHOST_TIMES
 .L_pool_06029A58:
     .4byte 0x00210F00
 .L_ghost_data_06029A5C:

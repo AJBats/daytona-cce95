@@ -256,7 +256,7 @@ pit_stop_step:
 .L_pit_camera_stop_step_06031814:
     .4byte pit_camera_stop_step
 .L_pool_06031818:
-    .4byte 0x002FC21C
+    .4byte SHARED_LINK_PLAYER
 .L_TWO_PLAYER_0603181C:
     .4byte TWO_PLAYER
 .L_pit_sign_step_06031820:

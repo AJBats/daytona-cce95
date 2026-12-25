@@ -99,7 +99,7 @@ load_attract_half:
 attract_file_name_at:
     .4byte 0x0604ECFC  /* "DEMOTTL.BIN" */
 .L_pool_0600A938:
-    .4byte 0x002FC3AB
+    .4byte SHARED_ATTRACT
 .L_wait_vblank_in_0600A93C:
     .4byte wait_vblank_in
     /* tools/race_syms.py puts where that is now here. */

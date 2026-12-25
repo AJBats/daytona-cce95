@@ -98,7 +98,7 @@ autopilot_step:
 .L_CARS_06035274:
     .4byte CARS
 .L_pool_06035278:
-    .4byte 0x002FC233
+    .4byte SHARED_MODE
 .L_0603527C:
     mov #CAR_MODE, r0
     mov.l @(r0, r4), r0

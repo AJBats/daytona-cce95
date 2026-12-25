@@ -74,7 +74,7 @@ pack_record:
     .2byte 0xFFFF
     .balign 4
 .L_pool_0602A660:
-    .4byte 0x002FD2E8
+    .4byte SHARED_LAP_RECORDS
 .L_pack_unlocks_0602A664:
     .4byte pack_unlocks
 .L_save_place_0602A668:

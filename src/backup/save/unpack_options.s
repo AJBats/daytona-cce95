@@ -181,23 +181,23 @@ unpack_options:
 .L_load_place_06029688:
     .4byte load_place
 .L_pool_0602968C:
-    .4byte 0x002FC398
+    .4byte SHARED_HANDLING_1
 .L_pool_06029690:
-    .4byte 0x002FC234
+    .4byte SHARED_ARCADE_TYPE
 .L_pool_06029694:
-    .4byte 0x002FC39A
+    .4byte SHARED_SKILL
 .L_pool_06029698:
-    .4byte 0x002FC39B
+    .4byte SHARED_DIFFERENCES
     .balign 4
     /* == Ultimate: attract_save_bkup == */
 .L_pool_060296A0:
-    .4byte 0x002FC39F
+    .4byte SHARED_GHOST_CAR
 .L_pool_060296A4:
-    .4byte 0x002FC3A0
+    .4byte SHARED_SOUND_OUTPUT
 .L_pool_060296A8:
-    .4byte 0x002FC3A1
+    .4byte SHARED_MUSIC_VOLUME
     /* == Ultimate: attract_save_bkup == */
 .L_pool_060296AC:
-    .4byte 0x002FC3A2
+    .4byte SHARED_SONGS
 .L_pool_060296B0:
-    .4byte 0x002FD72B
+    .4byte SHARED_LAYOUTS_BY_PAD

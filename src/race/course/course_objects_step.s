@@ -261,7 +261,7 @@ course_objects_step:
 .L_pool_06041948:
     .4byte main_play_sound
 .L_pool_0604194C:
-    .4byte 0x002FC233
+    .4byte SHARED_MODE
 .L_RACE_CLOCK_06041950:
     .4byte RACE_CLOCK
 .L_06041954:
@@ -378,7 +378,7 @@ course_objects_step:
 .L_pool_06041A18:
     .4byte COURSE_MODEL_BE
 .L_pool_06041A1C:
-    .4byte 0x002FC233
+    .4byte SHARED_MODE
 .L_pool_06041A20:
     .4byte BOARD_DIGITS
 .L_pool_06041A24:
@@ -559,7 +559,7 @@ course_objects_step:
 .L_pool_06041B6C:
     .4byte COURSE_MODEL_148
 .L_pool_06041B70:
-    .4byte 0x002FC233
+    .4byte SHARED_MODE
 .L_pool_06041B74:
     .4byte COURSE_1_MOVING_PICTURES
 .L_pool_06041B78:
@@ -722,7 +722,7 @@ course_objects_step:
 .L_course_2_animals_step_06041C84:
     .4byte course_2_animals_step
 .L_pool_06041C88:
-    .4byte 0x002FC233
+    .4byte SHARED_MODE
 .L_PAD_COPIES_06041C8C:
     .4byte PAD_COPIES
 .L_CARS_06041C90:
@@ -936,7 +936,7 @@ course_objects_step:
 .L_pool_06041E08:
     .4byte 0x0000FF8B
 .L_pool_06041E0C:
-    .4byte 0x002FC233
+    .4byte SHARED_MODE
 .L_pool_06041E10:
     .4byte TRAIN_PLACE
 .L_pool_06041E14:
@@ -944,7 +944,7 @@ course_objects_step:
 .L_atan2_06041E18:
     .4byte atan2
 .L_pool_06041E1C:
-    .4byte 0x002FD728
+    .4byte SHARED_MIRRORED
 .L_06041E20:
     mov #0x25, r2
 .L_06041E22:
@@ -1253,7 +1253,7 @@ course_objects_step:
     .2byte 0x03FF
     .balign 4
 .L_pool_06042050:
-    .4byte 0x002FC233
+    .4byte SHARED_MODE
 .L_pool_06042054:
     .4byte TRAIN_PLACE
 .L_pool_06042058:

@@ -75,15 +75,15 @@ store_records:
     .2byte 0x00F0
     .balign 4
 .L_pool_0602C560:
-    .4byte 0x002FC23C
+    .4byte SHARED_TOP_RECORDS
 .L_pool_0602C564:
-    .4byte 0x002FC233
+    .4byte SHARED_MODE
 .L_pool_0602C568:
-    .4byte 0x002FC22F
+    .4byte SHARED_COURSE
 .L_pool_0602C56C:
-    .4byte 0x002FC234
+    .4byte SHARED_ARCADE_TYPE
 .L_pool_0602C570:
-    .4byte 0x002FC3AC
+    .4byte SHARED_ARCADE_RECORDS
 .L_0602C574:
     mov r7, r5
     mov r7, r13
@@ -206,12 +206,12 @@ store_records:
     mov.l @r15+, r14
     .balign 4
 .L_pool_0602C65C:
-    .4byte 0x002FD1BC
+    .4byte SHARED_ATTACK_RECORDS
 .L_pool_0602C660:
-    .4byte 0x002FC32C
+    .4byte SHARED_TOP_LAP
 .L_pool_0602C664:
-    .4byte 0x002FD2E8
+    .4byte SHARED_LAP_RECORDS
 .L_pool_0602C668:
-    .4byte 0x002FC344
+    .4byte SHARED_TOP_SECTIONS
 .L_pool_0602C66C:
-    .4byte 0x002FD3D8
+    .4byte SHARED_SECTION_RECORDS

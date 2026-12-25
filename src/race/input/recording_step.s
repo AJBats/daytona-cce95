@@ -74,13 +74,13 @@ recording_step:
 .L_pool_060443C4:
     .4byte main_pad_types
 .L_pool_060443C8:
-    .4byte 0x002FC3A7
+    .4byte SHARED_GEARBOX_1
 .L_pool_060443CC:
-    .4byte 0x002FC398
+    .4byte SHARED_HANDLING_1
 .L_pool_060443D0:
-    .4byte 0x002FC237
+    .4byte SHARED_LAYOUTS
 .L_pool_060443D4:
-    .4byte 0x002FC230
+    .4byte SHARED_CAR_1
 .L_VIEW_MIRRORED_060443D8:
     .4byte VIEW_MIRRORED
 .L_PLAYER_CONFIG_060443DC:
@@ -96,7 +96,7 @@ recording_step:
 .L_IS_REPLAY_060443F0:
     .4byte IS_REPLAY
 .L_pool_060443F4:
-    .4byte 0x002FC233
+    .4byte SHARED_MODE
 .L_pool_060443F8:
     .4byte LINK_GEARBOXES
 .L_pool_060443FC:
@@ -104,7 +104,7 @@ recording_step:
 .L_pool_06044400:
     .4byte GHOST_RECORDING
 .L_pool_06044404:
-    .4byte 0x002FC21F
+    .4byte SHARED_DISC_GHOST
 .L_COURSE_06044408:
     .4byte COURSE
 .L_pool_0604440C:
@@ -112,9 +112,9 @@ recording_step:
 .L_pool_06044410:
     .4byte 0x0020DF00
 .L_pool_06044414:
-    .4byte 0x002FC235
+    .4byte SHARED_TIME_ATTACK_TYPE
 .L_pool_06044418:
-    .4byte 0x002FC39F
+    .4byte SHARED_GHOST_CAR
 .L_pool_0604441C:
     .4byte GHOST_NEXT
 .L_pool_06044420:

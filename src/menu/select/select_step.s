@@ -97,7 +97,7 @@ select_step:
 .L_select_state_0602B728:
     .4byte select_state
 .L_pool_0602B72C:
-    .4byte 0x002FC233
+    .4byte SHARED_MODE
 .L_pool_0602B730:
     .4byte main_link_error
 .L_menu_state_0602B734:
@@ -264,15 +264,15 @@ DAT_0602B748:
 .L_pool_0602B85C:
     .4byte main_xband_on
 .L_pool_0602B860:
-    .4byte 0x002FC233
+    .4byte SHARED_MODE
 .L_pool_0602B864:
-    .4byte 0x002FC232
+    .4byte SHARED_CHOSEN
 .L_pool_0602B868:
-    .4byte 0x002FD5BA
+    .4byte SHARED_CATCH_UP
 .L_pool_0602B86C:
-    .4byte 0x002FD5B8
+    .4byte SHARED_LEAD_SECONDS
 .L_pool_0602B870:
-    .4byte 0x002FD5B9
+    .4byte SHARED_HANDICAP
 .L_DAT_06052CAA_0602B874:
     .4byte DAT_06052CAA
 .L_pool_0602B878:
@@ -292,13 +292,13 @@ DAT_0602B748:
 .L_DAT_06052CAB_0602B894:
     .4byte DAT_06052CAB
 .L_pool_0602B898:
-    .4byte 0x002FD5BE
+    .4byte SHARED_CAME_FROM
 .L_pool_0602B89C:
-    .4byte 0x002FC22F
+    .4byte SHARED_COURSE
 .L_pool_0602B8A0:
-    .4byte 0x002FC230
+    .4byte SHARED_CAR_1
 .L_pool_0602B8A4:
-    .4byte 0x002FC3A7
+    .4byte SHARED_GEARBOX_1
 .L_link_wait_0602B8A8:
     .4byte link_wait
 .L_link_agree_0602B8AC:
@@ -306,7 +306,7 @@ DAT_0602B748:
 .L_link_player_0602B8B0:
     .4byte link_player
 .L_pool_0602B8B4:
-    .4byte 0x002FD731
+    .4byte SHARED_MENU_PLAYER
 .L_0602B8B8:
     mov.b @r5, r0
     cmp/eq #0xD, r0
@@ -438,7 +438,7 @@ DAT_0602B748:
 .L_DAT_06057134_0602B99C:
     .4byte DAT_06057134
 .L_pool_0602B9A0:
-    .4byte 0x002FD5BE
+    .4byte SHARED_CAME_FROM
 .L_pool_0602B9A4:
     .4byte main_play_sound
 .L_DAT_06052CBA_0602B9A8:
@@ -468,7 +468,7 @@ DAT_0602B748:
 .L_pool_0602B9D8:
     .4byte 0x0028CF40
 .L_pool_0602B9DC:
-    .4byte 0x002FC233
+    .4byte SHARED_MODE
 .L_pool_0602B9E0:
     .4byte 0x002D6EAC
 .L_pool_0602B9E4:
@@ -629,7 +629,7 @@ DAT_0602B748:
 .L_pool_0602BB0C:
     .4byte 0x002C3370
 .L_pool_0602BB10:
-    .4byte 0x002FD731
+    .4byte SHARED_MENU_PLAYER
 .L_pool_0602BB14:
     .4byte 0x002C7CB0
 .L_0602BB18:
@@ -1147,7 +1147,7 @@ DAT_0602B748:
 .L_pool_0602BED4:
     .4byte 0x002C25EC
 .L_pool_0602BED8:
-    .4byte 0x002FC233
+    .4byte SHARED_MODE
 .L_pool_0602BEDC:
     .4byte 0x25E0C000
 .L_pool_0602BEE0:

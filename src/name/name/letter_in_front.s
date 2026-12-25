@@ -48,11 +48,11 @@ letter_in_front:
     .2byte 0xFFFF
     .balign 4
 .L_pool_060296B0:
-    .4byte 0x002FC32C
+    .4byte SHARED_TOP_LAP
 .L_pool_060296B4:
     .4byte 0x25E60000
 .L_pool_060296B8:
-    .4byte 0x002FD5BD
+    .4byte SHARED_NEW_LAP_IS
 .L_draw_time_060296BC:
     .4byte draw_time
 .L_pool_060296C0:
@@ -64,9 +64,9 @@ letter_in_front:
 .L_pool_060296CC:
     .4byte 0x0026A002
 .L_pool_060296D0:
-    .4byte 0x002FC23C
+    .4byte SHARED_TOP_RECORDS
 .L_pool_060296D4:
-    .4byte 0x002FD5BC
+    .4byte SHARED_NEW_PLACE
 .L_ring_stops_060296D8:
     .4byte ring_stops
 .L_ring_speed_060296DC:

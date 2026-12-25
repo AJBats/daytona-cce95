@@ -86,7 +86,7 @@ choose_two_player_number:
 .L_select_state_0602C7E8:
     .4byte select_state
 .L_pool_0602C7EC:
-    .4byte 0x002FC22F
+    .4byte SHARED_COURSE
 .L_DAT_0605329C_0602C7F0:
     .4byte DAT_0605329C
 .L_DAT_0605329A_0602C7F4:
@@ -231,11 +231,11 @@ choose_two_player_number:
 .L_draw_picture_0602C8EC:
     .4byte draw_picture
 .L_pool_0602C8F0:
-    .4byte 0x002FD5B8
+    .4byte SHARED_LEAD_SECONDS
 .L_pool_0602C8F4:
     .4byte 0x00285E5C
 .L_pool_0602C8F8:
-    .4byte 0x002FD5B9
+    .4byte SHARED_HANDICAP
 .L_select_substep_0602C8FC:
     .4byte select_substep
 .L_pool_0602C900:
@@ -383,9 +383,9 @@ choose_two_player_number:
 .L_pool_0602C9FC:
     .4byte main_set_pad_repeat
 .L_pool_0602CA00:
-    .4byte 0x002FD5B8
+    .4byte SHARED_LEAD_SECONDS
 .L_pool_0602CA04:
-    .4byte 0x002FD5B9
+    .4byte SHARED_HANDICAP
 .L_0602CA08:
     mov.w @r12, r0
     add #0x1, r0

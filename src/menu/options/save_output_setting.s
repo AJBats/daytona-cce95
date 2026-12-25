@@ -109,7 +109,7 @@ save_output_setting:
 .L_pool_06035834:
     .4byte 0x20100063
 .L_pool_06035838:
-    .4byte 0x002FC3A0
+    .4byte SHARED_SOUND_OUTPUT
 .L_pool_0603583C:
     .4byte main_set_sound_output
 .L_pool_06035840:

@@ -227,7 +227,7 @@ best_sections_page:
 .L_DAT_060427ED_06033A60:
     .4byte DAT_060427ED
 .L_pool_06033A64:
-    .4byte 0x002FD2E8
+    .4byte SHARED_LAP_RECORDS
 .L_draw_time_06033A68:
     .4byte draw_time
 .L_pool_06033A6C:
@@ -241,7 +241,7 @@ best_sections_page:
 .L_pool_06033A7C:
     .4byte 0x002704AC
 .L_pool_06033A80:
-    .4byte 0x002FD3D8
+    .4byte SHARED_SECTION_RECORDS
 .L_draw_lap_time_06033A84:
     .4byte draw_lap_time
 .L_draw_car_word_06033A88:

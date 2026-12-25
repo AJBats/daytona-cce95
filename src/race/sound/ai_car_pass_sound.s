@@ -103,7 +103,7 @@ ai_car_pass_sound:
 .L_pool_0603DE50:
     .4byte AI_SOUND_CAR
 .L_pool_0603DE54:
-    .4byte 0x002FD728
+    .4byte SHARED_MIRRORED
 .L_pool_0603DE58:
     .4byte main_play_sound
 .L_0603DE5C:

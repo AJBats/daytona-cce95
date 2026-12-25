@@ -16,13 +16,13 @@ FUN_0602AFAA:
     .2byte 0x0168
     .balign 4
 .L_pool_0602AFC0:
-    .4byte 0x002FC08C
+    .4byte SHARED_GHOST_TIMES
 .L_load_place_0602AFC4:
     .4byte load_place
 .L_pool_0602AFC8:
-    .4byte 0x002FC0A0
+    .4byte SHARED_GHOST_SECTIONS
 .L_pool_0602AFCC:
-    .4byte 0x002FD5C0
+    .4byte SHARED_LAST_SECTIONS
 .L_0602AFD0:
     mov r12, r6
     mov r7, r5

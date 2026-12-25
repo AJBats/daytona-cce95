@@ -32,11 +32,11 @@ car_in_blocks:
     .2byte 0x01D8
     .balign 4
 .L_pool_06042558:
-    .4byte 0x002FC21C
+    .4byte SHARED_LINK_PLAYER
 .L_CAMERAS_0604255C:
     .4byte CAMERAS
 .L_pool_06042560:
-    .4byte 0x002FC233
+    .4byte SHARED_MODE
 .L_CARS_06042564:
     .4byte CARS
 .L_pool_06042568:

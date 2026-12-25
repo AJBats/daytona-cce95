@@ -33,7 +33,7 @@ reflection_tick_out:
 .L_pool_reflection_effects_at:
     .4byte player_car_tick
 .L_pool_reflection_mode_at:
-    .4byte 0x002FC233  /* 2 in two-player races */
+    .4byte SHARED_MODE  /* 2 in two-player races */
 .L_pool_reflection_is_dusa_at:
     .4byte car_choice_is_dusa  /* car_choice: T = player r1's car is DUSA's */
 .L_pool_reflection_reflect_2p_at:

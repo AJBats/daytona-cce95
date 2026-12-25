@@ -318,15 +318,15 @@ race_start_loaded:  /* load_attract_half in src/main comes back here */
 .L_pool_060293A8:
     .4byte RIVALS_ON
 .L_pool_060293AC:
-    .4byte 0x002FC233
+    .4byte SHARED_MODE
 .L_pool_060293B0:
-    .4byte 0x002FC21C
+    .4byte SHARED_LINK_PLAYER
 .L_link_is_starting_060293B4:
     .4byte link_is_starting
 .L_pool_060293B8:
-    .4byte 0x002FC220
+    .4byte SHARED_LINK_NO_RIVALS
 .L_pool_060293BC:
-    .4byte 0x002FC236
+    .4byte SHARED_TWO_PLAYER_TYPE
 .L_draw_setup_060293C0:
     .4byte draw_setup
 .L_TWO_PLAYER_060293C4:
@@ -541,7 +541,7 @@ race_start_attract_song:  /* DEMOTTL.BIN's blocks write over these two instructi
     .2byte 0xFFFF
     .balign 4
 .L_pool_06029540:
-    .4byte 0x002FC22F
+    .4byte SHARED_COURSE
 .L_pool_06029544:
     .4byte DAT_0604ECEA
 .L_pool_06029548:

@@ -212,7 +212,7 @@ pause_step:
 .L_pool_06029754:
     .4byte PAUSE_LEFT
 .L_pool_06029758:
-    .4byte 0x002FC233
+    .4byte SHARED_MODE
 .L_RACE_PHASE_0602975C:
     .4byte RACE_PHASE
 .L_06029760:

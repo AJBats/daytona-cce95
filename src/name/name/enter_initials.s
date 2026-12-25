@@ -339,9 +339,9 @@ enter_initials:
 .L_link_commands_call_06028620:
     .4byte link_commands_call
 .L_pool_06028624:
-    .4byte 0x002FC380
+    .4byte SHARED_NEW_LAP
 .L_pool_06028628:
-    .4byte 0x002FC374
+    .4byte SHARED_NEW_RECORD
 .L_initials_0602862C:
     .4byte initials
 .L_06028630:

@@ -40,7 +40,7 @@ draw_gas_sign_two_player:
 .L_pool_0602EE18:
     .4byte COLOR_OFFSET_A
 .L_pool_0602EE1C:
-    .4byte 0x002FC21C
+    .4byte SHARED_LINK_PLAYER
 .L_pool_0602EE20:
     .4byte 0x0000FF00
 .L_pool_0602EE24:

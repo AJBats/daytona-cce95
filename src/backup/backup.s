@@ -1,4 +1,5 @@
 /* The backup program, its files in order. */
+    .include "src/shared.s"
     .text
     .include "src/backup/check/check_frame.s"
     .include "src/backup/check/hurry_logos.s"

@@ -99,7 +99,7 @@ blink_rival_course_cursor:
     mov.l @r15+, r14
     .balign 4
 .L_pool_0602ECD4:
-    .4byte 0x002FC233
+    .4byte SHARED_MODE
 .L_pool_0602ECD8:
     .4byte 0x25E60000
 .L_clear_box_0602ECDC:

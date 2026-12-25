@@ -78,19 +78,19 @@ attract_cameras_start:
     .2byte 0xFFFF
     .balign 4
 .L_pool_06031D4C:
-    .4byte 0x002FC39A
+    .4byte SHARED_SKILL
 .L_pool_06031D50:
     .4byte SAVED_LEVEL
 .L_pool_06031D54:
-    .4byte 0x002FC234
+    .4byte SHARED_ARCADE_TYPE
 .L_pool_06031D58:
     .4byte SAVED_RACE_TYPE
 .L_pool_06031D5C:
-    .4byte 0x002FC22F
+    .4byte SHARED_COURSE
 .L_pool_06031D60:
     .4byte SAVED_COURSE
 .L_pool_06031D64:
-    .4byte 0x002FC233
+    .4byte SHARED_MODE
 .L_pool_06031D68:
     .4byte SAVED_MODE
 .L_IS_ATTRACT_06031D6C:

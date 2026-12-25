@@ -49,13 +49,13 @@ clear_gearboxes:
 .L_pool_0602FEE4:
     .4byte 0x25E60000
 .L_pool_0602FEE8:
-    .4byte 0x002FC3A7
+    .4byte SHARED_GEARBOX_1
 .L_pool_0602FEEC:
     .4byte 0x00284E28
 .L_pool_0602FEF0:
     .4byte 0x00284E46
 .L_pool_0602FEF4:
-    .4byte 0x002FD731
+    .4byte SHARED_MENU_PLAYER
 .L_pool_0602FEF8:
     .4byte 0x25E00000
 .L_pool_0602FEFC:

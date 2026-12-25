@@ -264,7 +264,7 @@ continue_task:
 .L_pool_060285D8:
     .4byte main_pads
 .L_pool_060285DC:
-    .4byte 0x002FC21C
+    .4byte SHARED_LINK_PLAYER
 .L_pool_060285E0:
     .4byte main_play_sound
 .L_060285E4:

@@ -98,7 +98,7 @@ course_objects_setup:
 .L_pool_06041534:
     .4byte COURSE_MODEL_149
 .L_pool_06041538:
-    .4byte 0x002FC233
+    .4byte SHARED_MODE
 .L_pool_0604153C:
     .4byte COURSE_1_MOVING_PICTURES
 .L_pool_06041540:

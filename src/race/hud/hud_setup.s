@@ -245,7 +245,7 @@ hud_setup:
 .L_COURSE_0602D698:
     .4byte COURSE
 .L_pool_0602D69C:
-    .4byte 0x002FC233
+    .4byte SHARED_MODE
 .L_RACE_CLOCK_0602D6A0:
     .4byte RACE_CLOCK
 .L_pool_0602D6A4:
@@ -273,7 +273,7 @@ hud_setup:
 .L_pool_0602D6D0:
     .4byte 0x002E1254
 .L_pool_0602D6D4:
-    .4byte 0x002FC236
+    .4byte SHARED_TWO_PLAYER_TYPE
 .L_pool_0602D6D8:
     .4byte 0x25E6AB84
 .L_pool_0602D6DC:
@@ -285,7 +285,7 @@ hud_setup:
 .L_pool_0602D6E8:
     .4byte 0x25E6AC04
 .L_pool_0602D6EC:
-    .4byte 0x002FD5B8
+    .4byte SHARED_LEAD_SECONDS
 .L_pool_0602D6F0:
     .4byte 0x002E16F2
 .L_pool_0602D6F4:

@@ -157,11 +157,11 @@ goal_step:
 .L_hud_off_06031960:
     .4byte hud_off
 .L_pool_06031964:
-    .4byte 0x002FC233
+    .4byte SHARED_MODE
 .L_COURSE_06031968:
     .4byte COURSE
 .L_pool_0603196C:
-    .4byte 0x002FC3A2
+    .4byte SHARED_SONGS
 .L_pool_06031970:
     /* == Ultimate: bgm_tables == */
     .4byte .L_wpool_bgm_tables_bgm_goal_words  /* was 0604F49C */

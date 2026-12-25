@@ -161,7 +161,7 @@ static const char text[] =
 /* the program flow's program (0601927A), the game mode, the course, the
  * attract's demo, the replay flag */
 static const unsigned char *const game[5] = {
-    (void *)(MAIN_program_number + 1), (void *)0x002FC233, (void *)RACE_VAR_COURSE, (void *)MAIN_is_attract, (void *)RACE_VAR_IS_REPLAY,
+    (void *)(MAIN_program_number + 1), (void *)SHARED_MODE, (void *)RACE_VAR_COURSE, (void *)MAIN_is_attract, (void *)RACE_VAR_IS_REPLAY,
 };
 
 static const char *const kinds[] = {

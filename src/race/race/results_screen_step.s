@@ -50,27 +50,27 @@ results_screen_step:
     .2byte 0xFFFF
     .balign 4
 .L_pool_060333BC:
-    .4byte 0x002FC000
+    .4byte SHARED_RACE_TIME
 .L_PLAYER_RECORDS_060333C0:
     .4byte PLAYER_RECORDS
 .L_pool_060333C4:
-    .4byte 0x002FC008
+    .4byte SHARED_LAP_TIMES
 .L_pool_060333C8:
-    .4byte 0x002FC080
+    .4byte SHARED_LAPS_DONE
 .L_COURSE_OBJECTS_ON_060333CC:
     .4byte COURSE_OBJECTS_ON
 .L_RACE_LAPS_060333D0:
     .4byte RACE_LAPS
 .L_pool_060333D4:
-    .4byte 0x002FC084
+    .4byte SHARED_RACE_LAPS
 .L_pool_060333D8:
     .4byte PLAYER_AHEAD
 .L_pool_060333DC:
-    .4byte 0x002FC086
+    .4byte SHARED_PLAYER_AHEAD
 .L_pool_060333E0:
     .4byte WENT_BACK
 .L_pool_060333E4:
-    .4byte 0x002FD729
+    .4byte SHARED_WENT_BACK
 .L_SCENE_TICKS_060333E8:
     .4byte SCENE_TICKS
 .L_pool_060333EC:

@@ -39,7 +39,7 @@ unused_time_split:
 .L_RACE_LAPS_0602C72C:
     .4byte RACE_LAPS
 .L_pool_0602C730:
-    .4byte 0x002FC21C
+    .4byte SHARED_LINK_PLAYER
 .L_pool_0602C734:
     .4byte TIME_DIFFERENCE_AHEAD
 .L_CURRENT_PLAYER_0602C738:
