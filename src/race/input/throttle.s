@@ -51,7 +51,14 @@ throttle_release:
     mov.w .L_wpool_throttle_slow_above, r2
     cmp/gt r4, r2
     bt throttle_fast
-    mov.l .L_pool_throttle_phase_at, r6  /* slow phase: -1 on two ticks of three */
+    mov #CAR_PLAYER, r6  /* slow phase: -1 on two ticks of three */
+    add r0, r6
+    mov.b @r6, r6
+    mov.l .L_pool_throttle_state_at, r7
+    shll2 r6
+    shll r6
+    add r7, r6
+    add #4, r6  /* the player's count */
     mov.b @r6, r7
     add #1, r7
     mov #3, r2
@@ -94,9 +101,6 @@ throttle_done:
     .2byte 0x0AAB  /* 65536 / 24 */
     nop  /* align */
     .balign 4
-.L_pool_throttle_phase_at:
-    .4byte .L_wpool_throttle_phase
-.L_wpool_throttle_phase:
-    .2byte 0x0000
-    .2byte 0x0000
+.L_pool_throttle_state_at:
+    .4byte PLAYER_INPUT_STATE
     .balign 4

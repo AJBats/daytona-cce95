@@ -34,7 +34,8 @@ ground_pitch_pitch:
     mov.l @r14, r4
     add r0, r4  /* x ahead */
     mov.l @r15+, r5  /* z ahead */
-    mov.l .L_pool_ground_pitch_rec_at, r6
+    add #-20, r15  /* ground_at's record: on the stack, as the two cars' ticks run at once on the two CPUs */
+    mov r15, r6
     mov #0, r0
     mov.w r0, @(16, r6)  /* surface type 0: no ground found */
     mov.w .L_wpool_ground_pitch_grid_at, r0
@@ -42,12 +43,12 @@ ground_pitch_pitch:
     mov.l .L_pool_ground_pitch_ground, r1
     jsr @r1
     nop
+    mov.w @(16, r15), r0
+    mov.l @(12, r15), r1  /* ground ahead */
+    add #20, r15
     mov.l @r15+, r4
-    mov.l .L_pool_ground_pitch_rec_at, r6
-    mov.w @(16, r6), r0
     tst r0, r0
     bt ground_pitch_wheels
-    mov.l @(12, r6), r1  /* ground ahead */
     mov.l @(CAR_Y, r14), r2
     cmp/eq r1, r2
     bt ground_pitch_wheels  /* level with the car */
@@ -88,12 +89,4 @@ ground_pitch_atan:
     .4byte ground_at  /* ground at (r4, r5) in grid r7, into the record at r6 */
 .L_pool_ground_pitch_atan2:
     .4byte atan2
-.L_pool_ground_pitch_rec_at:
-    .4byte .L_pool_ground_pitch_rec
-.L_pool_ground_pitch_rec:
-    .4byte 0x00000000
-    .4byte 0x00000000
-    .4byte 0x00000000
-    .4byte 0x00000000
-    .4byte 0x00000000
     .balign 4

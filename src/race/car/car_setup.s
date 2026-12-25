@@ -265,6 +265,13 @@ car_setup:
     jsr @r3
     nop
 .L_06035134:
+    extu.b r12, r3  /* ours: nothing kept from the last race's input */
+    mov.l .L_pool_car_setup_state_at, r2
+    shll2 r3
+    shll r3
+    add r3, r2
+    mov.l r13, @r2
+    mov.l r13, @(4, r2)
     mov.l .L_MIRRORED_060351C0, r0
     mov r12, r4
     extu.b r12, r2
@@ -348,6 +355,8 @@ car_setup:
     .4byte ghost_input_step
 .L_recording_step_060351BC:
     .4byte recording_step
+.L_pool_car_setup_state_at:
+    .4byte PLAYER_INPUT_STATE
 .L_MIRRORED_060351C0:
     .4byte MIRRORED
 .L_edit_keys_edit_fill_060351C4:
