@@ -51,3 +51,8 @@ matrix_rotate_x:
 .L_06033154:
     rts
     nop
+    .balign 4
+.L_pool_06033168:
+    .4byte 0x0000FFF0
+.L_sine_table_0603316C:
+    .4byte sine_table

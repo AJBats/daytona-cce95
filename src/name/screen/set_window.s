@@ -11,3 +11,10 @@ set_window:
     mov.w r6, @r1
     rts
     mov.w r7, @r3
+    .balign 4
+.L_pool_0602C990:
+    .4byte VDP2_WPSX0
+.L_pool_0602C994:
+    .4byte VDP2_WPSY0
+.L_pool_0602C998:
+    .4byte VDP2_WPEX0

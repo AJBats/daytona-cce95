@@ -25,3 +25,8 @@ render_context_init:
     rts
     nop
     nop
+    .balign 4
+.L_DAT_060334E4_0603368C:
+    .4byte DAT_060334E4
+.L_pool_06033690:
+    .4byte RENDER_MASTER

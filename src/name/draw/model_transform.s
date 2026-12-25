@@ -79,3 +79,8 @@ model_transform:
     add #0x2, r3
     bra .L_06034560
     mov.l r3, @(4, r10)
+.L_wpool_06034610:
+    .2byte 0xFF00
+    .balign 4
+.L_pool_06034614:
+    .4byte 0x00000220
