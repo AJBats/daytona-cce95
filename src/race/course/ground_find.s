@@ -25,7 +25,7 @@ ground_find:
     mov.l @r6, r0
     tst r0, r0
     bt .L_0603690C
-    bra ground_find_in_list
+    bra ground_find_near  /* through the list, or the square's cuts */
     nop
     .balign 4
 .L_pool_06036904:

@@ -9,7 +9,8 @@ import struct
 
 from proof import race
 
-# (label, bytes past it, the before's, this program's, why). {label}: that label's address.
+# (label, bytes past it, the before's, this program's, why). {label}: that label's address; {bra label}: the
+# branch there, from the place's start.
 CHANGES = (
     ('draw_course_two_player', 0x88, '{camera_block}', '{sector_fallback_sector_lookup}',
      'two players: a camera off the course\'s map gets a sector'),
@@ -23,10 +24,25 @@ CHANGES = (
         8902 6693 6b73 6183 32cc 3232 8be4 7ff4 2fb2 1f12 6ef3 d007 400b 0009 7f0c e060 00de 2008 8b03 de04 d002
         400b 6ee2 4f26 000b 0009 {camera_block} {CAMERA_CAR} {SECTOR_MAP}''',
      'the nearest sector is looked for among the course\'s sectors, not past the last'),
+    # The computer's cars, stepped while the slave still draws (src/race/ai/ai_early.s): all of it goes through these
+    # four pointers. tools/same_race.py shows that the cars drive the same.
+    ('split_sectors_by_cost', 0xBC, '{main_wait_slave}', '{ai_early_course_wait}',
+     'one player: the master goes on when it has drawn its part of the course'),
+    ('race_load', 0x56, '{main_wait_slave}', '{ai_early_frame_end}',
+     'one player: the master steps computer\'s cars while it waits for the slave\'s drawing'),
+    ('ai_cars_step', 0x1F0, '{main_run_on_slave}', '{ai_early_start_slave}',
+     'one player: the slave gets its cars once it has drawn'),
+    ('quick_distance', 0x28, '{ai_cars_step}', '{ai_early_task_step}',
+     'one player: the task does what is left of the cars\' step'),
+    # The search through a map square's pieces of ground. tools/ground_split.py and the drives show that it finds the
+    # same ones; CCE's test of a piece still has the last word, and is in the proof.
+    ('ground_find', 0x2C, '{bra ground_find_in_list}', '{bra ground_find_near}',
+     'the piece of ground under a point is looked for in cut squares (src/race/course/ground_find_near.s)'),
 )
 
 
-def spelled(text, labels):
+def spelled(text, labels, at):
+    text = re.sub(r'\{bra (\w+)\}', lambda m: struct.pack('>H', 0xA000 | (labels[m[1]] - at - 4) // 2 & 0xFFF).hex(), text)
     words = re.sub(r'\{(\w+)\}', lambda m: struct.pack('>I', labels[m[1]]).hex(), text)
     return bytes.fromhex(''.join(words.split()))
 
@@ -35,7 +51,8 @@ def places(new, labels):
     """(address, bytes) of each change that is in new."""
     out = []
     for label, past, _, now, _ in CHANGES:
-        now, at = spelled(now, labels), labels[label] + past
+        at = labels[label] + past
+        now = spelled(now, labels, at)
         if new[at - race.BASE:at - race.BASE + len(now)] == now:
             out.append((at, len(now)))
     return out
@@ -47,8 +64,9 @@ def take_back(new, labels):
     out, whys, bad = bytearray(new), [], []
     for label, past, before, now, why in CHANGES:
         try:
-            was, now = spelled(before, labels), spelled(now, labels)
-            at = labels[label] + past - race.BASE
+            at = labels[label] + past
+            was, now = spelled(before, labels, at), spelled(now, labels, at)
+            at -= race.BASE
         except KeyError as e:
             bad.append(f'{e.args[0]} is gone')
             continue

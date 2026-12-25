@@ -17,6 +17,12 @@ and that no two things share a place without saying when.
   and two players, with for each byte which instruction read, wrote or ran it. Nothing used a FREE place but what
   clears or loads whole areas, and two reads in a race that froze (below). A modem link was not played, so what is said of it
   comes from the code alone. `tools/ram_map_check.py` does the comparison.
+- **The room behind the race was also tested with a pattern**, written into 060500F8 to 06051607 and 06056A58 to 060577FF
+  as soon as the race was loaded and looked at again until it left: one and two players on courses 0 and 2, the attract,
+  and a Link Battle on course 0 between two linked emulators. No byte changed. The room behind the main program,
+  06018E52 to 0601AFFF, was tested the same way in all but the Link Battle, and in the menu, the name entry and the staff
+  roll. A recording of a short race on course 2, with one and with two players, has no access to them at all. This was
+  an emulator and not a Saturn, and play over the modem was not tested.
 
 ## Work RAM low, 00200000 to 002FFFFF
 

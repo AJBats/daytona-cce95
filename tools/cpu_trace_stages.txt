@@ -1,0 +1,56 @@
+# The stages the CPU trace stamps (tools/cpu_trace_build.py): the routine's label, and what its time is.
+#   work    the game's own work; a stage inside another is taken out of it
+#   wait    the CPU standing still: the frame's end, or the other CPU
+#   job     work the slave is handed
+#   clock   timer_start, which zeroes the timer
+#   irq     an interrupt's routine
+# Any routine called through a constant (jsr, not bsr) can be one. Room for about 60.
+
+timer_start                 clock
+wait_frame                  wait
+wait_slave                  wait
+run_on_slave                wait    # hands the slave a job; long only when the last one isn't done
+
+# the race program, in the order a one-player tick runs it
+render_start_both           work
+autopilot_step              work
+player_car_tick             work    # the player's car: driving, ground, walls
+reflection_reflect_tick     work    # player_car_tick and the window reflection
+place_lap_step              work
+hood_step                   work
+replay_car_camera_step      work    # the chase camera
+race_time_step              work
+engine_sound_step           work
+one_player_cars_step        work    # contacts: the player's car and the others
+course_objects_step         work
+draw_view                   work
+draw_player_car             work
+draw_ai_car                 work    # one of the computer's cars, drawn (on either CPU)
+draw_course_objects         work
+draw_start_lights           work
+course_list_course_draw     work    # the course: the master's half
+draw_sector_list            work    # and its half of the blocks a sector lists
+hud_step                    work
+draw_rev_needle             work
+link_commands_call          work    # the depth buckets into VDP1's list: the master's half
+
+# the slave's jobs
+render_start_slave          job     # its drawing, set up
+attract_slave_draw          job     # its share of the computer's cars, drawn
+draw_sectors_slave          job     # the course: its half
+draw_sector_list_slave      job
+link_buckets_slave          job
+draw_course_by_direction_slave  job
+ai_cars_slave               job     # the computer's cars' driving: three in four
+reflection_slave_copy       job
+
+# after the race program
+tasks_run                   work
+ai_cars_step_call           work    # the computer's cars' driving: the master's part
+fade_step                   work
+cd_fade_step                work
+ring_sound_driver           work
+step_files                  work
+
+vblank_in                   irq
+vblank_out                  irq

@@ -280,6 +280,6 @@ ai_cars_step:
 .L_ai_cars_slave_0603E338:
     .4byte ai_cars_slave
 .L_pool_0603E33C:
-    .4byte main_run_on_slave
+    .4byte ai_early_start_slave  /* starts the slave; src/race/ai/ai_early.s */
 .L_pool_arcade_ai_tick:
     .4byte arcade_ai_tick
