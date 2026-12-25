@@ -51,8 +51,10 @@ NAMES = {       # CCE's address: its label in src/menu. Data without a name has 
     0x060418A2: 'title_state',
     0x06042369: 'menu_state',
     0x0604236A: 'select_state',
+    0x06042554: 'options_page_step',
     0x06052CA4: 'mode_cursor',
     0x06053954: 'sound_cursor',
+    0x060539A4: 'sound_option_values',
     0x0605397C: 'fade_state',
     0x0605397E: 'fade_level',
 }

@@ -68,7 +68,8 @@ The files the driving reads besides the race program are compared by SHA-1: the 
 The main program can change and move without touching this test. The race program is linked once more with the main program's
 labels where they were for the before, and that is what is proven. What the race can get to in `src/main`, from label
 to label, is compared with its source then. A file that did change has a line with the reason, and what it was when it was looked at, in
-`tools/proof/main_before.py`.
+`tools/proof/main_before.py`. When the source gets names and the program stays the same, byte for byte,
+`main_before.py --renamed <the tree from before>` takes them over; it checks that the two programs are the same.
 
 ## What it can't say
 

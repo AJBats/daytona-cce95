@@ -24,17 +24,18 @@ NOT_RACE = PROGRAMS[1:]
 
 MAIN_END, PROGRAM_END = 'end of main', 'end of the program'
 
+import build_race  # noqa: E402
 from ram_map_table import BEHIND, FILES, HEAD, INSIDE, INTRO, NOTES, OPEN, REGIONS  # noqa: E402
 
 
 def tool(name):
-    for prefix in ('sh-elf-', os.path.join(ROOT, 'tools', 'sh-gcc', 'bin', 'sh-elf-')):
+    for prefix in (build_race.TOOLS, 'sh-elf-'):
         try:
             subprocess.run([prefix + name, '--version'], capture_output=True, check=True)
             return prefix + name
         except (OSError, subprocess.CalledProcessError):
             pass
-    sys.exit('sh-elf-%s not found' % name)
+    sys.exit('%s%s not found' % (build_race.TOOLS, name))
 
 
 def labels(program):

@@ -8,9 +8,14 @@ where the main program's labels are.
 What the race calls in the main program has to be the before's too. Every file of src/main it can get to, from
 the labels it names, from label to label, is compared with its text then, comments left out.
 
-usage: main_before.py
+Then the source got names where it had numbers (docs/ram_map.md), and some labels got new ones. The program stayed
+the same, byte for byte, so the files as they were on that day stand for the before's, and so do the new labels.
+
+usage: main_before.py [--renamed <tree>]
   Writes main_before.json from src/main and build/main as they are. That was done when the main program's build was
   the patched DAYTONA/0, byte for byte (SHA-1 7c6a8611...). Only for a before of the driving test that is a new one.
+  --renamed adds the names: <tree> is a checkout from before them with its main program built. The files that are the before's
+  there are the before's here if the two programs are the same, and only then is it written.
 """
 import glob
 import hashlib
@@ -49,15 +54,15 @@ CHANGED = {
 }
 
 
-def sources():
+def sources(src=SRC):
     """{file: its text without comments, blank lines and filler}"""
     out = {}
-    for path in glob.glob(os.path.join(SRC, '**', '*.s'), recursive=True):
+    for path in glob.glob(os.path.join(src, '**', '*.s'), recursive=True):
         text = re.sub(r'/\*.*?\*/', '', open(path).read(), flags=re.S)
         # what only the PROBE=1 disc has
         text = re.sub(r'^ *\.ifdef VDP1_LATE\n.*?^ *\.else\n(.*?)^ *\.endif\n', r'\1', text, flags=re.S | re.M)
         lines = [' '.join(line.split()) for line in text.splitlines()]
-        out[os.path.relpath(path, SRC).replace(os.sep, '/')] = '\n'.join(x for x in lines if x)
+        out[os.path.relpath(path, src).replace(os.sep, '/')] = '\n'.join(x for x in lines if x)
     return out
 
 
@@ -94,7 +99,8 @@ def check(race):
     record = json.load(open(RECORD))
     files = sources()
     mine = reached(files, called(race))
-    return mine, sorted(f for f in mine if digest(files[f]) not in (record['files'].get(f), CHANGED.get(f, ('', ''))[1]))
+    return mine, sorted(f for f in mine if digest(files[f]) not in (
+        record['files'].get(f), CHANGED.get(f, ('', ''))[1], record['renamed']['files'].get(f)))
 
 
 def relink(race, out):
@@ -103,7 +109,7 @@ def relink(race, out):
     os.makedirs(os.path.dirname(out), exist_ok=True)
     stem = os.path.splitext(out)[0]
     with open(stem + '_main.ld', 'w') as f:
-        f.write(''.join(f'main_{n} = 0x{a:08X};\n' for n, a in record['labels'].items()))
+        f.write(''.join(f'main_{n} = 0x{a:08X};\n' for n, a in (record['labels'] | record['renamed']['labels']).items()))
     subprocess.run([build_race.TOOLS + 'ld', '-T', os.path.join(ROOT, 'src', 'race', 'race.ld'),
                     os.path.splitext(race)[0] + '.o', stem + '_main.ld',
                     tuning_syms.linker_names(stem + '_tuning.ld'), '-o', stem + '.elf'], check=True)
@@ -114,14 +120,46 @@ def relink(race, out):
     return out
 
 
+def renamed(tree):
+    """Adds the names the source got since tree, where the program is the same."""
+    record = json.load(open(RECORD))
+    old, new = (os.path.join(t, 'build', 'main', 'main') for t in (tree, ROOT))
+    assert open(old + '.bin', 'rb').read() == open(new + '.bin', 'rb').read(), 'the two main programs are not the same'
+    old_files, files = sources(os.path.join(tree, 'src', 'main')), sources()
+    was = {f for f, t in old_files.items() if digest(t) in (record['files'].get(f), CHANGED.get(f, ('', ''))[1])}
+    old_labels, labels = race_syms.elf_labels(old + '.elf'), race_syms.elf_labels(new + '.elf')
+    before = {}  # where a label is now: where it was then
+    for n, a in old_labels.items():
+        if n in record['labels']:
+            before.setdefault(a, set()).add(record['labels'][n])
+    end = max(a for a in old_labels.values() if a < 0x06020000)
+    names = {}
+    for n, a in labels.items():
+        if n in record['labels'] or not re.fullmatch(r'[A-Za-z_]\w*', n):
+            continue
+        if not old_labels['program_base'] <= a <= end:
+            names[n] = a  # a place outside the program, the same then and now
+        elif len(before.get(a, ())) == 1:
+            names[n], = before[a]
+    record['renamed'] = {'labels': dict(sorted(names.items(), key=lambda x: (x[1], x[0]))),
+                         'files': {f: digest(files[f]) for f in sorted(was & files.keys())
+                                   if files[f] != old_files[f]}}
+    with open(RECORD, 'w') as f:
+        json.dump(record, f, indent=0)
+        f.write('\n')
+
+
 def main():
+    if sys.argv[1:2] == ['--renamed']:
+        return renamed(sys.argv[2])
     build = os.path.join(ROOT, 'build', 'main', 'main')
     data = open(build + '.bin', 'rb').read()
     assert hashlib.sha1(data).hexdigest().startswith('7c6a8611'), 'not the main program the before raced with'
     labels = {n: a for n, a in race_syms.elf_labels(build + '.elf').items() if re.fullmatch(r'[A-Za-z_]\w*', n)}
     with open(RECORD, 'w') as f:
         json.dump({'labels': dict(sorted(labels.items(), key=lambda x: (x[1], x[0]))),
-                   'files': {n: digest(t) for n, t in sorted(sources().items())}}, f, indent=0)
+                   'files': {n: digest(t) for n, t in sorted(sources().items())},
+                   'renamed': {'labels': {}, 'files': {}}}, f, indent=0)
         f.write('\n')
 
 
