@@ -24,7 +24,7 @@ NOT_RACE = PROGRAMS[1:]
 
 MAIN_END, PROGRAM_END = 'end of main', 'end of the program'
 
-from ram_map_table import BEHIND, FILES, HEAD, INTRO, NOTES, REGIONS  # noqa: E402
+from ram_map_table import BEHIND, FILES, HEAD, INSIDE, INTRO, NOTES, OPEN, REGIONS  # noqa: E402
 
 
 def tool(name):
@@ -205,11 +205,22 @@ def write(main_end, program_ends):
             for word in ('FREE:', 'UNEXPLAINED:'):
                 if what.startswith(word):
                     text = '**%s**%s' % (word[:-1].capitalize() + ':', text[len(word):])
-                    loose.append((word, a, b, whose, what[len(word):].strip()))
+                    loose.append((word, a, b, whose, text[len(word) + 5:].strip()))
             out.append('| %08X | %08X | %s | %s | %s |' % (a, b, size(b - a + 1), whose, text))
+    out += ['', OPEN]
     for word, title in (('UNEXPLAINED:', '## What we can not explain'), ('FREE:', '## What is free')):
+        if not any(k == word for k, *_ in loose):
+            continue
         out += ['', title, '', INTRO[word], '', '| From | To | Bytes | Program | |', '|---|---|---|---|---|']
         out += ['| %08X | %08X | %s | %s | %s |' % (a, b, size(b - a + 1), w, t) for k, a, b, w, t in loose if k == word]
+    out += ['', '## Room inside the programs', '',
+            "Empty stretches in a program's own file. The code behind them can move up if they go.", '',
+            '| From | To | Bytes | Program | Behind | |', '|---|---|---|---|---|---|']
+    for p, label, keeps, what in INSIDE:
+        found = [l for l in labels(p)[0] if not l[1].startswith(('main_', 'MAIN_'))]
+        i = [n for _, n in found].index(label)
+        a, b = found[i][0] + keeps, found[i + 1][0] - 1
+        out.append('| %08X | %08X | %s | %s | %s | %s |' % (a, b, size(b - a + 1), TITLES.get(p, 'the main program'), label, what))
     path = os.path.join(ROOT, 'docs', 'ram_map.md')
     with open(path, 'w', newline='\n') as f:
         f.write('\n'.join(out) + '\n')

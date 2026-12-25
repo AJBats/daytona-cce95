@@ -18,7 +18,7 @@
     .set STORED_GHOST_3, STORED_GHOSTS + 0x6000
     .set STORED_GHOST_4, STORED_GHOSTS + 0x9000
     .set STORED_GHOST_5, STORED_GHOSTS + 0xC000
-    .set GHOST_SAVE, 0x0021FF00  /* where a ghost is packed for the save, and read from it. It goes on past 00220000, over LOAD_PLACE */
+    .set GHOST_SAVE, 0x0021FF00  /* the tail of the ghosts' save file, which begins at STORED_GHOSTS: the five ghosts' times, and at + 10Dh the file's sum, a long, past 00220000 in LOAD_PLACE */
     .set LOAD_PLACE, 0x00220000  /* where most files are read, to be used there or handed out to other places */
 
 /* ---- Work RAM high, 06000000 to 060FFFFF: the console's own part ---- */
@@ -57,7 +57,7 @@
 /* What the slave CPU is to do. Written past the cache, or the other CPU would not see it. */
     .set SLAVE_LIST_END, 0x06003F00  /* l: the unit of the command list the slave got to; l + 4 and l + 8 the model for unused_draw_model_on_slave */
     .set SLAVE_LIST_END_THROUGH, THROUGH + SLAVE_LIST_END
-    .set SLAVE_ROUTINE, 0x06005100  /* l: the routine slave_loop calls, then 0; "SLAV" once it runs. Behind it, to 06005114, what the race hands to it */
+    .set SLAVE_ROUTINE, 0x06005100  /* l: the routine slave_loop calls, then 0; "SLAV" once it runs. Behind it, to 06005117, what the race hands to it */
     .set SLAVE_ROUTINE_THROUGH, THROUGH + SLAVE_ROUTINE
 
 /* The VDP1's command list as it is made in work RAM, 0601B000 to 06027FFF, in units of 8 bytes. A command is 32
@@ -74,7 +74,7 @@
     .set OVERLAY, 0x06028000  /* the race, menu, name entry, backup, results and ending programs, one at a time */
 
 /* Sega's 3D library's places, of the race and the name entry. The other programs have its code, but don't run it. */
-    .set RENDER_MASTER, 0x06057800  /* 192 bytes, the master CPU's: the lens, light, clipping, and where the next lists go */
+    .set RENDER_MASTER, 0x06057800  /* 192 bytes, the master CPU's: the lens, light, clipping, and where the next lists go. At + 100h to 22Fh the corners of a polygon that the screen's edge cuts */
     .set RENDER_SLAVE, 0x06057C00  /* the slave's */
     .set POINTS_MASTER, 0x06058000  /* a model's points, turned to the camera */
     .set POINTS_SLAVE, 0x0605C000
