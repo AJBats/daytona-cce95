@@ -74,8 +74,12 @@ RACE_STATE, PLAYER_REC, RACE_LAPS, PLACE, CAR, COUNTDOWN, KEY_CONFIG = (
 RACING, GOAL = 1, 3                         # race states; any other end of racing is the time running out
 PROMPT_YES = 0x0603C3D2 if PLAIN else prog_syms.at('name', 'replay_chosen')                     # the records' REPLAY?: 1 YES, 0 NO
 DRONES, DRONE_SLOT, CAR_SLOTS = 0x060FC000, 0x200, range(10, 30)   # the cars near the player: x, z at +0, +8
-# a word the game's loop counts up once a pass: a race tick. It is in the crash screen (tools/crash.py), on our disc only
-TICK, TICK_WIDTH = 0x06019182 if PLAIN else main_syms.at('crash_screen') + 0x782, 2
+# a word the game's loop counts up once a pass: a race tick. It is in the crash screen (tools/crash.py), on our disc only,
+# and moves with the length of the version text there: its .elf, from make disc, has the place
+CRASH_ELF = os.path.join(ROOT, 'build', 'crash', 'crash.elf')
+TICK = (0x06019182 if PLAIN else race_syms.elf_labels(CRASH_ELF)['_last_beat'] + 2 if os.path.exists(CRASH_ELF) else
+        main_syms.at('crash_screen') + 0x77E)
+TICK_WIDTH = 2
 RECORDING, RECORDING_SIZE = 0x00200000, 12288
 
 GAS, BRAKE = B, C                           # TYPE A
