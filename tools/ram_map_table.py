@@ -1,0 +1,246 @@
+"""The table of tools/ram_map.py: the map of all RAM. A row: first address, last address, programs, what it holds, and
+when, if the place holds more than one thing in turn."""
+ALL = ('race', 'menu', 'name', 'backup', 'result2p', 'ending')
+MENUS = ('menu', 'name', 'backup')
+NOT_RACE = ALL[1:]
+RACE, MENU, NAME, BACKUP, RESULT, ENDING = ((p,) for p in ALL)
+MAIN_END, PROGRAM_END = 'end of main', 'end of the program'
+
+# Variables that stand behind what the built program says is its end.
+BEHIND = {'backup': 12, 'ending': 14, 'result2p': 0}
+
+LOW = [
+    (0x00200000, 0x0020DEFF, ALL, "The race as it was driven (RACE_RECORDING): the car's place and turn, tick by tick, for the replay and the ghost. The race writes it; the other programs leave it, so that the replay can run after the name entry. When the console starts the main program reads CRASH.BIN here and moves it to crash_screen."),
+    (0x0020DF00, 0x00210EFF, ALL, "The disc's ghost of the course, CSn_GST.PAD (DISC_GHOST), 12288 bytes. The menu reads it when the time attack is against it."),
+    (0x00210F00, 0x0021FEFF, ALL, 'The five stored ghosts, 12288 bytes a course (STORED_GHOSTS). The first long of each is 0 if there is none. They are saved from here, with the 273 bytes behind them, as one file.'),
+    (0x0021FF00, 0x0021FFFF, ALL, "The tail of the ghosts' save file (GHOST_SAVE): the five ghosts' times. The file's last four bytes, its sum, lie at 0022000D to 00220010, in the place below."),
+    # race
+    (0x00220000, 0x002AA575, RACE, "The ground, CSn_COL.BIN: the grid of the lower level (GROUND), of the upper one (+4000h, GROUND_UPPER) and the pieces of road (+8000h, GROUND_PIECES, 52 bytes each). Course 2 has the most, 566,646 bytes; the others end between 0023B603 and 0025F93F.", 'while a race runs'),
+    (0x00220000, 0x0027893F, RACE, 'Where the race reads SCREEN.BIN, or RANK.BIN and DEMOTTL.BIN, the far background and the hoods, to hand them out to video memory (LOAD_PLACE).', 'before the ground is read'),
+    (0x002AA576, 0x002AFFFF, RACE, 'FREE: between the largest ground and the next file.'),
+    (0x002B0000, 0x002BAE5F, RACE, 'RESULT.BIN on its way to video memory (SCREEN_FILE).', 'after the race, or at GAME OVER'),
+    (0x002B0000, 0x002C0477, RACE, 'S_END.BIN, the same, for the credits over the scene after the race.', 'for the credits'),
+    (0x002BB000, 0x002C0DB3, RACE, "XBERR.BIN, the messages of a link that broke (LINK_ERROR_PICTURES).", 'with the modem'),
+    (0x002C0DB4, 0x002DBFFF, RACE, 'FREE: between the last of these files and the tuning.'),
+    (0x002DC000, 0x002E0FFF, RACE, 'CMVDATA.BIN, the tuning: src/tuning.'),
+    (0x002E1000, 0x002E23A7, RACE, "The signs' maps from SCREEN.BIN (SIGNS and the SIGN_ names): every word, digit and box of the driving screen. RANK.BIN and S_END.BIN bring theirs to the same place."),
+    (0x002E23A8, 0x002E277F, RACE, 'FREE: behind the signs.'),
+    (0x002E2780, 0x002E311F, RACE, "The second player's hood, four leans of 44 x 7 cells (SECOND_HOOD_MAP).", 'with two players'),
+    (0x002E2780, 0x002E3ABF, RACE, "Our attract's code and its variables, src/attract.c, from DEMOTTL.BIN.", 'in the attract'),
+    (0x002E3120, 0x002E3ABF, RACE, "FREE: behind the second hood.", 'in a race'),
+    (0x002E3AC0, 0x002F2C3B, RACE, "The pit crew's movements, from SCREEN.BIN (PIT_CREW_MOTIONS). RESULT.BIN puts the results' words over the first 3156 bytes (the RESULT_ names) once the race is over."),
+    (0x002F2C3C, 0x002F2CBF, RACE, 'FREE: between the movements and the hood.'),
+    (0x002F2CC0, 0x002F3FFF, RACE, "The hood, four leans of 44 x 14 cells; with two players the first one's, to 002F365F (HOOD_MAP)."),
+    (0x002F4000, 0x002F8347, RACE, "The computer's cars' paths, OTLINEn.BIN (AI_PATHS). Course 2 has the most."),
+    (0x002F8348, 0x002FBFFF, RACE, 'FREE: behind the longest paths.'),
+    # menu
+    (0x00220000, 0x002488D7, MENU, 'TITLED.BIN: the title, the six modes, the letters (the TITLED_ names), and from 00242300 src/menu_title.c.', 'at the title'),
+    (0x00220000, 0x00233F63, MENU, 'STARTn.BIN: the picture of the course before its race (the STARTn_ names).', 'as a race is about to load'),
+    (0x002488D8, 0x0024FFFF, MENU, 'FREE: between the title and the page of a mode.'),
+    (0x00250000, 0x002F408B, MENU, "The chosen page's file (MODE_FILE): ARC.DAT to 002D972F, TA.DAT to 002DDB2F, TWO_P.DAT to 002D9AEF, OPT.DAT to 002B2E0F, REC.DAT to 0027EBB3, XBANDISE.DAT to 002E327F, LINK.DAT to the end. The ARC_, TA_, TWO_P_, OPT_, REC_, XBAND_ and LINK_ names go down to each picture."),
+    (0x002F408C, 0x002FBFFF, MENU, "FREE: behind the longest page. What the race left there is still in it."),
+    # name
+    (0x00220000, 0x00278B8F, NAME, 'NAMED.BIN: the name entry and the records after a race (the NAMED_ names).'),
+    (0x00278B90, 0x002FBFFF, NAME, 'FREE: what the race left there is still in it.'),
+    # backup
+    (0x00220000, 0x00252433, BACKUP, 'LOGO.DAT, to 00251533, or LOGO2.DAT with the modem: the logos (the LOGO_ and LOGO2_ names).', 'at the logos'),
+    (0x00220000, 0x00221AE9, BACKUP, "MES_BG.DAT: the messages' background (the MES_BG_ names).", 'with a message'),
+    (0x00240000, 0x00252C93, BACKUP, 'MESn.DAT: the message (the MESn_ names). MES13.DAT is the longest.', 'with a message'),
+    (0x00252C94, 0x002FBFFF, BACKUP, 'FREE: behind the files.'),
+    (0x00220000, 0x002FBFFF, RESULT, 'FREE: this program has its pictures in its own file.'),
+    (0x00220000, 0x0025C33B, ENDING, 'END_DATA.BIN on its way to video memory.', 'at the start'),
+    (0x00220000, 0x0023F3FF, ENDING, "The staff roll's map, 500 rows of 128 cells (ROLL_MAP).", 'while it rolls'),
+    (0x0025C33C, 0x002FBFFF, ENDING, 'FREE: behind the file.'),
+    (0x002FC000, 0x002FD7DF, ALL, 'The settings, results and records that the programs hand to each other: src/shared.s has each by name.'),
+    (0x002FD7E0, 0x002FE7BF, ALL, 'FREE: in the middle of the shared block.'),
+    (0x002FE7C0, 0x002FE7DF, ALL, "The save's extra part: the steering models and the EDIT layouts (SHARED_STEERING, SHARED_EDIT_LAYOUTS)."),
+    (0x002FE7E0, 0x002FE7FF, ALL, 'FREE: behind it.'),
+    (0x002FE800, 0x002FFFFF, ALL, "The disc's directory for the file library, 256 entries of 24 bytes (DISC_DIRECTORY)."),
+]
+
+HIGH = [
+    (0x06000000, 0x06000FFF, ALL, "The BIOS's: the CPUs' tables of interrupts, its routines' addresses (the SYS_ names) and its variables. The slave CPU's stack goes down from its end."),
+    (0x06001000, 0x06001FFF, ALL, "The master CPU's stack, down from 06002000 (MASTER_STACK)."),
+    (0x06002000, 0x06003EFF, ALL, "The disc's first file, which the BIOS reads: Sega's start code, and the modem library's table of routines at 06002F9C (the XBAND_ names)."),
+    (0x06003F00, 0x06003F0B, ALL, "What the slave CPU did: how far its command list goes (SLAVE_LIST_END), and two words for unused code."),
+    (0x06003F0C, 0x060050FF, ALL, "The rest of the disc's first file. Once the game runs nothing in our source uses it but the modem library."),
+    (0x06005100, 0x06005113, ALL, 'What the slave CPU is to do: the routine (SLAVE_ROUTINE), and what the race hands to it.'),
+    (0x06005114, 0x060051FF, ALL, 'FREE: before the main program.'),
+    (0x06005200, MAIN_END, ALL, "The main program, src/main, with its variables. It stays while the others come and go. In it lie our blocks: vdp1x_block, race_block, crash_screen."),
+    (MAIN_END, 0x0601AFFF, ALL, 'FREE: the room the main program can grow in.'),
+    (0x0601B000, 0x0601BCFF, ALL, "The VDP1's command list: its first commands (COMMANDS), the screen's clipping and the player's signs."),
+    (0x0601BD00, 0x0601BEFF, ALL, 'Its two views, with two players (COMMANDS_VIEW_1, COMMANDS_VIEW_2).'),
+    (0x0601BF00, 0x0601BFFF, ALL, 'The grey gouraud tables (GREY_SHADES).'),
+    (0x0601C000, 0x06020FFF, ALL, "The master CPU's commands, up to 06020EFF (COMMANDS_MASTER)."),
+    (0x06021000, 0x06025FFF, ALL, "The slave CPU's, up to 06025EFF (COMMANDS_SLAVE)."),
+    (0x06026000, 0x06026FFF, ALL, "The master's gouraud tables, 8 bytes each (SHADES_MASTER)."),
+    (0x06027000, 0x06027FFF, ALL, "The slave's (SHADES_SLAVE)."),
+    (0x06028000, PROGRAM_END, ALL, 'The program that is loaded, with its variables (OVERLAY).'),
+    # race
+    (PROGRAM_END, 0x060577FF, RACE, 'FREE: the room the race can grow in, code and variables together.'),
+    (0x06057800, 0x060578BF, RACE, "What the drawing needs, the master CPU's: the lens, the light, the clipping, where the next commands go (RENDER_MASTER)."),
+    (0x060578C0, 0x06057BFF, RACE, 'FREE: behind it.'),
+    (0x06057C00, 0x06057CBF, RACE, "The same for the slave CPU (RENDER_SLAVE)."),
+    (0x06057CC0, 0x06057FFF, RACE, 'FREE: behind it.'),
+    (0x06058000, 0x0605BFFF, RACE, "A model's points as the camera sees them, the master CPU's (POINTS_MASTER)."),
+    (0x0605C000, 0x0605FFFF, RACE, "The slave CPU's (POINTS_SLAVE)."),
+    (0x06060000, 0x06064FFF, RACE, "The drawing order: 2560 depths of 8 bytes, the first command of the master's list and of the slave's (BUCKETS). The second view's from 06062800."),
+    (0x06065000, 0x06068FFF, RACE, 'Whether a depth has anything, a byte for each CPU (BUCKET_FLAGS).'),
+    (0x06069000, 0x060E8EE7, RACE, "The models (MODELS), file after file: the course's, its objects', the men of the pit crew, each player's car, the computer's cars. The course's own come to 060E8EE7 on course 2; the other courses end between 060A17C4 and 060C1EA4."),
+    (0x060E8EE8, 0x060ED0FF, RACE, 'FREE: behind the models of the largest course. On the others there is far more.'),
+    (0x060ED100, 0x060FD273, RACE, "Which parts of the course are seen from where, CSn_BLK.BIN (SECTOR_MAP_FILE). Course 2 has the most; the others end before 060F7BB3.", 'up to the end of the course at hand'),
+    (0x060FC000, 0x060FD3FF, RACE, "The practice cars of our driving bot, 512 bytes each (src/bot).", "in test builds only, on the short maps"),
+    (0x060FD274, 0x060FD3FF, RACE, "FREE: behind the largest map.", 'on course 2'),
+    (0x060FD400, 0x060FF9FF, RACE, "The computer's cars, 256 bytes each (AI_CARS): the first 38."),
+    (0x060FFA00, 0x060FFAFF, RACE, "The 39th, or player 2's car while it drives itself (AUTOPILOT_2)."),
+    (0x060FFB00, 0x060FFBFF, RACE, "Player 1's car while it drives itself (AUTOPILOT_1)."),
+    # the others
+    (PROGRAM_END, 0x0609FFFF, MENU, 'FREE: the room the menu can grow in.'),
+    (PROGRAM_END, 0x0609FFFF, NAME, 'FREE: the room it can grow in.'),
+    (PROGRAM_END, 0x0609FFFF, BACKUP, 'FREE: the room it can grow in.'),
+    (0x060A0000, 0x060A3FFF, MENUS, "The BIOS's backup library, unpacked (BACKUP_LIBRARY). The 16 KB are from Sega's manual."),
+    (0x060A4000, 0x060AFFFF, MENU, 'FREE: between the library and the pictures.'),
+    (0x060B0000, 0x060D8C97, MENU, "PICS95.BIN (PICS95): the pictures of the cars on DAYTONA USA's bodies, and of src/menu_title.c."),
+    (0x060D8C98, 0x060FFBFF, MENU, 'FREE: behind them.'),
+    (0x060A4000, 0x060FFBFF, ('name', 'backup'), 'FREE: behind the library.'),
+    (PROGRAM_END, 0x0609AFFF, RESULT, "Its variables, to 06099EBB, and the ones of its copy of the 3D library (the LIB_ names), which only code that nothing calls uses. The rest, from 0609A6CC, is free."),
+    (0x0609B000, 0x0609B2D1, RESULT, 'Our code and tables for the pictures of the cars (OUR_PICTURES_CODE), at the end of the file.'),
+    (0x0609B2D2, 0x060FFBFF, RESULT, 'FREE: behind the program.'),
+    (PROGRAM_END, 0x060FFBFF, ENDING, 'FREE: behind the program.'),
+    (0x060FFC00, 0x060FFC0F, ALL, "The main program's list of tasks: the first, the last, how many records and blocks are free (TASK_LIST)."),
+    (0x060FFC10, 0x060FFFFF, ALL, 'FREE: behind it, to the end of work RAM.'),
+]
+
+SOUND = [
+    (0x25A00000, 0x25A003FF, ALL, "The sound CPU's table of interrupts."),
+    (0x25A00400, 0x25A00FFF, ALL, "What the main CPU and the driver share: errors (0410, 0416), switches (0480, 0483 mono), the map of the sounds in use (0500, 32 of 8 bytes), eight places for commands (0700, 16 bytes each), what each sequence does (0780), the output's level (0790), the last commands (0800)."),
+    (0x25A01000, 0x25A06EFF, ALL, "The driver, SDDRVS.TSK, src/sound. It ends at 25A05F6F; behind that is room to grow."),
+    (0x25A06F00, 0x25A06FFF, ALL, "The engines (SOUND_ENGINE): what the race writes for each player, and what was used last."),
+    (0x25A07000, 0x25A07FFF, ALL, "The driver's sequences: 8 of 16 channels of 32 bytes."),
+    (0x25A08000, 0x25A09FFF, ALL, 'The 32 slots of the chip (8000), the queue of MIDI messages (8A00), what goes out (9000), the sequences (9800) and the notes due to end (9C00).'),
+    (0x25A0A000, 0x25A0AFFF, ALL, "The area map of the sound file, which load_sounds writes (SOUND_MAPS), and the sound CPU's stack, down from its end."),
+    (0x25A0B000, 0x25A7FE93, ALL, 'The sound file (SOUND_FILE): DAYTONA.SND and the others for the race, SELECT.SND in the menu, GOAL.SND. 478,868 bytes each at most.'),
+    (0x25A7FE94, 0x25A7FFFF, ALL, 'FREE: behind the largest sound file.'),
+]
+
+VDP1 = [
+    (0x25C00000, 0x25C0CFFF, ALL, "The command list, as it was made at 0601B000: the master CPU's part, the slave's from 25C06000, and the gouraud tables."),
+    (0x25C0D000, 0x25C0D0FF, ALL, 'FREE: behind the list.'),
+    (0x25C0D100, 0x25C0E63F, RACE, "The needles of the rev counter, from SCREEN.BIN; the letters of GAME OVER once RESULT.BIN brings them, to 25C0DCFF (GAME_OVER_PICTURES)."),
+    (0x25C0E640, 0x25C100FF, RACE, 'FREE: before the textures.'),
+    (0x25C10100, 0x25C7DF73, RACE, "The textures (TEXTURES), file after file as the models are. Course 4 in a linked race with the computer's cars has the most."),
+    (0x25C7DF74, 0x25C7E7FF, RACE, 'FREE: behind the most textures.'),
+    (0x25C7E800, 0x25C7F29F, RACE, "The cars on the map of the course, and pictures of the pit stop, from SCREEN.BIN."),
+    (0x25C7F2A0, 0x25C7FFFF, RACE, 'FREE: behind them.'),
+    (0x25C0D100, 0x25C7FFFF, NOT_RACE, 'FREE: these programs draw with the VDP2 alone. What the race left there is still in it.'),
+]
+
+FRAME = [
+    (0x25C80000, 0x25CBFFFF, ALL, "The picture that is being drawn, 256 KB; the other one is on the screen, and the chip swaps the two. The CPUs don't write here."),
+]
+
+VDP2 = [
+    (0x25E00000, 0x25E1FFFF, RACE, "The far background's characters, CSn.BG, from 25E00040: to 25E1FD3F for the largest. In the attract the title's 256 colours of characters."),
+    (0x25E20000, 0x25E2C23F, RACE, "The signs' characters (SIGN_CHARS), from SCREEN.BIN; RANK.BIN's or RESULT.BIN's in their time.", 'when no credits run'),
+    (0x25E29460, 0x25E384BF, RACE, "The letters of the credits, from S_END.BIN.", 'for the credits'),
+    (0x25E30000, 0x25E30F23, RACE, "The letters of the title, from DEMOTTL.BIN.", 'in the attract'),
+    (0x25E2C240, 0x25E3EFFF, RACE, "FREE: behind the signs' characters.", 'when neither credits nor title show'),
+    (0x25E3F000, 0x25E3F7FF, RACE, "The far background's scroll, line by line (FAR_BACKGROUND_LINES), with two players."),
+    (0x25E3F800, 0x25E3FFFF, RACE, "The hood's (HOOD_LINES), a long a line."),
+    (0x25E40000, 0x25E413FF, RACE, "The characters of the starter's board, from SCREEN.BIN.", 'in a race'),
+    (0x25E41400, 0x25E5A9FF, RACE, "The hood's characters, 256 colours (HOOD_CHARS). The second player's F600h on, from 25E50A00, to 25E5FFFF.", 'in a race'),
+    (0x25E40000, 0x25E5FFFF, RACE, "The title's characters, from DEMOTTL.BIN, and what else our title needs (TITLE_CHARS_2).", 'in the attract'),
+    (0x25E5AA00, 0x25E5FFFF, RACE, "The second player's hood, its rest. With one player it is free.", 'in a race'),
+    (0x25E60000, 0x25E67FFF, RACE, "NBG0: the far background's map (FAR_BACKGROUND_MAP), four pages of 64 x 64 cells. The files fill them to 25E638FF."),
+    (0x25E68000, 0x25E69FFF, RACE, "NBG1: the hood (HOOD_SCREEN)."),
+    (0x25E6A000, 0x25E6BFFF, RACE, "NBG2: the signs (HUD_SCREEN)."),
+    (0x25E6C000, 0x25E6DFFF, RACE, "NBG3: the starter's board, and the fuel sign with two players (BOARD_SCREEN)."),
+    (0x25E6E000, 0x25E7BFFF, RACE, "FREE: behind the maps. The main program clears it once."),
+    (0x25E7C000, 0x25E7FFFD, RACE, "Our title's two screens (TITLE_SCREEN_1, TITLE_SCREEN_2) in the attract, else free."),
+    (0x25E00000, 0x25E01FFF, MENUS, "The letters and words of the screen at hand (CHARS_TEXT)."),
+    (0x25E02000, 0x25E08FFF, MENUS, "More of them; from 25E02000 the seconds while two consoles look for each other (CHARS_LINK_DIGITS)."),
+    (0x25E09000, 0x25E09FFF, MENUS, "The select screens' digits (CHARS_DIGITS)."),
+    (0x25E0A000, 0x25E0BFFF, MENUS, "The options' rows (CHARS_OPTIONS)."),
+    (0x25E0C000, 0x25E0FFFF, MENUS, "What only linked play shows (CHARS_OTHER_CONSOLE)."),
+    (0x25E10000, 0x25E17FFF, MENUS, "Player 1's car (CHARS_CAR_1). Its first character stays empty: a layer is cleared with it."),
+    (0x25E18000, 0x25E1FFFF, MENUS, "Player 2's car (CHARS_CAR_2)."),
+    (0x25E20000, 0x25E2FFFF, MENUS, "The background's characters (CHARS_BACK)."),
+    (0x25E30000, 0x25E3FFFF, MENUS, "The backup messages' own background (CHARS_MESSAGE), or the end of a large background."),
+    (0x25E40000, 0x25E5FFFF, MENUS, "The second picture's characters, 256 colours: the title, a logo, the course, the car, the controllers (CHARS_PICTURE)."),
+    (0x25E20000, 0x25E3E77F, ENDING, "The staff roll's characters, from END_DATA.BIN."),
+    (0x25E00000, 0x25E1FFFF, ENDING, 'FREE: before them.'),
+    (0x25E3E780, 0x25E3FFFF, ENDING, 'FREE: behind them.'),
+    (0x25E40000, 0x25E5DBBF, ENDING, "Its picture's characters, from END_DATA.BIN."),
+    (0x25E5DBC0, 0x25E5FFFF, ENDING, 'FREE: behind them.'),
+    (0x25E60000, 0x25E63FFF, MENUS + ENDING, "NBG2: the map (MAP_NBG2), and its right half."),
+    (0x25E64000, 0x25E67FFF, MENUS + ENDING, "NBG0: the background's map (MAP_NBG0)."),
+    (0x25E68000, 0x25E6BFFF, MENUS + ENDING, "NBG3's map (MAP_NBG3)."),
+    (0x25E6C000, 0x25E6FFFF, MENUS + ENDING, "NBG1: the second picture's map (MAP_NBG1)."),
+    (0x25E70000, 0x25E7FFFD, MENUS + ENDING, 'FREE: behind the maps.'),
+    (0x25E00000, 0x25E1FFFF, RESULT, "The characters of the result: letters, digits, WINNER and LOSER. The one at 25E01DE0 stays empty (BLANK_CELL)."),
+    (0x25E20000, 0x25E23FFF, RESULT, "NBG1's map (PAGES_NBG1)."),
+    (0x25E24000, 0x25E27FFF, RESULT, "NBG2's (PAGES_NBG2)."),
+    (0x25E28000, 0x25E3FFFF, RESULT, 'FREE: behind it.'),
+    (0x25E40000, 0x25E43FFF, RESULT, "NBG3's, the cars (PAGES_NBG3)."),
+    (0x25E44000, 0x25E47FFF, RESULT, "NBG0's (PAGES_NBG0)."),
+    (0x25E48000, 0x25E7FFFD, RESULT, "FREE: behind the maps."),
+    (0x25E7FFFE, 0x25E7FFFF, ALL, "The colour behind everything (BACK_COLOUR)."),
+]
+
+COLOUR = [
+    (0x25F00000, 0x25F00FFF, NOT_RACE, "The colours of the screen at hand: banks of 16, or 256 for a large picture. Each file brings its own."),
+    (0x25F00000, 0x25F001FF, RACE, "The boot's and the crash screen's text (first 16), the starter's board (0020)."),
+    (0x25F00200, 0x25F003FF, RACE, "The far background's 256."),
+    (0x25F00400, 0x25F005FF, RACE, "The signs' 16 banks of 16."),
+    (0x25F00600, 0x25F007FF, RACE, "The hoods', 128 a player (HOOD_COLOURS); in the attract the title's 256."),
+    (0x25F00800, 0x25F009FF, RACE, "The same at half their brightness (HOOD_COLOURS_DARK)."),
+    (0x25F00A00, 0x25F00DFF, RACE, 'FREE: no file and no code of the race writes here.'),
+    (0x25F00E00, 0x25F00EBF, RACE, "Of the VDP1's pictures that have a palette: the pit stop's and the map's (0E00), the needles' and GAME OVER's (0E80)."),
+    (0x25F00EC0, 0x25F00FFF, RACE, 'FREE: behind them. The textures carry their own colours.'),
+]
+
+REGIONS = [
+    (('Work RAM low', 0x00200000, 0x002FFFFF), LOW),
+    (('Work RAM high', 0x06000000, 0x060FFFFF), HIGH),
+    (("The sound CPU's memory", 0x25A00000, 0x25A7FFFF), SOUND),
+    (("The VDP1's memory", 0x25C00000, 0x25C7FFFF), VDP1),
+    (("The VDP1's picture", 0x25C80000, 0x25CBFFFF), FRAME),
+    (("The VDP2's memory", 0x25E00000, 0x25E7FFFF), VDP2),
+    (("The VDP2's colours", 0x25F00000, 0x25F00FFF), COLOUR),
+]
+
+# Files that lie in work RAM as they come from the disc: where, and the last byte the map gives them.
+FILES = {'CS2_COL.BIN': (0x00220000, 0x002AA575), 'CS1_COL.BIN': (0x00220000, 0x002AA575),
+         'DEMOTTL.BIN': (0x00220000, 0x0027893F), 'RESULT.BIN': (0x002B0000, 0x002BAE5F),
+         'S_END.BIN': (0x002B0000, 0x002C0477), 'XBERR.BIN': (0x002BB000, 0x002C0DB3),
+         'CMVDATA.BIN': (0x002DC000, 0x002E0FFF), 'OTLINE2.BIN': (0x002F4000, 0x002F8347),
+         'CS2_BLK.BIN': (0x060ED100, 0x060FD273), 'CS2_1.BLK': (0x060ED100, 0x060FD273),
+         'TITLED.BIN': (0x00220000, 0x002488D7), 'START1.BIN': (0x00220000, 0x00233F63),
+         'LINK.DAT': (0x00250000, 0x002F408B), 'XBANDISE.DAT': (0x00250000, 0x002F408B),
+         'NAMED.BIN': (0x00220000, 0x00278B8F), 'LOGO2.DAT': (0x00220000, 0x00252433),
+         'MES_BG.DAT': (0x00220000, 0x00221AE9), 'MES13.DAT': (0x00240000, 0x00252C93),
+         'END_DATA.BIN': (0x00220000, 0x0025C33B), 'PICS95.BIN': (0x060B0000, 0x060D8C97),
+         'DAYTONA.SND': (0x25A0B000, 0x25A7FE93)}
+
+HEAD = """# The map of RAM
+
+What every byte of the console's memory is for, from the first address to the last, for each program. `tools/ram_map.py`
+writes this file from its table (tools/ram_map_table.py) and the built programs, and checks that no byte is left out
+and that no two things share a place without saying when.
+
+- **Only one of the six programs is loaded at a time**, at 06028000. The main program stays. So a place can hold one
+  thing in the race and another in the menu.
+- **The names in brackets** are in the source: src/memory.s has what every program sees, src/&lt;program&gt;/memory.s
+  its own places, src/shared.s the block that all share. A program's variables are labels in it (the race's in src/race/ram.s).
+- **To ask about one address:** `python3 tools/ram_map.py 002FC233`. It says which program has what there.
+- **FREE** means that nothing in the source uses it. What is known of each is at the end."""
+
+NOTES = {
+    'Work RAM low': '1 MB, slow. The main program clears only the shared block, at the start. Everything else is written over by what comes next.',
+    'Work RAM high': "1 MB, fast: all code runs here.",
+    "The sound CPU's memory": '512 KB. Its places are named at the top of src/sound/sound.s, at their address in the sound CPU, which is without the 25A.',
+    "The VDP1's memory": '512 KB: the chip that draws the 3D.',
+    "The VDP2's memory": '512 KB: the chip that shows flat layers, NBG0 to NBG3. A layer has a map of cells, and the cells are numbers of 8 x 8 characters.',
+    "The VDP2's colours": '2048 colours, a word each.',
+}
+INTRO = {'UNEXPLAINED:': 'Places something uses, and we don\'t know what for.', 'FREE:': 'Nothing in the source reads or writes these.'}
