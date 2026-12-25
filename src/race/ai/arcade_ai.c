@@ -52,8 +52,9 @@ typedef struct {
     u8 padc3[0xE0 - 0xC3];
     s16 catch_up;               /* +0xE0, km/h to add to the speed it wants, 8.8 */
     u8 avoiding;                /* +0xE2, the car it is going round: its number + 1, 255 the player, 0 none */
-    u8 grid_class;              /* +0xE3, from the grid: 0 the slow ones, 1, 2 */
-    u8 pade4[0x100 - 0xE4];
+    u8 grid_class;              /* +0xE3, from the grid: 0 the slow ones, the others up to 4 */
+    u8 arcade_ai[16];           /* +0xE4, the first car's: ARCADE_AI */
+    u8 padf4[0x100 - 0xF4];
 } Car;
 
 /* A point of the path, 24 bytes */
@@ -81,7 +82,8 @@ extern s32 sine(s32) asm("sine"), cosine(s32) asm("cosine");
 extern void arcade_change_lane(Car *, s32 to) asm("arcade_change_lane");
 extern void arcade_start_spin(Car *, s32 side) asm("arcade_start_spin");
 
-/* Where the player is on the computer cars' path; race_start clears it */
+/* Where the player is on the computer cars' path. It stands in the first car's record, past what a car uses there;
+ * ai_cars_place clears it with the cars at a race's start. */
 extern struct {
     s16 point, lap;
     s32 across;                 /* as a car's */

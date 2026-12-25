@@ -9,7 +9,8 @@
 /* Ours, in a computer's car's 256 bytes, where CCE uses nothing past 0xC3 (ai/arcade_ai.c has the rest) */
     .set CAR_CATCH_UP, 0xE0  /* w: km/h to add to the speed it wants, 8.8 */
     .set CAR_AVOIDING, 0xE2  /* b: the car it is going round: its number + 1, 255 the player, 0 none */
-    .set CAR_GRID_CLASS, 0xE3  /* b: from the grid: 0 the slow ones, 1, 2 */
+    .set CAR_GRID_CLASS, 0xE3  /* b: from the grid: 0 the slow ones, the others up to 4 */
+    .set ARCADE_AI, AI_CARS + 0xE4  /* arcade_ai.c's own 16 bytes, in the first car's: ai_cars_place clears them */
 
 /* A player's car: 0x1D8 bytes, the first at CARS. l, w, b: its size. The computer's cars differ. */
     .set CAR_X, 0x0  /* l: position, 16.16 */
