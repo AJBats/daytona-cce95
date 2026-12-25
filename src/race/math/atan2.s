@@ -89,3 +89,12 @@ atan2:
     .2byte .L_06047E66 - .L_base_06047E8C
     .2byte .L_06047E72 - .L_base_06047E8C
     .2byte .L_06047E7A - .L_base_06047E8C
+    .balign 4
+.L_pool_06047ECC:
+    .4byte DAT_0604C33C
+.L_pool_06047ED0:
+    .4byte 0x00004000
+.L_pool_06047ED4:
+    .4byte 0x00008000
+.L_pool_06047ED8:
+    .4byte 0xFFFFC000

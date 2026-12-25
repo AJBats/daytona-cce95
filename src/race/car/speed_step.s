@@ -70,3 +70,5 @@ speed_step:
     mov.l r6, @(r0, r1)
     rts
     nop
+.L_CAR_RPM_OVER_0603678E:
+    .2byte CAR_RPM_OVER

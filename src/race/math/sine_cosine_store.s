@@ -16,3 +16,12 @@ sine_cosine_store:
     rts
     mov.l r2, @r6
     nop
+    .balign 4
+.L_pool_06047DAC:
+    .4byte 0x28BE60DC
+.L_pool_06047DB0:
+    .4byte 0x0000FFF0
+.L_pool_06047DB4:
+    .4byte sine_table
+.L_pool_06047DB8:
+    .4byte DAT_0604833E

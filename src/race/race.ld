@@ -15,14 +15,16 @@ SECTIONS
         *(.rodata*)
     }
 
-    /* The tables and the variables: where CCE's were while the code leaves room, else further on */
-    . = MAX(ALIGN(16), 0x0604E138);
+    /* The tables, right behind the code, on the cache's lines as CCE's stood (0604E138) */
+    . = ALIGN(. + 8, 16) - 8;
     .tables : {
         *(.tables)
     }
     program_end = .;
 
-    . = ALIGN(. + 8, 16) - 8;      /* as CCE's stood to the cache's lines */
+    /* The variables stay where CCE's were while the program leaves room, else further on, to the cache's lines the same.
+     * Between the program and them is room for new code. */
+    . = MAX(ALIGN(. + 8, 16) - 8, 0x06051608);
     .variables (NOLOAD) : {
         *(.bss)
     }
