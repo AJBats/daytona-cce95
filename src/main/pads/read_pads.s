@@ -11,7 +11,7 @@ read_pads:
     mov.l r8, @-r15
     sts.l pr, @-r15
     sts.l macl, @-r15
-    mov.l .L_DAT_06013200_06006520, r5
+    mov.l .L_pad_port_ports_06006520, r5
     add #-0x28, r15
     mov.l .L_pad_port_data_06006524, r4
     mov.l read_pads_get, r3
@@ -58,8 +58,8 @@ read_pads:
     mov.b r0, @(11, r5)
     bf/s .L_0600642A
     add #0x1, r6
-    mov.l .L_DAT_06013328_06006534, r5
-    mov.l .L_DAT_06013200_06006520, r3
+    mov.l .L_no_pads_reported_06006534, r5
+    mov.l .L_pad_port_ports_06006520, r3
     mov.l @r3, r2
     mov.b @(1, r2), r0
     tst r0, r0
@@ -68,9 +68,9 @@ read_pads:
     tst r2, r2
     bf .L_0600648E
     mov #0x2, r1
-    mov.l .L_DAT_06013644_06006538, r4
+    mov.l .L_smpc_command_byte_1_06006538, r4
     mov #0x1, r3
-    mov.l .L_DAT_06013644_06006538, r2
+    mov.l .L_smpc_command_byte_1_06006538, r2
     mov.b @r4, r4
     or r1, r4
     mov.b r4, @r2
@@ -160,8 +160,8 @@ read_pads:
 .L_wpool_0600651E:
     .2byte 0x00F0
     .balign 4
-.L_DAT_06013200_06006520:
-    .4byte DAT_06013200
+.L_pad_port_ports_06006520:
+    .4byte pad_port_ports
 .L_pad_port_data_06006524:
     .4byte pad_port_data
     /* read_pads's address of pad_port_get. The bot puts its own here. */
@@ -172,10 +172,10 @@ read_pads_get:
     .4byte pads
 .L_pad_types_06006530:
     .4byte pad_types
-.L_DAT_06013328_06006534:
-    .4byte DAT_06013328
-.L_DAT_06013644_06006538:
-    .4byte DAT_06013644
+.L_no_pads_reported_06006534:
+    .4byte no_pads_reported
+.L_smpc_command_byte_1_06006538:
+    .4byte smpc_command_byte_1
 .L_0600653C:
     mov.b @r5, r4
     extu.b r4, r4
@@ -251,7 +251,7 @@ read_pads_get:
     cmp/ge r9, r3
     bt .L_060065DA
     mov.b @(8, r15), r0
-    mov.l .L_DAT_06013200_060067DC, r3
+    mov.l .L_pad_port_ports_060067DC, r3
     mov.l r0, @-r15
     mov.l @(24, r15), r2
     mov.l @r3, r1
@@ -263,7 +263,7 @@ read_pads_get:
     bra .L_060064AC
     nop
 .L_060065DA:
-    mov.l .L_DAT_06013200_060067DC, r3
+    mov.l .L_pad_port_ports_060067DC, r3
     mov.l @(28, r15), r2
     mov.l @r3, r1
     add r2, r1
@@ -279,7 +279,7 @@ read_pads_get:
     bra .L_0600660A
     add #0x8, r3
 .L_060065F6:
-    mov.l .L_DAT_06013200_060067DC, r1
+    mov.l .L_pad_port_ports_060067DC, r1
     mov.l @(32, r15), r3
     mov.l @r1, r2
     add r3, r2

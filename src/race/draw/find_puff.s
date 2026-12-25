@@ -17,9 +17,9 @@ find_puff:
     mov #0x0, r0
     .balign 4
 .L_pool_06040DC0:
-    .4byte DAT_06052A18
+    .4byte PUFFS
 .L_pool_06040DC4:
-    .4byte DAT_06052C38
+    .4byte PUFFS_2
 .L_06040DC8:
     rts
     nop

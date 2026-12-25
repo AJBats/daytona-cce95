@@ -12,9 +12,9 @@ serial_init:
     sts.l pr, @-r15
     sts.l macl, @-r15
     add #-0x10, r15
-    mov.l .L_DAT_06011AC4_060088D8, r3
+    mov.l .L_serial_clock_dividers_060088D8, r3
     mov r15, r2
-    mov.l .L_DAT_06011ACC_060088DC, r0
+    mov.l .L_serial_clock_bits_060088DC, r0
     add #0x8, r2
     mov.l @r3, r1
     mov.l r1, @r2

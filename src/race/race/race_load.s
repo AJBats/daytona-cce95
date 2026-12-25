@@ -68,7 +68,7 @@ race_load:
 .L_pool_06028E3C:
     .4byte main_is_replay
 .L_pool_06028E40:
-    .4byte DAT_06051F41
+    .4byte LAP_RECORD_DONE
 .L_save_result_06028E44:
     .4byte save_result
 .L_pool_06028E48:
@@ -103,19 +103,19 @@ race_load:
 .L_IS_ATTRACT_06028E80:
     .4byte IS_ATTRACT
 .L_pool_06028E84:
-    .4byte DAT_060520F0
+    .4byte SAVED_LEVEL
 .L_pool_06028E88:
     .4byte 0x002FC39A
 .L_pool_06028E8C:
     .4byte 0x002FC234
 .L_pool_06028E90:
-    .4byte DAT_060520F1
+    .4byte SAVED_RACE_TYPE
 .L_pool_06028E94:
-    .4byte DAT_060520F2
+    .4byte SAVED_COURSE
 .L_pool_06028E98:
     .4byte 0x002FC22F
 .L_pool_06028E9C:
-    .4byte DAT_060520F3
+    .4byte SAVED_MODE
 .L_pool_06028EA0:
     /* == Ultimate: attract == */
     .4byte vdp1x_block  /* was 0602F8E8, the fade engine: vdp1x's pass, then attract_fade */
@@ -130,7 +130,7 @@ race_load:
 .L_TWO_PLAYER_06028EB4:
     .4byte TWO_PLAYER
 .L_pool_06028EB8:
-    .4byte DAT_06054922
+    .4byte CARS_PLAYED
 .L_06028EBC:
     mov #0x2, r3
     mov.b r3, @r4
@@ -365,7 +365,7 @@ race_load:
 .L_pool_06029054:
     .4byte 0x002FC21E
 .L_pool_06029058:
-    .4byte DAT_06054928
+    .4byte BACKGROUND_CHOICE
 .L_IS_ATTRACT_0602905C:
     .4byte IS_ATTRACT
 .L_pool_06029060:
@@ -393,7 +393,7 @@ race_load:
 .L_load_course_models_0602908C:
     .4byte load_course_models
 .L_pool_06029090:
-    .4byte DAT_06054921
+    .4byte COURSE_OBJECTS_LOADED
 .L_load_course_objects_06029094:
     .4byte load_course_objects
 .L_recording_start_06029098:
@@ -539,7 +539,7 @@ race_load:
 .L_load_hood_picture_two_player_06029190:
     .4byte load_hood_picture_two_player
 .L_pool_06029194:
-    .4byte DAT_060540BB
+    .4byte PLAYER_CONFIG_2
 .L_pool_06029198:
     .4byte main_xband_on
 .L_pool_0602919C:
@@ -549,7 +549,7 @@ race_load:
 .L_pool_060291A4:
     .4byte main_load_file
 .L_pool_060291A8:
-    .4byte DAT_0605492C
+    .4byte LINK_MESSAGE_LOADED
 .L_pool_060291AC:
     .4byte 0x20100063
 .L_pool_060291B0:

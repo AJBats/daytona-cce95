@@ -64,17 +64,17 @@ results_screen_step:
 .L_pool_060333D4:
     .4byte 0x002FC084
 .L_pool_060333D8:
-    .4byte DAT_060520CD
+    .4byte PLAYER_AHEAD
 .L_pool_060333DC:
     .4byte 0x002FC086
 .L_pool_060333E0:
-    .4byte DAT_06051BA5
+    .4byte WENT_BACK
 .L_pool_060333E4:
     .4byte 0x002FD729
 .L_SCENE_TICKS_060333E8:
     .4byte SCENE_TICKS
 .L_pool_060333EC:
-    .4byte DAT_06052238
+    .4byte RESULTS_STEP
 .L_PADS_060333F0:
     .4byte PADS
 .L_game_over_letters_finish_060333F4:

@@ -131,7 +131,7 @@ game_over_letters_step:
     .2byte 0xFFFF
     .balign 4
 .L_pool_06032C98:
-    .4byte DAT_06052146
+    .4byte GAME_OVER_LETTERS
 .L_pool_06032C9C:
     .4byte 0x25C0D100
 .L_cosine_06032CA0:

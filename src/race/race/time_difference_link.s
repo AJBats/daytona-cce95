@@ -71,11 +71,11 @@ time_difference_link:
 .L_RACE_LAPS_0602C614:
     .4byte RACE_LAPS
 .L_pool_0602C618:
-    .4byte DAT_06051F30
+    .4byte TIME_DIFFERENCE_AHEAD
 .L_pool_0602C61C:
-    .4byte DAT_06051CC0
+    .4byte SECTION_SOUND
 .L_pool_0602C620:
-    .4byte DAT_06051F2C
+    .4byte TIME_DIFFERENCE
 .L_pool_0602C624:
     .4byte 0x80000000
 .L_CURRENT_PLAYER_0602C628:
@@ -87,17 +87,17 @@ time_difference_link:
 .L_time_difference_task_setup_0602C634:
     .4byte time_difference_task_setup
 .L_pool_0602C638:
-    .4byte DAT_06051BA5
+    .4byte WENT_BACK
 .L_pool_0602C63C:
     .4byte 0x002FC236
 .L_pool_0602C640:
-    .4byte DAT_06051CC3
+    .4byte HANDICAP_LEFT
 .L_PLAYER_RECORD_0602C644:
     .4byte PLAYER_RECORD
 .L_pool_0602C648:
-    .4byte DAT_06051D10
+    .4byte SECTION_TIMES_TO_BEAT
 .L_pool_0602C64C:
-    .4byte DAT_06051EF0
+    .4byte SECTION_PASSED
 .L_0602C650:
     mov.l .L_PLAYER_RECORDS_0602C728, r4
     mov.w @(8, r4), r0

@@ -273,13 +273,13 @@ car_job_view2:
 .L_view_matrix_inverse_06029C40:
     .4byte view_matrix_inverse
 .L_pool_06029C44:
-    .4byte DAT_06051678
+    .4byte VIEW_MATRIX
 .L_matrix_store_06029C48:
     .4byte matrix_store
 .L_pool_06029C4C:
-    .4byte DAT_060516D8
+    .4byte VIEW_MATRIX_FOR_SECTORS
 .L_pool_06029C50:
-    .4byte DAT_0605450C
+    .4byte SLAVE_MATRICES
 .L_TWO_CARS_06029C54:
     .4byte TWO_CARS
 .L_CAR_2_06029C58:
@@ -291,30 +291,30 @@ car_job_view2:
 .L_pool_car_job_mode_at:
     .4byte 0x002FC233
 .L_pool_car_job_car2_at:
-    .4byte DAT_06052244
+    .4byte OTHER_CAR
 .L_pool_car_job_draw_at:
     .4byte draw_player_car
 .L_CAMERA_CAR_06029C6C:
 .L_pool_car_job_car1_at:
     .4byte CAMERA_CAR
 .L_pool_06029C70:
-    .4byte DAT_0605160A
+    .4byte RIVALS_ON
 .L_car_job_car_start_06029C74:
     /* == Ultimate: car_job == */
 .L_pool_car_job_car_start_at:
     .4byte car_job_car_start
 .L_pool_06029C78:
-    .4byte DAT_06054921
+    .4byte COURSE_OBJECTS_LOADED
 .L_pool_06029C7C:
-    .4byte DAT_0605173C
+    .4byte SECTORS_DRAWN
 .L_draw_course_objects_06029C80:
     .4byte draw_course_objects
 .L_draw_start_lights_06029C84:
     .4byte draw_start_lights
 .L_pool_06029C88:
-    .4byte DAT_06054922
+    .4byte CARS_PLAYED
 .L_pool_06029C8C:
-    .4byte DAT_060520C6
+    .4byte PIT_CREW_ON
 .L_CURRENT_PLAYER_06029C90:
     .4byte CURRENT_PLAYER
 .L_draw_pit_crew_06029C94:

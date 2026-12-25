@@ -143,7 +143,7 @@ race_time_step:
 .L_CAMERA_CAR_0602B7D4:
     .4byte CAMERA_CAR
 .L_pool_0602B7D8:
-    .4byte DAT_06051CB6
+    .4byte BLOCK_SECONDS
 .L_pool_0602B7DC:
     .4byte DAT_0604EFB2
 .L_limit_time_0602B7E0:
@@ -151,7 +151,7 @@ race_time_step:
 .L_RACE_CLOCK_0602B7E4:
     .4byte RACE_CLOCK
 .L_pool_0602B7E8:
-    .4byte DAT_06051CC0
+    .4byte SECTION_SOUND
 .L_pool_0602B7EC:
     .4byte 0x0000FFFF
 .L_0602B7F0:
@@ -394,33 +394,33 @@ race_time_step:
     .2byte 0xFFFF
     .balign 4
 .L_pool_0602B998:
-    .4byte DAT_060520B8
+    .4byte IN_PIT_LANE
 .L_pool_0602B99C:
-    .4byte DAT_06051CC3
+    .4byte HANDICAP_LEFT
 .L_pool_0602B9A0:
-    .4byte DAT_06051CB6
+    .4byte BLOCK_SECONDS
 .L_pool_0602B9A4:
     .4byte 0x002FC233
 .L_RACE_LAPS_0602B9A8:
     .4byte RACE_LAPS
 .L_pool_0602B9AC:
-    .4byte DAT_06051CC0
+    .4byte SECTION_SOUND
 .L_pool_0602B9B0:
-    .4byte DAT_06051CBB
+    .4byte SECTION_SIGN_TICKS
 .L_play_voice_0602B9B4:
     .4byte play_voice
 .L_pool_0602B9B8:
     .4byte main_play_sound
 .L_pool_0602B9BC:
-    .4byte DAT_06051CC1
+    .4byte FIRST_VOICE_DONE
 .L_pool_0602B9C0:
-    .4byte DAT_06051CBA
+    .4byte CLOCK_TICKS
 .L_pool_0602B9C4:
-    .4byte DAT_060520BE
+    .4byte PIT_CLOCK_STOPS
 .L_draw_clock_0602B9C8:
     .4byte draw_clock
 .L_pool_0602B9CC:
-    .4byte DAT_0605223D
+    .4byte HUD_ON
 .L_draw_race_time_0602B9D0:
     .4byte draw_race_time
 .L_0602B9D4:

@@ -50,6 +50,6 @@ goal_letters_draw:
     .2byte 0xFFFF
     .balign 4
 .L_pool_06032910:
-    .4byte DAT_060520F6
+    .4byte GOAL_LETTERS
 .L_pool_06032914:
     .4byte DAT_0604F504

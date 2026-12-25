@@ -61,4 +61,4 @@ car_near_xz:
 .L_CARS_060424B0:
     .4byte CARS
 .L_pool_060424B4:
-    .4byte DAT_06054922
+    .4byte CARS_PLAYED

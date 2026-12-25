@@ -108,7 +108,7 @@ camera_block:
 .L_SECTOR_MAP_0602A7B0:
     .4byte SECTOR_MAP
 .L_pool_0602A7B4:
-    .4byte DAT_06051664
+    .4byte VIEW_SECTOR
 .L_pool_0602A7B8:
     .4byte 0x00000052
 .L_pool_0602A7BC:
@@ -150,7 +150,7 @@ camera_block:
     nop
     .balign 4
 .L_pool_0602A800:
-    .4byte DAT_06051666
+    .4byte VIEW_BLOCK
 .L_pool_0602A804:
     .4byte 0x00000054
 .L_pool_0602A808:

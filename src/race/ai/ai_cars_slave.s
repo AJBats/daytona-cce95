@@ -55,7 +55,7 @@ ai_cars_slave:
     .2byte attract_ai_gate - .L_base_0603E3DC
     .balign 4
 .L_pool_0603E448:
-    .4byte DAT_060529A8
+    .4byte AI_CARS_FIRST
 .L_AI_CAR_COUNT_0603E44C:
     .4byte AI_CAR_COUNT
 .L_pool_0603E450:

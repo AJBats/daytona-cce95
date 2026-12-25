@@ -82,7 +82,7 @@ hud_step:
     .2byte CAR_PLACE
     .balign 4
 .L_pool_0602D1C8:
-    .4byte DAT_06051F92
+    .4byte HUD_HIDDEN
 .L_race_place_0602D1CC:
     .4byte race_place
 .L_CAMERA_CAR_0602D1D0:
@@ -90,7 +90,7 @@ hud_step:
 .L_RACE_PLACE_0602D1D4:
     .4byte RACE_PLACE
 .L_pool_0602D1D8:
-    .4byte DAT_06051F94
+    .4byte PLACE_TICKS
 .L_pool_0602D1DC:
     .4byte 0x002FC233
 .L_section_sign_step_0602D1E0:

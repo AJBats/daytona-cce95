@@ -4,7 +4,7 @@
 gfs_drive_get_block:
     mov.l r14, @-r15
     add #-0x4, r15
-    mov.l .L_DAT_06011B28_0600D388, r1
+    mov.l .L_drive_get_block_routines_0600D388, r1
     mov r4, r14
     add #0xC, r14
     mov r14, r4

@@ -103,7 +103,7 @@ draw_big_wheel:
 .L_matrix_scale_060437FC:
     .4byte matrix_scale
 .L_pool_06043800:
-    .4byte DAT_06056A08
+    .4byte OBJECT_MODEL_1E
 .L_draw_model_clipped_06043804:
     .4byte draw_model_clipped
 .L_sine_cosine_06043808:

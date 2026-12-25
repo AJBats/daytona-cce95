@@ -62,9 +62,9 @@ draw_course_by_direction_slave:
 .L_pool_0602A6D0:
     .4byte 0x06005100
 .L_pool_0602A6D4:
-    .4byte DAT_0605173C + 0x20000000  /* past the cache */
+    .4byte SECTORS_DRAWN + 0x20000000  /* past the cache */
 .L_pool_0602A6D8:
-    .4byte DAT_06051738
+    .4byte COURSE_MODEL_LIST
 .L_draw_model_clipped_0602A6DC:
     .4byte draw_model_clipped
 .L_0602A6E0:

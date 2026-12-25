@@ -63,6 +63,6 @@ draw_coaster_car:
 .L_matrix_rotate_x_0604373C:
     .4byte matrix_rotate_x
 .L_pool_06043740:
-    .4byte DAT_060569F0
+    .4byte OBJECT_MODEL_18
 .L_draw_model_06043744:
     .4byte draw_model

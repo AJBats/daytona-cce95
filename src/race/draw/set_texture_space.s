@@ -10,7 +10,7 @@ set_texture_space:
     .2byte 0x0000
     .balign 4
 .L_pool_0604825C:
-    .4byte DAT_0605491C
+    .4byte TEXTURE_SPACE
     mov.l .L_pool_06048268, r0
     rts
     mov.l @r0, r0
@@ -18,7 +18,7 @@ set_texture_space:
     .2byte 0x0000
     .balign 4
 .L_pool_06048268:
-    .4byte DAT_06054918
+    .4byte MODEL_SPACE
     mov.l .L_pool_06048274, r0
     rts
     mov.l @r0, r0
@@ -26,4 +26,4 @@ set_texture_space:
     .2byte 0x0000
     .balign 4
 .L_pool_06048274:
-    .4byte DAT_0605491C
+    .4byte TEXTURE_SPACE

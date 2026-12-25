@@ -38,9 +38,9 @@ ai_car_sounds_two_player:
 .L_CARS_0603DD4C:
     .4byte CARS
 .L_pool_0603DD50:
-    .4byte DAT_06052A04
+    .4byte AI_PLACE_WAS
 .L_pool_0603DD54:
-    .4byte DAT_06052A08
+    .4byte AI_SOUND_CAR
 .L_0603DD58:
     mov.w .L_wpool_0603DE42, r0
     mov.b @(r0, r14), r0

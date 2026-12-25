@@ -2,15 +2,15 @@
  * Keeps what is left of a device whose bytes go on in the next interrupt. */
     .global pad_port_save_rest
 pad_port_save_rest:
-    mov.l .L_DAT_06013668_0600C4EC, r5
+    mov.l .L_pad_port_rest_memory_0600C4EC, r5
     mov #0x1, r1
-    mov.l .L_DAT_0601366C_0600C4F8, r0
+    mov.l .L_pad_port_data_step_0600C4F8, r0
     mov.l @r5, r3
-    mov.l .L_DAT_06013670_0600C4F0, r2
+    mov.l .L_pad_port_data_from_0600C4F0, r2
     mov.l r3, @r2
-    mov.l .L_DAT_06013674_0600C4F4, r6
+    mov.l .L_pad_port_rest_end_0600C4F4, r6
     mov.l @r5, r3
-    mov.l .L_DAT_060136A4_0600C4FC, r5
+    mov.l .L_pad_port_register_0600C4FC, r5
     mov.l r3, @r6
     bra .L_0600C420
     mov.b r1, @r0

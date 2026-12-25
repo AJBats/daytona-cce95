@@ -15,9 +15,9 @@ dma_end_0:
     and r3, r0
     or #0xF0, r0
     ldc r0, sr
-    mov.l .L_DAT_06013618_06009BAC, r2
+    mov.l .L_dma_running_06009BAC, r2
     mov #0x0, r3
-    mov.l .L_DAT_06013600_06009BB0, r5
+    mov.l .L_dma_old_routines_06009BB0, r5
     mov.l r2, @(4, r15)
     mov.b r3, @r2
     mov.l @r5, r5
@@ -25,7 +25,7 @@ dma_end_0:
     jsr @r2
     mov #0x4B, r4
     mov.l .L_pool_06009BB8, r2
-    mov.l .L_DAT_0601360C_06009BBC, r5
+    mov.l .L_dma_old_scu_routines_06009BBC, r5
     mov.l @r2, r3
     mov.l @r5, r5
     jsr @r3
@@ -60,8 +60,8 @@ dma_end_0:
     or #0xF0, r0
     ldc r0, sr
     mov #0x0, r3
-    mov.l .L_DAT_06013604_06009BC4, r5
-    mov.l .L_DAT_06013619_06009BC0, r2
+    mov.l .L_dma_old_routine_1_06009BC4, r5
+    mov.l .L_dma_running_1_06009BC0, r2
     mov.l r2, @(4, r15)
     mov.b r3, @r2
     mov.l @r5, r5
@@ -70,7 +70,7 @@ dma_end_0:
     mov #0x4A, r4
     mov.l .L_pool_06009BB8, r2
     mov.l @r2, r3
-    mov.l .L_DAT_06013610_06009BC8, r5
+    mov.l .L_dma_old_scu_routine_1_06009BC8, r5
     mov.l @r5, r5
     jsr @r3
     mov #0x4A, r4

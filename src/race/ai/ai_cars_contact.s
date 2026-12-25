@@ -133,7 +133,7 @@ ai_cars_contact:
 .L_pool_0603B330:
     .4byte 0x0003B425
 .L_pool_0603B334:
-    .4byte DAT_06052850
+    .4byte AI_CONTACT_A
 .L_pool_0603B338:
     .4byte 0x80000000
 .L_0603B33C:
@@ -175,7 +175,7 @@ ai_cars_contact:
 .L_pool_0603B378:
     .4byte 0x0003B425
 .L_pool_0603B37C:
-    .4byte DAT_06052850
+    .4byte AI_CONTACT_A
 .L_pool_0603B380:
     .4byte 0x80000000
 .L_0603B384:
@@ -378,13 +378,13 @@ ai_cars_contact:
     .2byte 0x0000
     .balign 4
 .L_pool_0603B500:
-    .4byte DAT_06052850
+    .4byte AI_CONTACT_A
 .L_cosine_0603B504:
     .4byte cosine
 .L_pool_0603B508:
     .4byte 0x006C0000
 .L_pool_0603B50C:
-    .4byte DAT_0605286C
+    .4byte AI_CONTACT_B
 .L_pool_0603B510:
     .4byte 0x00008000
 .L_sine_0603B514:
@@ -444,11 +444,11 @@ ai_cars_contact:
     nop
     .balign 4
 .L_pool_0603B578:
-    .4byte DAT_06052850
+    .4byte AI_CONTACT_A
 .L_pool_0603B57C:
     .4byte 0x80000000
 .L_pool_0603B580:
-    .4byte DAT_0605286C
+    .4byte AI_CONTACT_B
 .L_0603B584:
     mov.l @(36, r13), r1
     mov.l @(36, r14), r3
@@ -491,11 +491,11 @@ ai_cars_contact:
 .L_pool_0603B5C8:
     .4byte 0x0003B425
 .L_pool_0603B5CC:
-    .4byte DAT_06052850
+    .4byte AI_CONTACT_A
 .L_pool_0603B5D0:
     .4byte 0x80000000
 .L_pool_0603B5D4:
-    .4byte DAT_0605286C
+    .4byte AI_CONTACT_B
 .L_0603B5D8:
     mov.l r4, @-r15
     mov.l r0, @-r15
@@ -630,13 +630,13 @@ ai_cars_contact:
     nop
     .balign 4
 .L_pool_0603B6DC:
-    .4byte DAT_0605286C
+    .4byte AI_CONTACT_B
 .L_cosine_0603B6E0:
     .4byte cosine
 .L_pool_0603B6E4:
     .4byte 0x006C0000
 .L_pool_0603B6E8:
-    .4byte DAT_06052850
+    .4byte AI_CONTACT_A
 .L_pool_0603B6EC:
     .4byte 0x00008000
 .L_sine_0603B6F0:

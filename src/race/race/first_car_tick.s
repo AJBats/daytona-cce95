@@ -103,11 +103,11 @@ first_car_tick:
     .2byte 0x00A0  /* race lens, was 0xE0 */
     .balign 4
 .L_pool_06034D6C:
-    .4byte DAT_060527CC
+    .4byte CARS_APART_WAS
 .L_pool_06034D70:
-    .4byte DAT_060527D0
+    .4byte CONTACT_SOUND_WAIT_A
 .L_pool_06034D74:
-    .4byte DAT_060527D4
+    .4byte CONTACT_SOUND_WAIT_B
 .L_pool_06034D78:
     .4byte 0x002FC233
 .L_TWO_CARS_06034D7C:

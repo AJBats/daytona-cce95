@@ -38,7 +38,7 @@ set_color_offsets:
 .L_put_tiles_0602F388:
     .4byte put_tiles
 .L_pool_0602F38C:
-    .4byte DAT_06051F92
+    .4byte HUD_HIDDEN
 .L_clear_tiles_0602F390:
     .4byte clear_tiles
 .L_pool_0602F394:
@@ -59,13 +59,13 @@ set_color_offsets:
     .4byte PAUSED
     .balign 4
 .L_pool_0602F3B4:
-    .4byte DAT_06051F30
+    .4byte TIME_DIFFERENCE_AHEAD
 .L_pool_0602F3B8:
-    .4byte DAT_06051F2C
+    .4byte TIME_DIFFERENCE
 .L_pool_0602F3BC:
     .4byte main_task_remove
 .L_pool_0602F3C0:
-    .4byte DAT_06051F48
+    .4byte TIME_DIFFERENCE_TASK_ON
 .L_pool_0602F3C4:
     .4byte 0x25E6A016
 .L_pool_0602F3C8:

@@ -35,19 +35,19 @@ wait_for_button_two_player:
     .2byte 0xFFFF
     .balign 4
 .L_pool_060348E0:
-    .4byte DAT_060540B6
+    .4byte PLAYER_CONFIG_CAR
 .L_pool_060348E4:
-    .4byte DAT_060523C1
+    .4byte CARS_MANUAL_LOW
 .L_COURSE_060348E8:
     .4byte COURSE
 .L_pool_060348EC:
-    .4byte DAT_06051BC4
+    .4byte PLAYER_RECORDS_TOTAL
 .L_pool_060348F0:
     .4byte main_xband_end_call
 .L_SCENE_TICKS_060348F4:
     .4byte SCENE_TICKS
 .L_pool_060348F8:
-    .4byte main_DAT_06013374
+    .4byte main_xband_call_data
 .L_pool_060348FC:
     .4byte 0x002FC21C
 .L_PADS_06034900:

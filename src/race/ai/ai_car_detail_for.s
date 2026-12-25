@@ -37,23 +37,23 @@ ai_car_detail_for:
 .L_COURSE_0603E0F0:
     .4byte COURSE
 .L_pool_0603E0F4:
-    .4byte DAT_060529F8
+    .4byte LAP_SECTORS
 .L_pool_0603E0F8:
-    .4byte DAT_06054924
+    .4byte AUTOPILOT_ON
 .L_RACE_LAPS_0603E0FC:
     .4byte RACE_LAPS
 .L_pool_0603E100:
     .4byte 0xFFFFFFD0
 .L_pool_0603E104:
-    .4byte DAT_060529A0
+    .4byte AI_DETAIL_TURN
 .L_pool_0603E108:
-    .4byte DAT_060529AE
+    .4byte AI_CARS_ORDER
 .L_ai_cars_order_step_0603E10C:
     .4byte ai_cars_order_step
 .L_AI_CAR_COUNT_0603E110:
     .4byte AI_CAR_COUNT
 .L_pool_0603E114:
-    .4byte DAT_060529A8
+    .4byte AI_CARS_FIRST
 .L_CARS_0603E118:
     .4byte CARS
 .L_pool_0603E11C:
@@ -61,7 +61,7 @@ ai_car_detail_for:
 .L_pool_0603E120:
     .4byte DAT_0604FE5C
 .L_pool_0603E124:
-    .4byte DAT_060529FC
+    .4byte AI_GROUND_SECTORS
 .L_pool_0603E128:
     .4byte 0x00224000
 .L_pool_0603E12C:
@@ -69,7 +69,7 @@ ai_car_detail_for:
 .L_ai_car_sounds_two_player_0603E130:
     .4byte ai_car_sounds_two_player
 .L_pool_0603E134:
-    .4byte DAT_060529AD
+    .4byte AI_CARS_DONE
 .L_ai_cars_slave_0603E138:
     .4byte ai_cars_slave
 .L_pool_0603E13C:

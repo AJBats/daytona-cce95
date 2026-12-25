@@ -46,36 +46,36 @@ course_picture_step:
 .L_course_2_animals_setup_06041734:
     .4byte course_2_animals_setup
 .L_pool_06041738:
-    .4byte DAT_06052E78
+    .4byte STATUE
 .L_pool_0604173C:
     .4byte DAT_06050C54
 .L_pool_06041740:
-    .4byte DAT_06056A14
+    .4byte OBJECT_MODEL_21
 .L_pool_06041744:
-    .4byte DAT_06052EA8
+    .4byte COURSE_3_BIRDS
 .L_pool_06041748:
     .4byte DAT_06050C6C
 .L_pool_0604174C:
-    .4byte DAT_06052E94
+    .4byte BIG_WHEEL
 .L_pool_06041750:
     .4byte DAT_06050C60
 .L_pool_06041754:
-    .4byte DAT_06056A4C
+    .4byte OBJECT_MODEL_2F
 .L_loose_things_setup_06041758:
     .4byte loose_things_setup
 .L_pool_0604175C:
-    .4byte DAT_06053068
+    .4byte COURSE_3_BIRD_TICKS
 .L_pool_06041760:
-    .4byte DAT_06052E68
+    .4byte COURSE_PICTURE_TICKS
 .L_pool_06041764:
-    .4byte DAT_06054E8C
+    .4byte COURSE_MODEL_153
 .L_pool_06041768:
-    .4byte DAT_0605696A
+    .4byte COURSE_PICTURES
 .L_pool_0604176C:
-    .4byte DAT_06054EB8
+    .4byte COURSE_MODEL_15E
 .L_pool_06041770:
-    .4byte DAT_06051BA4
+    .4byte WIN_PICTURE
 .L_pool_06041774:
-    .4byte DAT_06056976
+    .4byte WIN_PICTURES
 .L_pool_06041778:
-    .4byte DAT_06056982
+    .4byte WIN_PICTURES_2

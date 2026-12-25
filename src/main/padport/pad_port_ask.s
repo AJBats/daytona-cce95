@@ -2,7 +2,7 @@
  * Gives the SMPC the command for it (INTBACK, 10h). */
     .global pad_port_ask
 pad_port_ask:
-    mov.l .L_DAT_060136B0_0600C540, r4
+    mov.l .L_pad_port_state_0600C540, r4
     mov.b @r4, r0
     extu.b r0, r0
     cmp/eq #0x4, r0
@@ -24,55 +24,55 @@ pad_port_ask:
 .L_wpool_0600C4EA:
     .2byte 0x00F0
     .balign 4
-.L_DAT_06013668_0600C4EC:
-    .4byte DAT_06013668
-.L_DAT_06013670_0600C4F0:
-    .4byte DAT_06013670
-.L_DAT_06013674_0600C4F4:
-    .4byte DAT_06013674
-.L_DAT_0601366C_0600C4F8:
-    .4byte DAT_0601366C
-.L_DAT_060136A4_0600C4FC:
-    .4byte DAT_060136A4
-.L_DAT_060136BC_0600C500:
-    .4byte DAT_060136BC
-.L_DAT_0601364C_0600C504:
-    .4byte DAT_0601364C
-.L_DAT_06013654_0600C508:
-    .4byte DAT_06013654
-.L_DAT_06013660_0600C50C:
-    .4byte DAT_06013660
-.L_DAT_060136C0_0600C510:
-    .4byte DAT_060136C0
-.L_DAT_060136C1_0600C514:
-    .4byte DAT_060136C1
-.L_DAT_060136C2_0600C518:
-    .4byte DAT_060136C2
-.L_DAT_060136C3_0600C51C:
-    .4byte DAT_060136C3
-.L_DAT_060136C4_0600C520:
-    .4byte DAT_060136C4
-.L_DAT_060136C5_0600C524:
-    .4byte DAT_060136C5
-.L_DAT_06013678_0600C528:
-    .4byte DAT_06013678
-.L_DAT_060136A8_0600C52C:
-    .4byte DAT_060136A8
-.L_DAT_060136AC_0600C530:
-    .4byte DAT_060136AC
-.L_DAT_060136B4_0600C534:
-    .4byte DAT_060136B4
-.L_DAT_06013646_0600C538:
-    .4byte DAT_06013646
-.L_DAT_06013698_0600C53C:
-    .4byte DAT_06013698
-.L_DAT_060136B0_0600C540:
-    .4byte DAT_060136B0
+.L_pad_port_rest_memory_0600C4EC:
+    .4byte pad_port_rest_memory
+.L_pad_port_data_from_0600C4F0:
+    .4byte pad_port_data_from
+.L_pad_port_rest_end_0600C4F4:
+    .4byte pad_port_rest_end
+.L_pad_port_data_step_0600C4F8:
+    .4byte pad_port_data_step
+.L_pad_port_register_0600C4FC:
+    .4byte pad_port_register
+.L_pad_port_bytes_kept_0600C500:
+    .4byte pad_port_bytes_kept
+.L_pad_port_max_bytes_0600C504:
+    .4byte pad_port_max_bytes
+.L_pad_port_device_count_0600C508:
+    .4byte pad_port_device_count
+.L_pad_port_records_filling_0600C50C:
+    .4byte pad_port_records_filling
+.L_pad_port_wants_kind_0600C510:
+    .4byte pad_port_wants_kind
+.L_pad_port_wants_size_0600C514:
+    .4byte pad_port_wants_size
+.L_pad_port_wants_data_0600C518:
+    .4byte pad_port_wants_data
+.L_pad_port_data_goes_on_0600C51C:
+    .4byte pad_port_data_goes_on
+.L_pad_port_data_whole_0600C520:
+    .4byte pad_port_data_whole
+.L_pad_port_skips_rest_0600C524:
+    .4byte pad_port_skips_rest
+.L_console_time_is_in_0600C528:
+    .4byte console_time_is_in
+.L_pad_port_port_0600C52C:
+    .4byte pad_port_port
+.L_pad_port_interrupt_count_0600C530:
+    .4byte pad_port_interrupt_count
+.L_pad_port_devices_left_0600C534:
+    .4byte pad_port_devices_left
+.L_pad_port_continue_bit_0600C538:
+    .4byte pad_port_continue_bit
+.L_pad_port_ports_filling_0600C53C:
+    .4byte pad_port_ports_filling
+.L_pad_port_state_0600C540:
+    .4byte pad_port_state
 .L_pool_0600C544:
     .4byte 0x20100063
 .L_0600C548:
     mov.b r5, @r6
-    mov.l .L_DAT_06013643_0600C65C, r5
+    mov.l .L_smpc_command_bytes_0600C65C, r5
     mov.l .L_pool_0600C660, r2
     mov.b @r5, r3
     mov.l .L_pool_0600C664, r1

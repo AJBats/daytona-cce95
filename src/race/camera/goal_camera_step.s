@@ -72,7 +72,7 @@ goal_camera_step:
 .L_CURRENT_PLAYER_060308B0:
     .4byte CURRENT_PLAYER
 .L_pool_060308B4:
-    .4byte DAT_060520B8
+    .4byte IN_PIT_LANE
 .L_pool_060308B8:
     .4byte DAT_0604F3B8
 .L_pool_060308BC:

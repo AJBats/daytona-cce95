@@ -152,13 +152,13 @@ pit_crew_setup:
 .L_pool_06042F10:
     .4byte 0x002E3AD0
 .L_pool_06042F14:
-    .4byte DAT_06053D2C
+    .4byte PIT_CREW_PLACES
 .L_pool_06042F18:
     .4byte DAT_060515AC
 .L_rotate_xy_store_06042F1C:
     .4byte rotate_xy_store
 .L_pool_06042F20:
-    .4byte DAT_06053DEC
+    .4byte PIT_CREW
 .L_pool_06042F24:
     .4byte DAT_0604EC94
 .L_pool_06042F28:

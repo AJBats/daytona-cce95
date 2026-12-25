@@ -123,17 +123,17 @@ draw_ai_car:
 .L_matrix_rotate_z_06040C68:
     .4byte matrix_rotate_z
 .L_pool_06040C6C:
-    .4byte DAT_060566CC
+    .4byte CAR_MODEL_3F
 .L_pool_06040C70:
-    .4byte DAT_060565B8
+    .4byte AI_CARS_WITH_BODY
 .L_pool_06040C74:
-    .4byte DAT_060565E4
+    .4byte CAR_MODEL_5
 .L_draw_model_06040C78:
     .4byte draw_model
 .L_pool_06040C7C:
-    .4byte DAT_060565C4
+    .4byte AI_WHEEL_TEXTURE
 .L_pool_06040C80:
-    .4byte DAT_060565C8
+    .4byte WHEEL_PICTURE
 .L_06040C84:
     mov #0x32, r0
     swap.w r0, r0
@@ -153,7 +153,7 @@ draw_ai_car:
     .2byte 0x0000
     .balign 4
 .L_pool_06040CA0:
-    .4byte DAT_060565E4
+    .4byte CAR_MODEL_5
 .L_draw_model_06040CA4:
     .4byte draw_model
 .L_06040CA8:
@@ -193,7 +193,7 @@ draw_ai_car:
     mov.l @r15+, r14
     .balign 4
 .L_pool_06040CE4:
-    .4byte DAT_06052A10
+    .4byte AI_CARS_DRAWN
 .L_draw_model_06040CE8:
     .4byte draw_model
 .L_draw_model_mode_06040CEC:

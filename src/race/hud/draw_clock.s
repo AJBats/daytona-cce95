@@ -48,7 +48,7 @@ draw_clock:
     .2byte 0x0380
     .balign 4
 .L_pool_0602DB00:
-    .4byte DAT_06051F92
+    .4byte HUD_HIDDEN
 .L_pool_0602DB04:
     .4byte main_divide_long
 .L_pool_0602DB08:
@@ -58,9 +58,9 @@ draw_clock:
 .L_divide_long_0602DB10:
     .4byte divide_long
 .L_pool_0602DB14:
-    .4byte DAT_06051F90
+    .4byte CLOCK_HIDDEN
 .L_pool_0602DB18:
-    .4byte DAT_06051F91
+    .4byte CLOCK_BLINK_TICKS
 .L_pool_0602DB1C:
     .4byte main_play_sound
 .L_0602DB20:

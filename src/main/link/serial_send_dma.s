@@ -9,10 +9,10 @@ serial_send_dma:
     mov.l @(r0, r6), r0
     tst r0, r0
     bf .L_060089AA
-    mov.l .L_DAT_060135E4_06008A54, r7
+    mov.l .L_serial_dma_source_06008A54, r7
     mov.l .L_pool_06008A4C, r3
     mov.l r4, @r7
-    mov.l .L_DAT_060135EC_06008A58, r2
+    mov.l .L_serial_dma_send_count_06008A58, r2
     and r5, r3
     mov.w .L_wpool_06008A40, r0
     mov.l r3, @r2
@@ -34,7 +34,7 @@ serial_send_dma:
     mov.l r1, @(r0, r6)
     add #0x4, r0
     mov.l r2, @(r0, r6)
-    mov.l .L_DAT_060135EC_06008A58, r2
+    mov.l .L_serial_dma_send_count_06008A58, r2
     add #0x4, r0
     mov.l @r2, r1
     mov.l r1, @(r0, r6)

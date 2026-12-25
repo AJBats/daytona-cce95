@@ -7,7 +7,7 @@ pad_port_get:
     mov.l r13, @-r15
     mov.l r12, @-r15
     mov #0x0, r13
-    mov.l .L_DAT_06013647_0600BC44, r3
+    mov.l .L_pad_port_mode_0600BC44, r3
     mov.l r11, @-r15
     sts.l pr, @-r15
     add #-0x8, r15
@@ -30,52 +30,52 @@ pad_port_get:
 .L_wpool_0600BBF2:
     .2byte 0xFF7F
     .balign 4
-.L_DAT_06013678_0600BBF4:
-    .4byte DAT_06013678
-.L_DAT_0601364C_0600BBF8:
-    .4byte DAT_0601364C
-.L_DAT_0601364A_0600BBFC:
-    .4byte DAT_0601364A
-.L_DAT_06013648_0600BC00:
-    .4byte DAT_06013648
-.L_DAT_06013650_0600BC04:
-    .4byte DAT_06013650
-.L_DAT_06013658_0600BC08:
-    .4byte DAT_06013658
-.L_DAT_06013679_0600BC0C:
-    .4byte DAT_06013679
-.L_DAT_06013688_0600BC10:
-    .4byte DAT_06013688
-.L_DAT_06013630_0600BC14:
-    .4byte DAT_06013630
-.L_DAT_0601368C_0600BC18:
-    .4byte DAT_0601368C
-.L_DAT_06013698_0600BC1C:
-    .4byte DAT_06013698
-.L_DAT_06013694_0600BC20:
-    .4byte DAT_06013694
-.L_DAT_0601365C_0600BC24:
-    .4byte DAT_0601365C
-.L_DAT_06013660_0600BC28:
-    .4byte DAT_06013660
-.L_DAT_06013668_0600BC2C:
-    .4byte DAT_06013668
-.L_DAT_06013642_0600BC30:
-    .4byte DAT_06013642
+.L_console_time_is_in_0600BBF4:
+    .4byte console_time_is_in
+.L_pad_port_max_bytes_0600BBF8:
+    .4byte pad_port_max_bytes
+.L_pad_port_max_devices_0600BBFC:
+    .4byte pad_port_max_devices
+.L_pad_port_every_0600BC00:
+    .4byte pad_port_every
+.L_pad_port_memory_0600BC04:
+    .4byte pad_port_memory
+.L_pad_port_calls_0600BC08:
+    .4byte pad_port_calls
+.L_console_times_0600BC0C:
+    .4byte console_times
+.L_console_time_filling_0600BC10:
+    .4byte console_time_filling
+.L_console_time_ready_0600BC14:
+    .4byte console_time_ready
+.L_pad_port_port_bytes_0600BC18:
+    .4byte pad_port_port_bytes
+.L_pad_port_ports_filling_0600BC1C:
+    .4byte pad_port_ports_filling
+.L_pad_port_ports_ready_0600BC20:
+    .4byte pad_port_ports_ready
+.L_pad_port_records_ready_0600BC24:
+    .4byte pad_port_records_ready
+.L_pad_port_records_filling_0600BC28:
+    .4byte pad_port_records_filling
+.L_pad_port_rest_memory_0600BC2C:
+    .4byte pad_port_rest_memory
+.L_console_time_is_new_0600BC30:
+    .4byte console_time_is_new
 .L_pad_port_interrupt_0600BC34:
     .4byte pad_port_interrupt
 .L_set_interrupt_routine_0600BC38:
     .4byte set_interrupt_routine
 .L_pool_0600BC3C:
     .4byte 0x06000344
-.L_DAT_060136B0_0600BC40:
-    .4byte DAT_060136B0
-.L_DAT_06013647_0600BC44:
-    .4byte DAT_06013647
+.L_pad_port_state_0600BC40:
+    .4byte pad_port_state
+.L_pad_port_mode_0600BC44:
+    .4byte pad_port_mode
 .L_0600BC48:
     mov.l .L_reset_button_0600BD2C, r5
     mov #0x10, r6
-    mov.l .L_DAT_060136A0_0600BD30, r4
+    mov.l .L_reset_button_calls_0600BD30, r4
     mov.l .L_pool_0600BD34, r2
     mov.b @r2, r3
     extu.b r3, r3
@@ -99,8 +99,8 @@ pad_port_get:
     mov.b r13, @r5
     mov.l r13, @r4
 .L_0600BC78:
-    mov.l .L_DAT_06013658_0600BD38, r4
-    mov.l .L_DAT_06013648_0600BD3C, r2
+    mov.l .L_pad_port_calls_0600BD38, r4
+    mov.l .L_pad_port_every_0600BD3C, r2
     mov.l @r4, r1
     mov.b @r2, r3
     extu.b r3, r3
@@ -113,11 +113,11 @@ pad_port_get:
     mov #0x0, r0
 .L_0600BC90:
     mov.l r13, @r4
-    mov.l .L_DAT_06013641_0600BD40, r11
-    mov.l .L_DAT_060136B0_0600BD44, r4
-    mov.l .L_DAT_06013698_0600BD48, r12
+    mov.l .L_pad_port_missed_0600BD40, r11
+    mov.l .L_pad_port_state_0600BD44, r4
+    mov.l .L_pad_port_ports_filling_0600BD48, r12
     mov.b @r4, r5
-    mov.l .L_DAT_06013654_0600BD4C, r3
+    mov.l .L_pad_port_device_count_0600BD4C, r3
     mov.l @r3, r1
     tst r1, r1
     bt/s .L_0600BCB4
@@ -151,7 +151,7 @@ pad_port_get:
     extu.b r2, r2
     cmp/ge r7, r2
     bf .L_0600BD5C
-    mov.l .L_DAT_060136C1_0600BD50, r3
+    mov.l .L_pad_port_wants_size_0600BD50, r3
     mov.b @r3, r0
     extu.b r0, r0
     cmp/eq #0x1, r0
@@ -159,8 +159,8 @@ pad_port_get:
     bsr pad_port_store_size
     mov #0xF, r4
 .L_0600BCE4:
-    mov.l .L_DAT_060136A8_0600BD54, r14
-    mov.l .L_DAT_060136B4_0600BD58, r2
+    mov.l .L_pad_port_port_0600BD54, r14
+    mov.l .L_pad_port_devices_left_0600BD58, r2
     mov.l @r2, r3
     cmp/pl r3
     bf .L_0600BCF4
@@ -202,28 +202,28 @@ pad_port_get:
     .balign 4
 .L_reset_button_0600BD2C:
     .4byte reset_button
-.L_DAT_060136A0_0600BD30:
-    .4byte DAT_060136A0
+.L_reset_button_calls_0600BD30:
+    .4byte reset_button_calls
 .L_pool_0600BD34:
     .4byte 0x20100061
-.L_DAT_06013658_0600BD38:
-    .4byte DAT_06013658
-.L_DAT_06013648_0600BD3C:
-    .4byte DAT_06013648
-.L_DAT_06013641_0600BD40:
-    .4byte DAT_06013641
-.L_DAT_060136B0_0600BD44:
-    .4byte DAT_060136B0
-.L_DAT_06013698_0600BD48:
-    .4byte DAT_06013698
-.L_DAT_06013654_0600BD4C:
-    .4byte DAT_06013654
-.L_DAT_060136C1_0600BD50:
-    .4byte DAT_060136C1
-.L_DAT_060136A8_0600BD54:
-    .4byte DAT_060136A8
-.L_DAT_060136B4_0600BD58:
-    .4byte DAT_060136B4
+.L_pad_port_calls_0600BD38:
+    .4byte pad_port_calls
+.L_pad_port_every_0600BD3C:
+    .4byte pad_port_every
+.L_pad_port_missed_0600BD40:
+    .4byte pad_port_missed
+.L_pad_port_state_0600BD44:
+    .4byte pad_port_state
+.L_pad_port_ports_filling_0600BD48:
+    .4byte pad_port_ports_filling
+.L_pad_port_device_count_0600BD4C:
+    .4byte pad_port_device_count
+.L_pad_port_wants_size_0600BD50:
+    .4byte pad_port_wants_size
+.L_pad_port_port_0600BD54:
+    .4byte pad_port_port
+.L_pad_port_devices_left_0600BD58:
+    .4byte pad_port_devices_left
 .L_0600BD5C:
     bsr pad_port_merge
     nop
@@ -237,17 +237,17 @@ pad_port_get:
 .L_0600BD6C:
     mov.b r13, @r4
 .L_0600BD6E:
-    mov.l .L_DAT_06013642_0600BE8C, r4
-    mov.l .L_DAT_06013664_0600BE90, r5
-    mov.l .L_DAT_06013678_0600BE94, r3
+    mov.l .L_console_time_is_new_0600BE8C, r4
+    mov.l .L_pad_port_swap_0600BE90, r5
+    mov.l .L_console_time_is_in_0600BE94, r3
     mov.b @r3, r0
     extu.b r0, r0
     cmp/eq #0x1, r0
     bf .L_0600BD92
-    mov.l .L_DAT_06013630_0600BE9C, r6
+    mov.l .L_console_time_ready_0600BE9C, r6
     mov #0x1, r1
     mov.b r1, @r4
-    mov.l .L_DAT_06013688_0600BE98, r4
+    mov.l .L_console_time_filling_0600BE98, r4
     mov.l @r4, r2
     mov.l r2, @r5
     mov.l @r6, r1
@@ -258,17 +258,17 @@ pad_port_get:
 .L_0600BD92:
     mov.b r13, @r4
 .L_0600BD94:
-    mov.l .L_DAT_0601369C_0600BEA0, r4
+    mov.l .L_pad_port_ports_swap_0600BEA0, r4
     mov.l @r12, r3
-    mov.l .L_DAT_06013694_0600BEA4, r7
+    mov.l .L_pad_port_ports_ready_0600BEA4, r7
     mov.l r3, @r4
     mov.l @r7, r2
     mov.l r2, @r12
     mov.l @r4, r3
     mov.l r3, @r7
-    mov.l .L_DAT_06013660_0600BEA8, r6
+    mov.l .L_pad_port_records_filling_0600BEA8, r6
     mov.l @r6, r2
-    mov.l .L_DAT_0601365C_0600BEAC, r4
+    mov.l .L_pad_port_records_ready_0600BEAC, r4
     mov.l r2, @r5
     mov.l @r4, r3
     mov.l r3, @r6

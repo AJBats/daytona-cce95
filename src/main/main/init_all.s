@@ -6,7 +6,7 @@
 init_all:
     mov.l r14, @-r15
     mov #0x1, r3
-    mov.l .L_DAT_06011F88_06005418, r2
+    mov.l .L_unused_boot_flag_06005418, r2
     mov #0x0, r14
     mov.l .L_pool_0600541C, r4
     mov.l r13, @-r15

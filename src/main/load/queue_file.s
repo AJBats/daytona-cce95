@@ -62,7 +62,7 @@ queue_file:
     mov #0x5, r5
     jsr @r13
     mov #0xA, r4
-    mov.l .L_DAT_06010B0C_06005D2C, r4
+    mov.l .L_cdread_error_text_06005D2C, r4
     jsr @r12
     mov r0, r5
     mov #0x6, r5
@@ -101,13 +101,13 @@ queue_file:
     mov #0x5, r5
     jsr @r13
     mov #0xA, r4
-    mov.l .L_DAT_06010B0C_06005D2C, r4
+    mov.l .L_cdread_error_text_06005D2C, r4
     jsr @r12
     mov r0, r5
     mov #0x6, r5
     jsr @r13
     mov #0xA, r4
-    mov.l .L_DAT_06010AE0_06005D38, r4
+    mov.l .L_max_request_16_text_06005D38, r4
     jsr @r12
     mov r0, r5
     mov #0x7, r5
@@ -149,11 +149,11 @@ queue_file:
     .4byte gfs_get_file_size
 .L_gfs_start_cd_read_06005D28:
     .4byte gfs_start_cd_read
-.L_DAT_06010B0C_06005D2C:
-    .4byte DAT_06010B0C
+.L_cdread_error_text_06005D2C:
+    .4byte cdread_error_text
 .L_print_hex_06005D30:
     .4byte print_hex
 .L_queue_addresses_06005D34:
     .4byte queue_addresses
-.L_DAT_06010AE0_06005D38:
-    .4byte DAT_06010AE0
+.L_max_request_16_text_06005D38:
+    .4byte max_request_16_text

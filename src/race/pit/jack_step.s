@@ -40,8 +40,8 @@ jack_step:
 .L_copy_struct_060431AC:
     .4byte copy_struct
 .L_pool_060431B0:
-    .4byte DAT_06053D2C
+    .4byte PIT_CREW_PLACES
 .L_pool_060431B4:
-    .4byte DAT_06053DEC
+    .4byte PIT_CREW
 .L_draw_pit_man_060431B8:
     .4byte draw_pit_man

@@ -1,13 +1,14 @@
-/* DAT_06013D20: CCE's 06013D20-060191A7, data */
+/* task_count_and_size: CCE's 06013D20-060191A7, data */
     .balign 4
-    .global DAT_06013D20
-DAT_06013D20:
+    /* 32 records of 128 bytes, two words with the next. */
+    .global task_count_and_size
+task_count_and_size:
     .2byte 0x0020
-DAT_06013D22:
+task_size:
     .2byte 0x0080
-DAT_06013D24:
+block_count_and_size:
     .2byte 0x0100
-DAT_06013D26:
+block_size:
     .2byte 0x0040
     /* The free task records. */
     .global free_tasks

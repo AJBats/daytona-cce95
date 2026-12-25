@@ -162,11 +162,11 @@ sector_map_load:
 .L_pool_06029930:
     .4byte DAT_0604ED20
 .L_pool_06029934:
-    .4byte DAT_06054930
+    .4byte SECTOR_MASK
 .L_pool_06029938:
-    .4byte DAT_06054932
+    .4byte SECTOR_MAX
 .L_pool_0602993C:
-    .4byte DAT_06054938
+    .4byte COURSE_ORIGIN
 .L_pool_06029940:
     .4byte DAT_0604ED62
 .L_pool_06029944:
@@ -181,35 +181,35 @@ sector_map_load:
     .4byte 0x060ED103
 .L_wpool_06029958:
 DAT_06029958:
-    .4byte DAT_06054940
+    .4byte COURSE_MODELS
 .L_wpool_0602995C:
-    .4byte DAT_06054C44
+    .4byte COURSE_MODEL_C1
 .L_wpool_06029960:
-    .4byte DAT_06054F50
+    .4byte COURSE_MODEL_184
     .balign 4
 .L_pool_06029964:
-    .4byte DAT_06055374
+    .4byte COURSE_MODEL_28D
 .L_wpool_06029968:
-    .4byte DAT_060555E8
+    .4byte COURSE_MODEL_32A
 .L_wpool_0602996C:
-    .4byte DAT_06054940
+    .4byte COURSE_MODELS
 .L_wpool_06029970:
-    .4byte DAT_06054C44
+    .4byte COURSE_MODEL_C1
 .L_wpool_06029974:
-    .4byte DAT_06054C44
+    .4byte COURSE_MODEL_C1
 .L_wpool_06029978:
-    .4byte DAT_060557F4
+    .4byte COURSE_MODEL_3AD
 .L_wpool_0602997C:
-    .4byte DAT_06055AA4
+    .4byte COURSE_MODEL_459
 .L_wpool_06029980:
-    .4byte DAT_06055CBC
+    .4byte COURSE_MODEL_4DF
 .L_wpool_06029984:
-    .4byte DAT_060560E0
+    .4byte COURSE_MODEL_5E8
 .L_wpool_06029988:
-    .4byte DAT_06056354
+    .4byte COURSE_MODEL_685
 .L_wpool_0602998C:
-    .4byte DAT_06054940
+    .4byte COURSE_MODELS
 .L_wpool_06029990:
-    .4byte DAT_06054C44
+    .4byte COURSE_MODEL_C1
 .L_wpool_06029994:
-    .4byte DAT_06054C44
+    .4byte COURSE_MODEL_C1

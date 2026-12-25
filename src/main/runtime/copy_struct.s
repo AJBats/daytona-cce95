@@ -3,14 +3,14 @@
     .global copy_struct
 copy_struct:
     mov.l r3, @-r15
-    mov.l .L_DAT_06008EDC_06008E94, r3
+    mov.l .L_copy_struct_routines_06008E94, r3
     mov.l @(r0, r3), r3
     add #-0x4, r0
     jmp @r3
     mov.l @(r0, r2), r3
     .balign 4
-.L_DAT_06008EDC_06008E94:
-    .4byte DAT_06008EDC
+.L_copy_struct_routines_06008E94:
+    .4byte copy_struct_routines
     .2byte 0x0009
 .L_06008E9A:
     mov.l @(56, r2), r3

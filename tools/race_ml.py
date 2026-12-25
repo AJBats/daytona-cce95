@@ -69,7 +69,7 @@ TITLE_STATE, SCREEN, MENU_CURSOR = (a if PLAIN else menu_syms.at(a) for a in (0x
 COURSE = 0x002FC22F
 RACE_STATE, PLAYER_REC, RACE_LAPS, PLACE, CAR, COUNTDOWN, KEY_CONFIG = (
     (0x06054926, 0x06051CB0, 0x06051CB4, 0x06051F54, 0x0605224C, 0x060520BA, 0x0605273C) if PLAIN else
-    map(race_syms.var, ('RACE_STATE', 'PLAYER_RECORD', 'RACE_LAPS', 'RACE_PLACE', 'CARS', 'START_COUNTDOWN', 'DAT_0605273C')))
+    map(race_syms.var, ('RACE_STATE', 'PLAYER_RECORD', 'RACE_LAPS', 'RACE_PLACE', 'CARS', 'START_COUNTDOWN', 'KEY_CONFIGS')))
 # PLACE counts from 1; COUNTDOWN is the standing start's, ticks to GO (a word)
 RACING, GOAL = 1, 3                         # race states; any other end of racing is the time running out
 PROMPT_YES = 0x0603C3D2 if PLAIN else prog_syms.at('name', 'replay_chosen')                     # the records' REPLAY?: 1 YES, 0 NO

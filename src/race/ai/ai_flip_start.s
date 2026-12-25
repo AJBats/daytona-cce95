@@ -49,9 +49,9 @@ ai_flip_start:
 .L_pool_0603F0A0:
     .4byte 0xFFFD0F63
 .L_pool_0603F0A4:
-    .4byte DAT_06052A00
+    .4byte AI_STEER_LIMITS
 .L_pool_0603F0A8:
-    .4byte DAT_06052E58
+    .4byte COURSE_TICKS
 .L_tuning_turn_curve_2_0603F0AC:
     .4byte tuning_turn_curve_2
 .L_tuning_flip_motion_1_0603F0B0:

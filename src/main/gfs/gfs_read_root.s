@@ -32,8 +32,8 @@ gfs_read_root:
     .2byte 0x0080
     .2byte 0xFFFF
     .balign 4
-.L_DAT_06011B14_0600B668:
-    .4byte DAT_06011B14
+.L_cd001_text_0600B668:
+    .4byte cd001_text
 .L_compare_bytes_0600B66C:
     .4byte compare_bytes
 .L_gfs_memory_0600B670:

@@ -48,7 +48,7 @@ check_all_courses_won:
 .L_pool_060336A4:
     .4byte 0x002FD5C0
 .L_pool_060336A8:
-    .4byte DAT_06051E00
+    .4byte RACE_SECTION_TIMES
 .L_RACE_LAPS_060336AC:
     .4byte RACE_LAPS
 .L_pool_060336B0:

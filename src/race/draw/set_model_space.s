@@ -9,4 +9,4 @@ set_model_space:
     .2byte 0x0000
     .balign 4
 .L_pool_06048250:
-    .4byte DAT_06054918
+    .4byte MODEL_SPACE

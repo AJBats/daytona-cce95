@@ -107,7 +107,7 @@ draw_course_2_animals:
     .2byte 0xFFFF
     .balign 4
 .L_pool_06042D9C:
-    .4byte DAT_06053644
+    .4byte COURSE_2_ANIMALS
 .L_pool_06042DA0:
     .4byte 0x0000FF1F
 .L_draw_course_2_animal_06042DA4:
@@ -115,14 +115,14 @@ draw_course_2_animals:
 .L_pool_06042DA8:
     .4byte 0x002FC233
 .L_pool_06042DAC:
-    .4byte DAT_06053D28
+    .4byte COURSE_2_ANIMALS_NEAR
 .L_pool_06042DB0:
     .4byte 0x0000FF10
 .L_draw_course_2_flying_animal_06042DB4:
     .4byte draw_course_2_flying_animal
 .L_pool_06042DB8:
-    .4byte DAT_06053D29
+    .4byte COURSE_2_FLOCK_NEAR
 .L_pool_06042DBC:
     .4byte 0x0000FE2F
 .L_pool_06042DC0:
-    .4byte DAT_06053D26
+    .4byte COURSE_2_FLOCK_COUNT

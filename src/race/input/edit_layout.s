@@ -302,7 +302,7 @@ edit_keys_ec_done:
 .L_pool_edit_keys_ef_offsets:
     .4byte edit_keys_job_offsets
 .L_pool_edit_keys_ef_triggers:
-    .4byte DAT_060540FE
+    .4byte PAD_COPIES_LAST
 .L_pool_edit_keys_ef_layouts:
     .4byte 0x002FE7C2
 .L_pool_edit_keys_ef_next_at:
@@ -312,7 +312,7 @@ edit_keys_ec_done:
 .L_pool_edit_keys_ec_smpc:
     .4byte main_pad_types
 .L_pool_edit_keys_ec_cam:
-    .4byte DAT_06051FF6
+    .4byte CAMERAS_KEYS
 .L_pool_edit_keys_ec_masks:
     .4byte .L_wpool_edit_keys_slot_masks
 .L_wpool_edit_keys_slot_masks:  /* A, B, C, X, Y, Z, L, R, up, down */

@@ -37,6 +37,6 @@ unused_link_clear:
 .L_pool_060345F4:
     .4byte main_link_records + 0x10
 .L_pool_060345F8:
-    .4byte DAT_0605492B
+    .4byte LINK_CHECKED
 .L_pool_060345FC:
     .4byte main_xband_records + 0x10

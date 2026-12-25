@@ -41,25 +41,25 @@ unused_time_split:
 .L_pool_0602C730:
     .4byte 0x002FC21C
 .L_pool_0602C734:
-    .4byte DAT_06051F30
+    .4byte TIME_DIFFERENCE_AHEAD
 .L_CURRENT_PLAYER_0602C738:
     .4byte CURRENT_PLAYER
 .L_pool_0602C73C:
-    .4byte DAT_06051CC0
+    .4byte SECTION_SOUND
 .L_pool_0602C740:
-    .4byte DAT_06051F2C
+    .4byte TIME_DIFFERENCE
 .L_pool_0602C744:
-    .4byte DAT_060520BE
+    .4byte PIT_CLOCK_STOPS
 .L_time_difference_task_0602C748:
     .4byte time_difference_task
 .L_pool_0602C74C:
     .4byte main_task_add
 .L_pool_0602C750:
-    .4byte DAT_06051F44
+    .4byte TIME_DIFFERENCE_TASK
 .L_time_difference_task_setup_0602C754:
     .4byte time_difference_task_setup
 .L_pool_0602C758:
-    .4byte DAT_06051F48
+    .4byte TIME_DIFFERENCE_TASK_ON
 .L_pool_0602C75C:
     .4byte main_divide_unsigned
 .L_pool_0602C760:

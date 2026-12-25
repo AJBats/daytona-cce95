@@ -64,9 +64,9 @@ recording_step:
 .L_pool_060443B0:
     .4byte main_fill_bytes
 .L_pool_060443B4:
-    .4byte DAT_060540D0
+    .4byte PAD_WAS
 .L_pool_060443B8:
-    .4byte DAT_060540E8
+    .4byte GHOST_PAD_WAS
 .L_PAD_COPIES_060443BC:
     .4byte PAD_COPIES
 .L_TWO_CARS_060443C0:
@@ -86,11 +86,11 @@ recording_step:
 .L_PLAYER_CONFIG_060443DC:
     .4byte PLAYER_CONFIG
 .L_pool_060443E0:
-    .4byte DAT_06054924
+    .4byte AUTOPILOT_ON
 .L_pool_060443E4:
     .4byte 0x00200014
 .L_pool_060443E8:
-    .4byte DAT_060540C4
+    .4byte RECORDING
 .L_pool_060443EC:
     .4byte 0x00200000
 .L_IS_REPLAY_060443F0:
@@ -98,11 +98,11 @@ recording_step:
 .L_pool_060443F4:
     .4byte 0x002FC233
 .L_pool_060443F8:
-    .4byte DAT_0605493C
+    .4byte LINK_GEARBOXES
 .L_pool_060443FC:
-    .4byte DAT_0605493E
+    .4byte LINK_PAD_TYPES
 .L_pool_06044400:
-    .4byte DAT_060540C8
+    .4byte GHOST_RECORDING
 .L_pool_06044404:
     .4byte 0x002FC21F
 .L_COURSE_06044408:
@@ -116,7 +116,7 @@ recording_step:
 .L_pool_06044418:
     .4byte 0x002FC39F
 .L_pool_0604441C:
-    .4byte DAT_060540CC
+    .4byte GHOST_NEXT
 .L_pool_06044420:
     .4byte 0xFF00FFFF
 .L_pool_06044424:

@@ -62,7 +62,7 @@ load_sector_map:
 .L_pool_060339D4:
     .4byte DAT_0604F524
 .L_pool_060339D8:
-    .4byte DAT_06054940
+    .4byte COURSE_MODELS
 .L_load_models_060339DC:
     .4byte load_models
 .L_load_textures_060339E0:
@@ -70,65 +70,65 @@ load_sector_map:
 .L_move_texture_list_060339E4:
     .4byte move_texture_list
 .L_pool_060339E8:
-    .4byte DAT_06054C3C
+    .4byte COURSE_MODEL_BF
 .L_pool_060339EC:
-    .4byte DAT_06054C40
+    .4byte COURSE_MODEL_C0
 .L_pool_060339F0:
-    .4byte DAT_06054BE4
+    .4byte COURSE_MODEL_A9
 .L_pool_060339F4:
-    .4byte DAT_06054F48
+    .4byte COURSE_MODEL_182
 .L_pool_060339F8:
-    .4byte DAT_06054F4C
+    .4byte COURSE_MODEL_183
 .L_pool_060339FC:
-    .4byte DAT_06054E50
+    .4byte COURSE_MODEL_144
 .L_pool_06033A00:
-    .4byte DAT_0605536C
+    .4byte COURSE_MODEL_28B
 .L_pool_06033A04:
-    .4byte DAT_06055370
+    .4byte COURSE_MODEL_28C
 .L_pool_06033A08:
-    .4byte DAT_06055368
+    .4byte COURSE_MODEL_28A
 .L_pool_06033A0C:
-    .4byte DAT_060555E0
+    .4byte COURSE_MODEL_328
 .L_pool_06033A10:
-    .4byte DAT_060555E4
+    .4byte COURSE_MODEL_329
 .L_pool_06033A14:
-    .4byte DAT_060555DC
+    .4byte COURSE_MODEL_327
 .L_pool_06033A18:
-    .4byte DAT_060557EC
+    .4byte COURSE_MODEL_3AB
 .L_pool_06033A1C:
-    .4byte DAT_060557F0
+    .4byte COURSE_MODEL_3AC
 .L_pool_06033A20:
-    .4byte DAT_060557E8
+    .4byte COURSE_MODEL_3AA
 .L_pool_06033A24:
-    .4byte DAT_06055A9C
+    .4byte COURSE_MODEL_457
 .L_pool_06033A28:
-    .4byte DAT_06055AA0
+    .4byte COURSE_MODEL_458
 .L_pool_06033A2C:
-    .4byte DAT_06055A98
+    .4byte COURSE_MODEL_456
 .L_pool_06033A30:
-    .4byte DAT_06055CB4
+    .4byte COURSE_MODEL_4DD
 .L_pool_06033A34:
-    .4byte DAT_06055CB8
+    .4byte COURSE_MODEL_4DE
 .L_pool_06033A38:
-    .4byte DAT_06055CB0
+    .4byte COURSE_MODEL_4DC
 .L_pool_06033A3C:
-    .4byte DAT_060560D8
+    .4byte COURSE_MODEL_5E6
 .L_pool_06033A40:
-    .4byte DAT_060560DC
+    .4byte COURSE_MODEL_5E7
 .L_pool_06033A44:
-    .4byte DAT_060560D4
+    .4byte COURSE_MODEL_5E5
 .L_pool_06033A48:
-    .4byte DAT_0605634C
+    .4byte COURSE_MODEL_683
 .L_pool_06033A4C:
-    .4byte DAT_06056350
+    .4byte COURSE_MODEL_684
 .L_pool_06033A50:
-    .4byte DAT_06056348
+    .4byte COURSE_MODEL_682
 .L_pool_06033A54:
-    .4byte DAT_06056570
+    .4byte COURSE_MODEL_70C
 .L_pool_06033A58:
-    .4byte DAT_06056574
+    .4byte COURSE_MODEL_70D
 .L_pool_06033A5C:
-    .4byte DAT_06056554
+    .4byte COURSE_MODEL_705
 .L_pool_06033A60:
     .4byte 0x002FC233
 .L_pool_06033A64:

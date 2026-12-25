@@ -13,5 +13,5 @@ get_interrupt_routine:
     .4byte interrupt_routines
 .L_pool_060101E4:
     .4byte 0x06000300
-.L_DAT_06011B84_060101E8:
-    .4byte DAT_06011B84
+.L_interrupt_vectors_by_source_060101E8:
+    .4byte interrupt_vectors_by_source

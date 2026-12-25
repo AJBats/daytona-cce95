@@ -130,17 +130,17 @@ draw_course_objects:
 .L_pool_06042170:
     .4byte 0x002FC233
 .L_pool_06042174:
-    .4byte DAT_06052E90
+    .4byte TRAIN_PLACE
 .L_COURSE_06042178:
     .4byte COURSE
 .L_pool_0604217C:
-    .4byte DAT_06052E66
+    .4byte COURSE_0_WHEEL_SECTOR
 .L_pool_06042180:
     .4byte DAT_06050C08
 .L_draw_course_0_wheel_06042184:
     .4byte draw_course_0_wheel
 .L_pool_06042188:
-    .4byte DAT_06052E67
+    .4byte COURSE_0_SPINNER_SECTOR
 .L_pool_0604218C:
     .4byte DAT_06050C14
 .L_draw_course_0_spinner_06042190:
@@ -150,9 +150,9 @@ draw_course_objects:
 .L_draw_course_2_animals_06042198:
     .4byte draw_course_2_animals
 .L_pool_0604219C:
-    .4byte DAT_06052E88
+    .4byte STATUE_SECTOR
 .L_pool_060421A0:
-    .4byte DAT_06052E78
+    .4byte STATUE
 .L_draw_course_2_statue_060421A4:
     .4byte draw_course_2_statue
 .L_draw_course_2_landmark_060421A8:
@@ -272,23 +272,23 @@ draw_course_objects:
     .2byte 0x0158
     .balign 4
 .L_pool_06042274:
-    .4byte DAT_06056A14
+    .4byte OBJECT_MODEL_21
 .L_draw_coaster_car_06042278:
     .4byte draw_coaster_car
 .L_pool_0604227C:
-    .4byte DAT_06052EA4
+    .4byte BIG_WHEEL_SECTOR
 .L_pool_06042280:
-    .4byte DAT_06052E94
+    .4byte BIG_WHEEL
 .L_draw_big_wheel_06042284:
     .4byte draw_big_wheel
 .L_pool_06042288:
-    .4byte DAT_06052EA8
+    .4byte COURSE_3_BIRDS
 .L_pool_0604228C:
-    .4byte DAT_06056A00
+    .4byte OBJECT_MODEL_1C
 .L_draw_course_3_bird_06042290:
     .4byte draw_course_3_bird
 .L_pool_06042294:
-    .4byte DAT_060569F4
+    .4byte OBJECT_MODEL_19
 .L_06042298:
     mov r4, r0
     cmp/eq #0x2, r0
@@ -443,23 +443,23 @@ draw_course_objects:
     .2byte 0xFFFF
     .balign 4
 .L_pool_060423B0:
-    .4byte DAT_06056A4C
+    .4byte OBJECT_MODEL_2F
 .L_draw_train_car_060423B4:
     .4byte draw_train_car
 .L_pool_060423B8:
-    .4byte DAT_06056A48
+    .4byte OBJECT_MODEL_2E
 .L_pool_060423BC:
-    .4byte DAT_06056A3C
+    .4byte OBJECT_MODEL_2B
 .L_pool_060423C0:
-    .4byte DAT_06056A44
+    .4byte OBJECT_MODEL_2D
 .L_pool_060423C4:
-    .4byte DAT_06056A40
+    .4byte OBJECT_MODEL_2C
 .L_pool_060423C8:
-    .4byte DAT_0605306C
+    .4byte BALLOONS
 .L_draw_balloon_near_060423CC:
     .4byte draw_balloon_near
 .L_pool_060423D0:
-    .4byte DAT_06056A20
+    .4byte OBJECT_MODEL_24
 .L_draw_balloon_far_060423D4:
     .4byte draw_balloon_far
 .L_draw_loose_things_060423D8:

@@ -47,7 +47,7 @@ draw_course_2_landmark:
 .L_matrix_scale_060439DC:
     .4byte matrix_scale
 .L_pool_060439E0:
-    .4byte DAT_060569D4
+    .4byte OBJECT_MODEL_11
 .L_draw_model_clipped_060439E4:
     .4byte draw_model_clipped
 .L_pool_060439E8:

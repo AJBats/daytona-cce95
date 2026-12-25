@@ -48,7 +48,7 @@ link_results_start:
 .L_pool_06034784:
     .4byte main_link_send_value
 .L_pool_06034788:
-    .4byte DAT_06052240
+    .4byte LINK_WAIT_TICKS
 .L_pool_0603478C:
     .4byte 0x20000000
 .L_pool_06034790:
@@ -62,13 +62,13 @@ link_results_start:
 .L_save_results_two_player_060347A0:
     .4byte save_results_two_player
 .L_pool_060347A4:
-    .4byte DAT_060520CD
+    .4byte PLAYER_AHEAD
 .L_draw_win_or_lose_060347A8:
     .4byte draw_win_or_lose
 .L_pool_060347AC:
     .4byte 0x002FC233
 .L_pool_060347B0:
-    .4byte main_DAT_06013374
+    .4byte main_xband_call_data
 .L_060347B4:
     mov.l r14, @r4
     mov.l r11, @(4, r4)

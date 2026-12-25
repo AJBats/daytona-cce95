@@ -281,7 +281,7 @@ draw_pit_man:
 .L_in_view_06043EE0:
     .4byte in_view
 .L_pool_06043EE4:
-    .4byte DAT_060565F8
+    .4byte CAR_MODEL_A
 .L_draw_model_06043EE8:
     .4byte draw_model
 .L_pool_06043EEC:

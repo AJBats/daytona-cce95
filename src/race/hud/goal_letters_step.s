@@ -304,8 +304,8 @@ goal_letters_step:
     .2byte 0xFFFF
     .balign 4
 .L_pool_060328B0:
-    .4byte DAT_060520F6
+    .4byte GOAL_LETTERS
 .L_pool_060328B4:
     .4byte DAT_0604F4E4
 .L_pool_060328B8:
-    .4byte DAT_060520F4
+    .4byte GOAL_LETTER_TICKS

@@ -83,9 +83,9 @@ fade_reset:
     .2byte 0xFFFF
     .balign 4
 .L_pool_0602F8B4:
-    .4byte DAT_06051FA1
+    .4byte FADE_RESET_1
 .L_pool_0602F8B8:
-    .4byte DAT_06051FA2
+    .4byte FADE_RESET_2
 .L_pool_0602F8BC:
     .4byte 0x0000F001
 .L_pool_0602F8C0:
@@ -103,8 +103,8 @@ fade_reset:
 .L_FADE_STATE_0602F8D8:
     .4byte FADE_STATE
 .L_pool_0602F8DC:
-    .4byte DAT_06051F56
+    .4byte FADE_DONE
 .L_FADE_OFFSETS_0602F8E0:
     .4byte FADE_OFFSETS
 .L_pool_0602F8E4:
-    .4byte DAT_06051F64
+    .4byte FADE_TARGETS

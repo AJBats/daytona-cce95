@@ -166,7 +166,7 @@ goal_step:
     /* == Ultimate: bgm_tables == */
     .4byte .L_wpool_bgm_tables_bgm_goal_words  /* was 0604F49C */
 .L_pool_06031974:
-    .4byte DAT_06051F82
+    .4byte STEERING_ALLOWED
 .L_goal_letters_start_06031978:
     .4byte goal_letters_start
 .L_player_chase_camera_step_0603197C:

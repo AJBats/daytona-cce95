@@ -222,7 +222,7 @@ next_program:
     bra .L_06019460
     nop
 .L_060193F8:
-    mov.l .L_DAT_06019794_060194A8, r4
+    mov.l .L_bkup_bin_name_060194A8, r4
     jsr @r14
     mov r11, r5
     mov.l .L_reset_leaves_game_060194AC, r3
@@ -249,37 +249,37 @@ next_program:
     mov.b r12, @r10
     jsr @r8
     mov #0x2, r4
-    mov.l .L_DAT_060197AC_060194B4, r4
+    mov.l .L_slct_bin_name_060194B4, r4
     bra .L_0601945C
     mov r11, r5
 .L_0601942E:
     mov.b r12, @r5
 .L_06019430:
-    mov.l .L_DAT_060197A0_060194B8, r4
+    mov.l .L_race_bin_name_060194B8, r4
     bra .L_0601945C
     mov r11, r5
 .L_06019436:
     jsr @r8
     mov #0x2, r4
     mov.l .L_pool_060194BC, r5
-    mov.l .L_DAT_060197B8_060194C0, r4
+    mov.l .L_named_bin_name_060194C0, r4
     jsr @r14
     nop
-    mov.l .L_DAT_060197C4_060194C4, r4
+    mov.l .L_name_bin_name_060194C4, r4
     bra .L_0601945C
     mov r11, r5
 .L_06019448:
     jsr @r8
     mov #0x7, r4
-    mov.l .L_DAT_060197D0_060194C8, r4
+    mov.l .L_result2p_bin_name_060194C8, r4
     bra .L_0601945C
     mov r11, r5
 .L_06019452:
-    mov.l .L_DAT_060197E0_060194CC, r4
+    mov.l .L_ending_bin_name_060194CC, r4
     bra .L_0601945C
     mov r11, r5
 .L_06019458:
-    mov.l .L_DAT_060197EC_060194D0, r4
+    mov.l .L_test_bin_name_060194D0, r4
     mov r11, r5
 .L_0601945C:
     jsr @r14

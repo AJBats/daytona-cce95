@@ -4,7 +4,7 @@
 stop_sound:
     mov.l r14, @-r15
     extu.b r5, r0
-    mov.l .L_DAT_06010AB8_06007AD8, r1
+    mov.l .L_song_controls_by_bank_06007AD8, r1
     mov #0x6, r2
     shll2 r0
     extu.b r6, r14

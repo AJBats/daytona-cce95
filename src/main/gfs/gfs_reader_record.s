@@ -329,7 +329,7 @@ gfs_reader_record:
     mov.b @(12, r12), r0
     tst r0, r0
     bf .L_0600D1EE
-    mov.l .L_DAT_06011B1C_0600D2A4, r1
+    mov.l .L_this_directory_text_0600D2A4, r1
     mov r12, r0
     mov.l .L_copy_text_0600D2A8, r3
     jsr @r3
@@ -340,7 +340,7 @@ gfs_reader_record:
     mov.b @(12, r12), r0
     cmp/eq #0x1, r0
     bf .L_0600D1FE
-    mov.l .L_DAT_06011B20_0600D2AC, r1
+    mov.l .L_parent_directory_text_0600D2AC, r1
     mov r12, r0
     mov.l .L_copy_text_0600D2A8, r2
     jsr @r2
@@ -440,12 +440,12 @@ gfs_reader_record:
     .2byte 0x0080
     .2byte 0xFFFF
     .balign 4
-.L_DAT_06011B1C_0600D2A4:
-    .4byte DAT_06011B1C
+.L_this_directory_text_0600D2A4:
+    .4byte this_directory_text
 .L_copy_text_0600D2A8:
     .4byte copy_text
-.L_DAT_06011B20_0600D2AC:
-    .4byte DAT_06011B20
+.L_parent_directory_text_0600D2AC:
+    .4byte parent_directory_text
 .L_0600D2B0:
     mov #0x0, r0
 .L_0600D2B2:

@@ -20,7 +20,7 @@ set_pad_repeat:
     .4byte pad_repeat_delays
 .L_pad_repeat_counters_060067D8:
     .4byte pad_repeat_counters
-.L_DAT_06013200_060067DC:
-    .4byte DAT_06013200
+.L_pad_port_ports_060067DC:
+    .4byte pad_port_ports
 .L_repeat_buttons_060067E0:
     .4byte repeat_buttons

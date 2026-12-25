@@ -55,7 +55,7 @@ pause_menu_clear:
 .L_put_tiles_0602E3CC:
     .4byte put_tiles
 .L_pool_0602E3D0:
-    .4byte DAT_06051612
+    .4byte PAUSE_LINE
 .L_pool_0602E3D4:
     .4byte 0x002E1394
 .L_pool_0602E3D8:

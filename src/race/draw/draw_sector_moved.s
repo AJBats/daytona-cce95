@@ -43,7 +43,7 @@ draw_sector_moved:
 .L_matrix_translate_by_0602A2EC:
     .4byte matrix_translate_by
 .L_pool_0602A2F0:
-    .4byte DAT_06051738
+    .4byte COURSE_MODEL_LIST
 .L_draw_model_clipped_0602A2F4:
     .4byte draw_model_clipped
 .L_matrix_pop_0602A2F8:

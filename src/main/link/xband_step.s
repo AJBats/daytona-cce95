@@ -18,9 +18,9 @@ xband_step:
     mov #0x0, r8
     mov.l .L_pads_06019748, r5
     mov.b r8, @r3
-    mov.l .L_DAT_060133AC_0601974C, r4
+    mov.l .L_xband_sent_0601974C, r4
     mov.w @r5, r2
-    mov.l .L_DAT_0601339C_06019758, r10
+    mov.l .L_xband_received_06019758, r10
     mov.w r2, @r4
     mov.b @(8, r5), r0
     mov r10, r6

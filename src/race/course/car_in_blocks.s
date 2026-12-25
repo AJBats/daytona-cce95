@@ -40,4 +40,4 @@ car_in_blocks:
 .L_CARS_06042564:
     .4byte CARS
 .L_pool_06042568:
-    .4byte DAT_06054922
+    .4byte CARS_PLAYED

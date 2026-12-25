@@ -14,4 +14,4 @@ load_models:
     .2byte 0x0000
     .balign 4
 .L_pool_06048288:
-    .4byte DAT_06054918
+    .4byte MODEL_SPACE

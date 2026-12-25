@@ -1,25 +1,26 @@
-/* DAT_06010AB8: CCE's 06010AB8-06013AF3, data */
+/* song_controls_by_bank: CCE's 06010AB8-06013AF3, data */
     .balign 4
-    .global DAT_06010AB8
+    .global song_controls_by_bank
     .balign 4
-DAT_06010AB8:
-    .4byte DAT_06011A29
-    .4byte DAT_06011A50
-    .4byte DAT_06011A29
-    .4byte DAT_06011A68
-DAT_06010AC8:
+    /* A pointer per bank to its sounds' controls; two for sound sets 2 and 7 follow. */
+song_controls_by_bank:
+    .4byte bank_0_song_controls
+    .4byte bank_1_song_controls
+    .4byte bank_0_song_controls
+    .4byte bank_1_song_controls_set_2_7
+load_error_text:
     .asciz "*** LOAD ERROR!! ***"
     .byte 0xFF, 0xFF, 0xFF
-DAT_06010AE0:
+max_request_16_text:
     .asciz "MAX REQUEST = 16!"
     .byte 0xFF, 0xFF
-DAT_06010AF4:
+abort_error_text:
     .asciz "*** ABORT ERROR!! ***"
     .byte 0xFF, 0xFF
-DAT_06010B0C:
+cdread_error_text:
     .asciz "*** CDREAD ERROR!! ***"
     .byte 0xFF
-DAT_06010B24:
+read_buff_error_text:
     .asciz "*** READ BUFF ERROR!! ***"
     .byte 0x00, 0x00
     /* What init_vdp2 puts in the VDP2's registers. */
@@ -260,92 +261,99 @@ font_bits:
     .byte 0x00, 0x12, 0x11, 0x00, 0x01, 0x12, 0x10, 0x00, 0x01, 0x21, 0x10, 0x00, 0x01, 0x11, 0x00, 0x00
     .byte 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x01, 0x10, 0x00, 0x00, 0x12, 0x21, 0x00, 0x11
     .byte 0x21, 0x12, 0x11, 0x21, 0x11, 0x11, 0x22, 0x11, 0x00, 0x01, 0x11, 0x10, 0x00, 0x00, 0x00, 0x00
-DAT_06011994:
+sddrvs_tsk_name:
     .asciz "SDDRVS.TSK"
     .byte 0xFF
-DAT_060119A0:
+daytona_snd_name:
     .asciz "DAYTONA.SND"
-DAT_060119AC:
+dayt2pm_snd_name:
     .asciz "DAYT2PM.SND"
-DAT_060119B8:
+dayt2p_snd_name:
     .asciz "DAYT2P.SND"
     .byte 0xFF
-DAT_060119C4:
+select_snd_name:
     .asciz "SELECT.SND"
     .byte 0xFF
-DAT_060119D0:
+day3_1p_snd_name:
     .asciz "DAY3_1P.SND"
-DAT_060119DC:
+day3_2pm_snd_name:
     .asciz "DAY3_2PM.SND"
     .byte 0xFF, 0xFF, 0xFF
-DAT_060119EC:
+day3_2p_snd_name:
     .asciz "DAY3_2P.SND"
-DAT_060119F8:
+day4_1p_snd_name:
     .asciz "DAY4_1P.SND"
-DAT_06011A04:
+day4_2pm_snd_name:
     .asciz "DAY4_2PM.SND"
     .byte 0xFF, 0xFF, 0xFF
-DAT_06011A14:
+day4_2p_snd_name:
     .asciz "DAY4_2P.SND"
-DAT_06011A20:
+goal_snd_name:
     .asciz "GOAL.SND"
-DAT_06011A29:
+    /* The control start_song gets for each sound of bank 0 (6 and more: only when the coach is silent). */
+bank_0_song_controls:
     .byte 0x01, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x02, 0x02, 0x02, 0x02, 0x02, 0x02, 0x00
     .byte 0x00, 0x03, 0x04, 0x04, 0x05, 0x00, 0x05, 0x05, 0x05, 0x00, 0x00, 0x00, 0x00, 0x05, 0x05, 0x05
     .byte 0x00, 0x02, 0x02, 0x01, 0x01, 0x01, 0x01
-DAT_06011A50:
+bank_1_song_controls:
     .byte 0x06, 0x06, 0x06, 0x06, 0x06, 0x06, 0x06, 0x06, 0x06, 0x06, 0x06, 0x06, 0x06, 0x06, 0x06, 0x06
     .byte 0x06, 0x06, 0x05, 0x05, 0x05, 0x05, 0x07, 0x07
-DAT_06011A68:
+    /* Bank 1's for sound sets 2 and 7. */
+bank_1_song_controls_set_2_7:
     .byte 0x03, 0x04, 0x00, 0x03, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01
-DAT_06011A72:
+    /* Two bytes for each setting of sound_command_88. */
+effect_return_values:
     .byte 0xFF, 0xEF, 0x1F, 0x0F
     /* The driver's value for each of the eight volumes. */
     .global cd_volumes
 cd_volumes:
     .byte 0x00, 0x20, 0x40, 0x60, 0x80, 0xA0, 0xC0, 0xE0, 0x00, 0x00
-DAT_06011A80:
+illegal_command_text:
     .asciz "ILLEGAL COMMAND!!"
     .byte 0xFF, 0xFF
-DAT_06011A94:
+illegal_slot_text:
     .asciz "ILLEGAL SLOT!!"
     .byte 0xFF
-DAT_06011AA4:
+address_error_text:
     .asciz "ADDRESS ERROR!!"
     /* TONBE11-19-1996: what the two consoles say to find each other. */
     .global link_hello_text
 link_hello_text:
     .asciz "TONBE11-19-1996"
-    .global DAT_06011AC4
-DAT_06011AC4:
+    /* Four words, by the speed setting's low two bits. */
+    .global serial_clock_dividers
+serial_clock_dividers:
     .byte 0x00, 0x04, 0x00, 0x10, 0x00, 0x40, 0x01, 0x00
-DAT_06011ACC:
+serial_clock_bits:
     .byte 0x08, 0x20, 0x80, 0x00
     .asciz "SYS Version 2.20 1996-08-06"
     .byte 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
     .asciz "GFS_SBL Version 2.10 1996-02-01"
-DAT_06011B14:
+    /* 1, then CD001: how a disc's volume descriptor begins. */
+cd001_text:
     .byte 0x01, 0x43, 0x44, 0x30, 0x30, 0x31, 0x00, 0x00
-DAT_06011B1C:
+this_directory_text:
     .byte 0x2E, 0x00, 0xFF, 0xFF
-DAT_06011B20:
+parent_directory_text:
     .byte 0x2E, 0x2E, 0x00, 0x00
     .balign 4
-DAT_06011B24:
+    /* A routine for each kind of drive (four entries of 16 bytes run through this and the next three labels). */
+drive_sectors_in_routines:
     .4byte drive_sectors_in
-DAT_06011B28:
+drive_get_block_routines:
     .4byte drive_get_block
-DAT_06011B2C:
+drive_start_copy_routines:
     .4byte drive_start_copy
-DAT_06011B30:
+drive_end_copy_routines:
     .4byte drive_end_copy
     .space 32
     .balign 4
-DAT_06011B54:
+    /* By the kind of copy; entries of 12 bytes run through this and the next two labels. */
+copy_can_start_routines:
     .4byte copy_dma_ready
-DAT_06011B58:
+copy_start_routines:
     .4byte copy_dma_start
-DAT_06011B5C:
+copy_is_busy_routines:
     .4byte copy_dma_done
     .4byte copy_cpu_dma0_ready
     .4byte copy_cpu_dma0_start
@@ -356,7 +364,7 @@ DAT_06011B5C:
     .4byte copy_words_ready
     .4byte copy_words_start
     .4byte copy_words_done
-DAT_06011B84:
+interrupt_vectors_by_source:
     .4byte interrupt_00
     .4byte interrupt_01
     .4byte interrupt_02
@@ -617,7 +625,8 @@ DAT_06011B84:
     .global frame_count
 frame_count:
     .byte 0x00, 0x00, 0x00, 0x00
-DAT_06011F88:
+    /* Init_all writes 0; nothing reads it. */
+unused_boot_flag:
     .byte 0x00
     /* 1 when the main loop has finished a frame, 0 while it works. */
     .global frame_ready
@@ -687,8 +696,9 @@ cd_flags_at_change:
     .global gfs_memory_area
 gfs_memory_area:
     .space 4512
-    .global DAT_0601315C
-DAT_0601315C:
+    /* What the file library gets for the disc's directory: 1, 100h entries, their address 002FE800. */
+    .global gfs_directory_record
+gfs_directory_record:
     .byte 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
     /* The queue's eight file handles. */
     .global queue_files
@@ -740,11 +750,14 @@ console_sound_setting:
     .global pad_port_data
 pad_port_data:
     .space 48
-DAT_06013200:
+    /* A pointer to the bytes of the two ports: the port's kind, how many devices. */
+pad_port_ports:
     .byte 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
-DAT_06013208:
+    /* The pad library's room: records of 14 bytes a device, two sets of 6, then what an interrupt broke off. */
+pad_port_buffer:
     .space 256
-DAT_06013308:
+    /* Smpc_console_info's address when the SMPC gave it, or 0; nothing reads it. */
+console_info_found:
     .byte 0x00, 0x00, 0x00, 0x00
     .global pad_repeat_counters
 pad_repeat_counters:
@@ -753,7 +766,8 @@ pad_repeat_counters:
     .global pad_repeat_delays
 pad_repeat_delays:
     .2byte 0x0000
-DAT_06013328:
+    /* 1 after a reading without a device in port 1. */
+no_pads_reported:
     .byte 0x00, 0x00, 0x00, 0x00
     /* Added to each character the text prints. */
     .global text_palette
@@ -840,14 +854,18 @@ link_send_value:
     .global link_error
 link_error:
     .byte 0x00, 0x00, 0x00, 0x00
-DAT_06013374:
+    /* What the modem's call at 06002FC8 gets when a call ends. */
+xband_call_data:
     .space 32
     .byte 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
-DAT_0601339C:
+    /* What came by the modem, 8 bytes a console. */
+xband_received:
     .byte 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
-DAT_060133AC:
+    /* What goes out by the modem: buttons, wheel, brake, the value to send. */
+xband_sent:
     .byte 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
-DAT_060133B2:
+    /* Xband_sent's last word: link_send_value. */
+xband_sent_value:
     .2byte 0x0000
     /* What xband_step takes in, two records. */
     .global xband_records
@@ -889,23 +907,32 @@ link_records:
 link_sent_packets:
     .space 256
     .byte 0x00, 0x00, 0x00, 0x00
-DAT_060135B8:
+    /* How much of the hello has come in. */
+link_hello_count:
     .byte 0x00, 0x00, 0x00, 0x00
-DAT_060135BC:
+    /* Who this console will be: 1 or 2. */
+link_player_found:
     .byte 0x00
-DAT_060135BD:
+    /* Which part of a packet comes next, 0-7. */
+link_receive_step:
     .byte 0x00, 0x00, 0x00
-DAT_060135C0:
+    /* The packet's length. */
+link_receive_length:
     .byte 0x00, 0x00, 0x00, 0x00
-DAT_060135C4:
+    /* Bytes of the packet so far. */
+link_receive_count:
     .byte 0x00, 0x00, 0x00, 0x00
-DAT_060135C8:
+    /* The packet's number. */
+link_receive_number:
     .byte 0x00
-DAT_060135C9:
+    /* The check byte so far. */
+link_receive_check:
     .byte 0x00
-DAT_060135CA:
+    /* M or S, the letter this console sends. */
+link_my_letter:
     .byte 0x00
-DAT_060135CB:
+    /* The letter the other must send. */
+link_other_letter:
     .byte 0x00
     /* The packet to send. */
     .global link_packet
@@ -916,37 +943,41 @@ link_packet:
 link_pads_out:
     .byte 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
     .byte 0x00, 0x00, 0x00, 0x00
-DAT_060135E4:
+serial_dma_source:
     .byte 0x00, 0x00, 0x00, 0x00
-DAT_060135E8:
+serial_dma_target:
     .byte 0x00, 0x00, 0x00, 0x00
-DAT_060135EC:
+serial_dma_send_count:
     .byte 0x00, 0x00, 0x00, 0x00
-DAT_060135F0:
+serial_dma_receive_count:
     .byte 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
     /* 44Eh after a divide by 0. */
     .global math_error
 math_error:
     .byte 0x00, 0x00, 0x00, 0x00
-DAT_060135FC:
+    /* The stack cd_boot_disc puts aside. */
+boot_disc_stack:
     .byte 0x00, 0x00, 0x00, 0x00
-DAT_06013600:
+    /* The three channels' end interrupt routines before dma_start. */
+dma_old_routines:
     .byte 0x00, 0x00, 0x00, 0x00
-DAT_06013604:
+dma_old_routine_1:
     .byte 0x00, 0x00, 0x00, 0x00
-DAT_06013608:
+dma_old_routine_2:
     .byte 0x00, 0x00, 0x00, 0x00
-DAT_0601360C:
+    /* The same as the kernel's own table has them. */
+dma_old_scu_routines:
     .byte 0x00, 0x00, 0x00, 0x00
-DAT_06013610:
+dma_old_scu_routine_1:
     .byte 0x00, 0x00, 0x00, 0x00
-DAT_06013614:
+dma_old_scu_routine_2:
     .byte 0x00, 0x00, 0x00, 0x00
-DAT_06013618:
+    /* A byte a channel: 1 until its end interrupt. */
+dma_running:
     .byte 0x00
-DAT_06013619:
+dma_running_1:
     .byte 0x00
-DAT_0601361A:
+dma_running_2:
     .2byte 0x0000
     /* The HIRQ flags seen since they were last cleared. */
     .global cd_flags_seen
@@ -964,99 +995,131 @@ dma_copying:
     .global reset_button
 reset_button:
     .byte 0x00, 0x00, 0x00, 0x00
-DAT_06013630:
+    /* A pointer to the last time read whole. */
+console_time_ready:
     .byte 0x00, 0x00, 0x00, 0x00
-DAT_06013634:
+    /* Cartridge code, area code, system status, the four saved settings bytes, by the first answer of the SMPC. */
+smpc_console_info:
     .byte 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
     /* 1 once the SMPC has given the time and the console's settings. */
     .global console_time_read
 console_time_read:
     .byte 0x00
-DAT_06013641:
+    /* Readings that gave nothing, up to 3; then the pads count as gone. */
+pad_port_missed:
     .byte 0x00
-DAT_06013642:
+console_time_is_new:
     .byte 0x00
-DAT_06013643:
+    /* What INTBACK gets in IREG0, 1 and 2. */
+smpc_command_bytes:
     .byte 0x00
-DAT_06013644:
+    /* Bit 1 set by read_pads: reads the devices without the wait. */
+smpc_command_byte_1:
     .2byte 0x0000
-DAT_06013646:
+    /* Bit 7 turns over with each continue command. */
+pad_port_continue_bit:
     .byte 0x00
-DAT_06013647:
+    /* 0 console's settings, 1 pads, 2 pads and time. */
+pad_port_mode:
     .byte 0x00
-DAT_06013648:
+    /* How many calls are skipped between readings. */
+pad_port_every:
     .2byte 0x0000
-DAT_0601364A:
+pad_port_max_devices:
     .2byte 0x0000
-DAT_0601364C:
+    /* Bytes a device may give. */
+pad_port_max_bytes:
     .byte 0x00, 0x00, 0x00, 0x00
-DAT_06013650:
+    /* The buffer pad_port_init was given. */
+pad_port_memory:
     .byte 0x00, 0x00, 0x00, 0x00
-DAT_06013654:
+    /* Devices of this reading so far. */
+pad_port_device_count:
     .byte 0x00, 0x00, 0x00, 0x00
-DAT_06013658:
+    /* Calls since the last reading. */
+pad_port_calls:
     .byte 0x00, 0x00, 0x00, 0x00
-DAT_0601365C:
+pad_port_records_ready:
     .byte 0x00, 0x00, 0x00, 0x00
-DAT_06013660:
+pad_port_records_filling:
     .byte 0x00, 0x00, 0x00, 0x00
-DAT_06013664:
+    /* While two buffers change places. */
+pad_port_swap:
     .byte 0x00, 0x00, 0x00, 0x00
-DAT_06013668:
+    /* Where a device's bytes wait for the next interrupt. */
+pad_port_rest_memory:
     .byte 0x00, 0x00, 0x00, 0x00
-DAT_0601366C:
+    /* 2 when the bytes come from the SMPC's registers, 1 from the kept rest. */
+pad_port_data_step:
     .byte 0x00, 0x00, 0x00, 0x00
-DAT_06013670:
+pad_port_data_from:
     .byte 0x00, 0x00, 0x00, 0x00
-DAT_06013674:
+pad_port_rest_end:
     .byte 0x00, 0x00, 0x00, 0x00
-DAT_06013678:
+console_time_is_in:
     .byte 0x00
-DAT_06013679:
+    /* Two of seven bytes. */
+console_times:
     .byte 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
-DAT_06013688:
+console_time_filling:
     .byte 0x00, 0x00, 0x00, 0x00
-DAT_0601368C:
+    /* Two sets of two bytes a port. */
+pad_port_port_bytes:
     .byte 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
-DAT_06013694:
+pad_port_ports_ready:
     .byte 0x00, 0x00, 0x00, 0x00
-DAT_06013698:
+pad_port_ports_filling:
     .byte 0x00, 0x00, 0x00, 0x00
-DAT_0601369C:
+pad_port_ports_swap:
     .byte 0x00, 0x00, 0x00, 0x00
-DAT_060136A0:
+    /* How long the reset button has been down, up to 3. */
+reset_button_calls:
     .byte 0x00, 0x00, 0x00, 0x00
-DAT_060136A4:
+    /* Which of the SMPC's output registers comes next. */
+pad_port_register:
     .byte 0x00, 0x00, 0x00, 0x00
-DAT_060136A8:
+    /* Which port comes. */
+pad_port_port:
     .byte 0x00, 0x00, 0x00, 0x00
-DAT_060136AC:
+pad_port_interrupt_count:
     .byte 0x00, 0x00, 0x00, 0x00
-DAT_060136B0:
+    /* 0 begins, 1 enough devices, 2 the SMPC has more, 3 ends or an error, 4 a reading runs. */
+pad_port_state:
     .byte 0x00, 0x00, 0x00, 0x00
-DAT_060136B4:
+    /* Of this port. */
+pad_port_devices_left:
     .byte 0x00, 0x00, 0x00, 0x00
-DAT_060136B8:
+    /* The same number twice ends the loop with an error. */
+pad_port_devices_left_was:
     .byte 0x00, 0x00, 0x00, 0x00
-DAT_060136BC:
+pad_port_bytes_kept:
     .byte 0x00
-DAT_060136BD:
+    /* The bytes the device gives. */
+pad_port_size:
     .byte 0x00
-DAT_060136BE:
+    /* Kept bytes still to come in the next interrupt. */
+pad_port_kept_left:
     .byte 0x00
-DAT_060136BF:
+    /* The device's bytes still to come. */
+pad_port_bytes_left:
     .byte 0x00
-DAT_060136C0:
+    /* 1: the next byte is a device's kind and size. */
+pad_port_wants_kind:
     .byte 0x00
-DAT_060136C1:
+    /* 1: the next byte is a size of its own. */
+pad_port_wants_size:
     .byte 0x00
-DAT_060136C2:
+    /* 1: the device's bytes come. */
+pad_port_wants_data:
     .byte 0x00
-DAT_060136C3:
+    /* 1: they go on in the next interrupt. */
+pad_port_data_goes_on:
     .byte 0x00
-DAT_060136C4:
+    /* 1: they are all here. */
+pad_port_data_whole:
     .byte 0x00
-DAT_060136C5:
+    /* 1: bytes past the kept ones are passed over. */
+pad_port_skips_rest:
     .byte 0x00, 0x00, 0x00
     /* The status in the last command's answer. */
     .global cd_status

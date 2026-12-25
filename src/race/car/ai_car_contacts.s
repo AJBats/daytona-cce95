@@ -39,7 +39,7 @@ ai_car_contacts:
 .L_pool_060393C0:
     .4byte main_divide_long
 .L_pool_060393C4:
-    .4byte DAT_060529A8
+    .4byte AI_CARS_FIRST
 .L_multiply_fixed_060393C8:
     .4byte multiply_fixed
 .L_CONTACT_CAR_060393CC:

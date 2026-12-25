@@ -121,7 +121,7 @@ far_background_step:
     mov.l @r15+, r14
     .balign 4
 .L_pool_0602D470:
-    .4byte DAT_06051F82
+    .4byte STEERING_ALLOWED
 .L_IS_REPLAY_0602D474:
     .4byte IS_REPLAY
 .L_pool_0602D478:
@@ -148,7 +148,7 @@ far_background_step:
 .L_CAMERA_0602D49C:
     .4byte CAMERA
 .L_pool_0602D4A0:
-    .4byte DAT_06051F70
+    .4byte FAR_BACKGROUND_SCROLL
 .L_pool_0602D4A4:
     .4byte 0x25F80070
 .L_pool_0602D4A8:
@@ -168,6 +168,6 @@ far_background_step:
 .L_pool_0602D4C4:
     .4byte 0x00100000
 .L_pool_0602D4C8:
-    .4byte DAT_06051F80
+    .4byte START_SIGN_SCROLL
 .L_pool_0602D4CC:
     .4byte 0x25F80094

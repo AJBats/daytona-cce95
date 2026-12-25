@@ -1,6 +1,7 @@
-/* DAT_06008D88: CCE's 06008D88-06008DA7, data */
+/* shift_right_steps: CCE's 06008D88-06008DA7, data */
     .balign 4
-    .global DAT_06008D88
-DAT_06008D88:
+    /* Where shift_right jumps to, by the shift. */
+    .global shift_right_steps
+shift_right_steps:
     .byte 0x0E, 0x0C, 0x0A, 0x08, 0x06, 0x04, 0x02, 0x00, 0x20, 0x1E, 0x1C, 0x1A, 0x18, 0x16, 0x14, 0x12
     .ascii "420.,*(&@><:HVbl"

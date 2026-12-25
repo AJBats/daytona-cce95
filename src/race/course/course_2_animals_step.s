@@ -128,18 +128,18 @@ course_2_animals_step:
     .2byte 0xFFFF
     .balign 4
 .L_pool_06042C44:
-    .4byte DAT_06053644
+    .4byte COURSE_2_ANIMALS
 .L_pool_06042C48:
     .4byte 0x002FC233
 .L_car_in_blocks_06042C4C:
     .4byte car_in_blocks
 .L_pool_06042C50:
-    .4byte DAT_06053D28
+    .4byte COURSE_2_ANIMALS_NEAR
 .L_pool_06042C54:
-    .4byte DAT_06053D24
+    .4byte COURSE_2_FLOCK_TICKS
 .L_pool_06042C58:
-    .4byte DAT_06053D29
+    .4byte COURSE_2_FLOCK_NEAR
 .L_pool_06042C5C:
-    .4byte DAT_06053D26
+    .4byte COURSE_2_FLOCK_COUNT
 .L_pool_06042C60:
-    .4byte DAT_06053A04
+    .4byte COURSE_2_FLOCK

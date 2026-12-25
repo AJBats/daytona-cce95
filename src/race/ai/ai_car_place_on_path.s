@@ -61,7 +61,7 @@ ai_car_place_on_path:
 .L_pool_0603D534:
     .4byte 0x01290000
 .L_pool_0603D538:
-    .4byte DAT_06054924
+    .4byte AUTOPILOT_ON
 .L_pool_0603D53C:
     .4byte 0x00C90000
 .L_pool_0603D540:

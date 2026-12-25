@@ -2,11 +2,11 @@
  * Lets the DMA fill r4 with r5 bytes from the serial port. */
     .global unused_serial_receive_dma
 unused_serial_receive_dma:
-    mov.l .L_DAT_060135E8_06008A48, r7
+    mov.l .L_serial_dma_target_06008A48, r7
     add #-0x4, r15
     mov.l .L_pool_06008A4C, r3
     mov.l r4, @r7
-    mov.l .L_DAT_060135F0_06008A50, r2
+    mov.l .L_serial_dma_receive_count_06008A50, r2
     and r5, r3
     mov.w .L_wpool_06008A30, r4
     mov.l r3, @r2
@@ -30,7 +30,7 @@ unused_serial_receive_dma:
     add #0x4, r0
     mov.l r2, @(r0, r4)
     add #0x4, r0
-    mov.l .L_DAT_060135F0_06008A50, r2
+    mov.l .L_serial_dma_receive_count_06008A50, r2
     mov.l @r2, r1
     mov.l r1, @(r0, r4)
     mov #0x1, r0

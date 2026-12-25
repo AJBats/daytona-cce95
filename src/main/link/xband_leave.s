@@ -6,7 +6,7 @@ xband_leave:
     mov.l .L_pool_06007FC4, r2
     mov.l .L_xband_error_06007FC8, r1
     mov.l @r2, r3
-    mov.l .L_DAT_06013374_06007FCC, r4
+    mov.l .L_xband_call_data_06007FCC, r4
     jsr @r3
     mov.w @r1, r5
     mov #0x1, r4

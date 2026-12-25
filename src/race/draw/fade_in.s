@@ -94,8 +94,8 @@ fade_in:
 .L_FADE_STATE_0602FB84:
     .4byte FADE_STATE
 .L_pool_0602FB88:
-    .4byte DAT_06051F64
+    .4byte FADE_TARGETS
 .L_pool_0602FB8C:
-    .4byte DAT_06051FA4
+    .4byte COLOR_OFFSET_A
 .L_pool_0602FB90:
-    .4byte DAT_06054928
+    .4byte BACKGROUND_CHOICE

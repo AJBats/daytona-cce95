@@ -52,7 +52,7 @@ init_pads:
     mov.l .L_wait_and_mask_all_060063D0, r3
     jsr @r3
     add #0x4, r15
-    mov.l .L_DAT_06013308_060063D4, r5
+    mov.l .L_console_info_found_060063D4, r5
     mov.l .L_console_time_read_060063D8, r2
     mov.b @r2, r3
     tst r3, r3
@@ -60,7 +60,7 @@ init_pads:
     bra .L_06006366
     mov #0x0, r2
 .L_06006364:
-    mov.l .L_DAT_06013634_060063DC, r2
+    mov.l .L_smpc_console_info_060063DC, r2
 .L_06006366:
     mov.l r2, @r5
     mov.l .L_console_settings_060063E0, r4
@@ -82,7 +82,7 @@ init_pads:
     mov.l .L_pad_port_init_060063CC, r2
     mov #0xC, r5
     mov.l r3, @-r15
-    mov.l .L_DAT_06013208_060063E8, r7
+    mov.l .L_pad_port_buffer_060063E8, r7
     jsr @r2
     mov #0x2, r4
     mov.l .L_wait_vblank_in_060063EC, r3
@@ -95,7 +95,7 @@ init_pads:
     nop
     mov.l .L_pads_off_060063F0, r4
     mov #0x0, r3
-    mov.l .L_DAT_06013328_060063F8, r2
+    mov.l .L_no_pads_reported_060063F8, r2
     mov.b @r4, r0
     mov.l .L_pad_repeat_delays_060063F4, r5
     or #0x1, r0
@@ -122,23 +122,23 @@ init_pads:
     .4byte pad_port_init
 .L_wait_and_mask_all_060063D0:
     .4byte wait_and_mask_all
-.L_DAT_06013308_060063D4:
-    .4byte DAT_06013308
+.L_console_info_found_060063D4:
+    .4byte console_info_found
 .L_console_time_read_060063D8:
     .4byte console_time_read
-.L_DAT_06013634_060063DC:
-    .4byte DAT_06013634
+.L_smpc_console_info_060063DC:
+    .4byte smpc_console_info
 .L_console_settings_060063E0:
     .4byte console_settings
 .L_console_sound_setting_060063E4:
     .4byte console_sound_setting
-.L_DAT_06013208_060063E8:
-    .4byte DAT_06013208
+.L_pad_port_buffer_060063E8:
+    .4byte pad_port_buffer
 .L_wait_vblank_in_060063EC:
     .4byte wait_vblank_in
 .L_pads_off_060063F0:
     .4byte pads_off
 .L_pad_repeat_delays_060063F4:
     .4byte pad_repeat_delays
-.L_DAT_06013328_060063F8:
-    .4byte DAT_06013328
+.L_no_pads_reported_060063F8:
+    .4byte no_pads_reported

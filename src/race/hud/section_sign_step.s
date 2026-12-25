@@ -127,13 +127,13 @@ section_sign_step:
 .L_PAUSED_0602E4D8:
     .4byte PAUSED
 .L_pool_0602E4DC:
-    .4byte DAT_06051CBB
+    .4byte SECTION_SIGN_TICKS
 .L_pool_0602E4E0:
-    .4byte DAT_06051F95
+    .4byte SECTION_SIGN_BLINK_TICKS
 .L_pool_0602E4E4:
-    .4byte DAT_06051F96
+    .4byte SECTION_SIGN_SHOWN
 .L_pool_0602E4E8:
-    .4byte DAT_06051CBC
+    .4byte BEST_LAP_DONE
 .L_pool_0602E4EC:
     .4byte 0x25E6A418
 .L_pool_0602E4F0:
@@ -149,7 +149,7 @@ section_sign_step:
 .L_pool_0602E504:
     .4byte 0x25E6A51E
 .L_pool_0602E508:
-    .4byte DAT_06051CC8
+    .4byte LAST_LAP_TIME
 .L_pool_0602E50C:
     .4byte 0x25E6A596
 .L_pool_0602E510:

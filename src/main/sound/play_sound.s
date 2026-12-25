@@ -14,7 +14,7 @@ play_sound:
     bt/s .L_060079C8
     mov r6, r12
     extu.b r13, r6
-    mov.l .L_DAT_06010AB8_060079E0, r3
+    mov.l .L_song_controls_by_bank_060079E0, r3
     extu.b r12, r7
     mov.l .L_sound_set_060079E4, r2
     shll2 r6
@@ -77,7 +77,7 @@ play_sound:
     .4byte sound_value_groups
 .L_sound_on_060079DC:
     .4byte sound_on
-.L_DAT_06010AB8_060079E0:
-    .4byte DAT_06010AB8
+.L_song_controls_by_bank_060079E0:
+    .4byte song_controls_by_bank
 .L_sound_set_060079E4:
     .4byte sound_set

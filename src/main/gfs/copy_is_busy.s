@@ -44,7 +44,7 @@ copy_is_busy:
 .L_0600DB56:
     mov #0x3, r14
 .L_0600DB58:
-    mov.l .L_DAT_06011B5C_0600DBC8, r1
+    mov.l .L_copy_is_busy_routines_0600DBC8, r1
     mov r14, r0
     mov r14, r3
     shll r0

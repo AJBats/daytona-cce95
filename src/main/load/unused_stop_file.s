@@ -18,7 +18,7 @@ unused_stop_file:
     mov #0x9, r5
     jsr @r2
     mov #0xA, r4
-    mov.l .L_DAT_06010AF4_06005C08, r4
+    mov.l .L_abort_error_text_06005C08, r4
     mov.l .L_print_text_06005BC0, r3
     jsr @r3
     mov r0, r5

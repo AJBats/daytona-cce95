@@ -100,10 +100,10 @@ draw_sector_list_two_player:
 .L_SECTOR_MAP_0602B1AC:
     .4byte SECTOR_MAP
 .L_pool_0602B1B0:
-    .4byte DAT_0605173C
+    .4byte SECTORS_DRAWN
 .L_pool_0602B1B4:
-    .4byte DAT_0605193C
+    .4byte SECTORS_DRAWN_2
 .L_pool_0602B1B8:
-    .4byte DAT_06051738
+    .4byte COURSE_MODEL_LIST
 .L_draw_model_clipped_0602B1BC:
     .4byte draw_model_clipped

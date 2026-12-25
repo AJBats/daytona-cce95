@@ -73,15 +73,15 @@ race_place:
     .2byte 0xFFFF
     .balign 4
 .L_pool_0602C11C:
-    .4byte DAT_06051F4A
+    .4byte PLACE_LAPS
 .L_pool_0602C120:
-    .4byte DAT_06051F4E
+    .4byte PLACE_SECTOR
 .L_pool_0602C124:
-    .4byte DAT_060523F0
+    .4byte CARS_SECTOR
 .L_CARS_0602C128:
     .4byte CARS
 .L_pool_0602C12C:
-    .4byte DAT_06054930
+    .4byte SECTOR_MASK
 .L_CAMERA_CAR_0602C130:
     .4byte CAMERA_CAR
 .L_CURRENT_PLAYER_0602C134:

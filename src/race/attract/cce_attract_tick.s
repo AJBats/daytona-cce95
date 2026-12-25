@@ -157,17 +157,17 @@ cce_attract_tick:
 .L_tuning_attract_scripts_5_06031EC4:
     .4byte tuning_attract_scripts_5
 .L_pool_06031EC8:
-    .4byte DAT_06051F82
+    .4byte STEERING_ALLOWED
 .L_CAMERA_CAR_06031ECC:
     .4byte CAMERA_CAR
 .L_pool_06031ED0:
-    .4byte DAT_060520D4
+    .4byte SHOT_BLOCK
 .L_ATTRACT_TICKS_06031ED4:
     .4byte ATTRACT_TICKS
 .L_unused_cce_title_start_06031ED8:
     .4byte title_title_start
 .L_pool_06031EDC:
-    .4byte DAT_06052940
+    .4byte ATTRACT_TASK
 .L_pool_06031EE0:
     .4byte main_task_remove
 .L_pool_06031EE4:

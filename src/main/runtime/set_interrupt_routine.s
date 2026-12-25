@@ -7,7 +7,7 @@ set_interrupt_routine:
     add #-0x8, r15
     mov.l .L_pool_060101E4, r2
     mov r4, r3
-    mov.l .L_DAT_06011B84_060101E8, r1
+    mov.l .L_interrupt_vectors_by_source_060101E8, r1
     shll2 r3
     mov.l r4, @r15
     mov.l r3, @(4, r15)

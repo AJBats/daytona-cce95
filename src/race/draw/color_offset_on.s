@@ -34,4 +34,4 @@ color_offset_on:
 .L_pool_0602E768:
     .4byte 0x25F80110
 .L_pool_0602E76C:
-    .4byte DAT_06054928
+    .4byte BACKGROUND_CHOICE

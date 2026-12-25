@@ -86,7 +86,7 @@ tow_check:
 .L_AI_CAR_COUNT_0604DDC0:
     .4byte AI_CAR_COUNT
 .L_pool_0604DDC4:
-    .4byte DAT_060529A8
+    .4byte AI_CARS_FIRST
 .L_tow_check_car_0604DDC8:
     .4byte tow_check_car
 .L_0604DDCC:

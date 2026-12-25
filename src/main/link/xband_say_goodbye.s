@@ -30,7 +30,7 @@ xband_say_goodbye:
     mov.l @(16, r2), r1
     cmp/eq r14, r1
     bt .L_0601972E
-    mov.l .L_DAT_060133B2_06019784, r3
+    mov.l .L_xband_sent_value_06019784, r3
     mov.l .L_pool_0601977C, r1
     mov.w @r3, r2
     extu.w r2, r2
@@ -53,14 +53,14 @@ xband_say_goodbye:
     .4byte vblank_routines_on
 .L_pads_06019748:
     .4byte pads
-.L_DAT_060133AC_0601974C:
-    .4byte DAT_060133AC
+.L_xband_sent_0601974C:
+    .4byte xband_sent
 .L_pad_types_06019750:
     .4byte pad_types
 .L_link_send_value_06019754:
     .4byte link_send_value
-.L_DAT_0601339C_06019758:
-    .4byte DAT_0601339C
+.L_xband_received_06019758:
+    .4byte xband_received
 .L_pool_0601975C:
     .4byte 0x06002F9C
 .L_link_error_06019760:
@@ -81,5 +81,5 @@ xband_say_goodbye:
     .4byte 0x0000FFFF
 .L_wait_frame_06019780:
     .4byte wait_frame
-.L_DAT_060133B2_06019784:
-    .4byte DAT_060133B2
+.L_xband_sent_value_06019784:
+    .4byte xband_sent_value

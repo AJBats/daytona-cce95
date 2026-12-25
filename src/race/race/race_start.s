@@ -308,15 +308,15 @@ race_start_loaded:  /* load_attract_half in src/main comes back here */
     nop
     .balign 4
 .L_pool_06029398:
-    .4byte DAT_0605223D
+    .4byte HUD_ON
 .L_pool_0602939C:
-    .4byte DAT_06051F92
+    .4byte HUD_HIDDEN
 .L_clear_screens_060293A0:
     .4byte clear_screens
 .L_screen_off_060293A4:
     .4byte screen_off
 .L_pool_060293A8:
-    .4byte DAT_0605160A
+    .4byte RIVALS_ON
 .L_pool_060293AC:
     .4byte 0x002FC233
 .L_pool_060293B0:
@@ -374,7 +374,7 @@ race_start_loaded:  /* load_attract_half in src/main comes back here */
 .L_CAMERAS_06029414:
     .4byte CAMERAS
 .L_pool_06029418:
-    .4byte DAT_06054921
+    .4byte COURSE_OBJECTS_LOADED
 .L_course_objects_setup_0602941C:
     .4byte course_objects_setup
 .L_ai_cars_setup_06029420:
@@ -386,7 +386,7 @@ race_start_loaded:  /* load_attract_half in src/main comes back here */
 .L_first_car_tick_0602942C:
     .4byte first_car_tick
 .L_pool_06029430:
-    .4byte DAT_06051614
+    .4byte DEBUG_CAMERA_ON
 .L_TWO_CARS_06029434:
     .4byte TWO_CARS
 .L_RACE_STATE_06029438:
@@ -408,7 +408,7 @@ race_start_loaded:  /* load_attract_half in src/main comes back here */
 .L_records_screen_start_06029458:
     .4byte records_screen_start
 .L_pool_0602945C:
-    .4byte DAT_0605492E
+    .4byte START_IS_SHOWN
 .L_start_setup_06029460:
     .4byte start_setup
 .L_06029464:
@@ -555,7 +555,7 @@ race_start_attract_song:  /* DEMOTTL.BIN's blocks write over these two instructi
 .L_IS_ATTRACT_06029558:
     .4byte IS_ATTRACT
 .L_pool_0602955C:
-    .4byte DAT_06051610
+    .4byte DEBUG_SECTOR_COUNT
 .L_PAUSED_06029560:
     .4byte PAUSED
 .L_RESTART_ASKED_06029564:

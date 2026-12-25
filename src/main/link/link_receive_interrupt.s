@@ -14,7 +14,7 @@ link_receive_interrupt:
     mov.l r9, @-r15
     mov.l r8, @-r15
     mov #0x2, r9
-    mov.l .L_DAT_060135B8_06008204, r10
+    mov.l .L_link_hello_count_06008204, r10
     mov.l r7, @-r15
     mov.l r6, @-r15
     mov.l r5, @-r15
@@ -26,7 +26,7 @@ link_receive_interrupt:
     sts.l pr, @-r15
     mov.w .L_wpool_060081B4, r5
     add #-0xC, r15
-    mov.l .L_DAT_060135BC_06008200, r8
+    mov.l .L_link_player_found_06008200, r8
     mov.b @(5, r5), r0
     extu.b r0, r4
     mov.b @(4, r5), r0
@@ -34,7 +34,7 @@ link_receive_interrupt:
     mov.l r0, @(8, r15)
     mov.w .L_wpool_060081B6, r0
     mov.b r0, @(4, r5)
-    mov.l .L_DAT_060135BD_06008208, r5
+    mov.l .L_link_receive_step_06008208, r5
     mov #0x4, r7
     mov.b @(1, r14), r0
     mov #0x0, r13
@@ -107,12 +107,12 @@ link_receive_interrupt:
     .4byte link_send_hello
 .L_pool_060081FC:
     .4byte link_state + 0x20000000
-.L_DAT_060135BC_06008200:
-    .4byte DAT_060135BC
-.L_DAT_060135B8_06008204:
-    .4byte DAT_060135B8
-.L_DAT_060135BD_06008208:
-    .4byte DAT_060135BD
+.L_link_player_found_06008200:
+    .4byte link_player_found
+.L_link_hello_count_06008204:
+    .4byte link_hello_count
+.L_link_receive_step_06008208:
+    .4byte link_receive_step
 .L_0600820C:
     mov r4, r0
     cmp/eq #0x1, r0
@@ -126,7 +126,7 @@ link_receive_interrupt:
     mov #0x10, r5
     mov.b r9, @r8
     mov #0x53, r2
-    mov.l .L_DAT_060135CA_060082D4, r3
+    mov.l .L_link_my_letter_060082D4, r3
     mov.b r2, @r3
     bra .L_06008240
     mov #0x4D, r1
@@ -138,12 +138,12 @@ link_receive_interrupt:
     nop
 .L_06008236:
     mov #0x4D, r2
-    mov.l .L_DAT_060135CA_060082D4, r3
+    mov.l .L_link_my_letter_060082D4, r3
     mov #0x53, r1
     mov.b r12, @r8
     mov.b r2, @r3
 .L_06008240:
-    mov.l .L_DAT_060135CB_060082D8, r0
+    mov.l .L_link_other_letter_060082D8, r0
     bra .L_06008246
     mov.b r1, @r0
 .L_06008246:
@@ -167,7 +167,7 @@ link_receive_interrupt:
     bra .L_060083D8
     nop
 .L_0600826A:
-    mov.l .L_DAT_060135CA_060082D4, r2
+    mov.l .L_link_my_letter_060082D4, r2
     mov.l .L_serial_send_byte_060082C8, r3
     mov.b @r2, r4
     jsr @r3
@@ -176,7 +176,7 @@ link_receive_interrupt:
     bra .L_060083D8
     mov.b r0, @(1, r14)
 .L_0600827A:
-    mov.l .L_DAT_060135CB_060082D8, r3
+    mov.l .L_link_other_letter_060082D8, r3
     mov.b @r3, r2
     extu.b r2, r2
     cmp/eq r2, r4
@@ -211,7 +211,7 @@ link_receive_interrupt:
     bra .L_060083D8
     mov.b r0, @(1, r14)
 .L_060082B8:
-    mov.l .L_DAT_060135C9_060082DC, r8
+    mov.l .L_link_receive_check_060082DC, r8
     mov.w .L_wpool_060082C6, r2
     cmp/eq r2, r4
     bf .L_060082E0
@@ -227,15 +227,15 @@ link_receive_interrupt:
     .4byte link_hello_text
 .L_serial_send_dma_060082D0:
     .4byte serial_send_dma
-.L_DAT_060135CA_060082D4:
-    .4byte DAT_060135CA
-.L_DAT_060135CB_060082D8:
-    .4byte DAT_060135CB
-.L_DAT_060135C9_060082DC:
-    .4byte DAT_060135C9
+.L_link_my_letter_060082D4:
+    .4byte link_my_letter
+.L_link_other_letter_060082D8:
+    .4byte link_other_letter
+.L_link_receive_check_060082DC:
+    .4byte link_receive_check
 .L_060082E0:
-    mov.l .L_DAT_060135C4_060083A8, r10
-    mov.l .L_DAT_060135C8_060083AC, r3
+    mov.l .L_link_receive_count_060083A8, r10
+    mov.l .L_link_receive_number_060083AC, r3
     mov.b @r3, r0
     mov.b r0, @(4, r15)
     mov.b @(4, r15), r0
@@ -259,7 +259,7 @@ link_receive_interrupt:
     bra .L_060083D8
     nop
 .L_06008310:
-    mov.l .L_DAT_060135C8_060083AC, r2
+    mov.l .L_link_receive_number_060083AC, r2
     extu.b r4, r0
     tst #0x80, r0
     bf/s .L_060083D6
@@ -281,7 +281,7 @@ link_receive_interrupt:
     bra .L_060083D8
     mov.b r11, @r5
 .L_06008338:
-    mov.l .L_DAT_060135C0_060083B0, r2
+    mov.l .L_link_receive_length_060083B0, r2
     mov #0x20, r1
     mov r4, r0
     cmp/ge r1, r0
@@ -310,7 +310,7 @@ link_receive_interrupt:
     add r4, r2
     xor r2, r3
     mov.b r3, @r8
-    mov.l .L_DAT_060135C8_060083AC, r2
+    mov.l .L_link_receive_number_060083AC, r2
     mov r14, r3
     mov.l @r10, r1
     add #0x10, r3
@@ -326,7 +326,7 @@ link_receive_interrupt:
     add #-0x1, r1
     mov.b r4, @(r0, r1)
 .L_0600838A:
-    mov.l .L_DAT_060135C0_060083B0, r1
+    mov.l .L_link_receive_length_060083B0, r1
     mov.l @r10, r2
     mov.l @r1, r3
     cmp/eq r3, r2
@@ -344,12 +344,12 @@ link_receive_interrupt:
     .2byte 0x00FE
     .2byte 0xFFFF
     .balign 4
-.L_DAT_060135C4_060083A8:
-    .4byte DAT_060135C4
-.L_DAT_060135C8_060083AC:
-    .4byte DAT_060135C8
-.L_DAT_060135C0_060083B0:
-    .4byte DAT_060135C0
+.L_link_receive_count_060083A8:
+    .4byte link_receive_count
+.L_link_receive_number_060083AC:
+    .4byte link_receive_number
+.L_link_receive_length_060083B0:
+    .4byte link_receive_length
 .L_060083B4:
     mov.w .L_wpool_060084D2, r1
     cmp/eq r1, r4

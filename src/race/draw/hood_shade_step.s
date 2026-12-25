@@ -39,7 +39,7 @@ hood_shade_step:
 .L_pool_0602ECE8:
     .4byte 0x25E3F800
 .L_pool_0602ECEC:
-    .4byte DAT_060520AB
+    .4byte UNDER_ROOF
 .L_TWO_PLAYER_0602ECF0:
     .4byte TWO_PLAYER
 .L_CURRENT_PLAYER_0602ECF4:

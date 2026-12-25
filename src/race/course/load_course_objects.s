@@ -59,51 +59,51 @@ load_course_objects:
     nop
     .balign 4
 .L_pool_06041118:
-    .4byte DAT_060530C0
+    .4byte COURSE_RANDOM
 .L_pool_0604111C:
-    .4byte DAT_06052E58
+    .4byte COURSE_TICKS
 .L_pool_06041120:
-    .4byte DAT_0605696A
+    .4byte COURSE_PICTURES
 .L_pool_06041124:
-    .4byte DAT_06054E8C
+    .4byte COURSE_MODEL_153
 .L_pool_06041128:
-    .4byte DAT_06054E90
+    .4byte COURSE_MODEL_154
 .L_pool_0604112C:
-    .4byte DAT_06054E94
+    .4byte COURSE_MODEL_155
 .L_pool_06041130:
-    .4byte DAT_06054E98
+    .4byte COURSE_MODEL_156
 .L_pool_06041134:
-    .4byte DAT_06054E9C
+    .4byte COURSE_MODEL_157
 .L_pool_06041138:
-    .4byte DAT_06054E5C
+    .4byte COURSE_MODEL_147
 .L_pool_0604113C:
-    .4byte DAT_06056976
+    .4byte WIN_PICTURES
 .L_pool_06041140:
-    .4byte DAT_06054EB8
+    .4byte COURSE_MODEL_15E
 .L_pool_06041144:
-    .4byte DAT_06054EBC
+    .4byte COURSE_MODEL_15F
 .L_pool_06041148:
-    .4byte DAT_06054EC0
+    .4byte COURSE_MODEL_160
 .L_pool_0604114C:
-    .4byte DAT_06054EC4
+    .4byte COURSE_MODEL_161
 .L_pool_06041150:
-    .4byte DAT_06054F40
+    .4byte COURSE_MODEL_180
 .L_pool_06041154:
-    .4byte DAT_06054F44
+    .4byte COURSE_MODEL_181
 .L_pool_06041158:
-    .4byte DAT_06056982
+    .4byte WIN_PICTURES_2
 .L_pool_0604115C:
-    .4byte DAT_06054EA0
+    .4byte COURSE_MODEL_158
 .L_pool_06041160:
-    .4byte DAT_06054EA4
+    .4byte COURSE_MODEL_159
 .L_pool_06041164:
-    .4byte DAT_06054EA8
+    .4byte COURSE_MODEL_15A
 .L_pool_06041168:
-    .4byte DAT_06054EAC
+    .4byte COURSE_MODEL_15B
 .L_pool_0604116C:
-    .4byte DAT_06054EB0
+    .4byte COURSE_MODEL_15C
 .L_pool_06041170:
-    .4byte DAT_06054EB4
+    .4byte COURSE_MODEL_15D
 .L_pool_06041174:
     .4byte DAT_0604EC56
 .L_pool_06041178:
@@ -111,7 +111,7 @@ load_course_objects:
 .L_COURSE_0604117C:
     .4byte COURSE
 .L_pool_06041180:
-    .4byte DAT_06056990
+    .4byte OBJECT_MODELS
 .L_pool_06041184:
     .4byte DAT_0604EC54
 .L_load_models_06041188:
@@ -121,11 +121,11 @@ load_course_objects:
 .L_load_textures_06041190:
     .4byte load_textures
 .L_pool_06041194:
-    .4byte DAT_06056A50
+    .4byte OBJECT_MODEL_30
 .L_pool_06041198:
-    .4byte DAT_06056A54
+    .4byte OBJECT_MODEL_31
 .L_pool_0604119C:
-    .4byte DAT_06056990
+    .4byte OBJECT_MODELS
 .L_move_texture_list_060411A0:
     .4byte move_texture_list
 .L_060411A4:
@@ -249,55 +249,55 @@ load_course_objects:
     .2byte 0x0440
     .balign 4
 .L_pool_0604128C:
-    .4byte DAT_06056900
+    .4byte COURSE_0_BLINK_PICTURES
 .L_pool_06041290:
-    .4byte DAT_06054C00
+    .4byte COURSE_MODEL_B0
 .L_pool_06041294:
-    .4byte DAT_06054C14
+    .4byte COURSE_MODEL_B5
 .L_pool_06041298:
-    .4byte DAT_06054C18
+    .4byte COURSE_MODEL_B6
 .L_pool_0604129C:
-    .4byte DAT_06054C30
+    .4byte COURSE_MODEL_BC
 .L_pool_060412A0:
-    .4byte DAT_06056908
+    .4byte SLOT_PICTURE
 .L_pool_060412A4:
-    .4byte DAT_06054C34
+    .4byte COURSE_MODEL_BD
 .L_pool_060412A8:
-    .4byte DAT_06054C38
+    .4byte COURSE_MODEL_BE
 .L_pool_060412AC:
-    .4byte DAT_06056976
+    .4byte WIN_PICTURES
 .L_pool_060412B0:
-    .4byte DAT_06054BF0
+    .4byte COURSE_MODEL_AC
 .L_pool_060412B4:
-    .4byte DAT_06054BF8
+    .4byte COURSE_MODEL_AE
 .L_pool_060412B8:
-    .4byte DAT_06054BE8
+    .4byte COURSE_MODEL_AA
 .L_pool_060412BC:
     .4byte 0x002FC233
 .L_pool_060412C0:
-    .4byte DAT_060568C4
+    .4byte BOARD_DIGITS
 .L_pool_060412C4:
-    .4byte DAT_060568EC
+    .4byte BOARD_DIGIT_PICTURES
 .L_pool_060412C8:
-    .4byte DAT_06054BEC
+    .4byte COURSE_MODEL_AB
 .L_pool_060412CC:
-    .4byte DAT_06054BF4
+    .4byte COURSE_MODEL_AD
 .L_pool_060412D0:
-    .4byte DAT_06054C04
+    .4byte COURSE_MODEL_B1
 .L_pool_060412D4:
-    .4byte DAT_06054C0C
+    .4byte COURSE_MODEL_B3
 .L_pool_060412D8:
-    .4byte DAT_06054C08
+    .4byte COURSE_MODEL_B2
 .L_pool_060412DC:
-    .4byte DAT_06054C10
+    .4byte COURSE_MODEL_B4
 .L_pool_060412E0:
-    .4byte DAT_06054C1C
+    .4byte COURSE_MODEL_B7
 .L_pool_060412E4:
-    .4byte DAT_06054C28
+    .4byte COURSE_MODEL_BA
 .L_pool_060412E8:
-    .4byte DAT_06054C24
+    .4byte COURSE_MODEL_B9
 .L_pool_060412EC:
-    .4byte DAT_06054C20
+    .4byte COURSE_MODEL_B8
 .L_060412F0:
     bsr keep_moving_pictures
     nop

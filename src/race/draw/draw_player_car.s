@@ -188,19 +188,19 @@ draw_player_car:
 .L_matrix_push_copy_06040774:
     .4byte matrix_push_copy
 .L_pool_06040778:
-    .4byte DAT_060565E4
+    .4byte CAR_MODEL_5
 .L_draw_model_0604077C:
     .4byte draw_model
 .L_matrix_translate_y_06040780:
     .4byte matrix_translate_y
 .L_pool_06040784:
-    .4byte DAT_060565BC
+    .4byte PLAYER_WHEEL_TEXTURES
 .L_pool_06040788:
-    .4byte DAT_06056578
+    .4byte PLAYER_CAR_MODELS
 .L_pool_0604078C:
-    .4byte DAT_06052E58
+    .4byte COURSE_TICKS
 .L_pool_06040790:
-    .4byte DAT_060565C8
+    .4byte WHEEL_PICTURE
 .L_06040794:
     tst #0x10, r0
     bf .L_0604079C

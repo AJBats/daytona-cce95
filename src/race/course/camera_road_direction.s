@@ -74,12 +74,12 @@ camera_road_direction:
 .L_pool_0602A9D8:
     .4byte 0x00000056
 .L_pool_0602A9DC:
-    .4byte DAT_06051668
+    .4byte VIEW_ROAD_DIRECTION
 .L_pool_0602A9E0:
     .4byte 0x0000006F
 .L_pool_0602A9E4:
-    .4byte DAT_06051BA0
+    .4byte SECTOR_STEP
 .L_pool_0602A9E8:
-    .4byte DAT_0605166A
+    .4byte VIEW_ALONG_ROAD
 .L_pool_0602A9EC:
     .4byte 0x0000006E

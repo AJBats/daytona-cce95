@@ -97,7 +97,7 @@ draw_sparks_and_smoke:
 .L_matrix_rotate_y_06040904:
     .4byte matrix_rotate_y
 .L_pool_06040908:
-    .4byte DAT_060565F4
+    .4byte CAR_MODEL_9
 .L_draw_model_0604090C:
     .4byte draw_model
 .L_matrix_push_copy_06040910:
@@ -230,7 +230,7 @@ draw_sparks_and_smoke:
 .L_matrix_rotate_y_060409FC:
     .4byte matrix_rotate_y
 .L_pool_06040A00:
-    .4byte DAT_060565F4
+    .4byte CAR_MODEL_9
 .L_draw_model_06040A04:
     .4byte draw_model
 .L_matrix_push_copy_06040A08:
@@ -246,7 +246,7 @@ draw_sparks_and_smoke:
 .L_matrix_translate_by_06040A1C:
     .4byte matrix_translate_by
 .L_pool_06040A20:
-    .4byte DAT_06052E58
+    .4byte COURSE_TICKS
 .L_pool_06040A24:
     .2byte 0x0000
 .L_wpool_06040A26:
@@ -261,13 +261,13 @@ draw_sparks_and_smoke:
     .2byte 0xC666
     .balign 4
 .L_pool_06040A30:
-    .4byte DAT_06056650
+    .4byte CAR_MODEL_20
 .L_wpool_06040A34:
-    .4byte DAT_06056658
+    .4byte CAR_MODEL_22
 .L_wpool_06040A38:
-    .4byte DAT_0605665C
+    .4byte CAR_MODEL_23
 .L_wpool_06040A3C:
-    .4byte DAT_06056654
+    .4byte CAR_MODEL_21
     .balign 4
 .L_pool_06040A40:
     .byte 0x00, 0x00 /* UNKNOWN 0x0000 */

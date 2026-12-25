@@ -162,15 +162,15 @@ loose_things_step:
     .2byte 0x1999
     .balign 4
 .L_pool_06042774:
-    .4byte DAT_06053640
+    .4byte LOOSE_THINGS_SET
 .L_ground_at_height_06042778:
     .4byte ground_at_height
 .L_atan2_0604277C:
     .4byte atan2
 .L_pool_06042780:
-    .4byte DAT_060530C4
+    .4byte LOOSE_THINGS
 .L_pool_06042784:
-    .4byte DAT_0605363C
+    .4byte LOOSE_THING_COUNT
 .L_pool_06042788:
     .4byte DAT_06050D58
 .L_pool_0604278C:
@@ -180,7 +180,7 @@ loose_things_step:
 .L_multiply_fixed_06042794:
     .4byte multiply_fixed
 .L_pool_06042798:
-    .4byte DAT_0605363E
+    .4byte LOOSE_THING_HITS
 .L_divide_long_0604279C:
     .4byte divide_long
 .L_pool_060427A0:

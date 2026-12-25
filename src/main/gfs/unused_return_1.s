@@ -5,13 +5,13 @@ unused_return_1:
     rts
     mov #0x1, r0
     .balign 4
-.L_DAT_06011B24_0600D380:
-    .4byte DAT_06011B24
+.L_drive_sectors_in_routines_0600D380:
+    .4byte drive_sectors_in_routines
 .L_pool_0600D384:
     .4byte 0x0000FFFF
-.L_DAT_06011B28_0600D388:
-    .4byte DAT_06011B28
-.L_DAT_06011B2C_0600D38C:
-    .4byte DAT_06011B2C
-.L_DAT_06011B30_0600D390:
-    .4byte DAT_06011B30
+.L_drive_get_block_routines_0600D388:
+    .4byte drive_get_block_routines
+.L_drive_start_copy_routines_0600D38C:
+    .4byte drive_start_copy_routines
+.L_drive_end_copy_routines_0600D390:
+    .4byte drive_end_copy_routines

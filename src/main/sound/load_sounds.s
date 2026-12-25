@@ -33,9 +33,9 @@ load_sounds:
     bsr run_sound_commands
     nop
     extu.b r10, r5
-    mov.l .L_DAT_06019A00_06007760, r0
+    mov.l .L_sound_area_maps_06007760, r0
     mov #0x0, r4
-    mov.l .L_DAT_060199E0_06007768, r3
+    mov.l .L_sound_area_map_sizes_06007768, r3
     shll2 r5
     mov.l .L_pool_06007764, r7
     mov.l r5, @r15
@@ -85,18 +85,18 @@ load_sounds:
     bra .L_060077A8
     nop
 .L_060076FA:
-    mov.l .L_DAT_060119A0_06007778, r4
+    mov.l .L_daytona_snd_name_06007778, r4
     bra .L_060077A4
     mov r13, r5
 .L_06007700:
     mov.b @r4, r0
     tst r0, r0
     bt .L_0600770C
-    mov.l .L_DAT_060119AC_0600777C, r4
+    mov.l .L_dayt2pm_snd_name_0600777C, r4
     bra .L_06007710
     mov r13, r5
 .L_0600770C:
-    mov.l .L_DAT_060119B8_06007780, r4
+    mov.l .L_dayt2p_snd_name_06007780, r4
     mov r13, r5
 .L_06007710:
     jsr @r14
@@ -104,22 +104,22 @@ load_sounds:
     bra .L_060077A8
     nop
 .L_06007718:
-    mov.l .L_DAT_060119C4_06007784, r4
+    mov.l .L_select_snd_name_06007784, r4
     bra .L_060077A4
     mov r13, r5
 .L_0600771E:
-    mov.l .L_DAT_060119D0_06007788, r4
+    mov.l .L_day3_1p_snd_name_06007788, r4
     bra .L_060077A4
     mov r13, r5
 .L_06007724:
     mov.b @r4, r0
     tst r0, r0
     bt .L_06007730
-    mov.l .L_DAT_060119DC_0600778C, r4
+    mov.l .L_day3_2pm_snd_name_0600778C, r4
     bra .L_06007734
     mov r13, r5
 .L_06007730:
-    mov.l .L_DAT_060119EC_06007790, r4
+    mov.l .L_day3_2p_snd_name_06007790, r4
     mov r13, r5
 .L_06007734:
     jsr @r14
@@ -127,19 +127,19 @@ load_sounds:
     bra .L_060077A8
     nop
 .L_0600773C:
-    mov.l .L_DAT_060119F8_06007794, r4
+    mov.l .L_day4_1p_snd_name_06007794, r4
     bra .L_060077A4
     mov r13, r5
 .L_06007742:
     mov.b @r4, r0
     tst r0, r0
     bt .L_0600774E
-    mov.l .L_DAT_06011A04_06007798, r4
+    mov.l .L_day4_2pm_snd_name_06007798, r4
     bra .L_06007752
     mov r13, r5
 .L_0600774E:
     mov r13, r5
-    mov.l .L_DAT_06011A14_0600779C, r4
+    mov.l .L_day4_2p_snd_name_0600779C, r4
 .L_06007752:
     jsr @r14
     nop
@@ -149,40 +149,40 @@ load_sounds:
     .balign 4
 .L_sound_set_0600775C:
     .4byte sound_set
-.L_DAT_06019A00_06007760:
-    .4byte DAT_06019A00
+.L_sound_area_maps_06007760:
+    .4byte sound_area_maps
 .L_pool_06007764:
     .4byte 0x25A0A000
-.L_DAT_060199E0_06007768:
-    .4byte DAT_060199E0
+.L_sound_area_map_sizes_06007768:
+    .4byte sound_area_map_sizes
 .L_pool_0600776C:
     .4byte 0x25A00483
 .L_pool_06007770:
     .4byte 0x25A0B000
 .L_load_file_06007774:
     .4byte load_file
-.L_DAT_060119A0_06007778:
-    .4byte DAT_060119A0
-.L_DAT_060119AC_0600777C:
-    .4byte DAT_060119AC
-.L_DAT_060119B8_06007780:
-    .4byte DAT_060119B8
-.L_DAT_060119C4_06007784:
-    .4byte DAT_060119C4
-.L_DAT_060119D0_06007788:
-    .4byte DAT_060119D0
-.L_DAT_060119DC_0600778C:
-    .4byte DAT_060119DC
-.L_DAT_060119EC_06007790:
-    .4byte DAT_060119EC
-.L_DAT_060119F8_06007794:
-    .4byte DAT_060119F8
-.L_DAT_06011A04_06007798:
-    .4byte DAT_06011A04
-.L_DAT_06011A14_0600779C:
-    .4byte DAT_06011A14
+.L_daytona_snd_name_06007778:
+    .4byte daytona_snd_name
+.L_dayt2pm_snd_name_0600777C:
+    .4byte dayt2pm_snd_name
+.L_dayt2p_snd_name_06007780:
+    .4byte dayt2p_snd_name
+.L_select_snd_name_06007784:
+    .4byte select_snd_name
+.L_day3_1p_snd_name_06007788:
+    .4byte day3_1p_snd_name
+.L_day3_2pm_snd_name_0600778C:
+    .4byte day3_2pm_snd_name
+.L_day3_2p_snd_name_06007790:
+    .4byte day3_2p_snd_name
+.L_day4_1p_snd_name_06007794:
+    .4byte day4_1p_snd_name
+.L_day4_2pm_snd_name_06007798:
+    .4byte day4_2pm_snd_name
+.L_day4_2p_snd_name_0600779C:
+    .4byte day4_2p_snd_name
 .L_060077A0:
-    mov.l .L_DAT_06011A20_060078A4, r4
+    mov.l .L_goal_snd_name_060078A4, r4
     mov r13, r5
 .L_060077A4:
     jsr @r14
@@ -190,7 +190,7 @@ load_sounds:
 .L_060077A8:
     mov.w .L_wpool_0600789A, r5
     mov r12, r4
-    mov.l .L_DAT_060199E0_060078B0, r3
+    mov.l .L_sound_area_map_sizes_060078B0, r3
     mov.l .L_pool_060078A8, r2
     mov.l .L_pool_060078AC, r6
     mov.b r5, @r2

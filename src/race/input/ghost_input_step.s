@@ -102,20 +102,20 @@ ghost_input_step:
 .L_pool_06044638:
     .4byte 0x00200000
 .L_pool_0604463C:
-    .4byte DAT_060540C4
+    .4byte RECORDING
 .L_PAD_COPIES_06044640:
     .4byte PAD_COPIES
 .L_pool_06044644:
-    .4byte DAT_060540BA
+    .4byte PLAYER_CONFIG_PAD
 .L_pool_06044648:
-    .4byte DAT_060540E8
+    .4byte GHOST_PAD_WAS
 .L_pool_0604464C:
-    .4byte DAT_060540CC
+    .4byte GHOST_NEXT
 .L_pool_06044650:
-    .4byte DAT_060540C8
+    .4byte GHOST_RECORDING
 .L_TWO_CARS_06044654:
     .4byte TWO_CARS
 .L_pool_06044658:
-    .4byte DAT_06054100
+    .4byte PAD_COPIES_2
 .L_pool_0604465C:
-    .4byte DAT_060540BB
+    .4byte PLAYER_CONFIG_2

@@ -230,23 +230,23 @@ draw_view_two_player:
 .L_draw_player_car_0602ADE4:
     .4byte draw_player_car
 .L_pool_0602ADE8:
-    .4byte DAT_060520BE
+    .4byte PIT_CLOCK_STOPS
 .L_CARS_0602ADEC:
     .4byte CARS
 .L_pool_0602ADF0:
     .4byte 0x000001D8
 .L_pool_0602ADF4:
-    .4byte DAT_06054921
+    .4byte COURSE_OBJECTS_LOADED
 .L_pool_0602ADF8:
-    .4byte DAT_0605173C
+    .4byte SECTORS_DRAWN
 .L_pool_0602ADFC:
-    .4byte DAT_0605193C
+    .4byte SECTORS_DRAWN_2
 .L_draw_course_objects_0602AE00:
     .4byte draw_course_objects
 .L_draw_start_lights_0602AE04:
     .4byte draw_start_lights
 .L_pool_0602AE08:
-    .4byte DAT_060520C6
+    .4byte PIT_CREW_ON
 .L_draw_pit_crew_0602AE0C:
     .4byte draw_pit_crew
 .L_pool_0602AE10:

@@ -70,13 +70,13 @@ draw_radar:
     .2byte 0x0000
     .balign 4
 .L_pool_06044768:
-    .4byte DAT_06054910
+    .4byte VDP1_NEXT
 .L_pool_0604476C:
-    .4byte DAT_060529A8
+    .4byte AI_CARS_FIRST
 .L_AI_CAR_COUNT_06044770:
     .4byte AI_CAR_COUNT
 .L_pool_06044774:
-    .4byte DAT_06054922
+    .4byte CARS_PLAYED
 .L_CARS_06044778:
     .4byte CARS
 .L_CAR_2_0604477C:

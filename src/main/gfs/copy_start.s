@@ -86,7 +86,7 @@ copy_start:
     mov #0x3, r13
 .L_0600DAE6:
     mov r13, r3
-    mov.l .L_DAT_06011B58_0600DBC4, r0
+    mov.l .L_copy_start_routines_0600DBC4, r0
     shll r13
     add r3, r13
     shll2 r13

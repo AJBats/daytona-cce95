@@ -40,10 +40,10 @@ play_cd_loop:
     .2byte 0x0081
     .2byte 0xFFFF
     .balign 4
-.L_DAT_06010AB8_06007AD8:
-    .4byte DAT_06010AB8
-.L_DAT_06011A72_06007ADC:
-    .4byte DAT_06011A72
+.L_song_controls_by_bank_06007AD8:
+    .4byte song_controls_by_bank
+.L_effect_return_values_06007ADC:
+    .4byte effect_return_values
 .L_cd_music_on_06007AE0:
     .4byte cd_music_on
 .L_cd_fade_state_06007AE4:

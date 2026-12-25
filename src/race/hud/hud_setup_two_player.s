@@ -252,17 +252,17 @@ hud_setup_two_player:
 .L_draw_course_picture_0602D970:
     .4byte draw_course_picture
 .L_pool_0602D974:
-    .4byte DAT_06051F82
+    .4byte STEERING_ALLOWED
 .L_pool_0602D978:
-    .4byte DAT_06051F97
+    .4byte WRONG_WAY_SIGN
 .L_pool_0602D97C:
-    .4byte DAT_06051F96
+    .4byte SECTION_SIGN_SHOWN
 .L_pool_0602D980:
-    .4byte DAT_06051F95
+    .4byte SECTION_SIGN_BLINK_TICKS
 .L_pool_0602D984:
-    .4byte DAT_06051F90
+    .4byte CLOCK_HIDDEN
 .L_pool_0602D988:
-    .4byte DAT_06051F91
+    .4byte CLOCK_BLINK_TICKS
 .L_pool_0602D98C:
     .4byte 0x002FC236
 .L_pool_0602D990:
@@ -286,7 +286,7 @@ hud_setup_two_player:
 .L_pool_0602D9B4:
     .4byte 0x002E1030
 .L_pool_0602D9B8:
-    .4byte DAT_06051CB5
+    .4byte RACE_LAPS_LOW
 .L_pool_0602D9BC:
     .4byte 0x002E1066
 .L_pool_0602D9C0:

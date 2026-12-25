@@ -58,7 +58,7 @@ draw_two_digits:
     .2byte 0xFFFF
     .balign 4
 .L_pool_0602E000:
-    .4byte DAT_06051F92
+    .4byte HUD_HIDDEN
 .L_pool_0602E004:
     .4byte 0x002E1236
 .L_pool_0602E008:

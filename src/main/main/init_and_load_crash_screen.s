@@ -6,7 +6,7 @@ init_and_load_crash_screen:
     sts.l pr, @-r15
     bsr init_all  /* CCE's init */
     nop
-    mova DAT_060059C8, r0
+    mova crash_bin_name, r0
     mov r0, r4
     mov.l .L_pool_060059B0, r5
     mov.l .L_load_file_060059B8, r0
@@ -72,6 +72,6 @@ init_and_load_crash_screen:
 .L_pool_060059C4:
     .4byte 0x40000000
     .balign 4
-DAT_060059C8:
+crash_bin_name:
     .asciz "CRASH.BIN"
     .balign 4

@@ -141,7 +141,7 @@ results_screen_start:
 .L_START_PAUSES_06032F44:
     .4byte START_PAUSES
 .L_pool_06032F48:
-    .4byte DAT_06052238
+    .4byte RESULTS_STEP
 .L_hud_off_06032F4C:
     .4byte hud_off
 .L_pool_06032F50:

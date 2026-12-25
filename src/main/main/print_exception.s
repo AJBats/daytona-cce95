@@ -30,14 +30,14 @@ print_exception:
     mov #0x9, r5
     jsr @r14
     mov #0x10, r4
-    mov.l .L_DAT_06011A80_06007E94, r4
+    mov.l .L_illegal_command_text_06007E94, r4
     bra .L_06007E5E
     mov r0, r5
 .L_06007E48:
     mov #0x9, r5
     jsr @r14
     mov #0x10, r4
-    mov.l .L_DAT_06011A94_06007E98, r4
+    mov.l .L_illegal_slot_text_06007E98, r4
     bra .L_06007E5E
     mov r0, r5
 .L_06007E54:
@@ -45,7 +45,7 @@ print_exception:
     jsr @r14
     mov #0x10, r4
     mov r0, r5
-    mov.l .L_DAT_06011AA4_06007E9C, r4
+    mov.l .L_address_error_text_06007E9C, r4
 .L_06007E5E:
     jsr @r13
     nop
@@ -77,11 +77,11 @@ print_exception:
     .4byte print_text
 .L_text_address_06007E90:
     .4byte text_address
-.L_DAT_06011A80_06007E94:
-    .4byte DAT_06011A80
-.L_DAT_06011A94_06007E98:
-    .4byte DAT_06011A94
-.L_DAT_06011AA4_06007E9C:
-    .4byte DAT_06011AA4
+.L_illegal_command_text_06007E94:
+    .4byte illegal_command_text
+.L_illegal_slot_text_06007E98:
+    .4byte illegal_slot_text
+.L_address_error_text_06007E9C:
+    .4byte address_error_text
 .L_print_hex_06007EA0:
     .4byte print_hex

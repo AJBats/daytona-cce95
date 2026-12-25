@@ -57,11 +57,11 @@ fade_out_hud_off_step:
 .L_hud_off_06031C40:
     .4byte hud_off
 .L_pool_06031C44:
-    .4byte DAT_06051F82
+    .4byte STEERING_ALLOWED
 .L_CAMERA_CAR_06031C48:
     .4byte CAMERA_CAR
 .L_pool_06031C4C:
-    .4byte DAT_060520CD
+    .4byte PLAYER_AHEAD
 .L_draw_win_and_lose_06031C50:
     .4byte draw_win_and_lose
 .L_player_chase_camera_step_06031C54:

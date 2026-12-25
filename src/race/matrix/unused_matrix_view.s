@@ -36,4 +36,4 @@ unused_matrix_view_at:
     nop
     .balign 4
 .L_pool_060451F4:
-    .4byte DAT_0605410C
+    .4byte MASTER_MATRICES

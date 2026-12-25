@@ -44,8 +44,8 @@ unused_unqueue_file:
     .4byte gfs_start_read
 .L_load_result_06005FB8:
     .4byte load_result
-.L_DAT_06010B24_06005FBC:
-    .4byte DAT_06010B24
+.L_read_buff_error_text_06005FBC:
+    .4byte read_buff_error_text
 .L_print_text_06005FC0:
     .4byte print_text
 .L_gfs_close_06005FC4:

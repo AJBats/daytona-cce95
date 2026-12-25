@@ -3,7 +3,7 @@
     .global gfs_drive_amount_in
 gfs_drive_amount_in:
     add #-0x4, r15
-    mov.l .L_DAT_06011B24_0600D380, r1
+    mov.l .L_drive_sectors_in_routines_0600D380, r1
     mov #0x0, r6
     mov.l .L_pool_0600D384, r5
     add #0xC, r4

@@ -58,7 +58,7 @@ draw_start_lights:
 .L_double_to_long_060433E0:
     .4byte double_to_long
 .L_pool_060433E4:
-    .4byte DAT_06054044
+    .4byte START_LIGHTS
 .L_draw_start_lights_one_060433E8:
     .4byte draw_start_lights_one
 .L_draw_start_lights_four_060433EC:

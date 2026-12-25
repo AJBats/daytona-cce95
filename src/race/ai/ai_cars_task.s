@@ -114,13 +114,13 @@ ai_cars_task:
 .L_PAUSED_0603C684:
     .4byte PAUSED
 .L_pool_0603C688:
-    .4byte DAT_06051614
+    .4byte DEBUG_CAMERA_ON
 .L_CARS_0603C68C:
     .4byte CARS
 .L_pool_0603C690:
     .4byte 0x002FC233
 .L_pool_0603C694:
-    .4byte DAT_0605160A
+    .4byte RIVALS_ON
 .L_ai_cars_step_call_0603C698:
     .4byte ai_cars_step_call
 .L_ai_cars_step_two_player_call_0603C69C:

@@ -81,7 +81,7 @@ gfs_read_volume:
     mov.l @(8, r13), r13
     tst r13, r13
     bf .L_0600B58E
-    mov.l .L_DAT_06011B14_0600B668, r5
+    mov.l .L_cd001_text_0600B668, r5
     mov.l @r15, r4
     mov.l .L_compare_bytes_0600B66C, r3
     jsr @r3

@@ -75,7 +75,7 @@ draw_gearbox_sign:
 .L_replay_sign_setup_0602CF90:
     .4byte replay_sign_setup
 .L_pool_0602CF94:
-    .4byte DAT_06054928
+    .4byte BACKGROUND_CHOICE
 .L_pool_0602CF98:
     .4byte 0x25F80112
 .L_fade_in_0602CF9C:
@@ -83,7 +83,7 @@ draw_gearbox_sign:
 .L_IS_ATTRACT_0602CFA0:
     .4byte IS_ATTRACT
 .L_pool_0602CFA4:
-    .4byte DAT_06051F92
+    .4byte HUD_HIDDEN
 .L_TWO_PLAYER_0602CFA8:
     .4byte TWO_PLAYER
 .L_put_hood_0602CFAC:
@@ -91,11 +91,11 @@ draw_gearbox_sign:
 .L_put_hood_two_player_0602CFB0:
     .4byte put_hood_two_player
 .L_pool_0602CFB4:
-    .4byte DAT_06051F8C
+    .4byte HOOD_FLAG_A
 .L_pool_0602CFB8:
-    .4byte DAT_06051F8E
+    .4byte HOOD_FLAG_B
 .L_pool_0602CFBC:
-    .4byte DAT_060523C0
+    .4byte CARS_MANUAL
 .L_pool_0602CFC0:
     .4byte 0x002E1054
 .L_pool_0602CFC4:

@@ -69,7 +69,7 @@ course_list_own_draw:  /* 06029D8C's steps, with the list for the run */
 .L_pool_course_list_cce_draw_at:
     .4byte draw_course
 .L_pool_course_list_flags_at:
-    .4byte DAT_0605173C
+    .4byte SECTORS_DRAWN
 .L_pool_course_list_clear_at:
     .4byte clear_sectors_drawn
 .L_pool_course_list_cam_at:

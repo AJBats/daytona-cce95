@@ -20,11 +20,11 @@ copy_room_left:
     .4byte 0x02000000
 .L_pool_0600DBB8:
     .4byte 0x05900000
-.L_DAT_06011B54_0600DBBC:
-    .4byte DAT_06011B54
+.L_copy_can_start_routines_0600DBBC:
+    .4byte copy_can_start_routines
 .L_gfs_drive_start_copy_0600DBC0:
     .4byte gfs_drive_start_copy
-.L_DAT_06011B58_0600DBC4:
-    .4byte DAT_06011B58
-.L_DAT_06011B5C_0600DBC8:
-    .4byte DAT_06011B5C
+.L_copy_start_routines_0600DBC4:
+    .4byte copy_start_routines
+.L_copy_is_busy_routines_0600DBC8:
+    .4byte copy_is_busy_routines

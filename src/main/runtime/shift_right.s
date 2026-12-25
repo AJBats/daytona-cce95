@@ -9,7 +9,7 @@ shift_right:
     cmp/ge r2, r1
     bt .L_06008DCC
 FUN_06008DB4:
-    mov.l .L_DAT_06008D88_06008DC8, r2
+    mov.l .L_shift_right_steps_06008DC8, r2
     add r1, r2
     mov.b @r2, r2
     mov.l .L_pool_06008DC4, r1
@@ -20,8 +20,8 @@ FUN_06008DB4:
     .balign 4
 .L_pool_06008DC4:
     .4byte .L_06008DD2
-.L_DAT_06008D88_06008DC8:
-    .4byte DAT_06008D88
+.L_shift_right_steps_06008DC8:
+    .4byte shift_right_steps
 .L_06008DCC:
     mov #0x0, r0
     rts

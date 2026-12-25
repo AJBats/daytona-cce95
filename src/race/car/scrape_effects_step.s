@@ -123,9 +123,9 @@ scrape_effects_step:
     .2byte 0xFFFF
     .balign 4
 .L_pool_06038EAC:
-    .4byte DAT_060527D4
+    .4byte CONTACT_SOUND_WAIT_B
 .L_pool_06038EB0:
-    .4byte DAT_060527D0
+    .4byte CONTACT_SOUND_WAIT_A
 .L_06038EB4:
     mov #CAR_PLAYER, r0
     mov.b @(r0, r14), r0

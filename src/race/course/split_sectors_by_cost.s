@@ -91,7 +91,7 @@ split_sectors_by_cost:
     mov r1, r7
     .balign 4
 .L_pool_06029F0C:
-    .4byte DAT_0605173C
+    .4byte SECTORS_DRAWN
 .L_clear_sectors_drawn_06029F10:
     .4byte clear_sectors_drawn
 .L_CAMERA_06029F14:
@@ -108,27 +108,27 @@ split_sectors_by_cost:
 .L_pool_06029F28:
     .4byte 0x00000052
 .L_pool_06029F2C:
-    .4byte DAT_060520C6
+    .4byte PIT_CREW_ON
 .L_CURRENT_PLAYER_06029F30:
     .4byte CURRENT_PLAYER
 .L_pool_06029F34:
-    .4byte DAT_06054930
+    .4byte SECTOR_MASK
 .L_pool_06029F38:
     .4byte 0x0000006F
 .L_pool_06029F3C:
-    .4byte DAT_06051614
+    .4byte DEBUG_CAMERA_ON
 .L_pool_06029F40:
-    .4byte DAT_06051610
+    .4byte DEBUG_SECTOR_COUNT
 .L_pool_06029F44:
     .4byte 0x00000068
 .L_pool_06029F48:
-    .4byte DAT_06051BA0
+    .4byte SECTOR_STEP
 .L_pool_06029F4C:
     .4byte main_wait_slave
 .L_pool_06029F50:
     .4byte 0x06005100
 .L_pool_06029F54:
-    .4byte DAT_0605450C
+    .4byte SLAVE_MATRICES
 .L_draw_sectors_slave_06029F58:
     .4byte draw_sectors_slave
 .L_pool_06029F5C:
@@ -136,7 +136,7 @@ split_sectors_by_cost:
 .L_pool_06029F60:
     .4byte 0x00008000
 .L_pool_06029F64:
-    .4byte DAT_06051738
+    .4byte COURSE_MODEL_LIST
 .L_wpool_06029F68:
 DAT_06029F68:
     .2byte 0x0000

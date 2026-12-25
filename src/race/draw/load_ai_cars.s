@@ -54,19 +54,19 @@ load_ai_cars:
     .2byte 0xFFFF
     .balign 4
 .L_pool_060404DC:
-    .4byte DAT_0605669C
+    .4byte CAR_MODEL_33
 .L_pool_060404E0:
-    .4byte DAT_060566A0
+    .4byte CAR_MODEL_34
 .L_pool_060404E4:
-    .4byte DAT_060566A4
+    .4byte CAR_MODEL_35
 .L_pool_060404E8:
-    .4byte DAT_060566A8
+    .4byte CAR_MODEL_36
 .L_pool_060404EC:
-    .4byte DAT_060566AC
+    .4byte CAR_MODEL_37
 .L_pool_060404F0:
-    .4byte DAT_060566B0
+    .4byte CAR_MODEL_38
 .L_pool_060404F4:
-    .4byte DAT_060565D0
+    .4byte CAR_MODELS
 .L_pool_060404F8:
     .4byte DAT_06050B78
 .L_load_models_060404FC:
@@ -76,31 +76,31 @@ load_ai_cars:
 .L_load_textures_06040504:
     .4byte load_textures
 .L_pool_06040508:
-    .4byte DAT_060568AC
+    .4byte CAR_MODEL_B7
 .L_pool_0604050C:
-    .4byte DAT_060568B0
+    .4byte CAR_MODEL_B8
 .L_pool_06040510:
-    .4byte DAT_060565D0
+    .4byte CAR_MODELS
 .L_move_texture_list_06040514:
     .4byte move_texture_list
 .L_pool_06040518:
-    .4byte DAT_060565D4
+    .4byte CAR_MODEL_1
 .L_pool_0604051C:
-    .4byte DAT_060565C8
+    .4byte WHEEL_PICTURE
 .L_pool_06040520:
-    .4byte DAT_06054922
+    .4byte CARS_PLAYED
 .L_TWO_CARS_06040524:
     .4byte TWO_CARS
 .L_pool_06040528:
-    .4byte DAT_060565CA
+    .4byte SHARED_CAR_PICTURES
 .L_pool_0604052C:
-    .4byte DAT_060565D8
+    .4byte CAR_MODEL_2
 .L_pool_06040530:
-    .4byte DAT_060565DC
+    .4byte CAR_MODEL_3
 .L_pool_06040534:
-    .4byte DAT_060565E0
+    .4byte CAR_MODEL_4
 .L_pool_06040538:
-    .4byte DAT_060565B8
+    .4byte AI_CARS_WITH_BODY
 .L_pool_0604053C:
     .4byte DAT_06050B90
 .L_pool_06040540:
@@ -164,18 +164,18 @@ load_ai_cars:
 .L_pool_060405A8:
     .4byte DAT_06050BE4
 .L_pool_060405AC:
-    .4byte DAT_060568BC
+    .4byte CAR_MODEL_BB
 .L_pool_060405B0:
-    .4byte DAT_060568C0
+    .4byte CAR_MODEL_BC
 .L_pool_060405B4:
-    .4byte DAT_060566C8
+    .4byte CAR_MODEL_3E
 .L_move_texture_list_060405B8:
     .4byte move_texture_list
 .L_pool_060405BC:
-    .4byte DAT_06056670
+    .4byte CAR_MODEL_28
 .L_pool_060405C0:
-    .4byte DAT_060565C4
+    .4byte AI_WHEEL_TEXTURE
 .L_pool_060405C4:
-    .4byte DAT_060565D4
+    .4byte CAR_MODEL_1
 .L_pool_060405C8:
-    .4byte DAT_060565C8
+    .4byte WHEEL_PICTURE

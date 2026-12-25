@@ -77,17 +77,17 @@ draw_map_cars:
     .2byte CAR_MANUAL
     .balign 4
 .L_pool_060448D0:
-    .4byte DAT_06054910
+    .4byte VDP1_NEXT
 .L_COURSE_060448D4:
     .4byte COURSE
 .L_pool_060448D8:
-    .4byte DAT_06054922
+    .4byte CARS_PLAYED
 .L_AI_CAR_COUNT_060448DC:
     .4byte AI_CAR_COUNT
 .L_pool_060448E0:
-    .4byte DAT_060529AD
+    .4byte AI_CARS_DONE
 .L_pool_060448E4:
-    .4byte DAT_060529AE
+    .4byte AI_CARS_ORDER
 .L_pool_060448E8:
     .4byte 0x060FD400
 .L_pool_060448EC:

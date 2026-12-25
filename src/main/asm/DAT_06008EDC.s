@@ -1,8 +1,9 @@
-/* DAT_06008EDC: CCE's 06008EDC-06008F1F, data */
+/* copy_struct_routines: CCE's 06008EDC-06008F1F, data */
     .balign 4
-    .global DAT_06008EDC
+    .global copy_struct_routines
     .balign 4
-DAT_06008EDC:
+    /* Where copy_struct goes on, by the length. */
+copy_struct_routines:
     .4byte .L_06008ED8
     .4byte .L_06008ED6
     .4byte .L_06008ED2

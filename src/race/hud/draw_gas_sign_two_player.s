@@ -38,7 +38,7 @@ draw_gas_sign_two_player:
     .2byte 0x0706
     .balign 4
 .L_pool_0602EE18:
-    .4byte DAT_06051FA4
+    .4byte COLOR_OFFSET_A
 .L_pool_0602EE1C:
     .4byte 0x002FC21C
 .L_pool_0602EE20:
@@ -66,7 +66,7 @@ draw_gas_sign_two_player:
 .L_pool_0602EE4C:
     .4byte 0x25E6C60A
 .L_pool_0602EE50:
-    .4byte DAT_06051F92
+    .4byte HUD_HIDDEN
 .L_pool_0602EE54:
     .4byte 0x25E6A59A
 .L_pool_0602EE58:

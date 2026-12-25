@@ -68,7 +68,7 @@ horse_step:
     .2byte 0x0000
     .balign 4
 .L_pool_06040EF8:
-    .4byte DAT_06052E58
+    .4byte COURSE_TICKS
 .L_horse_frame_06040EFC:
     .4byte horse_frame
 .L_pool_06040F00:
@@ -178,9 +178,9 @@ horse_step:
 .L_matrix_store_06040FC4:
     .4byte matrix_store
 .L_pool_06040FC8:
-    .4byte DAT_06052E58
+    .4byte COURSE_TICKS
 .L_pool_06040FCC:
-    .4byte DAT_060566B8
+    .4byte CAR_MODEL_3A
 .L_puffs_step_06040FD0:
     .4byte puffs_step
 .L_pool_06040FD4:

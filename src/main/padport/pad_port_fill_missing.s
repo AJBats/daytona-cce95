@@ -7,8 +7,8 @@ pad_port_fill_missing:
     mov.l r12, @-r15
     sts.l pr, @-r15
     mov.w .L_wpool_0600C65A, r12
-    mov.l .L_DAT_06013654_0600C670, r13
-    mov.l .L_DAT_060136B4_0600C674, r14
+    mov.l .L_pad_port_device_count_0600C670, r13
+    mov.l .L_pad_port_devices_left_0600C674, r14
     bra .L_0600C594
     nop
 .L_0600C580:
@@ -26,8 +26,8 @@ pad_port_fill_missing:
     mov.l @r14, r2
     cmp/pl r2
     bf .L_0600C5A8
-    mov.l .L_DAT_0601364A_0600C678, r3
-    mov.l .L_DAT_06013654_0600C670, r0
+    mov.l .L_pad_port_max_devices_0600C678, r3
+    mov.l .L_pad_port_device_count_0600C670, r0
     mov.w @r3, r1
     mov.l @r0, r2
     extu.w r1, r1

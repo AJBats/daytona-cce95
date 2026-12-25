@@ -14,9 +14,9 @@ dma_end_2:
     and r3, r0
     or #0xF0, r0
     ldc r0, sr
-    mov.l .L_DAT_0601361A_06009BCC, r2
+    mov.l .L_dma_running_2_06009BCC, r2
     mov #0x0, r3
-    mov.l .L_DAT_06013608_06009BD0, r5
+    mov.l .L_dma_old_routine_2_06009BD0, r5
     mov.l r2, @(4, r15)
     mov.b r3, @r2
     mov.l @r5, r5
@@ -24,7 +24,7 @@ dma_end_2:
     jsr @r2
     mov #0x49, r4
     mov.l .L_pool_06009BB8, r2
-    mov.l .L_DAT_06013614_06009BD4, r5
+    mov.l .L_dma_old_scu_routine_2_06009BD4, r5
     mov.l @r2, r3
     mov.l @r5, r5
     jsr @r3
@@ -48,25 +48,25 @@ dma_end_2:
 .L_wpool_06009BAA:
     .2byte 0xFF0F
     .balign 4
-.L_DAT_06013618_06009BAC:
-    .4byte DAT_06013618
-.L_DAT_06013600_06009BB0:
-    .4byte DAT_06013600
+.L_dma_running_06009BAC:
+    .4byte dma_running
+.L_dma_old_routines_06009BB0:
+    .4byte dma_old_routines
 .L_set_interrupt_routine_06009BB4:
     .4byte set_interrupt_routine
 .L_pool_06009BB8:
     .4byte 0x06000310
-.L_DAT_0601360C_06009BBC:
-    .4byte DAT_0601360C
-.L_DAT_06013619_06009BC0:
-    .4byte DAT_06013619
-.L_DAT_06013604_06009BC4:
-    .4byte DAT_06013604
-.L_DAT_06013610_06009BC8:
-    .4byte DAT_06013610
-.L_DAT_0601361A_06009BCC:
-    .4byte DAT_0601361A
-.L_DAT_06013608_06009BD0:
-    .4byte DAT_06013608
-.L_DAT_06013614_06009BD4:
-    .4byte DAT_06013614
+.L_dma_old_scu_routines_06009BBC:
+    .4byte dma_old_scu_routines
+.L_dma_running_1_06009BC0:
+    .4byte dma_running_1
+.L_dma_old_routine_1_06009BC4:
+    .4byte dma_old_routine_1
+.L_dma_old_scu_routine_1_06009BC8:
+    .4byte dma_old_scu_routine_1
+.L_dma_running_2_06009BCC:
+    .4byte dma_running_2
+.L_dma_old_routine_2_06009BD0:
+    .4byte dma_old_routine_2
+.L_dma_old_scu_routine_2_06009BD4:
+    .4byte dma_old_scu_routine_2

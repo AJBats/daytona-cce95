@@ -4,7 +4,7 @@
 unused_gfs_drive_ready:
     mov.l r14, @-r15
     add #-0x4, r15
-    mov.l .L_DAT_06011B24_0600D380, r1
+    mov.l .L_drive_sectors_in_routines_0600D380, r1
     mov r4, r14
     add #0xC, r14
     mov r14, r4

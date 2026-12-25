@@ -94,13 +94,13 @@ pit_stop_step:
     .2byte 0xFFFF
     .balign 4
 .L_pool_060316F0:
-    .4byte DAT_060520BE
+    .4byte PIT_CLOCK_STOPS
 .L_pool_060316F4:
-    .4byte DAT_060520C0
+    .4byte PIT_STEP
 .L_CAMERA_CAR_060316F8:
     .4byte CAMERA_CAR
 .L_pool_060316FC:
-    .4byte DAT_060520C2
+    .4byte PIT_TICKS
 .L_player_chase_camera_step_06031700:
     .4byte player_chase_camera_step
 .L_change_view_06031704:
@@ -250,7 +250,7 @@ pit_stop_step:
 .L_pit_camera_in_step_06031808:
     .4byte pit_camera_in_step
 .L_pool_0603180C:
-    .4byte DAT_060520C6
+    .4byte PIT_CREW_ON
 .L_pit_camera_low_06031810:
     .4byte pit_camera_low
 .L_pit_camera_stop_step_06031814:
@@ -264,7 +264,7 @@ pit_stop_step:
 .L_repair_car_06031824:
     .4byte repair_car
 .L_pool_06031828:
-    .4byte DAT_060520BE
+    .4byte PIT_CLOCK_STOPS
 .L_pit_sign_clear_0603182C:
     .4byte pit_sign_clear
 .L_player_chase_camera_step_06031830:
@@ -274,8 +274,8 @@ pit_stop_step:
 .L_change_view_06031838:
     .4byte change_view
 .L_pool_0603183C:
-    .4byte DAT_06051F82
+    .4byte STEERING_ALLOWED
 .L_pool_06031840:
-    .4byte DAT_060520B8
+    .4byte IN_PIT_LANE
 .L_pit_crew_step_06031844:
     .4byte pit_crew_step

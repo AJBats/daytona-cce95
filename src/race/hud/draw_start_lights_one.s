@@ -66,6 +66,6 @@ draw_start_lights_one:
 .L_matrix_rotate_x_060440D4:
     .4byte matrix_rotate_x
 .L_pool_060440D8:
-    .4byte DAT_060569B4
+    .4byte OBJECT_MODEL_9
 .L_draw_model_060440DC:
     .4byte draw_model

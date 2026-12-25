@@ -137,29 +137,29 @@ course_objects_step:
 .L_pool_06041864:
     .4byte 0x00640000
 .L_pool_06041868:
-    .4byte DAT_06052E58
+    .4byte COURSE_TICKS
 .L_pool_0604186C:
-    .4byte DAT_06053068
+    .4byte COURSE_3_BIRD_TICKS
 .L_COURSE_06041870:
     .4byte COURSE
 .L_pool_06041874:
-    .4byte DAT_06054BF0
+    .4byte COURSE_MODEL_AC
 .L_pool_06041878:
-    .4byte DAT_06051BA4
+    .4byte WIN_PICTURE
 .L_pool_0604187C:
-    .4byte DAT_06056976
+    .4byte WIN_PICTURES
 .L_pool_06041880:
-    .4byte DAT_06054C00
+    .4byte COURSE_MODEL_B0
 .L_pool_06041884:
-    .4byte DAT_06056900
+    .4byte COURSE_0_BLINK_PICTURES
 .L_PAD_COPIES_06041888:
     .4byte PAD_COPIES
 .L_CARS_0604188C:
     .4byte CARS
 .L_pool_06041890:
-    .4byte DAT_06052E60
+    .4byte SLOT_MACHINE
 .L_pool_06041894:
-    .4byte DAT_06054922
+    .4byte CARS_PLAYED
 .L_pool_06041898:
     .4byte 0x0000FF84
 .L_0604189C:
@@ -370,31 +370,31 @@ course_objects_step:
     .2byte 0xFFFF
     .balign 4
 .L_pool_06041A0C:
-    .4byte DAT_06056908
+    .4byte SLOT_PICTURE
 .L_pool_06041A10:
-    .4byte DAT_06054C30
+    .4byte COURSE_MODEL_BC
 .L_pool_06041A14:
-    .4byte DAT_06054C34
+    .4byte COURSE_MODEL_BD
 .L_pool_06041A18:
-    .4byte DAT_06054C38
+    .4byte COURSE_MODEL_BE
 .L_pool_06041A1C:
     .4byte 0x002FC233
 .L_pool_06041A20:
-    .4byte DAT_060568C4
+    .4byte BOARD_DIGITS
 .L_pool_06041A24:
-    .4byte DAT_060529AE
+    .4byte AI_CARS_ORDER
 .L_CARS_06041A28:
     .4byte CARS
 .L_pool_06041A2C:
-    .4byte DAT_06054922
+    .4byte CARS_PLAYED
 .L_CAR_2_06041A30:
     .4byte CAR_2
 .L_pool_06041A34:
-    .4byte DAT_06051CC2
+    .4byte RIVALS_FOR_PLACE
 .L_PLAYER_CONFIG_06041A38:
     .4byte PLAYER_CONFIG
 .L_pool_06041A3C:
-    .4byte DAT_060568EC
+    .4byte BOARD_DIGIT_PICTURES
 .L_pool_06041A40:
     .4byte DAT_06050C48
 .L_06041A44:
@@ -551,37 +551,37 @@ course_objects_step:
 .L_pool_06041B5C:
     .4byte DAT_06050C20
 .L_pool_06041B60:
-    .4byte DAT_06054BFC
+    .4byte COURSE_MODEL_AF
 .L_pool_06041B64:
-    .4byte DAT_06054E54
+    .4byte COURSE_MODEL_145
 .L_pool_06041B68:
-    .4byte DAT_0605690A
+    .4byte COURSE_1_PICTURES
 .L_pool_06041B6C:
-    .4byte DAT_06054E60
+    .4byte COURSE_MODEL_148
 .L_pool_06041B70:
     .4byte 0x002FC233
 .L_pool_06041B74:
-    .4byte DAT_0605691A
+    .4byte COURSE_1_MOVING_PICTURES
 .L_pool_06041B78:
-    .4byte DAT_06054E68
+    .4byte COURSE_MODEL_14A
 .L_pool_06041B7C:
-    .4byte DAT_06054E6C
+    .4byte COURSE_MODEL_14B
 .L_pool_06041B80:
-    .4byte DAT_06054E70
+    .4byte COURSE_MODEL_14C
 .L_pool_06041B84:
-    .4byte DAT_06054E74
+    .4byte COURSE_MODEL_14D
 .L_pool_06041B88:
-    .4byte DAT_06054E78
+    .4byte COURSE_MODEL_14E
 .L_pool_06041B8C:
-    .4byte DAT_06054E7C
+    .4byte COURSE_MODEL_14F
 .L_pool_06041B90:
-    .4byte DAT_06054E58
+    .4byte COURSE_MODEL_146
 .L_pool_06041B94:
-    .4byte DAT_06054E80
+    .4byte COURSE_MODEL_150
 .L_pool_06041B98:
-    .4byte DAT_06054E84
+    .4byte COURSE_MODEL_151
 .L_pool_06041B9C:
-    .4byte DAT_06054E88
+    .4byte COURSE_MODEL_152
 .L_06041BA0:
     bsr course_picture_step
     nop
@@ -728,11 +728,11 @@ course_objects_step:
 .L_CARS_06041C90:
     .4byte CARS
 .L_pool_06041C94:
-    .4byte DAT_06054922
+    .4byte CARS_PLAYED
 .L_pool_06041C98:
     .4byte 0x0000FF77
 .L_pool_06041C9C:
-    .4byte DAT_06052E78
+    .4byte STATUE
 .L_pool_06041CA0:
     .4byte 0x00010000
 .L_pool_06041CA4:
@@ -930,17 +930,17 @@ course_objects_step:
 .L_CARS_06041DFC:
     .4byte CARS
 .L_pool_06041E00:
-    .4byte DAT_06052E94
+    .4byte BIG_WHEEL
 .L_pool_06041E04:
-    .4byte DAT_06054922
+    .4byte CARS_PLAYED
 .L_pool_06041E08:
     .4byte 0x0000FF8B
 .L_pool_06041E0C:
     .4byte 0x002FC233
 .L_pool_06041E10:
-    .4byte DAT_06052E90
+    .4byte TRAIN_PLACE
 .L_pool_06041E14:
-    .4byte DAT_06056A14
+    .4byte OBJECT_MODEL_21
 .L_atan2_06041E18:
     .4byte atan2
 .L_pool_06041E1C:
@@ -1090,13 +1090,13 @@ course_objects_step:
 .L_pool_06041F1C:
     .4byte main_play_sound
 .L_pool_06041F20:
-    .4byte DAT_06052EA8
+    .4byte COURSE_3_BIRDS
 .L_pool_06041F24:
     .4byte DAT_06050C6C
 .L_pool_06041F28:
     .4byte 0x00800000
 .L_pool_06041F2C:
-    .4byte DAT_060530C0
+    .4byte COURSE_RANDOM
 .L_pool_06041F30:
     .4byte 0x00600000
 .L_pool_06041F34:
@@ -1255,9 +1255,9 @@ course_objects_step:
 .L_pool_06042050:
     .4byte 0x002FC233
 .L_pool_06042054:
-    .4byte DAT_06052E90
+    .4byte TRAIN_PLACE
 .L_pool_06042058:
-    .4byte DAT_06056A4C
+    .4byte OBJECT_MODEL_2F
 .L_pool_0604205C:
     .4byte main_play_sound
 .L_pool_06042060:
@@ -1265,7 +1265,7 @@ course_objects_step:
 .L_pool_06042064:
     .4byte DAT_06050D2C
 .L_pool_06042068:
-    .4byte DAT_0605306C
+    .4byte BALLOONS
 .L_sine_0604206C:
     .4byte sine
 .L_pool_06042070:
@@ -1275,10 +1275,10 @@ course_objects_step:
 .L_start_lights_draw_06042078:
     .4byte start_lights_draw
 .L_pool_0604207C:
-    .4byte DAT_06052E5C
+    .4byte COURSE_OBJECT_TICKS
 .L_pool_06042080:
-    .4byte DAT_060565D8
+    .4byte CAR_MODEL_2
 .L_pool_06042084:
-    .4byte DAT_060565CA
+    .4byte SHARED_CAR_PICTURES
 .L_pool_06042088:
-    .4byte DAT_06052E68
+    .4byte COURSE_PICTURE_TICKS

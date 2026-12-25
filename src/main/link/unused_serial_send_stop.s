@@ -38,13 +38,13 @@ unused_serial_send_stop:
     .2byte 0x1041
     .2byte 0xFFFF
     .balign 4
-.L_DAT_060135E8_06008A48:
-    .4byte DAT_060135E8
+.L_serial_dma_target_06008A48:
+    .4byte serial_dma_target
 .L_pool_06008A4C:
     .4byte 0x00FFFFFF
-.L_DAT_060135F0_06008A50:
-    .4byte DAT_060135F0
-.L_DAT_060135E4_06008A54:
-    .4byte DAT_060135E4
-.L_DAT_060135EC_06008A58:
-    .4byte DAT_060135EC
+.L_serial_dma_receive_count_06008A50:
+    .4byte serial_dma_receive_count
+.L_serial_dma_source_06008A54:
+    .4byte serial_dma_source
+.L_serial_dma_send_count_06008A58:
+    .4byte serial_dma_send_count

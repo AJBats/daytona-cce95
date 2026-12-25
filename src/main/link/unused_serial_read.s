@@ -59,10 +59,10 @@ unused_serial_read:
     .2byte 0x0087
     .2byte 0xFFFF
     .balign 4
-.L_DAT_06011AC4_060088D8:
-    .4byte DAT_06011AC4
-.L_DAT_06011ACC_060088DC:
-    .4byte DAT_06011ACC
+.L_serial_clock_dividers_060088D8:
+    .4byte serial_clock_dividers
+.L_serial_clock_bits_060088DC:
+    .4byte serial_clock_bits
 .L_pool_060088E0:
     .4byte 0x00100000
 .L_divide_long_060088E4:

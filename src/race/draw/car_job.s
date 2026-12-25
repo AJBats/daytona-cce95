@@ -37,11 +37,11 @@ car_job_share_wait:
     lds.l @r15+, pr
     .balign 4
 .L_pool_car_job_ctx_slave:
-    .4byte DAT_0605450C
+    .4byte SLAVE_MATRICES
 .L_pool_car_job_ctx_master:
-    .4byte DAT_0605410C
+    .4byte MASTER_MATRICES
 .L_pool_car_job_cars_on_at:
-    .4byte DAT_0605160A
+    .4byte RIVALS_ON
 .L_pool_car_job_slave_job_at:
     .4byte attract_slave_draw  /* attract's slave_draw, which purges the cache, then slave_cars */
 .L_pool_0603E65C:

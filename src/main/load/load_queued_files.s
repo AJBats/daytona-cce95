@@ -68,7 +68,7 @@ load_queued_files:
     mov #0x5, r5
     jsr @r10
     mov #0xA, r4
-    mov.l .L_DAT_06010B24_06005FBC, r4
+    mov.l .L_read_buff_error_text_06005FBC, r4
     mov.l .L_print_text_06005FC0, r3
     jsr @r3
     mov r0, r5
@@ -129,7 +129,7 @@ load_queued_files:
     mov #0x5, r5
     jsr @r10
     mov #0xA, r4
-    mov.l .L_DAT_06010B24_06005FBC, r4
+    mov.l .L_read_buff_error_text_06005FBC, r4
     mov.l .L_print_text_06005FC0, r3
     jsr @r3
     mov r0, r5
@@ -190,7 +190,7 @@ load_queued_files:
     mov #0x5, r5
     jsr @r10
     mov #0xA, r4
-    mov.l .L_DAT_06010B24_06005FBC, r4
+    mov.l .L_read_buff_error_text_06005FBC, r4
     mov.l .L_print_text_06005FC0, r3
     jsr @r3
     mov r0, r5
@@ -251,7 +251,7 @@ load_queued_files:
     mov #0x5, r5
     jsr @r10
     mov #0xA, r4
-    mov.l .L_DAT_06010B24_06005FBC, r4
+    mov.l .L_read_buff_error_text_06005FBC, r4
     mov.l .L_print_text_06005FC0, r3
     jsr @r3
     mov r0, r5

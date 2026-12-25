@@ -32,8 +32,8 @@ check_soft_reset:
     .balign 4
 .L_boot_step_06005414:
     .4byte boot_step
-.L_DAT_06011F88_06005418:
-    .4byte DAT_06011F88
+.L_unused_boot_flag_06005418:
+    .4byte unused_boot_flag
 .L_pool_0600541C:
     .4byte 0x25F80000
 .L_pool_06005420:

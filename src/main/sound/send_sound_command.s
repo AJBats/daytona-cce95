@@ -58,14 +58,14 @@ send_sound_command:
     .2byte 0x0082
     .2byte 0xFFFF
     .balign 4
-.L_DAT_06011A20_060078A4:
-    .4byte DAT_06011A20
+.L_goal_snd_name_060078A4:
+    .4byte goal_snd_name
 .L_pool_060078A8:
     .4byte 0x25A00410
 .L_pool_060078AC:
     .4byte 0x25A00504
-.L_DAT_060199E0_060078B0:
-    .4byte DAT_060199E0
+.L_sound_area_map_sizes_060078B0:
+    .4byte sound_area_map_sizes
 .L_pool_060078B4:
     .4byte 0x25A004E0
 .L_pool_060078B8:

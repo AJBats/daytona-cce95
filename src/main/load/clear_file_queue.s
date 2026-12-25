@@ -71,12 +71,12 @@ clear_file_queue:
     .4byte gfs_set_copy_amount
     .4byte gfs_get_file_size
     .4byte gfs_start_read
-    .4byte DAT_06010AC8
+    .4byte load_error_text
 .L_print_hex_06005BEC:
     .4byte print_hex
 .L_load_result_06005BF0:
     .4byte load_result
-    .4byte DAT_06010AE0
+    .4byte max_request_16_text
 .L_load_file_now_06005BF8:
     .4byte load_file_now
 .L_gfs_step_06005BFC:
@@ -85,7 +85,7 @@ clear_file_queue:
     .4byte gfs_close
 .L_gfs_stop_06005C04:
     .4byte gfs_stop
-.L_DAT_06010AF4_06005C08:
-    .4byte DAT_06010AF4
+.L_abort_error_text_06005C08:
+    .4byte abort_error_text
 .L_gfs_close_all_06005C0C:
     .4byte gfs_close_all

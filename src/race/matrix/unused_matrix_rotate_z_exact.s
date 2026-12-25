@@ -43,9 +43,9 @@ unused_matrix_rotate_z_exact:
     mov r4, r0
     .balign 4
 .L_pool_06045280:
-    .4byte DAT_0605410C
+    .4byte MASTER_MATRICES
 .L_pool_06045284:
-    .4byte DAT_0605450C
+    .4byte SLAVE_MATRICES
     mov.l .L_pool_06045298, r4
     mov #-0x20, r1
     mov.w @(2, r1), r0
@@ -57,9 +57,9 @@ unused_matrix_rotate_z_exact:
     nop
     .balign 4
 .L_pool_06045298:
-    .4byte DAT_0605410C
+    .4byte MASTER_MATRICES
 .L_pool_0604529C:
-    .4byte DAT_0605450C
+    .4byte SLAVE_MATRICES
     mov #-0x20, r1
     mov.w @(2, r1), r0
     cmp/pz r0

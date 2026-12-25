@@ -82,4 +82,4 @@ split_sector_list:
     nop
     .balign 4
 .L_pool_0602A36C:
-    .4byte DAT_06051738
+    .4byte COURSE_MODEL_LIST

@@ -15,7 +15,7 @@ init_files:
     mov.l .L_text_address_06019230, r3
     jsr @r3
     mov #0x2, r4
-    mov.l .L_DAT_06019788_06019234, r4
+    mov.l .L_load_init_text_06019234, r4
     mov.l .L_print_text_06019238, r2
     jsr @r2
     mov r0, r5
@@ -37,7 +37,7 @@ init_files:
     bf/s .L_060191DA
     add #0x1, r4
     mov #0x23, r3
-    mov.l .L_DAT_0601315C_06019244, r2
+    mov.l .L_gfs_directory_record_06019244, r2
     mov.l r3, @r13
     mov #0x1, r3
     mov r2, r1
@@ -51,7 +51,7 @@ init_files:
     mov.l .L_watch_cd_drive_0601924C, r3
     jsr @r3
     mov.l r2, @r13
-    mov.l .L_DAT_0601315C_06019244, r6
+    mov.l .L_gfs_directory_record_06019244, r6
     mov #0x26, r1
     mov.l .L_gfs_memory_area_06019250, r5
     mov.l r1, @r13
@@ -74,16 +74,16 @@ init_files:
     .4byte not_loading
 .L_text_address_06019230:
     .4byte text_address
-.L_DAT_06019788_06019234:
-    .4byte DAT_06019788
+.L_load_init_text_06019234:
+    .4byte load_init_text
 .L_print_text_06019238:
     .4byte print_text
 .L_queue_next_0601923C:
     .4byte queue_next
 .L_queue_states_06019240:
     .4byte queue_states
-.L_DAT_0601315C_06019244:
-    .4byte DAT_0601315C
+.L_gfs_directory_record_06019244:
+    .4byte gfs_directory_record
 .L_pool_06019248:
     .4byte 0x002FE800
 .L_watch_cd_drive_0601924C:

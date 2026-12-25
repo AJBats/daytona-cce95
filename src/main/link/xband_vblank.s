@@ -12,8 +12,8 @@ xband_vblank:
     .4byte 0x06002FC8
 .L_xband_error_06007FC8:
     .4byte xband_error
-.L_DAT_06013374_06007FCC:
-    .4byte DAT_06013374
+.L_xband_call_data_06007FCC:
+    .4byte xband_call_data
 .L_pool_06007FD0:
     .4byte 0x20100063
 .L_pool_06007FD4:

@@ -33,8 +33,8 @@ link_check_reset_button:
     .balign 4
 .L_pool_06008060:
     .4byte 0x06002FC8
-.L_DAT_06013374_06008064:
-    .4byte DAT_06013374
+.L_xband_call_data_06008064:
+    .4byte xband_call_data
 .L_pool_06008068:
     .4byte 0x06002FBC
 .L_pool_0600806C:

@@ -78,7 +78,7 @@ draw_course_2_statue:
 .L_matrix_rotate_y_060436B4:
     .4byte matrix_rotate_y
 .L_pool_060436B8:
-    .4byte DAT_06051BA5
+    .4byte WENT_BACK
 .L_matrix_rotate_x_060436BC:
     .4byte matrix_rotate_x
 .L_pool_060436C0:
@@ -86,6 +86,6 @@ draw_course_2_statue:
 .L_matrix_scale_060436C4:
     .4byte matrix_scale
 .L_pool_060436C8:
-    .4byte DAT_060569C8
+    .4byte OBJECT_MODEL_E
 .L_draw_model_clipped_060436CC:
     .4byte draw_model_clipped

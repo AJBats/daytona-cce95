@@ -99,9 +99,9 @@ ai_car_pass_sound:
     .2byte 0x00FA
     .balign 4
 .L_pool_0603DE4C:
-    .4byte DAT_06052A04
+    .4byte AI_PLACE_WAS
 .L_pool_0603DE50:
-    .4byte DAT_06052A08
+    .4byte AI_SOUND_CAR
 .L_pool_0603DE54:
     .4byte 0x002FD728
 .L_pool_0603DE58:

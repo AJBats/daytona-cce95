@@ -37,7 +37,7 @@ copy_can_start:
     mov #0x3, r14
 .L_0600DA36:
     mov r14, r0
-    mov.l .L_DAT_06011B54_0600DBBC, r1
+    mov.l .L_copy_can_start_routines_0600DBBC, r1
     mov r14, r3
     shll r0
     add r3, r0

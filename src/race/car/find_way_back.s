@@ -91,11 +91,11 @@ find_way_back:
     .2byte 0xFFFF
     .balign 4
 .L_pool_060392A0:
-    .4byte DAT_06052804
+    .4byte WAY_BACK
 .L_pool_060392A4:
     .4byte DAT_06050160
 .L_pool_060392A8:
-    .4byte DAT_060529E4
+    .4byte AI_POINT_SECTORS
 .L_pool_060392AC:
     .4byte DAT_0604F9D0
 .L_COURSE_060392B0:

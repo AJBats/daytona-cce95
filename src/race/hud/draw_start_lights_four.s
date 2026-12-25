@@ -46,6 +46,6 @@ draw_start_lights_four:
 .L_matrix_translate_by_0604412C:
     .4byte matrix_translate_by
 .L_pool_06044130:
-    .4byte DAT_060569B0
+    .4byte OBJECT_MODEL_8
 .L_draw_model_06044134:
     .4byte draw_model

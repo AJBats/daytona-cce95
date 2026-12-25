@@ -32,11 +32,11 @@ wrong_way_step:
 .L_player_ahead_0602D2A0:
     .4byte player_ahead
 .L_pool_0602D2A4:
-    .4byte DAT_060520CD
+    .4byte PLAYER_AHEAD
 .L_pool_0602D2A8:
-    .4byte DAT_0605160A
+    .4byte RIVALS_ON
 .L_pool_0602D2AC:
-    .4byte DAT_06052416
+    .4byte CARS_PLACE
 .L_pool_0602D2B0:
     .4byte 0x002FC21C
 .L_draw_radar_0602D2B4:
@@ -44,7 +44,7 @@ wrong_way_step:
 .L_draw_map_cars_0602D2B8:
     .4byte draw_map_cars
 .L_pool_0602D2BC:
-    .4byte DAT_06051F97
+    .4byte WRONG_WAY_SIGN
 .L_CAMERAS_0602D2C0:
     .4byte CAMERAS
 .L_CURRENT_PLAYER_0602D2C4:

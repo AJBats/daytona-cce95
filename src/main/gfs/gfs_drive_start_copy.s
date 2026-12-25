@@ -3,7 +3,7 @@
     .global gfs_drive_start_copy
 gfs_drive_start_copy:
     add #-0x8, r15
-    mov.l .L_DAT_06011B2C_0600D38C, r1
+    mov.l .L_drive_start_copy_routines_0600D38C, r1
     mov r5, r3
     mov.l r5, @r15
     mov.l @(28, r3), r2

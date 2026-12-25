@@ -51,16 +51,16 @@ draw_loose_things:
 .L_pool_0604262C:
     .4byte DAT_0604EC6C
 .L_pool_06042630:
-    .4byte DAT_060530C4
+    .4byte LOOSE_THINGS
 .L_pool_06042634:
     .4byte main_fill_bytes
 .L_pool_06042638:
-    .4byte DAT_0605363C
+    .4byte LOOSE_THING_COUNT
 .L_pool_0604263C:
     .4byte DAT_0604EC70
 .L_pool_06042640:
-    .4byte DAT_0605363E
+    .4byte LOOSE_THING_HITS
 .L_pool_06042644:
-    .4byte DAT_06053640
+    .4byte LOOSE_THINGS_SET
 .L_pool_06042648:
     .4byte DAT_06050D58

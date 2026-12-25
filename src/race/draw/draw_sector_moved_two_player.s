@@ -45,7 +45,7 @@ draw_sector_moved_two_player:
 .L_matrix_translate_by_0602B20C:
     .4byte matrix_translate_by
 .L_pool_0602B210:
-    .4byte DAT_06051738
+    .4byte COURSE_MODEL_LIST
 .L_draw_model_clipped_0602B214:
     .4byte draw_model_clipped
 .L_matrix_pop_0602B218:

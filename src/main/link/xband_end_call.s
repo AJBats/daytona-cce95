@@ -4,6 +4,6 @@
 xband_end_call:
     mov.l .L_pool_06008060, r0
     mov.l @r0, r1
-    mov.l .L_DAT_06013374_06008064, r4
+    mov.l .L_xband_call_data_06008064, r4
     jmp @r1
     mov #0x0, r5

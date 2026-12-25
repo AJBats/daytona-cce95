@@ -39,14 +39,14 @@ start_sound_driver:
     bf/s .L_06007570
     add #0x1, r5
     mov.l .L_pool_06007614, r5
-    mov.l .L_DAT_06011994_0600761C, r4
+    mov.l .L_sddrvs_tsk_name_0600761C, r4
     mov.l .L_load_file_06007620, r3
     jsr @r3
     nop
-    mov.l .L_DAT_06019A00_06007624, r6
+    mov.l .L_sound_area_maps_06007624, r6
     mov.l @r6, r6
     mov.l .L_pool_06007628, r7
-    mov.l .L_DAT_060199E0_0600762C, r5
+    mov.l .L_sound_area_map_sizes_0600762C, r5
     bra .L_0600759C
     mov #0x0, r4
 .L_06007594:
@@ -85,7 +85,7 @@ start_sound_driver:
     bra .L_060075D4
     mov #0x0, r0
 .L_060075D2:
-    mov.l .L_DAT_06013634_0600763C, r0
+    mov.l .L_smpc_console_info_0600763C, r0
 .L_060075D4:
     mov.l r0, @r15
     bsr set_sound_output
@@ -126,24 +126,24 @@ start_sound_driver:
     .4byte 0x25A00000
 .L_pool_06007618:
     .4byte 0x0000B000
-.L_DAT_06011994_0600761C:
-    .4byte DAT_06011994
+.L_sddrvs_tsk_name_0600761C:
+    .4byte sddrvs_tsk_name
 .L_load_file_06007620:
     .4byte load_file
-.L_DAT_06019A00_06007624:
-    .4byte DAT_06019A00
+.L_sound_area_maps_06007624:
+    .4byte sound_area_maps
 .L_pool_06007628:
     .4byte 0x25A0A000
-.L_DAT_060199E0_0600762C:
-    .4byte DAT_060199E0
+.L_sound_area_map_sizes_0600762C:
+    .4byte sound_area_map_sizes
 .L_pool_06007630:
     .4byte 0x25A004E0
 .L_pool_06007634:
     .4byte 0x25A004E1
 .L_console_time_read_06007638:
     .4byte console_time_read
-.L_DAT_06013634_0600763C:
-    .4byte DAT_06013634
+.L_smpc_console_info_0600763C:
+    .4byte smpc_console_info
 .L_pool_06007640:
     .4byte 0x0007F000
 .L_pool_06007644:

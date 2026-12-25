@@ -29,7 +29,7 @@ save_result_and_record:
 .L_pool_0603313C:
     .4byte 0x002FC008
 .L_pool_06033140:
-    .4byte DAT_06051CCC
+    .4byte LAP_TIMES
 .L_pool_06033144:
     .4byte 0x002FC080
 .L_RACE_LAPS_06033148:
@@ -37,7 +37,7 @@ save_result_and_record:
 .L_pool_0603314C:
     .4byte 0x002FC084
 .L_pool_06033150:
-    .4byte DAT_06051BA5
+    .4byte WENT_BACK
 .L_pool_06033154:
     .4byte 0x002FD729
 .L_game_over_letters_start_06033158:
@@ -195,13 +195,13 @@ save_result_and_record:
 .L_pool_0603326C:
     .4byte 0x002FC008
 .L_pool_06033270:
-    .4byte DAT_06051CCC
+    .4byte LAP_TIMES
 .L_pool_06033274:
     .4byte 0x002FC080
 .L_pool_06033278:
     .4byte 0x002FC084
 .L_pool_0603327C:
-    .4byte DAT_06051BA5
+    .4byte WENT_BACK
 .L_pool_06033280:
     .4byte 0x002FD729
 .L_pool_06033284:
@@ -217,6 +217,6 @@ save_result_and_record:
 .L_pool_06033298:
     .4byte 0x002FC0A0
 .L_pool_0603329C:
-    .4byte DAT_06051E00
+    .4byte RACE_SECTION_TIMES
 .L_pool_060332A0:
     .4byte DAT_0604EF08

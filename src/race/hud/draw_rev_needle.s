@@ -211,7 +211,7 @@ draw_rev_needle:
     .2byte 0x7DE0
     .balign 4
 .L_pool_060324C8:
-    .4byte DAT_06052320
+    .4byte CARS_ENGINE_RPM
 .L_TWO_PLAYER_060324CC:
     .4byte TWO_PLAYER
 .L_pool_060324D0:
@@ -221,7 +221,7 @@ draw_rev_needle:
 .L_pool_060324D8:
     .4byte main_divide_long
 .L_pool_060324DC:
-    .4byte DAT_06054910
+    .4byte VDP1_NEXT
 .L_sine_cosine_store_060324E0:
     .4byte sine_cosine_store
 .L_pool_060324E4:

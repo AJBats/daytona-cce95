@@ -12,7 +12,7 @@ cd_boot_disc:
     nop
     mov #0x0, r12
     mov.l .L_pool_0600992C, r13
-    mov.l .L_DAT_060135FC_06009928, r2
+    mov.l .L_boot_disc_stack_06009928, r2
     mov.l .L_pool_06009930, r14
     mov.l r0, @r2
 .L_060098E8:
@@ -26,7 +26,7 @@ cd_boot_disc:
     bf/s .L_060098E8
     add #0x1, r12
 .L_060098FA:
-    mov.l .L_DAT_060135FC_06009928, r3
+    mov.l .L_boot_disc_stack_06009928, r3
     mov.l .L_swap_stack_06009924, r2
     jsr @r2
     mov.l @r3, r4
@@ -50,8 +50,8 @@ cd_boot_disc:
     .4byte 0x06002000
 .L_swap_stack_06009924:
     .4byte swap_stack
-.L_DAT_060135FC_06009928:
-    .4byte DAT_060135FC
+.L_boot_disc_stack_06009928:
+    .4byte boot_disc_stack
 .L_pool_0600992C:
     .4byte 0x00E4E1C0
 .L_pool_06009930:

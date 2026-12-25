@@ -5,7 +5,7 @@
 sound_command_88:
     mov.l r14, @-r15
     mov #0x2, r0
-    mov.l .L_DAT_06011A72_06007ADC, r3
+    mov.l .L_effect_return_values_06007ADC, r3
     extu.b r4, r14
     mov.w .L_wpool_06007ACE, r2
     shll r14

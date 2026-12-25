@@ -162,12 +162,12 @@ goal_letters_start:
     .2byte 0x0080
     .balign 4
 .L_pool_06032660:
-    .4byte DAT_06054910
+    .4byte VDP1_NEXT
 .L_pool_06032664:
-    .4byte DAT_060520F4
+    .4byte GOAL_LETTER_TICKS
 .L_pool_06032668:
     .4byte DAT_0604F4D4
 .L_pool_0603266C:
     .4byte DAT_0604F4F4
 .L_pool_06032670:
-    .4byte DAT_060520F6
+    .4byte GOAL_LETTERS

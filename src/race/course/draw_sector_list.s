@@ -125,14 +125,14 @@ draw_sector_list:
 .L_pool_0602A1F0:
     .4byte 0x06005100
 .L_pool_0602A1F4:
-    .4byte DAT_0605450C
+    .4byte SLAVE_MATRICES
 .L_draw_sector_list_slave_0602A1F8:
     .4byte draw_sector_list_slave
 .L_pool_0602A1FC:
     .4byte main_run_on_slave
 .L_pool_0602A200:
-    .4byte DAT_0605173C
+    .4byte SECTORS_DRAWN
 .L_pool_0602A204:
-    .4byte DAT_06051738
+    .4byte COURSE_MODEL_LIST
 .L_draw_model_clipped_0602A208:
     .4byte draw_model_clipped

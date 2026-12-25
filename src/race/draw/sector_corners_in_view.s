@@ -64,11 +64,11 @@ sector_corners_in_view:
     mov r9, r1
     .balign 4
 .L_pool_0602AA60:
-    .4byte DAT_060516D8
+    .4byte VIEW_MATRIX_FOR_SECTORS
 .L_SECTOR_MAP_0602AA64:
     .4byte SECTOR_MAP
 .L_pool_0602AA68:
-    .4byte DAT_0605166C
+    .4byte SECTOR_CORNER
 .L_CAMERA_0602AA6C:
     .4byte CAMERA
 .L_matrix_push_0602AA70:

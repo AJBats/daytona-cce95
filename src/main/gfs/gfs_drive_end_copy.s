@@ -3,7 +3,7 @@
     .global gfs_drive_end_copy
 gfs_drive_end_copy:
     mov.l r14, @-r15
-    mov.l .L_DAT_06011B30_0600D390, r0
+    mov.l .L_drive_end_copy_routines_0600D390, r0
     add #-0x4, r15
     mov r4, r14
     add #0xC, r14

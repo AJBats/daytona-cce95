@@ -27,7 +27,7 @@ pause_menu_draw:
     .2byte 0xFFFF
     .balign 4
 .L_pool_0602E128:
-    .4byte DAT_06051F92
+    .4byte HUD_HIDDEN
 .L_pool_0602E12C:
     .4byte main_divide_long
 .L_pool_0602E130:

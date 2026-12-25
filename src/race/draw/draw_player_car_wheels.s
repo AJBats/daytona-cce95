@@ -68,8 +68,8 @@ draw_player_car_wheels:
 .L_matrix_rotate_x_06040850:
     .4byte matrix_rotate_x
 .L_pool_06040854:
-    .4byte DAT_060565F0
+    .4byte CAR_MODEL_8
 .L_pool_06040858:
-    .4byte DAT_060565EC
+    .4byte CAR_MODEL_7
 .L_pool_0604085C:
-    .4byte DAT_060565E8
+    .4byte CAR_MODEL_6

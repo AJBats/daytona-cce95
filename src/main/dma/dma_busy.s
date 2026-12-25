@@ -12,7 +12,7 @@ dma_busy:
     and r3, r0
     or #0xF0, r0
     ldc r0, sr
-    mov.l .L_DAT_06013618_06009A98, r0
+    mov.l .L_dma_running_06009A98, r0
     stc sr, r3
     mov.w .L_wpool_06009A6A, r1
     mov.b @(r0, r5), r2
@@ -45,16 +45,16 @@ dma_busy:
     .4byte .L_06009AFE
 .L_dma_end_2_06009A84:
     .4byte dma_end_2
-.L_DAT_06013600_06009A88:
-    .4byte DAT_06013600
+.L_dma_old_routines_06009A88:
+    .4byte dma_old_routines
 .L_get_interrupt_routine_06009A8C:
     .4byte get_interrupt_routine
-.L_DAT_0601360C_06009A90:
-    .4byte DAT_0601360C
+.L_dma_old_scu_routines_06009A90:
+    .4byte dma_old_scu_routines
 .L_pool_06009A94:
     .4byte 0x06000314
-.L_DAT_06013618_06009A98:
-    .4byte DAT_06013618
+.L_dma_running_06009A98:
+    .4byte dma_running
 .L_set_interrupt_routine_06009A9C:
     .4byte set_interrupt_routine
 .L_pool_06009AA0:

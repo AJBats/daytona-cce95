@@ -12,20 +12,20 @@ PAUSED:  /* not 0 while the race is paused: the pause menu's step, 1 to 6 */
     .global RESTART_ASKED
 RESTART_ASKED:  /* 1: race_frame restarts the race */
     .space 0x1
-    .global DAT_0605160A
-DAT_0605160A:
+    .global RIVALS_ON
+RIVALS_ON:  /* 1: the race has the computer's cars (one-player, or linked with them chosen) */
     .space 0x6
-    .global DAT_06051610
-DAT_06051610:
+    .global DEBUG_SECTOR_COUNT
+DEBUG_SECTOR_COUNT:  /* two-player with the free camera: how many sectors to draw, 8 from race_start */
     .space 0x2
-    .global DAT_06051612
-DAT_06051612:
+    .global PAUSE_LINE
+PAUSE_LINE:  /* the pause menu's line, 0 to 2 */
     .space 0x1
     .global PAUSED_BY
 PAUSED_BY:  /* the player who paused */
     .space 0x1
-    .global DAT_06051614
-DAT_06051614:
+    .global DEBUG_CAMERA_ON
+DEBUG_CAMERA_ON:  /* 1: the pause menu's third line gave the view to the pad (RACE_STATE 11) */
     .space 0x1
     .global RACE_RESULT
 RACE_RESULT:  /* race_frame returns it; 0 goes on */
@@ -45,80 +45,80 @@ RACE_DRAW_OFF:  /* 1: the race isn't drawn (the attract's still title) */
     .global ATTRACT_RESULT
 ATTRACT_RESULT:  /* how the attract demo ended */
     .space 0x1
-    .global DAT_0605161B
-DAT_0605161B:
+    .global GOAL_REACHED
+GOAL_REACHED:  /* goal_step sets it; draw_ai_cars reads it and does nothing with it */
     .space 0x1
     .global CURRENT_PLAYER
 CURRENT_PLAYER:  /* the player being run */
     .space 0x1
-    .global DAT_0605161D
-DAT_0605161D:
+    .global PLAYERS_STARTED
+PLAYERS_STARTED:  /* a bit per player whose race goes; two-player with a handicap waits for both */
     .space 0x35
-    .global DAT_06051652
-DAT_06051652:
+    .global PAUSE_MENU_SHOWN
+PAUSE_MENU_SHOWN:  /* 0 after the menu was hidden with A, B and C held */
     .space 0x2
-    .global DAT_06051654
-DAT_06051654:
+    .global MASTER_SECTORS_FROM
+MASTER_SECTORS_FROM:  /* the timer when the master CPU begins its sectors; nothing reads it */
     .space 0x4
-    .global DAT_06051658
-DAT_06051658:
+    .global MASTER_SECTORS_TO
+MASTER_SECTORS_TO:  /* the timer when it has drawn them; nothing reads it */
     .space 0x4
-    .global DAT_0605165C
-DAT_0605165C:
+    .global SLAVE_SECTORS_TIME
+SLAVE_SECTORS_TIME:  /* the timer when the slave CPU has drawn its sectors; nothing reads it */
     .space 0x8
-    .global DAT_06051664
-DAT_06051664:
+    .global VIEW_SECTOR
+VIEW_SECTOR:  /* camera_block's: the sector the camera is in */
     .space 0x2
-    .global DAT_06051666
-DAT_06051666:
+    .global VIEW_BLOCK
+VIEW_BLOCK:  /* camera_block's: the block the camera is in */
     .space 0x2
-    .global DAT_06051668
-DAT_06051668:
+    .global VIEW_ROAD_DIRECTION
+VIEW_ROAD_DIRECTION:  /* camera_road_direction's: the road's direction under the camera */
     .space 0x2
-    .global DAT_0605166A
-DAT_0605166A:
+    .global VIEW_ALONG_ROAD
+VIEW_ALONG_ROAD:  /* camera_road_direction's: 0 along the road, 1 across it, 2 back along it */
     .space 0x2
-    .global DAT_0605166C
-DAT_0605166C:
+    .global SECTOR_CORNER
+SECTOR_CORNER:  /* sector_corners_in_view's: the corner it looks at, x y z */
     .space 0xC
-    .global DAT_06051678
-DAT_06051678:
+    .global VIEW_MATRIX
+VIEW_MATRIX:  /* the view's matrix, 48 bytes a view */
     .space 0x60
-    .global DAT_060516D8
-DAT_060516D8:
+    .global VIEW_MATRIX_FOR_SECTORS
+VIEW_MATRIX_FOR_SECTORS:  /* the same again, 48 bytes a view, for sector_corners_in_view */
     .space 0x60
-    .global DAT_06051738
-DAT_06051738:
+    .global COURSE_MODEL_LIST
+COURSE_MODEL_LIST:  /* pointer into COURSE_MODELS: the course's own, one a sector */
     .space 0x4
-    .global DAT_0605173C
-DAT_0605173C:
+    .global SECTORS_DRAWN
+SECTORS_DRAWN:  /* a byte per sector: 1 drawn in this frame; player 1's view */
     .space 0x200
-    .global DAT_0605193C
-DAT_0605193C:
+    .global SECTORS_DRAWN_2
+SECTORS_DRAWN_2:  /* the same for player 2's view */
     .space 0x204
-    .global DAT_06051B40
-DAT_06051B40:
+    .global VIEW_INVERSE
+VIEW_INVERSE:  /* view_matrix_inverse's work: the view's matrix without the mirror */
     .space 0x30
-    .global DAT_06051B70
-DAT_06051B70:
+    .global VIEW_INVERSE_2
+VIEW_INVERSE_2:  /* the same for player 2's view */
     .space 0x30
-    .global DAT_06051BA0
-DAT_06051BA0:
+    .global SECTOR_STEP
+SECTOR_STEP:  /* a byte per view: 1 or -1, the way sectors are gone through */
     .space 0x4
-    .global DAT_06051BA4
-DAT_06051BA4:
+    .global WIN_PICTURE
+WIN_PICTURE:  /* 0 none; 1 or 2 the picture along the course for a lead in the race or a last lap done. Which is which is a guess */
     .space 0x1
-    .global DAT_06051BA5
-DAT_06051BA5:
+    .global WENT_BACK
+WENT_BACK:  /* 1 once a player has gone back over the start line; no differences are shown then, and the ending programs get it in 002FD729 */
     .space 0x3
     .global PLAYER_RECORDS
 PLAYER_RECORDS:  /* lap records, 0x84 bytes a player */
     .space 0x8
-    .global DAT_06051BB0
-DAT_06051BB0:
+    .global PLAYER_RECORDS_LAPS
+PLAYER_RECORDS_LAPS:  /* PLAYER_RECORDS + 8: laps done */
     .space 0x14
-    .global DAT_06051BC4
-DAT_06051BC4:
+    .global PLAYER_RECORDS_TOTAL
+PLAYER_RECORDS_TOTAL:  /* PLAYER_RECORDS + 1C: the race's time */
     .space 0x68
     .global PLAYER_RECORD_2
 PLAYER_RECORD_2:
@@ -129,110 +129,110 @@ PLAYER_RECORD:  /* pointer to the current player's */
     .global RACE_LAPS
 RACE_LAPS:  /* laps in the race; 0xFFFF when it has no end */
     .space 0x1
-    .global DAT_06051CB5
-DAT_06051CB5:
+    .global RACE_LAPS_LOW
+RACE_LAPS_LOW:  /* RACE_LAPS' low byte */
     .space 0x1
-    .global DAT_06051CB6
-DAT_06051CB6:
+    .global BLOCK_SECONDS
+BLOCK_SECONDS:  /* the seconds the block under the car adds to the clock */
     .space 0x2
     .global RACE_CLOCK
 RACE_CLOCK:  /* time left, seconds */
     .space 0x2
-    .global DAT_06051CBA
-DAT_06051CBA:
+    .global CLOCK_TICKS
+CLOCK_TICKS:  /* ticks of the clock's second, 0 to 29 */
     .space 0x1
-    .global DAT_06051CBB
-DAT_06051CBB:
+    .global SECTION_SIGN_TICKS
+SECTION_SIGN_TICKS:  /* ticks left of the sign for a section's end, from 60 */
     .space 0x1
-    .global DAT_06051CBC
-DAT_06051CBC:
+    .global BEST_LAP_DONE
+BEST_LAP_DONE:  /* 1: the lap just done was the player's best; the sign says so */
     .space 0x1
-    .global DAT_06051CBD
-DAT_06051CBD:
+    .global SECTION_TIMES_SHOWN
+SECTION_TIMES_SHOWN:  /* from the option 002FC39D: the time in the section is shown */
     .space 0x1
-    .global DAT_06051CBE
-DAT_06051CBE:
+    .global TIME_DIFFERENCE_SHOWN
+TIME_DIFFERENCE_SHOWN:  /* from the option 002FC39B: the difference to the best is shown */
     .space 0x1
-    .global DAT_06051CBF
-DAT_06051CBF:
+    .global SECTION_TIMES_KEPT
+SECTION_TIMES_KEPT:  /* 1 in time attack with a set number of laps: each section's time is kept in RACE_SECTION_TIMES */
     .space 0x1
-    .global DAT_06051CC0
-DAT_06051CC0:
+    .global SECTION_SOUND
+SECTION_SOUND:  /* 1: race_time_step sounds a section's end */
     .space 0x1
-    .global DAT_06051CC1
-DAT_06051CC1:
+    .global FIRST_VOICE_DONE
+FIRST_VOICE_DONE:  /* 1 once voice 16 has been said */
     .space 0x1
-    .global DAT_06051CC2
-DAT_06051CC2:
+    .global RIVALS_FOR_PLACE
+RIVALS_FOR_PLACE:  /* by course: how many of the computer's cars race_place counts */
     .space 0x1
-    .global DAT_06051CC3
-DAT_06051CC3:
+    .global HANDICAP_LEFT
+HANDICAP_LEFT:  /* a byte per player: 1 from the start for the one with the two-player handicap (002FD5B9), until the start line */
     .space 0x5
-    .global DAT_06051CC8
-DAT_06051CC8:
+    .global LAST_LAP_TIME
+LAST_LAP_TIME:  /* the last lap's time; nothing reads it */
     .space 0x4
-    .global DAT_06051CCC
-DAT_06051CCC:
+    .global LAP_TIMES
+LAP_TIMES:  /* the last eight laps' times */
     .space 0x20
-    .global DAT_06051CEC
-DAT_06051CEC:
+    .global LAP_TIMES_LAST
+LAP_TIMES_LAST:  /* LAP_TIMES + 20: the ninth */
     .space 0x1C
-    .global DAT_06051D08
-DAT_06051D08:
+    .global RECORD_TIME
+RECORD_TIME:  /* the third best time of the course and mode, for the screen */
     .space 0x4
-    .global DAT_06051D0C
-DAT_06051D0C:
+    .global BEST_LAP_TIME
+BEST_LAP_TIME:  /* the best lap to beat, stored or done since */
     .space 0x4
-    .global DAT_06051D10
-DAT_06051D10:
+    .global SECTION_TIMES_TO_BEAT
+SECTION_TIMES_TO_BEAT:  /* 15 laps of 4 sections: the times the difference is taken from */
     .space 0xF0
-    .global DAT_06051E00
-DAT_06051E00:
+    .global RACE_SECTION_TIMES
+RACE_SECTION_TIMES:  /* the same for this race */
     .space 0xF0
-    .global DAT_06051EF0
-DAT_06051EF0:
+    .global SECTION_PASSED
+SECTION_PASSED:  /* 15 laps of 4 sections, a byte each: 1 when the first of two players has passed */
     .space 0x3C
-    .global DAT_06051F2C
-DAT_06051F2C:
+    .global TIME_DIFFERENCE
+TIME_DIFFERENCE:  /* the difference shown, in 1/100 s */
     .space 0x4
-    .global DAT_06051F30
-DAT_06051F30:
+    .global TIME_DIFFERENCE_AHEAD
+TIME_DIFFERENCE_AHEAD:  /* which way it is */
     .space 0x1
-    .global DAT_06051F31
-DAT_06051F31:
+    .global TIME_LEAD_TICKS
+TIME_LEAD_TICKS:  /* ticks of the time lead's second, 0 to 29 */
     .space 0x3
-    .global DAT_06051F34
-DAT_06051F34:
+    .global TIME_LEAD_LEFT
+TIME_LEAD_LEFT:  /* the two-player time lead game: how long the one behind still has, in 1/100 s */
     .space 0x4
-    .global DAT_06051F38
-DAT_06051F38:
+    .global TIME_LEAD_PASSED
+TIME_LEAD_PASSED:  /* a byte per section: 1 when the first player has passed its end */
     .space 0x6
-    .global DAT_06051F3E
-DAT_06051F3E:
+    .global TIME_LEAD_SECTION
+TIME_LEAD_SECTION:  /* the section whose time runs, -1 none */
     .space 0x1
-    .global DAT_06051F3F
-DAT_06051F3F:
+    .global TIME_LEAD_PLAYER
+TIME_LEAD_PLAYER:  /* the player who is ahead */
     .space 0x1
-    .global DAT_06051F40
-DAT_06051F40:
+    .global RACE_HAS_NO_END
+RACE_HAS_NO_END:  /* 1: the mode without a number of laps (RACE_LAPS FFFF) */
     .space 0x1
-    .global DAT_06051F41
-DAT_06051F41:
+    .global LAP_RECORD_DONE
+LAP_RECORD_DONE:  /* 1 once a lap beat BEST_LAP_TIME: there is something to save */
     .space 0x1
-    .global DAT_06051F42
-DAT_06051F42:
+    .global LAP_TIME_HELD
+LAP_TIME_HELD:  /* a byte per player: ticks left of the last lap's time on the screen, from 90 */
     .space 0x2
-    .global DAT_06051F44
-DAT_06051F44:
+    .global TIME_DIFFERENCE_TASK
+TIME_DIFFERENCE_TASK:  /* linked race: the task that shows the difference */
     .space 0x4
-    .global DAT_06051F48
-DAT_06051F48:
+    .global TIME_DIFFERENCE_TASK_ON
+TIME_DIFFERENCE_TASK_ON:  /* 1 while that task runs */
     .space 0x2
-    .global DAT_06051F4A
-DAT_06051F4A:
+    .global PLACE_LAPS
+PLACE_LAPS:  /* a word per player: laps for the places, as place_lap_step counts them */
     .space 0x4
-    .global DAT_06051F4E
-DAT_06051F4E:
+    .global PLACE_SECTOR
+PLACE_SECTOR:  /* a word per player: the sector it saw last */
     .space 0x6
     .global RACE_PLACE
 RACE_PLACE:  /* the player's place, from 1 */
@@ -240,77 +240,77 @@ RACE_PLACE:  /* the player's place, from 1 */
     .global FADE_STATE
 FADE_STATE:  /* 0 none, 1 a fade runs, 2 set at once */
     .space 0x1
-    .global DAT_06051F56
-DAT_06051F56:
+    .global FADE_DONE
+FADE_DONE:  /* fade_reset clears it; guess */
     .space 0x2
     .global FADE_OFFSETS
 FADE_OFFSETS:  /* the colour offsets now */
     .space 0xC
-    .global DAT_06051F64
-DAT_06051F64:
+    .global FADE_TARGETS
+FADE_TARGETS:  /* the colour offsets a fade goes to */
     .space 0xC
-    .global DAT_06051F70
-DAT_06051F70:
+    .global FAR_BACKGROUND_SCROLL
+FAR_BACKGROUND_SCROLL:  /* NBG1's scroll, x and y, 16.16 */
     .space 0x8
-    .global DAT_06051F78
-DAT_06051F78:
+    .global HUD_SCROLL
+HUD_SCROLL:  /* the HUD plane's scroll, x and y, 16.16 */
     .space 0x8
-    .global DAT_06051F80
-DAT_06051F80:
+    .global START_SIGN_SCROLL
+START_SIGN_SCROLL:  /* NBG2's scroll during the start, from -160 */
     .space 0x2
-    .global DAT_06051F82
-DAT_06051F82:
+    .global STEERING_ALLOWED
+STEERING_ALLOWED:  /* a byte per player: 1 while the player drives; 0 in the start, the pit and the goal */
     .space 0x2
-    .global DAT_06051F84
-DAT_06051F84:
+    .global HOOD_DAMAGE
+HOOD_DAMAGE:  /* a long per player: CAR_IMPACT_SIDES as the hood shows it */
     .space 0x8
-    .global DAT_06051F8C
-DAT_06051F8C:
+    .global HOOD_FLAG_A
+HOOD_FLAG_A:  /* a byte per player, cleared with the hood; nothing reads it */
     .space 0x2
-    .global DAT_06051F8E
-DAT_06051F8E:
+    .global HOOD_FLAG_B
+HOOD_FLAG_B:  /* a byte per player, cleared with the hood; nothing reads it */
     .space 0x2
-    .global DAT_06051F90
-DAT_06051F90:
+    .global CLOCK_HIDDEN
+CLOCK_HIDDEN:  /* the clock's blink in its last five seconds */
     .space 0x1
-    .global DAT_06051F91
-DAT_06051F91:
+    .global CLOCK_BLINK_TICKS
+CLOCK_BLINK_TICKS:  /* ticks to its next change */
     .space 0x1
-    .global DAT_06051F92
-DAT_06051F92:
+    .global HUD_HIDDEN
+HUD_HIDDEN:  /* 1: no HUD (the attract, and a replay with it switched off) */
     .space 0x2
-    .global DAT_06051F94
-DAT_06051F94:
+    .global PLACE_TICKS
+PLACE_TICKS:  /* ticks since the place was last worked out, 0 to 10 */
     .space 0x1
-    .global DAT_06051F95
-DAT_06051F95:
+    .global SECTION_SIGN_BLINK_TICKS
+SECTION_SIGN_BLINK_TICKS:  /* ticks to the section sign's next change */
     .space 0x1
-    .global DAT_06051F96
-DAT_06051F96:
+    .global SECTION_SIGN_SHOWN
+SECTION_SIGN_SHOWN:  /* that sign's blink */
     .space 0x1
-    .global DAT_06051F97
-DAT_06051F97:
+    .global WRONG_WAY_SIGN
+WRONG_WAY_SIGN:  /* 3 bytes a player: on, ticks to its next change, its blink */
     .space 0x6
-    .global DAT_06051F9D
-DAT_06051F9D:
+    .global PIT_SIGN_TICKS
+PIT_SIGN_TICKS:  /* a byte per player: ticks to the pit sign's next change */
     .space 0x2
-    .global DAT_06051F9F
-DAT_06051F9F:
+    .global PIT_SIGN_SHOWN
+PIT_SIGN_SHOWN:  /* a byte per player: its blink */
     .space 0x2
-    .global DAT_06051FA1
-DAT_06051FA1:
+    .global FADE_RESET_1
+FADE_RESET_1:  /* only fade_reset writes it */
     .space 0x1
-    .global DAT_06051FA2
-DAT_06051FA2:
+    .global FADE_RESET_2
+FADE_RESET_2:  /* only fade_reset writes it */
     .space 0x2
-    .global DAT_06051FA4
-DAT_06051FA4:
+    .global COLOR_OFFSET_A
+COLOR_OFFSET_A:  /* the colour offset the picture has when no fade runs: red, green, blue */
     .space 0x8
     .global CAMERAS
 CAMERAS:  /* a camera per player, 0x74 bytes */
     .space 0x4A
-    .global DAT_06051FF6
-DAT_06051FF6:
+    .global CAMERAS_KEYS
+CAMERAS_KEYS:  /* CAMERAS + 4A: the four view keys */
     .space 0x2A
     .global CAMERA_2
 CAMERA_2:
@@ -321,41 +321,41 @@ CAMERA:  /* pointer to the current camera */
     .global CAMERA_CAR
 CAMERA_CAR:  /* pointer to the current car */
     .space 0xC
-    .global DAT_060520A4
-DAT_060520A4:
+    .global VOICES_SAID
+VOICES_SAID:  /* two-player: a byte per voice from 16 on, 1 once said */
     .space 0x7
-    .global DAT_060520AB
-DAT_060520AB:
+    .global UNDER_ROOF
+UNDER_ROOF:  /* a byte per player: a front corner of the car is under a roof */
     .space 0x2
-    .global DAT_060520AD
-DAT_060520AD:
+    .global UNDER_ROOF_WAS
+UNDER_ROOF_WAS:  /* the last tick's */
     .space 0x2
-    .global DAT_060520AF
-DAT_060520AF:
+    .global UNDER_ROOF_CHANGED
+UNDER_ROOF_CHANGED:  /* 0, or UNDER_ROOF + 1 in the tick it changed */
     .space 0x3
-    .global DAT_060520B2
-DAT_060520B2:
+    .global DEBUG_SETUP_WAS_1
+DEBUG_SETUP_WAS_1:  /* only unused_debug_changed_setup has it */
     .space 0x2
-    .global DAT_060520B4
-DAT_060520B4:
+    .global DEBUG_SETUP_WAS_2
+DEBUG_SETUP_WAS_2:  /* only unused_debug_changed_setup has it */
     .space 0x4
-    .global DAT_060520B8
-DAT_060520B8:
+    .global IN_PIT_LANE
+IN_PIT_LANE:  /* a byte per player: from the pit's entry until the end of the stop */
     .space 0x2
     .global START_COUNTDOWN
 START_COUNTDOWN:  /* ticks to GO */
     .space 0x4
-    .global DAT_060520BE
-DAT_060520BE:
+    .global PIT_CLOCK_STOPS
+PIT_CLOCK_STOPS:  /* a byte per player: 1 from the pit's entry until the repair; the clock stands */
     .space 0x2
-    .global DAT_060520C0
-DAT_060520C0:
+    .global PIT_STEP
+PIT_STEP:  /* a byte per player: pit_stop_step's step, 0 to 4 */
     .space 0x2
-    .global DAT_060520C2
-DAT_060520C2:
+    .global PIT_TICKS
+PIT_TICKS:  /* a word per player: ticks in that step */
     .space 0x4
-    .global DAT_060520C6
-DAT_060520C6:
+    .global PIT_CREW_ON
+PIT_CREW_ON:  /* a byte per player: the crew is there */
     .space 0x2
     .global SCENE_TICKS
 SCENE_TICKS:  /* ticks into goal or ending step */
@@ -366,17 +366,17 @@ GOAL_WAIT:  /* ticks the goal lasts */
     .global GOAL_STEP
 GOAL_STEP:  /* step of goal_step */
     .space 0x1
-    .global DAT_060520CD
-DAT_060520CD:
+    .global PLAYER_AHEAD
+PLAYER_AHEAD:  /* which of the two players leads */
     .space 0x3
-    .global DAT_060520D0
-DAT_060520D0:
+    .global SHOT_KEY
+SHOT_KEY:  /* shots_step: cleared with a new shot */
     .space 0x1
-    .global DAT_060520D1
-DAT_060520D1:
+    .global SHOT_NUMBER
+SHOT_NUMBER:  /* how many shots have been shown */
     .space 0x3
-    .global DAT_060520D4
-DAT_060520D4:
+    .global SHOT_BLOCK
+SHOT_BLOCK:  /* the block the car was in when the shot began */
     .space 0x2
     .global ATTRACT_TICKS
 ATTRACT_TICKS:  /* ticks into CCE's attract; the ending uses it for its length */
@@ -387,119 +387,119 @@ TITLE_FADE:  /* CCE's title: crossfade left */
     .global TITLE_FADE_WAIT
 TITLE_FADE_WAIT:
     .space 0x3
-    .global DAT_060520DC
-DAT_060520DC:
+    .global SHOT
+SHOT:  /* pointer to the shot that runs (tuning's attract_shots, ending_shots) */
     .space 0x4
-    .global DAT_060520E0
-DAT_060520E0:
+    .global SHOT_SCRIPT
+SHOT_SCRIPT:  /* pointer to its camera scripts */
     .space 0x4
-    .global DAT_060520E4
-DAT_060520E4:
+    .global SHOT_SCRIPTS
+SHOT_SCRIPTS:  /* pointer to the scripts of the attract or the ending */
     .space 0x4
-    .global DAT_060520E8
-DAT_060520E8:
+    .global SHOT_CAMERA
+SHOT_CAMERA:  /* pointer to where its camera stands */
     .space 0x4
-    .global DAT_060520EC
-DAT_060520EC:
+    .global SHOT_CAMERAS
+SHOT_CAMERAS:  /* pointer to the cameras of the attract or the ending */
     .space 0x4
-    .global DAT_060520F0
-DAT_060520F0:
+    .global SAVED_LEVEL
+SAVED_LEVEL:  /* attract_settings keeps 002FC39A here; race_frame puts it back */
     .space 0x1
-    .global DAT_060520F1
-DAT_060520F1:
+    .global SAVED_RACE_TYPE
+SAVED_RACE_TYPE:  /* the same for 002FC234 */
     .space 0x1
-    .global DAT_060520F2
-DAT_060520F2:
+    .global SAVED_COURSE
+SAVED_COURSE:  /* the same for 002FC22F */
     .space 0x1
-    .global DAT_060520F3
-DAT_060520F3:
+    .global SAVED_MODE
+SAVED_MODE:  /* the same for 002FC233 */
     .space 0x1
-    .global DAT_060520F4
-DAT_060520F4:
+    .global GOAL_LETTER_TICKS
+GOAL_LETTER_TICKS:  /* ticks of the goal's letters */
     .space 0x2
-    .global DAT_060520F6
-DAT_060520F6:
+    .global GOAL_LETTERS
+GOAL_LETTERS:  /* the four pictures that fly over the screen at the goal, 20 bytes each; guess */
     .space 0x50
-    .global DAT_06052146
-DAT_06052146:
+    .global GAME_OVER_LETTERS
+GAME_OVER_LETTERS:  /* game_over_letters_start's records */
     .space 0xF2
-    .global DAT_06052238
-DAT_06052238:
+    .global RESULTS_STEP
+RESULTS_STEP:  /* the results screen's: 0 waits, 1 fades out */
     .space 0x4
-    .global DAT_0605223C
-DAT_0605223C:
+    .global REPLAY_CAMERA
+REPLAY_CAMERA:  /* a replay's camera: 0, 1 trackside, 2 the car's views */
     .space 0x1
-    .global DAT_0605223D
-DAT_0605223D:
+    .global HUD_ON
+HUD_ON:  /* 1: times and signs are shown; a replay's button changes it */
     .space 0x3
-    .global DAT_06052240
-DAT_06052240:
+    .global LINK_WAIT_TICKS
+LINK_WAIT_TICKS:  /* ticks link_wait_other has waited, 900 at most */
     .space 0x4
-    .global DAT_06052244
-DAT_06052244:
+    .global OTHER_CAR
+OTHER_CAR:  /* linked race: pointer to the other console's car */
     .space 0x4
-    .global DAT_06052248
-DAT_06052248:
+    .global LINK_MESSAGE_TICKS
+LINK_MESSAGE_TICKS:  /* ticks of the message that the link is lost */
     .space 0x4
     .global CARS
 CARS:  /* the players' cars, 0x1D8 bytes each */
     .space 0xD4
-    .global DAT_06052320
-DAT_06052320:
+    .global CARS_ENGINE_RPM
+CARS_ENGINE_RPM:  /* CARS + CAR_ENGINE_RPM */
     .space 0xA0
-    .global DAT_060523C0
-DAT_060523C0:
+    .global CARS_MANUAL
+CARS_MANUAL:  /* CARS + CAR_MANUAL */
     .space 0x1
-    .global DAT_060523C1
-DAT_060523C1:
+    .global CARS_MANUAL_LOW
+CARS_MANUAL_LOW:  /* its low byte */
     .space 0x2F
-    .global DAT_060523F0
-DAT_060523F0:
+    .global CARS_SECTOR
+CARS_SECTOR:  /* CARS + CAR_SECTOR */
     .space 0x26
-    .global DAT_06052416
-DAT_06052416:
+    .global CARS_PLACE
+CARS_PLACE:  /* CARS + CAR_PLACE */
     .space 0xE
     .global CAR_2
 CAR_2:
     .space 0x1D8
-    .global DAT_060525FC
-DAT_060525FC:
+    .global CORNER_CONTACT_1
+CORNER_CONTACT_1:  /* CAR_CORNERS' records, 20 bytes a player: the first corner's */
     .space 0x28
-    .global DAT_06052624
-DAT_06052624:
+    .global CORNER_CONTACT_2
+CORNER_CONTACT_2:  /* the second's */
     .space 0x28
-    .global DAT_0605264C
-DAT_0605264C:
+    .global CORNER_CONTACT_3
+CORNER_CONTACT_3:  /* the third's */
     .space 0x28
-    .global DAT_06052674
-DAT_06052674:
+    .global CORNER_CONTACT_4
+CORNER_CONTACT_4:  /* the fourth's */
     .space 0x28
-    .global DAT_0605269C
-DAT_0605269C:
+    .global CORNER_OTHER_1
+CORNER_OTHER_1:  /* the first corner's other record */
     .space 0x28
-    .global DAT_060526C4
-DAT_060526C4:
+    .global CORNER_OTHER_2
+CORNER_OTHER_2:  /* the second's */
     .space 0x28
-    .global DAT_060526EC
-DAT_060526EC:
+    .global CORNER_OTHER_3
+CORNER_OTHER_3:  /* the third's */
     .space 0x28
-    .global DAT_06052714
-DAT_06052714:
+    .global CORNER_OTHER_4
+CORNER_OTHER_4:  /* the fourth's */
     .space 0x28
-    .global DAT_0605273C
-DAT_0605273C:
+    .global KEY_CONFIGS
+KEY_CONFIGS:  /* CAR_KEYS' records, 40 bytes a player */
     .space 0x50
-    .global DAT_0605278C
-DAT_0605278C:
+    .global CORNER_LISTS
+CORNER_LISTS:  /* CAR_CORNERS: 8 pointers a player to the records above */
     .space 0x40
-    .global DAT_060527CC
-DAT_060527CC:
+    .global CARS_APART_WAS
+CARS_APART_WAS:  /* how far apart the two players' cars were in the last tick */
     .space 0x4
-    .global DAT_060527D0
-DAT_060527D0:
+    .global CONTACT_SOUND_WAIT_A
+CONTACT_SOUND_WAIT_A:  /* a word per player: ticks until a touch on that side may sound again; guess: the right */
     .space 0x4
-    .global DAT_060527D4
-DAT_060527D4:
+    .global CONTACT_SOUND_WAIT_B
+CONTACT_SOUND_WAIT_B:  /* a word per player: the other side */
     .space 0x4
     .global MIRRORED
 MIRRORED:  /* a byte per player: the course is mirrored */
@@ -507,17 +507,17 @@ MIRRORED:  /* a byte per player: the course is mirrored */
     .global LAST_POSITIONS
 LAST_POSITIONS:  /* each car's last position with a course under it, 20 bytes a player */
     .space 0x28
-    .global DAT_06052804
-DAT_06052804:
+    .global WAY_BACK
+WAY_BACK:  /* find_way_back's: where the car was, 24 bytes a player */
     .space 0x30
     .global CONTACT_CAR
 CONTACT_CAR:  /* what a contact does to the other car */
     .space 0x1C
-    .global DAT_06052850
-DAT_06052850:
+    .global AI_CONTACT_A
+AI_CONTACT_A:  /* ai_cars_contact's: the first car's place, speed and shape, 28 bytes */
     .space 0x1C
-    .global DAT_0605286C
-DAT_0605286C:
+    .global AI_CONTACT_B
+AI_CONTACT_B:  /* the second car's */
     .space 0x1C
     .global GROUND_FRONT_A
 GROUND_FRONT_A:  /* ground under a wheel, 20 bytes a player */
@@ -531,164 +531,164 @@ GROUND_FRONT_B:
     .global GROUND_REAR_B
 GROUND_REAR_B:
     .space 0x28
-    .global DAT_06052928
-DAT_06052928:
+    .global PIT_PLACE
+PIT_PLACE:  /* where pit_in_step brings the car, x y z a player */
     .space 0x18
-    .global DAT_06052940
-DAT_06052940:
+    .global ATTRACT_TASK
+ATTRACT_TASK:  /* CCE's attract: its task */
     .space 0x60
-    .global DAT_060529A0
-DAT_060529A0:
+    .global AI_DETAIL_TURN
+AI_DETAIL_TURN:  /* a byte per level of detail: flips from car to car, to share them between the CPUs */
     .space 0x8
-    .global DAT_060529A8
-DAT_060529A8:
+    .global AI_CARS_FIRST
+AI_CARS_FIRST:  /* pointer to the first of the computer's cars still running */
     .space 0x4
     .global AI_CAR_COUNT
 AI_CAR_COUNT:
     .space 0x1
-    .global DAT_060529AD
-DAT_060529AD:
+    .global AI_CARS_DONE
+AI_CARS_DONE:  /* how many of them have finished */
     .space 0x1
-    .global DAT_060529AE
-DAT_060529AE:
+    .global AI_CARS_ORDER
+AI_CARS_ORDER:  /* their numbers in the order they are in */
     .space 0x32
-    .global DAT_060529E0
-DAT_060529E0:
+    .global AI_PATH_1
+AI_PATH_1:  /* pointer into OTLINEn.BIN: its first part, 24 bytes a point */
     .space 0x4
-    .global DAT_060529E4
-DAT_060529E4:
+    .global AI_POINT_SECTORS
+AI_POINT_SECTORS:  /* its second: the sector of each point, a byte */
     .space 0x4
-    .global DAT_060529E8
-DAT_060529E8:
+    .global AI_PATH_2
+AI_PATH_2:  /* its third */
     .space 0x4
-    .global DAT_060529EC
-DAT_060529EC:
+    .global AI_PATH_RUN
+AI_PATH_RUN:  /* its sixth: the path ai_cars_setup writes for this race's level */
     .space 0x4
-    .global DAT_060529F0
-DAT_060529F0:
+    .global AI_PATH_3
+AI_PATH_3:  /* its fifth */
     .space 0x4
-    .global DAT_060529F4
-DAT_060529F4:
+    .global AI_PATH_4
+AI_PATH_4:  /* its fourth; nothing reads the pointer */
     .space 0x4
-    .global DAT_060529F8
-DAT_060529F8:
+    .global LAP_SECTORS
+LAP_SECTORS:  /* sectors in the lap, from 1 */
     .space 0x4
-    .global DAT_060529FC
-DAT_060529FC:
+    .global AI_GROUND_SECTORS
+AI_GROUND_SECTORS:  /* two words: the sectors where a computer's car changes to the other part of the ground's list */
     .space 0x4
-    .global DAT_06052A00
-DAT_06052A00:
+    .global AI_STEER_LIMITS
+AI_STEER_LIMITS:  /* pointer to the level's table of ai_steer_step */
     .space 0x4
-    .global DAT_06052A04
-DAT_06052A04:
+    .global AI_PLACE_WAS
+AI_PLACE_WAS:  /* the player's place when ai_car_sounds last looked */
     .space 0x1
-    .global DAT_06052A05
-DAT_06052A05:
+    .global AI_DRAW_ALL
+AI_DRAW_ALL:  /* IS_REPLAY at the start: 1 draws the cars that are far from the player too */
     .space 0x3
-    .global DAT_06052A08
-DAT_06052A08:
+    .global AI_SOUND_CAR
+AI_SOUND_CAR:  /* linked race: pointer to this console's car */
     .space 0x4
-    .global DAT_06052A0C
-DAT_06052A0C:
+    .global AI_LEVEL
+AI_LEVEL:  /* the level: 002FC39A, 1 in a linked race */
     .space 0x1
-    .global DAT_06052A0D
-DAT_06052A0D:
+    .global AI_RACE_TYPE
+AI_RACE_TYPE:  /* the race type: 002FC234, 0 in a linked race */
     .space 0x3
-    .global DAT_06052A10
-DAT_06052A10:
+    .global AI_CARS_DRAWN
+AI_CARS_DRAWN:  /* how many cars were drawn at each of 3 details, 3 bytes a CPU: sectors_to_draw draws fewer sectors the more there are */
     .space 0x8
-    .global DAT_06052A18
-DAT_06052A18:
+    .global PUFFS
+PUFFS:  /* player 1's eight dust puffs, 68 bytes each */
     .space 0x220
-    .global DAT_06052C38
-DAT_06052C38:
+    .global PUFFS_2
+PUFFS_2:  /* player 2's */
     .space 0x220
-    .global DAT_06052E58
-DAT_06052E58:
+    .global COURSE_TICKS
+COURSE_TICKS:  /* ticks since the race began: everything that turns or blinks goes by it */
     .space 0x4
-    .global DAT_06052E5C
-DAT_06052E5C:
+    .global COURSE_OBJECT_TICKS
+COURSE_OBJECT_TICKS:  /* course_objects_step's own count of the ticks it ran */
     .space 0x4
-    .global DAT_06052E60
-DAT_06052E60:
+    .global SLOT_MACHINE
+SLOT_MACHINE:  /* Three Seven's: three reels, reels stopped, 1 the 777 has been paid, 1 the stop has sounded */
     .space 0x6
-    .global DAT_06052E66
-DAT_06052E66:
+    .global COURSE_0_WHEEL_SECTOR
+COURSE_0_WHEEL_SECTOR:  /* the sector of Three Seven's turning wheel */
     .space 0x1
-    .global DAT_06052E67
-DAT_06052E67:
+    .global COURSE_0_SPINNER_SECTOR
+COURSE_0_SPINNER_SECTOR:  /* the sector of its other turning thing */
     .space 0x1
-    .global DAT_06052E68
-DAT_06052E68:
+    .global COURSE_PICTURE_TICKS
+COURSE_PICTURE_TICKS:  /* course_picture_step's, 0 to 11 */
     .space 0x1
-    .global DAT_06052E69
-DAT_06052E69:
+    .global COURSE_1_WHEEL_SECTORS
+COURSE_1_WHEEL_SECTORS:  /* a byte for each of Dinosaur Canyon's 14 turning things */
     .space 0xF
-    .global DAT_06052E78
-DAT_06052E78:
+    .global STATUE
+STATUE:  /* Seaside Galaxy's thing that turns with a player's button: x y z, sector, state */
     .space 0x10
-    .global DAT_06052E88
-DAT_06052E88:
+    .global STATUE_SECTOR
+STATUE_SECTOR:  /* STATUE + 10: its sector */
     .space 0x8
-    .global DAT_06052E90
-DAT_06052E90:
+    .global TRAIN_PLACE
+TRAIN_PLACE:  /* where the train of course 3 (0 to 719) or 4 (0 to 359) is */
     .space 0x4
-    .global DAT_06052E94
-DAT_06052E94:
+    .global BIG_WHEEL
+BIG_WHEEL:  /* course 3's big wheel: x y z, angle, speed */
     .space 0x10
-    .global DAT_06052EA4
-DAT_06052EA4:
+    .global BIG_WHEEL_SECTOR
+BIG_WHEEL_SECTOR:  /* BIG_WHEEL + 10: its sector */
     .space 0x4
-    .global DAT_06052EA8
-DAT_06052EA8:
+    .global COURSE_3_BIRDS
+COURSE_3_BIRDS:  /* course 3's 16 things that course_3_bird draws, 28 bytes each */
     .space 0x1C0
-    .global DAT_06053068
-DAT_06053068:
+    .global COURSE_3_BIRD_TICKS
+COURSE_3_BIRD_TICKS:  /* ticks to the next of them */
     .space 0x4
-    .global DAT_0605306C
-DAT_0605306C:
+    .global BALLOONS
+BALLOONS:  /* course 4's seven things in the air, 12 bytes each */
     .space 0x54
-    .global DAT_060530C0
-DAT_060530C0:
+    .global COURSE_RANDOM
+COURSE_RANDOM:  /* course_objects_step's random number, from 12345678 */
     .space 0x4
-    .global DAT_060530C4
-DAT_060530C4:
+    .global LOOSE_THINGS
+LOOSE_THINGS:  /* what a car can knock over, 40 bytes each, 35 at most */
     .space 0x578
-    .global DAT_0605363C
-DAT_0605363C:
+    .global LOOSE_THING_COUNT
+LOOSE_THING_COUNT:  /* how many the course has */
     .space 0x2
-    .global DAT_0605363E
-DAT_0605363E:
+    .global LOOSE_THING_HITS
+LOOSE_THING_HITS:  /* counts hits, to pick one of the ways to fly */
     .space 0x2
-    .global DAT_06053640
-DAT_06053640:
+    .global LOOSE_THINGS_SET
+LOOSE_THINGS_SET:  /* 1 once they have been turned to the slope they stand on */
     .space 0x4
-    .global DAT_06053644
-DAT_06053644:
+    .global COURSE_2_ANIMALS
+COURSE_2_ANIMALS:  /* Seaside Galaxy's 24 animals, 40 bytes each: 4 on the ground, 20 in the air */
     .space 0x3C0
-    .global DAT_06053A04
-DAT_06053A04:
+    .global COURSE_2_FLOCK
+COURSE_2_FLOCK:  /* its flock's 20, 40 bytes each */
     .space 0x320
-    .global DAT_06053D24
-DAT_06053D24:
+    .global COURSE_2_FLOCK_TICKS
+COURSE_2_FLOCK_TICKS:  /* ticks of the flock's way */
     .space 0x2
-    .global DAT_06053D26
-DAT_06053D26:
+    .global COURSE_2_FLOCK_COUNT
+COURSE_2_FLOCK_COUNT:  /* how many of them to draw */
     .space 0x2
-    .global DAT_06053D28
-DAT_06053D28:
+    .global COURSE_2_ANIMALS_NEAR
+COURSE_2_ANIMALS_NEAR:  /* 1 when a car is near the animals */
     .space 0x1
-    .global DAT_06053D29
-DAT_06053D29:
+    .global COURSE_2_FLOCK_NEAR
+COURSE_2_FLOCK_NEAR:  /* 1 when a car is near the flock */
     .space 0x3
-    .global DAT_06053D2C
-DAT_06053D2C:
+    .global PIT_CREW_PLACES
+PIT_CREW_PLACES:  /* six places round the car, 16 bytes each, a player */
     .space 0xC0
-    .global DAT_06053DEC
-DAT_06053DEC:
+    .global PIT_CREW
+PIT_CREW:  /* three men, 100 bytes each, a player */
     .space 0x258
-    .global DAT_06054044
-DAT_06054044:
+    .global START_LIGHTS
+START_LIGHTS:  /* the start lights, 56 bytes a player */
     .space 0x70
     .global TWO_CARS
 TWO_CARS:  /* 1: in one-player, a second car runs and is drawn. car_from_autopilot moves it from a recording: the ghost */
@@ -696,80 +696,80 @@ TWO_CARS:  /* 1: in one-player, a second car runs and is drawn. car_from_autopil
     .global PLAYER_CONFIG
 PLAYER_CONFIG:  /* 6 bytes a player: key type, car, handling, gearbox, mirrored, controller id */
     .space 0x1
-    .global DAT_060540B6
-DAT_060540B6:
+    .global PLAYER_CONFIG_CAR
+PLAYER_CONFIG_CAR:  /* PLAYER_CONFIG + 1: the car */
     .space 0x2
-    .global DAT_060540B8
-DAT_060540B8:
+    .global PLAYER_CONFIG_GEARBOX
+PLAYER_CONFIG_GEARBOX:  /* PLAYER_CONFIG + 3: the gearbox */
     .space 0x2
-    .global DAT_060540BA
-DAT_060540BA:
+    .global PLAYER_CONFIG_PAD
+PLAYER_CONFIG_PAD:  /* PLAYER_CONFIG + 5: the controller's id */
     .space 0x1
-    .global DAT_060540BB
-DAT_060540BB:
+    .global PLAYER_CONFIG_2
+PLAYER_CONFIG_2:  /* player 2's */
     .space 0x9
-    .global DAT_060540C4
-DAT_060540C4:
+    .global RECORDING
+RECORDING:  /* pointer to the next byte of the recording at 00200000; 0 when it is full */
     .space 0x4
-    .global DAT_060540C8
-DAT_060540C8:
+    .global GHOST_RECORDING
+GHOST_RECORDING:  /* pointer to the ghost's recording */
     .space 0x4
-    .global DAT_060540CC
-DAT_060540CC:
+    .global GHOST_NEXT
+GHOST_NEXT:  /* pointer to its next byte */
     .space 0x4
-    .global DAT_060540D0
-DAT_060540D0:
+    .global PAD_WAS
+PAD_WAS:  /* a player's pad as last recorded, 12 bytes each */
     .space 0x18
-    .global DAT_060540E8
-DAT_060540E8:
+    .global GHOST_PAD_WAS
+GHOST_PAD_WAS:  /* the ghost's, 12 bytes */
     .space 0xC
     .global PAD_COPIES
 PAD_COPIES:  /* 12 bytes a player: the pad the race reads */
     .space 0xA
-    .global DAT_060540FE
-DAT_060540FE:
+    .global PAD_COPIES_LAST
+PAD_COPIES_LAST:  /* PAD_COPIES + A */
     .space 0x2
-    .global DAT_06054100
-DAT_06054100:
+    .global PAD_COPIES_2
+PAD_COPIES_2:  /* player 2's; the ghost's in time attack */
     .space 0xC
-    .global DAT_0605410C
-DAT_0605410C:
+    .global MASTER_MATRICES
+MASTER_MATRICES:  /* the master CPU's stack of matrices, 48 bytes each */
     .space 0x400
-    .global DAT_0605450C
-DAT_0605450C:
+    .global SLAVE_MATRICES
+SLAVE_MATRICES:  /* the slave CPU's */
     .space 0x3C0
-    .global DAT_060548CC
-DAT_060548CC:
+    .global SLAVE_MODEL_JOBS
+SLAVE_MODEL_JOBS:  /* only unused_draw_model_on_slave has it */
     .space 0x40
-    .global DAT_0605490C
-DAT_0605490C:
+    .global VDP1_LIST_ENDS
+VDP1_LIST_ENDS:  /* two pointers: the end of this frame's list and of the last one's */
     .space 0x4
-    .global DAT_06054910
-DAT_06054910:
+    .global VDP1_NEXT
+VDP1_NEXT:  /* pointer to where the next VDP1 command goes */
     .space 0x4
-    .global DAT_06054914
-DAT_06054914:
+    .global VDP1_IS_SPLIT
+VDP1_IS_SPLIT:  /* 1: the list is for two views */
     .space 0x4
-    .global DAT_06054918
-DAT_06054918:
+    .global MODEL_SPACE
+MODEL_SPACE:  /* where the next model file is unpacked, from 06069000 */
     .space 0x4
-    .global DAT_0605491C
-DAT_0605491C:
+    .global TEXTURE_SPACE
+TEXTURE_SPACE:  /* where the next texture file is unpacked, from 25C10100 */
     .space 0x4
     .global COURSE
 COURSE:  /* 0 Three Seven, 1 Dinosaur Canyon, 2 Seaside Galaxy, 3 and 4 CCE's */
     .space 0x1
-    .global DAT_06054921
-DAT_06054921:
+    .global COURSE_OBJECTS_LOADED
+COURSE_OBJECTS_LOADED:  /* race_load sets it to 1; everything about the moving things asks for it */
     .space 0x1
-    .global DAT_06054922
-DAT_06054922:
+    .global CARS_PLAYED
+CARS_PLAYED:  /* how many players' cars there are, 1 or 2 */
     .space 0x1
     .global IS_REPLAY
 IS_REPLAY:
     .space 0x1
-    .global DAT_06054924
-DAT_06054924:
+    .global AUTOPILOT_ON
+AUTOPILOT_ON:  /* 1 in the attract and the ending: no pad is read or recorded */
     .space 0x1
     .global VIEW_MIRRORED
 VIEW_MIRRORED:  /* not 0: draw_view flips the picture left to right; from the save byte 002FD728 at load */
@@ -777,11 +777,11 @@ VIEW_MIRRORED:  /* not 0: draw_view flips the picture left to right; from the sa
     .global RACE_STATE
 RACE_STATE:  /* a byte per player: 0 rolling start, 1 racing, 3 goal, 6 results, 8 ending */
     .space 0x1
-    .global DAT_06054927
-DAT_06054927:
+    .global PAUSE_LEFT
+PAUSE_LEFT:  /* only pause_step writes it: 0 when the race is left */
     .space 0x1
-    .global DAT_06054928
-DAT_06054928:
+    .global BACKGROUND_CHOICE
+BACKGROUND_CHOICE:  /* the far background: 0 the course's, 1 to 5 by a button held while loading */
     .space 0x1
     .global RACE_PHASE
 RACE_PHASE:  /* race_frame's: 1 or 2 load, 3 start, 4 race, 5 to 8 leaving */
@@ -789,758 +789,758 @@ RACE_PHASE:  /* race_frame's: 1 or 2 load, 3 start, 4 race, 5 to 8 leaving */
     .global TWO_PLAYER
 TWO_PLAYER:  /* 1 in two-player */
     .space 0x1
-    .global DAT_0605492B
-DAT_0605492B:
+    .global LINK_CHECKED
+LINK_CHECKED:  /* 1: race_frame looks whether the link still stands */
     .space 0x1
-    .global DAT_0605492C
-DAT_0605492C:
+    .global LINK_MESSAGE_LOADED
+LINK_MESSAGE_LOADED:  /* 1: XBERR.BIN is at 002BB000 */
     .space 0x1
-    .global DAT_0605492D
-DAT_0605492D:
+    .global LAPS_COUNT
+LAPS_COUNT:  /* always 1: race_frame ends the race at the last lap */
     .space 0x1
-    .global DAT_0605492E
-DAT_0605492E:
+    .global START_IS_SHOWN
+START_IS_SHOWN:  /* always 1: race_start goes through the start */
     .space 0x2
-    .global DAT_06054930
-DAT_06054930:
+    .global SECTOR_MASK
+SECTOR_MASK:  /* the course's highest sector; sectors are counted round with it */
     .space 0x2
-    .global DAT_06054932
-DAT_06054932:
+    .global SECTOR_MAX
+SECTOR_MAX:  /* how many entries the sector map has, less 1 */
     .space 0x2
     .global SECTOR_MAP
 SECTOR_MAP:  /* pointer to the course's blocks */
     .space 0x4
-    .global DAT_06054938
-DAT_06054938:
+    .global COURSE_ORIGIN
+COURSE_ORIGIN:  /* two words: what block_at adds to a place's x and z */
     .space 0x4
-    .global DAT_0605493C
-DAT_0605493C:
+    .global LINK_GEARBOXES
+LINK_GEARBOXES:  /* linked race: a byte per console, bits 0 and 1 of what it sent; the gearbox and the handling */
     .space 0x2
-    .global DAT_0605493E
-DAT_0605493E:
+    .global LINK_PAD_TYPES
+LINK_PAD_TYPES:  /* linked race: a byte per console: the key type */
     .space 0x2
-    .global DAT_06054940
-DAT_06054940:
+    .global COURSE_MODELS
+COURSE_MODELS:  /* where each model of the loaded course lies, by its number in the CSn files (docs/ram_map.md) */
     .space 0x2A4
-    .global DAT_06054BE4
-DAT_06054BE4:
+    .global COURSE_MODEL_A9
+COURSE_MODEL_A9:
     .space 0x4
-    .global DAT_06054BE8
-DAT_06054BE8:
+    .global COURSE_MODEL_AA
+COURSE_MODEL_AA:
     .space 0x4
-    .global DAT_06054BEC
-DAT_06054BEC:
+    .global COURSE_MODEL_AB
+COURSE_MODEL_AB:
     .space 0x4
-    .global DAT_06054BF0
-DAT_06054BF0:
+    .global COURSE_MODEL_AC
+COURSE_MODEL_AC:
     .space 0x4
-    .global DAT_06054BF4
-DAT_06054BF4:
+    .global COURSE_MODEL_AD
+COURSE_MODEL_AD:
     .space 0x4
-    .global DAT_06054BF8
-DAT_06054BF8:
+    .global COURSE_MODEL_AE
+COURSE_MODEL_AE:
     .space 0x4
-    .global DAT_06054BFC
-DAT_06054BFC:
+    .global COURSE_MODEL_AF
+COURSE_MODEL_AF:
     .space 0x4
-    .global DAT_06054C00
-DAT_06054C00:
+    .global COURSE_MODEL_B0
+COURSE_MODEL_B0:
     .space 0x4
-    .global DAT_06054C04
-DAT_06054C04:
+    .global COURSE_MODEL_B1
+COURSE_MODEL_B1:
     .space 0x4
-    .global DAT_06054C08
-DAT_06054C08:
+    .global COURSE_MODEL_B2
+COURSE_MODEL_B2:
     .space 0x4
-    .global DAT_06054C0C
-DAT_06054C0C:
+    .global COURSE_MODEL_B3
+COURSE_MODEL_B3:
     .space 0x4
-    .global DAT_06054C10
-DAT_06054C10:
+    .global COURSE_MODEL_B4
+COURSE_MODEL_B4:
     .space 0x4
-    .global DAT_06054C14
-DAT_06054C14:
+    .global COURSE_MODEL_B5
+COURSE_MODEL_B5:
     .space 0x4
-    .global DAT_06054C18
-DAT_06054C18:
+    .global COURSE_MODEL_B6
+COURSE_MODEL_B6:
     .space 0x4
-    .global DAT_06054C1C
-DAT_06054C1C:
+    .global COURSE_MODEL_B7
+COURSE_MODEL_B7:
     .space 0x4
-    .global DAT_06054C20
-DAT_06054C20:
+    .global COURSE_MODEL_B8
+COURSE_MODEL_B8:
     .space 0x4
-    .global DAT_06054C24
-DAT_06054C24:
+    .global COURSE_MODEL_B9
+COURSE_MODEL_B9:
     .space 0x4
-    .global DAT_06054C28
-DAT_06054C28:
+    .global COURSE_MODEL_BA
+COURSE_MODEL_BA:
     .space 0x8
-    .global DAT_06054C30
-DAT_06054C30:
+    .global COURSE_MODEL_BC
+COURSE_MODEL_BC:
     .space 0x4
-    .global DAT_06054C34
-DAT_06054C34:
+    .global COURSE_MODEL_BD
+COURSE_MODEL_BD:
     .space 0x4
-    .global DAT_06054C38
-DAT_06054C38:
+    .global COURSE_MODEL_BE
+COURSE_MODEL_BE:
     .space 0x4
-    .global DAT_06054C3C
-DAT_06054C3C:
+    .global COURSE_MODEL_BF
+COURSE_MODEL_BF:
     .space 0x4
-    .global DAT_06054C40
-DAT_06054C40:
+    .global COURSE_MODEL_C0
+COURSE_MODEL_C0:
     .space 0x4
-    .global DAT_06054C44
-DAT_06054C44:
+    .global COURSE_MODEL_C1
+COURSE_MODEL_C1:
     .space 0x20C
-    .global DAT_06054E50
-DAT_06054E50:
+    .global COURSE_MODEL_144
+COURSE_MODEL_144:
     .space 0x4
-    .global DAT_06054E54
-DAT_06054E54:
+    .global COURSE_MODEL_145
+COURSE_MODEL_145:
     .space 0x4
-    .global DAT_06054E58
-DAT_06054E58:
+    .global COURSE_MODEL_146
+COURSE_MODEL_146:
     .space 0x4
-    .global DAT_06054E5C
-DAT_06054E5C:
+    .global COURSE_MODEL_147
+COURSE_MODEL_147:
     .space 0x4
-    .global DAT_06054E60
-DAT_06054E60:
+    .global COURSE_MODEL_148
+COURSE_MODEL_148:
     .space 0x4
-    .global DAT_06054E64
-DAT_06054E64:
+    .global COURSE_MODEL_149
+COURSE_MODEL_149:
     .space 0x4
-    .global DAT_06054E68
-DAT_06054E68:
+    .global COURSE_MODEL_14A
+COURSE_MODEL_14A:
     .space 0x4
-    .global DAT_06054E6C
-DAT_06054E6C:
+    .global COURSE_MODEL_14B
+COURSE_MODEL_14B:
     .space 0x4
-    .global DAT_06054E70
-DAT_06054E70:
+    .global COURSE_MODEL_14C
+COURSE_MODEL_14C:
     .space 0x4
-    .global DAT_06054E74
-DAT_06054E74:
+    .global COURSE_MODEL_14D
+COURSE_MODEL_14D:
     .space 0x4
-    .global DAT_06054E78
-DAT_06054E78:
+    .global COURSE_MODEL_14E
+COURSE_MODEL_14E:
     .space 0x4
-    .global DAT_06054E7C
-DAT_06054E7C:
+    .global COURSE_MODEL_14F
+COURSE_MODEL_14F:
     .space 0x4
-    .global DAT_06054E80
-DAT_06054E80:
+    .global COURSE_MODEL_150
+COURSE_MODEL_150:
     .space 0x4
-    .global DAT_06054E84
-DAT_06054E84:
+    .global COURSE_MODEL_151
+COURSE_MODEL_151:
     .space 0x4
-    .global DAT_06054E88
-DAT_06054E88:
+    .global COURSE_MODEL_152
+COURSE_MODEL_152:
     .space 0x4
-    .global DAT_06054E8C
-DAT_06054E8C:
+    .global COURSE_MODEL_153
+COURSE_MODEL_153:
     .space 0x4
-    .global DAT_06054E90
-DAT_06054E90:
+    .global COURSE_MODEL_154
+COURSE_MODEL_154:
     .space 0x4
-    .global DAT_06054E94
-DAT_06054E94:
+    .global COURSE_MODEL_155
+COURSE_MODEL_155:
     .space 0x4
-    .global DAT_06054E98
-DAT_06054E98:
+    .global COURSE_MODEL_156
+COURSE_MODEL_156:
     .space 0x4
-    .global DAT_06054E9C
-DAT_06054E9C:
+    .global COURSE_MODEL_157
+COURSE_MODEL_157:
     .space 0x4
-    .global DAT_06054EA0
-DAT_06054EA0:
+    .global COURSE_MODEL_158
+COURSE_MODEL_158:
     .space 0x4
-    .global DAT_06054EA4
-DAT_06054EA4:
+    .global COURSE_MODEL_159
+COURSE_MODEL_159:
     .space 0x4
-    .global DAT_06054EA8
-DAT_06054EA8:
+    .global COURSE_MODEL_15A
+COURSE_MODEL_15A:
     .space 0x4
-    .global DAT_06054EAC
-DAT_06054EAC:
+    .global COURSE_MODEL_15B
+COURSE_MODEL_15B:
     .space 0x4
-    .global DAT_06054EB0
-DAT_06054EB0:
+    .global COURSE_MODEL_15C
+COURSE_MODEL_15C:
     .space 0x4
-    .global DAT_06054EB4
-DAT_06054EB4:
+    .global COURSE_MODEL_15D
+COURSE_MODEL_15D:
     .space 0x4
-    .global DAT_06054EB8
-DAT_06054EB8:
+    .global COURSE_MODEL_15E
+COURSE_MODEL_15E:
     .space 0x4
-    .global DAT_06054EBC
-DAT_06054EBC:
+    .global COURSE_MODEL_15F
+COURSE_MODEL_15F:
     .space 0x4
-    .global DAT_06054EC0
-DAT_06054EC0:
+    .global COURSE_MODEL_160
+COURSE_MODEL_160:
     .space 0x4
-    .global DAT_06054EC4
-DAT_06054EC4:
+    .global COURSE_MODEL_161
+COURSE_MODEL_161:
     .space 0x4
-    .global DAT_06054EC8
-DAT_06054EC8:
+    .global COURSE_MODEL_162
+COURSE_MODEL_162:
     .space 0x4
-    .global DAT_06054ECC
-DAT_06054ECC:
+    .global COURSE_MODEL_163
+COURSE_MODEL_163:
     .space 0x4
-    .global DAT_06054ED0
-DAT_06054ED0:
+    .global COURSE_MODEL_164
+COURSE_MODEL_164:
     .space 0x4
-    .global DAT_06054ED4
-DAT_06054ED4:
+    .global COURSE_MODEL_165
+COURSE_MODEL_165:
     .space 0x4
-    .global DAT_06054ED8
-DAT_06054ED8:
+    .global COURSE_MODEL_166
+COURSE_MODEL_166:
     .space 0x4
-    .global DAT_06054EDC
-DAT_06054EDC:
+    .global COURSE_MODEL_167
+COURSE_MODEL_167:
     .space 0x4
-    .global DAT_06054EE0
-DAT_06054EE0:
+    .global COURSE_MODEL_168
+COURSE_MODEL_168:
     .space 0x4
-    .global DAT_06054EE4
-DAT_06054EE4:
+    .global COURSE_MODEL_169
+COURSE_MODEL_169:
     .space 0x4
-    .global DAT_06054EE8
-DAT_06054EE8:
+    .global COURSE_MODEL_16A
+COURSE_MODEL_16A:
     .space 0x4
-    .global DAT_06054EEC
-DAT_06054EEC:
+    .global COURSE_MODEL_16B
+COURSE_MODEL_16B:
     .space 0x4
-    .global DAT_06054EF0
-DAT_06054EF0:
+    .global COURSE_MODEL_16C
+COURSE_MODEL_16C:
     .space 0x4
-    .global DAT_06054EF4
-DAT_06054EF4:
+    .global COURSE_MODEL_16D
+COURSE_MODEL_16D:
     .space 0x4
-    .global DAT_06054EF8
-DAT_06054EF8:
+    .global COURSE_MODEL_16E
+COURSE_MODEL_16E:
     .space 0x4
-    .global DAT_06054EFC
-DAT_06054EFC:
+    .global COURSE_MODEL_16F
+COURSE_MODEL_16F:
     .space 0x4
-    .global DAT_06054F00
-DAT_06054F00:
+    .global COURSE_MODEL_170
+COURSE_MODEL_170:
     .space 0x4
-    .global DAT_06054F04
-DAT_06054F04:
+    .global COURSE_MODEL_171
+COURSE_MODEL_171:
     .space 0x4
-    .global DAT_06054F08
-DAT_06054F08:
+    .global COURSE_MODEL_172
+COURSE_MODEL_172:
     .space 0x4
-    .global DAT_06054F0C
-DAT_06054F0C:
+    .global COURSE_MODEL_173
+COURSE_MODEL_173:
     .space 0x4
-    .global DAT_06054F10
-DAT_06054F10:
+    .global COURSE_MODEL_174
+COURSE_MODEL_174:
     .space 0x4
-    .global DAT_06054F14
-DAT_06054F14:
+    .global COURSE_MODEL_175
+COURSE_MODEL_175:
     .space 0x4
-    .global DAT_06054F18
-DAT_06054F18:
+    .global COURSE_MODEL_176
+COURSE_MODEL_176:
     .space 0x4
-    .global DAT_06054F1C
-DAT_06054F1C:
+    .global COURSE_MODEL_177
+COURSE_MODEL_177:
     .space 0x4
-    .global DAT_06054F20
-DAT_06054F20:
+    .global COURSE_MODEL_178
+COURSE_MODEL_178:
     .space 0x4
-    .global DAT_06054F24
-DAT_06054F24:
+    .global COURSE_MODEL_179
+COURSE_MODEL_179:
     .space 0x4
-    .global DAT_06054F28
-DAT_06054F28:
+    .global COURSE_MODEL_17A
+COURSE_MODEL_17A:
     .space 0x4
-    .global DAT_06054F2C
-DAT_06054F2C:
+    .global COURSE_MODEL_17B
+COURSE_MODEL_17B:
     .space 0x4
-    .global DAT_06054F30
-DAT_06054F30:
+    .global COURSE_MODEL_17C
+COURSE_MODEL_17C:
     .space 0x4
-    .global DAT_06054F34
-DAT_06054F34:
+    .global COURSE_MODEL_17D
+COURSE_MODEL_17D:
     .space 0x4
-    .global DAT_06054F38
-DAT_06054F38:
+    .global COURSE_MODEL_17E
+COURSE_MODEL_17E:
     .space 0x4
-    .global DAT_06054F3C
-DAT_06054F3C:
+    .global COURSE_MODEL_17F
+COURSE_MODEL_17F:
     .space 0x4
-    .global DAT_06054F40
-DAT_06054F40:
+    .global COURSE_MODEL_180
+COURSE_MODEL_180:
     .space 0x4
-    .global DAT_06054F44
-DAT_06054F44:
+    .global COURSE_MODEL_181
+COURSE_MODEL_181:
     .space 0x4
-    .global DAT_06054F48
-DAT_06054F48:
+    .global COURSE_MODEL_182
+COURSE_MODEL_182:
     .space 0x4
-    .global DAT_06054F4C
-DAT_06054F4C:
+    .global COURSE_MODEL_183
+COURSE_MODEL_183:
     .space 0x4
-    .global DAT_06054F50
-DAT_06054F50:
+    .global COURSE_MODEL_184
+COURSE_MODEL_184:
     .space 0x418
-    .global DAT_06055368
-DAT_06055368:
+    .global COURSE_MODEL_28A
+COURSE_MODEL_28A:
     .space 0x4
-    .global DAT_0605536C
-DAT_0605536C:
+    .global COURSE_MODEL_28B
+COURSE_MODEL_28B:
     .space 0x4
-    .global DAT_06055370
-DAT_06055370:
+    .global COURSE_MODEL_28C
+COURSE_MODEL_28C:
     .space 0x4
-    .global DAT_06055374
-DAT_06055374:
+    .global COURSE_MODEL_28D
+COURSE_MODEL_28D:
     .space 0x268
-    .global DAT_060555DC
-DAT_060555DC:
+    .global COURSE_MODEL_327
+COURSE_MODEL_327:
     .space 0x4
-    .global DAT_060555E0
-DAT_060555E0:
+    .global COURSE_MODEL_328
+COURSE_MODEL_328:
     .space 0x4
-    .global DAT_060555E4
-DAT_060555E4:
+    .global COURSE_MODEL_329
+COURSE_MODEL_329:
     .space 0x4
-    .global DAT_060555E8
-DAT_060555E8:
+    .global COURSE_MODEL_32A
+COURSE_MODEL_32A:
     .space 0x200
-    .global DAT_060557E8
-DAT_060557E8:
+    .global COURSE_MODEL_3AA
+COURSE_MODEL_3AA:
     .space 0x4
-    .global DAT_060557EC
-DAT_060557EC:
+    .global COURSE_MODEL_3AB
+COURSE_MODEL_3AB:
     .space 0x4
-    .global DAT_060557F0
-DAT_060557F0:
+    .global COURSE_MODEL_3AC
+COURSE_MODEL_3AC:
     .space 0x4
-    .global DAT_060557F4
-DAT_060557F4:
+    .global COURSE_MODEL_3AD
+COURSE_MODEL_3AD:
     .space 0x2A4
-    .global DAT_06055A98
-DAT_06055A98:
+    .global COURSE_MODEL_456
+COURSE_MODEL_456:
     .space 0x4
-    .global DAT_06055A9C
-DAT_06055A9C:
+    .global COURSE_MODEL_457
+COURSE_MODEL_457:
     .space 0x4
-    .global DAT_06055AA0
-DAT_06055AA0:
+    .global COURSE_MODEL_458
+COURSE_MODEL_458:
     .space 0x4
-    .global DAT_06055AA4
-DAT_06055AA4:
+    .global COURSE_MODEL_459
+COURSE_MODEL_459:
     .space 0x20C
-    .global DAT_06055CB0
-DAT_06055CB0:
+    .global COURSE_MODEL_4DC
+COURSE_MODEL_4DC:
     .space 0x4
-    .global DAT_06055CB4
-DAT_06055CB4:
+    .global COURSE_MODEL_4DD
+COURSE_MODEL_4DD:
     .space 0x4
-    .global DAT_06055CB8
-DAT_06055CB8:
+    .global COURSE_MODEL_4DE
+COURSE_MODEL_4DE:
     .space 0x4
-    .global DAT_06055CBC
-DAT_06055CBC:
+    .global COURSE_MODEL_4DF
+COURSE_MODEL_4DF:
     .space 0x418
-    .global DAT_060560D4
-DAT_060560D4:
+    .global COURSE_MODEL_5E5
+COURSE_MODEL_5E5:
     .space 0x4
-    .global DAT_060560D8
-DAT_060560D8:
+    .global COURSE_MODEL_5E6
+COURSE_MODEL_5E6:
     .space 0x4
-    .global DAT_060560DC
-DAT_060560DC:
+    .global COURSE_MODEL_5E7
+COURSE_MODEL_5E7:
     .space 0x4
-    .global DAT_060560E0
-DAT_060560E0:
+    .global COURSE_MODEL_5E8
+COURSE_MODEL_5E8:
     .space 0x268
-    .global DAT_06056348
-DAT_06056348:
+    .global COURSE_MODEL_682
+COURSE_MODEL_682:
     .space 0x4
-    .global DAT_0605634C
-DAT_0605634C:
+    .global COURSE_MODEL_683
+COURSE_MODEL_683:
     .space 0x4
-    .global DAT_06056350
-DAT_06056350:
+    .global COURSE_MODEL_684
+COURSE_MODEL_684:
     .space 0x4
-    .global DAT_06056354
-DAT_06056354:
+    .global COURSE_MODEL_685
+COURSE_MODEL_685:
     .space 0x200
-    .global DAT_06056554
-DAT_06056554:
+    .global COURSE_MODEL_705
+COURSE_MODEL_705:
     .space 0x1C
-    .global DAT_06056570
-DAT_06056570:
+    .global COURSE_MODEL_70C
+COURSE_MODEL_70C:
     .space 0x4
-    .global DAT_06056574
-DAT_06056574:
+    .global COURSE_MODEL_70D
+COURSE_MODEL_70D:
     .space 0x4
-    .global DAT_06056578
-DAT_06056578:
+    .global PLAYER_CAR_MODELS
+PLAYER_CAR_MODELS:  /* 8 pointers to models a player: body, wheels and more */
     .space 0x40
-    .global DAT_060565B8
-DAT_060565B8:
+    .global AI_CARS_WITH_BODY
+AI_CARS_WITH_BODY:  /* the computer's cars from this number on use the first body */
     .space 0x4
-    .global DAT_060565BC
-DAT_060565BC:
+    .global PLAYER_WHEEL_TEXTURES
+PLAYER_WHEEL_TEXTURES:  /* a pointer per player to the texture record of the wheels, whose picture turns */
     .space 0x8
-    .global DAT_060565C4
-DAT_060565C4:
+    .global AI_WHEEL_TEXTURE
+AI_WHEEL_TEXTURE:  /* the same for the computer's cars */
     .space 0x4
-    .global DAT_060565C8
-DAT_060565C8:
+    .global WHEEL_PICTURE
+WHEEL_PICTURE:  /* the first of the wheel's 16 pictures */
     .space 0x2
-    .global DAT_060565CA
-DAT_060565CA:
+    .global SHARED_CAR_PICTURES
+SHARED_CAR_PICTURES:  /* three pictures that course_objects_step goes through, for a texture of the cars' shared models */
     .space 0x6
-    .global DAT_060565D0
-DAT_060565D0:
+    .global CAR_MODELS
+CAR_MODELS:  /* the same for the cars */
     .space 0x4
-    .global DAT_060565D4
-DAT_060565D4:
+    .global CAR_MODEL_1
+CAR_MODEL_1:
     .space 0x4
-    .global DAT_060565D8
-DAT_060565D8:
+    .global CAR_MODEL_2
+CAR_MODEL_2:
     .space 0x4
-    .global DAT_060565DC
-DAT_060565DC:
+    .global CAR_MODEL_3
+CAR_MODEL_3:
     .space 0x4
-    .global DAT_060565E0
-DAT_060565E0:
+    .global CAR_MODEL_4
+CAR_MODEL_4:
     .space 0x4
-    .global DAT_060565E4
-DAT_060565E4:
+    .global CAR_MODEL_5
+CAR_MODEL_5:
     .space 0x4
-    .global DAT_060565E8
-DAT_060565E8:
+    .global CAR_MODEL_6
+CAR_MODEL_6:
     .space 0x4
-    .global DAT_060565EC
-DAT_060565EC:
+    .global CAR_MODEL_7
+CAR_MODEL_7:
     .space 0x4
-    .global DAT_060565F0
-DAT_060565F0:
+    .global CAR_MODEL_8
+CAR_MODEL_8:
     .space 0x4
-    .global DAT_060565F4
-DAT_060565F4:
+    .global CAR_MODEL_9
+CAR_MODEL_9:
     .space 0x4
-    .global DAT_060565F8
-DAT_060565F8:
+    .global CAR_MODEL_A
+CAR_MODEL_A:
     .space 0x4
-    .global DAT_060565FC
-DAT_060565FC:
+    .global CAR_MODEL_B
+CAR_MODEL_B:
     .space 0x4
-    .global DAT_06056600
-DAT_06056600:
+    .global CAR_MODEL_C
+CAR_MODEL_C:
     .space 0x4
-    .global DAT_06056604
-DAT_06056604:
+    .global CAR_MODEL_D
+CAR_MODEL_D:
     .space 0x4
-    .global DAT_06056608
-DAT_06056608:
+    .global CAR_MODEL_E
+CAR_MODEL_E:
     .space 0x4
-    .global DAT_0605660C
-DAT_0605660C:
+    .global CAR_MODEL_F
+CAR_MODEL_F:
     .space 0x4
-    .global DAT_06056610
-DAT_06056610:
+    .global CAR_MODEL_10
+CAR_MODEL_10:
     .space 0x8
-    .global DAT_06056618
-DAT_06056618:
+    .global CAR_MODEL_12
+CAR_MODEL_12:
     .space 0x4
-    .global DAT_0605661C
-DAT_0605661C:
+    .global CAR_MODEL_13
+CAR_MODEL_13:
     .space 0x4
-    .global DAT_06056620
-DAT_06056620:
+    .global CAR_MODEL_14
+CAR_MODEL_14:
     .space 0x4
-    .global DAT_06056624
-DAT_06056624:
+    .global CAR_MODEL_15
+CAR_MODEL_15:
     .space 0x4
-    .global DAT_06056628
-DAT_06056628:
+    .global CAR_MODEL_16
+CAR_MODEL_16:
     .space 0x4
-    .global DAT_0605662C
-DAT_0605662C:
+    .global CAR_MODEL_17
+CAR_MODEL_17:
     .space 0x4
-    .global DAT_06056630
-DAT_06056630:
+    .global CAR_MODEL_18
+CAR_MODEL_18:
     .space 0x4
-    .global DAT_06056634
-DAT_06056634:
+    .global CAR_MODEL_19
+CAR_MODEL_19:
     .space 0x4
-    .global DAT_06056638
-DAT_06056638:
+    .global CAR_MODEL_1A
+CAR_MODEL_1A:
     .space 0x4
-    .global DAT_0605663C
-DAT_0605663C:
+    .global CAR_MODEL_1B
+CAR_MODEL_1B:
     .space 0x4
-    .global DAT_06056640
-DAT_06056640:
+    .global CAR_MODEL_1C
+CAR_MODEL_1C:
     .space 0x4
-    .global DAT_06056644
-DAT_06056644:
+    .global CAR_MODEL_1D
+CAR_MODEL_1D:
     .space 0x4
-    .global DAT_06056648
-DAT_06056648:
+    .global CAR_MODEL_1E
+CAR_MODEL_1E:
     .space 0x4
-    .global DAT_0605664C
-DAT_0605664C:
+    .global CAR_MODEL_1F
+CAR_MODEL_1F:
     .space 0x4
-    .global DAT_06056650
-DAT_06056650:
+    .global CAR_MODEL_20
+CAR_MODEL_20:
     .space 0x4
-    .global DAT_06056654
-DAT_06056654:
+    .global CAR_MODEL_21
+CAR_MODEL_21:
     .space 0x4
-    .global DAT_06056658
-DAT_06056658:
+    .global CAR_MODEL_22
+CAR_MODEL_22:
     .space 0x4
-    .global DAT_0605665C
-DAT_0605665C:
+    .global CAR_MODEL_23
+CAR_MODEL_23:
     .space 0x10
-    .global DAT_0605666C
-DAT_0605666C:
+    .global CAR_MODEL_27
+CAR_MODEL_27:
     .space 0x4
-    .global DAT_06056670
-DAT_06056670:
+    .global CAR_MODEL_28
+CAR_MODEL_28:
     .space 0x4
-    .global DAT_06056674
-DAT_06056674:
+    .global CAR_MODEL_29
+CAR_MODEL_29:
     .space 0x4
-    .global DAT_06056678
-DAT_06056678:
+    .global CAR_MODEL_2A
+CAR_MODEL_2A:
     .space 0x4
-    .global DAT_0605667C
-DAT_0605667C:
+    .global CAR_MODEL_2B
+CAR_MODEL_2B:
     .space 0x4
-    .global DAT_06056680
-DAT_06056680:
+    .global CAR_MODEL_2C
+CAR_MODEL_2C:
     .space 0x4
-    .global DAT_06056684
-DAT_06056684:
+    .global CAR_MODEL_2D
+CAR_MODEL_2D:
     .space 0x4
-    .global DAT_06056688
-DAT_06056688:
+    .global CAR_MODEL_2E
+CAR_MODEL_2E:
     .space 0x14
-    .global DAT_0605669C
-DAT_0605669C:
+    .global CAR_MODEL_33
+CAR_MODEL_33:
     .space 0x4
-    .global DAT_060566A0
-DAT_060566A0:
+    .global CAR_MODEL_34
+CAR_MODEL_34:
     .space 0x4
-    .global DAT_060566A4
-DAT_060566A4:
+    .global CAR_MODEL_35
+CAR_MODEL_35:
     .space 0x4
-    .global DAT_060566A8
-DAT_060566A8:
+    .global CAR_MODEL_36
+CAR_MODEL_36:
     .space 0x4
-    .global DAT_060566AC
-DAT_060566AC:
+    .global CAR_MODEL_37
+CAR_MODEL_37:
     .space 0x4
-    .global DAT_060566B0
-DAT_060566B0:
+    .global CAR_MODEL_38
+CAR_MODEL_38:
     .space 0x4
-    .global DAT_060566B4
-DAT_060566B4:
+    .global CAR_MODEL_39
+CAR_MODEL_39:
     .space 0x4
-    .global DAT_060566B8
-DAT_060566B8:
+    .global CAR_MODEL_3A
+CAR_MODEL_3A:
     .space 0x10
-    .global DAT_060566C8
-DAT_060566C8:
+    .global CAR_MODEL_3E
+CAR_MODEL_3E:
     .space 0x4
-    .global DAT_060566CC
-DAT_060566CC:
+    .global CAR_MODEL_3F
+CAR_MODEL_3F:
     .space 0x1D4
-    .global DAT_060568A0
-DAT_060568A0:
+    .global CAR_MODEL_B4
+CAR_MODEL_B4:
     .space 0x4
-    .global DAT_060568A4
-DAT_060568A4:
+    .global CAR_MODEL_B5
+CAR_MODEL_B5:
     .space 0x4
-    .global DAT_060568A8
-DAT_060568A8:
+    .global CAR_MODEL_B6
+CAR_MODEL_B6:
     .space 0x4
-    .global DAT_060568AC
-DAT_060568AC:
+    .global CAR_MODEL_B7
+CAR_MODEL_B7:
     .space 0x4
-    .global DAT_060568B0
-DAT_060568B0:
+    .global CAR_MODEL_B8
+CAR_MODEL_B8:
     .space 0x4
-    .global DAT_060568B4
-DAT_060568B4:
+    .global CAR_MODEL_B9
+CAR_MODEL_B9:
     .space 0x4
-    .global DAT_060568B8
-DAT_060568B8:
+    .global CAR_MODEL_BA
+CAR_MODEL_BA:
     .space 0x4
-    .global DAT_060568BC
-DAT_060568BC:
+    .global CAR_MODEL_BB
+CAR_MODEL_BB:
     .space 0x4
-    .global DAT_060568C0
-DAT_060568C0:
+    .global CAR_MODEL_BC
+CAR_MODEL_BC:
     .space 0x4
-    .global DAT_060568C4
-DAT_060568C4:
+    .global BOARD_DIGITS
+BOARD_DIGITS:  /* the order board's 10 places: pointers to their texture records */
     .space 0x28
-    .global DAT_060568EC
-DAT_060568EC:
+    .global BOARD_DIGIT_PICTURES
+BOARD_DIGIT_PICTURES:  /* the pictures of the digits 0 to 9 */
     .space 0x14
-    .global DAT_06056900
-DAT_06056900:
+    .global COURSE_0_BLINK_PICTURES
+COURSE_0_BLINK_PICTURES:  /* four pictures of Three Seven that course_objects_step goes through */
     .space 0x8
-    .global DAT_06056908
-DAT_06056908:
+    .global SLOT_PICTURE
+SLOT_PICTURE:  /* the first of the slot machine's pictures */
     .space 0x2
-    .global DAT_0605690A
-DAT_0605690A:
+    .global COURSE_1_PICTURES
+COURSE_1_PICTURES:  /* two texture records that one place of course 1 to 4 changes between */
     .space 0x10
-    .global DAT_0605691A
-DAT_0605691A:
+    .global COURSE_1_MOVING_PICTURES
+COURSE_1_MOVING_PICTURES:  /* four sets of ten pictures that Dinosaur Canyon goes through */
     .space 0x50
-    .global DAT_0605696A
-DAT_0605696A:
+    .global COURSE_PICTURES
+COURSE_PICTURES:  /* six pictures that course_picture_step goes through */
     .space 0xC
-    .global DAT_06056976
-DAT_06056976:
+    .global WIN_PICTURES
+WIN_PICTURES:  /* the pictures for WIN_PICTURE */
     .space 0xC
-    .global DAT_06056982
-DAT_06056982:
+    .global WIN_PICTURES_2
+WIN_PICTURES_2:  /* those for 2 */
     .space 0xE
-    .global DAT_06056990
-DAT_06056990:
+    .global OBJECT_MODELS
+OBJECT_MODELS:  /* the same for the things along the course */
     .space 0x4
-    .global DAT_06056994
-DAT_06056994:
+    .global OBJECT_MODEL_1
+OBJECT_MODEL_1:
     .space 0x4
-    .global DAT_06056998
-DAT_06056998:
+    .global OBJECT_MODEL_2
+OBJECT_MODEL_2:
     .space 0x4
-    .global DAT_0605699C
-DAT_0605699C:
+    .global OBJECT_MODEL_3
+OBJECT_MODEL_3:
     .space 0x4
-    .global DAT_060569A0
-DAT_060569A0:
+    .global OBJECT_MODEL_4
+OBJECT_MODEL_4:
     .space 0x4
-    .global DAT_060569A4
-DAT_060569A4:
+    .global OBJECT_MODEL_5
+OBJECT_MODEL_5:
     .space 0x4
-    .global DAT_060569A8
-DAT_060569A8:
+    .global OBJECT_MODEL_6
+OBJECT_MODEL_6:
     .space 0x4
-    .global DAT_060569AC
-DAT_060569AC:
+    .global OBJECT_MODEL_7
+OBJECT_MODEL_7:
     .space 0x4
-    .global DAT_060569B0
-DAT_060569B0:
+    .global OBJECT_MODEL_8
+OBJECT_MODEL_8:
     .space 0x4
-    .global DAT_060569B4
-DAT_060569B4:
+    .global OBJECT_MODEL_9
+OBJECT_MODEL_9:
     .space 0x4
-    .global DAT_060569B8
-DAT_060569B8:
+    .global OBJECT_MODEL_A
+OBJECT_MODEL_A:
     .space 0x4
-    .global DAT_060569BC
-DAT_060569BC:
+    .global OBJECT_MODEL_B
+OBJECT_MODEL_B:
     .space 0x4
-    .global DAT_060569C0
-DAT_060569C0:
+    .global OBJECT_MODEL_C
+OBJECT_MODEL_C:
     .space 0x4
-    .global DAT_060569C4
-DAT_060569C4:
+    .global OBJECT_MODEL_D
+OBJECT_MODEL_D:
     .space 0x4
-    .global DAT_060569C8
-DAT_060569C8:
+    .global OBJECT_MODEL_E
+OBJECT_MODEL_E:
     .space 0x4
-    .global DAT_060569CC
-DAT_060569CC:
+    .global OBJECT_MODEL_F
+OBJECT_MODEL_F:
     .space 0x4
-    .global DAT_060569D0
-DAT_060569D0:
+    .global OBJECT_MODEL_10
+OBJECT_MODEL_10:
     .space 0x4
-    .global DAT_060569D4
-DAT_060569D4:
+    .global OBJECT_MODEL_11
+OBJECT_MODEL_11:
     .space 0x4
-    .global DAT_060569D8
-DAT_060569D8:
+    .global OBJECT_MODEL_12
+OBJECT_MODEL_12:
     .space 0x4
-    .global DAT_060569DC
-DAT_060569DC:
+    .global OBJECT_MODEL_13
+OBJECT_MODEL_13:
     .space 0x4
-    .global DAT_060569E0
-DAT_060569E0:
+    .global OBJECT_MODEL_14
+OBJECT_MODEL_14:
     .space 0x4
-    .global DAT_060569E4
-DAT_060569E4:
+    .global OBJECT_MODEL_15
+OBJECT_MODEL_15:
     .space 0x4
-    .global DAT_060569E8
-DAT_060569E8:
+    .global OBJECT_MODEL_16
+OBJECT_MODEL_16:
     .space 0x4
-    .global DAT_060569EC
-DAT_060569EC:
+    .global OBJECT_MODEL_17
+OBJECT_MODEL_17:
     .space 0x4
-    .global DAT_060569F0
-DAT_060569F0:
+    .global OBJECT_MODEL_18
+OBJECT_MODEL_18:
     .space 0x4
-    .global DAT_060569F4
-DAT_060569F4:
+    .global OBJECT_MODEL_19
+OBJECT_MODEL_19:
     .space 0xC
-    .global DAT_06056A00
-DAT_06056A00:
+    .global OBJECT_MODEL_1C
+OBJECT_MODEL_1C:
     .space 0x4
-    .global DAT_06056A04
-DAT_06056A04:
+    .global OBJECT_MODEL_1D
+OBJECT_MODEL_1D:
     .space 0x4
-    .global DAT_06056A08
-DAT_06056A08:
+    .global OBJECT_MODEL_1E
+OBJECT_MODEL_1E:
     .space 0x4
-    .global DAT_06056A0C
-DAT_06056A0C:
+    .global OBJECT_MODEL_1F
+OBJECT_MODEL_1F:
     .space 0x4
-    .global DAT_06056A10
-DAT_06056A10:
+    .global OBJECT_MODEL_20
+OBJECT_MODEL_20:
     .space 0x4
-    .global DAT_06056A14
-DAT_06056A14:
+    .global OBJECT_MODEL_21
+OBJECT_MODEL_21:
     .space 0x4
-    .global DAT_06056A18
-DAT_06056A18:
+    .global OBJECT_MODEL_22
+OBJECT_MODEL_22:
     .space 0x4
-    .global DAT_06056A1C
-DAT_06056A1C:
+    .global OBJECT_MODEL_23
+OBJECT_MODEL_23:
     .space 0x4
-    .global DAT_06056A20
-DAT_06056A20:
+    .global OBJECT_MODEL_24
+OBJECT_MODEL_24:
     .space 0x18
-    .global DAT_06056A38
-DAT_06056A38:
+    .global OBJECT_MODEL_2A
+OBJECT_MODEL_2A:
     .space 0x4
-    .global DAT_06056A3C
-DAT_06056A3C:
+    .global OBJECT_MODEL_2B
+OBJECT_MODEL_2B:
     .space 0x4
-    .global DAT_06056A40
-DAT_06056A40:
+    .global OBJECT_MODEL_2C
+OBJECT_MODEL_2C:
     .space 0x4
-    .global DAT_06056A44
-DAT_06056A44:
+    .global OBJECT_MODEL_2D
+OBJECT_MODEL_2D:
     .space 0x4
-    .global DAT_06056A48
-DAT_06056A48:
+    .global OBJECT_MODEL_2E
+OBJECT_MODEL_2E:
     .space 0x4
-    .global DAT_06056A4C
-DAT_06056A4C:
+    .global OBJECT_MODEL_2F
+OBJECT_MODEL_2F:
     .space 0x4
-    .global DAT_06056A50
-DAT_06056A50:
+    .global OBJECT_MODEL_30
+OBJECT_MODEL_30:
     .space 0x4
-    .global DAT_06056A54
-DAT_06056A54:
+    .global OBJECT_MODEL_31
+OBJECT_MODEL_31:
     .space 0x4
     .global race_ram_end
 race_ram_end:

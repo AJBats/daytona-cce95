@@ -46,7 +46,7 @@ player_ahead:
 .L_multiply_fixed_0602C268:
     .4byte multiply_fixed
 .L_pool_0602C26C:
-    .4byte DAT_06051CC2
+    .4byte RIVALS_FOR_PLACE
 .L_CARS_0602C270:
     .4byte CARS
 .L_0602C274:
@@ -182,9 +182,9 @@ player_ahead:
     .2byte CAR_COURSE_BLOCK
     .balign 4
 .L_pool_0602C35C:
-    .4byte DAT_06054930
+    .4byte SECTOR_MASK
 .L_pool_0602C360:
-    .4byte DAT_06051F4A
+    .4byte PLACE_LAPS
 .L_divide_fixed_0602C364:
     .4byte divide_fixed
 .L_0602C368:

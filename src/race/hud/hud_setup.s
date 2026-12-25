@@ -215,7 +215,7 @@ hud_setup:
     .2byte 0xFFFF
     .balign 4
 .L_pool_0602D660:
-    .4byte DAT_06051F40
+    .4byte RACE_HAS_NO_END
 .L_pool_0602D664:
     .4byte 0x25E6A08C
 .L_pool_0602D668:
@@ -225,7 +225,7 @@ hud_setup:
 .L_pool_0602D670:
     .4byte 0x002E1030
 .L_pool_0602D674:
-    .4byte DAT_06051CB5
+    .4byte RACE_LAPS_LOW
 .L_pool_0602D678:
     .4byte 0x25E6A19A
 .L_pool_0602D67C:
@@ -259,11 +259,11 @@ hud_setup:
 .L_pool_0602D6B4:
     .4byte DAT_0604EFFA
 .L_pool_0602D6B8:
-    .4byte DAT_0605160A
+    .4byte RIVALS_ON
 .L_pool_0602D6BC:
-    .4byte DAT_06051CC2
+    .4byte RIVALS_FOR_PLACE
 .L_pool_0602D6C0:
-    .4byte DAT_06051F94
+    .4byte PLACE_TICKS
 .L_pool_0602D6C4:
     .4byte 0x25E6A3C2
 .L_pool_0602D6C8:
@@ -301,11 +301,11 @@ hud_setup:
 .L_pool_0602D708:
     .4byte 0x002E1586
 .L_pool_0602D70C:
-    .4byte DAT_06051D08
+    .4byte RECORD_TIME
 .L_pool_0602D710:
-    .4byte DAT_06051D0C
+    .4byte BEST_LAP_TIME
 .L_pool_0602D714:
-    .4byte DAT_06051CBD
+    .4byte SECTION_TIMES_SHOWN
 .L_pool_0602D718:
     .4byte 0x25E6AB06
 .L_pool_0602D71C:

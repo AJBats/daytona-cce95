@@ -27,8 +27,8 @@ pad_port_merge_port:
 .L_wpool_0600C65A:
     .2byte 0x00F0
     .balign 4
-.L_DAT_06013643_0600C65C:
-    .4byte DAT_06013643
+.L_smpc_command_bytes_0600C65C:
+    .4byte smpc_command_bytes
 .L_pool_0600C660:
     .4byte 0x20100001
 .L_pool_0600C664:
@@ -37,24 +37,24 @@ pad_port_merge_port:
     .4byte 0x20100005
 .L_pool_0600C66C:
     .4byte 0x2010001F
-.L_DAT_06013654_0600C670:
-    .4byte DAT_06013654
-.L_DAT_060136B4_0600C674:
-    .4byte DAT_060136B4
-.L_DAT_0601364A_0600C678:
-    .4byte DAT_0601364A
-.L_DAT_0601364C_0600C67C:
-    .4byte DAT_0601364C
-.L_DAT_06013660_0600C680:
-    .4byte DAT_06013660
-.L_DAT_0601365C_0600C684:
-    .4byte DAT_0601365C
-.L_DAT_06013698_0600C688:
-    .4byte DAT_06013698
-.L_DAT_06013694_0600C68C:
-    .4byte DAT_06013694
-.L_DAT_060136AC_0600C690:
-    .4byte DAT_060136AC
+.L_pad_port_device_count_0600C670:
+    .4byte pad_port_device_count
+.L_pad_port_devices_left_0600C674:
+    .4byte pad_port_devices_left
+.L_pad_port_max_devices_0600C678:
+    .4byte pad_port_max_devices
+.L_pad_port_max_bytes_0600C67C:
+    .4byte pad_port_max_bytes
+.L_pad_port_records_filling_0600C680:
+    .4byte pad_port_records_filling
+.L_pad_port_records_ready_0600C684:
+    .4byte pad_port_records_ready
+.L_pad_port_ports_filling_0600C688:
+    .4byte pad_port_ports_filling
+.L_pad_port_ports_ready_0600C68C:
+    .4byte pad_port_ports_ready
+.L_pad_port_interrupt_count_0600C690:
+    .4byte pad_port_interrupt_count
 .L_0600C694:
     mov.l @(20, r4), r2
     add #-0x1, r2
@@ -138,9 +138,9 @@ pad_port_merge_port:
 .L_0600C72A:
     mov.l r13, @(16, r4)
 .L_0600C72C:
-    mov.l .L_DAT_0601364A_0600C7B4, r8
-    mov.l .L_DAT_06013654_0600C7B8, r7
-    mov.l .L_DAT_0601364C_0600C7BC, r5
+    mov.l .L_pad_port_max_devices_0600C7B4, r8
+    mov.l .L_pad_port_device_count_0600C7B8, r7
+    mov.l .L_pad_port_max_bytes_0600C7BC, r5
     bra .L_0600C7C6
     nop
 .L_0600C736:
@@ -210,12 +210,12 @@ pad_port_merge_port:
     bra .L_0600C84A
     mov #0x0, r0
     .balign 4
-.L_DAT_0601364A_0600C7B4:
-    .4byte DAT_0601364A
-.L_DAT_06013654_0600C7B8:
-    .4byte DAT_06013654
-.L_DAT_0601364C_0600C7BC:
-    .4byte DAT_0601364C
+.L_pad_port_max_devices_0600C7B4:
+    .4byte pad_port_max_devices
+.L_pad_port_device_count_0600C7B8:
+    .4byte pad_port_device_count
+.L_pad_port_max_bytes_0600C7BC:
+    .4byte pad_port_max_bytes
 .L_0600C7C0:
     add #0x1, r14
     add #0x1, r6

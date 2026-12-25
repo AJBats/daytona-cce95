@@ -12,7 +12,7 @@ shift_right_signed:
     rotl r2
     bf .L_06008CB2
 .L_06008CA2:
-    mov.l .L_DAT_06008C88_06008CC0, r2
+    mov.l .L_modulo_unsigned_steps_06008CC0, r2
     add #-0x18, r1
     add r2, r1
     mov.b @r1, r2
@@ -29,8 +29,8 @@ shift_right_signed:
     nop
     nop
     .balign 4
-.L_DAT_06008C88_06008CC0:
-    .4byte DAT_06008C88
+.L_modulo_unsigned_steps_06008CC0:
+    .4byte modulo_unsigned_steps
 .L_pool_06008CC4:
     .4byte .L_06008D0E
 .L_FUN_06008DB4_06008CC8:

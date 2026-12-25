@@ -31,6 +31,6 @@ matrix_identity:
     mov.l r0, @(44, r4)
     .balign 4
 .L_pool_06044DA0:
-    .4byte DAT_0605410C
+    .4byte MASTER_MATRICES
 .L_pool_06044DA4:
-    .4byte DAT_0605450C
+    .4byte SLAVE_MATRICES
