@@ -20,7 +20,7 @@ draw_course_two_player:
     mov.l r10, @-r15
     mov.l r11, @-r15
     mov r10, r13
-    mov.l .L_camera_block_0602AEFC, r0
+    mov.l .L_sector_lookup_0602AEFC, r0
     jsr @r0
     nop
     mov.l @r15+, r11
@@ -73,8 +73,10 @@ draw_course_two_player:
     .4byte SECTORS_DRAWN_2
 .L_clear_sectors_drawn_0602AEF8:
     .4byte clear_sectors_drawn
-.L_camera_block_0602AEFC:
-    .4byte camera_block
+.L_sector_lookup_0602AEFC:
+    /* Ours: with camera_block alone, as CCE has it, a camera off the course's map has no sector, the count of
+     * sectors below comes from address 0, and the loop over them never ends. */
+    .4byte sector_fallback_sector_lookup
 .L_camera_road_direction_0602AF00:
     .4byte camera_road_direction
 .L_pool_0602AF04:

@@ -122,7 +122,7 @@ in src/race. The old files are in git before the commit that removed them.
 | road_direction | car/corner_contact, car/road_direction |
 | rotation_atan | car/rotation_atan, car/slide_step |
 | rotation_clamp | car/slide_step |
-| sector_fallback | course/sector_lookup, course/split_sectors_by_cost |
+| sector_fallback | course/sector_lookup, course/split_sectors_by_cost, draw/draw_course_two_player |
 | slide_rate | car/slide_step |
 | slip_limit | car/slide_step |
 | slipstream | car/offroad_drag, car/two_player_catch_up |
