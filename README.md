@@ -182,6 +182,7 @@ names with underscores. `make release-zip` then packs the builder and
   backup memory check, the two-player result and the staff roll (`docs/small_programs_source.md`)
 - `src/sound/`: the sound CPU's program (`docs/sound_driver_source.md`)
 - `src/tuning/`: the tables the race drives and films by (`docs/tuning_source.md`)
+- `docs/link_cable.md`: Link Battle on two linked emulators, and an open freeze at start-up.
 - `docs/ram_map.md`: what every byte of RAM is for. `tools/ram_map.py <address>` answers for one
 - `patches/`: the byte patches that are left, for test discs and one of the options
 - `tools/`: the patching, disc building and analysis tools
