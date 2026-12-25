@@ -46,7 +46,9 @@ BOOT = [os.path.join('extracted', 'cce', *f) for f in
 # kept though nothing reaches it
 KEEP = ((r'/link/|serial|xband|link_(digits|number)', 'the link cable and the modem'),
         (r'debug_|stop_forever', 'a debugging aid'),
-        (r'pit_camera', 'cut from the game: a camera for the pit stop'))
+        (r'pit_camera', 'cut from the game: a camera for the pit stop'),
+        (r'show_course_picture|course_picture_fade', 'cut from the game: a picture of the course before the race'),
+        (r'save_output_setting', 'cut from the game: stereo or mono kept in the console'))
 SWEEP = 16
 WORD = re.compile(r'[A-Za-z_.][\w.]*')
 NUMBER = re.compile(r'(?<![\w.])(0x[0-9A-Fa-f]+|0[0-9A-Fa-f]{7}|\d+)[uUlL]*(?![\w.])')
@@ -55,6 +57,8 @@ NUMBER = re.compile(r'(?<![\w.])(0x[0-9A-Fa-f]+|0[0-9A-Fa-f]{7}|\d+)[uUlL]*(?![\
 def text(path):
     """A file without comments and strings."""
     s = re.sub(r'/\*.*?\*/', '', open(path, encoding='utf-8').read(), flags=re.S)
+    if path.endswith('.s') and os.path.basename(os.path.dirname(path)) == 'src':
+        s = re.sub(r';.*', '', s)       # our own assembler's comments (tools/sh2asm.py)
     return re.sub(r'"[^"\n]*"', lambda m: m[0] if '.s"' in m[0] else '""', s)
 
 
@@ -253,6 +257,9 @@ def traced(s, dead):
     for i in range(0, len(data) - 3, 2):
         v = struct.unpack_from('>I', data, i)[0] & 0xDFFFFFFF
         if s.file_at(v) in dead and (not i & 3 or base + i not in p.code):
+            f = s.file_at(base + i)
+            if f and s.data_only(f) and max(data[max(i - 16, 0):i + 20]) < 0x40:
+                continue        # a picture: a colour number a byte
             found.add((f'the word {v:08X} at {base + i:08X}', s.file_at(base + i), s.file_at(v)))
     return sorted(found, key=str), len(p.code)
 
