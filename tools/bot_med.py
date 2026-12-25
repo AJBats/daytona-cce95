@@ -5,7 +5,9 @@ cart, and runs tools/mednafen/mednafen_cart.exe, whose debugger reads and writes
 slot (02000000-04FFFFFF).
 
 Sound is off, so Mednafen runs as fast as it can; pass sound_to=<wav> to record it silently (it then
-runs at the Saturn's speed)."""
+runs at the Saturn's speed).
+
+Tests put their output in build/scratch/NAME, which clears itself (docs/disk.md)."""
 import os
 import shutil
 import subprocess
@@ -14,12 +16,33 @@ import time
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, 'tools'))
+import disk_cap  # noqa: E402
+import logcap  # noqa: E402
 import record_replay  # noqa: E402
 
 PLAIN_EXE = os.path.join(ROOT, 'tools', 'mednafen', 'mednafen_gcc494.exe')
 CART_EXE = os.path.join(ROOT, 'tools', 'mednafen', 'mednafen_cart.exe')
 HOME = os.environ.get('BOT_HOME') or os.path.join(ROOT, 'build', 'mednafen_bot_home')   # BOT_HOME: a fresh
                                                                           # one for runs that must start alike
+
+
+_checked = False
+
+
+def check_disk():
+    """Once a process: no emulator starts, and no test writes its pictures and dumps, with Daytona at its limit."""
+    global _checked
+    if not _checked and not disk_cap.room():
+        sys.exit('no room for a test\'s output under Daytona\'s disk limit')
+    _checked = True
+
+
+def link_or_copy(src, dst):
+    """The BIOS files are only read: a home gets a second name for them, not a second megabyte."""
+    try:
+        os.link(src, dst)
+    except OSError:
+        shutil.copyfile(src, dst)       # another drive, or a file with all the names NTFS allows it
 
 
 def make_home():
@@ -29,11 +52,12 @@ def make_home():
     os.makedirs(os.path.join(HOME, 'firmware'))
     shutil.copyfile(os.path.join(src, 'mednafen.cfg'), os.path.join(HOME, 'mednafen.cfg'))
     for n in os.listdir(os.path.join(src, 'firmware')):
-        shutil.copyfile(os.path.join(src, 'firmware', n), os.path.join(HOME, 'firmware', n))
+        link_or_copy(os.path.join(src, 'firmware', n), os.path.join(HOME, 'firmware', n))
 
 
 class Mednafen:
     def __init__(self, cue, out, cart=False, sound_to=None, exe=None):
+        check_disk()
         self.out = out
         self.ipc = os.path.join(out, 'ipc')
         os.makedirs(self.ipc, exist_ok=True)
@@ -54,6 +78,7 @@ class Mednafen:
         self.err = open(os.path.join(out, 'stderr.txt'), 'w')
         self.proc = subprocess.Popen(args, stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=self.err,
                                      env=env)
+        logcap.watch(self.proc, self.err.name)
         record_replay.seq = int.from_bytes(os.urandom(3), 'big')
         time.sleep(4)
         self.send('hide_window', 'hide')
