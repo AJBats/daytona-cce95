@@ -10,9 +10,9 @@ FUN_0602A190:
     mov.l r9, @-r15
     mov.l r8, @-r15
     sts.l pr, @-r15
-    mov.l .L_DAT_0603A110_0602A1C4, r13
+    mov.l .L_save_files_0602A1C4, r13
     mov.l .L_save_devices_0602A1C0, r12
-    mov.l .L_DAT_06036F44_0602A1C8, r8
+    mov.l .L_save_file_name_0602A1C8, r8
     mov.l .L_backup_select_partition_0602A1B4, r9
     mov.w .L_wpool_0602A1B0, r10
     bra .L_0602A1F6
@@ -25,20 +25,20 @@ FUN_0602A190:
     .balign 4
 .L_backup_select_partition_0602A1B4:
     .4byte backup_select_partition
-.L_DAT_06039FA8_0602A1B8:
-    .4byte DAT_06039FA8
+.L_save_device_status_of_0602A1B8:
+    .4byte save_device_status_of
 .L_backup_status_0602A1BC:
     .4byte backup_status
 .L_save_devices_0602A1C0:
     .4byte save_devices
-.L_DAT_0603A110_0602A1C4:
-    .4byte DAT_0603A110
-.L_DAT_06036F44_0602A1C8:
-    .4byte DAT_06036F44
+.L_save_files_0602A1C4:
+    .4byte save_files
+.L_save_file_name_0602A1C8:
+    .4byte save_file_name
 .L_backup_dir_0602A1CC:
     .4byte backup_dir
-.L_DAT_0603A10C_0602A1D0:
-    .4byte DAT_0603A10C
+.L_save_file_count_0602A1D0:
+    .4byte save_file_count
 .L_0602A1D4:
     mov.w @(2, r12), r0
     mov r12, r14
@@ -59,7 +59,7 @@ FUN_0602A190:
     add #0x24, r12
 .L_0602A1F6:
     extu.w r11, r2
-    mov.l .L_DAT_0603A10C_0602A284, r1
+    mov.l .L_save_file_count_0602A284, r1
     mov.w @r1, r3
     extu.w r3, r3
     cmp/ge r3, r2

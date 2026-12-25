@@ -5,7 +5,7 @@ settings_to_rows:
     mov #0x1, r6
     mov.l .L_pool_06032504, r2
     mov.l .L_pool_060324F4, r5
-    mov.l .L_DAT_06053998_060324F8, r4
+    mov.l .L_option_values_060324F8, r4
     mov.b @r5, r3
     mov.b r3, @r4
     mov r4, r7
@@ -45,14 +45,14 @@ settings_to_rows:
     .4byte draw_picture
 .L_menu_ticks_060324E8:
     .4byte menu_ticks
-.L_DAT_060536D4_060324EC:
-    .4byte DAT_060536D4
+.L_option_cycles_1_060324EC:
+    .4byte option_cycles_1
 .L_set_cycled_colour_060324F0:
     .4byte set_cycled_colour
 .L_pool_060324F4:
     .4byte SHARED_HANDLING_1
-.L_DAT_06053998_060324F8:
-    .4byte DAT_06053998
+.L_option_values_060324F8:
+    .4byte option_values
 .L_pool_060324FC:
     .4byte SHARED_ARCADE_TYPE
 .L_pool_06032500:
@@ -98,7 +98,7 @@ settings_to_rows:
 .L_06032544:
     mov.b r5, @r7
 .L_06032546:
-    mov.l .L_DAT_060539A4_06032608, r4
+    mov.l .L_sound_option_values_06032608, r4
     mov.l .L_pool_0603260C, r2
     mov.b @r2, r3
     mov.l .L_pool_06032610, r1

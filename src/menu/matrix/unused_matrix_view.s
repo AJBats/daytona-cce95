@@ -3,10 +3,10 @@
  * by its position. Only the two unused calls reach it. */
     .global unused_matrix_view
 unused_matrix_view:
-    mov.l .L_DAT_06057138_06037F94, r4
-FUN_06037F5E:
+    mov.l .L_matrix_stack_master_06037F94, r4
+unused_matrix_view_at:
     sts.l pr, @-r15
-    bsr FUN_06037B20
+    bsr matrix_identity
     nop
     mov.w @(16, r8), r0
     bsr unused_matrix_rotate_z
@@ -33,5 +33,5 @@ FUN_06037F5E:
     rts
     nop
     .balign 4
-.L_DAT_06057138_06037F94:
-    .4byte DAT_06057138
+.L_matrix_stack_master_06037F94:
+    .4byte matrix_stack_master

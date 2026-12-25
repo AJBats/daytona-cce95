@@ -1,7 +1,8 @@
-/* FUN_06037D68: CCE's 06037D68-06037D7B
+/* unused_matrix_flip_y: CCE's 06037D68-06037D7B
+ * The same code as the backup program's unused_matrix_flip_y.
  * Nothing in the program leads here. */
-    .global FUN_06037D68
-FUN_06037D68:
+    .global unused_matrix_flip_y
+unused_matrix_flip_y:
     mov.l @(4, r4), r0
     mov.l @(20, r4), r1
     mov.l @(36, r4), r2

@@ -12,7 +12,7 @@ read_ghosts:
     mov.l .L_backup_read_0602B24C, r3
     jsr @r3
     mov #0x1, r4
-    mov.l .L_DAT_0603C85F_0602B250, r5
+    mov.l .L_tries_0602B250, r5
     mov.b @r5, r2
     lds.l @r15+, pr
     add #0x1, r2
@@ -21,16 +21,16 @@ read_ghosts:
     .balign 4
 .L_pool_0602B204:
     .4byte SHARED_SAVE_FLAGS
-.L_DAT_0603A944_0602B208:
-    .4byte DAT_0603A944
-.L_DAT_0603C880_0602B20C:
-    .4byte DAT_0603C880
+.L_records_text_0602B208:
+    .4byte records_text
+.L_save_buffer_0602B20C:
+    .4byte save_buffer
 .L_write_save_file_0602B210:
     .4byte write_save_file
-.L_DAT_0603F8CC_0602B214:
-    .4byte DAT_0603F8CC
-.L_DAT_0603F8F0_0602B218:
-    .4byte DAT_0603F8F0
+.L_save_devices_0602B214:
+    .4byte save_devices
+.L_save_cartridge_0602B218:
+    .4byte save_cartridge
 .L_pool_0602B21C:
     .4byte 0x20100063
 .L_pool_0602B220:
@@ -57,5 +57,5 @@ read_ghosts:
     .4byte ghost_data
 .L_backup_read_0602B24C:
     .4byte backup_read
-.L_DAT_0603C85F_0602B250:
-    .4byte DAT_0603C85F
+.L_tries_0602B250:
+    .4byte tries

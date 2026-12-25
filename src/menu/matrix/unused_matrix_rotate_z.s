@@ -9,7 +9,7 @@ unused_matrix_rotate_z:
     and r0, r5
     tst r5, r5
     bt .L_06037DFC
-    mov.l .L_DAT_0603B020_06037EF0, r0
+    mov.l .L_sine_table_06037EF0, r0
     shlr2 r5
     add r5, r0
     mov.w @r0+, r5
@@ -51,5 +51,5 @@ unused_matrix_rotate_z:
     .balign 4
 .L_pool_06037EEC:
     .4byte 0x0000FFF0
-.L_DAT_0603B020_06037EF0:
-    .4byte DAT_0603B020
+.L_sine_table_06037EF0:
+    .4byte sine_table

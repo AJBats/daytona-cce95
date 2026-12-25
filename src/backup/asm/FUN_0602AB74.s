@@ -9,8 +9,8 @@ FUN_0602AB74:
     mov.l r10, @-r15
     mov.l r9, @-r15
     sts.l pr, @-r15
-    mov.l .L_DAT_0603E2C0_0602AC8C, r12
-    mov.l .L_DAT_0603E2E0_0602AC90, r1
+    mov.l .L_colour_cycle_place_0602AC8C, r12
+    mov.l .L_colour_cycle_speed_0602AC90, r1
     mov.l @r1, r3
     mov.b @r12, r2
     add r3, r2
@@ -25,7 +25,7 @@ FUN_0602AB74:
     mov.b r0, @r12
 .L_0602AB9E:
     mov #0x41, r13
-    mov.l .L_DAT_0603A6F4_0602AC94, r14
+    mov.l .L_colour_cycles_1_0602AC94, r14
     mov #0x64, r9
     mov.l .L_unused_set_cycled_colour_0602AC98, r10
 .L_0602ABA6:

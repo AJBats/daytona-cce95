@@ -43,7 +43,7 @@ format_system_memory:
     tst r14, r0
     bf .L_0602A372
     mov r5, r0
-    mov.l .L_DAT_0603C85F_0602A410, r4
+    mov.l .L_tries_0602A410, r4
     mov.b @r4, r3
     add #0x1, r3
     mov.b r3, @r4

@@ -2,7 +2,7 @@
  * Nothing in the program leads here. */
     .global FUN_0602D0A0
 FUN_0602D0A0:
-    mov.l .L_DAT_0603E304_0602D0C0, r2
+    mov.l .L_unused_records_0602D0C0, r2
     mov #0x0, r5
     mov r15, r4
     mov r15, r3
@@ -19,5 +19,5 @@ FUN_0602D0A0:
     mov.w r0, @(6, r4)
     .2byte 0xFFFF
     .balign 4
-.L_DAT_0603E304_0602D0C0:
-    .4byte DAT_0603E304
+.L_unused_records_0602D0C0:
+    .4byte unused_records

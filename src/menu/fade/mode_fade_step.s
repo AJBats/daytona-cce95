@@ -3,9 +3,9 @@
     .global mode_fade_step
 mode_fade_step:
     mov #0x0, r7
-    mov.l .L_DAT_06053988_06034D60, r6
-    mov.l .L_DAT_0605398A_06034D64, r4
-    mov.l .L_DAT_06053996_06034D68, r3
+    mov.l .L_mode_fade_06034D60, r6
+    mov.l .L_mode_blend_06034D64, r4
+    mov.l .L_mode_blend_high_06034D68, r3
     mov.w @r3, r5
     mov.w @r4, r2
     extu.w r5, r5

@@ -58,7 +58,7 @@ make_link_wait_cycles:
     bf/s .L_0602DB28
     add #0x2, r5
 .L_0602DB34:
-    mov.l .L_DAT_06052CBC_0602DBF8, r4
+    mov.l .L_link_glow_cycles_0602DBF8, r4
     mov #0x1A, r7
     mov.w .L_wpool_0602DBF0, r1
     mov #0x0, r9
@@ -91,7 +91,7 @@ make_link_wait_cycles:
     cmp/ge r7, r12
     bf .L_0602DB44
     mov r9, r5
-    mov.l .L_DAT_0605311C_0602DBFC, r14
+    mov.l .L_link_found_cycle_0602DBFC, r14
     mov r9, r4
 .L_0602DB74:
     mov r4, r12
@@ -142,7 +142,7 @@ make_link_wait_cycles:
     add #-0x2, r5
 .L_0602DBCA:
     mov r9, r7
-    mov.l .L_DAT_06052F94_0602DC04, r11
+    mov.l .L_link_flash_cycles_0602DC04, r11
     mov #0xE, r12
     mov.w .L_wpool_0602DBF2, r13
     add r11, r13
@@ -169,14 +169,14 @@ make_link_wait_cycles:
     .balign 4
 .L_pool_0602DBF4:
     .4byte 0x002DB8DA
-.L_DAT_06052CBC_0602DBF8:
-    .4byte DAT_06052CBC
-.L_DAT_0605311C_0602DBFC:
-    .4byte DAT_0605311C
+.L_link_glow_cycles_0602DBF8:
+    .4byte link_glow_cycles
+.L_link_found_cycle_0602DBFC:
+    .4byte link_found_cycle
 .L_pool_0602DC00:
     .4byte 0x002DB900
-.L_DAT_06052F94_0602DC04:
-    .4byte DAT_06052F94
+.L_link_flash_cycles_0602DC04:
+    .4byte link_flash_cycles
 .L_0602DC08:
     mov.w @r5, r2
     mov.w r2, @(r0, r4)

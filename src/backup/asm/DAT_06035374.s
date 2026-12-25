@@ -6,10 +6,10 @@ DAT_06035374:
     .byte 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01
     .byte 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01
     .byte 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01
-    .global DAT_060353B4
-DAT_060353B4:
+    .global records_text
+records_text:
     .asciz "RECORDS"
-DAT_060353BC:
+ghost_text:
     .asciz "GHOST"
     .asciz "Time Fault"
     .byte 0x00, 0x00, 0x00
@@ -17,27 +17,27 @@ DAT_060353BC:
     /* The names of the messages' files. */
     .global message_files
 message_files:
-    .4byte DAT_06036820
-    .4byte DAT_06036829
-    .4byte DAT_06036832
-    .4byte DAT_0603683B
-    .4byte DAT_06036844
-    .4byte DAT_0603684D
-    .4byte DAT_06036856
-    .4byte DAT_0603685F
-    .4byte DAT_06036868
-    .4byte DAT_06036871
-    .4byte DAT_0603687A
-    .4byte DAT_06036884
-    .4byte DAT_0603688E
-    .4byte DAT_06036898
-    .4byte DAT_060368A2
-    .4byte DAT_060368AC
-    .4byte DAT_060368B6
-    .4byte DAT_060368C0
-    .4byte DAT_060368CA
-    .4byte DAT_060368D4
-    .4byte DAT_060368DE
+    .4byte mes1_dat_name
+    .4byte mes1_dat_name_6829
+    .4byte mes2_dat_name
+    .4byte mes3_dat_name
+    .4byte mes4_dat_name
+    .4byte mes5_dat_name
+    .4byte mes6_dat_name
+    .4byte mes7_dat_name
+    .4byte mes8_dat_name
+    .4byte mes9_dat_name
+    .4byte mes10_dat_name
+    .4byte mes11_dat_name
+    .4byte mes12_dat_name
+    .4byte mes13_dat_name
+    .4byte mes14_dat_name
+    .4byte mes15_dat_name
+    .4byte mes16_dat_name
+    .4byte mes17_dat_name
+    .4byte mes18_dat_name
+    .4byte mes19_dat_name
+    .4byte mes20_dat_name
 DAT_06035424:
     .byte 0x00, 0x00, 0x3E, 0x80, 0x00, 0x00, 0x3F, 0x74, 0x00, 0x00, 0x40, 0x5E, 0x00, 0x00, 0x40, 0xEF
     .byte 0x00, 0x00, 0x41, 0xA0, 0x00, 0x00, 0x51, 0x40, 0x00, 0x00, 0x52, 0x20, 0x00, 0x00, 0x53, 0x19
@@ -439,25 +439,25 @@ DAT_06036784:
 save_file_names:
     .4byte save_names
     .4byte ghost_name
-DAT_060367B4:
+logo2_dat_name:
     .asciz "LOGO2.DAT"
     .byte 0xFF, 0xFF
-DAT_060367C0:
+logo_dat_name:
     .asciz "LOGO.DAT"
     .byte 0x00, 0x00, 0x00
-DAT_060367CC:
+start0_bin_name:
     .asciz "START0.BIN"
     .byte 0xFF
-DAT_060367D8:
+start1_bin_name:
     .asciz "START1.BIN"
     .byte 0xFF
-DAT_060367E4:
+start2_bin_name:
     .asciz "START2.BIN"
     .byte 0xFF
-DAT_060367F0:
+start3_bin_name:
     .asciz "START3.BIN"
     .byte 0xFF
-DAT_060367FC:
+start4_bin_name:
     .asciz "START4.BIN"
     .byte 0x00
     /* The names of the two save files, 12 bytes each. tools/save_name.py writes them. */
@@ -468,49 +468,49 @@ save_names:
     .global ghost_name
 ghost_name:
     .asciz "DAYTONA96_1"
-DAT_06036820:
+mes1_dat_name:
     .asciz "MES1.DAT"
-DAT_06036829:
+mes1_dat_name_6829:
     .asciz "MES1.DAT"
-DAT_06036832:
+mes2_dat_name:
     .asciz "MES2.DAT"
-DAT_0603683B:
+mes3_dat_name:
     .asciz "MES3.DAT"
-DAT_06036844:
+mes4_dat_name:
     .asciz "MES4.DAT"
-DAT_0603684D:
+mes5_dat_name:
     .asciz "MES5.DAT"
-DAT_06036856:
+mes6_dat_name:
     .asciz "MES6.DAT"
-DAT_0603685F:
+mes7_dat_name:
     .asciz "MES7.DAT"
-DAT_06036868:
+mes8_dat_name:
     .asciz "MES8.DAT"
-DAT_06036871:
+mes9_dat_name:
     .asciz "MES9.DAT"
-DAT_0603687A:
+mes10_dat_name:
     .asciz "MES10.DAT"
-DAT_06036884:
+mes11_dat_name:
     .asciz "MES11.DAT"
-DAT_0603688E:
+mes12_dat_name:
     .asciz "MES12.DAT"
-DAT_06036898:
+mes13_dat_name:
     .asciz "MES13.DAT"
-DAT_060368A2:
+mes14_dat_name:
     .asciz "MES14.DAT"
-DAT_060368AC:
+mes15_dat_name:
     .asciz "MES15.DAT"
-DAT_060368B6:
+mes16_dat_name:
     .asciz "MES16.DAT"
-DAT_060368C0:
+mes17_dat_name:
     .asciz "MES17.DAT"
-DAT_060368CA:
+mes18_dat_name:
     .asciz "MES18.DAT"
-DAT_060368D4:
+mes19_dat_name:
     .asciz "MES19.DAT"
-DAT_060368DE:
+mes20_dat_name:
     .asciz "MES20.DAT"
-DAT_060368E8:
+mes_bg_dat_name:
     .asciz "MES_BG.DAT"
     .byte 0x00
 DAT_060368F4:
@@ -635,37 +635,46 @@ error_state:
     .global state_start
 state_start:
     .byte 0x00
-DAT_06036F2C:
+    /* Memory_step writes 0; nothing reads it. */
+memory_step_unused:
     .byte 0x00
-DAT_06036F2D:
+    /* 1 for the first call of message_step with a new message. */
+memory_message_new:
     .byte 0x00
-DAT_06036F2E:
+    /* Saves_step's step. */
+saves_state:
     .byte 0x00
-DAT_06036F2F:
+    /* As memory_message_new, for saves_step. */
+saves_message_new:
     .byte 0x00
-DAT_06036F30:
+error_ticks:
     .byte 0x00, 0x00, 0x00, 0x00
     /* memory_step's step. */
     .global memory_state
 memory_state:
     .byte 0x00
-DAT_06036F35:
+    /* Memory_step writes 0; only an unused function draws it. */
+tried_unused:
     .byte 0x00
-DAT_06036F36:
+    /* Only an unused function draws it. */
+tried_unused_2:
     .byte 0x00
     /* Tries of the reading, writing or formatting under way. */
     .global tries
 tries:
     .byte 0x00
-DAT_06036F38:
+    /* Check_frame writes 0; nothing reads it. */
+check_unused:
     .2byte 0x0000
-DAT_06036F3A:
+    /* Check_frame writes 3; nothing reads it. */
+check_unused_3:
     .2byte 0x0000
     /* 1: the messages' screen and colours are loaded. */
     .global messages_loaded
 messages_loaded:
     .byte 0x00
-DAT_06036F3D:
+    /* 1 while there is a message to show before going on. */
+message_waits:
     .byte 0x00
     /* The message to show, 1-14h (docs/backup_messages.md). */
     .global message_number
@@ -679,7 +688,8 @@ answer_yes:
     .global is_question
 is_question:
     .byte 0x00, 0x00, 0x00, 0x00
-DAT_06036F44:
+    /* A pointer. */
+save_file_name:
     .byte 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
     /* Where pack_ghost works: 00210F00. */
     .global ghost_data
@@ -698,39 +708,46 @@ load_place:
 save_buffer:
     .space 4032
     .byte 0x00, 0x00
-    .global DAT_06037F1A
-DAT_06037F1A:
+    .global picture_wait_ticks
+picture_wait_ticks:
     .2byte 0x0000
-DAT_06037F1C:
+picture_step:
     .byte 0x00, 0x00, 0x00, 0x00
-DAT_06037F20:
+    /* The work area the backup library gets. */
+backup_work:
     .space 8304
     .byte 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
-    .global DAT_06039F98
-DAT_06039F98:
+    /* Backup_init's list of three devices: a number and how many parts. */
+    .global save_device_parts
+save_device_parts:
     .byte 0x00, 0x00, 0x00, 0x00
-DAT_06039F9C:
+    /* The second one. */
+save_cartridge_parts:
     .byte 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
     /* The partitions list_save_devices found, 24h bytes each: the console's memory, then the
      * cartridge. */
     .global save_devices
 save_devices:
     .byte 0x00, 0x00, 0x00, 0x00
-DAT_06039FA8:
+save_device_status_of:
     .space 32
-DAT_06039FC8:
+    /* The second device, the cartridge. */
+save_cartridge:
     .space 320
     .byte 0x00, 0x00, 0x00, 0x00
-DAT_0603A10C:
+save_file_count:
     .byte 0x00, 0x00, 0x00, 0x00
-DAT_0603A110:
+    /* The directory entries backup_dir gives, 36 bytes each. */
+save_files:
     .space 1440
-DAT_0603A6B0:
+    /* Year, month, day and time from the SMPC. */
+clock_now:
     .byte 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
-DAT_0603A6B8:
+    /* 256 colour cycles of 30 steps; only unused functions use them. */
+colour_cycles:
     .space 48
     .byte 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
-DAT_0603A6F4:
+colour_cycles_1:
     .space 15296
     .byte 0x00, 0x00, 0x00, 0x00
     /* message_step's step. */
@@ -741,20 +758,21 @@ message_state:
     .global message_ticks
 message_ticks:
     .byte 0x00, 0x00, 0x00, 0x00
-    .global DAT_0603E2C0
-DAT_0603E2C0:
+    .global colour_cycle_place
+colour_cycle_place:
     .byte 0x00, 0x00, 0x00, 0x00
-DAT_0603E2C4:
+    /* The options' first values, on their way to the settings. */
+option_values:
     .byte 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
-DAT_0603E2D0:
+sound_option_values:
     .byte 0x00
-DAT_0603E2D1:
+sound_option_values_1:
     .byte 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
     /* Ticks since the step began. */
     .global state_ticks
 state_ticks:
     .2byte 0x0000
-DAT_0603E2E0:
+colour_cycle_speed:
     .byte 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
     /* 0 still, 1 in, 3 out. */
     .global fade_state
@@ -768,43 +786,46 @@ fade_level:
     .global fade_speed
 fade_speed:
     .2byte 0x0000
-DAT_0603E2EE:
+course_picture_fade:
     .2byte 0x0000
-DAT_0603E2F0:
+course_picture_blend:
     .byte 0x00, 0x00, 0x00, 0x00
-DAT_0603E2F4:
+mode_fade:
     .2byte 0x0000
-DAT_0603E2F6:
+mode_blend:
     .2byte 0x0000
     /* What mode_fade_step adds a call. */
     .global mode_fade_speed
 mode_fade_speed:
     .2byte 0x0000
-DAT_0603E2FA:
+third_fade:
     .2byte 0x0000
-DAT_0603E2FC:
+third_blend:
     .2byte 0x0000
-DAT_0603E2FE:
+third_fade_speed:
     .2byte 0x0000
-DAT_0603E300:
+course_picture_blend_low:
     .2byte 0x0000
-DAT_0603E302:
+mode_blend_high:
     .2byte 0x0000
-DAT_0603E304:
+    /* Records of 12 bytes an unused function clears. */
+unused_records:
     .space 48
-DAT_0603E334:
+    /* The matrices of 48 bytes, this CPU's stack of them. */
+matrix_stack_master:
     .space 1024
-DAT_0603E734:
+matrix_stack_slave:
     .space 960
 DAT_0603EAF4:
     .space 64
-DAT_0603EB34:
+VDP1_LIST_ENDS:
     .byte 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
-DAT_0603EB3C:
+VDP1_IS_SPLIT:
     .byte 0x00, 0x00, 0x00, 0x00
 DAT_0603EB40:
     .byte 0x00, 0x00, 0x00, 0x00
-DAT_0603EB44:
+TEXTURE_SPACE:
     .byte 0x00, 0x00, 0x00, 0x00
-DAT_0603EB48:
+    /* Link_step looks for a broken link when it is 1. */
+link_checks_on:
     .byte 0x00, 0x00, 0x00, 0x00

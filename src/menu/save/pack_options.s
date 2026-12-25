@@ -16,7 +16,7 @@
     .global pack_options
 pack_options:
     mov.l .L_pool_06035DD8, r5
-    mov.l .L_DAT_060539CC_06035DD4, r4
+    mov.l .L_save_place_06035DD4, r4
     mov.l .L_pool_06035DDC, r1
     mov.l @r4, r3
     mov.l .L_pool_06035DE4, r6
@@ -143,8 +143,8 @@ pack_options:
     mov.b r0, @r3
     .2byte 0xFFFF
     .balign 4
-.L_DAT_060539CC_06035DD4:
-    .4byte DAT_060539CC
+.L_save_place_06035DD4:
+    .4byte save_place
 .L_pool_06035DD8:
     .4byte SHARED_HANDLING_1
 .L_pool_06035DDC:

@@ -112,10 +112,10 @@ draw_records_courses:
     rts
     mov.l @r15+, r14
     .balign 4
-.L_DAT_0605395D_06033DEC:
-    .4byte DAT_0605395D
-.L_DAT_0605395E_06033DF0:
-    .4byte DAT_0605395E
+.L_records_table_step_now_06033DEC:
+    .4byte records_table_step_now
+.L_sections_page_step_06033DF0:
+    .4byte sections_page_step
 .L_select_substep_06033DF4:
     .4byte select_substep
 .L_records_cursor_06033DF8:

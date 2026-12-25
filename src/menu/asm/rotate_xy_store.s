@@ -6,7 +6,7 @@ rotate_xy_store:
     mov.l .L_pool_0603AED8, r0
     add #0x8, r4
     and r0, r4
-    mov.l .L_DAT_0603B020_0603AEDC, r0
+    mov.l .L_sine_table_0603AEDC, r0
     shlr2 r4
     add r4, r0
     mov.w @r0+, r1
@@ -44,5 +44,5 @@ rotate_xy_store:
     .balign 4
 .L_pool_0603AED8:
     .4byte 0x0000FFF0
-.L_DAT_0603B020_0603AEDC:
-    .4byte DAT_0603B020
+.L_sine_table_0603AEDC:
+    .4byte sine_table

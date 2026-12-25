@@ -16,7 +16,7 @@ FUN_0603833C:
     mov.w r0, @r1
     mov.l .L_FUN_06057C1A_060383A0, r1
     mov.w r0, @r1
-    mov.l .L_FUN_06038370_060383A4, r4
+    mov.l .L_unused_render_setup_two_player_slave_060383A4, r4
     mov.l .L_pool_060383A8, r0
     jsr @r0
     nop

@@ -14,12 +14,12 @@ show_course_picture:
     mov.l r9, @-r15
     mov.l r8, @-r15
     sts.l pr, @-r15
-    mov.l .L_DAT_0603D844_0602B66C, r11
+    mov.l .L_picture_step_0602B66C, r11
     bt/s .L_0602B5AE
     mov r14, r9
     mov.b r14, @r11
 .L_0602B5AE:
-    mov.l .L_DAT_0603D842_0602B670, r10
+    mov.l .L_picture_wait_ticks_0602B670, r10
     mov.b @r11, r0
     cmp/eq #0x0, r0
     bt/s .L_0602B5CC
@@ -59,24 +59,24 @@ show_course_picture:
     bra .L_0602B616
     nop
 .L_0602B5F6:
-    mov.l .L_DAT_0603BCFC_0602B684, r4
+    mov.l .L_start0_bin_name_0602B684, r4
     bra .L_0602B612
     mov r13, r5
 .L_0602B5FC:
-    mov.l .L_DAT_0603BD08_0602B688, r4
+    mov.l .L_start1_bin_name_0602B688, r4
     bra .L_0602B612
     mov r13, r5
 .L_0602B602:
-    mov.l .L_DAT_0603BD14_0602B68C, r4
+    mov.l .L_start2_bin_name_0602B68C, r4
     bra .L_0602B612
     mov r13, r5
 .L_0602B608:
-    mov.l .L_DAT_0603BD20_0602B690, r4
+    mov.l .L_start3_bin_name_0602B690, r4
     bra .L_0602B612
     mov r13, r5
 .L_0602B60E:
     mov r13, r5
-    mov.l .L_DAT_0603BD2C_0602B694, r4
+    mov.l .L_start4_bin_name_0602B694, r4
 .L_0602B612:
     jsr @r12
     nop
@@ -129,10 +129,10 @@ show_course_picture:
     bra .L_0602B6EE
     mov.l @r3, r6
     .balign 4
-.L_DAT_0603D844_0602B66C:
-    .4byte DAT_0603D844
-.L_DAT_0603D842_0602B670:
-    .4byte DAT_0603D842
+.L_picture_step_0602B66C:
+    .4byte picture_step
+.L_picture_wait_ticks_0602B670:
+    .4byte picture_wait_ticks
 .L_pool_0602B674:
     .4byte main_play_sound
 .L_pool_0602B678:
@@ -141,16 +141,16 @@ show_course_picture:
     .4byte 0x00220000
 .L_pool_0602B680:
     .4byte SHARED_COURSE
-.L_DAT_0603BCFC_0602B684:
-    .4byte DAT_0603BCFC
-.L_DAT_0603BD08_0602B688:
-    .4byte DAT_0603BD08
-.L_DAT_0603BD14_0602B68C:
-    .4byte DAT_0603BD14
-.L_DAT_0603BD20_0602B690:
-    .4byte DAT_0603BD20
-.L_DAT_0603BD2C_0602B694:
-    .4byte DAT_0603BD2C
+.L_start0_bin_name_0602B684:
+    .4byte start0_bin_name
+.L_start1_bin_name_0602B688:
+    .4byte start1_bin_name
+.L_start2_bin_name_0602B68C:
+    .4byte start2_bin_name
+.L_start3_bin_name_0602B690:
+    .4byte start3_bin_name
+.L_start4_bin_name_0602B694:
+    .4byte start4_bin_name
 .L_pool_0602B698:
     .4byte 0x00008001
 .L_pool_0602B69C:

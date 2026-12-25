@@ -20,8 +20,8 @@ best_sections_page:
     extu.w r0, r5
     mov.w .L_wpool_0603391E, r12
     mov.l .L_pool_06033940, r13
-    mov.l .L_DAT_060427F2_06033944, r14
-    mov.l .L_DAT_0605395E_06033924, r3
+    mov.l .L_records_window_bottom_06033944, r14
+    mov.l .L_sections_page_step_06033924, r3
     mov.b @r3, r0
     cmp/eq #0x0, r0
     bf .L_060338F6
@@ -60,14 +60,14 @@ best_sections_page:
     .balign 4
 .L_pool_06033920:
     .4byte main_play_sound
-.L_DAT_0605395E_06033924:
-    .4byte DAT_0605395E
-.L_DAT_0605396C_06033928:
-    .4byte DAT_0605396C
+.L_sections_page_step_06033924:
+    .4byte sections_page_step
+.L_replay_disc_ghost_06033928:
+    .4byte replay_disc_ghost
 .L_select_state_0603392C:
     .4byte select_state
-.L_DAT_06053968_06033930:
-    .4byte DAT_06053968
+.L_records_ticks_06033930:
+    .4byte records_ticks
 .L_start_fade_out_06033934:
     .4byte start_fade_out
 .L_has_stored_lap_06033938:
@@ -76,8 +76,8 @@ best_sections_page:
     .4byte main_pads
 .L_pool_06033940:
     .4byte 0x25F800CE
-.L_DAT_060427F2_06033944:
-    .4byte DAT_060427F2
+.L_records_window_bottom_06033944:
+    .4byte records_window_bottom
 .L_06033948:
     bsr clear_records_list
     nop
@@ -95,7 +95,7 @@ best_sections_page:
     mov r10, r13
     mov.l .L_draw_time_06033A68, r11
     extu.b r2, r2
-    mov.l .L_DAT_060427ED_06033A60, r12
+    mov.l .L_records_course_06033A60, r12
     mov r2, r1
     mov.l .L_pool_06033A6C, r14
     shll2 r2
@@ -135,7 +135,7 @@ best_sections_page:
     add #0x1, r13
 .L_060339B2:
     mov.b @r12, r2
-    mov.l .L_DAT_0603FD1E_06033A70, r0
+    mov.l .L_sections_a_course_06033A70, r0
     extu.b r2, r2
     mov.b @(r0, r2), r3
     extu.b r3, r3
@@ -155,7 +155,7 @@ best_sections_page:
     mov.l r1, @-r15
     jsr @r11
     mov r14, r5
-    mov.l .L_DAT_060427ED_06033A60, r3
+    mov.l .L_records_course_06033A60, r3
     add #0x10, r15
     mov.l .L_pool_06033A80, r1
     mov #0x1C, r8
@@ -224,16 +224,16 @@ best_sections_page:
     .4byte set_window
 .L_records_page_06033A5C:
     .4byte records_page
-.L_DAT_060427ED_06033A60:
-    .4byte DAT_060427ED
+.L_records_course_06033A60:
+    .4byte records_course
 .L_pool_06033A64:
     .4byte SHARED_LAP_RECORDS
 .L_draw_time_06033A68:
     .4byte draw_time
 .L_pool_06033A6C:
     .4byte 0x25E68000
-.L_DAT_0603FD1E_06033A70:
-    .4byte DAT_0603FD1E
+.L_sections_a_course_06033A70:
+    .4byte sections_a_course
 .L_draw_picture_06033A74:
     .4byte draw_picture
 .L_pool_06033A78:
@@ -292,7 +292,7 @@ best_sections_page:
     mov.l r3, @(8, r15)
 .L_06033ADE:
     mov.l @(24, r15), r2
-    mov.l .L_DAT_0603FD1E_06033BB0, r0
+    mov.l .L_sections_a_course_06033BB0, r0
     mov.b @r2, r3
     extu.b r3, r3
     mov.b @(r0, r3), r2
@@ -332,7 +332,7 @@ best_sections_page:
     jsr @r11
     mov r14, r5
     add #0x24, r15
-    mov.l .L_DAT_0605395E_06033BC0, r3
+    mov.l .L_sections_page_step_06033BC0, r3
     bra .L_06033BDA
     mov.b r13, @r3
 .L_06033B36:
@@ -351,7 +351,7 @@ best_sections_page:
     bsr draw_time_attack_records
     nop
     mov #0x4, r2
-    mov.l .L_DAT_0605395E_06033BC0, r1
+    mov.l .L_sections_page_step_06033BC0, r1
     bra .L_06033BDA
     mov.b r2, @r1
 .L_06033B5A:
@@ -370,8 +370,8 @@ best_sections_page:
     mov.w r3, @r13
     bsr clear_records_list
     nop
-    mov.l .L_DAT_06053964_06033BC8, r2
-    mov.l .L_DAT_0605395E_06033BC0, r3
+    mov.l .L_records_still_ticks_06033BC8, r2
+    mov.l .L_sections_page_step_06033BC0, r3
     mov.l r10, @r2
     bra .L_06033BDA
     mov.b r10, @r3
@@ -384,7 +384,7 @@ best_sections_page:
     cmp/gt r12, r2
     bf .L_06033B96
     mov #0x2, r2
-    mov.l .L_DAT_0605395E_06033BC0, r1
+    mov.l .L_sections_page_step_06033BC0, r1
     mov.w r12, @r14
     mov.b r2, @r1
 .L_06033B96:
@@ -407,24 +407,24 @@ best_sections_page:
     .4byte 0x00270236
 .L_pool_06033BAC:
     .4byte 0x00270248
-.L_DAT_0603FD1E_06033BB0:
-    .4byte DAT_0603FD1E
+.L_sections_a_course_06033BB0:
+    .4byte sections_a_course
 .L_pool_06033BB4:
     .4byte 0x002705C4
 .L_draw_lap_time_06033BB8:
     .4byte draw_lap_time
 .L_pool_06033BBC:
     .4byte 0x0027068C
-.L_DAT_0605395E_06033BC0:
-    .4byte DAT_0605395E
+.L_sections_page_step_06033BC0:
+    .4byte sections_page_step
 .L_pool_06033BC4:
     .4byte main_play_sound
-.L_DAT_06053964_06033BC8:
-    .4byte DAT_06053964
+.L_records_still_ticks_06033BC8:
+    .4byte records_still_ticks
 .L_06033BCC:
-    mov.l .L_DAT_0605395D_06033DEC, r2
+    mov.l .L_records_table_step_now_06033DEC, r2
     mov #0x1, r1
-    mov.l .L_DAT_0605395E_06033DF0, r0
+    mov.l .L_sections_page_step_06033DF0, r0
     mov.b r1, @r2
     mov.b r10, @r0
     mov.l .L_select_substep_06033DF4, r3

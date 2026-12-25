@@ -20,7 +20,7 @@ draw_modes:
     mov #0x3, r9
     mov.l .L_draw_picture_0602A92C, r11
     mov #0x20, r10
-    mov.l .L_DAT_0603F5E8_0602A930, r12
+    mov.l .L_mode_pictures_0602A930, r12
     mov.l .L_pool_0602A934, r13
     mov.l r10, @-r15
     mov r12, r8

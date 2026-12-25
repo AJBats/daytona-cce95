@@ -106,8 +106,8 @@ pack_ghost:
     .4byte 0x0000F10F
 .L_pool_0602B3B0:
     .4byte 0x0000F110
-.L_DAT_0603A94C_0602B3B4:
-    .4byte DAT_0603A94C
+.L_ghost_text_0602B3B4:
+    .4byte ghost_text
 .L_write_ghost_file_0602B3B8:
     .4byte write_ghost_file
 .L_pool_0602B3BC:

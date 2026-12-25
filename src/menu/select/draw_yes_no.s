@@ -29,7 +29,7 @@ draw_yes_no:
     cmp/eq #0x4, r0
     bf/s .L_0602CB38
     add r13, r12
-    mov.l .L_DAT_06052CB6_0602CB34, r1
+    mov.l .L_yes_no_choices_0602CB34, r1
     exts.b r14, r9
     exts.b r14, r0
     tst r9, r9
@@ -90,12 +90,12 @@ draw_yes_no:
 .L_wpool_0602CB0A:
     .2byte 0x00A0
     .balign 4
-.L_DAT_06053970_0602CB0C:
-    .4byte DAT_06053970
-.L_DAT_06053978_0602CB10:
-    .4byte DAT_06053978
-.L_DAT_06053974_0602CB14:
-    .4byte DAT_06053974
+.L_flash_count_0602CB0C:
+    .4byte flash_count
+.L_rival_cycle_speed_0602CB10:
+    .4byte rival_cycle_speed
+.L_lit_cycle_speed_0602CB14:
+    .4byte lit_cycle_speed
 .L_pool_0602CB18:
     .4byte SHARED_LEAD_SECONDS
 .L_pool_0602CB1C:
@@ -110,8 +110,8 @@ draw_yes_no:
     .4byte SHARED_MODE
 .L_pool_0602CB30:
     .4byte SHARED_MENU_PLAYER
-.L_DAT_06052CB6_0602CB34:
-    .4byte DAT_06052CB6
+.L_yes_no_choices_0602CB34:
+    .4byte yes_no_choices
 .L_0602CB38:
     mov.l .L_pool_0602CC58, r0
     mov #0x3C, r11

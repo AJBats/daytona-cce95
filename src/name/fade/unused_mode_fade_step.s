@@ -3,9 +3,9 @@
     .global unused_mode_fade_step
 unused_mode_fade_step:
     mov #0x0, r7
-    mov.l .L_DAT_06040010_0602E284, r6
-    mov.l .L_DAT_06040012_0602E288, r4
-    mov.l .L_DAT_0604001E_0602E28C, r3
+    mov.l .L_mode_fade_0602E284, r6
+    mov.l .L_mode_blend_0602E288, r4
+    mov.l .L_mode_blend_high_0602E28C, r3
     mov.w @r3, r5
     mov.w @r4, r2
     extu.w r5, r5

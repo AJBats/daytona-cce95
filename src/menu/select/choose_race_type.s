@@ -19,8 +19,8 @@ choose_race_type:
     mov.w @(4, r10), r0
     mov.l .L_select_substep_0602C04C, r8
     extu.w r0, r5
-    mov.l .L_DAT_06053294_0602C054, r13
-    mov.l .L_DAT_06053297_0602C058, r14
+    mov.l .L_race_type_ticks_0602C054, r13
+    mov.l .L_race_type_mode_0602C058, r14
     mov.b @r8, r0
     extu.b r0, r0
     cmp/eq #0x0, r0
@@ -44,7 +44,7 @@ choose_race_type:
     mov.b @r6, r0
     cmp/eq #0xB, r0
     bf .L_0602C060
-    mov.l .L_DAT_06053296_0602C05C, r2
+    mov.l .L_race_type_last_0602C05C, r2
     bra .L_0602C064
     mov.b r9, @r2
 .L_wpool_0602C006:
@@ -74,8 +74,8 @@ choose_race_type:
     .4byte 0x002C5638
 .L_pool_0602C034:
     .4byte 0x002C799C
-.L_DAT_0604189C_0602C038:
-    .4byte DAT_0604189C
+.L_select_countdown_0602C038:
+    .4byte select_countdown
 .L_load_start_picture_0602C03C:
     .4byte load_start_picture
 .L_link_error_0602C040:
@@ -88,14 +88,14 @@ choose_race_type:
     .4byte select_substep
 .L_pool_0602C050:
     .4byte SHARED_ARCADE_TYPE
-.L_DAT_06053294_0602C054:
-    .4byte DAT_06053294
-.L_DAT_06053297_0602C058:
-    .4byte DAT_06053297
-.L_DAT_06053296_0602C05C:
-    .4byte DAT_06053296
+.L_race_type_ticks_0602C054:
+    .4byte race_type_ticks
+.L_race_type_mode_0602C058:
+    .4byte race_type_mode
+.L_race_type_last_0602C05C:
+    .4byte race_type_last
 .L_0602C060:
-    mov.l .L_DAT_06053296_0602C0E4, r1
+    mov.l .L_race_type_last_0602C0E4, r1
     mov.b r4, @r1
 .L_0602C064:
     mov.l .L_pool_0602C0E8, r5
@@ -133,7 +133,7 @@ choose_race_type:
     cmp/pz r3
     bt .L_0602C0D4
     mov.b @r14, r0
-    mov.l .L_DAT_06053296_0602C0E4, r2
+    mov.l .L_race_type_last_0602C0E4, r2
     mov.b @r2, r3
     bra .L_0602C0D4
     mov.b r3, @(r0, r11)
@@ -148,7 +148,7 @@ choose_race_type:
     mov #0x0, r4
     mov.b @r14, r0
     mov.b @(r0, r11), r3
-    mov.l .L_DAT_06053296_0602C0E4, r1
+    mov.l .L_race_type_last_0602C0E4, r1
     add #0x1, r3
     mov.b r3, @(r0, r11)
     mov.b @r14, r0
@@ -170,8 +170,8 @@ choose_race_type:
     .2byte 0x2000
     .2byte 0xFFFF
     .balign 4
-.L_DAT_06053296_0602C0E4:
-    .4byte DAT_06053296
+.L_race_type_last_0602C0E4:
+    .4byte race_type_last
 .L_pool_0602C0E8:
     .4byte SHARED_MODE
 .L_pool_0602C0EC:
@@ -187,7 +187,7 @@ choose_race_type:
     mov.w .L_wpool_0602C19A, r1
     tst r4, r1
     bf .L_0602C110
-    mov.l .L_DAT_06041898_0602C19C, r2
+    mov.l .L_start_pressed_0602C19C, r2
     mov.b @r2, r0
     cmp/eq #0x1, r0
     bt .L_0602C110
@@ -226,7 +226,7 @@ choose_race_type:
     mov.b @r3, r0
     cmp/eq #0x1, r0
     bf .L_0602C1D4
-    mov.l .L_DAT_06053297_0602C1A4, r2
+    mov.l .L_race_type_mode_0602C1A4, r2
     mov.b @r2, r1
     mov.l .L_pool_0602C1A8, r0
     mov.b @(r0, r1), r3
@@ -251,19 +251,19 @@ choose_race_type:
     bra .L_0602C1D4
     nop
 .L_0602C180:
-    mov.l .L_DAT_06041178_0602C1BC, r4
+    mov.l .L_cs0_gst_pad_name_0602C1BC, r4
     bra .L_0602C1D0
     mov r11, r5
 .L_0602C186:
-    mov.l .L_DAT_06041184_0602C1C0, r4
+    mov.l .L_cs1_gst_pad_name_0602C1C0, r4
     bra .L_0602C1D0
     mov r11, r5
 .L_0602C18C:
-    mov.l .L_DAT_06041190_0602C1C4, r4
+    mov.l .L_cs2_gst_pad_name_0602C1C4, r4
     bra .L_0602C1D0
     mov r11, r5
 .L_0602C192:
-    mov.l .L_DAT_0604119C_0602C1C8, r4
+    mov.l .L_cs3_gst_pad_name_0602C1C8, r4
     bra .L_0602C1D0
     mov r11, r5
 .L_wpool_0602C198:
@@ -271,12 +271,12 @@ choose_race_type:
 .L_wpool_0602C19A:
     .2byte 0x0200
     .balign 4
-.L_DAT_06041898_0602C19C:
-    .4byte DAT_06041898
+.L_start_pressed_0602C19C:
+    .4byte start_pressed
 .L_pool_0602C1A0:
     .4byte SHARED_MODE
-.L_DAT_06053297_0602C1A4:
-    .4byte DAT_06053297
+.L_race_type_mode_0602C1A4:
+    .4byte race_type_mode
 .L_pool_0602C1A8:
     .4byte SHARED_ARCADE_TYPE
 .L_pool_0602C1AC:
@@ -287,16 +287,16 @@ choose_race_type:
     .4byte main_load_file
 .L_pool_0602C1B8:
     .4byte SHARED_COURSE
-.L_DAT_06041178_0602C1BC:
-    .4byte DAT_06041178
-.L_DAT_06041184_0602C1C0:
-    .4byte DAT_06041184
-.L_DAT_06041190_0602C1C4:
-    .4byte DAT_06041190
-.L_DAT_0604119C_0602C1C8:
-    .4byte DAT_0604119C
+.L_cs0_gst_pad_name_0602C1BC:
+    .4byte cs0_gst_pad_name
+.L_cs1_gst_pad_name_0602C1C0:
+    .4byte cs1_gst_pad_name
+.L_cs2_gst_pad_name_0602C1C4:
+    .4byte cs2_gst_pad_name
+.L_cs3_gst_pad_name_0602C1C8:
+    .4byte cs3_gst_pad_name
 .L_0602C1CC:
-    mov.l .L_DAT_060411A8_0602C2A0, r4
+    mov.l .L_cs4_gst_pad_name_0602C2A0, r4
     mov r11, r5
 .L_0602C1D0:
     jsr @r14
@@ -308,17 +308,17 @@ choose_race_type:
     jsr @r3
     mov #0x0, r4
     mov #0x3, r1
-    mov.l .L_DAT_06053970_0602C2B0, r0
-    mov.l .L_DAT_0604236E_0602C2A8, r2
-    mov.l .L_DAT_06042370_0602C2AC, r3
+    mov.l .L_flash_count_0602C2B0, r0
+    mov.l .L_select_ticks_unused_0602C2A8, r2
+    mov.l .L_car_page_comes_back_0602C2AC, r3
     mov.w r12, @r2
     mov.b r12, @r3
     mov r1, r2
     mov.b r1, @r8
     mov.w r12, @r13
     mov.b r12, @r0
-    mov.l .L_DAT_06053978_0602C2B4, r1
-    mov.l .L_DAT_06053974_0602C2B8, r3
+    mov.l .L_rival_cycle_speed_0602C2B4, r1
+    mov.l .L_lit_cycle_speed_0602C2B8, r3
     mov.l r2, @r1
     bra .L_0602C28A
     mov.l r2, @r3
@@ -358,7 +358,7 @@ choose_race_type:
     cmp/gt r2, r3
     bf .L_0602C28A
     mov.w r12, @r13
-    mov.l .L_DAT_06053970_0602C2B0, r1
+    mov.l .L_flash_count_0602C2B0, r1
     mov.b @r1, r3
     add #0x1, r3
     mov.b r3, @r1
@@ -366,8 +366,8 @@ choose_race_type:
     mov #0x3, r1
     cmp/gt r1, r3
     bf .L_0602C28A
-    mov.l .L_DAT_06053978_0602C2B4, r0
-    mov.l .L_DAT_06053974_0602C2B8, r3
+    mov.l .L_rival_cycle_speed_0602C2B4, r0
+    mov.l .L_lit_cycle_speed_0602C2B8, r3
     mov.l r9, @r0
     mov.l r9, @r3
     mov.b @r6, r0
@@ -412,20 +412,20 @@ choose_race_type:
     .2byte 0x0100
     .2byte 0xFFFF
     .balign 4
-.L_DAT_060411A8_0602C2A0:
-    .4byte DAT_060411A8
+.L_cs4_gst_pad_name_0602C2A0:
+    .4byte cs4_gst_pad_name
 .L_pool_0602C2A4:
     .4byte main_play_sound
-.L_DAT_0604236E_0602C2A8:
-    .4byte DAT_0604236E
-.L_DAT_06042370_0602C2AC:
-    .4byte DAT_06042370
-.L_DAT_06053970_0602C2B0:
-    .4byte DAT_06053970
-.L_DAT_06053978_0602C2B4:
-    .4byte DAT_06053978
-.L_DAT_06053974_0602C2B8:
-    .4byte DAT_06053974
+.L_select_ticks_unused_0602C2A8:
+    .4byte select_ticks_unused
+.L_car_page_comes_back_0602C2AC:
+    .4byte car_page_comes_back
+.L_flash_count_0602C2B0:
+    .4byte flash_count
+.L_rival_cycle_speed_0602C2B4:
+    .4byte rival_cycle_speed
+.L_lit_cycle_speed_0602C2B8:
+    .4byte lit_cycle_speed
 .L_select_state_0602C2BC:
     .4byte select_state
 .L_start_fade_out_0602C2C0:

@@ -3,7 +3,7 @@
     .global unused_vdp1_setup_one_player
 unused_vdp1_setup_one_player:
     sts.l pr, @-r15
-    mov.l .L_DAT_06057940_0603A7EC, r1
+    mov.l .L_VDP1_IS_SPLIT_0603A7EC, r1
     mov #0x0, r0
     mov.l .L_pool_0603A7F0, r4
     bsr vdp1_whole_screen_command

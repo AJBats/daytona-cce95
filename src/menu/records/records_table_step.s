@@ -14,7 +14,7 @@ records_table_step:
     mov.w @(2, r11), r0
     mov.l .L_records_page_060337EC, r12
     extu.w r0, r9
-    mov.l .L_DAT_0605395D_060337F0, r13
+    mov.l .L_records_table_step_now_060337F0, r13
     mov.b @r13, r0
     cmp/eq #0x0, r0
     bf/s .L_06033752
@@ -59,7 +59,7 @@ records_table_step:
     mov.w r2, @r3
 .L_06033792:
     mov #0x2, r3
-    mov.l .L_DAT_0605395E_06033804, r2
+    mov.l .L_sections_page_step_06033804, r2
     mov.l .L_select_substep_06033800, r1
     mov.b r14, @r1
     mov.b r3, @r13
@@ -83,7 +83,7 @@ records_table_step:
     mov.l .L_pool_060337D8, r2
     jsr @r2
     nop
-    mov.l .L_DAT_06053964_06033808, r3
+    mov.l .L_records_still_ticks_06033808, r3
     mov.l r14, @r3
     bra .L_060338B6
     mov.b r14, @r13
@@ -112,8 +112,8 @@ records_table_step:
     .4byte main_pads
 .L_records_page_060337EC:
     .4byte records_page
-.L_DAT_0605395D_060337F0:
-    .4byte DAT_0605395D
+.L_records_table_step_now_060337F0:
+    .4byte records_table_step_now
 .L_clear_records_list_060337F4:
     .4byte clear_records_list
 .L_pool_060337F8:
@@ -122,10 +122,10 @@ records_table_step:
     .4byte 0x0000FF48
 .L_select_substep_06033800:
     .4byte select_substep
-.L_DAT_0605395E_06033804:
-    .4byte DAT_0605395E
-.L_DAT_06053964_06033808:
-    .4byte DAT_06053964
+.L_sections_page_step_06033804:
+    .4byte sections_page_step
+.L_records_still_ticks_06033808:
+    .4byte records_still_ticks
 .L_0603380C:
     mov.b @r12, r0
     extu.b r0, r0
@@ -139,7 +139,7 @@ records_table_step:
     mov #0x1, r5
     jsr @r10
     mov #0x0, r4
-    mov.l .L_DAT_0605395E_06033924, r1
+    mov.l .L_sections_page_step_06033924, r1
     mov #0x3, r3
     mov.b r3, @r13
     mov #0x1, r2
@@ -158,7 +158,7 @@ records_table_step:
     mov #0x1, r5
     jsr @r10
     mov #0x0, r4
-    mov.l .L_DAT_0605396C_06033928, r2
+    mov.l .L_replay_disc_ghost_06033928, r2
     mov #0xD, r1
     mov.l .L_select_state_0603392C, r0
     mov #0x1, r3
@@ -167,7 +167,7 @@ records_table_step:
     mov.l .L_start_fade_out_06033934, r2
     mov.b r1, @r0
     mov.b r14, @r13
-    mov.l .L_DAT_06053968_06033930, r1
+    mov.l .L_records_ticks_06033930, r1
     mov.l r3, @r1
     lds.l @r15+, pr
     mov.l @r15+, r9
@@ -190,8 +190,8 @@ records_table_step:
     mov #0x0, r4
     mov #0xD, r2
     mov.l .L_select_state_0603392C, r1
-    mov.l .L_DAT_0605396C_06033928, r3
-    mov.l .L_DAT_06053968_06033930, r0
+    mov.l .L_replay_disc_ghost_06033928, r3
+    mov.l .L_records_ticks_06033930, r0
     mov.b r14, @r3
     mov.b r2, @r1
     mov #0x0, r2

@@ -3,7 +3,7 @@
  * Nothing in the program leads here. */
     .global save_sum_right
 save_sum_right:
-    mov.l .L_DAT_0603C880_0602A510, r6
+    mov.l .L_save_buffer_0602A510, r6
     mov r6, r4
     mov.w .L_wpool_0602A502, r1
     add r6, r1

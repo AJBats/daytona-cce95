@@ -25,8 +25,8 @@ link_agree:
     bra .L_0603755C
     nop
     .balign 4
-.L_DAT_06057134_060374CC:
-    .4byte DAT_06057134
+.L_link_checks_on_060374CC:
+    .4byte link_checks_on
 .L_pool_060374D0:
     .4byte SHARED_LINK_CARS_OPEN
 .L_pool_060374D4:

@@ -13,8 +13,8 @@ unpack_save:
     mov.w .L_wpool_0603609A, r10
     mov.l r8, @-r15
     sts.l pr, @-r15
-    mov.l .L_DAT_060539D4_060360A0, r3
-    mov.l .L_DAT_060539D0_060360A4, r2
+    mov.l .L_save_buffer_060360A0, r3
+    mov.l .L_load_place_060360A4, r2
     mov.l r3, @r2
     mov.l .L_pool_060360A8, r4
     mov r4, r11
@@ -53,10 +53,10 @@ unpack_save:
     .2byte 0x012C
     .2byte 0xFFFF
     .balign 4
-.L_DAT_060539D4_060360A0:
-    .4byte DAT_060539D4
-.L_DAT_060539D0_060360A4:
-    .4byte DAT_060539D0
+.L_save_buffer_060360A0:
+    .4byte save_buffer
+.L_load_place_060360A4:
+    .4byte load_place
 .L_pool_060360A8:
     .4byte SHARED_ARCADE_RECORDS
 .L_pool_060360AC:

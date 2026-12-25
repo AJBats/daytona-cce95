@@ -16,10 +16,10 @@ options_step:
     add #-0x14, r15
     mov.l .L_save_output_setting_06030768, r10
     mov.w @(4, r5), r0
-    mov.l .L_DAT_0605394C_0603076C, r8
+    mov.l .L_options_ticks_0603076C, r8
     extu.w r0, r4
     mov.l .L_pool_06030770, r13
-    mov.l .L_DAT_060536A1_06030774, r11
+    mov.l .L_option_value_06030774, r11
     mov.l .L_option_cursor_06030778, r14
     mov.l .L_select_state_0603077C, r3
     mov.b @r3, r0
@@ -68,12 +68,12 @@ options_step:
     .4byte main_pads
 .L_save_output_setting_06030768:
     .4byte save_output_setting
-.L_DAT_0605394C_0603076C:
-    .4byte DAT_0605394C
+.L_options_ticks_0603076C:
+    .4byte options_ticks
 .L_pool_06030770:
     .4byte main_play_sound
-.L_DAT_060536A1_06030774:
-    .4byte DAT_060536A1
+.L_option_value_06030774:
+    .4byte option_value
 .L_option_cursor_06030778:
     .4byte option_cursor
 .L_select_state_0603077C:
@@ -174,7 +174,7 @@ options_step:
     mov #0x0, r10
     mov.w .L_wpool_060308C2, r2
     mov.w .L_wpool_060308C0, r9
-    mov.l .L_DAT_060536AC_06030934, r4
+    mov.l .L_option_cycles_06030934, r4
     mov r4, r13
     add r2, r4
     mov r4, r3
@@ -309,14 +309,14 @@ options_step:
     .4byte 0x00299BA2
 .L_pool_06030930:
     .4byte 0x00299B82
-.L_DAT_060536AC_06030934:
-    .4byte DAT_060536AC
+.L_option_cycles_06030934:
+    .4byte option_cycles
 .L_make_gradient_06030938:
     .4byte make_gradient
 .L_0603093C:
     mov.w r0, @(12, r15)
     mov r0, r7
-    mov.l .L_DAT_0605392C_06030A6C, r2
+    mov.l .L_option_plain_colours_06030A6C, r2
     mov r0, r6
     mov.l @r15, r5
     add r2, r5
@@ -382,7 +382,7 @@ options_step:
     or r2, r0
     mov.w r0, @(8, r15)
     mov r0, r7
-    mov.l .L_DAT_0605392C_06030A6C, r2
+    mov.l .L_option_plain_colours_06030A6C, r2
     mov r0, r6
     mov.l @r15, r5
     add r2, r5
@@ -472,8 +472,8 @@ options_step:
     .2byte 0x0200
     .2byte 0xFFFF
     .balign 4
-.L_DAT_0605392C_06030A6C:
-    .4byte DAT_0605392C
+.L_option_plain_colours_06030A6C:
+    .4byte option_plain_colours
 .L_make_gradient_one_way_06030A70:
     .4byte make_gradient_one_way
 .L_set_cycled_colour_06030A74:
@@ -515,7 +515,7 @@ options_step:
 .L_find_save_devices_06030ABC:
     .4byte find_save_devices
 .L_06030AC0:
-    mov.l .L_DAT_06053998_06030BA8, r12
+    mov.l .L_option_values_06030BA8, r12
     mov.w .L_wpool_06030B9A, r2
     tst r4, r2
     bt .L_06030AE6
@@ -597,7 +597,7 @@ options_step:
     nop
     mov.b @r14, r3
     mov #0x0, r1
-    mov.l .L_DAT_06042554_06030BB4, r0
+    mov.l .L_options_page_step_06030BB4, r0
     mov.l .L_select_state_06030BB0, r2
     mov.b r3, @r2
     bra .L_06030CCE
@@ -646,14 +646,14 @@ options_step:
     .2byte 0x0800
     .2byte 0xFFFF
     .balign 4
-.L_DAT_06053998_06030BA8:
-    .4byte DAT_06053998
+.L_option_values_06030BA8:
+    .4byte option_values
 .L_option_cursor_06030BAC:
     .4byte option_cursor
 .L_select_state_06030BB0:
     .4byte select_state
-.L_DAT_06042554_06030BB4:
-    .4byte DAT_06042554
+.L_options_page_step_06030BB4:
+    .4byte options_page_step
 .L_start_fade_out_06030BB8:
     .4byte start_fade_out
 .L_06030BBC:
@@ -678,7 +678,7 @@ options_step:
     cmp/pz r3
     bt .L_06030BEC
     mov.b @r14, r3
-    mov.l .L_DAT_06042556_06030CE4, r0
+    mov.l .L_option_ends_06030CE4, r0
     add #-0xA, r3
     mov.b @(r0, r3), r2
     mov.b r2, @r11
@@ -704,7 +704,7 @@ options_step:
     jsr @r13
     mov #0x0, r4
     mov.b @r11, r3
-    mov.l .L_DAT_06042556_06030CE4, r0
+    mov.l .L_option_ends_06030CE4, r0
     add #0x1, r3
     mov.b r3, @r11
     mov.b @r11, r2
@@ -740,7 +740,7 @@ options_step:
     mov.l .L_rows_to_settings_06030CF0, r1
     jsr @r1
     nop
-    mov.l .L_DAT_06053950_06030CF4, r0
+    mov.l .L_options_were_left_06030CF4, r0
     mov #0x1, r3
     bra .L_06030CCE
     mov.l r3, @r0
@@ -817,16 +817,16 @@ options_step:
 .L_wpool_06030CE2:
     .2byte 0x4000
     .balign 4
-.L_DAT_06042556_06030CE4:
-    .4byte DAT_06042556
+.L_option_ends_06030CE4:
+    .4byte option_ends
 .L_pool_06030CE8:
     .4byte 0x00008000
 .L_select_state_06030CEC:
     .4byte select_state
 .L_rows_to_settings_06030CF0:
     .4byte rows_to_settings
-.L_DAT_06053950_06030CF4:
-    .4byte DAT_06053950
+.L_options_were_left_06030CF4:
+    .4byte options_were_left
 .L_start_fade_out_06030CF8:
     .4byte start_fade_out
 .L_write_save_06030CFC:

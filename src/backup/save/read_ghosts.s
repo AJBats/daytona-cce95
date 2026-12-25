@@ -20,16 +20,16 @@ read_ghosts:
     .balign 4
 .L_pool_06029A18:
     .4byte SHARED_SAVE_FLAGS
-.L_DAT_060353B4_06029A1C:
-    .4byte DAT_060353B4
+.L_records_text_06029A1C:
+    .4byte records_text
 .L_save_buffer_06029A20:
     .4byte save_buffer
 .L_write_save_file_06029A24:
     .4byte write_save_file
 .L_save_devices_06029A28:
     .4byte save_devices
-.L_DAT_06039FC8_06029A2C:
-    .4byte DAT_06039FC8
+.L_save_cartridge_06029A2C:
+    .4byte save_cartridge
 .L_pool_06029A30:
     .4byte 0x20100063
 .L_pool_06029A34:

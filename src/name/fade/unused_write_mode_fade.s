@@ -2,8 +2,8 @@
  * Writes NBG3's blend ratio now. */
     .global unused_write_mode_fade
 unused_write_mode_fade:
-    mov.l .L_DAT_0604001E_0602E28C, r2
-    mov.l .L_DAT_06040012_0602E288, r0
+    mov.l .L_mode_blend_high_0602E28C, r2
+    mov.l .L_mode_blend_0602E288, r0
     mov.w @r2, r3
     mov.w @r0, r1
     extu.w r3, r3

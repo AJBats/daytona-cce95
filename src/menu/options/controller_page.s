@@ -50,10 +50,10 @@ controller_page:
     bf/s .L_06031B08
     add #0xC, r5
 .L_06031B20:
-    mov.l .L_DAT_060536AA_06031B50, r9
+    mov.l .L_controller_pads_06031B50, r9
     mov #0x0, r8
     mov.l .L_pool_06031B54, r13
-    mov.l .L_DAT_06042554_06031B58, r2
+    mov.l .L_options_page_step_06031B58, r2
     mov.b @r2, r0
     extu.b r0, r0
     cmp/eq #0x0, r0
@@ -67,20 +67,20 @@ controller_page:
     .balign 4
 .L_DAT_06041206_06031B3C:
     .4byte DAT_06041206
-.L_DAT_06042556_06031B40:
-    .4byte DAT_06042556
+.L_option_ends_06031B40:
+    .4byte option_ends
 .L_DAT_060411FC_06031B44:
     .4byte DAT_060411FC
-.L_DAT_06042562_06031B48:
-    .4byte DAT_06042562
+.L_sound_option_ends_06031B48:
+    .4byte sound_option_ends
 .L_pool_06031B4C:
     .4byte main_pads
-.L_DAT_060536AA_06031B50:
-    .4byte DAT_060536AA
+.L_controller_pads_06031B50:
+    .4byte controller_pads
 .L_pool_06031B54:
     .4byte main_pad_types
-.L_DAT_06042554_06031B58:
-    .4byte DAT_06042554
+.L_options_page_step_06031B58:
+    .4byte options_page_step
 .L_06031B5C:
     mov.l .L_clear_layers_06031C5C, r3
     jsr @r3
@@ -177,9 +177,9 @@ controller_page:
     jsr @r12
     mov r14, r5
     add #0x30, r15
-    mov.l .L_DAT_06053956_06031CA0, r3
+    mov.l .L_controller_page_unused_06031CA0, r3
     mov.b @r13, r2
-    mov.l .L_DAT_06042554_06031CA4, r1
+    mov.l .L_options_page_step_06031CA4, r1
     mov.b r2, @r9
     mov.b @(1, r13), r0
     mov #0x5, r2
@@ -251,10 +251,10 @@ controller_page:
     .4byte 0x00298F9C
 .L_pool_06031C9C:
     .4byte 0x00298FD8
-.L_DAT_06053956_06031CA0:
-    .4byte DAT_06053956
-.L_DAT_06042554_06031CA4:
-    .4byte DAT_06042554
+.L_controller_page_unused_06031CA0:
+    .4byte controller_page_unused
+.L_options_page_step_06031CA4:
+    .4byte options_page_step
     /* == Ultimate: steering_menu == */
 .L_pool_06031CA8:
     .4byte 0x002B1004  /* kc_sides, was 002FD72B (for mov.l at 06031C2C) */

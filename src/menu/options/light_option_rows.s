@@ -5,7 +5,7 @@
 light_option_rows:
     mov.l r14, @-r15
     mov #0x0, r7
-    mov.l .L_DAT_0603F650_06030E8C, r5
+    mov.l .L_option_rows_06030E8C, r5
     mov #0x0, r4
     mov.w .L_wpool_06030E84, r6
     add r5, r4
@@ -58,7 +58,7 @@ light_option_rows:
     mov.w r7, @(r0, r5)
     add #0xC, r0
     mov.w r7, @(r0, r5)
-    mov.l .L_DAT_06053998_06030E90, r13
+    mov.l .L_option_values_06030E90, r13
     add #0xC, r0
     mov.l .L_option_cursor_06030E94, r12
     mov #0x0, r4
@@ -205,10 +205,10 @@ light_option_rows:
 .L_wpool_06030E8A:
     .2byte 0x00B0
     .balign 4
-.L_DAT_0603F650_06030E8C:
-    .4byte DAT_0603F650
-.L_DAT_06053998_06030E90:
-    .4byte DAT_06053998
+.L_option_rows_06030E8C:
+    .4byte option_rows
+.L_option_values_06030E90:
+    .4byte option_values
 .L_option_cursor_06030E94:
     .4byte option_cursor
 .L_06030E98:

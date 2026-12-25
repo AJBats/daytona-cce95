@@ -1,7 +1,7 @@
-/* DAT_0603B020: CCE's 0603B020-0603F423, data */
+/* sine_table: CCE's 0603B020-0603F423, data */
     .balign 4
-    .global DAT_0603B020
-DAT_0603B020:
+    .global sine_table
+sine_table:
     .2byte 0x0000
     .global DAT_0603B022
 DAT_0603B022:

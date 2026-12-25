@@ -8,7 +8,7 @@ set_defaults:
     nop
     mov.l .L_DAT_06036F16_0602B640, r5
     mov #0xC, r7
-    mov.l .L_DAT_0603E2C4_0602B644, r4
+    mov.l .L_option_values_0602B644, r4
     mov #0x0, r6
 .L_0602B560:
     mov.b @r5, r2
@@ -29,7 +29,7 @@ set_defaults:
     mov #0x1, r6
     mov.l .L_DAT_06036F0D_0602B648, r5
     mov #0xA, r7
-    mov.l .L_DAT_0603E2D1_0602B64C, r4
+    mov.l .L_sound_option_values_1_0602B64C, r4
 .L_0602B586:
     add #0x3, r6
     mov.b @r5, r2
@@ -46,7 +46,7 @@ set_defaults:
     add #0x1, r5
     bf/s .L_0602B586
     add #0x1, r4
-    mov.l .L_DAT_0603E2D0_0602B650, r2
+    mov.l .L_sound_option_values_0602B650, r2
     mov.l .L_pool_0602B654, r3
     mov.b @r3, r0
     and #0x1, r0
@@ -57,7 +57,7 @@ set_defaults:
     mov #0x1, r6
     mov.l .L_pool_0602B664, r7
     mov.l .L_pool_0602B658, r5
-    mov.l .L_DAT_0603E2C4_0602B644, r4
+    mov.l .L_option_values_0602B644, r4
     mov.b @r4, r3
     mov.l .L_pool_0602B660, r2
     mov.b r3, @r5
@@ -111,7 +111,7 @@ set_defaults:
 .L_0602B612:
     mov.b r6, @r7
 .L_0602B614:
-    mov.l .L_DAT_0603E2D0_0602B650, r4
+    mov.l .L_sound_option_values_0602B650, r4
     mov.b @r4, r3
     mov.l .L_pool_0602B678, r2
     mov.b r3, @r2
@@ -136,14 +136,14 @@ set_defaults:
     .4byte set_default_records
 .L_DAT_06036F16_0602B640:
     .4byte DAT_06036F16
-.L_DAT_0603E2C4_0602B644:
-    .4byte DAT_0603E2C4
+.L_option_values_0602B644:
+    .4byte option_values
 .L_DAT_06036F0D_0602B648:
     .4byte DAT_06036F0D
-.L_DAT_0603E2D1_0602B64C:
-    .4byte DAT_0603E2D1
-.L_DAT_0603E2D0_0602B650:
-    .4byte DAT_0603E2D0
+.L_sound_option_values_1_0602B64C:
+    .4byte sound_option_values_1
+.L_sound_option_values_0602B650:
+    .4byte sound_option_values
 .L_pool_0602B654:
     .4byte main_console_sound_setting
 .L_pool_0602B658:

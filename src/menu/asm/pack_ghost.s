@@ -4,9 +4,9 @@
     .global pack_ghost
 pack_ghost:
     mov #0x0, r7
-    mov.l .L_DAT_060539C8_0603690C, r6
+    mov.l .L_ghost_data_0603690C, r6
     mov.l .L_pool_06036910, r3
-    mov.l .L_DAT_060539CC_06036930, r4
+    mov.l .L_save_place_06036930, r4
     mov.l r3, @r6
     mov.l .L_pool_06036934, r2
     mov.l .L_pool_06036938, r5
@@ -94,8 +94,8 @@ pack_ghost:
     rts
     mov #0x1, r0
     .balign 4
-.L_DAT_060539C8_0603690C:
-    .4byte DAT_060539C8
+.L_ghost_data_0603690C:
+    .4byte ghost_data
 .L_pool_06036910:
     .4byte 0x00210F00
 .L_pool_06036914:
@@ -106,14 +106,14 @@ pack_ghost:
     .4byte 0x0000F10F
 .L_pool_06036920:
     .4byte 0x0000F110
-.L_DAT_060410D8_06036924:
-    .4byte DAT_060410D8
+.L_ghost_text_06036924:
+    .4byte ghost_text
 .L_write_ghost_file_06036928:
     .4byte write_ghost_file
 .L_pool_0603692C:
     .4byte SHARED_SAVE_FLAGS
-.L_DAT_060539CC_06036930:
-    .4byte DAT_060539CC
+.L_save_place_06036930:
+    .4byte save_place
 .L_pool_06036934:
     .4byte 0x0021FF00
 .L_pool_06036938:

@@ -15,7 +15,7 @@ matrix_rotate_y_radians:
 .L_pool_06045070:
     .4byte 0x0000FFF0
 .L_pool_06045074:
-    .4byte DAT_0604833C
+    .4byte sine_table
     /* matrix_rotate_y_radians_r0 (CCE's 06045078): The same with the angle in r0. Nothing in the
      * race program calls it. */
     .global matrix_rotate_y_radians_r0

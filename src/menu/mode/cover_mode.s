@@ -7,7 +7,7 @@ cover_mode:
     mov #0x20, r3
     mov.l .L_pool_0602A7F8, r2
     sts.l pr, @-r15
-    mov.l .L_DAT_0603F5E8_0602A7F0, r1
+    mov.l .L_mode_pictures_0602A7F0, r1
     add #-0xC, r15
     mov.w .L_wpool_0602A7C6, r7
     mov.b r4, @r15
@@ -63,8 +63,8 @@ cover_mode:
     .4byte 0x25E62000
 .L_pool_0602A7EC:
     .4byte 0x25E00000
-.L_DAT_0603F5E8_0602A7F0:
-    .4byte DAT_0603F5E8
+.L_mode_pictures_0602A7F0:
+    .4byte mode_pictures
 .L_draw_picture_0602A7F4:
     .4byte draw_picture
 .L_pool_0602A7F8:

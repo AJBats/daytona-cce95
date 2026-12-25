@@ -5,7 +5,7 @@
 unused_cosine_exact:
     mov.l .L_pool_0603A9DC, r0
     add r0, r4
-FUN_0603A94C:
+unused_sine_exact:
     tst r4, r4
     bt .L_0603A9D6
     mov r15, r3

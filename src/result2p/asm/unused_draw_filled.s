@@ -1,7 +1,8 @@
-/* FUN_0602AB0E: CCE's 0602AB0E-0602AB17
+/* unused_draw_filled: CCE's 0602AB0E-0602AB17
+ * The same code as the race program's unused_draw_filled.
  * Nothing in the program leads here. */
-    .global FUN_0602AB0E
-FUN_0602AB0E:
+    .global unused_draw_filled
+unused_draw_filled:
     mov.w .L_wpool_0602AB16, r0
     rts
     mov.w r0, @(146, gbr)

@@ -10,7 +10,7 @@ make_link_wait_colours:
     mov.l r9, @-r15
     mov.l r8, @-r15
     sts.l pr, @-r15
-    mov.l .L_DAT_06053164_0602DAC4, r12
+    mov.l .L_link_wait_cycles_1_0602DAC4, r12
     mov.l .L_pool_0602DAC8, r4
     mov.l .L_make_gradient_0602DACC, r11
     mov r4, r13
@@ -151,8 +151,8 @@ make_link_wait_colours:
     rts
     mov.l @r15+, r14
     .balign 4
-.L_DAT_06053164_0602DAC4:
-    .4byte DAT_06053164
+.L_link_wait_cycles_1_0602DAC4:
+    .4byte link_wait_cycles_1
 .L_pool_0602DAC8:
     .4byte 0x002DE6E8
 .L_make_gradient_0602DACC:

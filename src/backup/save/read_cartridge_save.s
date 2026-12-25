@@ -5,7 +5,7 @@ read_cartridge_save:
     sts.l pr, @-r15
     mov.l .L_save_buffer_06028C14, r6
     mov.l .L_save_names_06028C18, r5
-    mov.l .L_DAT_06039FC8_06028C1C, r4
+    mov.l .L_save_cartridge_06028C1C, r4
     mov.l .L_backup_read_06028C20, r3
     mov.w @r4, r4
     jsr @r3

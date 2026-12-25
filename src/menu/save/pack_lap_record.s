@@ -3,7 +3,7 @@
     .global pack_lap_record
 pack_lap_record:
     mov.l r13, @-r15
-    mov.l .L_DAT_060539CC_06035DD4, r5
+    mov.l .L_save_place_06035DD4, r5
     mov.l @r5, r3
     add #0x1, r3
     mov.l r3, @r5

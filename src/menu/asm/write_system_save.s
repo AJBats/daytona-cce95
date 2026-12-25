@@ -6,8 +6,8 @@ write_system_save:
     mov #0x0, r5
     mov.l .L_write_save_file_06036780, r3
     sts.l pr, @-r15
-    mov.l .L_DAT_060410D0_06036778, r7
-    mov.l .L_DAT_060539D4_0603677C, r6
+    mov.l .L_records_text_06036778, r7
+    mov.l .L_save_buffer_0603677C, r6
     jsr @r3
     mov r5, r4
     lds.l @r15+, pr

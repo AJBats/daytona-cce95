@@ -62,20 +62,20 @@ draw_mirror_mark:
     .4byte SHARED_COURSE
 .L_menu_state_0602EB44:
     .4byte menu_state
-.L_DAT_0604236C_0602EB48:
-    .4byte DAT_0604236C
-.L_DAT_06053974_0602EB4C:
-    .4byte DAT_06053974
-.L_DAT_0604236D_0602EB50:
-    .4byte DAT_0604236D
-.L_DAT_06053978_0602EB54:
-    .4byte DAT_06053978
+.L_lit_cycle_place_0602EB48:
+    .4byte lit_cycle_place
+.L_lit_cycle_speed_0602EB4C:
+    .4byte lit_cycle_speed
+.L_rival_cycle_place_0602EB50:
+    .4byte rival_cycle_place
+.L_rival_cycle_speed_0602EB54:
+    .4byte rival_cycle_speed
 .L_set_cycled_colour_0602EB58:
     .4byte set_cycled_colour
-.L_DAT_06042372_0602EB5C:
-    .4byte DAT_06042372
-.L_DAT_06052A24_0602EB60:
-    .4byte DAT_06052A24
+.L_lit_cycles_0602EB5C:
+    .4byte lit_cycles
+.L_rival_cycles_0602EB60:
+    .4byte rival_cycles
 .L_pool_0602EB64:
     .4byte 0x00284EFA
 .L_pool_0602EB68:

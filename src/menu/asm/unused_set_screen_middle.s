@@ -1,7 +1,8 @@
-/* FUN_06038040: CCE's 06038040-06038057
+/* unused_set_screen_middle: CCE's 06038040-06038057
+ * The same code as the backup program's unused_set_screen_middle.
  * Nothing in the program leads here. */
-    .global FUN_06038040
-FUN_06038040:
+    .global unused_set_screen_middle
+unused_set_screen_middle:
     mov #-0x20, r1
     mov.w @(2, r1), r0
     cmp/pz r0

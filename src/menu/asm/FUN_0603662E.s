@@ -3,6 +3,6 @@
     .global FUN_0603662E
 FUN_0603662E:
     mov #0x1C, r1
-    mov.l .L_DAT_06056A20_06036784, r0
+    mov.l .L_save_devices_06036784, r0
     rts
     mov.b @(r0, r1), r0

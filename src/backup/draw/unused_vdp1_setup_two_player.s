@@ -3,7 +3,7 @@
     .global unused_vdp1_setup_two_player
 unused_vdp1_setup_two_player:
     sts.l pr, @-r15
-    mov.l .L_DAT_0603EB3C_0602FDAC, r1
+    mov.l .L_VDP1_IS_SPLIT_0602FDAC, r1
     mov #0x1, r0
     mov.l .L_pool_0602FDB0, r4
     bsr unused_vdp1_whole_screen_command
@@ -42,8 +42,8 @@ unused_vdp1_setup_two_player:
     .2byte 0x01C0
     .2byte 0x0000
     .balign 4
-.L_DAT_0603EB3C_0602FDAC:
-    .4byte DAT_0603EB3C
+.L_VDP1_IS_SPLIT_0602FDAC:
+    .4byte VDP1_IS_SPLIT
 .L_pool_0602FDB0:
     .4byte 0x0601B000
 .L_pool_0602FDB4:

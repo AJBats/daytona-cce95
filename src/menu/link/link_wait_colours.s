@@ -8,13 +8,13 @@ link_wait_colours:
     mov.l r11, @-r15
     mov.l r10, @-r15
     sts.l pr, @-r15
-    mov.l .L_DAT_06053150_0602D994, r4
+    mov.l .L_link_wait_cycles_0602D994, r4
     mov r4, r14
     mov.w .L_wpool_0602D972, r10
     add #0x14, r14
     mov.l .L_set_cycled_colour_0602D998, r11
     add r4, r10
-    mov.l .L_DAT_06052CB0_0602D99C, r12
+    mov.l .L_link_colour_ticks_0602D99C, r12
     cmp/hs r10, r14
     bt/s .L_0602D962
     mov #0x31, r13
@@ -71,9 +71,9 @@ link_wait_colours:
     .4byte link_wait_glow
 .L_menu_state_0602D990:
     .4byte menu_state
-.L_DAT_06053150_0602D994:
-    .4byte DAT_06053150
+.L_link_wait_cycles_0602D994:
+    .4byte link_wait_cycles
 .L_set_cycled_colour_0602D998:
     .4byte set_cycled_colour
-.L_DAT_06052CB0_0602D99C:
-    .4byte DAT_06052CB0
+.L_link_colour_ticks_0602D99C:
+    .4byte link_colour_ticks

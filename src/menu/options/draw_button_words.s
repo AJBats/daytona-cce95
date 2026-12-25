@@ -30,8 +30,8 @@ draw_button_words:
     .4byte SHARED_DIFFERENCES_ATTACK
 .L_pool_06032604:
     .4byte SHARED_SECTIONS_SHOWN_ATTACK
-.L_DAT_060539A4_06032608:
-    .4byte DAT_060539A4
+.L_sound_option_values_06032608:
+    .4byte sound_option_values
 .L_pool_0603260C:
     .4byte SHARED_SOUND_OUTPUT
 .L_pool_06032610:
@@ -40,14 +40,14 @@ draw_button_words:
     .4byte SHARED_SONGS
 .L_pool_06032618:
     .4byte main_pause_cd
-.L_DAT_060536A3_0603261C:
-    .4byte DAT_060536A3
+.L_sound_test_loaded_0603261C:
+    .4byte sound_test_loaded
 .L_pool_06032620:
     .4byte main_load_sounds
-.L_DAT_060536A7_06032624:
-    .4byte DAT_060536A7
-.L_DAT_060536A6_06032628:
-    .4byte DAT_060536A6
+.L_sound_test_bank_06032624:
+    .4byte sound_test_bank
+.L_sound_test_sound_06032628:
+    .4byte sound_test_sound
 .L_pool_0603262C:
     .4byte main_stop_sound
 .L_pool_06032630:

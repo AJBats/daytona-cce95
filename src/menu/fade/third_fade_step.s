@@ -2,9 +2,9 @@
  * The same step for a third set of variables (0605398E); no code that starts it was found. */
     .global third_fade_step
 third_fade_step:
-    mov.l .L_DAT_06053992_06034D74, r7
-    mov.l .L_DAT_0605398E_06034D78, r6
-    mov.l .L_DAT_06053990_06034D7C, r4
+    mov.l .L_third_fade_speed_06034D74, r7
+    mov.l .L_third_fade_06034D78, r6
+    mov.l .L_third_blend_06034D7C, r4
     mov.b @r6, r0
     cmp/eq #0x0, r0
     bt/s .L_06034D30

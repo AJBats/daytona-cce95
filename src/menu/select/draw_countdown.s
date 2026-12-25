@@ -6,7 +6,7 @@ draw_countdown:
     mov #0x28, r2
     sts.l pr, @-r15
     add #-0x4, r15
-    mov.l .L_DAT_060532A0_0602D584, r14
+    mov.l .L_countdown_ticks_0602D584, r14
     mov.b r4, @r15
     mov.b @r14, r3
     extu.b r3, r3

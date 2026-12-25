@@ -38,7 +38,7 @@ read_clock:
     add r3, r5
     shll r5
     and r4, r1
-    mov.l .L_DAT_0603FFD8_0602BDBC, r4
+    mov.l .L_clock_now_0602BDBC, r4
     add #0x2, r2
     add r1, r5
     mov #0xF, r1

@@ -1,9 +1,9 @@
-/* DAT_0603A944: CCE's 0603A944-0604083F, data */
+/* records_text: CCE's 0603A944-0604083F, data */
     .balign 4
-    .global DAT_0603A944
-DAT_0603A944:
+    .global records_text
+records_text:
     .asciz "RECORDS"
-DAT_0603A94C:
+ghost_text:
     .asciz "GHOST"
     .asciz "Time Fault"
     .byte 0x00, 0x00, 0x00
@@ -411,19 +411,19 @@ DAT_0603BCE8:
 no_time_text:
     .asciz "--'--\"--"
     .byte 0x00, 0x00, 0x00
-DAT_0603BCFC:
+start0_bin_name:
     .asciz "START0.BIN"
     .byte 0xFF
-DAT_0603BD08:
+start1_bin_name:
     .asciz "START1.BIN"
     .byte 0xFF
-DAT_0603BD14:
+start2_bin_name:
     .asciz "START2.BIN"
     .byte 0xFF
-DAT_0603BD20:
+start3_bin_name:
     .asciz "START3.BIN"
     .byte 0xFF
-DAT_0603BD2C:
+start4_bin_name:
     .asciz "START4.BIN"
     .byte 0x00
     /* The names of the two save files, 12 bytes each. tools/save_name.py writes them. */
@@ -585,7 +585,8 @@ initials:
 colour_ramps:
     .space 48
     .byte 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
-DAT_0603C414:
+    /* Cycle_colours' colour cycles from the second one on. */
+colour_cycles_1:
     .space 896
     .byte 0x00, 0x00, 0x00, 0x00
     /* The addresses of the letters' 29 models. */
@@ -634,11 +635,13 @@ flight_ticks:
     .global colour_cycle_place
 colour_cycle_place:
     .byte 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
-DAT_0603C85F:
+tries:
     .byte 0x00, 0x00, 0x00
-DAT_0603C862:
+    /* Name_setup writes 1; nothing reads it. */
+name_setup_done:
     .byte 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
-DAT_0603C86C:
+    /* A pointer. */
+save_file_name:
     .byte 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
     /* Where pack_ghost works: 00210F00. */
     .global ghost_data
@@ -652,34 +655,40 @@ save_place:
     .global load_place
 load_place:
     .byte 0x00, 0x00, 0x00, 0x00
-DAT_0603C880:
+save_buffer:
     .space 4032
     .byte 0x00, 0x00
-    .global DAT_0603D842
-DAT_0603D842:
+    .global picture_wait_ticks
+picture_wait_ticks:
     .2byte 0x0000
-DAT_0603D844:
+picture_step:
     .byte 0x00, 0x00, 0x00, 0x00
-DAT_0603D848:
+    /* The work area the backup library gets. */
+backup_work:
     .space 8304
     .byte 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
-    .global DAT_0603F8C0
-DAT_0603F8C0:
+    /* Backup_init's list of three devices: a number and how many parts. */
+    .global save_device_parts
+save_device_parts:
     .byte 0x00, 0x00, 0x00, 0x00
 DAT_0603F8C4:
     .byte 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
-DAT_0603F8CC:
+    /* What backup_status says of each device, 36 bytes: its number, then sizes and room. */
+save_devices:
     .byte 0x00, 0x00, 0x00, 0x00
-DAT_0603F8D0:
+save_device_status_of:
     .space 32
-DAT_0603F8F0:
+    /* The second device, the cartridge. */
+save_cartridge:
     .space 320
     .byte 0x00, 0x00, 0x00, 0x00
-DAT_0603FA34:
+save_file_count:
     .byte 0x00, 0x00, 0x00, 0x00
-DAT_0603FA38:
+    /* The directory entries backup_dir gives, 36 bytes each. */
+save_files:
     .space 1440
-DAT_0603FFD8:
+    /* Year, month, day and time from the SMPC. */
+clock_now:
     .byte 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
 DAT_0603FFE0:
     .byte 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
@@ -703,47 +712,48 @@ fade_state:
     .global fade_level
 fade_level:
     .2byte 0x0000
-DAT_06040008:
+fade_speed_3:
     .2byte 0x0000
-DAT_0604000A:
+course_picture_fade:
     .2byte 0x0000
-DAT_0604000C:
+course_picture_blend:
     .byte 0x00, 0x00, 0x00, 0x00
-DAT_06040010:
+mode_fade:
     .2byte 0x0000
-DAT_06040012:
+mode_blend:
     .2byte 0x0000
     /* What mode_fade_step adds a call. */
     .global mode_fade_speed
 mode_fade_speed:
     .2byte 0x0000
-DAT_06040016:
+third_fade:
     .2byte 0x0000
-DAT_06040018:
+third_blend:
     .2byte 0x0000
-DAT_0604001A:
+third_fade_speed:
     .2byte 0x0000
-DAT_0604001C:
+course_picture_blend_low:
     .2byte 0x0000
-DAT_0604001E:
+mode_blend_high:
     .2byte 0x0000
-DAT_06040020:
+    /* The matrices of 48 bytes, this CPU's stack of them. */
+matrix_stack_master:
     .space 1024
-DAT_06040420:
+matrix_stack_slave:
     .space 960
 DAT_060407E0:
     .space 64
-DAT_06040820:
+VDP1_LIST_ENDS:
     .byte 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
-DAT_06040828:
+VDP1_IS_SPLIT:
     .byte 0x00, 0x00, 0x00, 0x00
 DAT_0604082C:
     .byte 0x00, 0x00, 0x00, 0x00
-DAT_06040830:
+TEXTURE_SPACE:
     .byte 0x00, 0x00, 0x00, 0x00
-DAT_06040834:
+backup_vector_1:
     .byte 0x00, 0x00, 0x00, 0x00
-DAT_06040838:
+backup_vector_2:
     .byte 0x00, 0x00, 0x00, 0x00
-DAT_0604083C:
+backup_locks:
     .byte 0x00, 0x00, 0x00, 0x00

@@ -6,7 +6,7 @@
 unused_render_context_slave:
     mov.l .L_DAT_0603824C_06038160, r4
     mov.l .L_FUN_06057C00_06038164, r14
-    bra FUN_0603816C
+    bra render_context_init
     nop
     .balign 4
 .L_DAT_0603824C_06038160:

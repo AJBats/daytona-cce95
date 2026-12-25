@@ -10,7 +10,7 @@ saves_step:
     mov.l r11, @-r15
     mov.l r10, @-r15
     mov #0x0, r11
-    mov.l .L_DAT_06036F2E_060285F4, r12
+    mov.l .L_saves_state_060285F4, r12
     mov.l r9, @-r15
     mov.l r8, @-r15
     sts.l pr, @-r15
@@ -25,8 +25,8 @@ saves_step:
 .L_0602859C:
     mov.l .L_pool_060285D0, r8
     mov #0x1, r13
-    mov.l .L_DAT_06036F2F_06028600, r14
-    mov.l .L_DAT_06036F3D_060285FC, r5
+    mov.l .L_saves_message_new_06028600, r14
+    mov.l .L_message_waits_060285FC, r5
     mov.b @r12, r0
     cmp/eq #0x0, r0
     bt/s .L_06028604
@@ -45,8 +45,8 @@ saves_step:
     .balign 4
 .L_system_status_060285C0:
     .4byte system_status
-.L_DAT_06036F2C_060285C4:
-    .4byte DAT_06036F2C
+.L_memory_step_unused_060285C4:
+    .4byte memory_step_unused
 .L_state_ticks_060285C8:
     .4byte state_ticks
 .L_cartridge_status_060285CC:
@@ -69,14 +69,14 @@ saves_step:
     .4byte save_device_status
 .L_message_number_060285F0:
     .4byte message_number
-.L_DAT_06036F2E_060285F4:
-    .4byte DAT_06036F2E
+.L_saves_state_060285F4:
+    .4byte saves_state
 .L_load_saves_060285F8:
     .4byte load_saves
-.L_DAT_06036F3D_060285FC:
-    .4byte DAT_06036F3D
-.L_DAT_06036F2F_06028600:
-    .4byte DAT_06036F2F
+.L_message_waits_060285FC:
+    .4byte message_waits
+.L_saves_message_new_06028600:
+    .4byte saves_message_new
 .L_06028604:
     mov.b @r10, r0
     cmp/eq #0x0, r0

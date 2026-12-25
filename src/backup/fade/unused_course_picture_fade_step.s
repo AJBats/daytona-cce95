@@ -2,11 +2,11 @@
  * Moves NBG1's blend ratio (CCRNA, high byte) 3 a call; the course picture fades by it. */
     .global unused_course_picture_fade_step
 unused_course_picture_fade_step:
-    mov.l .L_DAT_0603E2EE_0602CF20, r6
+    mov.l .L_course_picture_fade_0602CF20, r6
     mov #0x0, r5
-    mov.l .L_DAT_0603E2F0_0602CF24, r4
+    mov.l .L_course_picture_blend_0602CF24, r4
     mov.w @r4, r7
-    mov.l .L_DAT_0603E300_0602CF28, r2
+    mov.l .L_course_picture_blend_low_0602CF28, r2
     shll8 r7
     mov.b @r6, r0
     mov.w @r2, r3
@@ -40,12 +40,12 @@ unused_course_picture_fade_step:
     .4byte 0x25F80116
 .L_pool_0602CF1C:
     .4byte 0x25F80118
-.L_DAT_0603E2EE_0602CF20:
-    .4byte DAT_0603E2EE
-.L_DAT_0603E2F0_0602CF24:
-    .4byte DAT_0603E2F0
-.L_DAT_0603E300_0602CF28:
-    .4byte DAT_0603E300
+.L_course_picture_fade_0602CF20:
+    .4byte course_picture_fade
+.L_course_picture_blend_0602CF24:
+    .4byte course_picture_blend
+.L_course_picture_blend_low_0602CF28:
+    .4byte course_picture_blend_low
 .L_0602CF2C:
     mov.l .L_pool_0602D070, r3
     mov.w r7, @r3

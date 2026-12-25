@@ -16,9 +16,9 @@ choose_course:
     add #-0xC, r15
     mov.l .L_pool_0602E134, r8
     mov r15, r4
-    mov.l .L_DAT_060532A8_0602E138, r9
+    mov.l .L_rival_course_place_0602E138, r9
     add #0x8, r4
-    mov.l .L_DAT_0604189C_0602E13C, r10
+    mov.l .L_select_countdown_0602E13C, r10
     mov r4, r3
     mov.l .L_menu_ticks_0602E140, r11
     add #0x2, r4
@@ -28,7 +28,7 @@ choose_course:
     mov.w r0, @r3
     mov.l r4, @(4, r15)
     mov.l .L_pool_0602E130, r3
-    mov.l .L_DAT_060532AA_0602E148, r13
+    mov.l .L_course_page_ticks_0602E148, r13
     mov.w @(4, r3), r0
     mov.l .L_select_substep_0602E14C, r1
     mov.w r0, @r4
@@ -63,15 +63,15 @@ choose_course:
     mov #0x3C, r7
     mov.l .L_pool_0602E150, r0
     mov #0x3F, r6
-    mov.l .L_DAT_06041898_0602E160, r1
+    mov.l .L_start_pressed_0602E160, r1
     mov #0x0, r5
     mov.b @r0, r2
-    mov.l .L_DAT_0603F615_0602E154, r0
+    mov.l .L_course_places_0602E154, r0
     mov.b @(r0, r2), r3
     mov.b r3, @r12
     mov.b r14, @r9
-    mov.l .L_DAT_060532B4_0602E158, r2
-    mov.l .L_DAT_060532B8_0602E15C, r3
+    mov.l .L_rival_cursor_ticks_0602E158, r2
+    mov.l .L_rival_cursor_on_0602E15C, r3
     mov.l r14, @r2
     mov.b r14, @r3
     mov #0x10, r3
@@ -101,9 +101,9 @@ choose_course:
     bsr draw_course_select
     mov.b @r12, r4
     mov #0x11, r2
-    mov.l .L_DAT_0604236E_0602E18C, r3
+    mov.l .L_select_ticks_unused_0602E18C, r3
     mov #0x3, r0
-    mov.l .L_DAT_06042370_0602E190, r1
+    mov.l .L_car_page_comes_back_0602E190, r1
     mov.b r2, @r13
     mov.w r14, @r3
     mov #0x1, r2
@@ -134,28 +134,28 @@ choose_course:
     .4byte main_pad_2
 .L_pool_0602E134:
     .4byte SHARED_MODE
-.L_DAT_060532A8_0602E138:
-    .4byte DAT_060532A8
-.L_DAT_0604189C_0602E13C:
-    .4byte DAT_0604189C
+.L_rival_course_place_0602E138:
+    .4byte rival_course_place
+.L_select_countdown_0602E13C:
+    .4byte select_countdown
 .L_menu_ticks_0602E140:
     .4byte menu_ticks
 .L_course_cursor_0602E144:
     .4byte course_cursor
-.L_DAT_060532AA_0602E148:
-    .4byte DAT_060532AA
+.L_course_page_ticks_0602E148:
+    .4byte course_page_ticks
 .L_select_substep_0602E14C:
     .4byte select_substep
 .L_pool_0602E150:
     .4byte SHARED_COURSE
-.L_DAT_0603F615_0602E154:
-    .4byte DAT_0603F615
-.L_DAT_060532B4_0602E158:
-    .4byte DAT_060532B4
-.L_DAT_060532B8_0602E15C:
-    .4byte DAT_060532B8
-.L_DAT_06041898_0602E160:
-    .4byte DAT_06041898
+.L_course_places_0602E154:
+    .4byte course_places
+.L_rival_cursor_ticks_0602E158:
+    .4byte rival_cursor_ticks
+.L_rival_cursor_on_0602E15C:
+    .4byte rival_cursor_on
+.L_start_pressed_0602E160:
+    .4byte start_pressed
 .L_pool_0602E164:
     .4byte 0x25F80108
 .L_pool_0602E168:
@@ -176,10 +176,10 @@ choose_course:
     .4byte 0x002780D0
 .L_copy_bytes_0602E188:
     .4byte copy_bytes
-.L_DAT_0604236E_0602E18C:
-    .4byte DAT_0604236E
-.L_DAT_06042370_0602E190:
-    .4byte DAT_06042370
+.L_select_ticks_unused_0602E18C:
+    .4byte select_ticks_unused
+.L_car_page_comes_back_0602E190:
+    .4byte car_page_comes_back
 .L_blink_rival_course_cursor_0602E194:
     .4byte blink_rival_course_cursor
 .L_pool_0602E198:
@@ -229,7 +229,7 @@ choose_course:
     mov.b r2, @r12
 .L_0602E1EE:
     mov.b @r12, r3
-    mov.l .L_DAT_0603F610_0602E26C, r0
+    mov.l .L_course_order_0602E26C, r0
     mov.b @(r0, r3), r2
     mov.l .L_pool_0602E270, r1
     mov.b r2, @r1
@@ -266,7 +266,7 @@ choose_course:
     mov.b r14, @r12
 .L_0602E232:
     mov.b @r12, r3
-    mov.l .L_DAT_0603F610_0602E26C, r0
+    mov.l .L_course_order_0602E26C, r0
     mov.b @(r0, r3), r2
     mov.l .L_pool_0602E270, r1
     mov.b r2, @r1
@@ -283,7 +283,7 @@ choose_course:
     jsr @r3
     nop
     mov #0x1F, r2
-    mov.l .L_DAT_060532B9_0602E27C, r3
+    mov.l .L_rival_cursor_end_0602E27C, r3
     mov.w r14, @r11
     bra .L_0602E3CC
     mov.b r2, @r3
@@ -298,16 +298,16 @@ choose_course:
     .4byte draw_countdown
 .L_pool_0602E268:
     .4byte main_play_sound
-.L_DAT_0603F610_0602E26C:
-    .4byte DAT_0603F610
+.L_course_order_0602E26C:
+    .4byte course_order
 .L_pool_0602E270:
     .4byte SHARED_COURSE
 .L_menu_state_0602E274:
     .4byte menu_state
 .L_start_course_picture_out_0602E278:
     .4byte start_course_picture_out
-.L_DAT_060532B9_0602E27C:
-    .4byte DAT_060532B9
+.L_rival_cursor_end_0602E27C:
+    .4byte rival_cursor_end
 .L_0602E280:
     mov.l .L_pool_0602E354, r4
     mov.w @(2, r4), r0
@@ -318,11 +318,11 @@ choose_course:
     mov.w .L_wpool_0602E350, r3
     tst r4, r3
     bf .L_0602E2A2
-    mov.l .L_DAT_06041898_0602E358, r2
+    mov.l .L_start_pressed_0602E358, r2
     mov.b @r2, r0
     cmp/eq #0x1, r0
     bt .L_0602E2A2
-    mov.l .L_DAT_0604189C_0602E35C, r3
+    mov.l .L_select_countdown_0602E35C, r3
     mov.l @r3, r0
     tst r0, r0
     bf .L_0602E38C
@@ -392,15 +392,15 @@ choose_course:
     mov #0x4, r3
     mov.l .L_select_substep_0602E36C, r2
     mov #0x3, r1
-    mov.l .L_DAT_06053978_0602E370, r0
+    mov.l .L_rival_cycle_speed_0602E370, r0
     mov.b r3, @r2
     mov.l r1, @r0
-    mov.l .L_DAT_06053974_0602E374, r3
-    mov.l .L_DAT_0604236E_0602E378, r2
+    mov.l .L_lit_cycle_speed_0602E374, r3
+    mov.l .L_select_ticks_unused_0602E378, r2
     mov.l r1, @r3
     mov.w r14, @r2
-    mov.l .L_DAT_06042370_0602E37C, r3
-    mov.l .L_DAT_06053970_0602E380, r1
+    mov.l .L_car_page_comes_back_0602E37C, r3
+    mov.l .L_flash_count_0602E380, r1
     mov.b r14, @r3
     mov.b r14, @r1
     mov.w r14, @r11
@@ -424,10 +424,10 @@ choose_course:
     .balign 4
 .L_pool_0602E354:
     .4byte main_pads
-.L_DAT_06041898_0602E358:
-    .4byte DAT_06041898
-.L_DAT_0604189C_0602E35C:
-    .4byte DAT_0604189C
+.L_start_pressed_0602E358:
+    .4byte start_pressed
+.L_select_countdown_0602E35C:
+    .4byte select_countdown
 .L_pool_0602E360:
     .4byte SHARED_MIRRORED
 .L_pool_0602E364:
@@ -436,16 +436,16 @@ choose_course:
     .4byte SHARED_MODE
 .L_select_substep_0602E36C:
     .4byte select_substep
-.L_DAT_06053978_0602E370:
-    .4byte DAT_06053978
-.L_DAT_06053974_0602E374:
-    .4byte DAT_06053974
-.L_DAT_0604236E_0602E378:
-    .4byte DAT_0604236E
-.L_DAT_06042370_0602E37C:
-    .4byte DAT_06042370
-.L_DAT_06053970_0602E380:
-    .4byte DAT_06053970
+.L_rival_cycle_speed_0602E370:
+    .4byte rival_cycle_speed
+.L_lit_cycle_speed_0602E374:
+    .4byte lit_cycle_speed
+.L_select_ticks_unused_0602E378:
+    .4byte select_ticks_unused
+.L_car_page_comes_back_0602E37C:
+    .4byte car_page_comes_back
+.L_flash_count_0602E380:
+    .4byte flash_count
 .L_blink_rival_course_cursor_0602E384:
     .4byte blink_rival_course_cursor
 .L_pool_0602E388:
@@ -476,7 +476,7 @@ choose_course:
     jsr @r3
     nop
     mov.l .L_pool_0602E44C, r5
-    mov.l .L_DAT_060411F0_0602E450, r4
+    mov.l .L_titled_bin_name_11F0_0602E450, r4
     mov.l .L_pool_0602E454, r2
     jsr @r2
     nop
@@ -498,7 +498,7 @@ choose_course:
     tst r4, r2
     bt .L_0602E3E8
 .L_0602E3E4:
-    mov.l .L_DAT_060532B4_0602E460, r3
+    mov.l .L_rival_cursor_ticks_0602E460, r3
     mov.l r14, @r3
 .L_0602E3E8:
     mov.l @(4, r15), r2
@@ -558,16 +558,16 @@ choose_course:
     .4byte start_fade_out
 .L_pool_0602E44C:
     .4byte 0x00220000
-.L_DAT_060411F0_0602E450:
-    .4byte DAT_060411F0
+.L_titled_bin_name_11F0_0602E450:
+    .4byte titled_bin_name_11F0
 .L_pool_0602E454:
     .4byte main_queue_file
 .L_select_substep_0602E458:
     .4byte select_substep
 .L_pool_0602E45C:
     .4byte main_pad_2
-.L_DAT_060532B4_0602E460:
-    .4byte DAT_060532B4
+.L_rival_cursor_ticks_0602E460:
+    .4byte rival_cursor_ticks
 .L_0602E464:
     mov.l @(4, r15), r4
     mov.w @r4, r4
@@ -580,8 +580,8 @@ choose_course:
     bt .L_0602E480
 .L_0602E476:
     mov #0x1, r2
-    mov.l .L_DAT_060532B8_0602E510, r1
-    mov.l .L_DAT_060532B4_0602E50C, r3
+    mov.l .L_rival_cursor_on_0602E510, r1
+    mov.l .L_rival_cursor_ticks_0602E50C, r3
     mov.l r14, @r3
     mov.b r2, @r1
 .L_0602E480:
@@ -665,10 +665,10 @@ choose_course:
 .L_wpool_0602E50A:
     .2byte 0x1F00
     .balign 4
-.L_DAT_060532B4_0602E50C:
-    .4byte DAT_060532B4
-.L_DAT_060532B8_0602E510:
-    .4byte DAT_060532B8
+.L_rival_cursor_ticks_0602E50C:
+    .4byte rival_cursor_ticks
+.L_rival_cursor_on_0602E510:
+    .4byte rival_cursor_on
 .L_pool_0602E514:
     .4byte 0x25F80108
 .L_pool_0602E518:
@@ -752,7 +752,7 @@ choose_course:
     jsr @r1
     nop
 .L_0602E5B0:
-    mov.l .L_DAT_06053984_0602E63C, r4
+    mov.l .L_course_picture_blend_0602E63C, r4
     mov.w @r4, r3
     add #0x3, r3
     mov.w r3, @r4
@@ -777,7 +777,7 @@ choose_course:
     cmp/gt r3, r2
     bf .L_0602E602
     mov.w r14, @r11
-    mov.l .L_DAT_06053970_0602E644, r1
+    mov.l .L_flash_count_0602E644, r1
     mov.b @r1, r2
     add #0x1, r2
     exts.b r2, r0
@@ -785,13 +785,13 @@ choose_course:
     cmp/eq #0x3, r0
     bf .L_0602E602
     mov #0x1, r0
-    mov.l .L_DAT_06053978_0602E648, r1
+    mov.l .L_rival_cycle_speed_0602E648, r1
     mov #0x12, r2
-    mov.l .L_DAT_06053974_0602E64C, r3
+    mov.l .L_lit_cycle_speed_0602E64C, r3
     mov.l r0, @r1
     mov.l r0, @r3
     mov.l .L_select_state_0602E650, r3
-    mov.l .L_DAT_06053982_0602E654, r1
+    mov.l .L_course_picture_fade_0602E654, r1
     mov.b r2, @r3
     mov.b r14, @r1
 .L_0602E602:
@@ -826,17 +826,17 @@ choose_course:
     .4byte write_course_picture_fade
 .L_pool_0602E638:
     .4byte main_add_vblank_routine
-.L_DAT_06053984_0602E63C:
-    .4byte DAT_06053984
+.L_course_picture_blend_0602E63C:
+    .4byte course_picture_blend
 .L_pool_0602E640:
     .4byte main_remove_vblank_routine
-.L_DAT_06053970_0602E644:
-    .4byte DAT_06053970
-.L_DAT_06053978_0602E648:
-    .4byte DAT_06053978
-.L_DAT_06053974_0602E64C:
-    .4byte DAT_06053974
+.L_flash_count_0602E644:
+    .4byte flash_count
+.L_rival_cycle_speed_0602E648:
+    .4byte rival_cycle_speed
+.L_lit_cycle_speed_0602E64C:
+    .4byte lit_cycle_speed
 .L_select_state_0602E650:
     .4byte select_state
-.L_DAT_06053982_0602E654:
-    .4byte DAT_06053982
+.L_course_picture_fade_0602E654:
+    .4byte course_picture_fade

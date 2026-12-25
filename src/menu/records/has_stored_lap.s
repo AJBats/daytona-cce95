@@ -36,8 +36,8 @@ has_stored_lap:
     .4byte fill_map_palette
 .L_pool_06034888:
     .4byte 0x25E6A000
-.L_DAT_060427ED_0603488C:
-    .4byte DAT_060427ED
+.L_records_course_0603488C:
+    .4byte records_course
 .L_pool_06034890:
     .4byte 0x25E00000
 .L_pool_06034894:

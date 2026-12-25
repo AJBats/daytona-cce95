@@ -5,7 +5,7 @@ unused_draw_model_on_slave:
     mov.l .L_pool_0602DAD0, r3
     mov.l @(0, r3), r0
     tst r0, r0
-    bf FUN_0602DB3C
+    bf unused_draw_model
     mov.l .L_DAT_0603EAF4_0602DAD4, r2
     mov r4, r1
     mov #0xC, r7
@@ -30,7 +30,7 @@ FUN_0602DAC4:
     mov.b r0, @r1
     mov.l .L_pool_0602DAE0, r1
     mov.l @(4, r1), r4
-    bra FUN_0602DB3C
+    bra unused_draw_model
     mov.l @(8, r1), r5
     .2byte 0x0000
     .balign 4
@@ -44,7 +44,7 @@ FUN_0602DAC4:
     .balign 4
 .L_pool_0602DAE0:
     .4byte 0x06003F00
-FUN_0602DAE4:
+unused_draw_model_mode_call:
     mov.l r13, @-r15
     mov.l r12, @-r15
     mov.l r11, @-r15
@@ -52,7 +52,7 @@ FUN_0602DAE4:
     mov.l r9, @-r15
     mov.l r8, @-r15
     sts.l pr, @-r15
-    bsr FUN_0602DB08
+    bsr unused_draw_model_mode
     nop
     lds.l @r15+, pr
     mov.l @r15+, r8
@@ -63,7 +63,7 @@ FUN_0602DAE4:
     mov.l @r15+, r13
     rts
     nop
-FUN_0602DB08:
+unused_draw_model_mode:
     stc.l gbr, @-r15
     sts.l pr, @-r15
     mov.l r14, @-r15
@@ -72,7 +72,7 @@ FUN_0602DB08:
     mov.l @r15+, r0
     bra .L_0602DB44
     mov.w r0, @(148, gbr)
-FUN_0602DB18:
+unused_draw_model_call:
     mov.l r13, @-r15
     mov.l r12, @-r15
     mov.l r11, @-r15
@@ -80,7 +80,7 @@ FUN_0602DB18:
     mov.l r9, @-r15
     mov.l r8, @-r15
     sts.l pr, @-r15
-    bsr FUN_0602DB3C
+    bsr unused_draw_model
     nop
     lds.l @r15+, pr
     mov.l @r15+, r8
@@ -91,7 +91,7 @@ FUN_0602DB18:
     mov.l @r15+, r13
     rts
     nop
-FUN_0602DB3C:
+unused_draw_model:
     stc.l gbr, @-r15
     sts.l pr, @-r15
     bsr unused_draw_model_begin

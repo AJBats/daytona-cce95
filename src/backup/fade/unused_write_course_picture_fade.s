@@ -2,9 +2,9 @@
  * VBlank routine: writes NBG1's blend ratio. */
     .global unused_write_course_picture_fade
 unused_write_course_picture_fade:
-    mov.l .L_DAT_0603E2F0_0602D078, r2
+    mov.l .L_course_picture_blend_0602D078, r2
     mov.w @r2, r3
-    mov.l .L_DAT_0603E300_0602D07C, r0
+    mov.l .L_course_picture_blend_low_0602D07C, r0
     shll8 r3
     mov.l .L_pool_0602D070, r2
     mov.w @r0, r1

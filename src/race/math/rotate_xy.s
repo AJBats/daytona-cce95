@@ -40,4 +40,4 @@ rotate_xy:
 .L_pool_06048240:
     .4byte 0x0000FFF0
 .L_pool_06048244:
-    .4byte DAT_0604833C
+    .4byte sine_table

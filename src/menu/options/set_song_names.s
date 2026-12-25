@@ -43,11 +43,11 @@ set_song_names:
     mov.l r13, @-r15
     mov.l r12, @-r15
     mov r7, r6
-    mov.l .L_DAT_0603FB20_06031F9C, r4
+    mov.l .L_sound_rows_06031F9C, r4
     mov.l r11, @-r15
     mov.l r10, @-r15
     mov #0xD, r11
-    mov.l .L_DAT_060539A4_06031F90, r12
+    mov.l .L_sound_option_values_06031F90, r12
     mov.l r9, @-r15
     mov.l r8, @-r15
     add #-0x8, r15
@@ -175,8 +175,8 @@ set_song_names:
     .4byte 0x25E60000
 .L_clear_box_06031F8C:
     .4byte clear_box
-.L_DAT_060539A4_06031F90:
-    .4byte DAT_060539A4
+.L_sound_option_values_06031F90:
+    .4byte sound_option_values
     /* == Ultimate: original_music == */
     /* Options > Sound shows a course's BGM name in yellow when it is the default, */
     /* green otherwise. SLCT.BIN 06031E8C makes that call by comparing the BGM */
@@ -189,8 +189,8 @@ set_song_names:
     /* == Ultimate: bgm_menu == */
 .L_pool_06031F98:
     .4byte 0x002AD470  /* the name table, was 0603F860 */
-.L_DAT_0603FB20_06031F9C:
-    .4byte DAT_0603FB20
+.L_sound_rows_06031F9C:
+    .4byte sound_rows
 .L_06031FA0:
     mov r10, r2
     mov r10, r3

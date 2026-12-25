@@ -10,7 +10,7 @@ unpack_last_times:
     mov r4, r7
     mov.w .L_wpool_0603652E, r14
     add r4, r14
-    mov.l .L_DAT_060539D0_06036534, r4
+    mov.l .L_load_place_06036534, r4
     bra .L_060365E8
     mov #0x12, r0
 .L_wpool_0603652E:
@@ -18,8 +18,8 @@ unpack_last_times:
     .balign 4
 .L_pool_06036530:
     .4byte SHARED_GHOST_TIMES
-.L_DAT_060539D0_06036534:
-    .4byte DAT_060539D0
+.L_load_place_06036534:
+    .4byte load_place
 .L_pool_06036538:
     .4byte SHARED_GHOST_SECTIONS
 .L_pool_0603653C:

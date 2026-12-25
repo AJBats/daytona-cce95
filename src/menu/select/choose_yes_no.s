@@ -7,19 +7,19 @@ choose_yes_no:
     mov.l r13, @-r15
     mov.l r12, @-r15
     mov #0x1, r12
-    mov.l .L_DAT_0605329E_0602CC84, r13
+    mov.l .L_yes_no_ticks_0602CC84, r13
     mov.l r11, @-r15
     mov.l r10, @-r15
     mov.l r9, @-r15
     mov.l r8, @-r15
     mov #0x3, r8
-    mov.l .L_DAT_06053970_0602CC78, r9
+    mov.l .L_flash_count_0602CC78, r9
     sts.l pr, @-r15
     mov.l .L_pool_0602CC70, r2
     add #-0x10, r15
-    mov.l .L_DAT_06052CB4_0602CC7C, r10
+    mov.l .L_yes_no_steps_0602CC7C, r10
     mov r15, r4
-    mov.l .L_DAT_06052CB6_0602CC80, r11
+    mov.l .L_yes_no_choices_0602CC80, r11
     add #0x8, r4
     mov.l .L_select_substep_0602CC88, r1
     mov r4, r3
@@ -77,14 +77,14 @@ choose_yes_no:
     .4byte main_pads
 .L_pool_0602CC74:
     .4byte main_pad_2
-.L_DAT_06053970_0602CC78:
-    .4byte DAT_06053970
-.L_DAT_06052CB4_0602CC7C:
-    .4byte DAT_06052CB4
-.L_DAT_06052CB6_0602CC80:
-    .4byte DAT_06052CB6
-.L_DAT_0605329E_0602CC84:
-    .4byte DAT_0605329E
+.L_flash_count_0602CC78:
+    .4byte flash_count
+.L_yes_no_steps_0602CC7C:
+    .4byte yes_no_steps
+.L_yes_no_choices_0602CC80:
+    .4byte yes_no_choices
+.L_yes_no_ticks_0602CC84:
+    .4byte yes_no_ticks
 .L_select_substep_0602CC88:
     .4byte select_substep
 .L_0602CC8C:
@@ -187,7 +187,7 @@ choose_yes_no:
     bra .L_0602D078
     nop
 .L_0602CD4C:
-    mov.l .L_DAT_0604189C_0602CDB4, r3
+    mov.l .L_select_countdown_0602CDB4, r3
     mov.l @r3, r1
     mov.l .L_pool_0602CDB8, r2
     add #0x3B, r1
@@ -195,14 +195,14 @@ choose_yes_no:
     mov #0x3C, r0
     bsr draw_countdown
     mov r0, r4
-    mov.l .L_DAT_0604189C_0602CDB4, r3
+    mov.l .L_select_countdown_0602CDB4, r3
     mov.l @r3, r2
     add #-0x1, r2
     cmp/pz r2
     mov.l r2, @r3
     bt/s .L_0602CD6E
     mov r10, r4
-    mov.l .L_DAT_0604189C_0602CDB4, r1
+    mov.l .L_select_countdown_0602CDB4, r1
     mov.l r14, @r1
 .L_0602CD6E:
     mov.b @r10, r0
@@ -244,8 +244,8 @@ choose_yes_no:
     .4byte 0x002C773C
 .L_select_substep_0602CDB0:
     .4byte select_substep
-.L_DAT_0604189C_0602CDB4:
-    .4byte DAT_0604189C
+.L_select_countdown_0602CDB4:
+    .4byte select_countdown
 .L_pool_0602CDB8:
     .4byte main_divide_long
 .L_0602CDBC:
@@ -299,11 +299,11 @@ choose_yes_no:
     mov.w .L_wpool_0602CE66, r2
     tst r5, r2
     bf .L_0602CE26
-    mov.l .L_DAT_06041898_0602CE70, r1
+    mov.l .L_start_pressed_0602CE70, r1
     mov.b @r1, r0
     cmp/eq #0x1, r0
     bt .L_0602CE26
-    mov.l .L_DAT_0604189C_0602CE74, r2
+    mov.l .L_select_countdown_0602CE74, r2
     mov.l @r2, r0
     tst r0, r0
     bf .L_0602CF02
@@ -311,7 +311,7 @@ choose_yes_no:
     mov.b @r4, r3
     cmp/ge r12, r3
     bf .L_0602CE36
-    mov.l .L_DAT_06052CB7_0602CE78, r3
+    mov.l .L_yes_no_choice_2_0602CE78, r3
     mov.b @r3, r2
     cmp/eq r12, r2
     bf .L_0602CE36
@@ -332,11 +332,11 @@ choose_yes_no:
     mov.b @r1, r2
     tst r2, r2
     bf .L_0602CE5A
-    mov.l .L_DAT_06053974_0602CE80, r3
+    mov.l .L_lit_cycle_speed_0602CE80, r3
     bra .L_0602CF02
     mov.l r8, @r3
 .L_0602CE5A:
-    mov.l .L_DAT_06053978_0602CE84, r0
+    mov.l .L_rival_cycle_speed_0602CE84, r0
     bra .L_0602CF02
     mov.l r8, @r0
 .L_wpool_0602CE60:
@@ -352,23 +352,23 @@ choose_yes_no:
     .4byte main_play_sound
 .L_pool_0602CE6C:
     .4byte main_pads
-.L_DAT_06041898_0602CE70:
-    .4byte DAT_06041898
-.L_DAT_0604189C_0602CE74:
-    .4byte DAT_0604189C
-.L_DAT_06052CB7_0602CE78:
-    .4byte DAT_06052CB7
+.L_start_pressed_0602CE70:
+    .4byte start_pressed
+.L_select_countdown_0602CE74:
+    .4byte select_countdown
+.L_yes_no_choice_2_0602CE78:
+    .4byte yes_no_choice_2
 .L_pool_0602CE7C:
     .4byte SHARED_MENU_PLAYER
-.L_DAT_06053974_0602CE80:
-    .4byte DAT_06053974
-.L_DAT_06053978_0602CE84:
-    .4byte DAT_06053978
+.L_lit_cycle_speed_0602CE80:
+    .4byte lit_cycle_speed
+.L_rival_cycle_speed_0602CE84:
+    .4byte rival_cycle_speed
 .L_0602CE88:
     mov.b @r4, r2
     cmp/ge r12, r2
     bf .L_0602CE98
-    mov.l .L_DAT_06052CB7_0602CF40, r2
+    mov.l .L_yes_no_choice_2_0602CF40, r2
     mov.b @r2, r3
     cmp/eq r12, r3
     bf .L_0602CE98
@@ -394,14 +394,14 @@ choose_yes_no:
     mov.b @r1, r3
     tst r3, r3
     bf .L_0602CEC8
-    mov.l .L_DAT_06053974_0602CF48, r3
-    mov.l .L_DAT_0604236C_0602CF4C, r2
+    mov.l .L_lit_cycle_speed_0602CF48, r3
+    mov.l .L_lit_cycle_place_0602CF4C, r2
     bra .L_0602CECE
     mov.l r14, @r3
 .L_0602CEC8:
-    mov.l .L_DAT_06053978_0602CF50, r3
+    mov.l .L_rival_cycle_speed_0602CF50, r3
     mov.l r14, @r3
-    mov.l .L_DAT_0604236D_0602CF54, r2
+    mov.l .L_rival_cycle_place_0602CF54, r2
 .L_0602CECE:
     mov #0x2, r3
     mov.b r14, @r2
@@ -411,7 +411,7 @@ choose_yes_no:
     mov.b @r4, r1
     cmp/ge r12, r1
     bf .L_0602CEE6
-    mov.l .L_DAT_06052CB7_0602CF40, r2
+    mov.l .L_yes_no_choice_2_0602CF40, r2
     mov.b @r2, r3
     cmp/eq r12, r3
     bf .L_0602CEE6
@@ -468,18 +468,18 @@ choose_yes_no:
 .L_wpool_0602CF3E:
     .2byte 0x1000
     .balign 4
-.L_DAT_06052CB7_0602CF40:
-    .4byte DAT_06052CB7
+.L_yes_no_choice_2_0602CF40:
+    .4byte yes_no_choice_2
 .L_pool_0602CF44:
     .4byte SHARED_MENU_PLAYER
-.L_DAT_06053974_0602CF48:
-    .4byte DAT_06053974
-.L_DAT_0604236C_0602CF4C:
-    .4byte DAT_0604236C
-.L_DAT_06053978_0602CF50:
-    .4byte DAT_06053978
-.L_DAT_0604236D_0602CF54:
-    .4byte DAT_0604236D
+.L_lit_cycle_speed_0602CF48:
+    .4byte lit_cycle_speed
+.L_lit_cycle_place_0602CF4C:
+    .4byte lit_cycle_place
+.L_rival_cycle_speed_0602CF50:
+    .4byte rival_cycle_speed
+.L_rival_cycle_place_0602CF54:
+    .4byte rival_cycle_place
 .L_pool_0602CF58:
     .4byte SHARED_CATCH_UP
 .L_start_fade_out_0602CF5C:
@@ -517,7 +517,7 @@ choose_yes_no:
     mov.w .L_wpool_0602D03A, r2
     tst r5, r2
     bf .L_0602CFA8
-    mov.l .L_DAT_0604189C_0602D044, r0
+    mov.l .L_select_countdown_0602D044, r0
     mov.l @r0, r3
     tst r3, r3
     bt .L_0602CFA8
@@ -527,7 +527,7 @@ choose_yes_no:
     mov.b @r10, r3
     cmp/ge r12, r3
     bf .L_0602CFB8
-    mov.l .L_DAT_06052CB6_0602D048, r3
+    mov.l .L_yes_no_choices_0602D048, r3
     mov.b @r3, r2
     cmp/eq r12, r2
     bf .L_0602CFB8
@@ -551,14 +551,14 @@ choose_yes_no:
     bra .L_0602D0F8
     nop
 .L_0602CFDA:
-    mov.l .L_DAT_06053978_0602D050, r0
+    mov.l .L_rival_cycle_speed_0602D050, r0
     bra .L_0602D194
     mov.l r8, @r0
 .L_0602CFE0:
     mov.b @r10, r2
     cmp/ge r12, r2
     bf .L_0602CFF0
-    mov.l .L_DAT_06052CB6_0602D048, r2
+    mov.l .L_yes_no_choices_0602D048, r2
     mov.b @r2, r3
     cmp/eq r12, r3
     bf .L_0602CFF0
@@ -590,14 +590,14 @@ choose_yes_no:
     mov.b @r3, r0
     cmp/eq #0x1, r0
     bf .L_0602D028
-    mov.l .L_DAT_06053974_0602D054, r0
-    mov.l .L_DAT_0604236C_0602D058, r2
+    mov.l .L_lit_cycle_speed_0602D054, r0
+    mov.l .L_lit_cycle_place_0602D058, r2
     bra .L_0602D02E
     mov.l r14, @r0
 .L_0602D028:
-    mov.l .L_DAT_06053978_0602D050, r1
+    mov.l .L_rival_cycle_speed_0602D050, r1
     mov.l r14, @r1
-    mov.l .L_DAT_0604236D_0602D05C, r2
+    mov.l .L_rival_cycle_place_0602D05C, r2
 .L_0602D02E:
     mov #0x2, r0
     mov.b r14, @r2
@@ -614,25 +614,25 @@ choose_yes_no:
     .4byte main_play_sound
 .L_pool_0602D040:
     .4byte main_pad_2
-.L_DAT_0604189C_0602D044:
-    .4byte DAT_0604189C
-.L_DAT_06052CB6_0602D048:
-    .4byte DAT_06052CB6
+.L_select_countdown_0602D044:
+    .4byte select_countdown
+.L_yes_no_choices_0602D048:
+    .4byte yes_no_choices
 .L_pool_0602D04C:
     .4byte SHARED_MENU_PLAYER
-.L_DAT_06053978_0602D050:
-    .4byte DAT_06053978
-.L_DAT_06053974_0602D054:
-    .4byte DAT_06053974
-.L_DAT_0604236C_0602D058:
-    .4byte DAT_0604236C
-.L_DAT_0604236D_0602D05C:
-    .4byte DAT_0604236D
+.L_rival_cycle_speed_0602D050:
+    .4byte rival_cycle_speed
+.L_lit_cycle_speed_0602D054:
+    .4byte lit_cycle_speed
+.L_lit_cycle_place_0602D058:
+    .4byte lit_cycle_place
+.L_rival_cycle_place_0602D05C:
+    .4byte rival_cycle_place
 .L_0602D060:
     mov.b @r10, r2
     cmp/ge r12, r2
     bf .L_0602D070
-    mov.l .L_DAT_06052CB6_0602D13C, r2
+    mov.l .L_yes_no_choices_0602D13C, r2
     mov.b @r2, r3
     cmp/eq r12, r3
     bf .L_0602D070
@@ -698,7 +698,7 @@ choose_yes_no:
     mov.w .L_wpool_0602D136, r2
     tst r4, r2
     bf .L_0602D0E2
-    mov.l .L_DAT_06041898_0602D14C, r3
+    mov.l .L_start_pressed_0602D14C, r3
     mov.b @r3, r0
     cmp/eq #0x1, r0
     bf .L_0602D0FE
@@ -712,10 +712,10 @@ choose_yes_no:
     mov.b r8, @r2
     mov.w r14, @r13
     mov.b r14, @r9
-    mov.l .L_DAT_06053978_0602D154, r3
+    mov.l .L_rival_cycle_speed_0602D154, r3
     mov.l r8, @r3
 .L_0602D0F8:
-    mov.l .L_DAT_06053974_0602D158, r1
+    mov.l .L_lit_cycle_speed_0602D158, r1
     bra .L_0602D194
     mov.l r8, @r1
 .L_0602D0FE:
@@ -757,22 +757,22 @@ choose_yes_no:
     .2byte 0x0100
     .2byte 0xFFFF
     .balign 4
-.L_DAT_06052CB6_0602D13C:
-    .4byte DAT_06052CB6
+.L_yes_no_choices_0602D13C:
+    .4byte yes_no_choices
 .L_pool_0602D140:
     .4byte SHARED_CATCH_UP
 .L_pool_0602D144:
     .4byte main_play_sound
 .L_pool_0602D148:
     .4byte main_pads
-.L_DAT_06041898_0602D14C:
-    .4byte DAT_06041898
+.L_start_pressed_0602D14C:
+    .4byte start_pressed
 .L_select_substep_0602D150:
     .4byte select_substep
-.L_DAT_06053978_0602D154:
-    .4byte DAT_06053978
-.L_DAT_06053974_0602D158:
-    .4byte DAT_06053974
+.L_rival_cycle_speed_0602D154:
+    .4byte rival_cycle_speed
+.L_lit_cycle_speed_0602D158:
+    .4byte lit_cycle_speed
 .L_select_state_0602D15C:
     .4byte select_state
 .L_0602D160:
@@ -798,9 +798,9 @@ choose_yes_no:
     mov #0x2, r3
     mov.l .L_select_substep_0602D298, r2
     mov.b r3, @r2
-    mov.l .L_DAT_06053978_0602D29C, r1
+    mov.l .L_rival_cycle_speed_0602D29C, r1
     mov.l r12, @r1
-    mov.l .L_DAT_06053974_0602D2A0, r3
+    mov.l .L_lit_cycle_speed_0602D2A0, r3
     mov.l r12, @r3
 .L_0602D194:
     add #0x10, r15

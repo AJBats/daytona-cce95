@@ -3,7 +3,7 @@
  * Nothing in the program leads here. */
     .global ghosts_sum_right
 ghosts_sum_right:
-    mov.l .L_DAT_060539C8_0603690C, r4
+    mov.l .L_ghost_data_0603690C, r4
     mov #0x0, r6
     mov.l .L_pool_06036910, r3
     mov r6, r5

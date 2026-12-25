@@ -4,7 +4,7 @@
 backup_init:
     sts.l pr, @-r15
     mov #0x0, r3
-    mov.l .L_DAT_06057954_06057A68, r2
+    mov.l .L_backup_locks_06057A68, r2
     add #-0x10, r15
     mov.l r4, @(4, r15)
     mov.l r5, @(8, r15)

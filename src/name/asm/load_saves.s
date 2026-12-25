@@ -115,7 +115,7 @@ load_saves:
     bra .L_0602E5D0
     nop
 .L_0602E530:
-    mov.l .L_DAT_0603F8F0_0602E650, r2
+    mov.l .L_save_cartridge_0602E650, r2
     mov.l .L_pool_0602E654, r3
     mov.l @(16, r2), r1
     cmp/hs r3, r1
@@ -128,7 +128,7 @@ load_saves:
     nop
 .L_0602E546:
     mov #0x1C, r0
-    mov.l .L_DAT_0603F8F0_0602E650, r2
+    mov.l .L_save_cartridge_0602E650, r2
     mov.b @(r0, r2), r0
     tst r0, r0
     bt .L_0602E5CA
@@ -185,7 +185,7 @@ load_saves:
     bra .L_0602E5D0
     nop
 .L_0602E5B0:
-    mov.l .L_DAT_0603F8F0_0602E650, r3
+    mov.l .L_save_cartridge_0602E650, r3
     mov.l .L_pool_0602E654, r2
     mov.l @(16, r3), r1
     cmp/hs r2, r1
@@ -234,7 +234,7 @@ load_saves:
     bra .L_0602E66C
     mov #0xB, r13
 .L_0602E604:
-    mov.l .L_DAT_0603F8CC_0602E658, r2
+    mov.l .L_save_devices_0602E658, r2
     mov #0x1C, r0
     mov.b @(r0, r2), r0
     tst r0, r0
@@ -274,12 +274,12 @@ load_saves:
     .4byte write_system_save
 .L_unpack_save_0602E64C:
     .4byte unpack_save
-.L_DAT_0603F8F0_0602E650:
-    .4byte DAT_0603F8F0
+.L_save_cartridge_0602E650:
+    .4byte save_cartridge
 .L_pool_0602E654:
     .4byte 0x0000F111
-.L_DAT_0603F8CC_0602E658:
-    .4byte DAT_0603F8CC
+.L_save_devices_0602E658:
+    .4byte save_devices
 .L_0602E65C:
     extu.b r11, r11
     tst r11, r11

@@ -1,7 +1,8 @@
-/* FUN_0603ACAC: CCE's 0603ACAC-0603ACF3
+/* unused_matrix_transform: CCE's 0603ACAC-0603ACF3
+ * The same code as the backup program's unused_matrix_transform.
  * Nothing in the program leads here. */
-    .global FUN_0603ACAC
-FUN_0603ACAC:
+    .global unused_matrix_transform
+unused_matrix_transform:
     clrmac
     mac.l @r4+, @r5+
     mac.l @r4+, @r5+

@@ -10,7 +10,7 @@ FUN_0602ABEE:
     mov.l r9, @-r15
     mov.l r8, @-r15
     sts.l pr, @-r15
-    mov.l .L_DAT_0603A6B8_0602AC9C, r4
+    mov.l .L_colour_cycles_0602AC9C, r4
     mov.w .L_wpool_0602AC6C, r9
     mov r4, r14
     mov.l .L_pool_0602AC88, r10
@@ -88,15 +88,15 @@ FUN_0602ABEE:
     .4byte 0x002218EA
 .L_pool_0602AC88:
     .4byte 0x002216EA
-.L_DAT_0603E2C0_0602AC8C:
-    .4byte DAT_0603E2C0
-.L_DAT_0603E2E0_0602AC90:
-    .4byte DAT_0603E2E0
-.L_DAT_0603A6F4_0602AC94:
-    .4byte DAT_0603A6F4
+.L_colour_cycle_place_0602AC8C:
+    .4byte colour_cycle_place
+.L_colour_cycle_speed_0602AC90:
+    .4byte colour_cycle_speed
+.L_colour_cycles_1_0602AC94:
+    .4byte colour_cycles_1
 .L_unused_set_cycled_colour_0602AC98:
     .4byte unused_set_cycled_colour
-.L_DAT_0603A6B8_0602AC9C:
-    .4byte DAT_0603A6B8
+.L_colour_cycles_0602AC9C:
+    .4byte colour_cycles
 .L_unused_make_gradient_0602ACA0:
     .4byte unused_make_gradient

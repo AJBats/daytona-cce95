@@ -18,7 +18,7 @@ draw_records_course:
     mov r13, r4
     mov.l .L_put_box_256_06034554, r10
     mov.l .L_copy_bytes_06034558, r11
-    mov.l .L_DAT_060427ED_0603455C, r0
+    mov.l .L_records_course_0603455C, r0
     mov.b @r0, r0
     extu.b r0, r0
     cmp/eq #0x0, r0
@@ -90,8 +90,8 @@ draw_records_course:
     .balign 4
 .L_menu_ticks_0603453C:
     .4byte menu_ticks
-.L_DAT_06042594_06034540:
-    .4byte DAT_06042594
+.L_records_cycles_1_06034540:
+    .4byte records_cycles_1
 .L_set_cycled_colour_06034544:
     .4byte set_cycled_colour
 .L_pool_06034548:
@@ -104,8 +104,8 @@ draw_records_course:
     .4byte put_box_256
 .L_copy_bytes_06034558:
     .4byte copy_bytes
-.L_DAT_060427ED_0603455C:
-    .4byte DAT_060427ED
+.L_records_course_0603455C:
+    .4byte records_course
 .L_pool_06034560:
     .4byte 0x002792F4
 .L_pool_06034564:

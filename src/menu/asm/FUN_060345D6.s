@@ -28,7 +28,7 @@ FUN_060345D6:
     mov.l @(16, r0), r3
     mov.l r3, @(16, r1)
     mov.l @(20, r0), r3
-    mov.l .L_DAT_06053960_060346F0, r14
+    mov.l .L_clock_seconds_unused_060346F0, r14
     mov.l .L_rank_last_race_060346F4, r2
     jsr @r2
     mov.l r3, @(20, r1)

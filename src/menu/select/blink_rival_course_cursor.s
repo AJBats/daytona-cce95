@@ -3,13 +3,13 @@
     .global blink_rival_course_cursor
 blink_rival_course_cursor:
     mov #0x0, r6
-    mov.l .L_DAT_060532B8_0602ECF4, r3
+    mov.l .L_rival_cursor_on_0602ECF4, r3
     mov #0xA, r5
     mov.l r14, @-r15
     mov.l r13, @-r15
     sts.l pr, @-r15
-    mov.l .L_DAT_060532A8_0602ECEC, r13
-    mov.l .L_DAT_060532B4_0602ECF0, r14
+    mov.l .L_rival_course_place_0602ECEC, r13
+    mov.l .L_rival_cursor_ticks_0602ECF0, r14
     mov.b @r3, r0
     tst r0, r0
     bt/s .L_0602EC74
@@ -110,12 +110,12 @@ blink_rival_course_cursor:
     .4byte 0x002C7C80
 .L_draw_picture_0602ECE8:
     .4byte draw_picture
-.L_DAT_060532A8_0602ECEC:
-    .4byte DAT_060532A8
-.L_DAT_060532B4_0602ECF0:
-    .4byte DAT_060532B4
-.L_DAT_060532B8_0602ECF4:
-    .4byte DAT_060532B8
+.L_rival_course_place_0602ECEC:
+    .4byte rival_course_place
+.L_rival_cursor_ticks_0602ECF0:
+    .4byte rival_cursor_ticks
+.L_rival_cursor_on_0602ECF4:
+    .4byte rival_cursor_on
 .L_pool_0602ECF8:
     .4byte main_modulo_unsigned
 .L_pool_0602ECFC:

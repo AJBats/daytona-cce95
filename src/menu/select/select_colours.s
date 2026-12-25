@@ -12,14 +12,14 @@ select_colours:
     mov.l r8, @-r15
     sts.l pr, @-r15
     sts.l macl, @-r15
-    mov.l .L_DAT_0604236C_0602EB48, r13
-    mov.l .L_DAT_06053974_0602EB4C, r1
+    mov.l .L_lit_cycle_place_0602EB48, r13
+    mov.l .L_lit_cycle_speed_0602EB4C, r1
     mov.l @r1, r3
     mov.b @r13, r2
     add r3, r2
     mov.b r2, @r13
-    mov.l .L_DAT_0604236D_0602EB50, r12
-    mov.l .L_DAT_06053978_0602EB54, r0
+    mov.l .L_rival_cycle_place_0602EB50, r12
+    mov.l .L_rival_cycle_speed_0602EB54, r0
     mov.l @r0, r3
     mov.b @r12, r2
     add r3, r2
@@ -42,7 +42,7 @@ select_colours:
     mov.l .L_set_cycled_colour_0602EB58, r11
 .L_0602EA96:
     exts.b r14, r10
-    mov.l .L_DAT_06042372_0602EB5C, r6
+    mov.l .L_lit_cycles_0602EB5C, r6
     mov #0x1E, r5
     mov.b @r13, r7
     mov #0x3C, r3
@@ -58,7 +58,7 @@ select_colours:
     mov #0x1E, r5
     mov.w .L_wpool_0602EB2E, r4
     mov.b @r12, r7
-    mov.l .L_DAT_06052A24_0602EB60, r6
+    mov.l .L_rival_cycles_0602EB60, r6
     extu.b r7, r7
     add r10, r6
     jsr @r11

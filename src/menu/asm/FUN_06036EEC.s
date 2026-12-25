@@ -10,9 +10,9 @@ FUN_06036EEC:
     mov.l r9, @-r15
     mov.l r8, @-r15
     sts.l pr, @-r15
-    mov.l .L_DAT_06056B8C_06036F20, r13
-    mov.l .L_DAT_06056A20_06036F1C, r12
-    mov.l .L_DAT_060539C0_06036F24, r8
+    mov.l .L_save_files_06036F20, r13
+    mov.l .L_save_devices_06036F1C, r12
+    mov.l .L_save_file_name_06036F24, r8
     mov.l .L_backup_select_partition_06036F10, r9
     mov.w .L_wpool_06036F0C, r10
     bra .L_06036F52
@@ -25,20 +25,20 @@ FUN_06036EEC:
     .balign 4
 .L_backup_select_partition_06036F10:
     .4byte backup_select_partition
-.L_DAT_06056A24_06036F14:
-    .4byte DAT_06056A24
+.L_save_device_status_of_06036F14:
+    .4byte save_device_status_of
 .L_backup_status_06036F18:
     .4byte backup_status
-.L_DAT_06056A20_06036F1C:
-    .4byte DAT_06056A20
-.L_DAT_06056B8C_06036F20:
-    .4byte DAT_06056B8C
-.L_DAT_060539C0_06036F24:
-    .4byte DAT_060539C0
-.L_FUN_06057BD0_06036F28:
-    .4byte FUN_06057BD0
-.L_DAT_06056B88_06036F2C:
-    .4byte DAT_06056B88
+.L_save_devices_06036F1C:
+    .4byte save_devices
+.L_save_files_06036F20:
+    .4byte save_files
+.L_save_file_name_06036F24:
+    .4byte save_file_name
+.L_backup_dir_06036F28:
+    .4byte backup_dir
+.L_save_file_count_06036F2C:
+    .4byte save_file_count
 .L_06036F30:
     mov.w @(2, r12), r0
     mov r12, r14
@@ -50,7 +50,7 @@ FUN_06036EEC:
     mov r13, r7
     mov.w @r14, r4
     mov #0x4, r6
-    mov.l .L_FUN_06057BD0_06036FDC, r3
+    mov.l .L_backup_dir_06036FDC, r3
     jsr @r3
     extu.w r4, r4
     add #0x1, r11
@@ -59,7 +59,7 @@ FUN_06036EEC:
     add #0x24, r12
 .L_06036F52:
     extu.w r11, r2
-    mov.l .L_DAT_06056B88_06036FE0, r1
+    mov.l .L_save_file_count_06036FE0, r1
     mov.w @r1, r3
     extu.w r3, r3
     cmp/ge r3, r2

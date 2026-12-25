@@ -14,12 +14,12 @@ records_step:
     add #-0x14, r15
     mov.l .L_pool_060330B8, r5
     mov.w @(4, r5), r0
-    mov.l .L_DAT_0603F610_060330BC, r11
+    mov.l .L_course_order_060330BC, r11
     extu.w r0, r4
     mov.l .L_pool_060330C0, r12
-    mov.l .L_DAT_06053968_060330C4, r9
+    mov.l .L_records_ticks_060330C4, r9
     mov.l .L_records_page_060330A0, r10
-    mov.l .L_DAT_0605396D_060330C8, r13
+    mov.l .L_records_value_060330C8, r13
     mov.l .L_records_cursor_060330CC, r14
     mov.l .L_select_state_060330D0, r3
     mov.b @r3, r0
@@ -53,8 +53,8 @@ records_step:
     .4byte records_page
 .L_pool_060330A4:
     .4byte SHARED_CHOSEN
-.L_DAT_0603FD1B_060330A8:
-    .4byte DAT_0603FD1B
+.L_records_page_first_060330A8:
+    .4byte records_page_first
 .L_pool_060330AC:
     .4byte SHARED_MODE
 .L_pool_060330B0:
@@ -63,14 +63,14 @@ records_step:
     .4byte SHARED_ARCADE_TYPE
 .L_pool_060330B8:
     .4byte main_pads
-.L_DAT_0603F610_060330BC:
-    .4byte DAT_0603F610
+.L_course_order_060330BC:
+    .4byte course_order
 .L_pool_060330C0:
     .4byte main_play_sound
-.L_DAT_06053968_060330C4:
-    .4byte DAT_06053968
-.L_DAT_0605396D_060330C8:
-    .4byte DAT_0605396D
+.L_records_ticks_060330C4:
+    .4byte records_ticks
+.L_records_value_060330C8:
+    .4byte records_value
 .L_records_cursor_060330CC:
     .4byte records_cursor
 .L_select_state_060330D0:
@@ -107,7 +107,7 @@ records_step:
     jsr @r2
     mov #0x19, r4
 .L_06033110:
-    mov.l .L_DAT_0604256C_0603325C, r4
+    mov.l .L_records_cycles_0603325C, r4
     mov #0x10, r3
     mov.l r3, @r15
     mov r4, r11
@@ -279,8 +279,8 @@ records_step:
     .4byte main_pad_types
 .L_pool_06033258:
     .4byte main_set_pad_repeat
-.L_DAT_0604256C_0603325C:
-    .4byte DAT_0604256C
+.L_records_cycles_0603325C:
+    .4byte records_cycles
 .L_pool_06033260:
     .4byte 0x002709FE
 .L_pool_06033264:
@@ -348,7 +348,7 @@ records_step:
     mov.w r3, @r2
     mov.l .L_menu_ticks_0603337C, r1
     mov #0x0, r0
-    mov.l .L_DAT_0603F615_06033380, r2
+    mov.l .L_course_places_06033380, r2
     mov r0, r3
     mov.w r0, @r1
     mov #0xA, r1
@@ -431,8 +431,8 @@ records_step:
     .4byte start_fade_in
 .L_menu_ticks_0603337C:
     .4byte menu_ticks
-.L_DAT_0603F615_06033380:
-    .4byte DAT_0603F615
+.L_course_places_06033380:
+    .4byte course_places
 .L_course_cursor_06033384:
     .4byte course_cursor
 .L_select_state_06033388:
@@ -483,9 +483,9 @@ records_step:
     mov.l .L_pool_060334C4, r3
     jsr @r3
     nop
-    mov.l .L_DAT_0605395D_060334C8, r3
+    mov.l .L_records_table_step_now_060334C8, r3
     mov #0x1F, r1
-    mov.l .L_DAT_06053964_060334CC, r0
+    mov.l .L_records_still_ticks_060334CC, r0
     mov #0x1, r2
     mov.b r2, @r3
     bra .L_0603371A
@@ -609,10 +609,10 @@ records_step:
     .4byte records_colours
 .L_pool_060334C4:
     .4byte main_add_vblank_routine
-.L_DAT_0605395D_060334C8:
-    .4byte DAT_0605395D
-.L_DAT_06053964_060334CC:
-    .4byte DAT_06053964
+.L_records_table_step_now_060334C8:
+    .4byte records_table_step_now
+.L_records_still_ticks_060334CC:
+    .4byte records_still_ticks
 .L_select_state_060334D0:
     .4byte select_state
 .L_pool_060334D4:
@@ -648,7 +648,7 @@ records_step:
     jsr @r12
     mov #0x0, r4
     mov #0x0, r3
-    mov.l .L_DAT_06053964_060335A8, r2
+    mov.l .L_records_still_ticks_060335A8, r2
     mov.l r3, @r2
     mov.b @r13, r1
     add #-0x1, r1
@@ -658,7 +658,7 @@ records_step:
     bt .L_06033526
     mov.b @r14, r3
     add #-0xA, r3
-    mov.l .L_DAT_0603FD18_060335AC, r0
+    mov.l .L_records_page_ends_060335AC, r0
     mov.b @(r0, r3), r1
     mov.b r1, @r13
 .L_06033526:
@@ -691,7 +691,7 @@ records_step:
     jsr @r12
     mov #0x0, r4
     mov #0x0, r3
-    mov.l .L_DAT_06053964_060335A8, r2
+    mov.l .L_records_still_ticks_060335A8, r2
     mov.l r3, @r2
     mov.b @r13, r1
     add #0x1, r1
@@ -699,7 +699,7 @@ records_step:
     mov.b @r13, r3
     mov.b @r14, r1
     add #-0xA, r1
-    mov.l .L_DAT_0603FD18_060335AC, r0
+    mov.l .L_records_page_ends_060335AC, r0
     mov.b @(r0, r1), r1
     extu.b r1, r1
     cmp/gt r1, r3
@@ -734,10 +734,10 @@ records_step:
     .balign 4
 .L_course_cursor_060335A4:
     .4byte course_cursor
-.L_DAT_06053964_060335A8:
-    .4byte DAT_06053964
-.L_DAT_0603FD18_060335AC:
-    .4byte DAT_0603FD18
+.L_records_still_ticks_060335A8:
+    .4byte records_still_ticks
+.L_records_page_ends_060335AC:
+    .4byte records_page_ends
 .L_060335B0:
     mov.w @(2, r5), r0
     extu.w r0, r0
@@ -759,7 +759,7 @@ records_step:
     jsr @r3
     mov.b r2, @r1
 .L_060335D6:
-    mov.l .L_DAT_06053964_060336B0, r0
+    mov.l .L_records_still_ticks_060336B0, r0
     mov.l @r0, r3
     add #0x1, r3
     mov.l r3, @r0
@@ -768,14 +768,14 @@ records_step:
     bf/s .L_060335EE
     mov r3, r4
     mov #0x1, r1
-    mov.l .L_DAT_0605395D_060336B4, r2
+    mov.l .L_records_table_step_now_060336B4, r2
     bra .L_060335FA
     mov.b r1, @r2
 .L_060335EE:
     mov #0x14, r2
     cmp/gt r2, r4
     bf .L_060335FA
-    mov.l .L_DAT_06053964_060336B0, r1
+    mov.l .L_records_still_ticks_060336B0, r1
     mov #0x15, r0
     mov.l r0, @r1
 .L_060335FA:
@@ -826,7 +826,7 @@ records_step:
     cmp/gt r2, r0
     bf .L_0603371A
     mov #0x56, r1
-    mov.l .L_DAT_0605396E_060336C4, r2
+    mov.l .L_records_picture_kind_060336C4, r2
     mov.l r1, @r9
     mov.l .L_course_cursor_060336B8, r1
     mov.b @r1, r0
@@ -845,7 +845,7 @@ records_step:
     mov.l .L_pool_060336D0, r3
     mov.b r1, @r3
     mov.l .L_menu_result_060336D4, r4
-    mov.l .L_DAT_0605396C_060336D8, r2
+    mov.l .L_replay_disc_ghost_060336D8, r2
     mov.b @r2, r0
     tst r0, r0
     bt .L_06033686
@@ -863,7 +863,7 @@ records_step:
     bra .L_0603371A
     mov.b r1, @r0
 .L_06033698:
-    mov.l .L_DAT_0605396E_060336C4, r3
+    mov.l .L_records_picture_kind_060336C4, r3
     mov #0x0, r2
     bra .L_0603371A
     mov.b r2, @r3
@@ -877,18 +877,18 @@ records_step:
     .4byte select_state
 .L_start_fade_out_060336AC:
     .4byte start_fade_out
-.L_DAT_06053964_060336B0:
-    .4byte DAT_06053964
-.L_DAT_0605395D_060336B4:
-    .4byte DAT_0605395D
+.L_records_still_ticks_060336B0:
+    .4byte records_still_ticks
+.L_records_table_step_now_060336B4:
+    .4byte records_table_step_now
 .L_course_cursor_060336B8:
     .4byte course_cursor
 .L_clear_records_race_types_060336BC:
     .4byte clear_records_race_types
 .L_pool_060336C0:
     .4byte SHARED_COURSE
-.L_DAT_0605396E_060336C4:
-    .4byte DAT_0605396E
+.L_records_picture_kind_060336C4:
+    .4byte records_picture_kind
 .L_show_course_picture_060336C8:
     .4byte show_course_picture
 .L_pool_060336CC:
@@ -897,8 +897,8 @@ records_step:
     .4byte SHARED_MODE
 .L_menu_result_060336D4:
     .4byte menu_result
-.L_DAT_0605396C_060336D8:
-    .4byte DAT_0605396C
+.L_replay_disc_ghost_060336D8:
+    .4byte replay_disc_ghost
 .L_pool_060336DC:
     .4byte SHARED_CHOSEN
 .L_060336E0:

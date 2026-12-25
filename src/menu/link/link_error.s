@@ -4,7 +4,7 @@
     .global link_error
 link_error:
     mov #0x55, r5
-    mov.l .L_DAT_060532A4_0602DF08, r4
+    mov.l .L_link_error_ticks_0602DF08, r4
     mov.l r14, @-r15
     mov.l r13, @-r15
     mov.l r12, @-r15
@@ -15,7 +15,7 @@ link_error:
     mov.l r9, @-r15
     mov.l r8, @-r15
     sts.l pr, @-r15
-    mov.l .L_DAT_06052CBA_0602DF0C, r11
+    mov.l .L_link_error_step_0602DF0C, r11
     mov.b @r11, r0
     cmp/eq #0x0, r0
     bt/s .L_0602DE08
@@ -170,16 +170,16 @@ link_error:
     mov.b r3, @r11
     .2byte 0xFFFF
     .balign 4
-.L_DAT_0605311C_0602DEFC:
-    .4byte DAT_0605311C
-.L_DAT_06052CAC_0602DF00:
-    .4byte DAT_06052CAC
+.L_link_found_cycle_0602DEFC:
+    .4byte link_found_cycle
+.L_link_flash_ticks_0602DF00:
+    .4byte link_flash_ticks
 .L_set_cycled_colour_0602DF04:
     .4byte set_cycled_colour
-.L_DAT_060532A4_0602DF08:
-    .4byte DAT_060532A4
-.L_DAT_06052CBA_0602DF0C:
-    .4byte DAT_06052CBA
+.L_link_error_ticks_0602DF08:
+    .4byte link_error_ticks
+.L_link_error_step_0602DF0C:
+    .4byte link_error_step
 .L_menu_ticks_0602DF10:
     .4byte menu_ticks
 .L_start_fade_out_0602DF14:

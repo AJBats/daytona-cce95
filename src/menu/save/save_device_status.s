@@ -20,7 +20,7 @@ save_device_status:
     add #0x8, r15
     shll r6
     add r3, r6
-    mov.l .L_DAT_06056A24_06036F14, r3
+    mov.l .L_save_device_status_of_06036F14, r3
     shll2 r6
     exts.w r6, r6
     add r3, r6

@@ -4,7 +4,7 @@
     .global unused_link_commands
 unused_link_commands:
     sts.l pr, @-r15
-    mov.l .L_DAT_0603EB34_0602FBE8, r4
+    mov.l .L_VDP1_LIST_ENDS_0602FBE8, r4
     mov.l @r4, r0
     mov.w .L_wpool_0602FBE0, r2
     mov.l @(4, r4), r1
@@ -16,14 +16,14 @@ unused_link_commands:
     mov.l .L_pool_0602FBF0, r1
     mov #0x11, r0
     mov.b r0, @r1
-    mov.l .L_DAT_0603EB3C_0602FBF4, r0
+    mov.l .L_VDP1_IS_SPLIT_0602FBF4, r0
     mov.b @r0, r0
     tst r0, r0
     bf .L_0602FC14
     mov.w .L_wpool_0602FBE2, r8
     mov.l .L_pool_0602FBF8, r1
     mov.l r8, @(4, r1)
-    mov.l .L_FUN_0602FBC2_0602FBFC, r4
+    mov.l .L_unused_link_buckets_slave_0602FBFC, r4
     mov.l .L_pool_0602FC00, r0
     jsr @r0
     nop
@@ -56,7 +56,7 @@ unused_link_commands:
     lds.l @r15+, pr
     rts
     nop
-FUN_0602FBC2:
+unused_link_buckets_slave:
     sts.l pr, @-r15
     mov.l .L_pool_0602FBF0, r1
     mov #0x11, r0
@@ -81,18 +81,18 @@ FUN_0602FBC2:
 .L_wpool_0602FBE6:
     .2byte 0x01AC
     .balign 4
-.L_DAT_0603EB34_0602FBE8:
-    .4byte DAT_0603EB34
+.L_VDP1_LIST_ENDS_0602FBE8:
+    .4byte VDP1_LIST_ENDS
 .L_pool_0602FBEC:
     .4byte main_wait_slave
 .L_pool_0602FBF0:
     .4byte 0xFFFFFE92
-.L_DAT_0603EB3C_0602FBF4:
-    .4byte DAT_0603EB3C
+.L_VDP1_IS_SPLIT_0602FBF4:
+    .4byte VDP1_IS_SPLIT
 .L_pool_0602FBF8:
     .4byte 0x26003F00
-.L_FUN_0602FBC2_0602FBFC:
-    .4byte FUN_0602FBC2
+.L_unused_link_buckets_slave_0602FBFC:
+    .4byte unused_link_buckets_slave
 .L_pool_0602FC00:
     .4byte main_run_on_slave
 .L_pool_0602FC04:

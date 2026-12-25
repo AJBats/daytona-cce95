@@ -21,7 +21,7 @@ memory_step:
     mov.l .L_find_save_devices_call_060283B4, r3
     jsr @r3
     nop
-    mov.l .L_DAT_06036F35_060283B8, r3
+    mov.l .L_tried_unused_060283B8, r3
     mov #0xC, r2
     mov.l .L_pool_060283C0, r1
     mov.b r2, @r13
@@ -36,8 +36,8 @@ memory_step:
     mov.l .L_message_step_060283C8, r8
     mov.l .L_message_number_060283CC, r9
     cmp/eq #0xC, r0
-    mov.l .L_DAT_06036F3D_060283D0, r10
-    mov.l .L_DAT_06036F2D_060283D4, r12
+    mov.l .L_message_waits_060283D0, r10
+    mov.l .L_memory_message_new_060283D4, r12
     bt/s .L_060283D8
     mov.b @r12, r4
     cmp/eq #0xD, r0
@@ -106,8 +106,8 @@ memory_step:
     .4byte memory_state
 .L_find_save_devices_call_060283B4:
     .4byte find_save_devices_call
-.L_DAT_06036F35_060283B8:
-    .4byte DAT_06036F35
+.L_tried_unused_060283B8:
+    .4byte tried_unused
 .L_tries_060283BC:
     .4byte tries
 .L_pool_060283C0:
@@ -118,10 +118,10 @@ memory_step:
     .4byte message_step
 .L_message_number_060283CC:
     .4byte message_number
-.L_DAT_06036F3D_060283D0:
-    .4byte DAT_06036F3D
-.L_DAT_06036F2D_060283D4:
-    .4byte DAT_06036F2D
+.L_message_waits_060283D0:
+    .4byte message_waits
+.L_memory_message_new_060283D4:
+    .4byte memory_message_new
 .L_060283D8:
     mov.l .L_system_status_060285C0, r3
     jsr @r3
@@ -132,7 +132,7 @@ memory_step:
     nop
 .L_060283E6:
     mov #0x10, r2
-    mov.l .L_DAT_06036F2C_060285C4, r1
+    mov.l .L_memory_step_unused_060285C4, r1
     mov.b r11, @r1
     mov.l .L_state_ticks_060285C8, r3
     mov.w r11, @r3

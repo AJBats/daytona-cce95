@@ -1,7 +1,8 @@
-/* FUN_06040AF2: CCE's 06040AF2-06040B23
+/* unused_backup_verify: CCE's 06040AF2-06040B23
+ * The same code as the backup program's unused_backup_verify.
  * Nothing in the program leads here. */
-    .global FUN_06040AF2
-FUN_06040AF2:
+    .global unused_backup_verify
+unused_backup_verify:
     sts.l pr, @-r15
     add #-0x10, r15
     mov.l r4, @(8, r15)

@@ -23,8 +23,8 @@ has_cartridge:
     .4byte save_buffer
 .L_save_names_06028C18:
     .4byte save_names
-.L_DAT_06039FC8_06028C1C:
-    .4byte DAT_06039FC8
+.L_save_cartridge_06028C1C:
+    .4byte save_cartridge
 .L_backup_read_06028C20:
     .4byte backup_read
 .L_tries_06028C24:

@@ -5,7 +5,7 @@ backup_unlock:
     sts.l pr, @-r15
     add #-0x4, r15
     mov.l r4, @r15
-    mov.l .L_DAT_0604083C_06040950, r4
+    mov.l .L_backup_locks_06040950, r4
     mov.l @r4, r3
     add #-0x1, r3
     tst r3, r3

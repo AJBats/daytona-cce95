@@ -4,7 +4,7 @@
     .global unpack_options
 unpack_options:
     mov.l .L_pool_060363E8, r5
-    mov.l .L_DAT_060539D0_060363E4, r4
+    mov.l .L_load_place_060363E4, r4
     mov.l .L_pool_060363EC, r3
     mov.l @r4, r0
     mov.l .L_pool_060363F0, r2
@@ -179,8 +179,8 @@ unpack_options:
     rts
     mov.l r2, @r4
     .balign 4
-.L_DAT_060539D0_060363E4:
-    .4byte DAT_060539D0
+.L_load_place_060363E4:
+    .4byte load_place
 .L_pool_060363E8:
     .4byte SHARED_HANDLING_1
 .L_pool_060363EC:

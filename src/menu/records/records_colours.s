@@ -23,7 +23,7 @@ records_colours:
     mov.w r1, @r12
 .L_0603444A:
     mov #0x21, r13
-    mov.l .L_DAT_06042594_06034540, r14
+    mov.l .L_records_cycles_1_06034540, r14
     mov #0x10, r9
     mov.l .L_set_cycled_colour_06034544, r10
 .L_06034452:

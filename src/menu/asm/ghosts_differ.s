@@ -3,7 +3,7 @@
  * Nothing in the program leads here. */
     .global ghosts_differ
 ghosts_differ:
-    mov.l .L_DAT_060539CC_060367A8, r4
+    mov.l .L_save_place_060367A8, r4
     mov #0x0, r6
     mov.l .L_pool_060367AC, r3
     mov.l r3, @r4

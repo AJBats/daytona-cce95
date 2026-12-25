@@ -57,7 +57,7 @@ highlight_mode:
     mov #0x20, r5
     mov.l .L_pool_0602A7EC, r3
     exts.b r13, r12
-    mov.l .L_DAT_0603F5E8_0602A7F0, r1
+    mov.l .L_mode_pictures_0602A7F0, r1
     mov #0x20, r2
     mov.l .L_pool_0602A7E0, r5
     shll2 r12

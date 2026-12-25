@@ -6,7 +6,7 @@ is_skipped_test:
     mov r5, r1
     mov r5, r7
     mov #0x4, r0
-    mov.l .L_DAT_0603FCF4_06032F48, r5
+    mov.l .L_skipped_sound_tests_06032F48, r5
     mov #0x1, r6
 .L_06032E84:
     mov.b @r5, r2

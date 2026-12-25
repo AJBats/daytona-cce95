@@ -4,7 +4,7 @@
 FUN_0602BA00:
     mov.l r14, @-r15
     mov r4, r0
-    mov.l .L_DAT_0603C86C_0602BA74, r3
+    mov.l .L_save_file_name_0602BA74, r3
     sts.l pr, @-r15
     mov.l .L_copy_name_0602BA78, r2
     add #-0x18, r15
@@ -47,7 +47,7 @@ FUN_0602BA00:
     mov.l .L_backup_read_0602BA88, r3
     shll2 r0
     exts.w r0, r4
-    mov.l .L_DAT_0603F8CC_0602BA84, r0
+    mov.l .L_save_devices_0602BA84, r0
     mov.w @(r0, r4), r4
     jsr @r3
     extu.w r4, r4
@@ -59,17 +59,17 @@ FUN_0602BA00:
     .balign 4
 .L_backup_dir_0602BA6C:
     .4byte backup_dir
-.L_DAT_0603FA34_0602BA70:
-    .4byte DAT_0603FA34
-.L_DAT_0603C86C_0602BA74:
-    .4byte DAT_0603C86C
+.L_save_file_count_0602BA70:
+    .4byte save_file_count
+.L_save_file_name_0602BA74:
+    .4byte save_file_name
 .L_copy_name_0602BA78:
     .4byte copy_name
 .L_pool_0602BA7C:
     .4byte main_divide_long
 .L_divide_long_0602BA80:
     .4byte divide_long
-.L_DAT_0603F8CC_0602BA84:
-    .4byte DAT_0603F8CC
+.L_save_devices_0602BA84:
+    .4byte save_devices
 .L_backup_read_0602BA88:
     .4byte backup_read

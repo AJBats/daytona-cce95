@@ -5,7 +5,7 @@ write_system_save:
     mov #0x0, r5
     mov.l .L_write_save_file_06029A24, r3
     sts.l pr, @-r15
-    mov.l .L_DAT_060353B4_06029A1C, r7
+    mov.l .L_records_text_06029A1C, r7
     mov.l .L_save_buffer_06029A20, r6
     jsr @r3
     mov r5, r4

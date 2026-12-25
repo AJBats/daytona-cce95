@@ -1,7 +1,7 @@
-/* FUN_0602B7A2: CCE's 0602B7A2-0602B7B9
+/* unused_window_on_nbg3: CCE's 0602B7A2-0602B7B9
  * Nothing in the program leads here. */
-    .global FUN_0602B7A2
-FUN_0602B7A2:
+    .global unused_window_on_nbg3
+unused_window_on_nbg3:
     mov.l .L_pool_0602B870, r2
     mov.l .L_pool_0602B874, r3
     mov.w r4, @r2

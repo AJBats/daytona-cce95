@@ -5,11 +5,11 @@ load_course_picture:
     exts.b r4, r0
     mov.l r14, @-r15
     cmp/eq #0x0, r0
-    mov.l .L_DAT_060418A8_0602E880, r5
+    mov.l .L_course_picture_map_0602E880, r5
     mov.l r13, @-r15
     sts.l pr, @-r15
-    mov.l .L_DAT_060418A4_0602E884, r13
-    mov.l .L_DAT_060418B0_0602E888, r14
+    mov.l .L_course_picture_data_0602E884, r13
+    mov.l .L_course_picture_size_0602E888, r14
     bt .L_0602E830
     cmp/eq #0x1, r0
     bt .L_0602E84E
@@ -67,12 +67,12 @@ load_course_picture:
     .4byte 0x0027CAC8
 .L_pool_0602E87C:
     .4byte 0x0027CBA6
-.L_DAT_060418A8_0602E880:
-    .4byte DAT_060418A8
-.L_DAT_060418A4_0602E884:
-    .4byte DAT_060418A4
-.L_DAT_060418B0_0602E888:
-    .4byte DAT_060418B0
+.L_course_picture_map_0602E880:
+    .4byte course_picture_map
+.L_course_picture_data_0602E884:
+    .4byte course_picture_data
+.L_course_picture_size_0602E888:
+    .4byte course_picture_size
 .L_pool_0602E88C:
     .4byte 0x002614B0
 .L_pool_0602E890:

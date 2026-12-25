@@ -82,8 +82,8 @@ draw_choices:
     .4byte answer_yes
 .L_pool_0602A7F8:
     .4byte 0x00008000
-.L_DAT_0603E2E0_0602A7FC:
-    .4byte DAT_0603E2E0
+.L_colour_cycle_speed_0602A7FC:
+    .4byte colour_cycle_speed
 .L_pool_0602A800:
     .4byte 0x25E30000
 .L_pool_0602A804:

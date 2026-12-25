@@ -8,8 +8,8 @@ backup_empty_routine:
     .2byte 0xFF0F
     .2byte 0xFFFF
     .balign 4
-.L_DAT_0604083C_06040950:
-    .4byte DAT_0604083C
+.L_backup_locks_06040950:
+    .4byte backup_locks
 .L_pool_06040954:
     .4byte 0x06000358
 .L_pool_06040958:
@@ -18,11 +18,11 @@ backup_empty_routine:
     .4byte 0x2010001F
 .L_pool_06040960:
     .4byte 0x06000340
-.L_DAT_06040834_06040964:
-    .4byte DAT_06040834
+.L_backup_vector_1_06040964:
+    .4byte backup_vector_1
 .L_backup_empty_routine_06040968:
     .4byte backup_empty_routine
-.L_DAT_06040838_0604096C:
-    .4byte DAT_06040838
+.L_backup_vector_2_0604096C:
+    .4byte backup_vector_2
 .L_pool_06040970:
     .4byte 0x06000344

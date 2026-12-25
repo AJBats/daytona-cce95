@@ -1,17 +1,18 @@
-/* FUN_0602D2B8: CCE's 0602D2B8-0602D30B
+/* unused_distance_2d: CCE's 06030140-06030193
+ * The same code as the race program's unused_distance_2d.
  * Nothing in the program leads here. */
-    .global FUN_0602D2B8
-FUN_0602D2B8:
+    .global unused_distance_2d
+unused_distance_2d:
     sub r6, r4
     sub r7, r5
     tst r4, r4
-    bt .L_0602D2F8
+    bt .L_06030180
     tst r5, r5
-    bt .L_0602D302
+    bt .L_0603018A
     sts.l pr, @-r15
     bsr unused_atan2
     mov.l r4, @-r15
-    bsr FUN_0602D158
+    bsr FUN_0602FFE0
     mov r0, r4
     mov #-0x1, r3
     shll8 r3
@@ -27,25 +28,25 @@ FUN_0602D2B8:
     rts
     nop
     .balign 4
-.L_DAT_06031758_0602D2E8:
-    .4byte DAT_06031758
-.L_pool_0602D2EC:
+.L_DAT_060345E0_06030170:
+    .4byte DAT_060345E0
+.L_pool_06030174:
     .4byte 0x00004000
-.L_pool_0602D2F0:
+.L_pool_06030178:
     .4byte 0x00008000
-.L_pool_0602D2F4:
+.L_pool_0603017C:
     .4byte 0xFFFFC000
-.L_0602D2F8:
+.L_06030180:
     cmp/pz r5
-    bt .L_0602D2FE
+    bt .L_06030186
     neg r5, r5
-.L_0602D2FE:
+.L_06030186:
     rts
     mov r5, r0
-.L_0602D302:
+.L_0603018A:
     cmp/pz r4
-    bt .L_0602D308
+    bt .L_06030190
     neg r4, r4
-.L_0602D308:
+.L_06030190:
     rts
     mov r4, r0

@@ -25,7 +25,7 @@ option_colours:
     mov #0x10, r9
     mov.l .L_set_cycled_colour_060324F0, r10
     mov.w .L_wpool_060324CE, r13
-    mov.l .L_DAT_060536D4_060324EC, r14
+    mov.l .L_option_cycles_1_060324EC, r14
 .L_06032456:
     mov r14, r6
     mov.w @r12, r7

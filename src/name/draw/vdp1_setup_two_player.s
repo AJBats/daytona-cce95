@@ -3,7 +3,7 @@
     .global vdp1_setup_two_player
 vdp1_setup_two_player:
     sts.l pr, @-r15
-    mov.l .L_DAT_06040828_06035B44, r1
+    mov.l .L_VDP1_IS_SPLIT_06035B44, r1
     mov #0x1, r0
     mov.l .L_pool_06035B48, r4
     bsr vdp1_whole_screen_command
@@ -42,8 +42,8 @@ vdp1_setup_two_player:
     .2byte 0x01C0
     .2byte 0x0000
     .balign 4
-.L_DAT_06040828_06035B44:
-    .4byte DAT_06040828
+.L_VDP1_IS_SPLIT_06035B44:
+    .4byte VDP1_IS_SPLIT
 .L_pool_06035B48:
     .4byte 0x0601B000
 .L_pool_06035B4C:

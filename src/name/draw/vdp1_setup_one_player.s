@@ -3,7 +3,7 @@
     .global vdp1_setup_one_player
 vdp1_setup_one_player:
     sts.l pr, @-r15
-    mov.l .L_DAT_06040828_06035B44, r1
+    mov.l .L_VDP1_IS_SPLIT_06035B44, r1
     mov #0x0, r0
     mov.l .L_pool_06035B48, r4
     bsr vdp1_whole_screen_command

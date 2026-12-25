@@ -5,7 +5,7 @@ link_wait_flash:
     mov.l r14, @-r15
     mov.l r13, @-r15
     mov #0x1F, r13
-    mov.l .L_DAT_06052F94_0602DD50, r4
+    mov.l .L_link_flash_cycles_0602DD50, r4
     mov.l r12, @-r15
     mov.l r11, @-r15
     mov r4, r14
@@ -15,7 +15,7 @@ link_wait_flash:
     mov.w .L_wpool_0602DD3E, r9
     mov.l .L_set_cycled_colour_0602DD54, r10
     add r4, r9
-    mov.l .L_DAT_0604189C_0602DD58, r11
+    mov.l .L_select_countdown_0602DD58, r11
     cmp/hs r9, r14
     bt/s .L_0602DCCC
     mov #0x3, r12

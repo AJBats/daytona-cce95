@@ -5,7 +5,7 @@
 write_ghost_file:
     mov.l r14, @-r15
     mov r4, r0
-    mov.l .L_DAT_0604188C_060371E8, r5
+    mov.l .L_daytona96_1_text_060371E8, r5
     mov.l r13, @-r15
     sts.l pr, @-r15
     sts.l macl, @-r15
@@ -29,7 +29,7 @@ write_ghost_file:
     mov.b r2, @(r0, r15)
     bsr read_clock
     nop
-    mov.l .L_DAT_0605712C_060371F0, r4
+    mov.l .L_clock_now_060371F0, r4
     mov #0x64, r3
     mov.l .L_pool_060371F4, r2
     mov r15, r1
@@ -93,7 +93,7 @@ write_ghost_file:
     shll2 r0
     mov.l .L_backup_write_0603720C, r3
     exts.w r0, r4
-    mov.l .L_DAT_06056A20_06037208, r0
+    mov.l .L_save_devices_06037208, r0
     mov.w @(r0, r4), r4
     jsr @r3
     extu.w r4, r4
@@ -122,12 +122,12 @@ write_ghost_file:
     mov.l @r15+, r14
     .2byte 0xFFFF
     .balign 4
-.L_DAT_0604188C_060371E8:
-    .4byte DAT_0604188C
+.L_daytona96_1_text_060371E8:
+    .4byte daytona96_1_text
 .L_copy_name_060371EC:
     .4byte copy_name
-.L_DAT_0605712C_060371F0:
-    .4byte DAT_0605712C
+.L_clock_now_060371F0:
+    .4byte clock_now
 .L_pool_060371F4:
     .4byte 0x0000F844
 .L_backup_set_date_060371F8:
@@ -138,7 +138,7 @@ write_ghost_file:
     .4byte 0x20100063
 .L_pool_06037204:
     .4byte 0x2010001F
-.L_DAT_06056A20_06037208:
-    .4byte DAT_06056A20
+.L_save_devices_06037208:
+    .4byte save_devices
 .L_backup_write_0603720C:
     .4byte backup_write

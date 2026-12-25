@@ -28,7 +28,7 @@ write_save_file:
     mov.b r2, @(r0, r15)
     bsr read_clock
     nop
-    mov.l .L_DAT_0603FFD8_0602BB78, r4
+    mov.l .L_clock_now_0602BB78, r4
     mov #0x64, r3
     mov.l .L_pool_0602BB7C, r2
     mov r15, r1
@@ -92,7 +92,7 @@ write_save_file:
     shll2 r0
     mov.l .L_backup_write_0602BB90, r3
     exts.w r0, r4
-    mov.l .L_DAT_0603F8CC_0602BB8C, r0
+    mov.l .L_save_devices_0602BB8C, r0
     mov.w @(r0, r4), r4
     jsr @r3
     extu.w r4, r4
@@ -126,8 +126,8 @@ write_save_file:
     .4byte save_names
 .L_copy_name_0602BB74:
     .4byte copy_name
-.L_DAT_0603FFD8_0602BB78:
-    .4byte DAT_0603FFD8
+.L_clock_now_0602BB78:
+    .4byte clock_now
 .L_pool_0602BB7C:
     .4byte 0x0000F844
 .L_backup_set_date_0602BB80:
@@ -136,7 +136,7 @@ write_save_file:
     .4byte 0x20100063
 .L_pool_0602BB88:
     .4byte 0x2010001F
-.L_DAT_0603F8CC_0602BB8C:
-    .4byte DAT_0603F8CC
+.L_save_devices_0602BB8C:
+    .4byte save_devices
 .L_backup_write_0602BB90:
     .4byte backup_write

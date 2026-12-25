@@ -4,7 +4,7 @@
 FUN_06038168:
     mov.l .L_DAT_0603818C_06038334, r4
     mov.l .L_DAT_06057800_06038338, r14
-FUN_0603816C:
+render_context_init:
     sts.l pr, @-r15
     mov r14, r2
     mov #0x30, r7

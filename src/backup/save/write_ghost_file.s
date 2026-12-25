@@ -29,7 +29,7 @@ write_ghost_file:
     mov.b r2, @(r0, r15)
     bsr read_clock
     nop
-    mov.l .L_DAT_0603A6B0_0602A494, r4
+    mov.l .L_clock_now_0602A494, r4
     mov #0x64, r3
     mov.l .L_pool_0602A498, r2
     mov r15, r1
@@ -126,8 +126,8 @@ write_ghost_file:
     .4byte ghost_name
 .L_copy_name_0602A490:
     .4byte copy_name
-.L_DAT_0603A6B0_0602A494:
-    .4byte DAT_0603A6B0
+.L_clock_now_0602A494:
+    .4byte clock_now
 .L_pool_0602A498:
     .4byte 0x0000F844
 .L_backup_set_date_0602A49C:

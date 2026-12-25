@@ -8,7 +8,7 @@ unused_write_save:
     bsr pack_save
     mov #0x1, r14
     mov.l .L_pool_06029A18, r2
-    mov.l .L_DAT_060353B4_06029A1C, r7
+    mov.l .L_records_text_06029A1C, r7
     mov.b @r2, r4
     mov.l .L_save_buffer_06029A20, r6
     extu.b r4, r4

@@ -12,11 +12,11 @@ list_save_devices:
     mov.l r9, @-r15
     mov.l r8, @-r15
     sts.l pr, @-r15
-    mov.l .L_DAT_0603F8CC_0602B8A4, r8
+    mov.l .L_save_devices_0602B8A4, r8
     bra .L_0602B86C
     mov r12, r11
 .L_0602B7FC:
-    mov.l .L_DAT_0603F8C0_0602B894, r3
+    mov.l .L_save_device_parts_0602B894, r3
     extu.w r11, r4
     shll2 r4
     add r3, r4
@@ -84,7 +84,7 @@ list_save_devices:
     cmp/ge r2, r3
     bf .L_0602B7FC
 .L_0602B874:
-    mov.l .L_DAT_0603FA34_0602B8A8, r1
+    mov.l .L_save_file_count_0602B8A8, r1
     mov.w r13, @r1
     lds.l @r15+, pr
     mov.l @r15+, r8
@@ -102,15 +102,15 @@ list_save_devices:
     .4byte 0x20100063
 .L_pool_0602B890:
     .4byte 0x2010001F
-.L_DAT_0603F8C0_0602B894:
-    .4byte DAT_0603F8C0
-.L_DAT_0603D848_0602B898:
-    .4byte DAT_0603D848
+.L_save_device_parts_0602B894:
+    .4byte save_device_parts
+.L_backup_work_0602B898:
+    .4byte backup_work
 .L_pool_0602B89C:
     .4byte 0x060A0000
 .L_backup_init_0602B8A0:
     .4byte backup_init
-.L_DAT_0603F8CC_0602B8A4:
-    .4byte DAT_0603F8CC
-.L_DAT_0603FA34_0602B8A8:
-    .4byte DAT_0603FA34
+.L_save_devices_0602B8A4:
+    .4byte save_devices
+.L_save_file_count_0602B8A8:
+    .4byte save_file_count

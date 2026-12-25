@@ -12,7 +12,7 @@ fade_step:
     mov.l r11, @-r15
     mov.l r10, @-r15
     sts.l pr, @-r15
-    mov.l .L_DAT_06040008_0602E100, r12
+    mov.l .L_fade_speed_3_0602E100, r12
     mov.w r3, @r12
     mov.l .L_fade_state_0602E104, r10
     mov.w .L_wpool_0602E0FE, r11

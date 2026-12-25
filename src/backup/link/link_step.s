@@ -59,7 +59,7 @@ link_step:
     mov.b @r1, r2
     tst r2, r2
     bt .L_06035000
-    mov.l .L_DAT_0603EB48_060350F8, r2
+    mov.l .L_link_checks_on_060350F8, r2
     mov.b @r2, r0
     extu.b r0, r0
     cmp/eq #0x1, r0

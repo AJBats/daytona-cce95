@@ -6,7 +6,7 @@ write_ghost:
     mov #0x0, r5
     mov.l .L_ghost_data_0602B39C, r2
     mov r3, r6
-    mov.l .L_DAT_0603A94C_0602B3B4, r7
+    mov.l .L_ghost_text_0602B3B4, r7
     mov.l r3, @r2
     mov.l .L_write_ghost_file_0602B3B8, r3
     jmp @r3

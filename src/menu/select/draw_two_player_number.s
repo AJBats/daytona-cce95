@@ -319,7 +319,7 @@ draw_two_player_number:
     mov.l r12, @-r15
     jsr @r9
     mov r14, r5
-    mov.l .L_DAT_06052CA8_0602C7D8, r3
+    mov.l .L_number_highest_0602C7D8, r3
     mov.b @r3, r2
     cmp/eq r2, r10
     bf/s .L_0602C726
@@ -339,7 +339,7 @@ draw_two_player_number:
     bra .L_0602C744
     add #0x8, r15
 .L_0602C726:
-    mov.l .L_DAT_06052CA9_0602C7E0, r1
+    mov.l .L_number_lowest_0602C7E0, r1
     mov.b @r1, r2
     cmp/eq r2, r10
     bf .L_0602C744

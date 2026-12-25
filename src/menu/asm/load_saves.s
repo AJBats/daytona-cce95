@@ -14,7 +14,7 @@ load_saves:
     mov.l .L_find_save_devices_06037840, r3
     jsr @r3
     nop
-    mov.l .L_DAT_06056A18_06037844, r0
+    mov.l .L_save_cartridge_parts_06037844, r0
     mov #0x0, r4
     mov.w @r0, r0
     mov r4, r13
@@ -115,7 +115,7 @@ load_saves:
     bra .L_060377E0
     nop
 .L_06037740:
-    mov.l .L_DAT_06056A44_06037860, r2
+    mov.l .L_save_cartridge_06037860, r2
     mov.l .L_pool_06037864, r3
     mov.l @(16, r2), r1
     cmp/hs r3, r1
@@ -128,7 +128,7 @@ load_saves:
     nop
 .L_06037756:
     mov #0x1C, r0
-    mov.l .L_DAT_06056A44_06037860, r2
+    mov.l .L_save_cartridge_06037860, r2
     mov.b @(r0, r2), r0
     tst r0, r0
     bt .L_060377DA
@@ -185,7 +185,7 @@ load_saves:
     bra .L_060377E0
     nop
 .L_060377C0:
-    mov.l .L_DAT_06056A44_06037860, r3
+    mov.l .L_save_cartridge_06037860, r3
     mov.l .L_pool_06037864, r2
     mov.l @(16, r3), r1
     cmp/hs r2, r1
@@ -234,7 +234,7 @@ load_saves:
     bra .L_0603787C
     mov #0xB, r13
 .L_06037814:
-    mov.l .L_DAT_06056A20_06037868, r2
+    mov.l .L_save_devices_06037868, r2
     mov #0x1C, r0
     mov.b @(r0, r2), r0
     tst r0, r0
@@ -260,8 +260,8 @@ load_saves:
     .balign 4
 .L_find_save_devices_06037840:
     .4byte find_save_devices
-.L_DAT_06056A18_06037844:
-    .4byte DAT_06056A18
+.L_save_cartridge_parts_06037844:
+    .4byte save_cartridge_parts
 .L_pool_06037848:
     .4byte SHARED_SAVE_FLAGS
 .L_pack_save_0603784C:
@@ -274,12 +274,12 @@ load_saves:
     .4byte write_system_save
 .L_unpack_save_0603785C:
     .4byte unpack_save
-.L_DAT_06056A44_06037860:
-    .4byte DAT_06056A44
+.L_save_cartridge_06037860:
+    .4byte save_cartridge
 .L_pool_06037864:
     .4byte 0x0000F111
-.L_DAT_06056A20_06037868:
-    .4byte DAT_06056A20
+.L_save_devices_06037868:
+    .4byte save_devices
 .L_0603786C:
     extu.b r11, r11
     tst r11, r11

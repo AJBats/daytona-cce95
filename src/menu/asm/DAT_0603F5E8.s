@@ -1,14 +1,17 @@
-/* DAT_0603F5E8: CCE's 0603F5E8-06057957, data */
+/* mode_pictures: CCE's 0603F5E8-06057957, data */
     .balign 4
-    .global DAT_0603F5E8
-DAT_0603F5E8:
+    /* Three words with each of the menu's modes. */
+    .global mode_pictures
+mode_pictures:
     .byte 0x11, 0x1C, 0x35, 0x03, 0x11, 0x1F, 0x35, 0x03, 0x11, 0x22, 0x35, 0x03, 0x11, 0x25, 0x35, 0x02
     .byte 0x11, 0x27, 0x35, 0x03, 0x11, 0x2A, 0x35, 0x03
 DAT_0603F600:
     .byte 0x08, 0x04, 0x02, 0x06, 0x04, 0x08, 0x04, 0x02, 0x06, 0x04, 0x0F, 0x08, 0x04, 0x0C, 0x08, 0x00
-DAT_0603F610:
+    /* The course at each place of the lists. */
+course_order:
     .byte 0x00, 0x01, 0x02, 0x03, 0x04
-DAT_0603F615:
+    /* The place of each course in the lists. */
+course_places:
     .byte 0x00, 0x01, 0x02, 0x03, 0x04, 0x00, 0x00
 DAT_0603F61C:
     .byte 0x00, 0x00, 0x00, 0x1C, 0x00, 0x00, 0x00, 0x19, 0x00, 0x00, 0x00, 0x17, 0x00, 0x00, 0x00, 0x16
@@ -16,7 +19,8 @@ DAT_0603F62C:
     .byte 0x03, 0x03, 0x02, 0x03, 0x03, 0x02, 0x05, 0x05, 0x01, 0x01, 0x05, 0x05, 0x02, 0x04, 0x04, 0x03
     .byte 0x02, 0x03, 0x04, 0x05, 0x01, 0x05, 0x01, 0x04, 0x05, 0x05, 0x05, 0x03, 0x03, 0x02, 0x05, 0x05
     .byte 0x05, 0x00, 0x00, 0x00
-DAT_0603F650:
+    /* The options page's 44 entries of 12 bytes: a picture, where, its colours, its size. */
+option_rows:
     .byte 0x00, 0x26, 0xC4, 0x6E, 0x00, 0x00, 0x00, 0x0D, 0x00, 0x10, 0x0C, 0x00, 0x00, 0x26, 0xC8, 0x22
     .byte 0x00, 0x10, 0x00, 0x0D, 0x00, 0x20, 0x12, 0x00, 0x00, 0x26, 0xC7, 0x08, 0x00, 0x22, 0x00, 0x0D
     .byte 0x00, 0x10, 0x06, 0x00, 0x00, 0x26, 0xC5, 0x34, 0x00, 0x28, 0x00, 0x0D, 0x00, 0x10, 0x09, 0x00
@@ -65,7 +69,8 @@ DAT_0603F650:
     .byte 0x00, 0x28, 0x2B, 0x7A, 0x00, 0x1F, 0x00, 0x18, 0x00, 0x28, 0x23, 0x3A, 0x00, 0x12, 0x00, 0x18
     .byte 0x00, 0x28, 0x23, 0xA6, 0x00, 0x17, 0x00, 0x18, 0x00, 0x28, 0x24, 0x30, 0x00, 0x10, 0x00, 0x18
     .byte 0x00, 0x28, 0x24, 0x90, 0x00, 0x1F, 0x00, 0x18, 0x00, 0x28, 0x25, 0x4A, 0x00, 0x10, 0x00, 0x18
-DAT_0603F950:
+    /* A picture and a width for each entry of the sound test. */
+sound_test_names:
     .byte 0x00, 0x28, 0xA7, 0xA4, 0x00, 0x48, 0x00, 0x18, 0x00, 0x28, 0xA7, 0xDA, 0x00, 0x78, 0x00, 0x18
     .byte 0x00, 0x28, 0xA8, 0x34, 0x00, 0x60, 0x00, 0x18, 0x00, 0x28, 0xA8, 0x7C, 0x00, 0x78, 0x00, 0x18
     .byte 0x00, 0x28, 0xA8, 0xD6, 0x00, 0x78, 0x00, 0x18, 0x00, 0x28, 0xA9, 0x30, 0x00, 0xC0, 0x00, 0x18
@@ -95,7 +100,8 @@ DAT_0603F950:
     .byte 0x00, 0x29, 0x4C, 0x42, 0x00, 0xE0, 0x00, 0x20, 0x00, 0x29, 0x4D, 0x22, 0x00, 0x30, 0x00, 0x18
     .byte 0x00, 0x29, 0x4D, 0x46, 0x00, 0x30, 0x00, 0x18, 0x00, 0x29, 0x4D, 0x6A, 0x00, 0x48, 0x00, 0x18
     .byte 0x00, 0x29, 0x4D, 0xA0, 0x00, 0x28, 0x00, 0x18, 0x00, 0x29, 0x4D, 0xBE, 0x00, 0x98, 0x00, 0x18
-DAT_0603FB20:
+    /* The same for the sound page, 29 entries. */
+sound_rows:
     .byte 0x00, 0x29, 0x9A, 0xCC, 0x00, 0x00, 0x00, 0x11, 0x00, 0x10, 0x0F, 0x00, 0x00, 0x28, 0x2D, 0x84
     .byte 0x00, 0x00, 0x00, 0x11, 0x00, 0x10, 0x10, 0x00, 0x00, 0x28, 0x2D, 0xE4, 0x00, 0x11, 0x00, 0x11
     .byte 0x00, 0x10, 0x09, 0x00, 0x00, 0x28, 0x2E, 0x1A, 0x00, 0x1B, 0x00, 0x11, 0x00, 0x10, 0x06, 0x00
@@ -117,7 +123,8 @@ DAT_0603FB20:
     .byte 0x00, 0x28, 0x2E, 0xF2, 0x00, 0x00, 0x00, 0x2C, 0x00, 0x10, 0x21, 0x00, 0x00, 0x28, 0x19, 0xE0
     .byte 0x00, 0x22, 0x00, 0x2C, 0x00, 0x20, 0x08, 0x00, 0x00, 0x28, 0x2F, 0xB8, 0x00, 0x00, 0x00, 0x30
     .byte 0x00, 0x10, 0x21, 0x00
-DAT_0603FC64:
+    /* Sound_page's row that set_test_name fills: the entry's name, its width. */
+sound_test_row:
     .byte 0x00, 0x28, 0xA7, 0xDA, 0x00, 0x22, 0x00, 0x30, 0x00, 0x10, 0x02, 0x00, 0x00, 0x28, 0x2D, 0x60
     .byte 0x00, 0x00
     /* == Ultimate: attract_menu == */
@@ -135,15 +142,18 @@ DAT_0603FC7C:
     .byte 0x00, 0x29, 0x90, 0xA4, 0x00, 0x17, 0x00, 0x2D, 0x00, 0x10, 0x08, 0x00
     /* == Ultimate: steering_menu == */
     .byte 0x00, 0x2B, 0x10, 0x10, 0x00, 0x17, 0x00, 0x30, 0x00, 0x10, 0x08, 0x00  /* player 2's */
-DAT_0603FCF4:
+skipped_sound_tests:
     .byte 0x12, 0x23, 0x2A, 0x2E, 0x02, 0x03, 0x04, 0x05, 0x06, 0x07, 0x17, 0x18, 0x19, 0x08, 0x09, 0x0A
     .byte 0x0B, 0x0C, 0x1A, 0x1B, 0x1C, 0x0D, 0x0E, 0x0F, 0x10, 0x11, 0x1D, 0x1E, 0x1F, 0x12, 0x13, 0x14
     .byte 0x15, 0x16, 0x00, 0x00
-DAT_0603FD18:
+    /* The last value of the records' mode, course and race type. */
+records_page_ends:
     .byte 0x01, 0x04, 0x02
-DAT_0603FD1B:
+    /* What records_page starts with. */
+records_page_first:
     .byte 0x00, 0x00, 0x00
-DAT_0603FD1E:
+    /* How many sections a lap has, by course. */
+sections_a_course:
     .byte 0x02, 0x03, 0x04, 0x03, 0x03, 0xFF
 DAT_0603FD24:
     .byte 0x49, 0x53, 0x45, 0x00, 0x01, 0x01, 0x01, 0x00, 0x00, 0x00, 0x53, 0x02
@@ -527,76 +537,76 @@ DAT_060410A8:
     .4byte DAT_06041018
     .4byte DAT_06041048
     .4byte DAT_06041078
-DAT_060410D0:
+records_text:
     .asciz "RECORDS"
-DAT_060410D8:
+ghost_text:
     .asciz "GHOST"
     .asciz "Time Fault"
     .byte 0x00, 0x00, 0x00
     .balign 4
 DAT_060410EC:
     .4byte save_names
-    .4byte DAT_0604188C
-DAT_060410F4:
+    .4byte daytona96_1_text
+titled_bin_name:
     .asciz "TITLED.BIN"
     .byte 0xFF
-DAT_06041100:
+arc_dat_name:
     .asciz "ARC.DAT"
-DAT_06041108:
+ta_dat_name:
     .asciz "TA.DAT"
     .byte 0xFF
-DAT_06041110:
+two_p_dat_name:
     .asciz "TWO_P.DAT"
     .byte 0xFF, 0xFF
-DAT_0604111C:
+link_dat_name:
     .asciz "LINK.DAT"
     .byte 0xFF, 0xFF, 0xFF
-DAT_06041128:
+xbandise_dat_name:
     .asciz "XBANDISE.DAT"
     .byte 0xFF, 0xFF, 0xFF
-DAT_06041138:
+rec_dat_name:
     .asciz "REC.DAT"
-DAT_06041140:
+rec_dat_name_1140:
     .asciz "REC.DAT"
-DAT_06041148:
+opt_dat_name:
     .asciz "OPT.DAT"
-DAT_06041150:
+arc_dat_name_1150:
     .asciz "ARC.DAT"
-DAT_06041158:
+ta_dat_name_1158:
     .asciz "TA.DAT"
     .byte 0xFF
-DAT_06041160:
+two_p_dat_name_1160:
     .asciz "TWO_P.DAT"
     .byte 0xFF, 0xFF
-DAT_0604116C:
+link_dat_name_116C:
     .asciz "LINK.DAT"
     .byte 0x00, 0x00, 0x00
-DAT_06041178:
+cs0_gst_pad_name:
     .asciz "CS0_GST.PAD"
-DAT_06041184:
+cs1_gst_pad_name:
     .asciz "CS1_GST.PAD"
-DAT_06041190:
+cs2_gst_pad_name:
     .asciz "CS2_GST.PAD"
-DAT_0604119C:
+cs3_gst_pad_name:
     .asciz "CS3_GST.PAD"
-DAT_060411A8:
+cs4_gst_pad_name:
     .asciz "CS4_GST.PAD"
-DAT_060411B4:
+start0_bin_name:
     .asciz "START0.BIN"
     .byte 0xFF
-DAT_060411C0:
+start1_bin_name:
     .asciz "START1.BIN"
     .byte 0xFF
-DAT_060411CC:
+start2_bin_name:
     .asciz "START2.BIN"
     .byte 0xFF
-DAT_060411D8:
+start3_bin_name:
     .asciz "START3.BIN"
     .byte 0xFF
-DAT_060411E4:
+start4_bin_name:
     .asciz "START4.BIN"
     .byte 0x00
-DAT_060411F0:
+titled_bin_name_11F0:
     .asciz "TITLED.BIN"
     .byte 0x00
 DAT_060411FC:
@@ -712,30 +722,32 @@ DAT_0604182E:
     .byte 0x06, 0x07, 0x08, 0x03, 0x04, 0x00, 0x00, 0x00
 DAT_06041836:
     .byte 0x01, 0x01, 0x00, 0x01, 0x01, 0x01, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x0A, 0x0C
-DAT_06041844:
+start0_bin_name_1844:
     .asciz "START0.BIN"
     .byte 0xFF
-DAT_06041850:
+start1_bin_name_1850:
     .asciz "START1.BIN"
     .byte 0xFF
-DAT_0604185C:
+start2_bin_name_185C:
     .asciz "START2.BIN"
     .byte 0xFF
-DAT_06041868:
+start3_bin_name_1868:
     .asciz "START3.BIN"
     .byte 0xFF
-DAT_06041874:
+start4_bin_name_1874:
     .asciz "START4.BIN"
     .byte 0x00
     /* The names of the two save files, 12 bytes each. tools/save_name.py writes them. */
     .global save_names
 save_names:
     .asciz "DAYTONA96_0"
-DAT_0604188C:
+daytona96_1_text:
     .asciz "DAYTONA96_1"
-DAT_06041898:
+    /* 1 while START has just been pressed, without the modem; it confirms as the buttons do. */
+start_pressed:
     .byte 0x00, 0x00, 0x00, 0x00
-DAT_0604189C:
+    /* The ticks left to choose in a linked game, and other waits. */
+select_countdown:
     .byte 0x00, 0x00, 0x00, 0x00, 0x00
     /* How many secret cars the car select offers, 0-3. */
     .global secret_cars_open
@@ -745,33 +757,40 @@ secret_cars_open:
     .global title_state
 title_state:
     .2byte 0x0000
-DAT_060418A4:
+    /* The chosen course's picture in the loaded file: its characters. */
+course_picture_data:
     .byte 0x00, 0x00, 0x00, 0x00
-DAT_060418A8:
+    /* Its map. */
+course_picture_map:
     .byte 0x00, 0x00, 0x00, 0x00
-DAT_060418AC:
+    /* Its colours; only an unused function reads it and nothing writes it. */
+course_picture_colours:
     .byte 0x00, 0x00, 0x00, 0x00
-DAT_060418B0:
+    /* The characters' size in bytes. */
+course_picture_size:
     .byte 0x00, 0x00, 0x00, 0x00
     /* What menu_frame returns: 1 race, 2 back after a broken link. */
     .global menu_result
 menu_result:
     .space 512
     .byte 0x00, 0x00, 0x00, 0x00
-DAT_06041AB8:
+    /* 16 colours, half as bright, for colour RAM 90h on. */
+lit_colours_arcade:
     .space 32
-DAT_06041AD8:
+lit_colours_attack:
     .space 32
-DAT_06041AF8:
+lit_colours_two_player:
     .space 32
-DAT_06041B18:
+lit_colours_link:
     .space 32
-DAT_06041B38:
+lit_colours_modem:
     .space 32
-DAT_06041B58:
+    /* 16 colours, for 20h and 40h on. */
+dimmed_colours:
     .space 48
     .byte 0x00, 0x00
-DAT_06041B8A:
+    /* Select_step writes 0; nothing reads it. */
+course_ticks_unused:
     .space 2000
     .byte 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
     /* mode_menu's step; 0A-0F are the six screens. */
@@ -786,170 +805,202 @@ select_state:
     .global select_substep
 select_substep:
     .byte 0x00
-DAT_0604236C:
+    /* Where in lit_cycles the lit items' colours are. */
+lit_cycle_place:
     .byte 0x00
-DAT_0604236D:
+    /* The same for the other player's. */
+rival_cycle_place:
     .byte 0x00
-DAT_0604236E:
+    /* Written 0 only. */
+select_ticks_unused:
     .2byte 0x0000
-DAT_06042370:
+    /* Guess by its one writer that writes 1, choose_course's way on; nothing reads it. */
+car_page_comes_back:
     .2byte 0x0000
-DAT_06042372:
+    /* 8 colour cycles of 30 steps, for colour RAM A0h on. */
+lit_cycles:
     .space 480
     .byte 0x00, 0x00
-DAT_06042554:
+    /* The sound and the controller page's step. */
+options_page_step:
     .2byte 0x0000
-DAT_06042556:
+    /* The last value of each row of the options. */
+option_ends:
     .byte 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
-DAT_06042562:
+    /* Of each row of the sound page. */
+sound_option_ends:
     .byte 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
-DAT_0604256C:
+    /* 16 colour cycles of 20 steps, then more colours for the records screen. */
+records_cycles:
     .space 32
     .byte 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
-DAT_06042594:
+    /* The second cycle on, where records_colours begins. */
+records_cycles_1:
     .space 592
     .byte 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
     /* Mode, course and race type of the records screen, a byte each. */
     .global records_page
 records_page:
     .byte 0x00
-    .global DAT_060427ED
-DAT_060427ED:
+    /* The course whose records are shown. */
+    .global records_course
+records_course:
     .byte 0x00
-DAT_060427EE:
+records_course_was:
     .2byte 0x0000
     /* Where the records' list is scrolled to. */
     .global records_scroll_y
 records_scroll_y:
     .2byte 0x0000
-DAT_060427F2:
+    /* The line where the window over the records ends, growing 12 a tick. */
+records_window_bottom:
     .space 65872
     .byte 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
-    .global DAT_0605294C
-DAT_0605294C:
+    .global title_flash_step
+title_flash_step:
     .space 192
     .byte 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
-DAT_06052A16:
+    /* The logo slides past its place and back until this is 8. */
+logo_swings:
     .2byte 0x0000
-DAT_06052A18:
+logo_x:
     .2byte 0x0000
-DAT_06052A1A:
+logo_speed:
     .2byte 0x0000
-DAT_06052A1C:
+logo_x_stop:
     .byte 0x00, 0x00, 0x00, 0x00
-DAT_06052A20:
+mode_wait_ticks:
     .byte 0x00, 0x00, 0x00, 0x00
-DAT_06052A24:
+    /* The same as lit_cycles, blended to the other player's colour, for D0h on. */
+rival_cycles:
     .space 480
-DAT_06052C04:
+    /* 16 colours for colour RAM C0h and D0h on. */
+rival_colours_link:
     .space 32
-DAT_06052C24:
+    /* For E0h on. */
+rival_colours_link_lit:
     .space 32
-DAT_06052C44:
+rival_colours_modem:
     .space 32
-DAT_06052C64:
+rival_colours_modem_lit:
     .space 32
-DAT_06052C84:
+    /* For 70h on. */
+rival_colours_modem_player_2:
     .space 32
     /* The item of the menu of six under the cursor, 0A-0F. */
     .global mode_cursor
 mode_cursor:
     .byte 0x00, 0x00, 0x00, 0x00
-DAT_06052CA8:
+    /* Choose_two_player_number's limits. */
+number_highest:
     .byte 0x00
-DAT_06052CA9:
+number_lowest:
     .byte 0x00
-DAT_06052CAA:
+link_wait_step:
     .byte 0x00
-DAT_06052CAB:
+    /* Also select_step's wait before its first step. */
+link_wait_ticks:
     .byte 0x00
-DAT_06052CAC:
+link_flash_ticks:
     .byte 0x00, 0x00, 0x00, 0x00
-DAT_06052CB0:
+link_colour_ticks:
     .byte 0x00, 0x00, 0x00, 0x00
-DAT_06052CB4:
+    /* A byte a player: 0 chooses, 1 flashes, 2 is done. */
+yes_no_steps:
     .2byte 0x0000
-DAT_06052CB6:
+    /* A byte a player. */
+yes_no_choices:
     .byte 0x00
-DAT_06052CB7:
+yes_no_choice_2:
     .byte 0x00, 0x00, 0x00
-DAT_06052CBA:
+link_error_step:
     .2byte 0x0000
-DAT_06052CBC:
+    /* 14 colour cycles of 26 steps. */
+link_glow_cycles:
     .space 720
     .byte 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
-DAT_06052F94:
+    /* Cycles of 26 steps. */
+link_flash_cycles:
     .space 384
     .byte 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
-DAT_0605311C:
+link_found_cycle:
     .space 48
     .byte 0x00, 0x00, 0x00, 0x00
-DAT_06053150:
+    /* Cycles of 10 steps. */
+link_wait_cycles:
     .byte 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
     .byte 0x00, 0x00, 0x00, 0x00
-DAT_06053164:
+link_wait_cycles_1:
     .space 304
-DAT_06053294:
+race_type_ticks:
     .2byte 0x0000
-DAT_06053296:
+    /* The last race type there is: 1 or 2. */
+race_type_last:
     .byte 0x00
-DAT_06053297:
+    /* Which of SHARED_ARCADE_TYPE's three bytes is chosen. */
+race_type_mode:
     .byte 0x00
-DAT_06053298:
+    /* The seconds of the lead or the handicap, while it is chosen. */
+two_player_number:
     .2byte 0x0000
-DAT_0605329A:
+number_flash_ticks:
     .2byte 0x0000
-DAT_0605329C:
+number_wait_ticks:
     .2byte 0x0000
-DAT_0605329E:
+yes_no_ticks:
     .2byte 0x0000
-DAT_060532A0:
+countdown_ticks:
     .byte 0x00, 0x00, 0x00, 0x00
-DAT_060532A4:
+link_error_ticks:
     .byte 0x00, 0x00, 0x00, 0x00
-DAT_060532A8:
+    /* The other player's cursor in the list of courses. */
+rival_course_place:
     .byte 0x00
     /* The row of the course select's cursor, 0-4. */
     .global course_cursor
 course_cursor:
     .byte 0x00
-DAT_060532AA:
+course_page_ticks:
     .2byte 0x0000
-DAT_060532AC:
+course_picture_x:
     .2byte 0x0000
-DAT_060532AE:
+course_picture_y:
     .2byte 0x0000
-DAT_060532B0:
+course_picture_columns:
     .2byte 0x0000
-DAT_060532B2:
+course_picture_rows:
     .2byte 0x0000
-DAT_060532B4:
+rival_cursor_ticks:
     .byte 0x00, 0x00, 0x00, 0x00
-DAT_060532B8:
+rival_cursor_on:
     .byte 0x00
-DAT_060532B9:
+    /* Choose_course writes 31; nothing reads it. */
+rival_cursor_end:
     .byte 0x00, 0x00, 0x00
-DAT_060532BC:
+    /* 16 colour cycles of 30 steps. */
+dimmed_cycles:
     .space 48
     .byte 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
-DAT_060532F8:
+    /* The second cycle on, where car_1_colours and car_2_colours begin. */
+dimmed_cycles_1:
     .space 896
     .byte 0x00, 0x00, 0x00, 0x00
-DAT_0605367C:
+car_1_cycle_place:
     .byte 0x00, 0x00, 0x00, 0x00
-DAT_06053680:
+car_2_cycle_place:
     .byte 0x00, 0x00, 0x00, 0x00
-DAT_06053684:
+car_1_flashes:
     .byte 0x00, 0x00, 0x00, 0x00
-DAT_06053688:
+car_2_flashes:
     .byte 0x00, 0x00, 0x00, 0x00
-DAT_0605368C:
+car_1_cycle_speed:
     .byte 0x00, 0x00, 0x00, 0x00
-DAT_06053690:
+car_2_cycle_speed:
     .byte 0x00, 0x00, 0x00, 0x00
-DAT_06053694:
+    /* A long a player. */
+car_cursor_rows:
     .byte 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
-DAT_0605369C:
+car_page_ticks:
     .byte 0x00
     /* The car select's step, a byte per player. */
     .global car_step
@@ -959,74 +1010,92 @@ car_step:
     .global option_cursor
 option_cursor:
     .byte 0x00
-DAT_060536A1:
+    /* The value of the row at the cursor. */
+option_value:
     .byte 0x00, 0x00
-DAT_060536A3:
+    /* 2 until the test has loaded its sounds, then 0. */
+sound_test_loaded:
     .byte 0x00
-DAT_060536A4:
+    /* Written 2; nothing reads it. */
+sound_test_unused_1:
     .byte 0x00
-DAT_060536A5:
+    /* Written 1; nothing reads it. */
+sound_test_unused_2:
     .byte 0x00
-DAT_060536A6:
+    /* What the test plays. */
+sound_test_sound:
     .byte 0x00
-DAT_060536A7:
+sound_test_bank:
     .byte 0x00
-DAT_060536A8:
+    /* 1 when the letters for the sounds' names are loaded, 0 for the songs'. */
+sound_test_letters:
     .byte 0x00
-DAT_060536A9:
+sound_test_name_x:
     .byte 0x00
-DAT_060536AA:
+    /* The kind of each player's pad as the controller page last drew it. */
+controller_pads:
     .2byte 0x0000
-DAT_060536AC:
+    /* 16 colour cycles of 20 steps. */
+option_cycles:
     .space 32
     .byte 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
-DAT_060536D4:
+    /* The second cycle on, where option_colours begins. */
+option_cycles_1:
     .space 592
     .byte 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
-DAT_0605392C:
+option_plain_colours:
     .space 32
-    .global DAT_0605394C
-DAT_0605394C:
+    .global options_ticks
+options_ticks:
     .byte 0x00, 0x00, 0x00, 0x00
-DAT_06053950:
+    /* Written 1 on leaving; nothing reads it. */
+options_were_left:
     .byte 0x00, 0x00, 0x00, 0x00
     /* The sound page's row, 0A-13. */
     .global sound_cursor
 sound_cursor:
     .byte 0x00
-DAT_06053955:
+    /* Written; nothing reads it. */
+sound_output_was:
     .byte 0x00
-DAT_06053956:
+    /* Written 0; nothing reads it. */
+controller_page_unused:
     .byte 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
     /* The records' choice: 0A mode, 0B course, 0C race type. */
     .global records_cursor
 records_cursor:
     .byte 0x00
-DAT_0605395D:
+    /* 0 waits, 1 draws, 2 shows, 3 the sections' page. */
+records_table_step_now:
     .byte 0x00
-DAT_0605395E:
+sections_page_step:
     .2byte 0x0000
-DAT_06053960:
+clock_seconds_unused:
     .byte 0x00, 0x00, 0x00, 0x00
-DAT_06053964:
+    /* How long the choice has stayed the same. */
+records_still_ticks:
     .byte 0x00, 0x00, 0x00, 0x00
-DAT_06053968:
+records_ticks:
     .byte 0x00, 0x00, 0x00, 0x00
-DAT_0605396C:
+    /* 1 when the replay is the disc's ghost. */
+replay_disc_ghost:
     .byte 0x00
-DAT_0605396D:
+    /* The value at the records' cursor. */
+records_value:
     .byte 0x00
-DAT_0605396E:
+records_picture_kind:
     .2byte 0x0000
-DAT_06053970:
+    /* How often a chosen item has flashed. */
+flash_count:
     .2byte 0x0000
     /* Counts ticks for whichever screen runs. */
     .global menu_ticks
 menu_ticks:
     .2byte 0x0000
-DAT_06053974:
+    /* Steps a tick. */
+lit_cycle_speed:
     .byte 0x00, 0x00, 0x00, 0x00
-DAT_06053978:
+rival_cycle_speed:
     .byte 0x00, 0x00, 0x00, 0x00
     /* 0 still, 1 in, 3 out. */
     .global fade_state
@@ -1036,82 +1105,101 @@ fade_state:
     .global fade_level
 fade_level:
     .2byte 0x0000
-DAT_06053980:
+    /* Fade_step's. */
+fade_speed_3:
     .2byte 0x0000
-DAT_06053982:
+    /* 1 comes in, 2 goes out. */
+course_picture_fade:
     .2byte 0x0000
-DAT_06053984:
+    /* The course picture's share, 0 to 31. */
+course_picture_blend:
     .byte 0x00, 0x00, 0x00, 0x00
-DAT_06053988:
+    /* 1 comes in, 2 goes out. */
+mode_fade:
     .2byte 0x0000
-DAT_0605398A:
+mode_blend:
     .2byte 0x0000
     /* What mode_fade_step adds a call. */
     .global mode_fade_speed
 mode_fade_speed:
     .2byte 0x0000
-DAT_0605398E:
+    /* 1 comes in, 2 goes out. */
+third_fade:
     .2byte 0x0000
-DAT_06053990:
+third_blend:
     .2byte 0x0000
-DAT_06053992:
+third_fade_speed:
     .2byte 0x0000
-DAT_06053994:
+    /* The register's lower half. */
+course_picture_blend_low:
     .2byte 0x0000
-DAT_06053996:
+    /* The register's upper half. */
+mode_blend_high:
     .2byte 0x0000
-DAT_06053998:
+    /* The options' twelve rows, as they are shown. */
+option_values:
     .byte 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
-DAT_060539A4:
+    /* The sound page's rows: output, music, five songs, the test. */
+sound_option_values:
     .byte 0x00
-DAT_060539A5:
+sound_option_values_1:
     .byte 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
-DAT_060539AC:
+sound_test_entry:
     .byte 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
-DAT_060539B3:
+tries:
     .byte 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
-DAT_060539C0:
+    /* A pointer. */
+save_file_name:
     .byte 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
-DAT_060539C8:
+ghost_data:
     .byte 0x00, 0x00, 0x00, 0x00
-DAT_060539CC:
+save_place:
     .byte 0x00, 0x00, 0x00, 0x00
-DAT_060539D0:
+load_place:
     .byte 0x00, 0x00, 0x00, 0x00
-DAT_060539D4:
+save_buffer:
     .space 4032
     .byte 0x00, 0x00
-    .global DAT_06054996
-DAT_06054996:
+    .global picture_wait_ticks
+picture_wait_ticks:
     .2byte 0x0000
-DAT_06054998:
+picture_step:
     .byte 0x00, 0x00, 0x00, 0x00
-DAT_0605499C:
+    /* The work area the backup library gets. */
+backup_work:
     .space 8304
     .byte 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
-    .global DAT_06056A14
-DAT_06056A14:
+    /* Backup_init's list of three devices: a number and how many parts. */
+    .global save_device_parts
+save_device_parts:
     .byte 0x00, 0x00, 0x00, 0x00
-DAT_06056A18:
+    /* The second one. */
+save_cartridge_parts:
     .byte 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
-DAT_06056A20:
+    /* What backup_status says of each device, 36 bytes: its number, then sizes and room. */
+save_devices:
     .byte 0x00, 0x00, 0x00, 0x00
-DAT_06056A24:
+save_device_status_of:
     .space 32
-DAT_06056A44:
+    /* The second device, the cartridge. */
+save_cartridge:
     .space 320
     .byte 0x00, 0x00, 0x00, 0x00
-DAT_06056B88:
+save_file_count:
     .byte 0x00, 0x00, 0x00, 0x00
-DAT_06056B8C:
+    /* The directory entries backup_dir gives, 36 bytes each. */
+save_files:
     .space 1440
-DAT_0605712C:
+    /* Year, month, day and time from the SMPC. */
+clock_now:
     .byte 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
-DAT_06057134:
+    /* Link_step looks for a broken link when it is 1. */
+link_checks_on:
     .byte 0x00, 0x00, 0x00, 0x00
-DAT_06057138:
+    /* The matrices of 48 bytes, this CPU's stack of them. */
+matrix_stack_master:
     .space 1024
-DAT_06057538:
+matrix_stack_slave:
     .space 704
     .byte 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
 DAT_06057800:
@@ -1137,17 +1225,18 @@ DAT_060578A0:
     .byte 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
 DAT_060578F8:
     .space 64
-DAT_06057938:
+VDP1_LIST_ENDS:
     .byte 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
-DAT_06057940:
+VDP1_IS_SPLIT:
     .byte 0x00, 0x00, 0x00, 0x00
 DAT_06057944:
     .byte 0x00, 0x00, 0x00, 0x00
-DAT_06057948:
+TEXTURE_SPACE:
     .byte 0x00, 0x00, 0x00, 0x00
-DAT_0605794C:
+    /* The kernel's interrupt vectors the backup library changes, meanwhile. */
+backup_vector_1:
     .byte 0x00, 0x00, 0x00, 0x00
-DAT_06057950:
+backup_vector_2:
     .byte 0x00, 0x00, 0x00, 0x00
-DAT_06057954:
+backup_locks:
     .byte 0x00, 0x00, 0x00, 0x00

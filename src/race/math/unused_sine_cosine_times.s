@@ -28,6 +28,6 @@ unused_sine_cosine_times:
 .L_pool_06047DB0:
     .4byte 0x0000FFF0
 .L_pool_06047DB4:
-    .4byte DAT_0604833C
+    .4byte sine_table
 .L_pool_06047DB8:
     .4byte DAT_0604833E

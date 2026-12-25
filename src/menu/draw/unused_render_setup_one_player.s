@@ -15,11 +15,11 @@ FUN_06038118:
     sts.l pr, @-r15
     mov.l .L_DAT_0603824C_06038144, r4
     mov.l .L_FUN_06057C00_06038148, r14
-    bsr FUN_0603816C
+    bsr render_context_init
     nop
     mov.l .L_DAT_0603818C_0603814C, r4
     mov.l .L_DAT_06057800_06038150, r14
-    bsr FUN_0603816C
+    bsr render_context_init
     nop
     mov.l .L_unused_fill_grey_gouraud_06038154, r0
     jsr @r0

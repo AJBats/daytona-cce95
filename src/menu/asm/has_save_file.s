@@ -21,9 +21,9 @@ has_save_file:
     shll2 r4
     mov.l @(r0, r5), r5
     shll r4
-    mov.l .L_DAT_06056A20_06037988, r0
+    mov.l .L_save_devices_06037988, r0
     add r3, r4
-    mov.l .L_FUN_06057BD0_0603798C, r3
+    mov.l .L_backup_dir_0603798C, r3
     shll2 r4
     exts.w r4, r4
     mov.w @(r0, r4), r4

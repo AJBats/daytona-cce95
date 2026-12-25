@@ -15,7 +15,7 @@ draw_time_attack_records:
     bsr clear_records_list
     nop
     mov.l .L_pool_06034880, r12
-    mov.l .L_DAT_060427ED_0603488C, r4
+    mov.l .L_records_course_0603488C, r4
     bsr has_stored_lap
     mov.b @r4, r4
     tst r0, r0
@@ -50,7 +50,7 @@ draw_time_attack_records:
     mov.l .L_draw_picture_06034898, r2
     jsr @r2
     mov r12, r5
-    mov.l .L_DAT_060427ED_0603488C, r3
+    mov.l .L_records_course_0603488C, r3
     mov #0x50, r8
     add #0x10, r15
     mov #0x0, r4

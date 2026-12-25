@@ -19,10 +19,10 @@ draw_controller:
     mov #0xC, r14
     .2byte 0xFFFF
     .balign 4
-.L_DAT_060539AC_060321F8:
-    .4byte DAT_060539AC
-.L_DAT_060536A8_060321FC:
-    .4byte DAT_060536A8
+.L_sound_test_entry_060321F8:
+    .4byte sound_test_entry
+.L_sound_test_letters_060321FC:
+    .4byte sound_test_letters
 .L_pool_06032200:
     .4byte 0x0028A7A0
 .L_pool_06032204:
@@ -35,14 +35,14 @@ draw_controller:
     .4byte 0x0029439C
 .L_pool_06032214:
     .4byte 0x0028B43A
-.L_DAT_0603FC64_06032218:
-    .4byte DAT_0603FC64
-.L_DAT_0603F950_0603221C:
-    .4byte DAT_0603F950
+.L_sound_test_row_06032218:
+    .4byte sound_test_row
+.L_sound_test_names_0603221C:
+    .4byte sound_test_names
 .L_pool_06032220:
     .4byte main_divide_long
-.L_DAT_060536A9_06032224:
-    .4byte DAT_060536A9
+.L_sound_test_name_x_06032224:
+    .4byte sound_test_name_x
 .L_06032228:
     mov #0x21, r14
 .L_0603222A:

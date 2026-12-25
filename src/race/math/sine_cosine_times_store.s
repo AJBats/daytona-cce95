@@ -29,4 +29,4 @@ sine_cosine_times_store:
 .L_pool_06047DE8:
     .4byte 0x0000FFF0
 .L_pool_06047DEC:
-    .4byte DAT_0604833C
+    .4byte sine_table

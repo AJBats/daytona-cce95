@@ -4,7 +4,7 @@
 init_options:
     mov.l .L_DAT_06041206_06031B3C, r5
     mov #0xC, r7
-    mov.l .L_DAT_06042556_06031B40, r4
+    mov.l .L_option_ends_06031B40, r4
     mov #0x0, r6
 .L_06031AA8:
     mov.b @r5, r3
@@ -25,7 +25,7 @@ init_options:
     mov #0x0, r6
     mov.l .L_DAT_060411FC_06031B44, r4
     mov #0xA, r7
-    mov.l .L_DAT_06042562_06031B48, r5
+    mov.l .L_sound_option_ends_06031B48, r5
 .L_06031ACE:
     add #0x2, r6
     mov.b @r4, r3

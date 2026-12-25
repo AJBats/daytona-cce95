@@ -2,7 +2,7 @@
  * Packs one record of 12 bytes into 8. */
     .global pack_record
 pack_record:
-    mov.l .L_DAT_060539CC_06035BD8, r5
+    mov.l .L_save_place_06035BD8, r5
     mov.l @r5, r3
     add #0x1, r3
     mov.l r3, @r5
@@ -77,5 +77,5 @@ pack_record:
     .4byte SHARED_LAP_RECORDS
 .L_pack_unlocks_06035BD4:
     .4byte pack_unlocks
-.L_DAT_060539CC_06035BD8:
-    .4byte DAT_060539CC
+.L_save_place_06035BD8:
+    .4byte save_place

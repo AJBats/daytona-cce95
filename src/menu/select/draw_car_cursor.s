@@ -25,7 +25,7 @@ draw_car_cursor:
     extu.b r14, r14
     mov.l .L_menu_state_06030048, r3
     shll2 r14
-    mov.l .L_DAT_06053694_0603004C, r5
+    mov.l .L_car_cursor_rows_0603004C, r5
     mov.l @(r0, r14), r14
     mov.b @r3, r7
     bf/s .L_06030060
@@ -119,8 +119,8 @@ draw_car_cursor:
     .4byte draw_picture
 .L_menu_state_06030048:
     .4byte menu_state
-.L_DAT_06053694_0603004C:
-    .4byte DAT_06053694
+.L_car_cursor_rows_0603004C:
+    .4byte car_cursor_rows
 .L_pool_06030050:
     .4byte 0x25E0C000
 .L_pool_06030054:

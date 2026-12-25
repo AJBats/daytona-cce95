@@ -1,7 +1,8 @@
-/* FUN_0603AC40: CCE's 0603AC40-0603AC53
+/* unused_dot_product: CCE's 0603AC40-0603AC53
+ * The same code as the backup program's unused_dot_product.
  * Nothing in the program leads here. */
-    .global FUN_0603AC40
-FUN_0603AC40:
+    .global unused_dot_product
+unused_dot_product:
     clrmac
     mac.l @r4+, @r5+
     mac.l @r4+, @r5+

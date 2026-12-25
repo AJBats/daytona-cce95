@@ -4,7 +4,7 @@
 FUN_0602A214:
     mov.l r14, @-r15
     mov r4, r0
-    mov.l .L_DAT_06036F44_0602A288, r3
+    mov.l .L_save_file_name_0602A288, r3
     sts.l pr, @-r15
     mov.l .L_copy_name_0602A28C, r2
     add #-0x18, r15
@@ -59,10 +59,10 @@ FUN_0602A214:
     .balign 4
 .L_backup_dir_0602A280:
     .4byte backup_dir
-.L_DAT_0603A10C_0602A284:
-    .4byte DAT_0603A10C
-.L_DAT_06036F44_0602A288:
-    .4byte DAT_06036F44
+.L_save_file_count_0602A284:
+    .4byte save_file_count
+.L_save_file_name_0602A288:
+    .4byte save_file_name
 .L_copy_name_0602A28C:
     .4byte copy_name
 .L_pool_0602A290:

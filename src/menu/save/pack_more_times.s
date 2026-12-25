@@ -9,7 +9,7 @@ pack_more_times:
     mov r4, r7
     mov.w .L_wpool_06035F3E, r13
     add r4, r13
-    mov.l .L_DAT_060539CC_06035F44, r4
+    mov.l .L_save_place_06035F44, r4
     bra .L_06036040
     mov #0x12, r1
 .L_wpool_06035F3E:
@@ -17,8 +17,8 @@ pack_more_times:
     .balign 4
 .L_pool_06035F40:
     .4byte SHARED_GHOST_TIMES
-.L_DAT_060539CC_06035F44:
-    .4byte DAT_060539CC
+.L_save_place_06035F44:
+    .4byte save_place
 .L_pool_06035F48:
     .4byte SHARED_GHOST_SECTIONS
 .L_pool_06035F4C:

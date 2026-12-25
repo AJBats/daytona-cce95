@@ -13,7 +13,7 @@ matrix_rotate_z_radians:
 .L_pool_060450E4:
     .4byte 0x0000FFF0
 .L_pool_060450E8:
-    .4byte DAT_0604833C
+    .4byte sine_table
     /* matrix_rotate_z_radians_r0 (CCE's 060450EC): The same with the angle in r0. Nothing in the
      * race program calls it. */
     .global matrix_rotate_z_radians_r0
@@ -78,4 +78,4 @@ xref_0604510C:
 .L_pool_0604514C:
     .4byte 0x0000FFF0
 .L_pool_06045150:
-    .4byte DAT_0604833C
+    .4byte sine_table

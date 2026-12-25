@@ -3,7 +3,7 @@
  * Nothing in the program leads here. */
     .global unpack_record
 unpack_record:
-    mov.l .L_DAT_060539D0_060361BC, r5
+    mov.l .L_load_place_060361BC, r5
     mov.l @r5, r3
     add #0x1, r3
     mov.l r3, @r5
@@ -78,5 +78,5 @@ unpack_record:
     .4byte SHARED_LAP_RECORDS
 .L_unpack_unlocks_060361B8:
     .4byte unpack_unlocks
-.L_DAT_060539D0_060361BC:
-    .4byte DAT_060539D0
+.L_load_place_060361BC:
+    .4byte load_place

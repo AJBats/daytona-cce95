@@ -13,7 +13,7 @@ unpack_save:
     mov.w .L_wpool_0602AB2A, r10
     mov.l r8, @-r15
     sts.l pr, @-r15
-    mov.l .L_DAT_0603C880_0602AB30, r3
+    mov.l .L_save_buffer_0602AB30, r3
     mov.l .L_load_place_0602AB34, r2
     mov.l r3, @r2
     mov.l .L_pool_0602AB38, r4
@@ -53,8 +53,8 @@ unpack_save:
     .2byte 0x012C
     .2byte 0xFFFF
     .balign 4
-.L_DAT_0603C880_0602AB30:
-    .4byte DAT_0603C880
+.L_save_buffer_0602AB30:
+    .4byte save_buffer
 .L_load_place_0602AB34:
     .4byte load_place
 .L_pool_0602AB38:

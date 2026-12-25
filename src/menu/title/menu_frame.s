@@ -98,27 +98,27 @@ menu_frame:
     mov.w .L_wpool_060280F2, r2
     mov.l .L_fade_level_06028134, r0
     mov.w r2, @r0
-    mov.l .L_DAT_06053982_06028138, r1
+    mov.l .L_course_picture_fade_06028138, r1
     mov.b r14, @r1
-    mov.l .L_DAT_06053984_0602813C, r3
+    mov.l .L_course_picture_blend_0602813C, r3
     mov.w r14, @r3
-    mov.l .L_DAT_06053988_06028140, r2
+    mov.l .L_mode_fade_06028140, r2
     mov #0x3, r3
     mov.l .L_mode_fade_speed_06028148, r0
     mov.b r14, @r2
-    mov.l .L_DAT_0605398A_06028144, r1
+    mov.l .L_mode_blend_06028144, r1
     mov.w r14, @r1
     mov.w r3, @r0
     mov #0xA, r1
-    mov.l .L_DAT_0605398E_0602814C, r2
+    mov.l .L_third_fade_0602814C, r2
     mov.b r14, @r2
-    mov.l .L_DAT_06053990_06028150, r3
+    mov.l .L_third_blend_06028150, r3
     mov.w r14, @r3
-    mov.l .L_DAT_06053992_06028154, r0
+    mov.l .L_third_fade_speed_06028154, r0
     mov.w r1, @r0
-    mov.l .L_DAT_06053996_06028158, r2
+    mov.l .L_mode_blend_high_06028158, r2
     mov.w r14, @r2
-    mov.l .L_DAT_06053994_0602815C, r3
+    mov.l .L_course_picture_blend_low_0602815C, r3
     mov.w r14, @r3
     mov.l .L_menu_state_06028160, r1
     mov.b r14, @r1
@@ -203,26 +203,26 @@ menu_frame:
     .4byte fade_state
 .L_fade_level_06028134:
     .4byte fade_level
-.L_DAT_06053982_06028138:
-    .4byte DAT_06053982
-.L_DAT_06053984_0602813C:
-    .4byte DAT_06053984
-.L_DAT_06053988_06028140:
-    .4byte DAT_06053988
-.L_DAT_0605398A_06028144:
-    .4byte DAT_0605398A
+.L_course_picture_fade_06028138:
+    .4byte course_picture_fade
+.L_course_picture_blend_0602813C:
+    .4byte course_picture_blend
+.L_mode_fade_06028140:
+    .4byte mode_fade
+.L_mode_blend_06028144:
+    .4byte mode_blend
 .L_mode_fade_speed_06028148:
     .4byte mode_fade_speed
-.L_DAT_0605398E_0602814C:
-    .4byte DAT_0605398E
-.L_DAT_06053990_06028150:
-    .4byte DAT_06053990
-.L_DAT_06053992_06028154:
-    .4byte DAT_06053992
-.L_DAT_06053996_06028158:
-    .4byte DAT_06053996
-.L_DAT_06053994_0602815C:
-    .4byte DAT_06053994
+.L_third_fade_0602814C:
+    .4byte third_fade
+.L_third_blend_06028150:
+    .4byte third_blend
+.L_third_fade_speed_06028154:
+    .4byte third_fade_speed
+.L_mode_blend_high_06028158:
+    .4byte mode_blend_high
+.L_course_picture_blend_low_0602815C:
+    .4byte course_picture_blend_low
 .L_menu_state_06028160:
     .4byte menu_state
 .L_pool_06028164:
@@ -251,7 +251,7 @@ menu_frame:
     cmp/eq #0x1, r0
     bt .L_0602819C
     mov.l .L_pool_06028268, r5
-    mov.l .L_DAT_060410F4_0602826C, r4
+    mov.l .L_titled_bin_name_0602826C, r4
     jsr @r13
     nop
 .L_0602819C:
@@ -305,7 +305,7 @@ menu_frame:
 .L_pool_060281F0:
     .4byte 0x060B0000
 .L_06028208:
-    mov.l .L_DAT_06041138_0602828C, r4
+    mov.l .L_rec_dat_name_0602828C, r4
     mov #0x7, r3
     mov.b r3, @r12
     jsr @r13
@@ -317,9 +317,9 @@ menu_frame:
     jsr @r3
     mov.b r14, @r12
 .L_0602821C:
-    mov.l .L_DAT_06052A16_06028290, r9
-    mov.l .L_DAT_06052A1A_06028294, r10
-    mov.l .L_DAT_06052A18_06028298, r11
+    mov.l .L_logo_swings_06028290, r9
+    mov.l .L_logo_speed_06028294, r10
+    mov.l .L_logo_x_06028298, r11
     mov.l .L_menu_ticks_0602829C, r13
     mov.b @r12, r0
     cmp/eq #0x0, r0
@@ -364,28 +364,28 @@ menu_frame:
     .balign 4
 .L_pool_06028268:
     .4byte 0x00220000
-.L_DAT_060410F4_0602826C:
-    .4byte DAT_060410F4
+.L_titled_bin_name_0602826C:
+    .4byte titled_bin_name
 .L_pool_06028270:
     .4byte 0x00250000
 .L_start_fade_in_06028274:
     .4byte start_fade_in
 DAT_06028278:
-    .4byte DAT_06041100
-    .4byte DAT_06041108
-    .4byte DAT_06041110
-.L_DAT_0604111C_06028284:
-    .4byte DAT_0604111C
-.L_DAT_06041128_06028288:
-    .4byte DAT_06041128
-.L_DAT_06041138_0602828C:
-    .4byte DAT_06041138
-.L_DAT_06052A16_06028290:
-    .4byte DAT_06052A16
-.L_DAT_06052A1A_06028294:
-    .4byte DAT_06052A1A
-.L_DAT_06052A18_06028298:
-    .4byte DAT_06052A18
+    .4byte arc_dat_name
+    .4byte ta_dat_name
+    .4byte two_p_dat_name
+.L_link_dat_name_06028284:
+    .4byte link_dat_name
+.L_xbandise_dat_name_06028288:
+    .4byte xbandise_dat_name
+.L_rec_dat_name_0602828C:
+    .4byte rec_dat_name
+.L_logo_swings_06028290:
+    .4byte logo_swings
+.L_logo_speed_06028294:
+    .4byte logo_speed
+.L_logo_x_06028298:
+    .4byte logo_x
 .L_menu_ticks_0602829C:
     .4byte menu_ticks
 .L_060282A0:
@@ -436,7 +436,7 @@ DAT_06028278:
     mov r5, r4
     mov #-0x28, r1
     mov.w @r11, r3
-    mov.l .L_DAT_06052A1C_060283C8, r2
+    mov.l .L_logo_x_stop_060283C8, r2
     mov.w r3, @r2
     mov.w r1, @r10
     bra .L_0602853A
@@ -459,7 +459,7 @@ DAT_06028278:
     mov r5, r4
 .L_06028322:
     mov.w @r11, r4
-    mov.l .L_DAT_06052A1C_060283C8, r3
+    mov.l .L_logo_x_stop_060283C8, r3
     mov.w @r3, r2
     cmp/ge r2, r4
     bf .L_06028338
@@ -516,9 +516,9 @@ DAT_06028278:
     extu.w r3, r3
     cmp/gt r2, r3
     bf .L_060283D8
-    mov.l .L_DAT_0605294C_060283CC, r1
+    mov.l .L_title_flash_step_060283CC, r1
     mov #0x4, r3
-    mov.l .L_DAT_06053970_060283D4, r2
+    mov.l .L_flash_count_060283D4, r2
     mov #0xA, r0
     mov.b r4, @r1
     mov.b r14, @r8
@@ -552,14 +552,14 @@ DAT_06028278:
     .4byte set_nbg0_scroll
 .L_setup_window_060283C4:
     .4byte setup_window
-.L_DAT_06052A1C_060283C8:
-    .4byte DAT_06052A1C
-.L_DAT_0605294C_060283CC:
-    .4byte DAT_0605294C
+.L_logo_x_stop_060283C8:
+    .4byte logo_x_stop
+.L_title_flash_step_060283CC:
+    .4byte title_flash_step
 .L_mode_fade_speed_060283D0:
     .4byte mode_fade_speed
-.L_DAT_06053970_060283D4:
-    .4byte DAT_06053970
+.L_flash_count_060283D4:
+    .4byte flash_count
 .L_060283D8:
     mov.l .L_pool_060284B4, r3
     mov.w @(2, r3), r0
@@ -573,7 +573,7 @@ DAT_06028278:
     jsr @r2
     mov #0x0, r4
     mov #0x1, r3
-    mov.l .L_DAT_0605294C_060284BC, r2
+    mov.l .L_title_flash_step_060284BC, r2
     mov #0x4, r1
     mov.l .L_mode_fade_speed_060284C0, r0
     mov.b r3, @r2
@@ -581,10 +581,10 @@ DAT_06028278:
     mov #0xA, r3
     mov.w r3, @r0
     mov.w r14, @r13
-    mov.l .L_DAT_06053970_060284C4, r3
+    mov.l .L_flash_count_060284C4, r3
     mov.b r14, @r3
 .L_06028404:
-    mov.l .L_DAT_0605398A_060284C8, r1
+    mov.l .L_mode_blend_060284C8, r1
     mov.w @r1, r2
     tst r2, r2
     bf .L_06028416
@@ -606,7 +606,7 @@ DAT_06028278:
     bra .L_0602853A
     nop
 .L_0602842A:
-    mov.l .L_DAT_0605398A_060284C8, r3
+    mov.l .L_mode_blend_060284C8, r3
     mov.w @r3, r2
     tst r2, r2
     bf .L_0602843C
@@ -632,7 +632,7 @@ DAT_06028278:
     cmp/gt r3, r2
     bf .L_0602853A
     mov.w r14, @r13
-    mov.l .L_DAT_06053970_060284C4, r1
+    mov.l .L_flash_count_060284C4, r1
     mov.b @r1, r2
     add #0x1, r2
     mov.b r2, @r1
@@ -642,7 +642,7 @@ DAT_06028278:
     mov.l .L_clear_layers_060284D4, r1
     jsr @r1
     nop
-    mov.l .L_DAT_0605294C_060284BC, r3
+    mov.l .L_title_flash_step_060284BC, r3
     mov.b @r3, r0
     extu.b r0, r0
     cmp/eq #0x1, r0
@@ -687,14 +687,14 @@ DAT_06028278:
     .4byte main_pads
 .L_pool_060284B8:
     .4byte main_play_sound
-.L_DAT_0605294C_060284BC:
-    .4byte DAT_0605294C
+.L_title_flash_step_060284BC:
+    .4byte title_flash_step
 .L_mode_fade_speed_060284C0:
     .4byte mode_fade_speed
-.L_DAT_06053970_060284C4:
-    .4byte DAT_06053970
-.L_DAT_0605398A_060284C8:
-    .4byte DAT_0605398A
+.L_flash_count_060284C4:
+    .4byte flash_count
+.L_mode_blend_060284C8:
+    .4byte mode_blend
 .L_start_mode_fade_out_060284CC:
     .4byte start_mode_fade_out
 .L_start_mode_fade_in_060284D0:
@@ -745,7 +745,7 @@ DAT_06028278:
     extu.w r3, r3
     cmp/gt r2, r3
     bf .L_0602853A
-    mov.l .L_DAT_0605294C_06028570, r3
+    mov.l .L_title_flash_step_06028570, r3
     mov.l .L_menu_result_06028574, r0
     mov.b @r3, r1
     mov.l .L_pool_06028578, r3
@@ -784,8 +784,8 @@ DAT_06028278:
     .4byte 0x25F8010A
 .L_mode_menu_0602856C:
     .4byte mode_menu
-.L_DAT_0605294C_06028570:
-    .4byte DAT_0605294C
+.L_title_flash_step_06028570:
+    .4byte title_flash_step
 .L_menu_result_06028574:
     .4byte menu_result
     /* == Ultimate: menu_title == */

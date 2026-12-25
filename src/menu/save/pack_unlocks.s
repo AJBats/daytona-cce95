@@ -10,12 +10,12 @@
     .global pack_unlocks
     /* == Ultimate: save_ext_slct == */
 pack_unlocks:
-    mov.l .L_DAT_060539CC_06037A2C, r4
+    mov.l .L_save_place_06037A2C, r4
     mov.l .L_pool_06037A30, r0
     jmp @r0
     nop
     .balign 4
-.L_DAT_060539CC_06037A2C:
-    .4byte DAT_060539CC
+.L_save_place_06037A2C:
+    .4byte save_place
 .L_pool_06037A30:
     .4byte main_ext_pack  /* ext_pack */

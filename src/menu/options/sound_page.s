@@ -17,9 +17,9 @@ sound_page:
     mov.w @(4, r6), r0
     mov.l .L_save_output_setting_06031860, r10
     extu.w r0, r5
-    mov.l .L_DAT_06053955_06031864, r13
+    mov.l .L_sound_output_was_06031864, r13
     mov.l .L_sound_cursor_06031868, r14
-    mov.l .L_DAT_06042554_0603186C, r3
+    mov.l .L_options_page_step_0603186C, r3
     mov.b @r3, r0
     extu.b r0, r0
     cmp/eq #0x0, r0
@@ -34,22 +34,22 @@ sound_page:
     jsr @r2
     nop
     mov #0x2, r2
-    mov.l .L_DAT_060536A3_06031874, r1
+    mov.l .L_sound_test_loaded_06031874, r1
     mov #0x1, r0
     mov.l .L_pool_06031894, r5
     mov.b r8, @r14
     mov.b @r9, r3
     mov.b r3, @r13
     mov.b r2, @r1
-    mov.l .L_DAT_060536A4_06031878, r3
-    mov.l .L_DAT_060536A8_06031884, r1
+    mov.l .L_sound_test_unused_1_06031878, r3
+    mov.l .L_sound_test_letters_06031884, r1
     mov.b r2, @r3
-    mov.l .L_DAT_060536A5_0603187C, r3
+    mov.l .L_sound_test_unused_2_0603187C, r3
     mov.b r0, @r3
-    mov.l .L_DAT_060536A6_06031880, r2
+    mov.l .L_sound_test_sound_06031880, r2
     mov.b r12, @r2
     mov.b r12, @r1
-    mov.l .L_DAT_060536A7_06031888, r3
+    mov.l .L_sound_test_bank_06031888, r3
     mov.l .L_copy_bytes_0603188C, r13
     mov.b r12, @r3
     mov.l .L_pool_06031890, r2
@@ -80,7 +80,7 @@ sound_page:
     mov.l .L_draw_picture_060318BC, r2
     jsr @r2
     mov #0x42, r6
-    mov.l .L_DAT_06042554_0603186C, r2
+    mov.l .L_options_page_step_0603186C, r2
     add #0x10, r15
     mov #0x5, r3
     mov.b r3, @r2
@@ -129,26 +129,26 @@ sound_page_moved:
     .4byte SHARED_SOUND_OUTPUT
 .L_save_output_setting_06031860:
     .4byte save_output_setting
-.L_DAT_06053955_06031864:
-    .4byte DAT_06053955
+.L_sound_output_was_06031864:
+    .4byte sound_output_was
 .L_sound_cursor_06031868:
     .4byte sound_cursor
-.L_DAT_06042554_0603186C:
-    .4byte DAT_06042554
+.L_options_page_step_0603186C:
+    .4byte options_page_step
 .L_clear_layers_06031870:
     .4byte clear_layers
-.L_DAT_060536A3_06031874:
-    .4byte DAT_060536A3
-.L_DAT_060536A4_06031878:
-    .4byte DAT_060536A4
-.L_DAT_060536A5_0603187C:
-    .4byte DAT_060536A5
-.L_DAT_060536A6_06031880:
-    .4byte DAT_060536A6
-.L_DAT_060536A8_06031884:
-    .4byte DAT_060536A8
-.L_DAT_060536A7_06031888:
-    .4byte DAT_060536A7
+.L_sound_test_loaded_06031874:
+    .4byte sound_test_loaded
+.L_sound_test_unused_1_06031878:
+    .4byte sound_test_unused_1
+.L_sound_test_unused_2_0603187C:
+    .4byte sound_test_unused_2
+.L_sound_test_sound_06031880:
+    .4byte sound_test_sound
+.L_sound_test_letters_06031884:
+    .4byte sound_test_letters
+.L_sound_test_bank_06031888:
+    .4byte sound_test_bank
 .L_copy_bytes_0603188C:
     .4byte copy_bytes
 .L_pool_06031890:
@@ -316,7 +316,7 @@ sound_page_buttons:
     bt sound_page_stored
     mov.b @r14, r2
     add #-0xA, r2
-    mov.l .L_DAT_06042562_06031A94, r0
+    mov.l .L_sound_option_ends_06031A94, r0
     mov.b @(r0, r2), r3
     mov.b r3, @r13
     /* The Sound page's input after a row's choice is stored. tools/options_sound.py's code comes
@@ -370,7 +370,7 @@ sound_page_stored:
 .L_06031A28:
     mov.b @r13, r2
     mov.b @r14, r3
-    mov.l .L_DAT_06042562_06031A94, r0
+    mov.l .L_sound_option_ends_06031A94, r0
     add #-0xA, r3
     mov.b @(r0, r3), r1
     extu.b r1, r1
@@ -428,8 +428,8 @@ sound_page_stored:
     .4byte SHARED_MUSIC_VOLUME
 .L_is_skipped_test_06031A90:
     .4byte is_skipped_test
-.L_DAT_06042562_06031A94:
-    .4byte DAT_06042562
+.L_sound_option_ends_06031A94:
+    .4byte sound_option_ends
 .L_pool_06031A98:
     .4byte main_set_cd_volume
 .L_pool_06031A9C:

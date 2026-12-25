@@ -3,6 +3,6 @@
     .global unused_start_mode_fade_out
 unused_start_mode_fade_out:
     mov #0x2, r1
-    mov.l .L_DAT_0603E2F4_0602D080, r0
+    mov.l .L_mode_fade_0602D080, r0
     rts
     mov.b r1, @r0

@@ -24,7 +24,7 @@ light_sound_rows:
     /* The Sound page's draw after its first steps, which tools/options_sound.py's code has done. */
     .global sound_rows_rest
 sound_rows_rest:
-    mov.l .L_DAT_0603FB20_060313AC, r14
+    mov.l .L_sound_rows_060313AC, r14
     mov r12, r7
     mov.l r11, @-r15
     add r14, r5
@@ -45,7 +45,7 @@ sound_rows_rest:
     add #0xC, r5
     mov.w .L_wpool_060313A4, r7
     mov r12, r5
-    mov.l .L_DAT_060539A4_060313B0, r6
+    mov.l .L_sound_option_values_060313B0, r6
     mov r7, r0
     mov.w r0, @(20, r14)
     mov r6, r9
@@ -138,10 +138,10 @@ sound_rows_rest:
     .2byte 0x00B0
     .2byte 0xFFFF
     .balign 4
-.L_DAT_0603FB20_060313AC:
-    .4byte DAT_0603FB20
-.L_DAT_060539A4_060313B0:
-    .4byte DAT_060539A4
+.L_sound_rows_060313AC:
+    .4byte sound_rows
+.L_sound_option_values_060313B0:
+    .4byte sound_option_values
     .balign 4
 DAT_060313B4:
     .2byte .L_060313C8 - .L_base_060313A2
@@ -417,7 +417,7 @@ DAT_060313B4:
     nop
     bsr set_test_name
     nop
-    mov.l .L_DAT_060536A9_06031758, r8
+    mov.l .L_sound_test_name_x_06031758, r8
     mov #0x3, r10
     mov.l .L_pool_06031760, r11
     mov r12, r13
@@ -644,8 +644,8 @@ DAT_060313B4:
     rts
     mov.l @r15+, r14
     .balign 4
-.L_DAT_060536A9_06031758:
-    .4byte DAT_060536A9
+.L_sound_test_name_x_06031758:
+    .4byte sound_test_name_x
 .L_pool_0603175C:
     .4byte 0x25E0A000
 .L_pool_06031760:

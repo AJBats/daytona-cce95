@@ -9,7 +9,7 @@ unpack_more_times:
     mov r4, r5
     mov r4, r6
     add #0x14, r6
-    mov.l .L_DAT_060539D0_06036534, r4
+    mov.l .L_load_place_06036534, r4
     cmp/hs r6, r5
     bt .L_0603645A
 .L_06036422:

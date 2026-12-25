@@ -10,7 +10,7 @@ FUN_0602A0F0:
     mov.l r10, @-r15
     mov.l r9, @-r15
     mov r4, r9
-    mov.l .L_DAT_0603A110_0602A1C4, r10
+    mov.l .L_save_files_0602A1C4, r10
     mov.l r8, @-r15
     sts.l pr, @-r15
     mov r4, r8
@@ -29,7 +29,7 @@ FUN_0602A0F0:
     mov.l .L_backup_select_partition_0602A1B4, r3
     jsr @r3
     extu.w r4, r4
-    mov.l .L_DAT_06036F44_0602A1C8, r2
+    mov.l .L_save_file_name_0602A1C8, r2
     mov r10, r7
     mov.w @r13, r4
     mov #0x4, r6
@@ -54,7 +54,7 @@ FUN_0602A0F0:
     add #0x24, r12
     add r3, r10
 .L_0602A150:
-    mov.l .L_DAT_0603A10C_0602A1D0, r1
+    mov.l .L_save_file_count_0602A1D0, r1
     extu.w r9, r2
     mov.w @r1, r3
     extu.w r3, r3

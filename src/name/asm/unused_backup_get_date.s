@@ -1,7 +1,8 @@
-/* FUN_06040B24: CCE's 06040B24-06040B47
+/* unused_backup_get_date: CCE's 06040B24-06040B47
+ * The same code as the backup program's unused_backup_get_date.
  * Nothing in the program leads here. */
-    .global FUN_06040B24
-FUN_06040B24:
+    .global unused_backup_get_date
+unused_backup_get_date:
     sts.l pr, @-r15
     add #-0xC, r15
     mov.l r4, @r15

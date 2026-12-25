@@ -22,7 +22,7 @@ mode_menu:
     mov.w r0, @r15
     mov.l .L_secret_cars_open_06029F04, r9
     mov.l .L_menu_state_06029F08, r10
-    mov.l .L_DAT_0605398A_06029F0C, r11
+    mov.l .L_mode_blend_06029F0C, r11
     mov.l .L_menu_ticks_06029F10, r12
     mov.l .L_mode_cursor_06029F14, r13
     mov.b @r10, r0
@@ -51,8 +51,8 @@ mode_menu:
     .4byte secret_cars_open
 .L_menu_state_06029F08:
     .4byte menu_state
-.L_DAT_0605398A_06029F0C:
-    .4byte DAT_0605398A
+.L_mode_blend_06029F0C:
+    .4byte mode_blend
 .L_menu_ticks_06029F10:
     .4byte menu_ticks
 .L_mode_cursor_06029F14:
@@ -76,13 +76,13 @@ DAT_06029F18:
     .2byte .L_0602A126 - .L_base_06029EF6
     .2byte .L_0602A1B4 - .L_base_06029EF6
 .L_06029F38:
-    mov.l .L_DAT_06053978_06029FF4, r1
+    mov.l .L_rival_cycle_speed_06029FF4, r1
     mov #0x1, r2
-    mov.l .L_DAT_06053974_06029FF8, r0
+    mov.l .L_lit_cycle_speed_06029FF8, r0
     mov.l r2, @r1
     mov.l r2, @r0
     mov.b r14, @r4
-    mov.l .L_DAT_06053996_06029FFC, r3
+    mov.l .L_mode_blend_high_06029FFC, r3
     mov.w r5, @r3
     mov.w r14, @r11
     mov.l .L_pool_0602A000, r2
@@ -115,7 +115,7 @@ DAT_06029F18:
     bsr highlight_mode
     add #-0xA, r4
     mov #0x5, r2
-    mov.l .L_DAT_06052A20_0602A010, r3
+    mov.l .L_mode_wait_ticks_0602A010, r3
     mov.b r2, @r10
     bra .L_0602A658
     mov.l r14, @r3
@@ -151,7 +151,7 @@ DAT_06029F18:
     mov.b @r8, r3
     mov.b r3, @r9
 .L_06029FC2:
-    mov.l .L_DAT_06053996_06029FFC, r1
+    mov.l .L_mode_blend_high_06029FFC, r1
     mov.w @r11, r3
     mov.w @r1, r2
     mov.l .L_pool_0602A018, r0
@@ -167,7 +167,7 @@ DAT_06029F18:
     mov.b r4, @r10
     mov.b r14, @r2
     mov.b r4, @r13
-    mov.l .L_DAT_06053996_06029FFC, r0
+    mov.l .L_mode_blend_high_06029FFC, r0
     mov.w @r0, r1
     mov.w @r11, r3
     extu.w r1, r1
@@ -178,12 +178,12 @@ DAT_06029F18:
     mov.w r1, @r3
     .2byte 0xFFFF
     .balign 4
-.L_DAT_06053978_06029FF4:
-    .4byte DAT_06053978
-.L_DAT_06053974_06029FF8:
-    .4byte DAT_06053974
-.L_DAT_06053996_06029FFC:
-    .4byte DAT_06053996
+.L_rival_cycle_speed_06029FF4:
+    .4byte rival_cycle_speed
+.L_lit_cycle_speed_06029FF8:
+    .4byte lit_cycle_speed
+.L_mode_blend_high_06029FFC:
+    .4byte mode_blend_high
 .L_pool_0602A000:
     .4byte main_set_pad_repeat
 .L_pool_0602A004:
@@ -192,14 +192,14 @@ DAT_06029F18:
     .4byte main_play_sound
 .L_pool_0602A00C:
     .4byte SHARED_MODE
-.L_DAT_06052A20_0602A010:
-    .4byte DAT_06052A20
+.L_mode_wait_ticks_0602A010:
+    .4byte mode_wait_ticks
 .L_select_state_0602A014:
     .4byte select_state
 .L_pool_0602A018:
     .4byte 0x25F8010A
 .L_0602A01C:
-    mov.l .L_DAT_06053996_0602A144, r2
+    mov.l .L_mode_blend_high_0602A144, r2
     mov.w r5, @r2
     mov.w r14, @r11
     mov.l .L_pool_0602A148, r1
@@ -245,7 +245,7 @@ DAT_06029F18:
     bsr highlight_mode
     add #-0xA, r4
     mov r14, r5
-    mov.l .L_DAT_06053996_0602A144, r2
+    mov.l .L_mode_blend_high_0602A144, r2
     mov.w @r2, r3
     mov.w @r11, r1
     extu.w r3, r3
@@ -286,7 +286,7 @@ DAT_06029F18:
     cmp/eq #0x55, r0
     bf/s .L_0602A0D0
     mov #0x1, r3
-    mov.l .L_DAT_06052A20_0602A19C, r2
+    mov.l .L_mode_wait_ticks_0602A19C, r2
     mov #0x5, r1
     mov.b r1, @r10
     mov.l r14, @r2
@@ -357,8 +357,8 @@ DAT_06029F18:
     .2byte 0x02BF
     .2byte 0xFFFF
     .balign 4
-.L_DAT_06053996_0602A144:
-    .4byte DAT_06053996
+.L_mode_blend_high_0602A144:
+    .4byte mode_blend_high
 .L_pool_0602A148:
     .4byte main_set_pad_repeat
 .L_clear_layers_0602A14C:
@@ -401,8 +401,8 @@ DAT_06029F18:
     .4byte set_window
 .L_start_fade_in_0602A198:
     .4byte start_fade_in
-.L_DAT_06052A20_0602A19C:
-    .4byte DAT_06052A20
+.L_mode_wait_ticks_0602A19C:
+    .4byte mode_wait_ticks
 .L_mode_fade_speed_0602A1A0:
     .4byte mode_fade_speed
 .L_start_mode_fade_out_0602A1A4:
@@ -427,7 +427,7 @@ DAT_06029F18:
     mov.l @r15+, r14
 .L_0602A1CA:
     mov #0xA, r2
-    mov.l .L_DAT_06052A20_0602A298, r0
+    mov.l .L_mode_wait_ticks_0602A298, r0
     mov.l @r0, r1
     cmp/hi r2, r1
     bf .L_0602A1FA
@@ -456,7 +456,7 @@ DAT_06029F18:
     jsr @r3
     nop
     mov.w r14, @r11
-    mov.l .L_DAT_06053988_0602A2AC, r2
+    mov.l .L_mode_fade_0602A2AC, r2
     mov.b r14, @r2
 .L_0602A206:
     mov.w @r15, r4
@@ -464,7 +464,7 @@ DAT_06029F18:
     extu.w r4, r4
     tst r4, r3
     bt .L_0602A24A
-    mov.l .L_DAT_06052A20_0602A298, r2
+    mov.l .L_mode_wait_ticks_0602A298, r2
     mov #0x1, r6
     mov.l .L_pool_0602A2B0, r3
     mov r6, r5
@@ -499,7 +499,7 @@ DAT_06029F18:
     mov.w .L_wpool_0602A292, r3
     tst r3, r4
     bt .L_0602A2B4
-    mov.l .L_DAT_06052A20_0602A298, r2
+    mov.l .L_mode_wait_ticks_0602A298, r2
     mov #0x1, r6
     mov.l .L_pool_0602A2B0, r1
     mov r6, r5
@@ -540,8 +540,8 @@ DAT_06029F18:
     .balign 4
 .L_options_step_0602A294:
     .4byte options_step
-.L_DAT_06052A20_0602A298:
-    .4byte DAT_06052A20
+.L_mode_wait_ticks_0602A298:
+    .4byte mode_wait_ticks
 .L_mode_fade_speed_0602A29C:
     .4byte mode_fade_speed
 .L_start_mode_fade_out_0602A2A0:
@@ -550,8 +550,8 @@ DAT_06029F18:
     .4byte start_mode_fade_in
 .L_write_mode_fade_0602A2A8:
     .4byte write_mode_fade
-.L_DAT_06053988_0602A2AC:
-    .4byte DAT_06053988
+.L_mode_fade_0602A2AC:
+    .4byte mode_fade
 .L_pool_0602A2B0:
     .4byte main_play_sound
 .L_0602A2B4:
@@ -714,7 +714,7 @@ DAT_06029F18:
     mov.b @r13, r4
     bsr cover_mode
     add #-0xA, r4
-    mov.l .L_DAT_06053970_0602A444, r3
+    mov.l .L_flash_count_0602A444, r3
     mov #0x6, r2
     mov.b r2, @r10
     mov.w r14, @r12
@@ -774,20 +774,20 @@ DAT_06029F18:
     .4byte main_play_sound
 .L_mode_fade_speed_0602A440:
     .4byte mode_fade_speed
-.L_DAT_06053970_0602A444:
-    .4byte DAT_06053970
+.L_flash_count_0602A444:
+    .4byte flash_count
 .L_pool_0602A448:
     .4byte main_queue_file
 .L_pool_0602A44C:
     .4byte 0x00250000
 DAT_0602A450:
-    .4byte DAT_06041140
-    .4byte DAT_06041148
-    .4byte DAT_06041150
-    .4byte DAT_06041158
-    .4byte DAT_06041160
-.L_DAT_0604116C_0602A464:
-    .4byte DAT_0604116C
+    .4byte rec_dat_name_1140
+    .4byte opt_dat_name
+    .4byte arc_dat_name_1150
+    .4byte ta_dat_name_1158
+    .4byte two_p_dat_name_1160
+.L_link_dat_name_116C_0602A464:
+    .4byte link_dat_name_116C
 .L_0602A468:
     mov.l .L_pool_0602A560, r3
     mov.w @(2, r3), r0
@@ -796,7 +796,7 @@ DAT_0602A450:
     tst r2, r0
     bf .L_0602A47E
     mov.w .L_wpool_0602A55C, r1
-    mov.l .L_DAT_06052A20_0602A564, r3
+    mov.l .L_mode_wait_ticks_0602A564, r3
     mov.l @r3, r0
     cmp/hi r1, r0
     bf .L_0602A4A0
@@ -819,7 +819,7 @@ DAT_0602A450:
     mov.b r2, @r10
     mov.b r14, @r3
 .L_0602A4A0:
-    mov.l .L_DAT_06052A20_0602A564, r2
+    mov.l .L_mode_wait_ticks_0602A564, r2
     mov.l @r2, r1
     add #0x1, r1
     bra .L_0602A658
@@ -853,7 +853,7 @@ DAT_0602A450:
     nop
 .L_0602A4DA:
     mov.w r14, @r12
-    mov.l .L_DAT_06053970_0602A580, r1
+    mov.l .L_flash_count_0602A580, r1
     mov.b @r1, r2
     add #0x1, r2
     exts.b r2, r0
@@ -929,8 +929,8 @@ DAT_0602A450:
     .balign 4
 .L_pool_0602A560:
     .4byte main_pads
-.L_DAT_06052A20_0602A564:
-    .4byte DAT_06052A20
+.L_mode_wait_ticks_0602A564:
+    .4byte mode_wait_ticks
 .L_pool_0602A568:
     .4byte main_play_sound
 .L_pool_0602A56C:
@@ -943,8 +943,8 @@ DAT_0602A450:
     .4byte start_mode_fade_out
 .L_start_mode_fade_in_0602A57C:
     .4byte start_mode_fade_in
-.L_DAT_06053970_0602A580:
-    .4byte DAT_06053970
+.L_flash_count_0602A580:
+    .4byte flash_count
 .L_pool_0602A584:
     .4byte main_load_queued_files
 .L_pool_0602A588:

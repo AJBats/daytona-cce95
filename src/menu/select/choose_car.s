@@ -15,7 +15,7 @@ choose_car:
     sts.l pr, @-r15
     mov.l .L_pool_0602EDB8, r2
     add #-0xC, r15
-    mov.l .L_DAT_0604189C_0602EDC0, r13
+    mov.l .L_select_countdown_0602EDC0, r13
     mov r15, r4
     mov.l .L_secret_cars_open_0602EDC4, r8
     add #0x8, r4
@@ -109,8 +109,8 @@ choose_car:
     .4byte main_pads
 .L_pool_0602EDBC:
     .4byte main_pad_2
-.L_DAT_0604189C_0602EDC0:
-    .4byte DAT_0604189C
+.L_select_countdown_0602EDC0:
+    .4byte select_countdown
 .L_secret_cars_open_0602EDC4:
     .4byte secret_cars_open
 .L_menu_ticks_0602EDC8:
@@ -313,11 +313,11 @@ car_list_1p_not_up:
     mov.w .L_wpool_0602EFA2, r2
     tst r4, r2
     bf .L_0602EF36
-    mov.l .L_DAT_06041898_0602EFB8, r3
+    mov.l .L_start_pressed_0602EFB8, r3
     mov.b @r3, r0
     cmp/eq #0x1, r0
     bt .L_0602EF36
-    mov.l .L_DAT_0604189C_0602EFBC, r2
+    mov.l .L_select_countdown_0602EFBC, r2
     mov.l @r2, r0
     tst r0, r0
     bf .L_0602EF60
@@ -335,11 +335,11 @@ car_list_1p_not_up:
     jsr @r3
     nop
     mov #0x0, r2
-    mov.l .L_DAT_06053684_0602EFC8, r3
+    mov.l .L_car_1_flashes_0602EFC8, r3
     mov.l r2, @r3
-    mov.l .L_DAT_0605367C_0602EFCC, r1
+    mov.l .L_car_1_cycle_place_0602EFCC, r1
     mov #0x1, r3
-    mov.l .L_DAT_0605368C_0602EFD0, r0
+    mov.l .L_car_1_cycle_speed_0602EFD0, r0
     mov.l r2, @r1
     bra car_list_1p_done
     mov.l r3, @r0
@@ -370,7 +370,7 @@ car_list_1p_not_up:
     mov #0x1, r5
     jsr @r13
     mov r6, r4
-    mov.l .L_DAT_06053984_0602EFE0, r2
+    mov.l .L_course_picture_blend_0602EFE0, r2
     mov #0x2, r1
     mov.l .L_select_substep_0602EFE4, r0
     mov #0xF, r3
@@ -395,28 +395,28 @@ car_list_1p_not_up:
     .4byte draw_car_cursor
 .L_pool_0602EFB4:
     .4byte main_pads
-.L_DAT_06041898_0602EFB8:
-    .4byte DAT_06041898
-.L_DAT_0604189C_0602EFBC:
-    .4byte DAT_0604189C
+.L_start_pressed_0602EFB8:
+    .4byte start_pressed
+.L_select_countdown_0602EFBC:
+    .4byte select_countdown
 .L_car_1_colours_0602EFC0:
     .4byte car_1_colours
 .L_pool_0602EFC4:
     .4byte main_add_vblank_routine
-.L_DAT_06053684_0602EFC8:
-    .4byte DAT_06053684
-.L_DAT_0605367C_0602EFCC:
-    .4byte DAT_0605367C
-.L_DAT_0605368C_0602EFD0:
-    .4byte DAT_0605368C
+.L_car_1_flashes_0602EFC8:
+    .4byte car_1_flashes
+.L_car_1_cycle_place_0602EFCC:
+    .4byte car_1_cycle_place
+.L_car_1_cycle_speed_0602EFD0:
+    .4byte car_1_cycle_speed
 .L_pool_0602EFD4:
     .4byte SHARED_MODE
 .L_car_2_colours_0602EFD8:
     .4byte car_2_colours
 .L_clear_car_details_0602EFDC:
     .4byte clear_car_details
-.L_DAT_06053984_0602EFE0:
-    .4byte DAT_06053984
+.L_course_picture_blend_0602EFE0:
+    .4byte course_picture_blend
 .L_select_substep_0602EFE4:
     .4byte select_substep
 .L_0602EFE8:
@@ -483,11 +483,11 @@ car_list_1p_not_up:
     mov.w .L_wpool_0602F0A6, r2
     tst r4, r2
     bf .L_0602F06A
-    mov.l .L_DAT_06041898_0602F0B0, r1
+    mov.l .L_start_pressed_0602F0B0, r1
     mov.b @r1, r0
     cmp/eq #0x1, r0
     bt .L_0602F06A
-    mov.l .L_DAT_0604189C_0602F0B4, r2
+    mov.l .L_select_countdown_0602F0B4, r2
     mov.l @r2, r0
     tst r0, r0
     bf .L_0602F0C8
@@ -514,12 +514,12 @@ car_list_1p_not_up:
 .L_0602F08C:
     bsr draw_chosen_gearbox
     mov #0x0, r4
-    mov.l .L_DAT_0605368C_0602F0BC, r3
+    mov.l .L_car_1_cycle_speed_0602F0BC, r3
     mov #0x3, r2
-    mov.l .L_DAT_06053684_0602F0C0, r1
+    mov.l .L_car_1_flashes_0602F0C0, r1
     mov.l r2, @r3
     mov.l r14, @r1
-    mov.l .L_DAT_0605367C_0602F0C4, r2
+    mov.l .L_car_1_cycle_place_0602F0C4, r2
     bra car_list_1p_done
     mov.l r14, @r2
 .L_wpool_0602F0A0:
@@ -535,18 +535,18 @@ car_list_1p_not_up:
     .4byte SHARED_GEARBOX_1
 .L_pool_0602F0AC:
     .4byte main_pads
-.L_DAT_06041898_0602F0B0:
-    .4byte DAT_06041898
-.L_DAT_0604189C_0602F0B4:
-    .4byte DAT_0604189C
+.L_start_pressed_0602F0B0:
+    .4byte start_pressed
+.L_select_countdown_0602F0B4:
+    .4byte select_countdown
 .L_menu_state_0602F0B8:
     .4byte menu_state
-.L_DAT_0605368C_0602F0BC:
-    .4byte DAT_0605368C
-.L_DAT_06053684_0602F0C0:
-    .4byte DAT_06053684
-.L_DAT_0605367C_0602F0C4:
-    .4byte DAT_0605367C
+.L_car_1_cycle_speed_0602F0BC:
+    .4byte car_1_cycle_speed
+.L_car_1_flashes_0602F0C0:
+    .4byte car_1_flashes
+.L_car_1_cycle_place_0602F0C4:
+    .4byte car_1_cycle_place
 .L_0602F0C8:
     mov.l .L_pool_0602F158, r1
     mov.w @(2, r1), r0
@@ -558,7 +558,7 @@ car_list_1p_not_up:
     mov #0x1, r5
     jsr @r13
     mov r6, r4
-    mov.l .L_DAT_06053984_0602F15C, r2
+    mov.l .L_course_picture_blend_0602F15C, r2
     mov #0xF, r3
     mov.w r3, @r2
     mov.b r14, @r12
@@ -589,7 +589,7 @@ car_list_1p_not_up:
     bra car_list_1p_done
     nop
 .L_0602F116:
-    mov.l .L_DAT_06042370_0602F164, r4
+    mov.l .L_car_page_comes_back_0602F164, r4
     mov.l .L_menu_state_0602F168, r1
     mov.b @r1, r0
     cmp/eq #0xC, r0
@@ -607,18 +607,18 @@ car_list_1p_not_up:
     mov.b r14, @r4
     mov.b r2, @r3
     mov.w r14, @r9
-    mov.l .L_DAT_0605369C_0602F170, r2
+    mov.l .L_car_page_ticks_0602F170, r2
     bra car_list_1p_done
     mov.b r14, @r2
 .L_0602F13E:
     mov #0x3, r2
     mov.l .L_select_substep_0602F16C, r3
     mov #0x3, r1
-    mov.l .L_DAT_06053974_0602F174, r0
+    mov.l .L_lit_cycle_speed_0602F174, r0
     mov.b r14, @r4
     mov.b r2, @r3
     mov.w r14, @r9
-    mov.l .L_DAT_0605369C_0602F170, r2
+    mov.l .L_car_page_ticks_0602F170, r2
     mov.b r14, @r2
     bra car_list_1p_done
     mov.l r1, @r0
@@ -628,26 +628,26 @@ car_list_1p_not_up:
     .balign 4
 .L_pool_0602F158:
     .4byte main_pads
-.L_DAT_06053984_0602F15C:
-    .4byte DAT_06053984
+.L_course_picture_blend_0602F15C:
+    .4byte course_picture_blend
 .L_car_1_colours_0602F160:
     .4byte car_1_colours
-.L_DAT_06042370_0602F164:
-    .4byte DAT_06042370
+.L_car_page_comes_back_0602F164:
+    .4byte car_page_comes_back
 .L_menu_state_0602F168:
     .4byte menu_state
 .L_select_substep_0602F16C:
     .4byte select_substep
-.L_DAT_0605369C_0602F170:
-    .4byte DAT_0605369C
-.L_DAT_06053974_0602F174:
-    .4byte DAT_06053974
+.L_car_page_ticks_0602F170:
+    .4byte car_page_ticks
+.L_lit_cycle_speed_0602F174:
+    .4byte lit_cycle_speed
 .L_0602F178:
-    mov.l .L_DAT_0605367C_0602F260, r3
+    mov.l .L_car_1_cycle_place_0602F260, r3
     mov.l @r3, r2
     tst r2, r2
     bf car_list_1p_done
-    mov.l .L_DAT_06053684_0602F264, r2
+    mov.l .L_car_1_flashes_0602F264, r2
     mov.l @r2, r1
     add #0x1, r1
     mov r1, r0
@@ -673,7 +673,7 @@ car_list_1p_done:
     bra car_list_2p_done
     nop
 .L_0602F1AC:
-    mov.l .L_DAT_06053688_0602F270, r9
+    mov.l .L_car_2_flashes_0602F270, r9
     mov.l .L_pool_0602F274, r4
     mov.b @(1, r12), r0
     cmp/eq #0x0, r0
@@ -779,16 +779,16 @@ car_list_2p_not_up:
     .2byte 0x2000
     .2byte 0xFFFF
     .balign 4
-.L_DAT_0605367C_0602F260:
-    .4byte DAT_0605367C
-.L_DAT_06053684_0602F264:
-    .4byte DAT_06053684
+.L_car_1_cycle_place_0602F260:
+    .4byte car_1_cycle_place
+.L_car_1_flashes_0602F264:
+    .4byte car_1_flashes
 .L_car_1_colours_0602F268:
     .4byte car_1_colours
 .L_menu_state_0602F26C:
     .4byte menu_state
-.L_DAT_06053688_0602F270:
-    .4byte DAT_06053688
+.L_car_2_flashes_0602F270:
+    .4byte car_2_flashes
 .L_pool_0602F274:
     .4byte main_pad_2
 .L_draw_car_details_0602F278:
@@ -802,11 +802,11 @@ car_list_2p_not_up:
     mov.w .L_wpool_0602F32A, r3
     tst r5, r3
     bf .L_0602F2A0
-    mov.l .L_DAT_06041898_0602F330, r1
+    mov.l .L_start_pressed_0602F330, r1
     mov.b @r1, r0
     cmp/eq #0x1, r0
     bt .L_0602F2A0
-    mov.l .L_DAT_0604189C_0602F334, r3
+    mov.l .L_select_countdown_0602F334, r3
     mov.l @r3, r0
     tst r0, r0
     bt .L_0602F2A0
@@ -825,9 +825,9 @@ car_list_2p_not_up:
     mov.l .L_pool_0602F33C, r2
     jsr @r2
     nop
-    mov.l .L_DAT_06053680_0602F340, r2
+    mov.l .L_car_2_cycle_place_0602F340, r2
     mov #0x1, r1
-    mov.l .L_DAT_06053690_0602F344, r0
+    mov.l .L_car_2_cycle_speed_0602F344, r0
     mov #0x0, r3
     mov.l r3, @r9
     mov.l r3, @r2
@@ -896,18 +896,18 @@ car_list_2p_not_up:
 .L_wpool_0602F32E:
     .2byte 0x2000
     .balign 4
-.L_DAT_06041898_0602F330:
-    .4byte DAT_06041898
-.L_DAT_0604189C_0602F334:
-    .4byte DAT_0604189C
+.L_start_pressed_0602F330:
+    .4byte start_pressed
+.L_select_countdown_0602F334:
+    .4byte select_countdown
 .L_car_2_colours_0602F338:
     .4byte car_2_colours
 .L_pool_0602F33C:
     .4byte main_add_vblank_routine
-.L_DAT_06053680_0602F340:
-    .4byte DAT_06053680
-.L_DAT_06053690_0602F344:
-    .4byte DAT_06053690
+.L_car_2_cycle_place_0602F340:
+    .4byte car_2_cycle_place
+.L_car_2_cycle_speed_0602F344:
+    .4byte car_2_cycle_speed
 .L_pool_0602F348:
     .4byte SHARED_GEARBOX_2
 .L_0602F34C:
@@ -919,11 +919,11 @@ car_list_2p_not_up:
     mov.w .L_wpool_0602F43A, r2
     tst r5, r2
     bf .L_0602F36C
-    mov.l .L_DAT_06041898_0602F440, r1
+    mov.l .L_start_pressed_0602F440, r1
     mov.b @r1, r0
     cmp/eq #0x1, r0
     bt .L_0602F36C
-    mov.l .L_DAT_0604189C_0602F444, r2
+    mov.l .L_select_countdown_0602F444, r2
     mov.l @r2, r0
     tst r0, r0
     bf .L_0602F38C
@@ -934,13 +934,13 @@ car_list_2p_not_up:
     mov #0x0, r4
     bsr draw_chosen_gearbox
     mov #0x1, r4
-    mov.l .L_DAT_06053690_0602F448, r3
+    mov.l .L_car_2_cycle_speed_0602F448, r3
     mov #0x0, r1
     mov #0x3, r2
     mov #0x2, r0
     mov.l r2, @r3
     mov.l r1, @r9
-    mov.l .L_DAT_06053680_0602F44C, r2
+    mov.l .L_car_2_cycle_place_0602F44C, r2
     mov.l r1, @r2
     bra car_list_2p_done
     mov.b r0, @(1, r12)
@@ -989,7 +989,7 @@ car_list_2p_not_up:
     bra car_list_2p_done
     nop
 .L_0602F3DC:
-    mov.l .L_DAT_06053680_0602F44C, r3
+    mov.l .L_car_2_cycle_place_0602F44C, r3
     mov.l @r3, r0
     tst r0, r0
     bt .L_0602F3E8
@@ -1012,7 +1012,7 @@ car_list_2p_not_up:
     bra car_list_2p_done
     mov.b r0, @(1, r12)
 .L_0602F404:
-    mov.l .L_DAT_06053984_0602F454, r3
+    mov.l .L_course_picture_blend_0602F454, r3
     mov.w @r3, r0
     cmp/eq #0xF, r0
     bf/s .L_0602F41A
@@ -1026,7 +1026,7 @@ car_list_2p_not_up:
 .L_0602F41A:
     cmp/pl r4
     bt .L_0602F42E
-    mov.l .L_DAT_06053984_0602F454, r0
+    mov.l .L_course_picture_blend_0602F454, r0
     mov.l .L_write_course_picture_fade_0602F458, r4
     jsr @r10
     mov.w r14, @r0
@@ -1035,7 +1035,7 @@ car_list_2p_not_up:
     bra car_list_2p_done
     mov.b r3, @r2
 .L_0602F42E:
-    mov.l .L_DAT_06053984_0602F454, r0
+    mov.l .L_course_picture_blend_0602F454, r0
     mov.w @r0, r1
     add #-0x3, r1
     bra car_list_2p_done
@@ -1048,18 +1048,18 @@ car_list_2p_not_up:
     .2byte 0x0100
     .2byte 0xFFFF
     .balign 4
-.L_DAT_06041898_0602F440:
-    .4byte DAT_06041898
-.L_DAT_0604189C_0602F444:
-    .4byte DAT_0604189C
-.L_DAT_06053690_0602F448:
-    .4byte DAT_06053690
-.L_DAT_06053680_0602F44C:
-    .4byte DAT_06053680
+.L_start_pressed_0602F440:
+    .4byte start_pressed
+.L_select_countdown_0602F444:
+    .4byte select_countdown
+.L_car_2_cycle_speed_0602F448:
+    .4byte car_2_cycle_speed
+.L_car_2_cycle_place_0602F44C:
+    .4byte car_2_cycle_place
 .L_car_2_colours_0602F450:
     .4byte car_2_colours
-.L_DAT_06053984_0602F454:
-    .4byte DAT_06053984
+.L_course_picture_blend_0602F454:
+    .4byte course_picture_blend
 .L_write_course_picture_fade_0602F458:
     .4byte write_course_picture_fade
 .L_pool_0602F45C:
@@ -1108,7 +1108,7 @@ car_list_2p_not_up:
     cmp/gt r3, r2
     bf car_list_2p_done
     mov.w r14, @r9
-    mov.l .L_DAT_0605369C_0602F52C, r1
+    mov.l .L_car_page_ticks_0602F52C, r1
     mov.b @r1, r2
     add #0x1, r2
     mov.b r2, @r1
@@ -1119,7 +1119,7 @@ car_list_2p_not_up:
     jsr @r10
     nop
     mov #0x1, r3
-    mov.l .L_DAT_06053974_0602F530, r2
+    mov.l .L_lit_cycle_speed_0602F530, r2
     mov.l r3, @r2
     mov.l .L_menu_state_0602F51C, r1
     mov.b @r1, r0
@@ -1178,10 +1178,10 @@ car_list_2p_done:
     .4byte car_1_colours
 .L_car_2_colours_0602F528:
     .4byte car_2_colours
-.L_DAT_0605369C_0602F52C:
-    .4byte DAT_0605369C
-.L_DAT_06053974_0602F530:
-    .4byte DAT_06053974
+.L_car_page_ticks_0602F52C:
+    .4byte car_page_ticks
+.L_lit_cycle_speed_0602F530:
+    .4byte lit_cycle_speed
 .L_select_substep_0602F534:
     .4byte select_substep
 .L_start_fade_out_0602F538:

@@ -5,7 +5,7 @@
 link_error_step:
     mov.l r14, @-r15
     mov #0x55, r5
-    mov.l .L_DAT_06036F30_06028980, r4
+    mov.l .L_error_ticks_06028980, r4
     mov.l r13, @-r15
     mov.l r12, @-r15
     mov.l r11, @-r15
@@ -157,8 +157,8 @@ link_error_step:
     bra .L_06028A2C
     mov.b r3, @r12
     .balign 4
-.L_DAT_06036F30_06028980:
-    .4byte DAT_06036F30
+.L_error_ticks_06028980:
+    .4byte error_ticks
 .L_error_state_06028984:
     .4byte error_state
 .L_state_ticks_06028988:

@@ -9,14 +9,14 @@ leave_sound_page:
     mov.l .L_pool_06032F2C, r2
     jsr @r2
     mov #0x1, r4
-    mov.l .L_DAT_060536A3_06032F4C, r2
+    mov.l .L_sound_test_loaded_06032F4C, r2
     mov.b @r2, r3
     tst r3, r3
     bf .L_06032EE6
     mov.l .L_pool_06032F50, r3
     jsr @r3
     mov #0x2, r4
-    mov.l .L_DAT_060536A3_06032F4C, r3
+    mov.l .L_sound_test_loaded_06032F4C, r3
     mov #0x2, r2
     mov.b r2, @r3
 .L_06032EE6:
@@ -72,10 +72,10 @@ leave_sound_page:
     .4byte main_set_cd_volume
 .L_save_output_setting_06032F44:
     .4byte save_output_setting
-.L_DAT_0603FCF4_06032F48:
-    .4byte DAT_0603FCF4
-.L_DAT_060536A3_06032F4C:
-    .4byte DAT_060536A3
+.L_skipped_sound_tests_06032F48:
+    .4byte skipped_sound_tests
+.L_sound_test_loaded_06032F4C:
+    .4byte sound_test_loaded
 .L_pool_06032F50:
     .4byte main_load_sounds
 .L_pool_06032F54:

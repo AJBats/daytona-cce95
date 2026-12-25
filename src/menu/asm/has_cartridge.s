@@ -19,18 +19,18 @@ has_cartridge:
     nop
     .2byte 0xFFFF
     .balign 4
-.L_DAT_060539D4_06035970:
-    .4byte DAT_060539D4
+.L_save_buffer_06035970:
+    .4byte save_buffer
 .L_save_names_06035974:
     .4byte save_names
-.L_DAT_06056A44_06035978:
-    .4byte DAT_06056A44
+.L_save_cartridge_06035978:
+    .4byte save_cartridge
 .L_backup_read_0603597C:
     .4byte backup_read
-.L_DAT_060539B3_06035980:
-    .4byte DAT_060539B3
-.L_DAT_06056A20_06035984:
-    .4byte DAT_06056A20
+.L_tries_06035980:
+    .4byte tries
+.L_save_devices_06035984:
+    .4byte save_devices
 .L_save_device_status_06035988:
     .4byte save_device_status
 .L_pool_0603598C:

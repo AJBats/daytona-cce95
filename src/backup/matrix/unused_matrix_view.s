@@ -3,10 +3,10 @@
  * by its position. */
     .global unused_matrix_view
 unused_matrix_view:
-    mov.l .L_DAT_0603E334_0602D554, r4
-FUN_0602D51E:
+    mov.l .L_matrix_stack_master_0602D554, r4
+unused_matrix_view_at:
     sts.l pr, @-r15
-    bsr FUN_0602D0E0
+    bsr matrix_identity
     nop
     mov.w @(16, r8), r0
     bsr unused_matrix_rotate_z
@@ -33,5 +33,5 @@ FUN_0602D51E:
     rts
     nop
     .balign 4
-.L_DAT_0603E334_0602D554:
-    .4byte DAT_0603E334
+.L_matrix_stack_master_0602D554:
+    .4byte matrix_stack_master

@@ -17,7 +17,7 @@ pack_save:
     mov.l r9, @-r15
     mov.l r8, @-r15
     add r2, r4
-    mov.l .L_DAT_0603C880_0602A510, r9
+    mov.l .L_save_buffer_0602A510, r9
     sts.l pr, @-r15
     add #-0x4, r15
     mov.l r9, @r3
@@ -86,8 +86,8 @@ pack_save:
     .2byte 0x01E0
     .2byte 0xFFFF
     .balign 4
-.L_DAT_0603C880_0602A510:
-    .4byte DAT_0603C880
+.L_save_buffer_0602A510:
+    .4byte save_buffer
 .L_save_place_0602A514:
     .4byte save_place
 .L_pool_0602A518:

@@ -15,7 +15,7 @@ backup_lock:
     and r3, r0
     or #0xF0, r0
     ldc r0, sr
-    mov.l .L_DAT_06057954_06057A68, r4
+    mov.l .L_backup_locks_06057A68, r4
     mov.l @r4, r2
     add #0x1, r2
     mov.l r2, @r4

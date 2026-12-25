@@ -7,7 +7,7 @@ pack_save:
     mov.l r13, @-r15
     mov.l r12, @-r15
     mov #0x0, r13
-    mov.l .L_DAT_060539CC_06035A84, r3
+    mov.l .L_save_place_06035A84, r3
     mov r13, r12
     mov.l .L_pool_06035A88, r4
     mov.l r11, @-r15
@@ -17,7 +17,7 @@ pack_save:
     mov.l r9, @-r15
     mov.l r8, @-r15
     add r2, r4
-    mov.l .L_DAT_060539D4_06035A80, r9
+    mov.l .L_save_buffer_06035A80, r9
     sts.l pr, @-r15
     add #-0x4, r15
     mov.l r9, @r3
@@ -86,10 +86,10 @@ pack_save:
     .2byte 0x01E0
     .2byte 0xFFFF
     .balign 4
-.L_DAT_060539D4_06035A80:
-    .4byte DAT_060539D4
-.L_DAT_060539CC_06035A84:
-    .4byte DAT_060539CC
+.L_save_buffer_06035A80:
+    .4byte save_buffer
+.L_save_place_06035A84:
+    .4byte save_place
 .L_pool_06035A88:
     .4byte SHARED_ARCADE_RECORDS
 .L_pool_06035A8C:

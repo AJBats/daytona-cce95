@@ -31,7 +31,7 @@ name_setup:
     mov.l .L_load_pictures_0602A220, r2
     jsr @r2
     nop
-    mov.l .L_DAT_0603C862_0602A224, r2
+    mov.l .L_name_setup_done_0602A224, r2
     mov #0x0, r1
     mov.l .L_name_state_0602A228, r0
     mov #0x1, r3

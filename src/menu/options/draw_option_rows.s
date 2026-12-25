@@ -10,7 +10,7 @@ draw_option_rows:
     mov.l r10, @-r15
     mov.l r9, @-r15
     mov #0x0, r9
-    mov.l .L_DAT_0603F650_06032360, r14
+    mov.l .L_option_rows_06032360, r14
     mov.l r8, @-r15
     sts.l pr, @-r15
     mov.l .L_draw_picture_06032364, r8
@@ -89,8 +89,8 @@ draw_option_rows:
     .4byte 0x002AC368
 .L_pool_0603235C:
     .4byte 0x002AC868
-.L_DAT_0603F650_06032360:
-    .4byte DAT_0603F650
+.L_option_rows_06032360:
+    .4byte option_rows
 .L_draw_picture_06032364:
     .4byte draw_picture
 .L_pool_06032368:

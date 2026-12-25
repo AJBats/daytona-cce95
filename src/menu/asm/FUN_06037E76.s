@@ -12,6 +12,6 @@ FUN_06037E76:
     .4byte 0x28BE60DC
 .L_pool_06037E84:
     .4byte 0x0000FFF0
-.L_DAT_0603B020_06037E88:
-    .4byte DAT_0603B020
+.L_sine_table_06037E88:
+    .4byte sine_table
     .byte 0xD1, 0x16, 0x31, 0x0D, 0x00, 0x0A

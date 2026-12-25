@@ -6,11 +6,11 @@ link_wait_glow:
     mov.l r13, @-r15
     mov.l r12, @-r15
     mov #0x2, r13
-    mov.l .L_DAT_06052CBC_0602DD60, r4
+    mov.l .L_link_glow_cycles_0602DD60, r4
     mov.l r11, @-r15
     mov.l r10, @-r15
     mov r4, r14
-    mov.l .L_DAT_06052CAC_0602DD64, r11
+    mov.l .L_link_flash_ticks_0602DD64, r11
     mov.l r9, @-r15
     sts.l pr, @-r15
     mov.w .L_wpool_0602DD40, r9
@@ -65,17 +65,17 @@ link_wait_glow:
     .4byte clear_box
 .L_draw_link_number_0602DD4C:
     .4byte draw_link_number
-.L_DAT_06052F94_0602DD50:
-    .4byte DAT_06052F94
+.L_link_flash_cycles_0602DD50:
+    .4byte link_flash_cycles
 .L_set_cycled_colour_0602DD54:
     .4byte set_cycled_colour
-.L_DAT_0604189C_0602DD58:
-    .4byte DAT_0604189C
+.L_select_countdown_0602DD58:
+    .4byte select_countdown
 .L_pool_0602DD5C:
     .4byte main_divide_long
-.L_DAT_06052CBC_0602DD60:
-    .4byte DAT_06052CBC
-.L_DAT_06052CAC_0602DD64:
-    .4byte DAT_06052CAC
+.L_link_glow_cycles_0602DD60:
+    .4byte link_glow_cycles
+.L_link_flash_ticks_0602DD64:
+    .4byte link_flash_ticks
 .L_pool_0602DD68:
     .4byte main_divide_unsigned

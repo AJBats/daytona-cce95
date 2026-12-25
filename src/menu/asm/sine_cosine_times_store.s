@@ -6,7 +6,7 @@ sine_cosine_times_store:
     mov.l .L_pool_0603AACC, r0
     add #0x8, r4
     and r0, r4
-    mov.l .L_DAT_0603B020_0603AAD0, r0
+    mov.l .L_sine_table_0603AAD0, r0
     shlr2 r4
     add r4, r0
     mov.w @r0+, r1
@@ -28,5 +28,5 @@ sine_cosine_times_store:
     .balign 4
 .L_pool_0603AACC:
     .4byte 0x0000FFF0
-.L_DAT_0603B020_0603AAD0:
-    .4byte DAT_0603B020
+.L_sine_table_0603AAD0:
+    .4byte sine_table

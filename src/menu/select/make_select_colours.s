@@ -12,15 +12,15 @@ make_select_colours:
     mov.l r9, @-r15
     mov.l r8, @-r15
     sts.l pr, @-r15
-    mov.l .L_DAT_06042372_0602AAD0, r4
+    mov.l .L_lit_cycles_0602AAD0, r4
     add #-0x14, r15
-    mov.l .L_DAT_06041B38_0602AAD4, r8
+    mov.l .L_lit_colours_modem_0602AAD4, r8
     mov r4, r11
     mov.l .L_pool_0602AAD8, r9
     add #0x3C, r11
     mov.l r3, @(4, r15)
     add r2, r4
-    mov.l .L_DAT_06041AB8_0602AADC, r10
+    mov.l .L_lit_colours_arcade_0602AADC, r10
     mov r4, r3
     mov.l r4, @(8, r15)
     cmp/hs r3, r11
@@ -113,11 +113,11 @@ make_select_colours:
     or r0, r2
     mov.w r2, @r3
     add #0x3C, r11
-    mov.l .L_DAT_06041B18_0602AAE4, r0
+    mov.l .L_lit_colours_link_0602AAE4, r0
     mov.w r2, @(r0, r14)
-    mov.l .L_DAT_06041AF8_0602AAE8, r0
+    mov.l .L_lit_colours_two_player_0602AAE8, r0
     mov.w r2, @(r0, r14)
-    mov.l .L_DAT_06041AD8_0602AAEC, r0
+    mov.l .L_lit_colours_attack_0602AAEC, r0
     mov.w r2, @(r0, r14)
     mov.l @r15+, r1
     mov.w r2, @r1
@@ -143,17 +143,17 @@ make_select_colours:
     add #0x2, r6
     mov.w r2, @r3
     mov r11, r0
-    mov.l .L_DAT_06041AF8_0602AAE8, r2
+    mov.l .L_lit_colours_two_player_0602AAE8, r2
     add r8, r1
     mov.w @(r0, r4), r3
     add r4, r2
-    mov.l .L_DAT_06041AD8_0602AAEC, r0
+    mov.l .L_lit_colours_attack_0602AAEC, r0
     mov.w r3, @(r0, r4)
     mov.l .L_pool_0602AAF8, r0
     mov.w @(r0, r4), r3
     mov.l .L_pool_0602AAFC, r0
     mov.w r3, @r2
-    mov.l .L_DAT_06041B18_0602AAE4, r2
+    mov.l .L_lit_colours_link_0602AAE4, r2
     add r4, r2
     mov.w @(r0, r4), r3
     mov r14, r0
@@ -169,17 +169,17 @@ make_select_colours:
     mov r11, r0
     mov.w @(r0, r4), r2
     mov r4, r1
-    mov.l .L_DAT_06041AD8_0602AAEC, r0
+    mov.l .L_lit_colours_attack_0602AAEC, r0
     add #0x2, r7
     mov.w r2, @(r0, r4)
     add r8, r1
-    mov.l .L_DAT_06041AF8_0602AAE8, r2
+    mov.l .L_lit_colours_two_player_0602AAE8, r2
     cmp/ge r5, r7
     mov.l .L_pool_0602AAF8, r0
     add r4, r2
     mov.w @(r0, r4), r3
     mov.w r3, @r2
-    mov.l .L_DAT_06041B18_0602AAE4, r2
+    mov.l .L_lit_colours_link_0602AAE4, r2
     add r4, r2
     mov.l .L_pool_0602AAFC, r0
     mov.w @(r0, r4), r3
@@ -189,7 +189,7 @@ make_select_colours:
     mov.w r3, @r1
     bf/s .L_0602AA56
     add #0x2, r6
-    mov.l .L_DAT_060532BC_0602AB00, r9
+    mov.l .L_dimmed_cycles_0602AB00, r9
     mov #0x1, r6
     bra .L_0602AB04
     mov #0xE, r4
@@ -197,22 +197,22 @@ make_select_colours:
     .2byte 0x01E0
     .2byte 0xFFFF
     .balign 4
-.L_DAT_06042372_0602AAD0:
-    .4byte DAT_06042372
-.L_DAT_06041B38_0602AAD4:
-    .4byte DAT_06041B38
+.L_lit_cycles_0602AAD0:
+    .4byte lit_cycles
+.L_lit_colours_modem_0602AAD4:
+    .4byte lit_colours_modem
 .L_pool_0602AAD8:
     .4byte 0x0028CDE0
-.L_DAT_06041AB8_0602AADC:
-    .4byte DAT_06041AB8
+.L_lit_colours_arcade_0602AADC:
+    .4byte lit_colours_arcade
 .L_make_gradient_0602AAE0:
     .4byte make_gradient
-.L_DAT_06041B18_0602AAE4:
-    .4byte DAT_06041B18
-.L_DAT_06041AF8_0602AAE8:
-    .4byte DAT_06041AF8
-.L_DAT_06041AD8_0602AAEC:
-    .4byte DAT_06041AD8
+.L_lit_colours_link_0602AAE4:
+    .4byte lit_colours_link
+.L_lit_colours_two_player_0602AAE8:
+    .4byte lit_colours_two_player
+.L_lit_colours_attack_0602AAEC:
+    .4byte lit_colours_attack
 .L_pool_0602AAF0:
     .4byte 0x0028CDC0
 .L_pool_0602AAF4:
@@ -221,10 +221,10 @@ make_select_colours:
     .4byte 0x0028CE00
 .L_pool_0602AAFC:
     .4byte 0x0028CE20
-.L_DAT_060532BC_0602AB00:
-    .4byte DAT_060532BC
+.L_dimmed_cycles_0602AB00:
+    .4byte dimmed_cycles
 .L_0602AB04:
-    mov.l .L_DAT_06041B58_0602ABE8, r14
+    mov.l .L_dimmed_colours_0602ABE8, r14
     mov.l .L_pool_0602ABEC, r3
     mov.b @r3, r0
     cmp/eq #0x4, r0
@@ -343,8 +343,8 @@ make_select_colours:
     .2byte 0x03C0
     .2byte 0xFFFF
     .balign 4
-.L_DAT_06041B58_0602ABE8:
-    .4byte DAT_06041B58
+.L_dimmed_colours_0602ABE8:
+    .4byte dimmed_colours
 .L_pool_0602ABEC:
     .4byte SHARED_MODE
 .L_pool_0602ABF0:

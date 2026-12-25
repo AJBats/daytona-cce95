@@ -6,15 +6,15 @@ draw_course_picture:
     mov #0x1, r7
     mov.l r13, @-r15
     mov #0x23, r6
-    mov.l .L_DAT_060532AE_0602E9F0, r14
+    mov.l .L_course_picture_y_0602E9F0, r14
     exts.b r4, r0
     mov.l r12, @-r15
     cmp/eq #0x0, r0
-    mov.l .L_DAT_060532B0_0602E9EC, r13
+    mov.l .L_course_picture_columns_0602E9EC, r13
     mov.l r11, @-r15
     sts.l pr, @-r15
-    mov.l .L_DAT_060532B2_0602E9E4, r11
-    mov.l .L_DAT_060532AC_0602E9E8, r12
+    mov.l .L_course_picture_rows_0602E9E4, r11
+    mov.l .L_course_picture_x_0602E9E8, r12
     bt/s .L_0602E926
     mov #0x4, r5
     cmp/eq #0x1, r0
@@ -85,7 +85,7 @@ draw_course_picture:
     mov.w @r14, r1
     mov.w @r13, r6
     extu.w r1, r1
-    mov.l .L_DAT_060418A8_0602E9F8, r0
+    mov.l .L_course_picture_map_0602E9F8, r0
     extu.w r6, r6
     sub r1, r7
     mov.w @r11, r1

@@ -25,7 +25,7 @@ cycle_colours:
     mov.b r0, @r12
 .L_0602A1A6:
     mov #0x41, r13
-    mov.l .L_DAT_0603C414_0602A250, r14
+    mov.l .L_colour_cycles_1_0602A250, r14
     mov #0x10, r9
     mov.l .L_set_cycled_colour_0602A254, r10
 .L_0602A1AE:
@@ -89,8 +89,8 @@ cycle_colours:
     .4byte main_add_vblank_routine
 .L_load_pictures_0602A220:
     .4byte load_pictures
-.L_DAT_0603C862_0602A224:
-    .4byte DAT_0603C862
+.L_name_setup_done_0602A224:
+    .4byte name_setup_done
 .L_name_state_0602A228:
     .4byte name_state
 .L_render_setup_one_player_call_0602A22C:
@@ -111,7 +111,7 @@ cycle_colours:
     .4byte colour_cycle_place
 .L_colour_cycle_speed_0602A24C:
     .4byte colour_cycle_speed
-.L_DAT_0603C414_0602A250:
-    .4byte DAT_0603C414
+.L_colour_cycles_1_0602A250:
+    .4byte colour_cycles_1
 .L_set_cycled_colour_0602A254:
     .4byte set_cycled_colour

@@ -7,7 +7,7 @@ FUN_06037FD8:
     sts.l pr, @-r15
     mov.l r4, @-r15
     mov.l r0, @-r15
-    mov.l .L_FUN_0603A94C_06037FF8, r1
+    mov.l .L_unused_sine_exact_06037FF8, r1
     jsr @r1
     mov r0, r4
     mov r0, r5
@@ -20,7 +20,7 @@ FUN_06037FD8:
     bra .L_06037EAC
     lds.l @r15+, pr
     .balign 4
-.L_FUN_0603A94C_06037FF8:
-    .4byte FUN_0603A94C
+.L_unused_sine_exact_06037FF8:
+    .4byte unused_sine_exact
 .L_unused_cosine_exact_06037FFC:
     .4byte unused_cosine_exact

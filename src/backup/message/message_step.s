@@ -54,7 +54,7 @@ message_step:
     tst r2, r2
     bf .L_0602A640
     mov.l .L_pool_0602A6D0, r5
-    mov.l .L_DAT_060368E8_0602A6D4, r4
+    mov.l .L_mes_bg_dat_name_0602A6D4, r4
     mov.l .L_pool_0602A6D8, r2
     jsr @r2
     nop
@@ -137,8 +137,8 @@ message_step:
     .4byte 0x25F80118
 .L_pool_0602A6D0:
     .4byte 0x00220000
-.L_DAT_060368E8_0602A6D4:
-    .4byte DAT_060368E8
+.L_mes_bg_dat_name_0602A6D4:
+    .4byte mes_bg_dat_name
 .L_pool_0602A6D8:
     .4byte main_load_file
 .L_pool_0602A6DC:
@@ -183,7 +183,7 @@ message_step:
     bt .L_0602A734
 .L_0602A726:
     mov #0x3, r3
-    mov.l .L_DAT_0603E2E0_0602A7FC, r1
+    mov.l .L_colour_cycle_speed_0602A7FC, r1
     mov #0x5, r2
     mov.l r3, @r1
     bra .L_0602A734

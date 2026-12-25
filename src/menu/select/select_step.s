@@ -41,7 +41,7 @@ select_step:
     or r1, r0
     tst r0, r0
     movt r0
-    mov.l .L_DAT_06041898_0602B724, r2
+    mov.l .L_start_pressed_0602B724, r2
     mov.b r0, @r2
     mov #0x1, r9
     mov.l .L_select_state_0602B728, r11
@@ -92,8 +92,8 @@ select_step:
     .4byte main_pads
 .L_pool_0602B720:
     .4byte main_xband_on
-.L_DAT_06041898_0602B724:
-    .4byte DAT_06041898
+.L_start_pressed_0602B724:
+    .4byte start_pressed
 .L_select_state_0602B728:
     .4byte select_state
 .L_pool_0602B72C:
@@ -145,7 +145,7 @@ DAT_0602B748:
     .2byte .L_0602BF8E - .L_base_0602B714
     .2byte .L_0602B836 - .L_base_0602B714
 .L_0602B788:
-    mov.l .L_DAT_06052CBA_0602B858, r3
+    mov.l .L_link_error_step_0602B858, r3
     mov.b r13, @r3
     mov.l .L_pool_0602B85C, r2
     mov.b @r2, r0
@@ -175,7 +175,7 @@ DAT_0602B748:
 .L_0602B7BA:
     mov #0xF, r2
     mov.l .L_pool_0602B878, r1
-    mov.l .L_DAT_06052CAA_0602B874, r3
+    mov.l .L_link_wait_step_0602B874, r3
     mov.l .L_pool_0602B87C, r0
     mov.b r13, @r3
     mov.w r2, @r1
@@ -192,7 +192,7 @@ DAT_0602B748:
     mov.l .L_pool_0602B890, r4
     jsr @r12
     nop
-    mov.l .L_DAT_06052CAB_0602B894, r2
+    mov.l .L_link_wait_ticks_0602B894, r2
     mov.b r13, @r2
     mov.l .L_pool_0602B860, r3
     mov.b @r3, r0
@@ -259,8 +259,8 @@ DAT_0602B748:
 .L_wpool_0602B856:
     .2byte 0x0200
     .balign 4
-.L_DAT_06052CBA_0602B858:
-    .4byte DAT_06052CBA
+.L_link_error_step_0602B858:
+    .4byte link_error_step
 .L_pool_0602B85C:
     .4byte main_xband_on
 .L_pool_0602B860:
@@ -273,8 +273,8 @@ DAT_0602B748:
     .4byte SHARED_LEAD_SECONDS
 .L_pool_0602B870:
     .4byte SHARED_HANDICAP
-.L_DAT_06052CAA_0602B874:
-    .4byte DAT_06052CAA
+.L_link_wait_step_0602B874:
+    .4byte link_wait_step
 .L_pool_0602B878:
     .4byte 0x25F80020
 .L_pool_0602B87C:
@@ -289,8 +289,8 @@ DAT_0602B748:
     .4byte 0x25E6C000
 .L_pool_0602B890:
     .4byte 0x25E6E000
-.L_DAT_06052CAB_0602B894:
-    .4byte DAT_06052CAB
+.L_link_wait_ticks_0602B894:
+    .4byte link_wait_ticks
 .L_pool_0602B898:
     .4byte SHARED_CAME_FROM
 .L_pool_0602B89C:
@@ -311,7 +311,7 @@ DAT_0602B748:
     mov.b @r5, r0
     cmp/eq #0xD, r0
     bf .L_0602B8C2
-    mov.l .L_DAT_06057134_0602B99C, r2
+    mov.l .L_link_checks_on_0602B99C, r2
     mov.b r9, @r2
 .L_0602B8C2:
     mov.l .L_pool_0602B9A0, r3
@@ -324,7 +324,7 @@ DAT_0602B748:
     jsr @r1
     mov r6, r4
 .L_0602B8D4:
-    mov.l .L_DAT_06052CBA_0602B9A8, r3
+    mov.l .L_link_error_step_0602B9A8, r3
     mov #0xF, r2
     mov.l .L_pool_0602B9AC, r1
     mov.b r13, @r3
@@ -342,7 +342,7 @@ DAT_0602B748:
     mov.w r0, @r3
     jsr @r14
     mov r6, r5
-    mov.l .L_DAT_06041B58_0602B9C0, r4
+    mov.l .L_dimmed_colours_0602B9C0, r4
     mov #0x10, r6
     jsr @r14
     mov #0x20, r5
@@ -406,7 +406,7 @@ DAT_0602B748:
     jsr @r14
     mov r12, r5
     mov.w .L_wpool_0602B992, r5
-    mov.l .L_DAT_06041AB8_0602BA00, r4
+    mov.l .L_lit_colours_arcade_0602BA00, r4
     jsr @r14
     mov #0x10, r6
     mov.w .L_wpool_0602B994, r5
@@ -435,14 +435,14 @@ DAT_0602B748:
     .2byte 0x0300
     .2byte 0xFFFF
     .balign 4
-.L_DAT_06057134_0602B99C:
-    .4byte DAT_06057134
+.L_link_checks_on_0602B99C:
+    .4byte link_checks_on
 .L_pool_0602B9A0:
     .4byte SHARED_CAME_FROM
 .L_pool_0602B9A4:
     .4byte main_play_sound
-.L_DAT_06052CBA_0602B9A8:
-    .4byte DAT_06052CBA
+.L_link_error_step_0602B9A8:
+    .4byte link_error_step
 .L_pool_0602B9AC:
     .4byte 0x25F80020
 .L_clear_nbg2_0602B9B0:
@@ -453,8 +453,8 @@ DAT_0602B748:
     .4byte 0x25F8002A
 .L_pool_0602B9BC:
     .4byte 0x0028CE80
-.L_DAT_06041B58_0602B9C0:
-    .4byte DAT_06041B58
+.L_dimmed_colours_0602B9C0:
+    .4byte dimmed_colours
 .L_pool_0602B9C4:
     .4byte 0x0028CEE0
 .L_pool_0602B9C8:
@@ -485,8 +485,8 @@ DAT_0602B748:
     .4byte put_full_map
 .L_pool_0602B9FC:
     .4byte 0x002D9530
-.L_DAT_06041AB8_0602BA00:
-    .4byte DAT_06041AB8
+.L_lit_colours_arcade_0602BA00:
+    .4byte lit_colours_arcade
 .L_pool_0602BA04:
     .4byte 0x0028CDE0
 .L_pool_0602BA08:
@@ -519,7 +519,7 @@ DAT_0602B748:
     jsr @r14
     mov r12, r5
     mov.w .L_wpool_0602BAA6, r5
-    mov.l .L_DAT_06041AD8_0602BAE0, r4
+    mov.l .L_lit_colours_attack_0602BAE0, r4
     jsr @r14
     mov #0x10, r6
     mov.w .L_wpool_0602BAA8, r5
@@ -604,8 +604,8 @@ DAT_0602B748:
     .4byte 0x0028CF00
 .L_pool_0602BADC:
     .4byte 0x002DD930
-.L_DAT_06041AD8_0602BAE0:
-    .4byte DAT_06041AD8
+.L_lit_colours_attack_0602BAE0:
+    .4byte lit_colours_attack
 .L_pool_0602BAE4:
     .4byte 0x0028CDC0
 .L_pool_0602BAE8:
@@ -633,7 +633,7 @@ DAT_0602B748:
 .L_pool_0602BB14:
     .4byte 0x002C7CB0
 .L_0602BB18:
-    mov.l .L_DAT_06052C84_0602BC10, r4
+    mov.l .L_rival_colours_modem_player_2_0602BC10, r4
     mov #0x10, r6
     mov #0x70, r5
 .L_0602BB1E:
@@ -644,19 +644,19 @@ DAT_0602B748:
     jsr @r14
     mov #0x10, r6
     mov.w .L_wpool_0602BC02, r5
-    mov.l .L_DAT_06052C44_0602BC18, r4
+    mov.l .L_rival_colours_modem_0602BC18, r4
     jsr @r14
     mov #0x10, r6
     mov.w .L_wpool_0602BC04, r5
-    mov.l .L_DAT_06052C44_0602BC18, r4
+    mov.l .L_rival_colours_modem_0602BC18, r4
     jsr @r14
     mov #0x10, r6
     mov.w .L_wpool_0602BC06, r5
-    mov.l .L_DAT_06052C64_0602BC1C, r4
+    mov.l .L_rival_colours_modem_lit_0602BC1C, r4
     jsr @r14
     mov #0x10, r6
     mov.w .L_wpool_0602BC08, r5
-    mov.l .L_DAT_06041B38_0602BC20, r4
+    mov.l .L_lit_colours_modem_0602BC20, r4
     jsr @r14
     mov #0x10, r6
     mov.w .L_wpool_0602BC0A, r5
@@ -672,7 +672,7 @@ DAT_0602B748:
     jsr @r14
     mov r6, r5
     mov #0x10, r6
-    mov.l .L_DAT_06041B58_0602BC2C, r4
+    mov.l .L_dimmed_colours_0602BC2C, r4
     jsr @r14
     mov #0x20, r5
     mov #0x10, r6
@@ -680,7 +680,7 @@ DAT_0602B748:
     jsr @r14
     mov #0x30, r5
     mov #0x10, r6
-    mov.l .L_DAT_06041B58_0602BC2C, r4
+    mov.l .L_dimmed_colours_0602BC2C, r4
     jsr @r14
     mov #0x40, r5
     mov.w .L_wpool_0602BC0E, r5
@@ -711,19 +711,19 @@ DAT_0602B748:
     jsr @r14
     mov r12, r5
     mov.w .L_wpool_0602BC02, r5
-    mov.l .L_DAT_06052C04_0602BC58, r4
+    mov.l .L_rival_colours_link_0602BC58, r4
     jsr @r14
     mov #0x10, r6
     mov.w .L_wpool_0602BC04, r5
-    mov.l .L_DAT_06052C04_0602BC58, r4
+    mov.l .L_rival_colours_link_0602BC58, r4
     jsr @r14
     mov #0x10, r6
     mov.w .L_wpool_0602BC06, r5
-    mov.l .L_DAT_06052C24_0602BC5C, r4
+    mov.l .L_rival_colours_link_lit_0602BC5C, r4
     jsr @r14
     mov #0x10, r6
     mov.w .L_wpool_0602BC08, r5
-    mov.l .L_DAT_06041B18_0602BC60, r4
+    mov.l .L_lit_colours_link_0602BC60, r4
     jsr @r14
     mov #0x10, r6
     mov.w .L_wpool_0602BC0A, r5
@@ -739,7 +739,7 @@ DAT_0602B748:
     jsr @r14
     mov #0x30, r5
     mov #0x10, r6
-    mov.l .L_DAT_06041B58_0602BC2C, r4
+    mov.l .L_dimmed_colours_0602BC2C, r4
     jsr @r14
     mov #0x40, r5
     mov.w .L_wpool_0602BC0E, r5
@@ -768,22 +768,22 @@ DAT_0602B748:
 .L_wpool_0602BC0E:
     .2byte 0x0300
     .balign 4
-.L_DAT_06052C84_0602BC10:
-    .4byte DAT_06052C84
+.L_rival_colours_modem_player_2_0602BC10:
+    .4byte rival_colours_modem_player_2
 .L_pool_0602BC14:
     .4byte 0x002C5618
-.L_DAT_06052C44_0602BC18:
-    .4byte DAT_06052C44
-.L_DAT_06052C64_0602BC1C:
-    .4byte DAT_06052C64
-.L_DAT_06041B38_0602BC20:
-    .4byte DAT_06041B38
+.L_rival_colours_modem_0602BC18:
+    .4byte rival_colours_modem
+.L_rival_colours_modem_lit_0602BC1C:
+    .4byte rival_colours_modem_lit
+.L_lit_colours_modem_0602BC20:
+    .4byte lit_colours_modem
 .L_pool_0602BC24:
     .4byte 0x0028CE40
 .L_pool_0602BC28:
     .4byte 0x0028CEC0
-.L_DAT_06041B58_0602BC2C:
-    .4byte DAT_06041B58
+.L_dimmed_colours_0602BC2C:
+    .4byte dimmed_colours
 .L_pool_0602BC30:
     .4byte 0x002C23EA
 .L_pool_0602BC34:
@@ -804,12 +804,12 @@ DAT_0602B748:
     .4byte put_full_map
 .L_pool_0602BC54:
     .4byte 0x002F3E8C
-.L_DAT_06052C04_0602BC58:
-    .4byte DAT_06052C04
-.L_DAT_06052C24_0602BC5C:
-    .4byte DAT_06052C24
-.L_DAT_06041B18_0602BC60:
-    .4byte DAT_06041B18
+.L_rival_colours_link_0602BC58:
+    .4byte rival_colours_link
+.L_rival_colours_link_lit_0602BC5C:
+    .4byte rival_colours_link_lit
+.L_lit_colours_link_0602BC60:
+    .4byte lit_colours_link
 .L_pool_0602BC64:
     .4byte 0x0028CE20
 .L_pool_0602BC68:
@@ -837,7 +837,7 @@ DAT_0602B748:
     jsr @r14
     mov r12, r5
     mov.w .L_wpool_0602BD36, r5
-    mov.l .L_DAT_06041AF8_0602BD60, r4
+    mov.l .L_lit_colours_two_player_0602BD60, r4
     jsr @r14
     mov #0x10, r6
     mov.w .L_wpool_0602BD38, r5
@@ -853,7 +853,7 @@ DAT_0602B748:
     jsr @r14
     mov #0x30, r5
     mov #0x10, r6
-    mov.l .L_DAT_06041B58_0602BD6C, r4
+    mov.l .L_dimmed_colours_0602BD6C, r4
     jsr @r14
     mov #0x40, r5
     mov.w .L_wpool_0602BD3C, r5
@@ -872,12 +872,12 @@ DAT_0602B748:
     mov.l .L_pool_0602BD7C, r3
     jsr @r3
     nop
-    mov.l .L_DAT_06053978_0602BD80, r2
-    mov.l .L_DAT_06053974_0602BD84, r3
+    mov.l .L_rival_cycle_speed_0602BD80, r2
+    mov.l .L_lit_cycle_speed_0602BD84, r3
     mov.l r9, @r2
     mov.l r9, @r3
-    mov.l .L_DAT_0604236D_0602BD88, r1
-    mov.l .L_DAT_0604236C_0602BD8C, r3
+    mov.l .L_rival_cycle_place_0602BD88, r1
+    mov.l .L_lit_cycle_place_0602BD8C, r3
     mov.b r13, @r1
     mov.b r13, @r3
     mov.l .L_choose_course_0602BD90, r2
@@ -890,7 +890,7 @@ DAT_0602B748:
     bra .L_0602BFA2
     mov.b r2, @r11
 .L_0602BCFC:
-    mov.l .L_DAT_06052CAB_0602BD98, r1
+    mov.l .L_link_wait_ticks_0602BD98, r1
     mov #0x55, r2
     mov.b @r1, r3
     add #0x1, r3
@@ -948,14 +948,14 @@ DAT_0602B748:
     .4byte put_full_map
 .L_pool_0602BD5C:
     .4byte 0x002D98F0
-.L_DAT_06041AF8_0602BD60:
-    .4byte DAT_06041AF8
+.L_lit_colours_two_player_0602BD60:
+    .4byte lit_colours_two_player
 .L_pool_0602BD64:
     .4byte 0x0028CE00
 .L_pool_0602BD68:
     .4byte 0x0028CE80
-.L_DAT_06041B58_0602BD6C:
-    .4byte DAT_06041B58
+.L_dimmed_colours_0602BD6C:
+    .4byte dimmed_colours
 .L_pool_0602BD70:
     .4byte 0x002C1FEA
 .L_pool_0602BD74:
@@ -964,20 +964,20 @@ DAT_0602B748:
     .4byte select_colours
 .L_pool_0602BD7C:
     .4byte main_add_vblank_routine
-.L_DAT_06053978_0602BD80:
-    .4byte DAT_06053978
-.L_DAT_06053974_0602BD84:
-    .4byte DAT_06053974
-.L_DAT_0604236D_0602BD88:
-    .4byte DAT_0604236D
-.L_DAT_0604236C_0602BD8C:
-    .4byte DAT_0604236C
+.L_rival_cycle_speed_0602BD80:
+    .4byte rival_cycle_speed
+.L_lit_cycle_speed_0602BD84:
+    .4byte lit_cycle_speed
+.L_rival_cycle_place_0602BD88:
+    .4byte rival_cycle_place
+.L_lit_cycle_place_0602BD8C:
+    .4byte lit_cycle_place
 .L_choose_course_0602BD90:
     .4byte choose_course
 .L_start_fade_in_0602BD94:
     .4byte start_fade_in
-.L_DAT_06052CAB_0602BD98:
-    .4byte DAT_06052CAB
+.L_link_wait_ticks_0602BD98:
+    .4byte link_wait_ticks
 .L_0602BD9C:
     mov.l .L_pool_0602BEB8, r2
     mov #0x3C, r7
@@ -1035,12 +1035,12 @@ DAT_0602B748:
     jsr @r14
     add #0x70, r5
 .L_0602BE08:
-    mov.l .L_DAT_0604236E_0602BEE8, r2
+    mov.l .L_select_ticks_unused_0602BEE8, r2
     mov #0x13, r3
-    mov.l .L_DAT_06041B8A_0602BEF0, r1
+    mov.l .L_course_ticks_unused_0602BEF0, r1
     mov.b r3, @r11
     mov.w r13, @r2
-    mov.l .L_DAT_06042370_0602BEEC, r3
+    mov.l .L_car_page_comes_back_0602BEEC, r3
     mov.b r9, @r3
     mov.w r13, @r1
     mov.b r13, @r8
@@ -1154,12 +1154,12 @@ DAT_0602B748:
     .4byte 0x0028CEA0
 .L_pool_0602BEE4:
     .4byte 0x0028CE60
-.L_DAT_0604236E_0602BEE8:
-    .4byte DAT_0604236E
-.L_DAT_06042370_0602BEEC:
-    .4byte DAT_06042370
-.L_DAT_06041B8A_0602BEF0:
-    .4byte DAT_06041B8A
+.L_select_ticks_unused_0602BEE8:
+    .4byte select_ticks_unused
+.L_car_page_comes_back_0602BEEC:
+    .4byte car_page_comes_back
+.L_course_ticks_unused_0602BEF0:
+    .4byte course_ticks_unused
 .L_choose_car_0602BEF4:
     .4byte choose_car
 .L_pool_0602BEF8:
@@ -1208,7 +1208,7 @@ DAT_0602B748:
     mov #0x19, r3
     mov.w .L_wpool_0602C006, r2
     mov.b r3, @r11
-    mov.l .L_DAT_0604189C_0602C038, r1
+    mov.l .L_select_countdown_0602C038, r1
     bra .L_0602BF72
     mov.l r2, @r1
 .L_0602BF56:

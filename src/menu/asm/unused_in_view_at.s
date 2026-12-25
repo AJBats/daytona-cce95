@@ -1,7 +1,8 @@
-/* FUN_0603A470: CCE's 0603A470-0603A4E3
+/* unused_in_view_at: CCE's 0603A470-0603A4E3
+ * The same code as the backup program's unused_in_view_at.
  * Nothing in the program leads here. */
-    .global FUN_0603A470
-FUN_0603A470:
+    .global unused_in_view_at
+unused_in_view_at:
     mov.l @(44, r4), r0
     mov #-0x1, r3
     cmp/pl r0

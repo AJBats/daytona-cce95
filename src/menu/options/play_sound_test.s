@@ -10,7 +10,7 @@ play_sound_test:
     sts.l pr, @-r15
     jsr @r3
     mov #0x1, r4
-    mov.l .L_DAT_060536A3_0603261C, r3
+    mov.l .L_sound_test_loaded_0603261C, r3
     mov.b @r3, r0
     cmp/eq #0x2, r0
     bf .L_06032590
@@ -18,11 +18,11 @@ play_sound_test:
     jsr @r1
     mov #0x0, r4
     mov #0x0, r3
-    mov.l .L_DAT_060536A3_0603261C, r2
+    mov.l .L_sound_test_loaded_0603261C, r2
     mov.b r3, @r2
 .L_06032590:
-    mov.l .L_DAT_060536A7_06032624, r12
-    mov.l .L_DAT_060536A6_06032628, r13
+    mov.l .L_sound_test_bank_06032624, r12
+    mov.l .L_sound_test_sound_06032628, r13
     mov.b @r12, r5
     mov.b @r13, r6
     mov.l .L_pool_0603262C, r3

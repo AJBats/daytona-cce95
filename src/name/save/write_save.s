@@ -8,9 +8,9 @@ write_save:
     bsr pack_save
     mov #0x1, r14
     mov.l .L_pool_0602B204, r2
-    mov.l .L_DAT_0603A944_0602B208, r7
+    mov.l .L_records_text_0602B208, r7
     mov.b @r2, r4
-    mov.l .L_DAT_0603C880_0602B20C, r6
+    mov.l .L_save_buffer_0602B20C, r6
     extu.b r4, r4
     mov r4, r3
     tst r14, r3

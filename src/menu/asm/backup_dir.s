@@ -1,7 +1,7 @@
-/* FUN_06057BD0: CCE's 06057BD0-06057C09
+/* backup_dir: CCE's 06057BD0-06057C09
  * Nothing in the program leads here. */
-    .global FUN_06057BD0
-FUN_06057BD0:
+    .global backup_dir
+backup_dir:
     sts.l pr, @-r15
     mov r6, r0
     add #-0x14, r15

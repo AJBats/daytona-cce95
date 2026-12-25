@@ -5,7 +5,7 @@
 unpack_lap_record:
     mov.l r14, @-r15
     mov #0x0, r6
-    mov.l .L_DAT_060539D0_060363E4, r5
+    mov.l .L_load_place_060363E4, r5
     mov.l @r5, r3
     add #0x1, r3
     mov.l r3, @r5

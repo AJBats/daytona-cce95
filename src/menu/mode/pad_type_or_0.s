@@ -39,8 +39,8 @@ pad_type_or_0:
     .4byte copy_bytes
 .L_draw_picture_0602A92C:
     .4byte draw_picture
-.L_DAT_0603F5E8_0602A930:
-    .4byte DAT_0603F5E8
+.L_mode_pictures_0602A930:
+    .4byte mode_pictures
 .L_pool_0602A934:
     .4byte 0x25E68000
 .L_pool_0602A938:

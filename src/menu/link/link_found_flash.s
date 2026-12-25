@@ -12,8 +12,8 @@ link_found_flash:
     mov.l r9, @-r15
     sts.l pr, @-r15
     mov #0x10, r9
-    mov.l .L_DAT_0605311C_0602DEFC, r10
-    mov.l .L_DAT_06052CAC_0602DF00, r11
+    mov.l .L_link_found_cycle_0602DEFC, r10
+    mov.l .L_link_flash_ticks_0602DF00, r11
     mov.l .L_set_cycled_colour_0602DF04, r12
 .L_0602DD86:
     mov r10, r6

@@ -3,13 +3,13 @@
  * the identity. A matrix is 3 rows of 4 longs, 16.16, the position last in each row. */
     .global matrix_reset
 matrix_reset:
-    mov.l .L_DAT_06040020_06032E98, r4
+    mov.l .L_matrix_stack_master_06032E98, r4
     mov #-0x20, r1
     mov.w @(2, r1), r0
     cmp/pz r0
-    bt FUN_06032E78
-    mov.l .L_DAT_06040420_06032E9C, r4
-FUN_06032E78:
+    bt matrix_identity
+    mov.l .L_matrix_stack_slave_06032E9C, r4
+matrix_identity:
     mov #0x1, r1
     shll16 r1
     mov.l r1, @(0, r4)
@@ -27,7 +27,7 @@ FUN_06032E78:
     rts
     mov.l r0, @(44, r4)
     .balign 4
-.L_DAT_06040020_06032E98:
-    .4byte DAT_06040020
-.L_DAT_06040420_06032E9C:
-    .4byte DAT_06040420
+.L_matrix_stack_master_06032E98:
+    .4byte matrix_stack_master
+.L_matrix_stack_slave_06032E9C:
+    .4byte matrix_stack_slave

@@ -8,7 +8,7 @@ scroll_records:
     mov.l r11, @-r15
     mov.l r10, @-r15
     mov #0x3, r10
-    mov.l .L_DAT_060427F2_060340A8, r12
+    mov.l .L_records_window_bottom_060340A8, r12
     mov.l r9, @-r15
     mov.l r8, @-r15
     mov #0x40, r9
@@ -74,8 +74,8 @@ scroll_records:
     .4byte main_pads
 .L_pool_060340A4:
     .4byte main_remove_vblank_routine
-.L_DAT_060427F2_060340A8:
-    .4byte DAT_060427F2
+.L_records_window_bottom_060340A8:
+    .4byte records_window_bottom
 .L_records_scroll_060340AC:
     .4byte records_scroll
 .L_select_substep_060340B0:
@@ -116,11 +116,11 @@ scroll_records:
     mov.l r3, @-r15
     jsr @r2
     mov #0x2D, r6
-    mov.l .L_DAT_060427ED_060341E8, r3
+    mov.l .L_records_course_060341E8, r3
     mov #0x50, r8
     mov.l .L_pool_060341F0, r9
     add #0x10, r15
-    mov.l .L_DAT_060427EE_060341EC, r2
+    mov.l .L_records_course_was_060341EC, r2
     mov #0x0, r4
     mov.l r3, @r15
     mov #0x1, r12
@@ -242,10 +242,10 @@ scroll_records:
     .4byte 0x00270734
 .L_draw_picture_060341E4:
     .4byte draw_picture
-.L_DAT_060427ED_060341E8:
-    .4byte DAT_060427ED
-.L_DAT_060427EE_060341EC:
-    .4byte DAT_060427EE
+.L_records_course_060341E8:
+    .4byte records_course
+.L_records_course_was_060341EC:
+    .4byte records_course_was
 .L_pool_060341F0:
     .4byte 0x25E68000
 .L_draw_two_digits_spaced_060341F4:
@@ -272,7 +272,7 @@ scroll_records:
     mov #0x8, r6
     mov.l .L_records_page_060342EC, r3
     mov #0x17, r5
-    mov.l .L_DAT_060427ED_060342F0, r1
+    mov.l .L_records_course_060342F0, r1
     mov.b @r3, r3
     mov.l .L_pool_060342F4, r0
     mov r3, r2
@@ -383,8 +383,8 @@ scroll_records:
     .4byte draw_picture
 .L_records_page_060342EC:
     .4byte records_page
-.L_DAT_060427ED_060342F0:
-    .4byte DAT_060427ED
+.L_records_course_060342F0:
+    .4byte records_course
 .L_pool_060342F4:
     .4byte SHARED_LAP_RECORDS
 .L_pool_060342F8:

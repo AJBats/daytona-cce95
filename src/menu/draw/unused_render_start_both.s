@@ -22,8 +22,8 @@ unused_render_start_both:
     .4byte DAT_0605781A
 .L_FUN_06057C1A_060383A0:
     .4byte FUN_06057C1A
-.L_FUN_06038370_060383A4:
-    .4byte FUN_06038370
+.L_unused_render_setup_two_player_slave_060383A4:
+    .4byte unused_render_setup_two_player_slave
 .L_pool_060383A8:
     .4byte main_run_on_slave
 .L_DAT_06057800_060383AC:

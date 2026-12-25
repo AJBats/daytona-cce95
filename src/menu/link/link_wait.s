@@ -6,7 +6,7 @@
 link_wait:
     mov.l r14, @-r15
     mov #0x55, r4
-    mov.l .L_DAT_06052CB0_0602D594, r3
+    mov.l .L_link_colour_ticks_0602D594, r3
     mov.l r13, @-r15
     mov.l r12, @-r15
     mov.l r11, @-r15
@@ -19,10 +19,10 @@ link_wait:
     mov.l r2, @r3
     mov.l .L_pool_0602D598, r8
     mov.l .L_pool_0602D59C, r9
-    mov.l .L_DAT_06052CAA_0602D5A0, r11
-    mov.l .L_DAT_06052CAC_0602D5A4, r12
-    mov.l .L_DAT_06052CAB_0602D5A8, r13
-    mov.l .L_DAT_0604189C_0602D5AC, r14
+    mov.l .L_link_wait_step_0602D5A0, r11
+    mov.l .L_link_flash_ticks_0602D5A4, r12
+    mov.l .L_link_wait_ticks_0602D5A8, r13
+    mov.l .L_select_countdown_0602D5AC, r14
     mov.b @r11, r0
     cmp/eq #0x0, r0
     bt/s .L_0602D5B0
@@ -61,28 +61,28 @@ link_wait:
     nop
     .2byte 0xFFFF
     .balign 4
-.L_DAT_060532A0_0602D584:
-    .4byte DAT_060532A0
+.L_countdown_ticks_0602D584:
+    .4byte countdown_ticks
 .L_pool_0602D588:
     .4byte 0x25E60000
 .L_clear_box_0602D58C:
     .4byte clear_box
 .L_draw_countdown_number_0602D590:
     .4byte draw_countdown_number
-.L_DAT_06052CB0_0602D594:
-    .4byte DAT_06052CB0
+.L_link_colour_ticks_0602D594:
+    .4byte link_colour_ticks
 .L_pool_0602D598:
     .4byte main_add_vblank_routine
 .L_pool_0602D59C:
     .4byte main_remove_vblank_routine
-.L_DAT_06052CAA_0602D5A0:
-    .4byte DAT_06052CAA
-.L_DAT_06052CAC_0602D5A4:
-    .4byte DAT_06052CAC
-.L_DAT_06052CAB_0602D5A8:
-    .4byte DAT_06052CAB
-.L_DAT_0604189C_0602D5AC:
-    .4byte DAT_0604189C
+.L_link_wait_step_0602D5A0:
+    .4byte link_wait_step
+.L_link_flash_ticks_0602D5A4:
+    .4byte link_flash_ticks
+.L_link_wait_ticks_0602D5A8:
+    .4byte link_wait_ticks
+.L_select_countdown_0602D5AC:
+    .4byte select_countdown
 .L_0602D5B0:
     mov.l .L_link_reset_0602D6B4, r3
     jsr @r3
@@ -186,7 +186,7 @@ link_wait:
     jsr @r8
     nop
     mov #0x0, r2
-    mov.l .L_DAT_06052CB0_0602D738, r1
+    mov.l .L_link_colour_ticks_0602D738, r1
     mov r2, r3
     mov.l r2, @r12
     mov #0x1, r3
@@ -285,8 +285,8 @@ link_wait:
     .4byte start_fade_in
 .L_link_wait_glow_0602D734:
     .4byte link_wait_glow
-.L_DAT_06052CB0_0602D738:
-    .4byte DAT_06052CB0
+.L_link_colour_ticks_0602D738:
+    .4byte link_colour_ticks
 .L_0602D73C:
     mov.l .L_link_open_0602D830, r1
     jsr @r1
@@ -340,7 +340,7 @@ link_wait:
     mov.l .L_link_wait_colours_0602D854, r4
     jsr @r8
     nop
-    mov.l .L_DAT_06057134_0602D858, r3
+    mov.l .L_link_checks_on_0602D858, r3
     mov #0x1, r2
     mov.b r2, @r3
     mov #0x3, r2
@@ -438,8 +438,8 @@ link_wait:
     .4byte link_wait_flash
 .L_link_wait_colours_0602D854:
     .4byte link_wait_colours
-.L_DAT_06057134_0602D858:
-    .4byte DAT_06057134
+.L_link_checks_on_0602D858:
+    .4byte link_checks_on
 .L_pool_0602D85C:
     .4byte main_divide_long
 .L_pool_0602D860:

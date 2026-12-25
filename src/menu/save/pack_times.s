@@ -8,7 +8,7 @@ pack_times:
     mov r4, r5
     mov r4, r6
     add #0x14, r6
-    mov.l .L_DAT_060539CC_06035F44, r4
+    mov.l .L_save_place_06035F44, r4
     cmp/hs r6, r5
     bt .L_06035E52
 .L_06035E12:

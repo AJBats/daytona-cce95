@@ -24,7 +24,7 @@ FUN_0602879C:
     jsr @r13
     mov.b @r2, r4
     mov r14, r7
-    mov.l .L_DAT_06036F35_0602885C, r3
+    mov.l .L_tried_unused_0602885C, r3
     mov #0x9, r6
     mov.l r12, @-r15
     mov #0x3, r5
@@ -32,7 +32,7 @@ FUN_0602879C:
     mov.b @r3, r4
     mov.l r12, @-r15
     mov r14, r7
-    mov.l .L_DAT_06036F36_06028860, r2
+    mov.l .L_tried_unused_2_06028860, r2
     mov #0xC, r6
     mov #0x3, r5
     jsr @r13
@@ -101,7 +101,7 @@ FUN_0602879C:
     .4byte check_state
 .L_memory_state_06028858:
     .4byte memory_state
-.L_DAT_06036F35_0602885C:
-    .4byte DAT_06036F35
-.L_DAT_06036F36_06028860:
-    .4byte DAT_06036F36
+.L_tried_unused_0602885C:
+    .4byte tried_unused
+.L_tried_unused_2_06028860:
+    .4byte tried_unused_2

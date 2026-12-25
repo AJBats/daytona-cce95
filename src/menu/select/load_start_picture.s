@@ -64,24 +64,24 @@ load_start_picture:
     bra .L_0602D23A
     nop
 .L_0602D21A:
-    mov.l .L_DAT_060411B4_0602D2C4, r4
+    mov.l .L_start0_bin_name_0602D2C4, r4
     bra .L_0602D236
     mov r10, r5
 .L_0602D220:
-    mov.l .L_DAT_060411C0_0602D2C8, r4
+    mov.l .L_start1_bin_name_0602D2C8, r4
     bra .L_0602D236
     mov r10, r5
 .L_0602D226:
-    mov.l .L_DAT_060411CC_0602D2CC, r4
+    mov.l .L_start2_bin_name_0602D2CC, r4
     bra .L_0602D236
     mov r10, r5
 .L_0602D22C:
-    mov.l .L_DAT_060411D8_0602D2D0, r4
+    mov.l .L_start3_bin_name_0602D2D0, r4
     bra .L_0602D236
     mov r10, r5
 .L_0602D232:
     mov r10, r5
-    mov.l .L_DAT_060411E4_0602D2D4, r4
+    mov.l .L_start4_bin_name_0602D2D4, r4
 .L_0602D236:
     jsr @r11
     nop
@@ -140,10 +140,10 @@ load_start_picture:
     .4byte start_fade_out
 .L_select_substep_0602D298:
     .4byte select_substep
-.L_DAT_06053978_0602D29C:
-    .4byte DAT_06053978
-.L_DAT_06053974_0602D2A0:
-    .4byte DAT_06053974
+.L_rival_cycle_speed_0602D29C:
+    .4byte rival_cycle_speed
+.L_lit_cycle_speed_0602D2A0:
+    .4byte lit_cycle_speed
 .L_pool_0602D2A4:
     .4byte SHARED_CHOSEN
 .L_menu_result_0602D2A8:
@@ -160,16 +160,16 @@ load_start_picture:
     .4byte main_load_file
 .L_pool_0602D2C0:
     .4byte SHARED_COURSE
-.L_DAT_060411B4_0602D2C4:
-    .4byte DAT_060411B4
-.L_DAT_060411C0_0602D2C8:
-    .4byte DAT_060411C0
-.L_DAT_060411CC_0602D2CC:
-    .4byte DAT_060411CC
-.L_DAT_060411D8_0602D2D0:
-    .4byte DAT_060411D8
-.L_DAT_060411E4_0602D2D4:
-    .4byte DAT_060411E4
+.L_start0_bin_name_0602D2C4:
+    .4byte start0_bin_name
+.L_start1_bin_name_0602D2C8:
+    .4byte start1_bin_name
+.L_start2_bin_name_0602D2CC:
+    .4byte start2_bin_name
+.L_start3_bin_name_0602D2D0:
+    .4byte start3_bin_name
+.L_start4_bin_name_0602D2D4:
+    .4byte start4_bin_name
 .L_pool_0602D2D8:
     .4byte 0x00008001
 .L_pool_0602D2DC:

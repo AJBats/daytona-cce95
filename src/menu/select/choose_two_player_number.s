@@ -14,9 +14,9 @@ choose_two_player_number:
     sts.l pr, @-r15
     mov.l .L_pool_0602C7E4, r4
     mov.w @(4, r4), r0
-    mov.l .L_DAT_06052CA9_0602C7E0, r8
+    mov.l .L_number_lowest_0602C7E0, r8
     extu.w r0, r4
-    mov.l .L_DAT_06052CA8_0602C7D8, r9
+    mov.l .L_number_highest_0602C7D8, r9
     mov.l .L_select_state_0602C7E8, r10
     mov.b @r10, r0
     cmp/eq #0x1B, r0
@@ -42,9 +42,9 @@ choose_two_player_number:
 .L_0602C79A:
     mov.b r3, @r8
 .L_0602C79C:
-    mov.l .L_DAT_0605329C_0602C7F0, r11
-    mov.l .L_DAT_0605329A_0602C7F4, r12
-    mov.l .L_DAT_06053298_0602C7F8, r14
+    mov.l .L_number_wait_ticks_0602C7F0, r11
+    mov.l .L_number_flash_ticks_0602C7F4, r12
+    mov.l .L_two_player_number_0602C7F8, r14
     mov.l .L_select_substep_0602C7FC, r2
     mov.b @r2, r0
     extu.b r0, r0
@@ -75,24 +75,24 @@ choose_two_player_number:
     .4byte 0x002862C8
 .L_pool_0602C7D4:
     .4byte 0x002862B6
-.L_DAT_06052CA8_0602C7D8:
-    .4byte DAT_06052CA8
+.L_number_highest_0602C7D8:
+    .4byte number_highest
 .L_clear_box_0602C7DC:
     .4byte clear_box
-.L_DAT_06052CA9_0602C7E0:
-    .4byte DAT_06052CA9
+.L_number_lowest_0602C7E0:
+    .4byte number_lowest
 .L_pool_0602C7E4:
     .4byte main_pads
 .L_select_state_0602C7E8:
     .4byte select_state
 .L_pool_0602C7EC:
     .4byte SHARED_COURSE
-.L_DAT_0605329C_0602C7F0:
-    .4byte DAT_0605329C
-.L_DAT_0605329A_0602C7F4:
-    .4byte DAT_0605329A
-.L_DAT_06053298_0602C7F8:
-    .4byte DAT_06053298
+.L_number_wait_ticks_0602C7F0:
+    .4byte number_wait_ticks
+.L_number_flash_ticks_0602C7F4:
+    .4byte number_flash_ticks
+.L_two_player_number_0602C7F8:
+    .4byte two_player_number
 .L_select_substep_0602C7FC:
     .4byte select_substep
 .L_0602C800:
@@ -250,7 +250,7 @@ choose_two_player_number:
     mov.w .L_wpool_0602C9D6, r2
     tst r4, r2
     bf .L_0602C91E
-    mov.l .L_DAT_06041898_0602C9E4, r3
+    mov.l .L_start_pressed_0602C9E4, r3
     mov.b @r3, r0
     cmp/eq #0x1, r0
     bf .L_0602C948
@@ -262,14 +262,14 @@ choose_two_player_number:
     mov #0x0, r4
     mov.l .L_select_substep_0602C9EC, r3
     mov #0x3, r1
-    mov.l .L_DAT_06053978_0602C9F4, r0
+    mov.l .L_rival_cycle_speed_0602C9F4, r0
     mov #0x3, r2
     mov.b r2, @r3
     mov.w r13, @r12
-    mov.l .L_DAT_06053970_0602C9F0, r2
+    mov.l .L_flash_count_0602C9F0, r2
     mov.b r13, @r2
     mov.l r1, @r0
-    mov.l .L_DAT_06053974_0602C9F8, r3
+    mov.l .L_lit_cycle_speed_0602C9F8, r3
     mov.l .L_pool_0602C9FC, r2
     mov.l r1, @r3
     jsr @r2
@@ -368,18 +368,18 @@ choose_two_player_number:
     .balign 4
 .L_pool_0602C9E0:
     .4byte main_pads
-.L_DAT_06041898_0602C9E4:
-    .4byte DAT_06041898
+.L_start_pressed_0602C9E4:
+    .4byte start_pressed
 .L_pool_0602C9E8:
     .4byte main_play_sound
 .L_select_substep_0602C9EC:
     .4byte select_substep
-.L_DAT_06053970_0602C9F0:
-    .4byte DAT_06053970
-.L_DAT_06053978_0602C9F4:
-    .4byte DAT_06053978
-.L_DAT_06053974_0602C9F8:
-    .4byte DAT_06053974
+.L_flash_count_0602C9F0:
+    .4byte flash_count
+.L_rival_cycle_speed_0602C9F4:
+    .4byte rival_cycle_speed
+.L_lit_cycle_speed_0602C9F8:
+    .4byte lit_cycle_speed
 .L_pool_0602C9FC:
     .4byte main_set_pad_repeat
 .L_pool_0602CA00:
@@ -394,7 +394,7 @@ choose_two_player_number:
     cmp/gt r5, r3
     bf .L_0602CA5C
     mov.w r13, @r12
-    mov.l .L_DAT_06053970_0602CB0C, r3
+    mov.l .L_flash_count_0602CB0C, r3
     mov.b @r3, r1
     add #0x1, r1
     mov.b r1, @r3
@@ -403,9 +403,9 @@ choose_two_player_number:
     cmp/gt r3, r1
     bf .L_0602CA5C
     mov #0x1, r0
-    mov.l .L_DAT_06053978_0602CB10, r1
+    mov.l .L_rival_cycle_speed_0602CB10, r1
     mov.l r0, @r1
-    mov.l .L_DAT_06053974_0602CB14, r3
+    mov.l .L_lit_cycle_speed_0602CB14, r3
     mov.l r0, @r3
     mov.b @r10, r0
     cmp/eq #0x1B, r0

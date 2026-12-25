@@ -10,13 +10,13 @@ FUN_06036E4C:
     mov.l r10, @-r15
     mov.l r9, @-r15
     mov r4, r9
-    mov.l .L_DAT_06056B8C_06036F20, r10
+    mov.l .L_save_files_06036F20, r10
     mov.l r8, @-r15
     sts.l pr, @-r15
     mov r4, r8
     add #-0x4, r15
     mov.b r4, @r15
-    mov.l .L_DAT_06056A20_06036F1C, r4
+    mov.l .L_save_devices_06036F1C, r4
     mov r4, r12
     mov r4, r11
     bra .L_06036EAC
@@ -29,11 +29,11 @@ FUN_06036E4C:
     mov.l .L_backup_select_partition_06036F10, r3
     jsr @r3
     extu.w r4, r4
-    mov.l .L_DAT_060539C0_06036F24, r2
+    mov.l .L_save_file_name_06036F24, r2
     mov r10, r7
     mov.w @r13, r4
     mov #0x4, r6
-    mov.l .L_FUN_06057BD0_06036F28, r3
+    mov.l .L_backup_dir_06036F28, r3
     mov.l @r2, r5
     jsr @r3
     extu.w r4, r4
@@ -54,7 +54,7 @@ FUN_06036E4C:
     add #0x24, r12
     add r3, r10
 .L_06036EAC:
-    mov.l .L_DAT_06056B88_06036F2C, r1
+    mov.l .L_save_file_count_06036F2C, r1
     extu.w r9, r2
     mov.w @r1, r3
     extu.w r3, r3

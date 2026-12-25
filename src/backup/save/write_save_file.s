@@ -28,7 +28,7 @@ write_save_file:
     mov.b r2, @(r0, r15)
     bsr read_clock
     nop
-    mov.l .L_DAT_0603A6B0_0602A38C, r4
+    mov.l .L_clock_now_0602A38C, r4
     mov #0x64, r3
     mov.l .L_pool_0602A390, r2
     mov r15, r1
@@ -126,8 +126,8 @@ write_save_file:
     .4byte save_names
 .L_copy_name_0602A388:
     .4byte copy_name
-.L_DAT_0603A6B0_0602A38C:
-    .4byte DAT_0603A6B0
+.L_clock_now_0602A38C:
+    .4byte clock_now
 .L_pool_0602A390:
     .4byte 0x0000F844
 .L_backup_set_date_0602A394:

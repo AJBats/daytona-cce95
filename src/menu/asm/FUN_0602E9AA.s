@@ -4,7 +4,7 @@
 FUN_0602E9AA:
     mov.w .L_wpool_0602E9B8, r6
     mov.w .L_wpool_0602E9B6, r5
-    mov.l .L_DAT_060418AC_0602EA00, r3
+    mov.l .L_course_picture_colours_0602EA00, r3
     mov.l .L_load_colours_0602EA04, r2
     jmp @r2
     mov.l @r3, r4
@@ -30,25 +30,25 @@ FUN_0602E9AA:
     .4byte 0x25E40000
 .L_copy_bytes_0602E9D8:
     .4byte copy_bytes
-.L_DAT_060418B0_0602E9DC:
-    .4byte DAT_060418B0
-.L_DAT_060418A4_0602E9E0:
-    .4byte DAT_060418A4
-.L_DAT_060532B2_0602E9E4:
-    .4byte DAT_060532B2
-.L_DAT_060532AC_0602E9E8:
-    .4byte DAT_060532AC
-.L_DAT_060532B0_0602E9EC:
-    .4byte DAT_060532B0
-.L_DAT_060532AE_0602E9F0:
-    .4byte DAT_060532AE
+.L_course_picture_size_0602E9DC:
+    .4byte course_picture_size
+.L_course_picture_data_0602E9E0:
+    .4byte course_picture_data
+.L_course_picture_rows_0602E9E4:
+    .4byte course_picture_rows
+.L_course_picture_x_0602E9E8:
+    .4byte course_picture_x
+.L_course_picture_columns_0602E9EC:
+    .4byte course_picture_columns
+.L_course_picture_y_0602E9F0:
+    .4byte course_picture_y
 .L_pool_0602E9F4:
     .4byte 0x25E6C000
-.L_DAT_060418A8_0602E9F8:
-    .4byte DAT_060418A8
+.L_course_picture_map_0602E9F8:
+    .4byte course_picture_map
 .L_put_box_256_0602E9FC:
     .4byte put_box_256
-.L_DAT_060418AC_0602EA00:
-    .4byte DAT_060418AC
+.L_course_picture_colours_0602EA00:
+    .4byte course_picture_colours
 .L_load_colours_0602EA04:
     .4byte load_colours

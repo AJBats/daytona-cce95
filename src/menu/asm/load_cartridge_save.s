@@ -55,10 +55,10 @@ load_cartridge_save:
     .balign 4
 .L_DAT_060410EC_06037984:
     .4byte DAT_060410EC
-.L_DAT_06056A20_06037988:
-    .4byte DAT_06056A20
-.L_FUN_06057BD0_0603798C:
-    .4byte FUN_06057BD0
+.L_save_devices_06037988:
+    .4byte save_devices
+.L_backup_dir_0603798C:
+    .4byte backup_dir
 .L_save_sum_right_06037990:
     .4byte save_sum_right
 .L_read_system_save_06037994:

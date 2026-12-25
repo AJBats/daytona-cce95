@@ -22,8 +22,8 @@ find_save_devices:
     extu.b r0, r0
     tst r14, r0
     bf .L_06036D1C
-    mov.l .L_DAT_06056A14_06036E04, r6
-    mov.l .L_DAT_0605499C_06036E08, r5
+    mov.l .L_save_device_parts_06036E04, r6
+    mov.l .L_backup_work_06036E08, r5
     mov.l .L_pool_06036E0C, r4
     mov.l .L_backup_init_06036E10, r3
     jsr @r3

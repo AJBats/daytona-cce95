@@ -5,7 +5,7 @@ rows_to_settings:
     mov #0x1, r6
     mov.l .L_pool_06035758, r7
     mov.l .L_pool_0603574C, r5
-    mov.l .L_DAT_06053998_06035738, r4
+    mov.l .L_option_values_06035738, r4
     mov.b @r4, r3
     mov.l .L_pool_06035754, r2
     mov.b r3, @r5
@@ -59,7 +59,7 @@ rows_to_settings:
 .L_06035706:
     mov.b r6, @r7
 .L_06035708:
-    mov.l .L_DAT_060539A4_06035744, r4
+    mov.l .L_sound_option_values_06035744, r4
     mov.b @r4, r3
     mov.l .L_pool_0603576C, r2
     mov.b r3, @r2
@@ -84,14 +84,14 @@ rows_to_settings:
     .4byte set_default_records
 .L_DAT_06041836_06035734:
     .4byte DAT_06041836
-.L_DAT_06053998_06035738:
-    .4byte DAT_06053998
+.L_option_values_06035738:
+    .4byte option_values
 .L_DAT_0604182D_0603573C:
     .4byte DAT_0604182D
-.L_DAT_060539A5_06035740:
-    .4byte DAT_060539A5
-.L_DAT_060539A4_06035744:
-    .4byte DAT_060539A4
+.L_sound_option_values_1_06035740:
+    .4byte sound_option_values_1
+.L_sound_option_values_06035744:
+    .4byte sound_option_values
 .L_pool_06035748:
     .4byte main_console_sound_setting
 .L_pool_0603574C:

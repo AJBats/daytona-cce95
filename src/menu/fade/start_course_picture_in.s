@@ -2,7 +2,7 @@
  * Starts course_picture_fade_step towards 0. */
     .global start_course_picture_in
 start_course_picture_in:
-    mov.l .L_DAT_06053982_06034D54, r2
+    mov.l .L_course_picture_fade_06034D54, r2
     mov #0x1, r3
     rts
     mov.b r3, @r2

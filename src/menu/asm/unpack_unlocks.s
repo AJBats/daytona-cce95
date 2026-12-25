@@ -4,13 +4,13 @@
     .global unpack_unlocks
     /* == Ultimate: save_ext_slct == */
 unpack_unlocks:
-    mov.l .L_DAT_060539D0_06037A7C, r4
+    mov.l .L_load_place_06037A7C, r4
     mov.l .L_pool_06037A80, r0
     jmp @r0
     nop
     .balign 4
-.L_DAT_060539D0_06037A7C:
-    .4byte DAT_060539D0
+.L_load_place_06037A7C:
+    .4byte load_place
 .L_pool_06037A80:
     .4byte main_ext_unpack  /* ext_unpack */
 .L_ghosts_differ_06037AC4:

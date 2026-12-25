@@ -9,7 +9,7 @@ unused_matrix_rotate_y:
     and r0, r5
     tst r5, r5
     bt .L_06037DFC
-    mov.l .L_DAT_0603B020_06037E88, r0
+    mov.l .L_sine_table_06037E88, r0
     shlr2 r5
     add r5, r0
     mov.w @r0+, r5

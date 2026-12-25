@@ -65,8 +65,8 @@ clear_records:
     .4byte DAT_0603FD30
 .L_pool_060346EC:
     .4byte SHARED_NEW_LAP
-.L_DAT_06053960_060346F0:
-    .4byte DAT_06053960
+.L_clock_seconds_unused_060346F0:
+    .4byte clock_seconds_unused
 .L_rank_last_race_060346F4:
     .4byte rank_last_race
 .L_pool_060346F8:

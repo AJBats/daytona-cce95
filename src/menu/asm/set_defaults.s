@@ -9,7 +9,7 @@ set_defaults:
     nop
     mov.l .L_DAT_06041836_06035734, r5
     mov #0xC, r7
-    mov.l .L_DAT_06053998_06035738, r4
+    mov.l .L_option_values_06035738, r4
     mov #0x0, r6
 .L_06035654:
     mov.b @r5, r2
@@ -30,7 +30,7 @@ set_defaults:
     mov #0x1, r6
     mov.l .L_DAT_0604182D_0603573C, r5
     mov #0xA, r7
-    mov.l .L_DAT_060539A5_06035740, r4
+    mov.l .L_sound_option_values_1_06035740, r4
 .L_0603567A:
     add #0x3, r6
     mov.b @r5, r2
@@ -47,7 +47,7 @@ set_defaults:
     add #0x1, r5
     bf/s .L_0603567A
     add #0x1, r4
-    mov.l .L_DAT_060539A4_06035744, r2
+    mov.l .L_sound_option_values_06035744, r2
     mov.l .L_pool_06035748, r3
     mov.b @r3, r0
     and #0x1, r0

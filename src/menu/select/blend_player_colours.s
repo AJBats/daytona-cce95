@@ -25,7 +25,7 @@ blend_player_colours:
 .L_0602AD04:
     mov.l .L_pool_0602B068, r0
     mov #0x1F, r7
-    mov.l .L_DAT_06041B38_0602B06C, r9
+    mov.l .L_lit_colours_modem_0602B06C, r9
     mov #0x1F, r13
     mov.w @r0, r0
     mov #0x1F, r14
@@ -57,7 +57,7 @@ blend_player_colours:
 .L_0602AD42:
     mov #0x0, r1
     mov.l r12, @(4, r15)
-    mov.l .L_DAT_06052C44_0602B070, r0
+    mov.l .L_rival_colours_modem_0602B070, r0
     add r12, r0
     mov.l r0, @-r15
     mov.l @(8, r15), r3
@@ -110,7 +110,7 @@ blend_player_colours:
     add r3, r1
     cmp/gt r1, r0
     addc r0, r1
-    mov.l .L_DAT_06052C44_0602B070, r0
+    mov.l .L_rival_colours_modem_0602B070, r0
     shar r1
     or r1, r2
     or r5, r2
@@ -170,7 +170,7 @@ blend_player_colours:
     or r1, r2
     or r5, r2
     mov.w r2, @(r0, r12)
-    mov.l .L_DAT_06052C44_0602B070, r0
+    mov.l .L_rival_colours_modem_0602B070, r0
     add #0x2, r12
     mov.l r12, @(4, r15)
     mov r12, r3
@@ -235,7 +235,7 @@ blend_player_colours:
 .L_0602AEA4:
     mov.l .L_pool_0602B074, r8
     mov r11, r0
-    mov.l .L_DAT_06052C64_0602B078, r9
+    mov.l .L_rival_colours_modem_lit_0602B078, r9
     mov r10, r12
     mov.b r0, @(8, r15)
 .L_0602AEAE:
@@ -425,7 +425,7 @@ blend_player_colours:
     bra .L_0602AEAE
     nop
 .L_0602B020:
-    mov.l .L_DAT_06052C84_0602B07C, r8
+    mov.l .L_rival_colours_modem_player_2_0602B07C, r8
     mov r11, r9
     mov r10, r12
     mov.l .L_pool_0602B080, r10
@@ -465,16 +465,16 @@ blend_player_colours:
     .4byte SHARED_MODE
 .L_pool_0602B068:
     .4byte 0x0028CEDC
-.L_DAT_06041B38_0602B06C:
-    .4byte DAT_06041B38
-.L_DAT_06052C44_0602B070:
-    .4byte DAT_06052C44
+.L_lit_colours_modem_0602B06C:
+    .4byte lit_colours_modem
+.L_rival_colours_modem_0602B070:
+    .4byte rival_colours_modem
 .L_pool_0602B074:
     .4byte 0x0028CE40
-.L_DAT_06052C64_0602B078:
-    .4byte DAT_06052C64
-.L_DAT_06052C84_0602B07C:
-    .4byte DAT_06052C84
+.L_rival_colours_modem_lit_0602B078:
+    .4byte rival_colours_modem_lit
+.L_rival_colours_modem_player_2_0602B07C:
+    .4byte rival_colours_modem_player_2
 .L_pool_0602B080:
     .4byte 0x002C7CB0
 .L_0602B084:
@@ -636,7 +636,7 @@ blend_player_colours:
 .L_0602B1B8:
     mov.l .L_pool_0602B55C, r0
     mov #0x1F, r7
-    mov.l .L_DAT_06041B18_0602B560, r8
+    mov.l .L_lit_colours_link_0602B560, r8
     mov #0x1F, r13
     mov.w @r0, r0
     mov #0x1F, r14
@@ -668,7 +668,7 @@ blend_player_colours:
 .L_0602B1F6:
     mov #0x0, r1
     mov.l r12, @(4, r15)
-    mov.l .L_DAT_06052C04_0602B564, r0
+    mov.l .L_rival_colours_link_0602B564, r0
     add r12, r0
     mov.l r0, @-r15
     mov.l @(8, r15), r3
@@ -721,7 +721,7 @@ blend_player_colours:
     add r3, r1
     cmp/gt r1, r0
     addc r0, r1
-    mov.l .L_DAT_06052C04_0602B564, r0
+    mov.l .L_rival_colours_link_0602B564, r0
     shar r1
     or r1, r2
     or r5, r2
@@ -781,7 +781,7 @@ blend_player_colours:
     or r1, r2
     or r5, r2
     mov.w r2, @(r0, r12)
-    mov.l .L_DAT_06052C04_0602B564, r0
+    mov.l .L_rival_colours_link_0602B564, r0
     add #0x2, r12
     mov.l r12, @(4, r15)
     mov r12, r3
@@ -847,7 +847,7 @@ blend_player_colours:
     mov.l .L_pool_0602B568, r8
     mov r11, r9
     mov r10, r12
-    mov.l .L_DAT_06052C24_0602B56C, r10
+    mov.l .L_rival_colours_link_lit_0602B56C, r10
 .L_0602B360:
     mov.l r12, @(4, r15)
     mov r10, r0
@@ -1028,9 +1028,9 @@ blend_player_colours:
     nop
 .L_0602B4C2:
     mov #0x10, r0
-    mov.l .L_DAT_06042372_0602B570, r9
+    mov.l .L_lit_cycles_0602B570, r9
     mov.b r11, @(r0, r15)
-    mov.l .L_DAT_06052A24_0602B574, r10
+    mov.l .L_rival_cycles_0602B574, r10
 .L_0602B4CA:
     mov #0x0, r11
     mov r11, r6
@@ -1109,18 +1109,18 @@ blend_player_colours:
     .balign 4
 .L_pool_0602B55C:
     .4byte 0x0028CE9C
-.L_DAT_06041B18_0602B560:
-    .4byte DAT_06041B18
-.L_DAT_06052C04_0602B564:
-    .4byte DAT_06052C04
+.L_lit_colours_link_0602B560:
+    .4byte lit_colours_link
+.L_rival_colours_link_0602B564:
+    .4byte rival_colours_link
 .L_pool_0602B568:
     .4byte 0x0028CE20
-.L_DAT_06052C24_0602B56C:
-    .4byte DAT_06052C24
-.L_DAT_06042372_0602B570:
-    .4byte DAT_06042372
-.L_DAT_06052A24_0602B574:
-    .4byte DAT_06052A24
+.L_rival_colours_link_lit_0602B56C:
+    .4byte rival_colours_link_lit
+.L_lit_cycles_0602B570:
+    .4byte lit_cycles
+.L_rival_cycles_0602B574:
+    .4byte rival_cycles
 .L_0602B578:
     mov.l @r15+, r3
     add #0x2, r6

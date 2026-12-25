@@ -10,7 +10,7 @@ set_records_page:
     bf/s .L_0603302A
     mov r5, r6
     mov r6, r4
-    mov.l .L_DAT_0603FD1B_060330A8, r5
+    mov.l .L_records_page_first_060330A8, r5
     mov r7, r6
     add #0x3, r6
     cmp/hs r6, r4

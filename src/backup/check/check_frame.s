@@ -31,9 +31,9 @@ check_frame:
     jsr @r3
     nop
     mov #0x3, r3
-    mov.l .L_DAT_06036F3A_06028070, r1
+    mov.l .L_check_unused_3_06028070, r1
     mov.l .L_error_state_0602806C, r2
-    mov.l .L_DAT_06036F38_06028074, r0
+    mov.l .L_check_unused_06028074, r0
     mov.b r12, @r2
     mov.w r3, @r1
     mov.b r12, @r0
@@ -41,7 +41,7 @@ check_frame:
     mov.b r11, @r9
     mov.l .L_messages_loaded_06028078, r3
     mov.b r12, @r3
-    mov.l .L_DAT_06036F3D_0602807C, r2
+    mov.l .L_message_waits_0602807C, r2
     mov.b r12, @r2
     mov.l .L_message_shown_06028080, r1
     mov.l .L_setup_vdp2_06028084, r3
@@ -54,7 +54,7 @@ check_frame:
     tst r0, r0
     bt .L_06028098
     mov.l .L_pool_06028090, r5
-    mov.l .L_DAT_060367B4_06028094, r4
+    mov.l .L_logo2_dat_name_06028094, r4
     bra .L_0602809C
     nop
     .balign 4
@@ -68,14 +68,14 @@ check_frame:
     .4byte link_reset
 .L_error_state_0602806C:
     .4byte error_state
-.L_DAT_06036F3A_06028070:
-    .4byte DAT_06036F3A
-.L_DAT_06036F38_06028074:
-    .4byte DAT_06036F38
+.L_check_unused_3_06028070:
+    .4byte check_unused_3
+.L_check_unused_06028074:
+    .4byte check_unused
 .L_messages_loaded_06028078:
     .4byte messages_loaded
-.L_DAT_06036F3D_0602807C:
-    .4byte DAT_06036F3D
+.L_message_waits_0602807C:
+    .4byte message_waits
 .L_message_shown_06028080:
     .4byte message_shown
 .L_setup_vdp2_06028084:
@@ -86,11 +86,11 @@ check_frame:
     .4byte 0x25F80000
 .L_pool_06028090:
     .4byte 0x00220000
-.L_DAT_060367B4_06028094:
-    .4byte DAT_060367B4
+.L_logo2_dat_name_06028094:
+    .4byte logo2_dat_name
 .L_06028098:
     mov.l .L_pool_060280E0, r5
-    mov.l .L_DAT_060367C0_060280E4, r4
+    mov.l .L_logo_dat_name_060280E4, r4
 .L_0602809C:
     mov.l .L_pool_060280E8, r2
     jsr @r2
@@ -137,8 +137,8 @@ check_frame:
 .L_base_060280E0:
 .L_pool_060280E0:
     .4byte 0x00220000
-.L_DAT_060367C0_060280E4:
-    .4byte DAT_060367C0
+.L_logo_dat_name_060280E4:
+    .4byte logo_dat_name
 .L_pool_060280E8:
     .4byte main_load_file
 .L_link_step_060280EC:

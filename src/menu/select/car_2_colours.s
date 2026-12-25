@@ -4,14 +4,14 @@
 car_2_colours:
     mov.l r14, @-r15
     mov #0x1E, r0
-    mov.l .L_DAT_06053690_060305BC, r1
+    mov.l .L_car_2_cycle_speed_060305BC, r1
     mov.l r13, @-r15
     mov.l r12, @-r15
     mov.l r11, @-r15
     mov.l r10, @-r15
     mov.l r9, @-r15
     sts.l pr, @-r15
-    mov.l .L_DAT_06053680_060305B8, r12
+    mov.l .L_car_2_cycle_place_060305B8, r12
     mov.l @r1, r3
     mov.l @r12, r2
     add r3, r2
@@ -23,7 +23,7 @@ car_2_colours:
     mov #0x0, r3
     mov.l r3, @r12
 .L_060304FC:
-    mov.l .L_DAT_060532F8_060305B0, r14
+    mov.l .L_dimmed_cycles_1_060305B0, r14
     mov #0x10, r9
     mov.l .L_set_cycled_colour_060305B4, r10
     mov #0x31, r13

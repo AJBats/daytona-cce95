@@ -29,7 +29,7 @@ FUN_0602BD8A:
     .4byte 0x2010001F
 .L_pool_0602BDB8:
     .4byte 0x20100023
-.L_DAT_0603FFD8_0602BDBC:
-    .4byte DAT_0603FFD8
+.L_clock_now_0602BDBC:
+    .4byte clock_now
 .L_pool_0602BDC0:
     .4byte 0x20100027

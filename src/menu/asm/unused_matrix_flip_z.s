@@ -1,7 +1,8 @@
-/* FUN_06037D7C: CCE's 06037D7C-06037D8F
+/* unused_matrix_flip_z: CCE's 06037D7C-06037D8F
+ * The same code as the backup program's unused_matrix_flip_z.
  * Nothing in the program leads here. */
-    .global FUN_06037D7C
-FUN_06037D7C:
+    .global unused_matrix_flip_z
+unused_matrix_flip_z:
     mov.l @(8, r4), r0
     mov.l @(24, r4), r1
     mov.l @(40, r4), r2

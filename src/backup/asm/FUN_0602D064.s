@@ -2,7 +2,7 @@
  * Nothing in the program leads here. */
     .global FUN_0602D064
 FUN_0602D064:
-    mov.l .L_DAT_0603E2FC_0602D09C, r2
+    mov.l .L_third_blend_0602D09C, r2
     mov.w @r2, r3
     mov.l .L_pool_0602D08C, r1
     shll8 r3
@@ -11,25 +11,25 @@ FUN_0602D064:
     .balign 4
 .L_pool_0602D070:
     .4byte 0x25F80108
-.L_DAT_0603E2EE_0602D074:
-    .4byte DAT_0603E2EE
-.L_DAT_0603E2F0_0602D078:
-    .4byte DAT_0603E2F0
-.L_DAT_0603E300_0602D07C:
-    .4byte DAT_0603E300
-.L_DAT_0603E2F4_0602D080:
-    .4byte DAT_0603E2F4
-.L_DAT_0603E2F6_0602D084:
-    .4byte DAT_0603E2F6
-.L_DAT_0603E302_0602D088:
-    .4byte DAT_0603E302
+.L_course_picture_fade_0602D074:
+    .4byte course_picture_fade
+.L_course_picture_blend_0602D078:
+    .4byte course_picture_blend
+.L_course_picture_blend_low_0602D07C:
+    .4byte course_picture_blend_low
+.L_mode_fade_0602D080:
+    .4byte mode_fade
+.L_mode_blend_0602D084:
+    .4byte mode_blend
+.L_mode_blend_high_0602D088:
+    .4byte mode_blend_high
 .L_pool_0602D08C:
     .4byte 0x25F8010A
 .L_mode_fade_speed_0602D090:
     .4byte mode_fade_speed
-.L_DAT_0603E2FE_0602D094:
-    .4byte DAT_0603E2FE
-.L_DAT_0603E2FA_0602D098:
-    .4byte DAT_0603E2FA
-.L_DAT_0603E2FC_0602D09C:
-    .4byte DAT_0603E2FC
+.L_third_fade_speed_0602D094:
+    .4byte third_fade_speed
+.L_third_fade_0602D098:
+    .4byte third_fade
+.L_third_blend_0602D09C:
+    .4byte third_blend

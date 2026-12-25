@@ -4,7 +4,7 @@
 link_reset:
     mov.l r14, @-r15
     mov #0x0, r14
-    mov.l .L_DAT_0603EB48_060350F8, r3
+    mov.l .L_link_checks_on_060350F8, r3
     sts.l pr, @-r15
     mov.b r14, @r3
     mov.l .L_pool_060350FC, r2

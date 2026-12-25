@@ -1,6 +1,6 @@
-/* DAT_0604833C: CCE's 0604833C-0604C73F, data */
-    .global DAT_0604833C
-DAT_0604833C:
+/* sine_table: CCE's 0604833C-0604C73F, data */
+    .global sine_table
+sine_table:
 .L_wpool_0604833C:
     .2byte 0x0000
 .L_wpool_0604833E:

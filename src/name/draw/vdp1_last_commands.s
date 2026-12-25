@@ -10,7 +10,7 @@ vdp1_last_commands:
     add #0x20, r4
     mov.w .L_wpool_06035BA6, r0
     mov.w r0, @(0, r4)
-    mov.l .L_DAT_06040820_06035BA8, r0
+    mov.l .L_VDP1_LIST_ENDS_06035BA8, r0
     mov.l r4, @r0
     rts
     mov.l r4, @(4, r0)
@@ -19,5 +19,5 @@ vdp1_last_commands:
 .L_wpool_06035BA6:
     .2byte 0x8000
     .balign 4
-.L_DAT_06040820_06035BA8:
-    .4byte DAT_06040820
+.L_VDP1_LIST_ENDS_06035BA8:
+    .4byte VDP1_LIST_ENDS
