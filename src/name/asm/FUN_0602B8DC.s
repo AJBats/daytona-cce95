@@ -33,7 +33,7 @@ FUN_0602B8DC:
     mov r10, r7
     mov.w @r13, r4
     mov #0x4, r6
-    mov.l .L_FUN_06040AB8_0602B9B8, r3
+    mov.l .L_backup_dir_0602B9B8, r3
     mov.l @r2, r5
     jsr @r3
     extu.w r4, r4

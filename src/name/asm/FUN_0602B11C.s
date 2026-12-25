@@ -20,6 +20,6 @@ FUN_0602B11C:
     tst r4, r0
     bf .L_0602B132
     mov.l .L_ghost_name_0602B22C, r5
-    mov.l .L_FUN_06040A8A_0602B228, r3
+    mov.l .L_backup_delete_0602B228, r3
     jmp @r3
     mov #0x1, r4

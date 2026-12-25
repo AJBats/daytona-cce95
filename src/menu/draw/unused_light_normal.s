@@ -70,7 +70,7 @@ unused_light_normal:
     cmp/gt r1, r2
     bt .L_06038DFC
     mov #0x60, r10
-    bsr FUN_06038964
+    bsr polygon_quad_whole
     add r14, r10
     mov #0x70, r10
     add r14, r10
@@ -85,7 +85,7 @@ unused_light_normal:
     nop
 .L_06038DFC:
     mov #0x70, r10
-    bsr FUN_06038964
+    bsr polygon_quad_whole
     add r14, r10
     mov #0x60, r10
     add r14, r10
@@ -112,7 +112,7 @@ unused_light_normal:
     cmp/gt r1, r2
     bt .L_06038E48
     mov #0x60, r11
-    bsr FUN_06038964
+    bsr polygon_quad_whole
     add r14, r11
     mov #0x70, r11
     add r14, r11
@@ -125,7 +125,7 @@ unused_light_normal:
     add r14, r12
 .L_06038E48:
     mov #0x70, r11
-    bsr FUN_06038964
+    bsr polygon_quad_whole
     add r14, r11
     mov #0x70, r10
     add r14, r10
@@ -169,7 +169,7 @@ unused_light_normal:
     cmp/gt r1, r2
     bt .L_06038EB8
     mov #0x60, r12
-    bsr FUN_06038964
+    bsr polygon_quad_whole
     add r14, r12
     mov r11, r10
     mov #0x70, r11
@@ -184,7 +184,7 @@ unused_light_normal:
     nop
 .L_06038EB8:
     mov #0x70, r12
-    bsr FUN_06038964
+    bsr polygon_quad_whole
     add r14, r12
     mov r13, r10
     mov #0x70, r11
@@ -251,7 +251,7 @@ unused_light_normal:
     cmp/gt r1, r2
     bt .L_06038F54
     mov #0x60, r13
-    bsr FUN_06038964
+    bsr polygon_quad_whole
     add r14, r13
     mov #0x60, r10
     add r14, r10
@@ -266,7 +266,7 @@ unused_light_normal:
     nop
 .L_06038F54:
     mov #0x70, r13
-    bsr FUN_06038964
+    bsr polygon_quad_whole
     add r14, r13
     mov #0x70, r11
     add r14, r11

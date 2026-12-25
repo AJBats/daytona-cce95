@@ -44,7 +44,7 @@ FUN_0602BA00:
     shll2 r0
     shll r0
     add r3, r0
-    mov.l .L_FUN_06040A58_0602BA88, r3
+    mov.l .L_backup_read_0602BA88, r3
     shll2 r0
     exts.w r0, r4
     mov.l .L_DAT_0603F8CC_0602BA84, r0
@@ -57,8 +57,8 @@ FUN_0602BA00:
     mov.l @r15+, r14
     .2byte 0xFFFF
     .balign 4
-.L_FUN_06040AB8_0602BA6C:
-    .4byte FUN_06040AB8
+.L_backup_dir_0602BA6C:
+    .4byte backup_dir
 .L_DAT_0603FA34_0602BA70:
     .4byte DAT_0603FA34
 .L_DAT_0603C86C_0602BA74:
@@ -71,5 +71,5 @@ FUN_0602BA00:
     .4byte divide_long
 .L_DAT_0603F8CC_0602BA84:
     .4byte DAT_0603F8CC
-.L_FUN_06040A58_0602BA88:
-    .4byte FUN_06040A58
+.L_backup_read_0602BA88:
+    .4byte backup_read

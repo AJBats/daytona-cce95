@@ -6,7 +6,7 @@ FUN_06038370:
     mov.l .L_FUN_06057C00_060383B0, r14
     ldc r14, gbr
     mov.w .L_wpool_06038390, r0
-    bsr FUN_0603846C
+    bsr set_lens_ratio
     mov.w r0, @(140, gbr)
     lds.l @r15+, pr
     rts

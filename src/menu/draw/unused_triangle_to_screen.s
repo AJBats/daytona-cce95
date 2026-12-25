@@ -32,7 +32,7 @@ unused_triangle_to_screen:
     or r0, r9
     mov r12, r13
     lds.l @r15+, pr
-    bra FUN_06039BAE
+    bra guard_band_clip
     mov #0x3, r4
 .L_06039800:
     bra FUN_06039888
@@ -88,7 +88,7 @@ unused_triangle_to_screen:
     shll8 r9
     bsr unused_point_outside_bits
     mov r13, r4
-    bra FUN_06039C04
+    bra cut_to_screen
     lds.l @r15+, pr
     nop
 .L_06039868:
@@ -136,7 +136,7 @@ FUN_06039888:
     shll8 r9
     or r0, r9
     mov r12, r13
-    bra FUN_06039C04
+    bra cut_to_screen
     lds.l @r15+, pr
 .L_060398C0:
     mov.b @(4, r7), r0

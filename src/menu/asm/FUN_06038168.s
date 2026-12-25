@@ -14,7 +14,7 @@ FUN_0603816C:
     dt r7
     bf/s .L_06038172
     add #0x4, r2
-    bsr FUN_0603846C
+    bsr set_lens_ratio
     ldc r14, gbr
     bsr unused_facing_test_mirror
     mov #0x0, r4

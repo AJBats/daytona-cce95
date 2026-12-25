@@ -35,8 +35,8 @@ FUN_0602B97C:
     .4byte DAT_0603FA38
 .L_DAT_0603C86C_0602B9B4:
     .4byte DAT_0603C86C
-.L_FUN_06040AB8_0602B9B8:
-    .4byte FUN_06040AB8
+.L_backup_dir_0602B9B8:
+    .4byte backup_dir
 .L_DAT_0603FA34_0602B9BC:
     .4byte DAT_0603FA34
 .L_0602B9C0:
@@ -50,7 +50,7 @@ FUN_0602B97C:
     mov r13, r7
     mov.w @r14, r4
     mov #0x4, r6
-    mov.l .L_FUN_06040AB8_0602BA6C, r3
+    mov.l .L_backup_dir_0602BA6C, r3
     jsr @r3
     extu.w r4, r4
     add #0x1, r11

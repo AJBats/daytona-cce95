@@ -33,7 +33,7 @@ unused_quad_to_screen:
     bsr unused_point_outside_bits
     mov r13, r4
     lds.l @r15+, pr
-    bra FUN_06039BAE
+    bra guard_band_clip
     mov #0x4, r4
     nop
 .L_0603976C:

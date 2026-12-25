@@ -70,7 +70,7 @@ DAT_0602F640:
     mov.l r2, @(16, r7)
     mov.l r3, @(20, r7)
     mov.l r4, @(24, r7)
-    bsr FUN_0602F090
+    bsr command_first_corner
     nop
     mov r7, r6
     add #0x20, r7
@@ -90,7 +90,7 @@ DAT_0602F640:
     mov.l r2, @(16, r7)
     mov.l r3, @(20, r7)
     mov.l r3, @(24, r7)
-    bsr FUN_0602F090
+    bsr command_first_corner
     nop
     mov #0x8, r0
     mov.b r0, @(155, gbr)
@@ -107,7 +107,7 @@ DAT_0602F640:
     mov.l r2, @(16, r7)
     mov.l r3, @(20, r7)
     mov.l r4, @(24, r7)
-    bsr FUN_0602F090
+    bsr command_first_corner
     nop
     mov r7, r6
     add #0x20, r7
@@ -127,7 +127,7 @@ DAT_0602F640:
     mov.l r2, @(16, r7)
     mov.l r3, @(20, r7)
     mov.l r3, @(24, r7)
-    bsr FUN_0602F090
+    bsr command_first_corner
     nop
     mov #0x8, r0
     mov.b r0, @(155, gbr)
@@ -148,7 +148,7 @@ DAT_0602F640:
     mov.l r2, @(16, r7)
     mov.l r3, @(20, r7)
     mov.l r4, @(24, r7)
-    bsr FUN_0602F090
+    bsr command_first_corner
     nop
     mov r7, r6
     add #0x20, r7
@@ -169,7 +169,7 @@ DAT_0602F640:
     mov.l r2, @(16, r7)
     mov.l r3, @(20, r7)
     mov.l r4, @(24, r7)
-    bsr FUN_0602F090
+    bsr command_first_corner
     nop
     mov #0x8, r0
     mov.b r0, @(155, gbr)
@@ -186,7 +186,7 @@ DAT_0602F640:
     mov.l r2, @(16, r7)
     mov.l r3, @(20, r7)
     mov.l r4, @(24, r7)
-    bsr FUN_0602F090
+    bsr command_first_corner
     nop
     mov r7, r6
     add #0x20, r7
@@ -207,7 +207,7 @@ DAT_0602F640:
     mov.l r2, @(16, r7)
     mov.l r3, @(20, r7)
     mov.l r4, @(24, r7)
-    bsr FUN_0602F090
+    bsr command_first_corner
     nop
     mov #0x8, r0
     mov.b r0, @(155, gbr)
@@ -225,7 +225,7 @@ DAT_0602F640:
     mov.l r2, @(16, r7)
     mov.l r3, @(20, r7)
     mov.l r4, @(24, r7)
-    bsr FUN_0602F090
+    bsr command_first_corner
     nop
     mov r7, r6
     add #0x20, r7
@@ -246,7 +246,7 @@ DAT_0602F640:
     mov.l r2, @(16, r7)
     mov.l r3, @(20, r7)
     mov.l r4, @(24, r7)
-    bsr FUN_0602F090
+    bsr command_first_corner
     nop
     mov r7, r6
     add #0x20, r7
@@ -266,7 +266,7 @@ DAT_0602F640:
     mov.l r2, @(16, r7)
     mov.l r3, @(20, r7)
     mov.l r3, @(24, r7)
-    bsr FUN_0602F090
+    bsr command_first_corner
     nop
     mov #0xC, r0
     mov.b r0, @(155, gbr)
@@ -284,7 +284,7 @@ DAT_0602F640:
     mov.l r2, @(16, r7)
     mov.l r3, @(20, r7)
     mov.l r4, @(24, r7)
-    bsr FUN_0602F090
+    bsr command_first_corner
     nop
     mov r7, r6
     add #0x20, r7
@@ -305,7 +305,7 @@ DAT_0602F640:
     mov.l r2, @(16, r7)
     mov.l r3, @(20, r7)
     mov.l r4, @(24, r7)
-    bsr FUN_0602F090
+    bsr command_first_corner
     nop
     mov r7, r6
     add #0x20, r7
@@ -326,7 +326,7 @@ DAT_0602F640:
     mov.l r2, @(16, r7)
     mov.l r3, @(20, r7)
     mov.l r4, @(24, r7)
-    bsr FUN_0602F090
+    bsr command_first_corner
     nop
     mov #0xC, r0
     mov.b r0, @(155, gbr)

@@ -23,7 +23,7 @@ FUN_0603833C:
     mov.l .L_DAT_06057800_060383AC, r14
     ldc r14, gbr
     mov.w .L_wpool_06038390, r0
-    bsr FUN_0603846C
+    bsr set_lens_ratio
     mov.w r0, @(140, gbr)
     lds.l @r15+, pr
     rts

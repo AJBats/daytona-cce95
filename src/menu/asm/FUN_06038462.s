@@ -3,5 +3,5 @@
     .global FUN_06038462
 FUN_06038462:
     mov r4, r0
-    bra FUN_0603846C
+    bra set_lens_ratio
     mov.w r0, @(140, gbr)

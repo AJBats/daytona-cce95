@@ -6,11 +6,11 @@ unused_vdp1_setup_two_player:
     mov.l .L_DAT_06057940_0603A7EC, r1
     mov #0x1, r0
     mov.l .L_pool_0603A7F0, r4
-    bsr FUN_0603A820
+    bsr vdp1_whole_screen_command
     mov.b r0, @r1
     mov.w .L_wpool_0603A7E6, r2
     mov.w .L_wpool_0603A7E8, r3
-    bsr FUN_0603A888
+    bsr vdp1_begin_commands
     nop
     mov.w .L_wpool_0603A7E4, r0
     mov.w r0, @(0, r4)

@@ -10,7 +10,7 @@ unused_render_context_master_call:
     mov.l r9, @-r15
     mov.l r8, @-r15
     sts.l pr, @-r15
-    bsr FUN_0602D728
+    bsr render_context_init
     nop
     lds.l @r15+, pr
     mov.l @r15+, r8

@@ -44,7 +44,7 @@ FUN_06036F70:
     shll2 r0
     shll r0
     add r3, r0
-    mov.l .L_FUN_06057B70_06036FF8, r3
+    mov.l .L_backup_read_06036FF8, r3
     shll2 r0
     exts.w r0, r4
     mov.l .L_DAT_06056A20_06036FF4, r0
@@ -71,5 +71,5 @@ FUN_06036F70:
     .4byte divide_long
 .L_DAT_06056A20_06036FF4:
     .4byte DAT_06056A20
-.L_FUN_06057B70_06036FF8:
-    .4byte FUN_06057B70
+.L_backup_read_06036FF8:
+    .4byte backup_read
