@@ -55,3 +55,8 @@ gfs_set_copy_amount:
     lds.l @r15+, pr
     rts
     mov.l @r15+, r14
+    .balign 4
+.L_gfs_memory_0600AFD4:
+    .4byte gfs_memory
+.L_copy_set_amount_0600AFDC:
+    .4byte copy_set_amount

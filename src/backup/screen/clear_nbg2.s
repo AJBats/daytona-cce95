@@ -10,3 +10,16 @@ clear_nbg2:
     mov #0x10, r5
     bra fill_map_palette
     lds.l @r15+, pr
+    .balign 4
+.L_pool_0602BC04:
+    .4byte VDP2_MPABN2
+.L_pool_0602BC08:
+    .4byte VDP2_MPCDN2
+.L_pool_0602BC0C:
+    .4byte VDP2_MPABN3
+.L_pool_0602BC10:
+    .4byte VDP2_MPCDN3
+.L_pool_0602BC30:
+    .4byte MAP_NBG2
+.L_pool_0602BC34:
+    .4byte MAP_NBG2_RIGHT

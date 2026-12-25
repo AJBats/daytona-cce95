@@ -18,8 +18,8 @@ of data, `== Ultimate: <change> ==` marks our changes. What differs:
   code cannot tell (what a picture says, what a number stands for) the note says "a guess" or "not in the code".
   None of the names come from an older map. Functions that are the same, instruction for instruction, as one in the
   race program have its name.
-- **More than half of the functions are never used:** the menu carries the same drawing and matrix code as the race
-  and calls little of it. Their files say so, or their names start with `unused_`.
+- **The code nothing can reach is out:** 265 functions, 19,613 bytes, in `src/unused/menu` (tools/dead_code.py). The menu carried
+  the same drawing and matrix code as the race and called little of it.
 
 The folders: title (logos, the title), mode (the menu of six), select (course, car, race type), link, records,
 options, save and bup (the save and the BIOS's backup library), screen and text (drawing on VDP2), fade; matrix, math,

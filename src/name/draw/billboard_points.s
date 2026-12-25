@@ -62,3 +62,5 @@ FUN_06034906:
     mov.l r3, @(36, r10)
     rts
     mov.l r3, @(52, r10)
+.L_wpool_0603499A:
+    .2byte 0xFF00

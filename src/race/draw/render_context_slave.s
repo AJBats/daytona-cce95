@@ -434,3 +434,8 @@ DAT_060454AC:
     .2byte 0x0000
 .L_wpool_0604556A:
     .2byte 0x0000
+    .balign 4
+.L_pool_06045594:
+    .4byte DAT_060453EC
+.L_pool_06045598:
+    .4byte RENDER_MASTER

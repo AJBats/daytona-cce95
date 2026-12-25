@@ -178,3 +178,10 @@ make_gradient:
     mov.l @r15+, r13
     rts
     mov.l @r15+, r14
+    .balign 4
+.L_pool_0602CFF8:
+    .4byte COLOUR_RAM
+.L_divide_long_0602CFFC:
+    .4byte divide_long
+.L_pool_0602D000:
+    .4byte main_divide_long

@@ -63,3 +63,10 @@ DAT_0604680E:
     mov.l r3, @(36, r10)
     rts
     mov.l r3, @(52, r10)
+.L_wpool_060468A2:
+    .2byte 0xFF00
+    .balign 4
+.L_pool_060468A4:
+    .4byte RENDER_MASTER
+.L_pool_060468A8:
+    .4byte RENDER_SLAVE

@@ -44,6 +44,7 @@ from concurrent.futures import ProcessPoolExecutor
 import numpy as np
 
 sys.path.insert(0, os.path.dirname(__file__))
+import race_syms  # noqa: E402
 import soundlab  # noqa: E402
 
 # boot frames a second or so before each demo's cut (Three Seven, Dinosaur
@@ -55,7 +56,7 @@ LENGTH = [2900, 2900, 2720]
 FLAGS, MATRIX, VIEW_END = 0x0605173C, 0x0605450C, 0x0605453C
 BLOCK_MODELS = 0x06051738
 SECTOR_MAP = 0x06054934     # the course's sector map (CSn_BLK.BIN): a block per sector record
-PLACES = 0x0604EDC8         # where a placed block of kind k (its record's byte 3) goes: k - 1 x 12 bytes
+PLACES = race_syms.labels()['DAT_0604EDC8']     # where a placed block of kind k (its record's byte 3) goes: k - 1 x 12 bytes
 CONTEXT = 0x06057800
 LENS = 0x0605788C
 W, H, CX, CY, RES = 352, 224, 176, 135, 2

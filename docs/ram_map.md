@@ -6,6 +6,9 @@ and that no two things share a place without saying when.
 
 - **Only one of the six programs is loaded at a time**, at 06028000. The main program stays. So a place can hold one
   thing in the race and another in the menu.
+- **Course 0 to 4** is the number in a file's name (CSn_COL.BIN) and in 002FC22F: 0 Three Seven Speedway, 1 Dinosaur Canyon,
+  2 Sea-Side Street Galaxy, 3 National Park Speedway, 4 Desert City. The menu lists them in this order, so the largest,
+  course 2, is the third on the select screen. (Looked at in the emulator: the third line loads course 2.)
 - **The names in brackets** are in the source: src/memory.s has what every program sees, src/&lt;program&gt;/memory.s
   its own places, src/shared.s the block that all share. A program's variables are labels in it (the race's in src/race/ram.s).
 - **To ask about one address:** `python3 tools/ram_map.py 002FC233`. It says which program has what there.
@@ -77,13 +80,14 @@ and that no two things share a place without saying when.
 |---|---|---|---|---|
 | 06000000 | 06000FFF | 4.0 KB | all | The BIOS's: the CPUs' tables of interrupts, its routines' addresses (the SYS_ names) and its variables. The slave CPU's stack goes down from its end; the recording saw it reach 06000E88. |
 | 06001000 | 06001FFF | 4.0 KB | all | The master CPU's stack, down from 06002000 (MASTER_STACK). The recording saw it reach 06001D90. |
-| 06002000 | 06003EFF | 7.8 KB | all | The disc's first file, which the BIOS reads: Sega's start code, and the modem library's table of routines at 06002F9C (the XBAND_ names). |
+| 06002000 | 06002EFF | 3.8 KB | all | The disc's first sectors, which the BIOS reads: Sega's start code. |
+| 06002F00 | 06003EFF | 4.0 KB | all | The modem library, GAMEINFO/XBLIBNET.BIN, with its table of routines at 06002F9C (the XBAND_ names). It is here on every start, modem or not: the disc's first file (0 in the root) writes it behind the start code, DAYT_IP.BIN. |
 | 06003F00 | 06003F0B | 12 | all | What the slave CPU did: how far its command list goes (SLAVE_LIST_END), and two words for unused code. |
-| 06003F0C | 060050FF | 4.5 KB | all | The rest of the disc's first file. Once the game runs nothing in our source uses it but the modem library. |
+| 06003F0C | 060050FF | 4.5 KB | all | The rest of the modem library, to 060050C5. Nothing else in our source uses it. |
 | 06005100 | 06005117 | 24 | all | What the slave CPU is to do: the routine (SLAVE_ROUTINE), and what the race hands to it. |
 | 06005118 | 060051FF | 232 | all | **Free:** before the main program. |
-| 06005200 | 06019A11 | 82 KB | all | The main program, src/main, with its variables. It stays while the others come and go. In it lie our blocks: vdp1x_block, race_block, crash_screen. |
-| 06019A12 | 0601AFFF | 5.5 KB | all | **Free:** the room the main program can grow in. |
+| 06005200 | 06018E51 | 79 KB | all | The main program, src/main, with its variables. It stays while the others come and go. In it lie our blocks: vdp1x_block, race_block, crash_screen. |
+| 06018E52 | 0601AFFF | 8.4 KB | all | **Free:** the room the main program can grow in. |
 | 0601B000 | 0601BCFF | 3.2 KB | all | The VDP1's command list: its first commands (COMMANDS), the screen's clipping and the player's signs. |
 | 0601BD00 | 0601BEFF | 512 | all | Its two views, with two players (COMMANDS_VIEW_1, COMMANDS_VIEW_2). |
 | 0601BF00 | 0601BFFF | 256 | all | The grey gouraud tables (GREY_SHADES). |
@@ -91,22 +95,22 @@ and that no two things share a place without saying when.
 | 06021000 | 06025FFF | 20 KB | all | The slave CPU's, up to 06025EFF (COMMANDS_SLAVE). |
 | 06026000 | 06026FFF | 4.0 KB | all | The master's gouraud tables, 8 bytes each (SHADES_MASTER). No model asked for one in the recording. |
 | 06027000 | 06027FFF | 4.0 KB | all | The slave's (SHADES_SLAVE). The same. |
-| 06028000 | 0602FF33 | 32 KB | the staff roll | The program that is loaded, with its variables (OVERLAY). |
-| 06028000 | 0603EE63 | 92 KB | the backup check | The program that is loaded, with its variables (OVERLAY). |
-| 06028000 | 06040AF7 | 99 KB | the name entry | The program that is loaded, with its variables (OVERLAY). |
+| 06028000 | 0602FE07 | 32 KB | the staff roll | The program that is loaded, with its variables (OVERLAY). |
+| 06028000 | 06035F53 | 56 KB | the backup check | The program that is loaded, with its variables (OVERLAY). |
+| 06028000 | 0603D61B | 86 KB | the name entry | The program that is loaded, with its variables (OVERLAY). |
+| 06028000 | 06052F03 | 172 KB | the menu | The program that is loaded, with its variables (OVERLAY). |
 | 06028000 | 06056A57 | 187 KB | the race | The program that is loaded, with its variables (OVERLAY). |
-| 06028000 | 06057BA3 | 191 KB | the menu | The program that is loaded, with its variables (OVERLAY). |
-| 06028000 | 06099E1F | 456 KB | the two-player result | The program that is loaded, with its variables (OVERLAY). |
-| 0602FF34 | 060FFBFF | 831 KB | the staff roll | **Free:** behind the program. |
-| 0603EE64 | 0609FFFF | 388 KB | the backup check | **Free:** the room it can grow in. |
-| 06040AF8 | 060577FF | 91 KB | the name entry | **Free:** the room it can grow in. |
+| 06028000 | 060920AF | 424 KB | the two-player result | The program that is loaded, with its variables (OVERLAY). |
+| 0602FE08 | 060FFBFF | 831 KB | the staff roll | **Free:** behind the program. |
+| 06035F54 | 0609FFFF | 424 KB | the backup check | **Free:** the room it can grow in. |
+| 0603D61C | 060577FF | 104 KB | the name entry | **Free:** the room it can grow in. |
+| 06052F04 | 0609FFFF | 308 KB | the menu | **Free:** the room the menu can grow in. |
 | 06056A58 | 060577FF | 3.4 KB | the race | **Free:** the room the race can grow in, code and variables together. |
 | 06057800 | 060578BF | 192 | the race | What the drawing needs, the master CPU's: the lens, the light, the clipping, where the next commands go (RENDER_MASTER). |
 | 06057800 | 06057CBF | 1.2 KB | the name entry | What the drawing needs, as in the race: this program draws its letters in 3D (RENDER_MASTER, RENDER_SLAVE, the cut corners between). |
 | 060578C0 | 060578FF | 64 | the race | **Free:** behind it. |
 | 06057900 | 06057A2F | 304 | the race | The corners of a polygon that the screen's edge cuts, while cut_left_right and cut_top_bottom cut it. |
 | 06057A30 | 06057BFF | 464 | the race | **Free:** behind them. |
-| 06057BA4 | 0609FFFF | 289 KB | the menu | **Free:** the room the menu can grow in. |
 | 06057C00 | 06057CBF | 192 | the race | The same for the slave CPU (RENDER_SLAVE). |
 | 06057CC0 | 06057CFF | 64 | the race | **Free:** behind it. |
 | 06057CC0 | 06057CFF | 64 | the name entry | **Free:** behind it. |
@@ -123,7 +127,7 @@ and that no two things share a place without saying when.
 | 06065000 | 06068FFF | 16 KB | the name entry | Whether a depth has anything (BUCKET_FLAGS). Not seen used here. |
 | 06069000 | 0609FFFF | 220 KB | the name entry | **Free:** behind it. |
 | 06069000 | 060E8EE7 | 512 KB | the race | The models (MODELS), file after file: the course's, its objects', the men of the pit crew, each player's car, the computer's cars. The course's own come to 060E8EE7 on course 2; the other courses end between 060A17C4 and 060C1EA4. |
-| 06099E20 | 0609AFFF | 4.5 KB | the two-player result | Its variables, to 06099EBB, and the ones of its copy of the 3D library (the LIB_ names), which only code that nothing calls uses. The rest, from 0609A6CC, is free. |
+| 060920B0 | 0609AFFF | 36 KB | the two-player result | **Free:** the room it can grow in. The file fills it with zeros. |
 | 0609B000 | 0609B30F | 784 | the two-player result | Our code and tables for the pictures of the cars (OUR_PICTURES_CODE), at the end of the file. From 0609B300 the name of the picture file. |
 | 0609B310 | 060FFBFF | 402 KB | the two-player result | **Free:** behind the program. |
 | 060A0000 | 060A3FFF | 16 KB | the menu, the name entry, the backup check | The BIOS's backup library, unpacked (BACKUP_LIBRARY). The 16 KB are from Sega's manual. |
@@ -256,7 +260,7 @@ and that no two things share a place without saying when.
 
 ## What is not settled
 
-- **The modem library**, 06002F9C on and the rest of the disc's first file: its 23 routines are called by address, and
+- **The modem library**, 06002F9C on: its 23 routines are called by address, and
   what 06002FF4 does is not known (XBAND_2FF4).
 - **The gouraud tables of both CPUs**, 06026000 to 06027FFF: the code makes room for them, and no model of the recording used one.
 - **Pictures nothing shows**, in files that are loaded anyway: in SCREEN.BIN the mph sign, the words TOTALTIME and TRAFFIC, and
@@ -286,19 +290,20 @@ Nothing in the source uses these, and the recording saw nothing use them. A plac
 | 002FA388 | 002FBFFF | 7.1 KB | the race | behind that. |
 | 002FD732 | 002FE7BF | 4.1 KB | all | in the middle of the shared block. The main program clears it at the start, so it stays 0. |
 | 06005118 | 060051FF | 232 | all | before the main program. |
-| 06019A12 | 0601AFFF | 5.5 KB | all | the room the main program can grow in. |
-| 0602FF34 | 060FFBFF | 831 KB | the staff roll | behind the program. |
-| 0603EE64 | 0609FFFF | 388 KB | the backup check | the room it can grow in. |
-| 06040AF8 | 060577FF | 91 KB | the name entry | the room it can grow in. |
+| 06018E52 | 0601AFFF | 8.4 KB | all | the room the main program can grow in. |
+| 0602FE08 | 060FFBFF | 831 KB | the staff roll | behind the program. |
+| 06035F54 | 0609FFFF | 424 KB | the backup check | the room it can grow in. |
+| 0603D61C | 060577FF | 104 KB | the name entry | the room it can grow in. |
+| 06052F04 | 0609FFFF | 308 KB | the menu | the room the menu can grow in. |
 | 06056A58 | 060577FF | 3.4 KB | the race | the room the race can grow in, code and variables together. |
 | 060578C0 | 060578FF | 64 | the race | behind it. |
 | 06057A30 | 06057BFF | 464 | the race | behind them. |
-| 06057BA4 | 0609FFFF | 289 KB | the menu | the room the menu can grow in. |
 | 06057CC0 | 06057CFF | 64 | the race | behind it. |
 | 06057CC0 | 06057CFF | 64 | the name entry | behind it. |
 | 06057E30 | 06057FFF | 464 | the race | behind them. |
 | 06057E30 | 06057FFF | 464 | the name entry | behind them. |
 | 06069000 | 0609FFFF | 220 KB | the name entry | behind it. |
+| 060920B0 | 0609AFFF | 36 KB | the two-player result | the room it can grow in. The file fills it with zeros. |
 | 0609B310 | 060FFBFF | 402 KB | the two-player result | behind the program. |
 | 060A4000 | 060AFFFF | 48 KB | the menu | between the library and the pictures. |
 | 060A4000 | 060FFBFF | 367 KB | the name entry, the backup check | behind the library. |
@@ -333,7 +338,8 @@ Empty stretches in a program's own file. The code behind them can move up if the
 
 | From | To | Bytes | Program | Behind | |
 |---|---|---|---|---|---|
-| 060426E4 | 0605283B | 64 KB | the menu | records_window_bottom | Nothing leads here. The recording saw it cleared when the menu starts and never read. |
-| 06041A7C | 06042258 | 2.0 KB | the menu | course_ticks_unused | The same. |
-| 0603A6A4 | 0603E267 | 15 KB | the backup check | colour_cycles_1 | Colour cycles that only unused functions fill. |
-| 06013D98 | 06014197 | 1.0 KB | the main program | free_blocks | The list of free blocks. tasks_init fills it, and nothing takes a block. |
+| 060500F8 | 06051607 | 5.3 KB | the race | program_end | Free: room for code. The variables behind it stay where they are until it is full (src/race/race.ld). |
+| 0603DAD8 | 0604DC2F | 64 KB | the menu | records_window_bottom | Nothing leads here. The recording saw it cleared when the menu starts and never read. |
+| 0603CE70 | 0603D64C | 2.0 KB | the menu | course_ticks_unused | The same. |
+| 060317E8 | 060353AB | 15 KB | the backup check | colour_cycles_1 | Colour cycles that only unused functions fill. |
+| 060131D8 | 060135D7 | 1.0 KB | the main program | free_blocks | The list of free blocks. tasks_init fills it, and nothing takes a block. |

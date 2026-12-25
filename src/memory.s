@@ -42,7 +42,7 @@
     .set KERNEL_DISC_IS_2, KERNEL + 0xCCE  /* w: the number of the file to begin at, by its use */
     .set MASTER_STACK, 0x06002000  /* the master CPU's stack goes down from here. The slave's goes down from 06001000 */
 
-/* The disc's first file, from 06002000. The modem library's routines, by what the game calls them for; what isn't clear has its address for a name. */
+/* The modem library, from 06002F00: GAMEINFO/XBLIBNET.BIN. Its routines, by what the game calls them for; what isn't clear has its address for a name. */
     .set XBAND_ROUTINES, 0x06002F9C  /* l each */
     .set XBAND_EXCHANGE, XBAND_ROUTINES  /* sends the pad, takes both consoles' */
     .set XBAND_FIND, 0x06002FA4  /* r0 = 2: the modem is there, with a game set up */

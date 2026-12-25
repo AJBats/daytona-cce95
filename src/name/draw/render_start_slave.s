@@ -13,3 +13,16 @@ render_start_slave:
     mov.l r0, @(132, gbr)
     rts
     mov.l r0, @(168, gbr)
+.L_wpool_06033780:
+    .2byte 0x0200
+.L_wpool_06033782:
+    .2byte 0x1600
+.L_wpool_06033784:
+    .2byte 0x0C00
+.L_wpool_06033786:
+    .2byte 0x1800
+    .balign 4
+.L_pool_06033788:
+    .4byte RENDER_MASTER
+.L_pool_0603378C:
+    .4byte RENDER_SLAVE

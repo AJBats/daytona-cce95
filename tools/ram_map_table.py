@@ -7,7 +7,7 @@ RACE, MENU, NAME, BACKUP, RESULT, ENDING = ((p,) for p in ALL)
 MAIN_END, PROGRAM_END = 'end of main', 'end of the program'
 
 # Variables that stand behind what the built program says is its end.
-BEHIND = {'backup': 12, 'ending': 14, 'result2p': 0}
+BEHIND = {'backup': 12, 'ending': 14, 'result2p': 0x9C}
 
 LOW = [
     (0x00200000, 0x0020DEFF, ALL, "The race as it was driven (RACE_RECORDING): the car's place and turn, tick by tick, for the replay and the ghost. The race writes it; the other programs leave it, so that the replay can run after the name entry. When the console starts the main program reads CRASH.BIN here and moves it to crash_screen."),
@@ -66,9 +66,10 @@ LOW = [
 HIGH = [
     (0x06000000, 0x06000FFF, ALL, "The BIOS's: the CPUs' tables of interrupts, its routines' addresses (the SYS_ names) and its variables. The slave CPU's stack goes down from its end; the recording saw it reach 06000E88."),
     (0x06001000, 0x06001FFF, ALL, "The master CPU's stack, down from 06002000 (MASTER_STACK). The recording saw it reach 06001D90."),
-    (0x06002000, 0x06003EFF, ALL, "The disc's first file, which the BIOS reads: Sega's start code, and the modem library's table of routines at 06002F9C (the XBAND_ names)."),
+    (0x06002000, 0x06002EFF, ALL, "The disc's first sectors, which the BIOS reads: Sega's start code."),
+    (0x06002F00, 0x06003EFF, ALL, "The modem library, GAMEINFO/XBLIBNET.BIN, with its table of routines at 06002F9C (the XBAND_ names). It is here on every start, modem or not: the disc's first file (0 in the root) writes it behind the start code, DAYT_IP.BIN."),
     (0x06003F00, 0x06003F0B, ALL, "What the slave CPU did: how far its command list goes (SLAVE_LIST_END), and two words for unused code."),
-    (0x06003F0C, 0x060050FF, ALL, "The rest of the disc's first file. Once the game runs nothing in our source uses it but the modem library."),
+    (0x06003F0C, 0x060050FF, ALL, "The rest of the modem library, to 060050C5. Nothing else in our source uses it."),
     (0x06005100, 0x06005117, ALL, 'What the slave CPU is to do: the routine (SLAVE_ROUTINE), and what the race hands to it.'),
     (0x06005118, 0x060051FF, ALL, 'FREE: before the main program.'),
     (0x06005200, MAIN_END, ALL, "The main program, src/main, with its variables. It stays while the others come and go. In it lie our blocks: vdp1x_block, race_block, crash_screen."),
@@ -120,7 +121,7 @@ HIGH = [
     (0x060B0000, 0x060D8C97, MENU, "PICS95.BIN (PICS95): the pictures of the cars on DAYTONA USA's bodies, and of src/menu_title.c."),
     (0x060D8C98, 0x060FFBFF, MENU, 'FREE: behind them.'),
     (0x060A4000, 0x060FFBFF, ('name', 'backup'), 'FREE: behind the library.'),
-    (PROGRAM_END, 0x0609AFFF, RESULT, "Its variables, to 06099EBB, and the ones of its copy of the 3D library (the LIB_ names), which only code that nothing calls uses. The rest, from 0609A6CC, is free."),
+    (PROGRAM_END, 0x0609AFFF, RESULT, 'FREE: the room it can grow in. The file fills it with zeros.'),
     (0x0609B000, 0x0609B30F, RESULT, 'Our code and tables for the pictures of the cars (OUR_PICTURES_CODE), at the end of the file. From 0609B300 the name of the picture file.'),
     (0x0609B310, 0x060FFBFF, RESULT, 'FREE: behind the program.'),
     (PROGRAM_END, 0x060FFBFF, ENDING, 'FREE: behind the program.'),
@@ -254,7 +255,8 @@ INSIDE = [('menu', 'records_window_bottom', 2, 'nothing leads to it, and the rec
           ]
 
 # Room inside the programs' own files: a label, how many bytes it keeps, and what lies behind it up to the next one.
-INSIDE = [('menu', 'records_window_bottom', 2, 'Nothing leads here. The recording saw it cleared when the menu starts and never read.'),
+INSIDE = [('race', 'program_end', 0, 'Free: room for code. The variables behind it stay where they are until it is full (src/race/race.ld).'),
+          ('menu', 'records_window_bottom', 2, 'Nothing leads here. The recording saw it cleared when the menu starts and never read.'),
           ('menu', 'course_ticks_unused', 2, 'The same.'),
           ('backup', 'colour_cycles_1', 0, 'Colour cycles that only unused functions fill.'),
           ('main', 'free_blocks', 0, 'The list of free blocks. tasks_init fills it, and nothing takes a block.')]
@@ -267,6 +269,9 @@ and that no two things share a place without saying when.
 
 - **Only one of the six programs is loaded at a time**, at 06028000. The main program stays. So a place can hold one
   thing in the race and another in the menu.
+- **Course 0 to 4** is the number in a file's name (CSn_COL.BIN) and in 002FC22F: 0 Three Seven Speedway, 1 Dinosaur Canyon,
+  2 Sea-Side Street Galaxy, 3 National Park Speedway, 4 Desert City. The menu lists them in this order, so the largest,
+  course 2, is the third on the select screen. (Looked at in the emulator: the third line loads course 2.)
 - **The names in brackets** are in the source: src/memory.s has what every program sees, src/&lt;program&gt;/memory.s
   its own places, src/shared.s the block that all share. A program's variables are labels in it (the race's in src/race/ram.s).
 - **To ask about one address:** `python3 tools/ram_map.py 002FC233`. It says which program has what there.
@@ -289,7 +294,7 @@ INTRO = {'UNEXPLAINED:': 'Places something uses, and we do not know what for.',
 
 OPEN = """## What is not settled
 
-- **The modem library**, 06002F9C on and the rest of the disc's first file: its 23 routines are called by address, and
+- **The modem library**, 06002F9C on: its 23 routines are called by address, and
   what 06002FF4 does is not known (XBAND_2FF4).
 - **The gouraud tables of both CPUs**, 06026000 to 06027FFF: the code makes room for them, and no model of the recording used one.
 - **Pictures nothing shows**, in files that are loaded anyway: in SCREEN.BIN the mph sign, the words TOTALTIME and TRAFFIC, and

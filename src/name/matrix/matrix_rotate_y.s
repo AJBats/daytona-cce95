@@ -49,3 +49,8 @@ FUN_06033178:
     add #0x10, r15
     rts
     add #-0x30, r4
+    .balign 4
+.L_pool_060331DC:
+    .4byte 0x0000FFF0
+.L_sine_table_060331E0:
+    .4byte sine_table

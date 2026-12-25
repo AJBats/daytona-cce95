@@ -52,3 +52,10 @@ in_view:
 .L_060476CC:
     rts
     nop
+    .balign 4
+.L_pool_06047734:
+    .4byte 0x01000000
+.L_pool_06047738:
+    .4byte RENDER_MASTER + 0x80
+.L_pool_0604773C:
+    .4byte RENDER_MASTER
