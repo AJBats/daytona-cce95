@@ -7,10 +7,12 @@ usage: same_race.py BEFORE.cue BEFORE.elf AFTER.cue AFTER.elf [--course t7] [--t
   same until something differs.
   A tick that takes a field longer in one build only gets another pad: so the CPUs run fast enough here for none to,
   and --slow says how fast (tools/cpu_med.py has the Saturn's: 1350 1380). A slower slave than master makes the master
-  wait for it more often, which is where src/race/ai/ai_early.s steps in: --early counts the ticks it does.
+  wait for it more often, which is where src/race/ai/ai_early.s steps in: --early counts the ticks it does, at least:
+  a tick in which it stopped at the same car as the last time is not seen.
   The memory is read a field after a tick began. By then the tick before is over, on both CPUs, but one build may be
   further into this one. So a value may differ if one build has what the other shows a tick before or after, or if
-  both have the same before and after, and in one tick of twenty at most: 'read a moment apart'.
+  both have the same before and after: 'read a moment apart'. With the early steps that can be in most ticks. But a
+  number that differs in RUN ticks on end counts as different: then one build is behind.
 """
 import argparse
 import bisect
@@ -25,6 +27,7 @@ import cpu_med  # noqa: E402
 from cpu_med import Driver, Mednafen, race_state, symbols  # noqa: E402
 
 AI_CAR = 0x100
+RUN = 100
 # The course drawing's own notes. Who draws which sectors goes by the time the last ones took, so they differ from
 # build to build, and the memory is read while it draws.
 DRAWING = {'MASTER_SECTORS_FROM', 'MASTER_SECTORS_TO', 'SLAVE_SECTORS_TIME', 'SECTORS_DRAWN', 'SECTOR_CORNER',
@@ -42,8 +45,8 @@ def run(a, side, cue, elf, out):
         race_state(m, a.course, os.path.join(ROOT, 'build', 'cpu_med', 'states_' + os.path.basename(os.path.dirname(cue))))
         start, end = race['race_ram'] & ~3, race['race_ram_end']
         drive = Driver(m, race, os.path.join(ROOT, 'build', 'bot_lines', a.course + '.csv'))
-        left = race.get('.L_ai_early_left') if a.early else None
-        last, fields, late, early, cars = None, 0, [], 0, None
+        stopped_at = race.get('.L_ai_early_car') if a.early else None     # the car and how many are left; only read
+        last, fields, late, early, cars, stopped = None, 0, [], 0, None, None
         while len(out) < a.ticks:
             m.frames(1)
             fields += 1
@@ -58,11 +61,11 @@ def run(a, side, cue, elf, out):
             if cars is None and first >> 24 == 6:
                 cars = first & ~0xFF
             out.append((ram, m.read(cars, 40 * AI_CAR) if cars else b''))
-            if left:
-                early += m.word(left) != 0xFFFFFFFF
-                m.send(f'poke {left:08X} FF FF FF FF', 'poke')
+            if stopped_at:
+                was, stopped = stopped, m.read(stopped_at, 8)
+                early += was is not None and stopped != was
             drive.step()
-        print(f'{side}: {len(out)} ticks, longer than two fields: {late}' + (f'; early cars in {early}' if left else ''), flush=True)
+        print(f'{side}: {len(out)} ticks, longer than two fields: {late}' + (f'; early cars in at least {early}' if stopped_at else ''), flush=True)
     finally:
         m.quit()
 
@@ -118,7 +121,7 @@ def main():
         return all(x[b] == y[b] or any(x[b] == q[b] or y[b] == p[b] for p, q in near) or
                    all(p[b] == q[b] for p, q in near) for b in range(i, i + 4))
 
-    differ, n = {}, min(map(len, outs))
+    differ, runs, n = {}, {}, min(map(len, outs))     # runs: a number's address -> last tick it differed, ticks on end
     for t in range(n):
         for k in (0, 1):
             x, y = outs[0][t][k], outs[1][t][k]
@@ -132,19 +135,22 @@ def main():
                     what = f'computer\'s car +{i % AI_CAR:X}' if k else name_of(start + first_differing(x, y, i))
                     if what in LEFTOVER:
                         continue
-                    d = differ.setdefault(what, [t, 0, f'{p:08X} {q:08X}', t, True])
+                    d = differ.setdefault(what, [t, 0, f'{p:08X} {q:08X}', t, True, 0])
+                    was, on_end = runs.get((k, i), (-2, 0))
+                    runs[k, i] = t, on_end + 1 if was == t - 1 else 1
+                    d[5] = max(d[5], runs[k, i][1])
                     if d[4] and not apart(k, t, i):
                         d[2] = f'in tick {t} ' + ', '.join(' '.join(o[u][k][i:i + 4].hex() for o in outs)
                                                           for u in range(max(t - 1, 0), min(t + 2, n)))
                         d[4] = False
                     d[1:4] = d[1] + 1, d[2], t
     bad = 0
-    for what, (t, c, values, till, soon) in sorted(differ.items(), key=lambda q: q[1][0]):
+    for what, (t, c, values, till, soon, on_end) in sorted(differ.items(), key=lambda q: q[1][0]):
         drawing = what.split('+')[0] in DRAWING
-        soon = soon and c <= n / 20
+        soon = soon and on_end < RUN
         bad += not (drawing or soon)
         if bad <= 40:
-            print(f'{what}: first in tick {t}, {values}, {c} longs in all, till tick {till}' +
+            print(f'{what}: first in tick {t}, {values}, {c} longs in all, {on_end} ticks on end at most, till tick {till}' +
                   (' (the drawing\'s)' if drawing else ' (read a moment apart)' if soon else ' DIFFERS'))
     same = n == a.ticks and not bad
     print(f'{n} ticks of {a.course}:', 'the same' if same else 'DIFFERENT')
