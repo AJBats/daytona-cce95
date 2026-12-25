@@ -23,6 +23,16 @@ CHANGES = (
         8902 6693 6b73 6183 32cc 3232 8be4 7ff4 2fb2 1f12 6ef3 d007 400b 0009 7f0c e060 00de 2008 8b03 de04 d002
         400b 6ee2 4f26 000b 0009 {camera_block} {CAMERA_CAR} {SECTOR_MAP}''',
      'the nearest sector is looked for among the course\'s sectors, not past the last'),
+    # The computer's cars, stepped while the slave still draws (src/race/ai/ai_early.s): all of it goes through these
+    # four pointers. tools/same_race.py shows that the cars drive the same.
+    ('split_sectors_by_cost', 0xBC, '{main_wait_slave}', '{ai_early_course_wait}',
+     'one player: the master goes on when it has drawn its part of the course'),
+    ('race_load', 0x56, '{main_wait_slave}', '{ai_early_frame_end}',
+     'one player: the master steps computer\'s cars while it waits for the slave\'s drawing'),
+    ('ai_cars_step', 0x1F0, '{main_run_on_slave}', '{ai_early_start_slave}',
+     'one player: the slave gets its cars once it has drawn'),
+    ('quick_distance', 0x28, '{ai_cars_step}', '{ai_early_task_step}',
+     'one player: the task does what is left of the cars\' step'),
 )
 
 

@@ -51,8 +51,8 @@ race_load:
     .4byte race_frame_two_player
 .L_pool_06028E1C:
     .4byte SHARED_TWO_PLAYER_TYPE
-.L_pool_06028E20:
-    .4byte main_wait_slave
+.L_ai_early_frame_end_at:
+    .4byte ai_early_frame_end  /* the computer's cars while the slave draws, then waits for it: src/race/ai/ai_early.s */
 .L_link_commands_call_06028E24:
     .4byte link_commands_call
 .L_RESTART_ASKED_06028E28:

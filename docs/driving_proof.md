@@ -37,7 +37,7 @@ place is a failure. The proof says nothing about what these changes do. The driv
 `--break` tries that with each of their bits. The bytes of the patches given above count the 148 of
 sector_fallback, which are the before's in the proof, not the ones the program has.
 
-The two there now, a pointer in draw_course_two_player and sector_fallback_sector_lookup, were looked at on 2026-12-25:
+Two of them, a pointer in draw_course_two_player and sector_fallback_sector_lookup, were looked at on 2026-12-25:
 
 - With them taken back the program is, byte for byte, the one without them.
 - Nothing jumps into the lookup, points into it or reads its constants from outside.
@@ -50,6 +50,16 @@ The two there now, a pointer in draw_course_two_player and sector_fallback_secto
 - The sectors drawn follow from that, and with AUTOPILOT_ON the computer's cars look at them, for how closely each is
   run (ai_cars_step). So in the attract and the ending, with the camera off the map, those cars may move otherwise.
   While a player drives they don't look.
+
+The other four are one change: in one-player races the master steps computer's cars while the slave still draws
+(`src/race/ai/ai_early.s`). Each is a pointer that now leads to a routine there, and with the four put back the program is
+the before's again. The routine itself is new, so the proof says nothing about it: it runs the before's own steps in
+another order. `tools/same_race.py` shows that they come to the same. It races two discs with the same pad and compares the
+race's memory and every computer's car each tick:
+
+    python tools/same_race.py BEFORE.cue BEFORE.elf AFTER.cue AFTER.elf --course dino --slow 100 700 --early
+
+Two players, link and XBAND races, the attract and the ending take the old order: `ai_early_may` says no there.
 
 The proof rests on these, which it doesn't prove:
 

@@ -688,6 +688,7 @@
     .include "src/race/car/tow_check.s"
     .include "src/race/car/tow_check_car.s"
     .include "src/race/car/two_player_catch_up.s"
+    .include "src/race/ai/ai_early.s"
 
 /* The tables stand right behind the code. The race's variables stay at 06051608, as CCE's did, as long as code and
  * tables leave room (src/race/race.ld). */

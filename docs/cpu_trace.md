@@ -35,7 +35,7 @@ The trace costs the master about 0.6 ms a tick (tick 4 of the race on Three Seve
 In the report: *master done after* is from the tick's start to the frame's end, and must be under 30.95 ms or the
 tick takes three fields. *Last tick's job till* is how long the slave was still at a job of the tick before.
 
-## Three Seven Speedway today (2026-12-25)
+## Three Seven Speedway before ai_early (2026-12-25)
 
 Two laps from the rolling start at the back of the pack, Arcade, automatic, 1,299 ticks, race-source af8eb72, Mednafen
 as above. Ms a tick:
@@ -62,6 +62,22 @@ cars drawn 1.4 and 1.3; their driving 1.9 and 4.5; linking the list 1.2 and 1.2;
 driving 1.2.
 
 Dinosaur Canyon and Desert City, 1,300 ticks each, had no late tick. Desert City came near, 30.7 ms of the master's work at most.
+
+## The computer's cars while the slave draws
+
+At the end of the course the master waited for the slave's last sectors, up to 2.5 ms, and only later prepared the
+computer's cars and gave the slave its share. In one-player races it now goes on: the HUD, the preparation and
+its own computer's cars for as long as the slave draws (src/race/ai/ai_early.s). The slave gets its cars earlier and is
+done with them sooner. The same drives, Three Seven, 1,300 ticks, Mednafen:
+
+| | before | now |
+|---|---|---|
+| late, nothing stamped | 11 | 2 |
+| late, on the trace disc | 16 | 9 |
+| master, work, mean and most | 25.5, 29.7 | 25.5, 29.7 |
+| master done after, mean and 99% | 25.7, 31.5 | 25.3, 30.6 |
+
+No work went away; the master waits less. The Saturn hasn't run it yet.
 
 ## The arcade AI's disc
 
