@@ -20,12 +20,14 @@ CCE's four files is used. tools/disasm_prog.py made the first versions and docs/
 - **They find the main program by label** (`main_<label>`), as the race and the menu do. Our tools find things in them by
   label too (tools/prog_syms.py).
 - **Names** come from reading the code, none from an older map. A function that is the same, instruction for instruction, as one in the race
-  or the menu has its name. Every function in use has a name. The unused ones, most of each program, are the
-  drawing and matrix library every program carries; they say so, or start with `unused_`.
-- **104 bytes of NAME.BIN have no explanation** (0602DFA8-0602E00F): two tables of 52 bytes that nothing in any of the
+  or the menu has its name. Every function in use has a name.
+- **The code nothing can reach is out**, in `src/unused/<program>` (tools/dead_code.py): most of each program was the drawing and
+  matrix library every program carries. The files left that say they are unused belong to the link cable or the modem, or to
+  features cut from the game: a picture of the course before the race, the stereo setting kept in the console.
+- **104 bytes of CCE's NAME.BIN have no explanation** (0602DFA8-0602E00F): two tables of 52 bytes that nothing in any of the
   game's programs points to. Every other byte of the four is accounted for.
-- **RESULT2P.BIN's code ends at 06031D2B.** The rest is its pictures, and the tables that lead to them. Its
-  variables stand straight after the file, and our own code at 0609B000 after those (tools/name_pictures.py), so there is
+- **RESULT2P.BIN's code ends before 0602B042.** The rest is its pictures, and the tables that lead to them. Its
+  variables stand straight after the program, up to 060920AF, and our own code at 0609B000 after those (tools/name_pictures.py), so there is
   a limit to how much it can grow.
 
 ## Where each patch went
@@ -39,4 +41,4 @@ CCE's four files is used. tools/disasm_prog.py made the first versions and docs/
 | name_pictures | our pictures of the cars on DUSA's body | src/name/name/load_car_picture.s |
 | result2p_pictures | the same, in the two-player result | src/result2p/result/result_setup.s |
 
-NAME.BIN never loads a save, so its unpacking is code nothing calls.
+NAME.BIN never loads a save, so its unpacking was code nothing calls, and is in src/unused/name.

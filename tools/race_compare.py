@@ -4,6 +4,7 @@ program whose functions have moved (make disc RACE=), which must play like the o
 usage: race_compare.py <disc A> <A's race .elf> <disc B> <B's race .elf> <out dir> [scene ...]
   A disc is its .cue. The .elf files (saturn-daytona-cce-re's tools/build_race.py) say where each
   thing in A's race program is in B's, so a pointer that followed its target counts as the same.
+  Both discs need this checkout's main program and menu (build/main, build/menu): their labels say where the tool looks.
   Scenes (default: all):
     arcade   Three Seven in Arcade, a whole race won from 40th on recorded buttons
              (build/ml/t7_arcade/pass1), to the goal
@@ -48,6 +49,7 @@ os.environ.setdefault('BOT_HOME', os.path.join(ROOT, 'build', 'race_compare_home
 os.environ.setdefault('BOT_MDFN_ARGS', '-nothrottle 1')
 sys.path.insert(0, os.path.join(ROOT, 'tools'))
 import bot_med  # noqa: E402
+import main_syms  # noqa: E402
 import race_ml  # noqa: E402
 from bot_med import Mednafen  # noqa: E402
 from fastmed import Link  # noqa: E402
@@ -57,17 +59,17 @@ MOVABLE, END = 0x06029810, 0x06051608
 CAR, CAR_SIZE = 0x0605224C, 0x200           # player 1's; player 2's is right after
 DRONES, DRONES_SIZE = 0x060FC000, 0x200 * 32
 RACE_STATE, PLACE = 0x06054926, 0x06051F54
-PROGRAM, ATTRACT, ATTRACT_TICK = 0x06019A21, 0x0601335C, 0x060520D6
+PROGRAM, ATTRACT, ATTRACT_TICK = race_ml.PROGRAM, main_syms.at('is_attract'), 0x060520D6
 CAMERA = 0x06052094
 DEMO_COURSE = 0x06054920
 CCE_ATTRACT = 0x002FC3AB
-MUSIC = 0x06013364                          # the CD track asked for: 32 in DUSA's attract, 18 in CCE's
+MUSIC = main_syms.at('cd_track')         # the CD track asked for: 32 in DUSA's attract, 18 in CCE's
 DEMO_TICK, CCE_DEMO_TICK = 0x060285AC, 0x06031DFA   # the demo's tick (a literal in the race program): CCE's own
 READS = [('player 1', CAR, CAR_SIZE), ('player 2', CAR + CAR_SIZE, CAR_SIZE), ('other cars', DRONES, DRONES_SIZE),
          ('race state', RACE_STATE, 4), ('place', PLACE, 4), ('camera', CAMERA, 0x20)]
 SLAVE_JOB = 0x06005100                      # the slave CPU's job, 0 once it's done: what 0600751C waits for
 STOP = 0x06028176                           # in race_frame, once a tick: back from ai_split_tick_start
-VBLANK = 0x06005568                         # CCE's VBlank-IN
+VBLANK = main_syms.at('vblank_in')
 TITLE_TICK = 1407                           # a demo's tick jumps to it when its time is up (src/attract.c)
 DEMO_CLOCK = '.L_pool_attract_vbl_count'    # frames since the demo's cut, which end it (attract_fade.s)
 SHIFTS = 1, -3, -7                          # frames later the demo before ends, to move a demo's start

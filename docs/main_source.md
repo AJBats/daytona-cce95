@@ -16,12 +16,14 @@ It is laid out as src/race is (docs/race_source.md). What differs:
 - **The other programs find it by label.** They write `main_<label>` for what they call and read here, and the
   linker has the address from this program's build (tools/main_syms.py). C code and the code our tools
   assemble write `MAIN_<label>`. So this program is built first.
-- **It can grow by 5,614 bytes.** The word straight after it (program_number) is the number of the program that runs, and goes
+- **It can grow by 8,622 bytes**, 06018E52 to 0601AFFF. The word straight after it (program_number) is the number of the program that runs, and goes
   with its end; 0601B000 is where the race builds its drawing lists.
 - **tools/disasm_prog.py made the first version** (docs/program_maps.md says how good its maps are). The names come from
   reading the code, none from an older map. The first line of each file says what the code does. Where the
   library is Sega's, the note gives Sega's name for the routine if what it does and gives back shows which it is; "a guess" marks the rest.
-- **52 bytes have no explanation**, at the end of unused_block_free (06013CEC). Every other byte is code reached from the
+- **The code nothing can reach is out:** 51 functions, in `src/unused/main` (tools/dead_code.py). The `unused_` ones left belong to
+  the link cable or the modem, or have constants beside them that other code reads.
+- **52 bytes of CCE's have no explanation**, at the end of unused_block_free (06013CEC), in src/unused now. Every other byte is code reached from the
   start of its function, a constant, a table, filler, or data something points at.
 
 The folders: main (the loop, the interrupts, what runs next), load (files), program (which program follows which),
@@ -38,6 +40,6 @@ the interrupt table). asm holds data without a name.
 | save_ext | packs and unpacks the records file's extra bytes for the other programs | load/ext_pack.s, load/ext_unpack.s |
 
 The test tools that drive an emulator (tools/race_ml.py, drag.py, bot_run.py, human_seed.py) go by the labels of the build in
-build/, so the disc has to be that build's. tools/race_compare.py and soundlab.py still have numbers.
+build/, so the disc has to be that build's. tools/soundlab.py still has numbers.
 
 `make disc PROBE=1` adds main/vdp1_late.s, a test that stands at the program's end.
