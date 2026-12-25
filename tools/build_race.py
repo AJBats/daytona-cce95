@@ -21,6 +21,17 @@ import tuning_syms  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 TOOLS = os.path.join(ROOT, 'tools', 'sh-gcc', 'bin', 'sh2eb-elf-')
+# C files of src/race, compiled to assembly that race.s includes, so that it still assembles as one
+C_FILES = {'src/race/ai/arcade_ai.c': 'build/race/arcade_ai.s'}
+
+
+def compile_c(tools=TOOLS):
+    for source, out in C_FILES.items():
+        out = os.path.join(ROOT, out)
+        os.makedirs(os.path.dirname(out), exist_ok=True)
+        subprocess.run([tools + 'gcc', '-m2', '-mb', '-Os', '-Wall', '-Werror', '-fomit-frame-pointer', '-ffreestanding',
+                        '-fno-asynchronous-unwind-tables', '-fno-ident', '-S', os.path.join(ROOT, source), '-o', out],
+                       env=dict(os.environ, PATH=os.path.dirname(tools) + os.pathsep + os.environ['PATH']), check=True)
 
 
 def main():
@@ -32,6 +43,7 @@ def main():
     a = ap.parse_args()
     os.makedirs(os.path.dirname(os.path.abspath(a.out)), exist_ok=True)
     stem = os.path.splitext(a.out)[0]
+    compile_c(a.tools)
     for cmd in ([a.tools + 'as', '-big', '-L', '-I', ROOT, a.master, '-o', stem + '.o'],
                 [a.tools + 'ld', '-T', os.path.join(ROOT, 'src', 'race', 'race.ld'), stem + '.o',
                  main_syms.linker_names(stem + '_main.ld'), tuning_syms.linker_names(stem + '_tuning.ld'),

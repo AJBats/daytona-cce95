@@ -65,6 +65,8 @@ grid_revs:
     .4byte cosine
 .L_ai_cars_contact_060399B8:
     .4byte ai_cars_contact
+.L_pool_arcade_ai_contact:
+    .4byte arcade_contact
 .L_AI_CAR_COUNT_060399BC:
     .4byte AI_CAR_COUNT
 .L_060399C0:

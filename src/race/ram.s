@@ -1542,6 +1542,9 @@ OBJECT_MODEL_30:
     .global OBJECT_MODEL_31
 OBJECT_MODEL_31:
     .space 0x4
+    .global ARCADE_AI
+ARCADE_AI:  /* arcade_ai.c's: where the player is on the computer cars' path */
+    .space 0x10
     .global race_ram_end
 race_ram_end:
     .text

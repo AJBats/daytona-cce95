@@ -311,6 +311,12 @@ ai_cars_place:
     shll2 r2
     add r2, r1
     add r3, r1
+    /* == Ultimate: arcade_ai == */
+    mov.b @(3, r1), r0
+    mov.w .L_wpool_arcade_ai_class, r2
+    add r14, r2
+    mov.b r0, @r2
+    /* CCE's again */
     mov.b @(4, r1), r0
     extu.b r0, r0
     mov.l .L_pool_0603D420, r1
@@ -453,8 +459,8 @@ ai_cars_place:
     .2byte 0x00A4
 .L_wpool_0603D418:
     .2byte 0x0098
-.L_wpool_0603D41A:
-    .2byte 0xFFFF
+.L_wpool_arcade_ai_class:
+    .2byte CAR_GRID_CLASS
     .balign 4
 .L_divide_long_0603D41C:
     .4byte divide_long

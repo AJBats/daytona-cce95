@@ -782,6 +782,8 @@
     .include "src/race/car/tow_check.s"
     .include "src/race/car/tow_check_car.s"
     .include "src/race/car/two_player_catch_up.s"
+    .include "src/race/ai/arcade_ai_calls.s"
+    .include "build/race/arcade_ai.s"
 
 /* The tables at the end stand where CCE's did, 0604E138-06051607, with the race's variables right behind them, as
  * long as the code above leaves room. When it doesn't, both move up (src/race/race.ld). */

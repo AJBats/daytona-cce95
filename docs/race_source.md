@@ -10,8 +10,9 @@ built the same way (docs/menu_source.md, docs/main_source.md). The other program
 - A file is named and filed by subject: `src/race/car/slide_step.s`. The few nobody has worked out are
   in `src/race/asm`, named for the address they had in CCE (FUN_ code, DAT_ data).
 - `src/race/ram.s` has the variables, and `src/race/names.s` the names of the fields of a car, a camera and a key config.
-- Everything is plain SH-2 assembly for the GNU assembler. race.s includes the other files, so they
-  assemble as one and share their labels. Addresses inside the program are labels, so code can grow,
+- Everything but `ai/arcade_ai.c` is plain SH-2 assembly for the GNU assembler. race.s includes the other files, so they
+  assemble as one and share their labels. tools/build_race.py compiles the C to assembly first (build/race/arcade_ai.s), and race.s
+  includes that too. Addresses inside the program are labels, so code can grow,
   shrink and move.
 - A table of 16-bit jump offsets counts from the `.L_base_` label after the jump that uses it.
 - `== Ultimate: <change> ==` marks where one of our changes starts; code after it up to the function's
@@ -86,6 +87,7 @@ in src/race. The old files are in git before the commit that removed them.
 
 | Change | Files under src/race |
 |---|---|
+| arcade_ai (docs/arcade_ai.md) | ai/arcade_ai.c, ai/arcade_ai_calls, ai/ai_cars_place, ai/ai_cars_step, ai/ai_speed_step, car/one_player_cars_step |
 | ai_split | ai/ai_cars_master, ai/ai_cars_slave, ai/ai_split, race/race_frame |
 | attract | ai/ai_cars_master, ai/ai_cars_slave, attract/attract_fade, attract/hold_ai_cars, attract/slave_draw, draw/draw_ai_cars, race/race_frame, race/race_load, race/race_start |
 | attract_choice | race/race_start |

@@ -6,6 +6,11 @@
     .set IS_ATTRACT, main_is_attract
     .set SOUND_ON, main_sound_on  /* 0: engine_sound_step does nothing; so in the attract, in a replay and after the goal */
 
+/* Ours, in a computer's car's 256 bytes, where CCE uses nothing past 0xC3 (ai/arcade_ai.c has the rest) */
+    .set CAR_CATCH_UP, 0xE0  /* w: km/h to add to the speed it wants, 8.8 */
+    .set CAR_AVOIDING, 0xE2  /* b: the car it is going round: its number + 1, 255 the player, 0 none */
+    .set CAR_GRID_CLASS, 0xE3  /* b: from the grid: 0 the slow ones, 1, 2 */
+
 /* A player's car: 0x1D8 bytes, the first at CARS. l, w, b: its size. The computer's cars differ. */
     .set CAR_X, 0x0  /* l: position, 16.16 */
     .set CAR_Y, 0x4  /* l: height */

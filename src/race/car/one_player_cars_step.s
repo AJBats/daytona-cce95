@@ -95,7 +95,10 @@ one_player_cars_step:
     mov.b @(r0, r14), r1
     extu.b r1, r1
     cmp/ge r3, r1
-    bf .L_0603990A
+    bt .L_arcade_ai_near  /* == Ultimate: arcade_ai == (a plain bf no longer reaches) */
+    bra .L_0603990A
+    nop
+.L_arcade_ai_near:
     mov r13, r5
     mov r14, r4
     mov.l @r5, r12
@@ -220,8 +223,21 @@ one_player_cars_step:
     mov.l r3, @(20, r11)
     mov.l @(r0, r14), r2
     mov.l r2, @(20, r10)
-    mov.l r8, @(24, r11)
-    mov.l r8, @(24, r10)
+    /* == Ultimate: arcade_ai == */
+    /* was mov.l r8 (0) to both: what the contact does to each, if they touch */
+    mov.l .L_pool_arcade_ai_contact, r3
+    mov r13, r4
+    jsr @r3
+    mov r14, r5
+    tst r0, r0
+    bt/s .L_arcade_ai_contact_soft
+    mov.l r0, @(24, r11)
+    xor #1, r0  /* the second spins the other way */
+.L_arcade_ai_contact_soft:
+    mov.l r0, @(24, r10)
+    mov r12, r6
+    mov r14, r5
+    /* CCE's again */
     mov.l .L_ai_cars_contact_060399B8, r3
     jsr @r3
     mov r13, r4
