@@ -261,7 +261,17 @@ up to the grid, and took the lists in between for sectors. When one of those was
 be no sector. It now stops where the first list starts. On all five courses, in all three versions of each map
 (CSn_BLK.BIN, CSn_1.BLK, CSn_2.BLK), that is right behind the last sector, and the centre of every sector lies
 in a sector (camera_block itself, run on each of the 2,532 centres), so there always is one. One-player and
-the attract use the same lookup: where the old one took a real sector nothing changes.
+the attract use the same lookup: with the camera off the map it can take another sector than before.
+
+The sectors drawn (SECTORS_DRAWN) also decide how closely the computer's cars are run while AUTOPILOT_ON is set:
+in the attract and in the ending after a top-three finish, not in a race or its replay. Those were run in Mednafen
+without the change and with it, with the same inputs: all eight attract demos (the three with DUSA's camera, CCE's
+five) and the ending of each course (won by filling in the laps and the place). Past the first frames of a scene
+the camera was off the map in one of them only, the demo on Seaside Galaxy with DUSA's camera: the first 423
+frames of 3,421. In 70 of those the sector was another one. The pictures, one every 5 frames there, were the same:
+that demo brings its own list of what to draw. The cars drove the same in all of them. They were read once a
+frame, now and then in the middle of their step, so single frames differ; a frame or two later all was the same
+again. In some runs a scene began a frame earlier or later. The staff roll (ENDING.BIN) runs no cars.
 
 ## Found along the way
 
