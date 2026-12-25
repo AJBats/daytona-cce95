@@ -1,0 +1,62 @@
+# Where the two CPUs' time goes
+
+Two tools, both in Mednafen, both on a race driven from the pad along a racing line (tools/cpu_med.py):
+
+- **tools/cpu_trace.py**, on a trace disc: every stage of every tick over whole laps, on both CPUs. For which ticks are
+  slow, what in them grew, and who waits for whom.
+- **tools/cpu_prof.py**, on any disc: every routine of a few chosen ticks, from a trace of every instruction. For what
+  a stage's time is spent on.
+
+Mednafen is Tomb Raider's build (build/mednafen_sat2.exe, or CPU_MED_EXE) with both CPUs slowed to what that project
+measured on its Saturn. That was for its own game: a change's size can be trusted more than a total, and the Saturn
+has the last word.
+
+## The trace disc
+
+```
+make disc TRACE=1
+.venv/Scripts/python.exe tools/cpu_trace.py run build/disc_trace/cce.cue NAME --course t7 --ticks 1300
+.venv/Scripts/python.exe tools/cpu_trace.py show build/cpu_trace/NAME.json
+.venv/Scripts/python.exe tools/cpu_trace.py line build/cpu_trace/NAME.json 84 87
+.venv/Scripts/python.exe tools/cpu_trace.py compare build/cpu_trace/A.json build/cpu_trace/B.json
+```
+
+A run is 1,300 ticks (two laps of Three Seven), some 6 minutes, 0.6 MB kept. Courses: t7, dino, sea, np, desert.
+
+No code of the game moves. The stages (tools/cpu_trace_stages.txt) are routines called through a constant, and the build
+points those constants at small doors in the crash screen's place, so a trace disc has no crash screen
+(src/trace/trace.s, tools/cpu_trace_build.py). Each door writes the CPU's own timer to a ring in low work RAM that a race
+leaves free, as the routine starts and as it returns. To add a stage, add its label to the list; a routine only reached by
+bsr can't be one, and the build says so.
+
+The trace costs the master about 0.6 ms a tick (tick 4 of the race on Three Seven, against cpu_prof on the plain disc).
+`run --bare` drives the same race with nothing stamped, on any disc, and lists its late ticks.
+
+In the report: *master done after* is from the tick's start to the frame's end, and must be under 30.95 ms or the
+tick takes three fields. *Last tick's job till* is how long the slave was still at a job of the tick before.
+
+## Three Seven Speedway today (2026-12-25)
+
+Two laps from the rolling start at the back of the pack, Arcade, automatic, 1,299 ticks, race-source af8eb72, Mednafen
+as above. Ms a tick:
+
+| | mean | median | 99% | most |
+|---|---|---|---|---|
+| master, work | 25.5 | 25.5 | 28.9 | 29.7 |
+| master done after (work and its waits for the slave) | 25.7 | 25.6 | 31.5 | 35.9 |
+| slave, work | 20.0 | 19.7 | 27.0 | 29.1 |
+| slave idle before the master is done | 8.7 | 8.6 | 12.9 | 13.6 |
+
+16 ticks were late: 10 on the first lap, 8 of those in one stretch where every other tick was, 5 on the second lap and
+one on the third. An untouched disc on the same drive had 10 late in the first 640 ticks, as the trace disc did, 8 of
+them in the same places.
+
+Every late tick is the same story (`line ... 84 87` shows it). ai_cars_slave, the computer's cars' driving, is the slave's
+last job: it starts after the master's own share, some 29 ms into a heavy tick, takes 4.5 ms and more, and is still running when
+the next tick starts. The master stands 1.6 to 3.4 ms at that tick's first hand-over, and misses the deadline. In the same ticks
+the slave stands idle for 7.5 to 12 ms, nearly all of it before the course is drawn: until the first
+job, and while the master draws the player's car and its share of the others.
+
+Largest stages, ms a tick: the course 13.6 on the master and 12.9 on the slave; the player's car drawn 2.3; the computer's
+cars drawn 1.4 and 1.3; their driving 1.9 and 4.5; linking the list 1.2 and 1.2; contacts 1.3; the player's
+driving 1.2.

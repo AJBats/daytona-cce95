@@ -85,6 +85,12 @@ FILES := build/cce_files_crashtest
 DISC_OUT := build/disc_crashtest
 endif
 export CRASH_TEST
+# make disc TRACE=1 builds a disc that times each stage of a race tick on both CPUs (docs/cpu_trace.md), in
+# build/disc_trace: src/trace/trace.s in the crash screen's place, everything else at its usual address.
+ifdef TRACE
+FILES := build/cce_files_trace
+DISC_OUT := build/disc_trace
+endif
 # The race program (DAYTONA/RACE.BIN) is built from src/race (docs/race_source.md).
 # make disc RACE=<race.bin> takes another build of it (tools/check_moves.py's, with its
 # .elf beside it), in build/disc_race.
@@ -171,6 +177,7 @@ disc: extract build/attract/dusa_cars.npz $(MAIN) $(RACE) $(MENU) $(NAME_BIN) $(
 	$(PY) tools/backup_messages.py extracted/cce $(FILES)
 	$(PY) tools/save_name.py $(FILES)
 	$(PY) tools/cave_check.py check extracted/cce $(FILES)
+	$(if $(TRACE),$(PY) tools/cpu_trace_build.py $(FILES))
 	$(PY) tools/mkdisc.py "$(CCE_CUE)" $(FILES) $(DISC_OUT) --from "$(DUSA_CUE)" $(DUSA_TRACKS)
 
 # A disc with everything in our programs moved, in build/disc_moved (tools/move_prog.py): if the source
