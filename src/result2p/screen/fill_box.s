@@ -91,3 +91,7 @@ fill_box:
     mov.l @r15+, r13
     rts
     mov.l @r15+, r14
+.L_wpool_06029D90:
+    .2byte 0x2000
+.L_wpool_06029D92:
+    .2byte 0x00C0
