@@ -288,3 +288,28 @@ load_queued_files:
     mov.l @r15+, r13
     rts
     mov.l @r15+, r14
+    .balign 4
+.L_not_loading_06005F94:
+    .4byte not_loading
+.L_queue_states_06005F98:
+    .4byte queue_states
+.L_print_hex_06005F9C:
+    .4byte print_hex
+.L_text_address_06005FA0:
+    .4byte text_address
+.L_queue_files_06005FA4:
+    .4byte queue_files
+.L_gfs_get_file_size_06005FA8:
+    .4byte gfs_get_file_size
+.L_gfs_set_copy_amount_06005FAC:
+    .4byte gfs_set_copy_amount
+.L_queue_addresses_06005FB0:
+    .4byte queue_addresses
+.L_gfs_start_read_06005FB4:
+    .4byte gfs_start_read
+.L_load_result_06005FB8:
+    .4byte load_result
+.L_read_buff_error_text_06005FBC:
+    .4byte read_buff_error_text
+.L_print_text_06005FC0:
+    .4byte print_text
