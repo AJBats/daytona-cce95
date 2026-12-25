@@ -21,3 +21,12 @@ fill_map_palette:
     add #0x2, r6
     rts
     nop
+.L_wpool_0602B86A:
+    .2byte 0x1000
+    .balign 4
+.L_pool_0602B870:
+    .4byte VDP2_WPSX0
+.L_pool_0602B874:
+    .4byte VDP2_WPSY0
+.L_pool_0602B878:
+    .4byte VDP2_WPEX0
