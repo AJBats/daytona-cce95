@@ -30,6 +30,11 @@ both. What the walk doesn't understand is a failure.
 All 59 patches (316 lines, 8,178 bytes) are looked up in it by address: 8,100 bytes are in the proof. Nothing
 in the game runs or reads the other 78: fillers between instructions and constants, and one leftover pointer.
 
+Changes that are meant to do something else, outside the driving, are written down in
+`tools/proof/on_purpose.py`: the place, its bytes before and now, and why. The proof puts the before's bytes back
+there, in memory, and holds all the rest to the before. It prints the list each time. One more change in such a
+place is a failure. The proof says nothing about what these changes do. The drives run the program with them in.
+
 The proof rests on these, which it doesn't prove:
 
 - **An address isn't used as a number.** Code that did arithmetic on where it is itself would see a move. In

@@ -1,0 +1,52 @@
+"""What the race program does otherwise than the before on purpose, and none of it in the driving.
+
+The proof takes these places back to what the before has, in memory, and holds everything else to the before.
+Each is known by its bytes, so one more change in the same place is a failure. The drives run the program as
+it is, with these changes in it.
+"""
+import re
+import struct
+
+from proof import race
+
+# (label, bytes past it, the before's, this program's, why). {label}: that label's address.
+CHANGES = (
+    ('draw_course_two_player', 0x88, '{camera_block}', '{sector_fallback_sector_lookup}',
+     'two players: a camera off the course\'s map gets a sector'),
+    ('sector_fallback_sector_lookup', 0, '''
+        4f22 d020 400b 0009 e060 00de 2008 8b36 54d8 55da d11d 6112 6212 5311 321c 331c 73d1 d61b ec30 5721 5825
+        378c 4721 5822 5926 389c 4821 6973 3948 4911 8900 699b 6a83 3a58 4a11 8900 6aab 39ac 3962 8902 6693 6b73
+        6183 32cc 3232 8be4 7ff4 2fb2 1f12 6ef3 d007 400b 0009 7f0c e060 00de 2008 8b04 de04 6ee2 d002 400b 0009
+        4f26 000b 0009 {camera_block} {CAMERA_CAR} {SECTOR_MAP} 7fff ffff''', '''
+        4f22 d021 400b 0009 e060 00de 2008 8b38 54d8 55da d11e 6112 6212 5711 321c 371c 6376 2338 89fc 331c e6ff
+        ec30 5721 5825 378c 4721 5822 5926 389c 4821 6973 3948 4911 8900 699b 6a83 3a58 4a11 8900 6aab 39ac 3962
+        8902 6693 6b73 6183 32cc 3232 8be4 7ff4 2fb2 1f12 6ef3 d007 400b 0009 7f0c e060 00de 2008 8b03 de04 d002
+        400b 6ee2 4f26 000b 0009 {camera_block} {CAMERA_CAR} {SECTOR_MAP}''',
+     'the nearest sector is looked for among the course\'s sectors, not past the last'),
+)
+
+
+def spelled(text, labels):
+    words = re.sub(r'\{(\w+)\}', lambda m: struct.pack('>I', labels[m[1]]).hex(), text)
+    return bytes.fromhex(''.join(words.split()))
+
+
+def take_back(new, labels):
+    """(new with the changes taken back, why each was made, what is wrong). A change that isn't in new is no
+    fault: the proof then holds that place to the before as it is."""
+    out, whys, bad = bytearray(new), [], []
+    for label, past, before, now, why in CHANGES:
+        try:
+            was, now = spelled(before, labels), spelled(now, labels)
+            at = labels[label] + past - race.BASE
+        except KeyError as e:
+            bad.append(f'{e.args[0]} is gone')
+            continue
+        assert len(was) == len(now), label
+        have = new[at:at + len(now)]
+        if have == now:
+            out[at:at + len(now)] = was
+            whys.append(why)
+        elif have != was:
+            bad.append(f'{label}+{past:X}: neither the before\'s nor the change written down here')
+    return bytes(out), whys, bad

@@ -6,7 +6,8 @@ usage: driving_test.py [race.bin] [--files DIR] [--break [N]] [--jobs N]
 The before is commit 69686d8's race program, SHA-1 c3647619..., built from git. race.bin (build/race/race.bin
 by default; its .elf and .o beside it) is held to it in four ways:
 1. Proof: from every place the rest of the game enters the race program, both do the same reads, writes and
-   branches, for any input, wherever each keeps its code (tools/proof/prove.py).
+   branches, for any input, wherever each keeps its code (tools/proof/prove.py). Changes made on purpose
+   outside the driving are taken back for it first (tools/proof/on_purpose.py).
 2. Patches: all 59 changes to CCE's race program are in what was proven.
 3. Data: the files the driving reads (car tuning, the ground of each course) in DIR (build/cce_files by default)
    are the before's, and so is the source of what the race calls in the main program (tools/proof/main_before.py).
@@ -29,7 +30,7 @@ import time
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, 'tools'))
-from proof import breaks, cleanup, drive, main_before, race  # noqa: E402
+from proof import breaks, cleanup, drive, main_before, on_purpose, race  # noqa: E402
 
 # What the driving reads besides the race program, at the before
 DATA = {
@@ -255,7 +256,13 @@ def main():
     new = open(linked, 'rb').read()
     labels = race.race_syms.elf_labels(os.path.splitext(linked)[0] + '.elf')
     old, _ = race.before()
-    p, ok = check_proof(new, labels)
+    held, whys, bad = on_purpose.take_back(new, labels)
+    fits = say(not bad, f'on purpose: {len(whys)} places are not the before\'s, by tools/proof/on_purpose.py; the proof '
+                        f'takes them back first' if not bad else 'on purpose: ' + '; '.join(bad))
+    for why in whys:
+        print('      ' + why)
+    p, ok = check_proof(held, labels)
+    ok &= fits
     ok &= check_data(a.files)
     ok &= check_main(a.race)
     if p.failures:
