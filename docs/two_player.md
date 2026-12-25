@@ -246,13 +246,22 @@ holds the replay camera's selectors (docs/conformance.md, "Camera:
 replays on CCE's camera").
 Like 1P's, the window stops while the crash camera has the car.
 
-## The freeze at the end
+## The freeze off the map
 
-With a camera off the course's map, camera_block finds no sector. draw_course_two_player then took the number of sectors to
-draw from address 0, the console's ROM: 0, and its loop counts down from there. The second CPU never came back
-and the first waited for it. It showed at WINNER / LOSER on courses 3 and 4 in the recording for docs/ram_map.md, in races
-whose laps the test had filled in. The code is CCE's. Since 2026-12-25 the view uses sector_fallback_sector_lookup, as the one-player view
-does: the sector nearest the camera, or the one of its car.
+With a camera off the course's map, camera_block finds no sector. draw_course_two_player then took the number
+of sectors to draw from address 0, the console's ROM: 0, and its loop counts down from there. The second CPU
+never came back and the first waited for it. The code is CCE's. It showed at WINNER / LOSER on courses 3 and 4
+in the recording for docs/ram_map.md, in races the test had ended early by filling in the laps. In 75 races on
+those two courses driven to the finish with the pad alone, no camera was ever without a sector, so it isn't
+known to happen in normal play.
+
+Since 2026-12-25 the view uses sector_fallback_sector_lookup, as the one-player view does, which takes the
+sector nearest the camera. That lookup, ours, had a fault of its own: it read on past the course's last sector,
+up to the grid, and took the lists in between for sectors. When one of those was "nearest", there could still
+be no sector. It now stops where the first list starts. On all five courses, in all three versions of each map
+(CSn_BLK.BIN, CSn_1.BLK, CSn_2.BLK), that is right behind the last sector, and the centre of every sector lies
+in a sector (camera_block itself, run on each of the 2,532 centres), so there always is one. One-player and
+the attract use the same lookup: where the old one took a real sector nothing changes.
 
 ## Found along the way
 

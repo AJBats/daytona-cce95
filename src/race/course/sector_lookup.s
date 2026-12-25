@@ -1,5 +1,6 @@
 /* sector_lookup: ours, not in CCE
- * The camera's sector: the lookup's own, or the nearest record's when it finds none. */
+ * The camera's sector: the lookup's own, or the nearest record's when it finds none. Every record's centre
+ * lies in a sector on all five courses, so there always is one (docs/two_player.md). */
 
     .balign 4
     /* == Ultimate: sector_fallback == */
@@ -17,11 +18,15 @@ sector_fallback_sector_lookup:  /* r13: the camera struct, r14: its eye (+0x20) 
     mov.l .L_pool_sector_fallback_blk_at, r1
     mov.l @r1, r1  /* the sector map */
     mov.l @r1, r2  /* +0: the records, 48 bytes each */
-    mov.l @(4, r1), r3  /* +4: the grid, after the last record */
+    mov.l @(4, r1), r7  /* +4: the grid, a list of records for each cell or 0 */
     add r1, r2
+    add r1, r7
+sector_fallback_first_list:
+    mov.l @r7+, r3  /* the first list starts where the records end */
+    tst r3, r3
+    bt sector_fallback_first_list
     add r1, r3
-    add #-47, r3  /* past the last whole record */
-    mov.l .L_pool_sector_fallback_far_at, r6  /* the nearest yet (|dx| + |dz|) */
+    mov #-1, r6  /* the nearest yet (|dx| + |dz|): as far as can be */
     mov #48, r12
 sector_fallback_nearest:
     mov.l @(4, r2), r7  /* the quad's centre: halfway between corners 0 and 2 */
@@ -68,10 +73,9 @@ sector_fallback_next_sector:
     bf sector_fallback_sector_done
 .L_0603C714:
     mov.l .L_pool_sector_fallback_follow_at, r14  /* still none: the car the camera follows */
-    mov.l @r14, r14
     mov.l .L_pool_sector_fallback_lookup_at, r0
     jsr @r0
-    nop
+    mov.l @r14, r14
 sector_fallback_sector_done:
     lds.l @r15+, pr
     rts
@@ -83,6 +87,4 @@ sector_fallback_sector_done:
     .4byte CAMERA_CAR
 .L_pool_sector_fallback_blk_at:
     .4byte SECTOR_MAP
-.L_pool_sector_fallback_far_at:
-    .4byte 0x7FFFFFFF
     .balign 4
