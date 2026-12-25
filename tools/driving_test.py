@@ -15,7 +15,8 @@ by default; its .elf and .o beside it) is held to it in four ways:
    memory is the same (tools/proof/drive.py). It shares no code with the proof.
 
 --break checks the test itself: two caves really cleaned up have to pass, the same with a mistake in it has to
-fail, and so has the program with a bit flipped, N times (400 by default), in the changes' code.
+fail, and so has the program with a bit flipped, N times (400 by default), in the changes' code. So has any bit
+flipped where the program is changed on purpose.
 
 Exits with 1 if anything differs or couldn't be checked.
 """
@@ -181,9 +182,23 @@ def try_cleanup(slip):
     return slip, [f'{a}: {b}' for a, b in p.failures[:1]]
 
 
-def check_breaks(count, jobs):
+def check_on_purpose(new, labels):
+    """One more bit changed in a place that is changed on purpose has to be refused, each of them."""
+    through, count = [], 0
+    for at, n in on_purpose.places(new, labels):
+        for i in range(8 * n):
+            broken = bytearray(new)
+            broken[at - race.BASE + i // 8] ^= 1 << i % 8
+            count += 1
+            if not on_purpose.take_back(bytes(broken), labels)[2]:
+                through.append(f'{at + i // 8:08X} bit {i % 8}')
+    return say(not through, f'break: each of the {count:,} bits of the places changed on purpose is held' if not through
+               else f'break: UNNOTICED where the program is changed on purpose: {", ".join(through[:10])}')
+
+
+def check_breaks(count, jobs, new, labels):
     t = time.time()
-    ok = True
+    ok = check_on_purpose(new, labels)
     with multiprocessing.Pool(jobs) as pool:
         for slip, why in pool.imap(try_cleanup, [None, *cleanup.SLIPS]):
             if slip is None:
@@ -271,7 +286,7 @@ def main():
         ok &= check_patches(p)
         ok &= drives(old, new, p, a.jobs)
     if a.breaks is not None:
-        ok &= check_breaks(a.breaks, a.jobs)
+        ok &= check_breaks(a.breaks, a.jobs, new, labels)
     print('PASS: the driving is the before\'s' if ok else 'FAIL')
     sys.exit(not ok)
 

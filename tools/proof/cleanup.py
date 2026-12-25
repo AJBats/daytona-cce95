@@ -133,9 +133,10 @@ def cleaned(slip=None):
         subprocess.run([race.SH + cmd[0], *cmd[1:]], check=True)
     data = open(stem + '.bin', 'rb').read()
     labels = race.race_syms.elf_labels(stem + '.elf')
-    old = race.before()[1]
-    named = {at: name for name, at in old.items() if at in race.race_syms.NAMES}
+    # names of now for places the before has no label at: as far behind its last label as then
+    old = {at: name for name, at in race.before()[1].items() if race.BASE <= at < race.END}
+    last = {at: max(x for x in old if x <= at) for at in race.race_syms.NAMES}
     size = race.END - race.BASE
     assert len(data) <= size
-    return data + bytes(size - len(data)), {label: labels[named[at]] for at, (_, label) in
+    return data + bytes(size - len(data)), {label: labels[old[last[at]]] + at - last[at] for at, (_, label) in
                                            race.race_syms.NAMES.items()}

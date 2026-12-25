@@ -31,6 +31,16 @@ def spelled(text, labels):
     return bytes.fromhex(''.join(words.split()))
 
 
+def places(new, labels):
+    """(address, bytes) of each change that is in new."""
+    out = []
+    for label, past, _, now, _ in CHANGES:
+        now, at = spelled(now, labels), labels[label] + past
+        if new[at - race.BASE:at - race.BASE + len(now)] == now:
+            out.append((at, len(now)))
+    return out
+
+
 def take_back(new, labels):
     """(new with the changes taken back, why each was made, what is wrong). A change that isn't in new is no
     fault: the proof then holds that place to the before as it is."""

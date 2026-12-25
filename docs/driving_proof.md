@@ -34,6 +34,22 @@ Changes that are meant to do something else, outside the driving, are written do
 `tools/proof/on_purpose.py`: the place, its bytes before and now, and why. The proof puts the before's bytes back
 there, in memory, and holds all the rest to the before. It prints the list each time. One more change in such a
 place is a failure. The proof says nothing about what these changes do. The drives run the program with them in.
+`--break` tries that with each of their bits. The bytes of the patches given above count the 148 of
+sector_fallback, which are the before's in the proof, not the ones the program has.
+
+The two there now, a pointer in draw_course_two_player and sector_fallback_sector_lookup, were looked at on 2026-12-25:
+
+- With them taken back the program is, byte for byte, the one without them.
+- Nothing jumps into the lookup, points into it or reads its constants from outside.
+- What it leaves in registers is used by nobody: the proof was run with all of them unknown after it.
+- It writes the camera's sector and block (+52 to +6C), VIEW_SECTOR and VIEW_BLOCK. With those and the road's
+  direction made from them (+56, +6E, +6F) scrambled before every tick, the 66 drives come out the same, and the car
+  never reads them.
+- With the camera on the map it writes what the old one did (12,610 random places on the 15 maps). Off it, it can pick
+  another sector.
+- The sectors drawn follow from that, and with AUTOPILOT_ON the computer's cars look at them, for how closely each is
+  run (ai_cars_step). So in the attract and the ending, with the camera off the map, those cars may move otherwise.
+  While a player drives they don't look.
 
 The proof rests on these, which it doesn't prove:
 
