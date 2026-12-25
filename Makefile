@@ -135,7 +135,8 @@ endif
 # rebuilt from DUSA's (tools/car_convert.py), its
 # car-select picture rendered from it (tools/car_pictures.py),
 # DUSA's engine and tyre sounds in the 1P race sound files (tools/engine_convert.py),
-# DUSA's ground (or ground made DUSA's way) under every course (tools/col_convert.py)
+# DUSA's ground (or ground made DUSA's way) under every course (tools/col_convert.py), its
+# crowded squares cut for a short search (tools/ground_split.py),
 # and DUSA's title, camera work and cars in the attract (tools/build_attract.py,
 # tools/title_convert.py), with CCE's own attract as a choice in Options and
 # the BGM list with DUSA's '95 songs (tools/options_sound.py), the KEY CONFIG page's
@@ -166,6 +167,7 @@ disc: extract build/attract/dusa_cars.npz $(MAIN) $(RACE) $(MENU) $(NAME_BIN) $(
 	$(PY) tools/cached.py tools/car_pictures.py extracted/dusa extracted/cce $(FILES)
 	$(PY) tools/engine_convert.py extracted/dusa extracted/cce $(FILES)
 	$(PY) tools/col_convert.py extracted/dusa extracted/cce $(FILES)
+	$(PY) tools/cached.py tools/ground_split.py $(FILES)
 	$(PY) tools/build_attract.py extracted/dusa build/attract $(FILES)
 	$(PY) tools/title_convert.py extracted/dusa extracted/cce $(FILES) build/attract/attract.bin build/attract/cars.blk
 	$(PY) tools/options_sound.py extracted/cce $(FILES) $(MUSIC)

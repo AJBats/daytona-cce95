@@ -296,6 +296,7 @@
     .include "src/race/course/ground_height.s"
     .include "src/race/course/wall_depth.s"
     .include "src/race/course/ground_find_in_list.s"
+    .include "src/race/course/ground_find_near.s"
     .include "src/race/course/ground_look_up.s"
     .include "src/race/course/ground_at.s"
     .include "src/race/course/ground_at_height.s"

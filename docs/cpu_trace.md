@@ -92,10 +92,29 @@ The arcade-ai branch at e76b579 on its own disc of that day (disc_ai2), the same
 
 The cars drive differently, so the two races aren't the same race: one run each says which way it goes, not how far.
 
-## The slow place on Dinosaur Canyon
+## The slow place on Dinosaur Canyon, before the cut ground
 
-Near x 44, z -485 (racing line points 1107 to 1127) 6 ticks in a row are late today, 14 with the arcade AI (1,500 ticks, traced). It is
-the player's own car: player_car_tick goes from 1.4 ms to between 8 and 17. cpu_prof on the untouched disc at tick 1393: 13.8 ms in
-ground_find_in_list, which tries a map square's pieces of ground one by one: four times for the corners (corner_contact), four
-for the wheels (car_on_ground), once for the road's direction, 1.5 ms each. The arcade AI adds
+Near x 44, z -485 (racing line points 1107 to 1127) 6 ticks in a row were late, 14 with the arcade AI (1,500 ticks, traced). It was
+the player's own car: player_car_tick went from 1.4 ms to between 8 and 17. cpu_prof on the untouched disc at tick 1393: 13.8 ms in
+ground_find_in_list, which tried a map square's pieces of ground one by one: four times for the corners (corner_contact), four
+for the wheels (car_on_ground), once for the road's direction, 1.5 ms each. The arcade AI added
 about 1.5 ms to those ticks, mostly the cars drawn close by (1.1) and their driving (0.3).
+
+## The ground search
+
+That square lists 221 pieces. tools/ground_split.py now cuts crowded squares into quarters as the disc is built, and
+src/race/course/ground_find_near.s searches only the quarter the point is in: at most 28 pieces on Dinosaur Canyon. It leaves a
+piece at the first edge that rules it out. The piece found is the same one (docs/driving_proof.md). The files keep their sizes,
+but for National Park's and Desert City's, which grow to 254 KB, no more than Dinosaur Canyon's. They are read into the same
+place, and only the end of the largest matters there (docs/ram_map.md).
+
+The same drive, 1,500 ticks, traced, with this and the computer's cars while the slave draws:
+
+| | before | now |
+|---|---|---|
+| late | 6 | 0 |
+| player_car_tick at the slow place, ticks 1391 to 1396 | 13.4 to 16.9 | 1.1 to 1.2 |
+| player_car_tick, mean of the lap | 1.64 | 1.05 |
+| master, work, mean and most | 23.3, 35.2 | 22.9, 29.3 |
+
+With nothing stamped: Dinosaur Canyon 0 late of 1,500, Three Seven 2 of 1,300. The Saturn hasn't run it yet.

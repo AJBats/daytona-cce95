@@ -4,8 +4,8 @@ usage: col_convert.py <dusa extracted dir> <cce extracted dir> <out dir>
   Reads DUSA's COURSE0-2.BIN and CCE's DAYTONA/CS0_COL.BIN, CS1_COL.BIN,
   CS12_COL.BIN (Dinosaur Canyon when 0605492A is 1), CS2_COL.BIN,
   CS3_COL.BIN and CS4_COL.BIN; writes the six under <out dir>/DAYTONA and
-  lists them in PATCHED.txt. Files keep their sizes (the disc keeps the
-  original directory entries).
+  lists them in PATCHED.txt. Files keep their sizes here; tools/ground_split.py,
+  which cuts the crowded squares next, lets two of them grow.
 
 DUSA's three courses get DUSA's own ground, below. CCE's own two (National
 Park Speedway, Desert City) get ground made from CCE's the way DUSA's was

@@ -10,7 +10,8 @@ by default; its .elf and .o beside it) is held to it in four ways:
    outside the driving are taken back for it first (tools/proof/on_purpose.py).
 2. Patches: all 59 changes to CCE's race program are in what was proven.
 3. Data: the files the driving reads (car tuning, the ground of each course) in DIR (build/cce_files by default)
-   are the before's, and so is the source of what the race calls in the main program (tools/proof/main_before.py).
+   are the before's, the ground before tools/ground_split.py cut its squares; cut, it gives the same piece
+   everywhere it was tried. And so is the source of what the race calls in the main program (tools/proof/main_before.py).
 4. Driving: both drive the car on a race's memory, every car, controller and gearbox, and every write to
    memory is the same (tools/proof/drive.py). It shares no code with the proof.
 
@@ -31,6 +32,7 @@ import time
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, 'tools'))
+import ground_split  # noqa: E402
 from proof import breaks, cleanup, drive, main_before, on_purpose, race  # noqa: E402
 
 # What the driving reads besides the race program, at the before
@@ -122,18 +124,41 @@ def known_unused(old, a):
     return old[(a & ~1) - race.BASE:][:2] == b'\0\x09' or any(lo <= a < hi for lo, hi in UNUSED)
 
 
+def check_ground(job):
+    """What is wrong with a course's ground file, or None: it has to be the before's, cut, and to give the same."""
+    path, name, want = job
+    uncut = os.path.join(ground_split.UNCUT, name)
+    if not os.path.exists(uncut):
+        return f'{uncut} is missing: make disc'
+    old, new = open(uncut, 'rb').read(), open(path, 'rb').read()
+    if hashlib.sha1(old).hexdigest() != want:
+        return f'{uncut} is not the before\'s'
+    if ground_split.split(name, old)[0] != new or open(os.path.join(ground_split.CUT, name), 'rb').read() != new:
+        return f'{path} is not {uncut} as tools/ground_split.py cuts it'
+    try:
+        ground_split.check(old, new, random.Random(name))
+    except AssertionError as e:
+        return f'{path} gives another piece: {e}'
+
+
 def check_data(files):
     d = os.path.join(files, 'DAYTONA')
-    bad = []
+    bad, ground = [], []
     for name, want in DATA.items():
         path = os.path.join(d, name)
         if not os.path.exists(path):
             bad.append(f'{path} is missing: make disc, or --files')
             continue
+        if name in ground_split.FILES:
+            ground.append((path, name, want))
+            continue
         data = open(path, 'rb').read()
         if hashlib.sha1(data).hexdigest() != want:
             bad.append(f'{path} is not the before\'s')
-    say(not bad, f'data: the {len(DATA)} files the driving reads are the before\'s')
+    with multiprocessing.Pool(len(ground_split.FILES)) as pool:
+        bad += filter(None, pool.map(check_ground, ground))
+    say(not bad, f'data: the {len(DATA)} files the driving reads are the before\'s, but for the cuts in the ground\'s '
+                 f'{len(ground)}, which give the same pieces')
     for b in bad:
         print('      ' + b)
     return not bad
@@ -157,7 +182,7 @@ def drives(old, new, p, jobs):
         return say(False, f'driving: no memory to start from in {drive.RAM}: driving_test.py --states DIR')
     t = time.time()
     setups = [(car, pad, gears) for car in range(11) for pad in range(3) for gears in range(2)]
-    todo = [(old, new, pairs, rams[(i + i // len(rams)) % len(rams)], *s, i, TICKS) for i, s in enumerate(setups)]
+    todo = [(old, new, pairs, rams[(i + i // len(rams)) % len(rams)], *s, i, TICKS, True) for i, s in enumerate(setups)]
     ran, read, writes, ticks, bad = set(), set(), 0, 0, []
     with multiprocessing.Pool(jobs) as pool:
         for name, n, why, w, places, bytes_ in pool.imap_unordered(drive.scenario, todo):
@@ -242,7 +267,7 @@ def harmless(flip):
     where = {x: x for x in range(race.BASE, race.END)}
     rams = drive.rams()
     for i, (car, pad, gears) in enumerate(((0, 0, 0), (4, 2, 1), (8, 1, 0))):
-        why = drive.scenario((old, bytes(new), where, rams[(a // 2 + i) % len(rams)], car, pad, gears, i, 40))[2]
+        why = drive.scenario((old, bytes(new), where, rams[(a // 2 + i) % len(rams)], car, pad, gears, i, 40, False))[2]
         if why:
             return a, bit, why
     return a, bit, None
