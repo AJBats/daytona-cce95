@@ -129,7 +129,7 @@ DAT_06038C00:
     .2byte 0x0000
     .balign 4
 .L_pool_06038CC0:
-    .4byte 0x0601B000
+    .4byte COMMANDS
     .2byte 0x1004
 .L_wpool_06038CC6:
     .2byte 0x1002

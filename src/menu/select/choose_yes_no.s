@@ -64,15 +64,15 @@ choose_yes_no:
 .L_pool_0602CC58:
     .4byte SHARED_CATCH_UP
 .L_pool_0602CC5C:
-    .4byte 0x25E00000
+    .4byte CHARS_TEXT
 .L_pool_0602CC60:
-    .4byte 0x25E60000
+    .4byte MAP_NBG2
 .L_pool_0602CC64:
-    .4byte 0x00285FF8
+    .4byte SELECT_ON_MAP
 .L_draw_picture_0602CC68:
     .4byte draw_picture
 .L_pool_0602CC6C:
-    .4byte 0x00285FD4
+    .4byte SELECT_OFF_MAP
 .L_pool_0602CC70:
     .4byte main_pads
 .L_pool_0602CC74:
@@ -225,11 +225,11 @@ choose_yes_no:
     .2byte 0x00B0
     .balign 4
 .L_pool_0602CD8C:
-    .4byte 0x25E60000
+    .4byte MAP_NBG2
 .L_pool_0602CD90:
-    .4byte 0x25E00000
+    .4byte CHARS_TEXT
 .L_pool_0602CD94:
-    .4byte 0x00285D34
+    .4byte SELECT_SLOW_CAR_BOOST_MAP
 .L_draw_picture_0602CD98:
     .4byte draw_picture
 .L_pool_0602CD9C:
@@ -237,11 +237,11 @@ choose_yes_no:
 .L_draw_number_0602CDA0:
     .4byte draw_number
 .L_pool_0602CDA4:
-    .4byte 0x0028601C
+    .4byte SELECT_PLAYER_MAP
 .L_pool_0602CDA8:
-    .4byte 0x25E0C000
+    .4byte CHARS_OTHER_CONSOLE
 .L_pool_0602CDAC:
-    .4byte 0x002C773C
+    .4byte XBAND_BOOST_NOTE_MAP
 .L_select_substep_0602CDB0:
     .4byte select_substep
 .L_select_countdown_0602CDB4:

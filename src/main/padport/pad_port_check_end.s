@@ -30,7 +30,7 @@ pad_port_check_end:
 .L_pad_port_port_0600C3D4:
     .4byte pad_port_port
 .L_pool_0600C3D8:
-    .4byte 0x20100001
+    .4byte SMPC_IREG0
 .L_pad_port_continue_bit_0600C3DC:
     .4byte pad_port_continue_bit
 .L_pad_port_max_devices_0600C3E0:
@@ -40,6 +40,6 @@ pad_port_check_end:
 .L_pad_port_state_0600C3E8:
     .4byte pad_port_state
 .L_pool_0600C3EC:
-    .4byte 0x20100061
+    .4byte SMPC_SR
 .L_pad_port_register_0600C3F0:
     .4byte pad_port_register

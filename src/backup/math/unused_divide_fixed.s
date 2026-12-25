@@ -17,4 +17,4 @@ unused_divide_fixed:
     .2byte 0x0009
     .balign 4
 .L_pool_06030448:
-    .4byte 0xFFFFFF00
+    .4byte SH2_DVSR

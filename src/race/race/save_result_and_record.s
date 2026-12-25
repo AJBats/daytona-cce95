@@ -209,7 +209,7 @@ save_result_and_record:
 .L_COURSE_06033288:
     .4byte COURSE
 .L_pool_0603328C:
-    .4byte 0x00210F00
+    .4byte STORED_GHOSTS
 .L_pool_06033290:
     .4byte SHARED_GHOST_TIMES
 .L_ghost_save_06033294:

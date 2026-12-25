@@ -125,9 +125,9 @@ far_background_step:
 .L_IS_REPLAY_0602D474:
     .4byte IS_REPLAY
 .L_pool_0602D478:
-    .4byte 0x25E6A038
+    .4byte HUD_SCREEN + 28*2
 .L_pool_0602D47C:
-    .4byte 0x002E1644
+    .4byte SIGN_REVERSE_SIGN
 .L_TWO_PLAYER_0602D480:
     .4byte TWO_PLAYER
 .L_draw_course_picture_0602D484:
@@ -135,7 +135,7 @@ far_background_step:
 .L_play_voice_0602D488:
     .4byte play_voice
 .L_pool_0602D48C:
-    .4byte 0x25E6A000
+    .4byte HUD_SCREEN
 .L_pool_0602D490:
     .2byte 0x25E6
 .L_0602D492:
@@ -150,13 +150,13 @@ far_background_step:
 .L_pool_0602D4A0:
     .4byte FAR_BACKGROUND_SCROLL
 .L_pool_0602D4A4:
-    .4byte 0x25F80070
+    .4byte VDP2_SCXIN0
 .L_pool_0602D4A8:
     .4byte 0x00540000
 .L_pool_0602D4AC:
-    .4byte 0x25F80074
+    .4byte VDP2_SCYIN0
 .L_pool_0602D4B0:
-    .4byte 0x25E3F000
+    .4byte FAR_BACKGROUND_LINES
 .L_CAMERAS_0602D4B4:
     .4byte CAMERAS
 .L_pool_0602D4B8:
@@ -170,4 +170,4 @@ far_background_step:
 .L_pool_0602D4C8:
     .4byte START_SIGN_SCROLL
 .L_pool_0602D4CC:
-    .4byte 0x25F80094
+    .4byte VDP2_SCXN3

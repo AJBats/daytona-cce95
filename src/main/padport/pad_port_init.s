@@ -108,11 +108,11 @@ pad_port_init:
 .L_smpc_command_bytes_0600BAC0:
     .4byte smpc_command_bytes
 .L_pool_0600BAC4:
-    .4byte 0x20100079
+    .4byte SMPC_DDR1
 .L_pool_0600BAC8:
-    .4byte 0x2010007B
+    .4byte SMPC_DDR2
 .L_pool_0600BACC:
-    .4byte 0x2010007F
+    .4byte SMPC_EXLE
 .L_pad_port_mode_0600BAD0:
     .4byte pad_port_mode
 .L_console_time_read_0600BAD4:
@@ -122,7 +122,7 @@ pad_port_init:
 .L_set_interrupt_routine_0600BADC:
     .4byte set_interrupt_routine
 .L_pool_0600BAE0:
-    .4byte 0x06000344
+    .4byte SYS_CHGSCUIM
 .L_pad_port_state_0600BAE4:
     .4byte pad_port_state
 .L_0600BAE8:

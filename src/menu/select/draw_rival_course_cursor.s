@@ -1,6 +1,6 @@
 /* draw_rival_course_cursor: CCE's 0602EBAA-0602EBDF
- * Draws the mark at 002C7C80 at column r4, row r5: the second pad's cursor on the course names in
- * mode 4. The name is a guess. */
+ * Draws the pointing hand, XBAND_HAND_MAP, at column r4, row r5: the other player's cursor on the
+ * course names when playing by modem. */
     .global draw_rival_course_cursor
 draw_rival_course_cursor:
     mov r5, r0

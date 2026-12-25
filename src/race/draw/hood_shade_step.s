@@ -21,7 +21,7 @@ hood_shade_step:
     .2byte 0xFFFF
     .balign 4
 .L_pool_0602ECC8:
-    .4byte 0x25E3F95C
+    .4byte HOOD_LINES + 0x15C
 .L_long_to_double_0602ECCC:
     .4byte long_to_double
 .L_pool_0602ECD0:
@@ -37,7 +37,7 @@ hood_shade_step:
 .L_pool_0602ECE4:
     .4byte 0x0001B333
 .L_pool_0602ECE8:
-    .4byte 0x25E3F800
+    .4byte HOOD_LINES
 .L_pool_0602ECEC:
     .4byte UNDER_ROOF
 .L_TWO_PLAYER_0602ECF0:

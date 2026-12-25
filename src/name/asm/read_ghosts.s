@@ -32,9 +32,9 @@ read_ghosts:
 .L_save_cartridge_0602B218:
     .4byte save_cartridge
 .L_pool_0602B21C:
-    .4byte 0x20100063
+    .4byte SMPC_SF
 .L_pool_0602B220:
-    .4byte 0x2010001F
+    .4byte SMPC_COMREG
 .L_save_names_0602B224:
     .4byte save_names
 .L_backup_delete_0602B228:
@@ -48,11 +48,11 @@ read_ghosts:
 .L_save_place_0602B238:
     .4byte save_place
 .L_pool_0602B23C:
-    .4byte 0x0021FF00
+    .4byte GHOST_SAVE
 .L_pool_0602B240:
     .4byte SHARED_GHOST_TIMES
 .L_pool_0602B244:
-    .4byte 0x00210F00
+    .4byte STORED_GHOSTS
 .L_ghost_data_0602B248:
     .4byte ghost_data
 .L_backup_read_0602B24C:

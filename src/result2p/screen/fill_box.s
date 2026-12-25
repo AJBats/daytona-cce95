@@ -37,17 +37,17 @@ fill_box:
     .2byte 0xFFFF
     .balign 4
 .L_pool_06029C34:
-    .4byte 0x25F800C0
+    .4byte VDP2_WPSX0
 .L_pool_06029C38:
-    .4byte 0x25F800C2
+    .4byte VDP2_WPSY0
 .L_pool_06029C3C:
-    .4byte 0x25F800C4
+    .4byte VDP2_WPEX0
 .L_pool_06029C40:
-    .4byte 0x25F800C8
+    .4byte VDP2_WPSX1
 .L_pool_06029C44:
-    .4byte 0x25F800CA
+    .4byte VDP2_WPSY1
 .L_pool_06029C48:
-    .4byte 0x25F800CC
+    .4byte VDP2_WPEX1
 .L_06029C4C:
     mov.w .L_wpool_06029D90, r10
     extu.b r12, r3

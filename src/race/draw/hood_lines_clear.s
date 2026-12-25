@@ -31,11 +31,11 @@ hood_lines_clear:
     .2byte 0x00E0
     .balign 4
 .L_pool_0602E950:
-    .4byte 0x002F2CC0
+    .4byte HOOD_MAP
 .L_pool_0602E954:
-    .4byte 0x002E2780
+    .4byte SECOND_HOOD_MAP
 .L_pool_0602E958:
-    .4byte 0x25E68000
+    .4byte HOOD_SCREEN
 .L_put_tiles_added_0602E95C:
     .4byte put_tiles_added
 .L_pool_0602E960:
@@ -51,10 +51,10 @@ hood_lines_clear:
 .L_pool_0602E974:
     .4byte UNDER_ROOF
 .L_pool_0602E978:
-    .4byte 0x25E68700
+    .4byte HOOD_SCREEN + 14*0x80
 .L_clear_tiles_0602E97C:
     .4byte clear_tiles
 .L_pool_0602E980:
-    .4byte 0x25E3F800
+    .4byte HOOD_LINES
 .L_pool_0602E984:
     .4byte 0x00E00000

@@ -61,7 +61,7 @@ places_step_two_player:
 .L_pool_0602DEC4:
     .4byte main_divide_long
 .L_pool_0602DEC8:
-    .4byte 0x25E6A000
+    .4byte HUD_SCREEN
 .L_pool_0602DECC:
     .2byte 0x002E
 .L_0602DECE:

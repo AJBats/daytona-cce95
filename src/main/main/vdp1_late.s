@@ -54,9 +54,9 @@ vdp1_late:
     nop
     .balign 4
 .L_edsr_at:
-    .4byte 0x25D00010
+    .4byte VDP1_EDSR
 .L_coar_at:
-    .4byte 0x25F80114
+    .4byte VDP2_COAR
 .L_flag_at:
     .4byte vdp1_late_flag
 .L_next_at:

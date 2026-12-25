@@ -27,7 +27,7 @@ hood_step_two_player:
 .L_CAMERA_CAR_0602EA90:
     .4byte CAMERA_CAR
 .L_pool_0602EA94:
-    .4byte 0x25E3FAB0
+    .4byte HOOD_LINES + 0x2B0
 .L_pool_0602EA98:
     .4byte 0x00AC0000
 .L_pool_0602EA9C:
@@ -35,7 +35,7 @@ hood_step_two_player:
 .L_pool_0602EAA0:
     .4byte 0x0000CCCC
 .L_pool_0602EAA4:
-    .4byte 0x25E3FAB4
+    .4byte HOOD_LINES + 0x2B4
 .L_pool_0602EAA8:
     .4byte 0x00AD0000
 .L_pool_0602EAAC:
@@ -45,7 +45,7 @@ hood_step_two_player:
 .L_pool_0602EAB4:
     .4byte UNDER_ROOF_CHANGED
 .L_pool_0602EAB8:
-    .4byte 0x25E3F960
+    .4byte HOOD_LINES + 0x160
 .L_pool_0602EABC:
     .4byte 0x00E00000
 .L_0602EAC0:
@@ -190,7 +190,7 @@ hood_step_two_player:
 .L_CAMERA_CAR_0602EBC4:
     .4byte CAMERA_CAR
 .L_pool_0602EBC8:
-    .4byte 0x25E3F958
+    .4byte HOOD_LINES + 0x158
 .L_long_to_double_0602EBCC:
     .4byte long_to_double
 .L_pool_0602EBD0:

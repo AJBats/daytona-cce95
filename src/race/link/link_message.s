@@ -1,5 +1,6 @@
 /* link_message: CCE's 06034BA2-06034C67
- * Shows message r4 on the whole screen, from pictures loaded at 002BB000. The name is a guess. */
+ * Shows message r4 on the whole screen, from LINK_ERROR_PICTURES: 1 the CD door was opened, 2 reset was
+ * pressed, else trouble on the line. */
     .global link_message
 link_message:
     mov.l r14, @-r15

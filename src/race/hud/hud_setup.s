@@ -217,31 +217,31 @@ hud_setup:
 .L_pool_0602D660:
     .4byte RACE_HAS_NO_END
 .L_pool_0602D664:
-    .4byte 0x25E6A08C
+    .4byte HUD_SCREEN + 1*0x80 + 6*2
 .L_pool_0602D668:
-    .4byte 0x002E1028
+    .4byte SIGN_LAP_WORD
 .L_pool_0602D66C:
-    .4byte 0x25E6A10E
+    .4byte HUD_SCREEN + 2*0x80 + 7*2
 .L_pool_0602D670:
-    .4byte 0x002E1030
+    .4byte SIGN_LAP_SLASH
 .L_pool_0602D674:
     .4byte RACE_LAPS_LOW
 .L_pool_0602D678:
-    .4byte 0x25E6A19A
+    .4byte HUD_SCREEN + 3*0x80 + 13*2
 .L_pool_0602D67C:
-    .4byte 0x002E1066
+    .4byte SIGN_REV_COUNTER
 .L_pool_0602D680:
-    .4byte 0x002E1050
+    .4byte SIGN_GEAR_BRACKET_LEFT
 .L_pool_0602D684:
-    .4byte 0x25E6A332
+    .4byte HUD_SCREEN + 6*0x80 + 25*2
 .L_pool_0602D688:
-    .4byte 0x002E1052
+    .4byte SIGN_GEAR_BRACKET_RIGHT
 .L_pool_0602D68C:
-    .4byte 0x25E6A336
+    .4byte HUD_SCREEN + 6*0x80 + 27*2
 .L_pool_0602D690:
-    .4byte 0x25E6A32A
+    .4byte HUD_SCREEN + 6*0x80 + 21*2
 .L_pool_0602D694:
-    .4byte 0x002E11F6
+    .4byte SIGN_KMH
 .L_COURSE_0602D698:
     .4byte COURSE
 .L_pool_0602D69C:
@@ -249,13 +249,13 @@ hud_setup:
 .L_RACE_CLOCK_0602D6A0:
     .4byte RACE_CLOCK
 .L_pool_0602D6A4:
-    .4byte 0x25E6A0C4
+    .4byte HUD_SCREEN + 1*0x80 + 34*2
 .L_pool_0602D6A8:
-    .4byte 0x002E1038
+    .4byte SIGN_POSITION_WORD
 .L_pool_0602D6AC:
-    .4byte 0x25E6A148
+    .4byte HUD_SCREEN + 2*0x80 + 36*2
 .L_pool_0602D6B0:
-    .4byte 0x002E114A
+    .4byte SIGN_POSITION_SLASH
 .L_pool_0602D6B4:
     .4byte DAT_0604EFFA
 .L_pool_0602D6B8:
@@ -265,41 +265,41 @@ hud_setup:
 .L_pool_0602D6C0:
     .4byte PLACE_TICKS
 .L_pool_0602D6C4:
-    .4byte 0x25E6A3C2
+    .4byte HUD_SCREEN + 7*0x80 + 33*2
 .L_pool_0602D6C8:
-    .4byte 0x002E1262
+    .4byte SIGN_CAR_BOX
 .L_pool_0602D6CC:
-    .4byte 0x25E6A744
+    .4byte HUD_SCREEN + 14*0x80 + 34*2
 .L_pool_0602D6D0:
-    .4byte 0x002E1254
+    .4byte SIGN_CONDITION_WORD
 .L_pool_0602D6D4:
     .4byte SHARED_TWO_PLAYER_TYPE
 .L_pool_0602D6D8:
-    .4byte 0x25E6AB84
+    .4byte HUD_SCREEN + 23*0x80 + 2*2
 .L_pool_0602D6DC:
-    .4byte 0x002E15AE
+    .4byte SIGN_TIME_DIFF_WORD
 .L_pool_0602D6E0:
-    .4byte 0x25E6AC08
+    .4byte HUD_SCREEN + 24*0x80 + 4*2
 .L_pool_0602D6E4:
-    .4byte 0x002E16E6
+    .4byte SIGN_SEC_WORD
 .L_pool_0602D6E8:
-    .4byte 0x25E6AC04
+    .4byte HUD_SCREEN + 24*0x80 + 2*2
 .L_pool_0602D6EC:
     .4byte SHARED_LEAD_SECONDS
 .L_pool_0602D6F0:
-    .4byte 0x002E16F2
+    .4byte SIGN_LEAD_DIGITS
 .L_pool_0602D6F4:
-    .4byte 0x25E6A0C0
+    .4byte HUD_SCREEN + 1*0x80 + 32*2
 .L_pool_0602D6F8:
-    .4byte 0x002E159A
+    .4byte SIGN_TOTAL_TIME_WORD
 .L_pool_0602D6FC:
-    .4byte 0x25E6A2C0
+    .4byte HUD_SCREEN + 5*0x80 + 32*2
 .L_pool_0602D700:
-    .4byte 0x002E1572
+    .4byte SIGN_COURSE_RECORD_WORD
 .L_pool_0602D704:
-    .4byte 0x25E6A4C0
+    .4byte HUD_SCREEN + 9*0x80 + 32*2
 .L_pool_0602D708:
-    .4byte 0x002E1586
+    .4byte SIGN_FASTEST_LAP_WORD
 .L_pool_0602D70C:
     .4byte RECORD_TIME
 .L_pool_0602D710:
@@ -307,9 +307,9 @@ hud_setup:
 .L_pool_0602D714:
     .4byte SECTION_TIMES_SHOWN
 .L_pool_0602D718:
-    .4byte 0x25E6AB06
+    .4byte HUD_SCREEN + 22*0x80 + 3*2
 .L_pool_0602D71C:
-    .4byte 0x002E1560
+    .4byte SIGN_SECTION_LAP_WORD
 .L_pool_0602D720:
     .4byte DAT_0604EF08
 .L_0602D724:

@@ -28,25 +28,25 @@ unused_wait_vdp1_dma:
 .L_vdp1_tvmr_06007234:
     .4byte vdp1_tvmr
 .L_pool_06007238:
-    .4byte 0x25D00000
+    .4byte VDP1_TVMR
 .L_pool_0600723C:
-    .4byte 0x25D00002
+    .4byte VDP1_FBCR
 .L_pool_06007240:
-    .4byte 0x25D00004
+    .4byte VDP1_PTMR
 .L_pool_06007244:
-    .4byte 0x25D00008
+    .4byte VDP1_EWLR
 .L_pool_06007248:
     .4byte 0x00008000
 .L_pool_0600724C:
-    .4byte 0x25C00000
+    .4byte VDP1_VRAM
 .L_frame_ready_06007250:
     .4byte frame_ready
 .L_pool_06007254:
-    .4byte 0x25D00006
+    .4byte VDP1_EWDR
 .L_pool_06007258:
     .4byte 0x0000FFF7
 .L_pool_0600725C:
-    .4byte 0x0601B000
+    .4byte COMMANDS
 .L_vdp1_list_dma_06007260:
     .4byte vdp1_list_dma
 .L_pool_06007264:

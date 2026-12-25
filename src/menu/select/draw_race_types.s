@@ -139,13 +139,13 @@ draw_race_types:
 .L_draw_picture_0602C3BC:
     .4byte draw_picture
 .L_pool_0602C3C0:
-    .4byte 0x25E00000
+    .4byte CHARS_TEXT
 .L_pool_0602C3C4:
-    .4byte 0x25E60000
+    .4byte MAP_NBG2
 .L_pool_0602C3C8:
-    .4byte 0x0028608E
+    .4byte SELECT_SELECT_LAPS_MAP
 .L_pool_0602C3CC:
-    .4byte 0x00285F9E
+    .4byte SELECT_LAPS_MAP
 .L_menu_state_0602C3D0:
     .4byte menu_state
 .L_pool_0602C3D4:
@@ -155,7 +155,7 @@ draw_race_types:
 .L_draw_number_0602C3DC:
     .4byte draw_number
 .L_pool_0602C3E0:
-    .4byte 0x00285F44
+    .4byte SELECT_FREE_RUN_MAP
 .L_pool_0602C3E4:
     .4byte SHARED_MENU_PLAYER
 .L_0602C3E8:

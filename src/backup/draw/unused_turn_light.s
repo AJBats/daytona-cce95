@@ -27,8 +27,8 @@ unused_turn_light:
     nop
     .balign 4
 .L_pool_06034A3C:
-    .4byte 0x06057850
+    .4byte RENDER_MASTER + 0x50
 .L_pool_06034A40:
-    .4byte 0x06057C50
+    .4byte RENDER_SLAVE + 0x50
 .L_unused_matrix_turn_vector_06034A44:
     .4byte unused_matrix_turn_vector

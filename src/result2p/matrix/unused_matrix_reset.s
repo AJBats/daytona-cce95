@@ -30,4 +30,4 @@ FUN_0602A19C:
 .L_pool_0602A1BC:
     .4byte program_end + 0x98
 .L_pool_0602A1C0:
-    .4byte 0x0609A2B8
+    .4byte LIB_MATRICES

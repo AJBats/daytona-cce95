@@ -34,53 +34,53 @@ set_layer_priorities:
 .L_pool_0602867C:
     .4byte 0x000080C3
 .L_pool_06028680:
-    .4byte 0x25F80000
+    .4byte VDP2_TVMD
 .L_pool_06028684:
-    .4byte 0x25F80020
+    .4byte VDP2_BGON
 .L_pool_06028688:
-    .4byte 0x25F8000E
+    .4byte VDP2_RAMCTL
 .L_pool_0602868C:
-    .4byte 0x25F800EE
+    .4byte VDP2_SFCCMD
 .L_pool_06028690:
-    .4byte 0x25F80028
+    .4byte VDP2_CHCTLA
 .L_pool_06028694:
-    .4byte 0x25F8002A
+    .4byte VDP2_CHCTLB
 .L_pool_06028698:
     .4byte 0x0000C004
 .L_pool_0602869C:
-    .4byte 0x25F80030
+    .4byte VDP2_PNCN0
 .L_pool_060286A0:
     .4byte 0x0000C008
 .L_pool_060286A4:
-    .4byte 0x25F80032
+    .4byte VDP2_PNCN1
 .L_pool_060286A8:
     .4byte 0x0000C000
 .L_pool_060286AC:
-    .4byte 0x25F80036
+    .4byte VDP2_PNCN3
 .L_pool_060286B0:
-    .4byte 0x25F80010
+    .4byte VDP2_CYCA0L
 .L_pool_060286B4:
-    .4byte 0x25F80014
+    .4byte VDP2_CYCA1L
 .L_pool_060286B8:
-    .4byte 0x25F80018
+    .4byte VDP2_CYCB0L
 .L_pool_060286BC:
-    .4byte 0x25F8001C
+    .4byte VDP2_CYCB1L
 .L_pool_060286C0:
-    .4byte 0x25F800EC
+    .4byte VDP2_CCCTL
 .L_pool_060286C4:
-    .4byte 0x25F80108
+    .4byte VDP2_CCRNA
 .L_pool_060286C8:
-    .4byte 0x25E7FFFE
+    .4byte BACK_COLOUR
 .L_pool_060286CC:
-    .4byte 0x25E66000
+    .4byte MAP_NBG0_RIGHT
 .L_pool_060286D0:
-    .4byte 0x25E64000
+    .4byte MAP_NBG0
 .L_set_nbg0_maps_060286D4:
     .4byte set_nbg0_maps
 .L_pool_060286D8:
-    .4byte 0x25E6E000
+    .4byte MAP_NBG1_RIGHT
 .L_pool_060286DC:
-    .4byte 0x25E6C000
+    .4byte MAP_NBG1
 .L_set_nbg1_maps_060286E0:
     .4byte set_nbg1_maps
 .L_clear_layers_060286E4:
@@ -88,15 +88,15 @@ set_layer_priorities:
 .L_pool_060286E8:
     .4byte SHARED_CAME_FROM
 .L_pool_060286EC:
-    .4byte 0x25E62000
+    .4byte MAP_NBG2_RIGHT
 .L_pool_060286F0:
-    .4byte 0x25E60000
+    .4byte MAP_NBG2
 .L_set_nbg2_maps_060286F4:
     .4byte set_nbg2_maps
 .L_pool_060286F8:
-    .4byte 0x25E6A000
+    .4byte MAP_NBG3_RIGHT
 .L_pool_060286FC:
-    .4byte 0x25E68000
+    .4byte MAP_NBG3
 .L_set_nbg3_maps_06028700:
     .4byte set_nbg3_maps
 .L_set_window_06028704:
@@ -110,6 +110,6 @@ set_layer_priorities:
 .L_set_nbg3_scroll_06028714:
     .4byte set_nbg3_scroll
 .L_pool_06028718:
-    .4byte 0x25F800F8
+    .4byte VDP2_PRINA
 .L_pool_0602871C:
-    .4byte 0x25F800FA
+    .4byte VDP2_PRINB

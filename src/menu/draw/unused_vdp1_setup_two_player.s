@@ -45,14 +45,14 @@ unused_vdp1_setup_two_player:
 .L_VDP1_IS_SPLIT_0603A7EC:
     .4byte VDP1_IS_SPLIT
 .L_pool_0603A7F0:
-    .4byte 0x0601B000
+    .4byte COMMANDS
 .L_pool_0603A7F4:
-    .4byte 0x0601BD00
+    .4byte COMMANDS_VIEW_1
 .L_DAT_0603A798_0603A7F8:
     .4byte DAT_0603A798
 .L_DAT_0603A808_0603A7FC:
     .4byte DAT_0603A808
 .L_pool_0603A800:
-    .4byte 0x0601BE00
+    .4byte COMMANDS_VIEW_2
 .L_DAT_0603A814_0603A804:
     .4byte DAT_0603A814

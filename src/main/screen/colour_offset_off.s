@@ -13,8 +13,8 @@ colour_offset_off:
 .L_fade_speed_060062E4:
     .4byte fade_speed
 .L_pool_060062E8:
-    .4byte 0x25F80000
+    .4byte VDP2_TVMD
 .L_pool_060062EC:
     .4byte 0x00008000
 .L_pool_060062F0:
-    .4byte 0x25F80110
+    .4byte VDP2_CLOFEN

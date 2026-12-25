@@ -10,7 +10,7 @@ FUN_0602D064:
     mov.w r3, @r1
     .balign 4
 .L_pool_0602D070:
-    .4byte 0x25F80108
+    .4byte VDP2_CCRNA
 .L_course_picture_fade_0602D074:
     .4byte course_picture_fade
 .L_course_picture_blend_0602D078:
@@ -24,7 +24,7 @@ FUN_0602D064:
 .L_mode_blend_high_0602D088:
     .4byte mode_blend_high
 .L_pool_0602D08C:
-    .4byte 0x25F8010A
+    .4byte VDP2_CCRNB
 .L_mode_fade_speed_0602D090:
     .4byte mode_fade_speed
 .L_third_fade_speed_0602D094:

@@ -150,7 +150,7 @@ reflection_out:
 .L_pool_reflection_model_at:
     .4byte CAR_MODEL_27  /* PLCAR09.MDL as loaded */
 .L_pool_reflection_vram:
-    .4byte 0x25C00000  /* VDP1 VRAM */
+    .4byte VDP1_VRAM  /* VDP1 VRAM */
 .L_pool_reflection_block_at:
     .4byte main_race_block  /* src/race_block.s */
 .L_pool_reflection_win_copy_at:
@@ -211,11 +211,11 @@ reflection_slave_copy_byte:
     nop
     .balign 4
 .L_pool_reflection_job_args_at:
-    .4byte 0x06005100
+    .4byte SLAVE_ROUTINE
 .L_pool_reflection_slave_copy_at:
     .4byte reflection_slave_copy
 .L_pool_reflection_job_start2_at:
     .4byte main_run_on_slave
 .L_pool_reflection_ccr_at2:
-    .4byte 0xFFFFFE92
+    .4byte SH2_CCR
     .balign 4

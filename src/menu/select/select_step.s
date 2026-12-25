@@ -276,19 +276,19 @@ DAT_0602B748:
 .L_link_wait_step_0602B874:
     .4byte link_wait_step
 .L_pool_0602B878:
-    .4byte 0x25F80020
+    .4byte VDP2_BGON
 .L_pool_0602B87C:
     .4byte 0x0000C002
 .L_pool_0602B880:
-    .4byte 0x25F80036
+    .4byte VDP2_PNCN3
 .L_pool_0602B884:
-    .4byte 0x25F8010A
+    .4byte VDP2_CCRNB
 .L_pool_0602B888:
-    .4byte 0x25E40000
+    .4byte CHARS_PICTURE
 .L_pool_0602B88C:
-    .4byte 0x25E6C000
+    .4byte MAP_NBG1
 .L_pool_0602B890:
-    .4byte 0x25E6E000
+    .4byte MAP_NBG1_RIGHT
 .L_link_wait_ticks_0602B894:
     .4byte link_wait_ticks
 .L_pool_0602B898:
@@ -444,53 +444,53 @@ DAT_0602B748:
 .L_link_error_step_0602B9A8:
     .4byte link_error_step
 .L_pool_0602B9AC:
-    .4byte 0x25F80020
+    .4byte VDP2_BGON
 .L_clear_nbg2_0602B9B0:
     .4byte clear_nbg2
 .L_clear_nbg3_0602B9B4:
     .4byte clear_nbg3
 .L_pool_0602B9B8:
-    .4byte 0x25F8002A
+    .4byte VDP2_CHCTLB
 .L_pool_0602B9BC:
-    .4byte 0x0028CE80
+    .4byte SELECT_COLOURS_6
 .L_dimmed_colours_0602B9C0:
     .4byte dimmed_colours
 .L_pool_0602B9C4:
-    .4byte 0x0028CEE0
+    .4byte SELECT_COLOURS_9
 .L_pool_0602B9C8:
-    .4byte 0x0028CF20
+    .4byte SELECT_COLOURS_11
 .L_pool_0602B9CC:
-    .4byte 0x00277ED0
+    .4byte SELECT_COURSES_COLOURS
 .L_pool_0602B9D0:
-    .4byte 0x00291D80
+    .4byte SELECT_BALANCE_SIZE
 .L_pool_0602B9D4:
-    .4byte 0x25E10000
+    .4byte CHARS_CAR_1
 .L_pool_0602B9D8:
-    .4byte 0x0028CF40
+    .4byte SELECT_BALANCE_CHARS
 .L_pool_0602B9DC:
     .4byte SHARED_MODE
 .L_pool_0602B9E0:
-    .4byte 0x002D6EAC
+    .4byte ARC_BACK_SIZE
 .L_pool_0602B9E4:
-    .4byte 0x25E20000
+    .4byte CHARS_BACK
 .L_pool_0602B9E8:
-    .4byte 0x002C25EC
+    .4byte SELECT_BACK_CHARS
 .L_pool_0602B9EC:
-    .4byte 0x25E66000
+    .4byte MAP_NBG0_RIGHT
 .L_pool_0602B9F0:
-    .4byte 0x25E64000
+    .4byte MAP_NBG0
 .L_pool_0602B9F4:
-    .4byte 0x002D6EB0
+    .4byte ARC_BACK_MAP
 .L_put_full_map_0602B9F8:
     .4byte put_full_map
 .L_pool_0602B9FC:
-    .4byte 0x002D9530
+    .4byte ARC_BACK_COLOURS
 .L_lit_colours_arcade_0602BA00:
     .4byte lit_colours_arcade
 .L_pool_0602BA04:
-    .4byte 0x0028CDE0
+    .4byte SELECT_COLOURS_1
 .L_pool_0602BA08:
-    .4byte 0x002C1BEA
+    .4byte SELECT_ARCADE_COLOURS
 .L_0602BA0C:
     mov.l .L_pool_0602BAB0, r1
     mov.l .L_pool_0602BAB4, r5
@@ -581,57 +581,57 @@ DAT_0602B748:
     .2byte 0xFFFF
     .balign 4
 .L_pool_0602BAB0:
-    .4byte 0x002DB2AC
+    .4byte TA_BACK_SIZE
 .L_pool_0602BAB4:
-    .4byte 0x25E20000
+    .4byte CHARS_BACK
 .L_pool_0602BAB8:
-    .4byte 0x002C25EC
+    .4byte SELECT_BACK_CHARS
 .L_pool_0602BABC:
-    .4byte 0x25E66000
+    .4byte MAP_NBG0_RIGHT
 .L_pool_0602BAC0:
-    .4byte 0x25E64000
+    .4byte MAP_NBG0
 .L_pool_0602BAC4:
-    .4byte 0x002DB2B0
+    .4byte TA_BACK_MAP
 .L_put_full_map_0602BAC8:
     .4byte put_full_map
 .L_pool_0602BACC:
-    .4byte 0x00285C04
+    .4byte SELECT_DIGITS_SIZE
 .L_pool_0602BAD0:
-    .4byte 0x25E09000
+    .4byte CHARS_DIGITS
 .L_pool_0602BAD4:
-    .4byte 0x00285464
+    .4byte SELECT_DIGITS_CHARS
 .L_pool_0602BAD8:
-    .4byte 0x0028CF00
+    .4byte SELECT_COLOURS_10
 .L_pool_0602BADC:
-    .4byte 0x002DD930
+    .4byte TA_BACK_COLOURS
 .L_lit_colours_attack_0602BAE0:
     .4byte lit_colours_attack
 .L_pool_0602BAE4:
-    .4byte 0x0028CDC0
+    .4byte SELECT_COLOURS_0
 .L_pool_0602BAE8:
-    .4byte 0x002C1DEA
+    .4byte SELECT_TIME_ATTACK_COLOURS
 .L_pool_0602BAEC:
-    .4byte 0x002E09FC
+    .4byte XBAND_BACK_SIZE
 .L_pool_0602BAF0:
-    .4byte 0x002CDCBC
+    .4byte XBAND_BACK_CHARS
 .L_pool_0602BAF4:
-    .4byte 0x002E0A00
+    .4byte XBAND_BACK_MAP
 .L_pool_0602BAF8:
-    .4byte 0x002E3080
+    .4byte XBAND_BACK_COLOURS
 .L_pool_0602BAFC:
-    .4byte 0x002C7C7C
+    .4byte XBAND_HAND_SIZE
 .L_pool_0602BB00:
-    .4byte 0x25E0C000
+    .4byte CHARS_OTHER_CONSOLE
 .L_pool_0602BB04:
-    .4byte 0x002C79BC
+    .4byte XBAND_HAND_CHARS
 .L_pool_0602BB08:
-    .4byte 0x002C5390
+    .4byte XBAND_COUNTDOWN_SIZE
 .L_pool_0602BB0C:
-    .4byte 0x002C3370
+    .4byte LINKED_MORE_CHARS
 .L_pool_0602BB10:
     .4byte SHARED_MENU_PLAYER
 .L_pool_0602BB14:
-    .4byte 0x002C7CB0
+    .4byte XBAND_HAND_COLOURS
 .L_0602BB18:
     mov.l .L_rival_colours_modem_player_2_0602BC10, r4
     mov #0x10, r6
@@ -771,7 +771,7 @@ DAT_0602B748:
 .L_rival_colours_modem_player_2_0602BC10:
     .4byte rival_colours_modem_player_2
 .L_pool_0602BC14:
-    .4byte 0x002C5618
+    .4byte XBAND_COUNTDOWN_COLOURS
 .L_rival_colours_modem_0602BC18:
     .4byte rival_colours_modem
 .L_rival_colours_modem_lit_0602BC1C:
@@ -779,31 +779,31 @@ DAT_0602B748:
 .L_lit_colours_modem_0602BC20:
     .4byte lit_colours_modem
 .L_pool_0602BC24:
-    .4byte 0x0028CE40
+    .4byte SELECT_COLOURS_4
 .L_pool_0602BC28:
-    .4byte 0x0028CEC0
+    .4byte SELECT_COLOURS_8
 .L_dimmed_colours_0602BC2C:
     .4byte dimmed_colours
 .L_pool_0602BC30:
-    .4byte 0x002C23EA
+    .4byte SELECT_MODEM_COLOURS
 .L_pool_0602BC34:
-    .4byte 0x0028CEA0
+    .4byte SELECT_COLOURS_7
 .L_pool_0602BC38:
-    .4byte 0x002F1808
+    .4byte LINK_BACK_SIZE
 .L_pool_0602BC3C:
-    .4byte 0x25E20000
+    .4byte CHARS_BACK
 .L_pool_0602BC40:
-    .4byte 0x002DE708
+    .4byte LINK_BACK_CHARS
 .L_pool_0602BC44:
-    .4byte 0x25E66000
+    .4byte MAP_NBG0_RIGHT
 .L_pool_0602BC48:
-    .4byte 0x25E64000
+    .4byte MAP_NBG0
 .L_pool_0602BC4C:
-    .4byte 0x002F180C
+    .4byte LINK_BACK_MAP
 .L_put_full_map_0602BC50:
     .4byte put_full_map
 .L_pool_0602BC54:
-    .4byte 0x002F3E8C
+    .4byte LINK_BACK_COLOURS
 .L_rival_colours_link_0602BC58:
     .4byte rival_colours_link
 .L_rival_colours_link_lit_0602BC5C:
@@ -811,13 +811,13 @@ DAT_0602B748:
 .L_lit_colours_link_0602BC60:
     .4byte lit_colours_link
 .L_pool_0602BC64:
-    .4byte 0x0028CE20
+    .4byte SELECT_COLOURS_3
 .L_pool_0602BC68:
-    .4byte 0x0028CE80
+    .4byte SELECT_COLOURS_6
 .L_pool_0602BC6C:
-    .4byte 0x002C21EA
+    .4byte SELECT_LINK_COLOURS
 .L_pool_0602BC70:
-    .4byte 0x0028CE60
+    .4byte SELECT_COLOURS_5
 .L_0602BC74:
     mov.l .L_pool_0602BD40, r1
     mov.l .L_pool_0602BD44, r5
@@ -933,33 +933,33 @@ DAT_0602B748:
     .2byte 0xFFFF
     .balign 4
 .L_pool_0602BD40:
-    .4byte 0x002D726C
+    .4byte TWO_P_BACK_SIZE
 .L_pool_0602BD44:
-    .4byte 0x25E20000
+    .4byte CHARS_BACK
 .L_pool_0602BD48:
-    .4byte 0x002C25EC
+    .4byte SELECT_BACK_CHARS
 .L_pool_0602BD4C:
-    .4byte 0x25E66000
+    .4byte MAP_NBG0_RIGHT
 .L_pool_0602BD50:
-    .4byte 0x25E64000
+    .4byte MAP_NBG0
 .L_pool_0602BD54:
-    .4byte 0x002D7270
+    .4byte TWO_P_BACK_MAP
 .L_put_full_map_0602BD58:
     .4byte put_full_map
 .L_pool_0602BD5C:
-    .4byte 0x002D98F0
+    .4byte TWO_P_BACK_COLOURS
 .L_lit_colours_two_player_0602BD60:
     .4byte lit_colours_two_player
 .L_pool_0602BD64:
-    .4byte 0x0028CE00
+    .4byte SELECT_COLOURS_2
 .L_pool_0602BD68:
-    .4byte 0x0028CE80
+    .4byte SELECT_COLOURS_6
 .L_dimmed_colours_0602BD6C:
     .4byte dimmed_colours
 .L_pool_0602BD70:
-    .4byte 0x002C1FEA
+    .4byte SELECT_TWO_PLAYER_COLOURS
 .L_pool_0602BD74:
-    .4byte 0x0028CE60
+    .4byte SELECT_COLOURS_5
 .L_select_colours_0602BD78:
     .4byte select_colours
 .L_pool_0602BD7C:
@@ -1131,29 +1131,29 @@ DAT_0602B748:
     mov.l @r15+, r14
     .balign 4
 .L_pool_0602BEB8:
-    .4byte 0x25E60000
+    .4byte MAP_NBG2
 .L_clear_box_0602BEBC:
     .4byte clear_box
 .L_pool_0602BEC0:
-    .4byte 0x25E62000
+    .4byte MAP_NBG2_RIGHT
 .L_pool_0602BEC4:
-    .4byte 0x00284A14
+    .4byte SELECT_CARS_SIZE
 .L_pool_0602BEC8:
-    .4byte 0x25E00000
+    .4byte CHARS_TEXT
 .L_pool_0602BECC:
-    .4byte 0x0027CC12
+    .4byte SELECT_CARS_CHARS
 .L_pool_0602BED0:
-    .4byte 0x002C302C
+    .4byte LINKED_CHARS_SIZE
 .L_pool_0602BED4:
-    .4byte 0x002C25EC
+    .4byte SELECT_BACK_CHARS
 .L_pool_0602BED8:
     .4byte SHARED_MODE
 .L_pool_0602BEDC:
-    .4byte 0x25E0C000
+    .4byte CHARS_OTHER_CONSOLE
 .L_pool_0602BEE0:
-    .4byte 0x0028CEA0
+    .4byte SELECT_COLOURS_7
 .L_pool_0602BEE4:
-    .4byte 0x0028CE60
+    .4byte SELECT_COLOURS_5
 .L_select_ticks_unused_0602BEE8:
     .4byte select_ticks_unused
 .L_car_page_comes_back_0602BEEC:
@@ -1163,15 +1163,15 @@ DAT_0602B748:
 .L_choose_car_0602BEF4:
     .4byte choose_car
 .L_pool_0602BEF8:
-    .4byte 0x25E10000
+    .4byte CHARS_CAR_1
 .L_pool_0602BEFC:
-    .4byte 0x25E68000
+    .4byte MAP_NBG3
 .L_pool_0602BF00:
-    .4byte 0x25E6A000
+    .4byte MAP_NBG3_RIGHT
 .L_pool_0602BF04:
-    .4byte 0x0028CDBC
+    .4byte SELECT_TYPES_SIZE
 .L_pool_0602BF08:
-    .4byte 0x002862DA
+    .4byte SELECT_TYPES_CHARS
 .L_clear_nbg2_0602BF0C:
     .4byte clear_nbg2
 .L_0602BF10:

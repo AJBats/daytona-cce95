@@ -107,29 +107,29 @@ race_times_step:
     .2byte 0xFFFF
     .balign 4
 .L_pool_06029244:
-    .4byte 0x25E68000
+    .4byte MAP_NBG3
 .L_draw_text_06029248:
     .4byte draw_text
 .L_draw_time_0602924C:
     .4byte draw_time
-.L_draw_car_word_06029250:
-    .4byte draw_car_word
+.L_draw_car_icon_06029250:
+    .4byte draw_car_icon
 .L_pool_06029254:
-    .4byte 0x25E00000
+    .4byte CHARS_TEXT
 .L_pool_06029258:
-    .4byte 0x0026A1BE
+    .4byte NAMED_AT_MAP
 .L_pool_0602925C:
-    .4byte 0x0026A1D6
+    .4byte NAMED_MT_MAP
 .L_draw_picture_06029260:
     .4byte draw_picture
 .L_pool_06029264:
-    .4byte 0x0026A1EE
+    .4byte NAMED_R_MAP
 .L_pool_06029268:
-    .4byte 0x25E60000
+    .4byte MAP_NBG2
 .L_pool_0602926C:
-    .4byte 0x0026A15E
+    .4byte NAMED_YES_MAP
 .L_pool_06029270:
-    .4byte 0x0026A18E
+    .4byte NAMED_NO_MAP
 .L_pool_06029274:
     .4byte main_pads
 .L_times_state_06029278:
@@ -145,9 +145,9 @@ race_times_step:
 .L_pool_0602928C:
     .4byte main_is_replay
 .L_pool_06029290:
-    .4byte 0x0026A10A
+    .4byte NAMED_REPLAY_MAP
 .L_pool_06029294:
-    .4byte 0x0026A0B6
+    .4byte NAMED_SECTION_LAP_MAP
 .L_06029298:
     mov.l .L_pool_06029370, r11
     mov.w .L_wpool_06029368, r7

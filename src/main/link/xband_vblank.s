@@ -9,18 +9,18 @@ xband_vblank:
     .2byte 0xFFFF
     .balign 4
 .L_pool_06007FC4:
-    .4byte 0x06002FC8
+    .4byte XBAND_END_CALL
 .L_xband_error_06007FC8:
     .4byte xband_error
 .L_xband_call_data_06007FCC:
     .4byte xband_call_data
 .L_pool_06007FD0:
-    .4byte 0x20100063
+    .4byte SMPC_SF
 .L_pool_06007FD4:
-    .4byte 0x2010001F
+    .4byte SMPC_COMREG
 .L_leave_game_06007FD8:
     .4byte leave_game
 .L_link_error_06007FDC:
     .4byte link_error
 .L_pool_06007FE0:
-    .4byte 0x06002FDC
+    .4byte XBAND_VBLANK

@@ -71,14 +71,14 @@ recolour_box:
     .2byte 0x00C0
     .balign 4
 .L_pool_060306E4:
-    .4byte 0x25E0C000
+    .4byte CHARS_OTHER_CONSOLE
 .L_pool_060306E8:
-    .4byte 0x25E60000
+    .4byte MAP_NBG2
 .L_pool_060306EC:
-    .4byte 0x002C3054
+    .4byte LINKED_PANEL_MAP
 .L_draw_picture_060306F0:
     .4byte draw_picture
 .L_pool_060306F4:
     .4byte 0x00008000
 .L_pool_060306F8:
-    .4byte 0x25E62000
+    .4byte MAP_NBG2_RIGHT

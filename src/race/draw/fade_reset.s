@@ -89,15 +89,15 @@ fade_reset:
 .L_pool_0602F8BC:
     .4byte 0x0000F001
 .L_pool_0602F8C0:
-    .4byte 0x25E61380
+    .4byte FAR_BACKGROUND_MAP + 0x1380
 .L_pool_0602F8C4:
-    .4byte 0x002F2CC0
+    .4byte HOOD_MAP
 .L_put_tiles_added_0602F8C8:
     .4byte put_tiles_added
 .L_clear_tiles_0602F8CC:
     .4byte clear_tiles
 .L_pool_0602F8D0:
-    .4byte 0x25E6AB86
+    .4byte HUD_SCREEN + 23*0x80 + 3*2
 .L_pool_0602F8D4:
     .4byte 0x0000FF01
 .L_FADE_STATE_0602F8D8:

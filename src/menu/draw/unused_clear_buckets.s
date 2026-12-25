@@ -17,6 +17,6 @@ unused_clear_buckets:
     .2byte 0x0000
     .balign 4
 .L_pool_0603A568:
-    .4byte 0x06065000
+    .4byte BUCKET_FLAGS
 .L_pool_0603A56C:
     .4byte 0x00000500

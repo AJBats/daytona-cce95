@@ -90,7 +90,7 @@ fade_in:
     .2byte 0xFFFF
     .balign 4
 .L_pool_0602FB80:
-    .4byte 0x25F80110
+    .4byte VDP2_CLOFEN
 .L_FADE_STATE_0602FB84:
     .4byte FADE_STATE
 .L_pool_0602FB88:

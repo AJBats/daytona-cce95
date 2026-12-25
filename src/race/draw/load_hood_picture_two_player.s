@@ -37,7 +37,7 @@ hoods_hood_none:
 .L_pool_hoods_names_at:
     .4byte balance_bin_name  /* CCE's first hood name, BALANCE.BIN */
 .L_pool_hoods_buffer_at:
-    .4byte 0x00220000  /* where both loads read the file */
+    .4byte LOAD_PLACE  /* where both loads read the file */
 .L_pool_hoods_loads:
     .4byte main_load_blocks  /* one player's */
     .4byte unpack_hood_picture  /* two players' */
@@ -57,7 +57,7 @@ hoods_hood_none:
 .L_pool_06033C30:
     .4byte otlinex_bin_text
 .L_pool_06033C34:
-    .4byte 0x002F4000
+    .4byte AI_PATHS
 .L_pool_06033C38:
     .4byte main_load_file
 .L_pool_06033C3C:
@@ -65,7 +65,7 @@ hoods_hood_none:
 .L_TWO_PLAYER_06033C40:
     .4byte TWO_PLAYER
 .L_pool_06033C44:
-    .4byte 0x00220000
+    .4byte LOAD_PLACE
 .L_pool_06033C48:
     .4byte cs12_col_bin_name
 .L_pool_06033C4C:
@@ -75,7 +75,7 @@ hoods_hood_none:
 .L_pool_06033C54:
     .4byte csx_gst_pad_text
 .L_pool_06033C58:
-    .4byte 0x0020DF00
+    .4byte DISC_GHOST
 .L_pool_06033C5C:
     /* == Ultimate: hoods == */
 .L_pool_hoods_name:  /* HOOD<digit><A|M><1|2>P.BIN */

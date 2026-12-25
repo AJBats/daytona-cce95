@@ -100,7 +100,7 @@ link_find_modem:
     .2byte 0xFFFF
     .balign 4
 .L_pool_06019590:
-    .4byte 0x06002FA4
+    .4byte XBAND_FIND
 .L_xband_on_06019594:
     .4byte xband_on
 .L_link_on_06019598:
@@ -108,17 +108,17 @@ link_find_modem:
 .L_link_mode_on_0601959C:
     .4byte link_mode_on
 .L_pool_060195A0:
-    .4byte 0x06002FF0
+    .4byte XBAND_START
 .L_xband_leave_060195A4:
     .4byte xband_leave
 .L_pool_060195A8:
-    .4byte 0x06002FB8
+    .4byte XBAND_IS_SECOND
 .L_link_player_060195AC:
     .4byte link_player
 .L_pool_060195B0:
-    .4byte 0x20100063
+    .4byte SMPC_SF
 .L_pool_060195B4:
-    .4byte 0x2010001F
+    .4byte SMPC_COMREG
 .L_link_error_060195B8:
     .4byte link_error
 .L_link_send_value_060195BC:

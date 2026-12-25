@@ -58,10 +58,10 @@ unused_in_view_at:
 .L_pool_06047734:
     .4byte 0x01000000
 .L_pool_06047738:
-    .4byte 0x06057880
+    .4byte RENDER_MASTER + 0x80
 .L_pool_0604773C:
-    .4byte 0x06057800
+    .4byte RENDER_MASTER
 .L_pool_06047740:
     .4byte 0x012C0000
 .L_pool_06047744:
-    .4byte 0x0605788C
+    .4byte RENDER_MASTER + 0x8C

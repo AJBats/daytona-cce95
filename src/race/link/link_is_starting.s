@@ -42,9 +42,9 @@ link_is_starting:
 .L_pool_060346D0:
     .4byte main_tasks_init
 .L_pool_060346D4:
-    .4byte 0x20100063
+    .4byte SMPC_SF
 .L_pool_060346D8:
-    .4byte 0x2010001F
+    .4byte SMPC_COMREG
 .L_pool_060346DC:
     .4byte main_soft_reset_on
 .L_pool_060346E0:

@@ -65,9 +65,9 @@ vblank_in:
 .L_vblank_routines_on_060055D4:
     .4byte vblank_routines_on
 .L_pool_060055D8:
-    .4byte 0x06000340
+    .4byte SYS_SETSCUIM
 .L_pool_060055DC:
-    .4byte 0x06000310
+    .4byte SYS_SETSINT
 .L_vblank_in_060055E0:
     .4byte vblank_in
 .L_vblank_out_060055E4:

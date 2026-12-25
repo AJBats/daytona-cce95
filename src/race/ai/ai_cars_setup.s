@@ -223,25 +223,25 @@ ai_cars_setup:
 .L_pool_0603D028:
     .4byte SHARED_SKILL
 .L_pool_0603D02C:
-    .4byte 0x002F4000
+    .4byte AI_PATHS
 .L_pool_0603D030:
     .4byte AI_PATH_1
 .L_pool_0603D034:
-    .4byte 0x002F4008
+    .4byte AI_PATHS + 0x8
 .L_pool_0603D038:
     .4byte AI_PATH_2
 .L_pool_0603D03C:
-    .4byte 0x002F4010
+    .4byte AI_PATHS + 0x10
 .L_pool_0603D040:
     .4byte AI_PATH_3
 .L_pool_0603D044:
-    .4byte 0x002F4014
+    .4byte AI_PATHS + 0x14
 .L_pool_0603D048:
     .4byte AI_PATH_RUN
 .L_pool_0603D04C:
     .4byte AI_POINT_SECTORS
 .L_pool_0603D050:
-    .4byte 0x002F400C
+    .4byte AI_PATHS + 0xC
 .L_pool_0603D054:
     .4byte AI_PATH_4
 .L_pool_0603D058:
@@ -253,7 +253,7 @@ ai_cars_setup:
 .L_pool_0603D064:
     .4byte LAP_SECTORS
 .L_pool_0603D068:
-    .4byte 0x060FD400
+    .4byte AI_CARS
 .L_pool_0603D06C:
     .4byte AI_CARS_FIRST
 .L_AI_CAR_COUNT_0603D070:

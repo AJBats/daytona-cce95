@@ -547,7 +547,7 @@ course_objects_step:
     nop
     .balign 4
 .L_pool_06041B58:
-    .4byte 0x060FD412
+    .4byte AI_CARS + 0x12
 .L_pool_06041B5C:
     .4byte DAT_06050C20
 .L_pool_06041B60:
@@ -1269,7 +1269,7 @@ course_objects_step:
 .L_sine_0604206C:
     .4byte sine
 .L_pool_06042070:
-    .4byte 0x00300000
+    .4byte LOW_RAM_END
 .L_loose_things_step_06042074:
     .4byte loose_things_step
 .L_start_lights_draw_06042078:

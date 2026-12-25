@@ -39,17 +39,17 @@ start_slave_loop:
 .L_pool_060074D8:
     .4byte 0x000000F0
 .L_pool_060074DC:
-    .4byte 0xFFFFFEE2
+    .4byte SH2_IPRA
 .L_pool_060074E0:
-    .4byte 0xFFFFFE60
+    .4byte SH2_IPRB
 .L_pool_060074E4:
-    .4byte 0xFFFFFE10
+    .4byte SH2_TIER
 .L_pool_060074E8:
-    .4byte 0x06000250
+    .4byte SLAVE_START
 .L_slave_loop_060074EC:
     .4byte slave_loop
 .L_pool_060074F0:
-    .4byte 0x26005100
+    .4byte SLAVE_ROUTINE_THROUGH
 .L_slave_on_060074F4:
     .4byte slave_on
 .L_pool_060074F8:

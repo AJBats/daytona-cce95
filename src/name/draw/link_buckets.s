@@ -25,4 +25,4 @@ link_buckets:
     mov r4, r8
     .balign 4
 .L_pool_06035860:
-    .4byte 0x0601B000
+    .4byte COMMANDS

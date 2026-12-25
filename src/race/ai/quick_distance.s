@@ -48,7 +48,7 @@ quick_distance:
 .L_pool_0603FC58:
     .4byte 0x00000008
 .L_pool_0603FC5C:
-    .4byte 0x060ED100
+    .4byte SECTOR_MAP_FILE
 .L_COURSE_0603FC60:
     .4byte COURSE
 .L_pool_0603FC64:

@@ -28,6 +28,6 @@ FUN_060456CC:
     .2byte 0x0000
     .balign 4
 .L_pool_060456E4:
-    .4byte 0x06057800
+    .4byte RENDER_MASTER
 .L_pool_060456E8:
-    .4byte 0x06057C00
+    .4byte RENDER_SLAVE

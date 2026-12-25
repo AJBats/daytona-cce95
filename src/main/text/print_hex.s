@@ -95,13 +95,13 @@ print_hex:
 .L_pool_06006958:
     .4byte 0x00008000
 .L_pool_0600695C:
-    .4byte 0x25F00002
+    .4byte COLOUR_RAM + 0x2
 .L_pool_06006960:
     .4byte 0x0000E739
 .L_pool_06006964:
-    .4byte 0x25F00004
+    .4byte COLOUR_RAM + 0x4
 .L_pool_06006968:
-    .4byte 0x25E5F000
+    .4byte VDP2_VRAM + 0x5F000
 .L_font_bits_0600696C:
     .4byte font_bits
 .L_pool_06006970:
@@ -109,7 +109,7 @@ print_hex:
 .L_text_palette_06006974:
     .4byte text_palette
 .L_pool_06006978:
-    .4byte 0x25E6C000
+    .4byte MAP_NBG1
 .L_shift_right_0600697C:
     .4byte shift_right
 .L_06006980:

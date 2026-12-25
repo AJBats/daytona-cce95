@@ -27,5 +27,5 @@ backup_set_date:
     .2byte 0xFFFF
     .balign 4
 .L_pool_06057C8C:
-    .4byte 0x06000354
+    .4byte BUP_VECTORS
     .ascii "BUP Version 1.21"

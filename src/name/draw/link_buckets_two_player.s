@@ -40,4 +40,4 @@ link_buckets_two_player:
     .2byte 0x0000
     .balign 4
 .L_pool_060358A4:
-    .4byte 0x0601B000
+    .4byte COMMANDS

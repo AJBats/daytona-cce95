@@ -19,20 +19,20 @@ set_nbg3_scroll:
     .2byte 0x07FF
     .balign 4
 .L_pool_06029E24:
-    .4byte 0x25E00000
+    .4byte VDP2_VRAM
 .L_pool_06029E28:
-    .4byte 0x25F80070
+    .4byte VDP2_SCXIN0
 .L_pool_06029E2C:
-    .4byte 0x25F80074
+    .4byte VDP2_SCYIN0
 .L_pool_06029E30:
-    .4byte 0x25F80080
+    .4byte VDP2_SCXIN1
 .L_pool_06029E34:
-    .4byte 0x25F80084
+    .4byte VDP2_SCYIN1
 .L_pool_06029E38:
-    .4byte 0x25F80090
+    .4byte VDP2_SCXN2
 .L_pool_06029E3C:
-    .4byte 0x25F80092
+    .4byte VDP2_SCYN2
 .L_pool_06029E40:
-    .4byte 0x25F80094
+    .4byte VDP2_SCXN3
 .L_pool_06029E44:
-    .4byte 0x25F80096
+    .4byte VDP2_SCYN3

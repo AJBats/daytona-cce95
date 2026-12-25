@@ -220,44 +220,44 @@ controller_page:
 .L_clear_layers_06031C5C:
     .4byte clear_layers
 .L_pool_06031C60:
-    .4byte 0x25E6C000
+    .4byte MAP_NBG1
 .L_clear_box_06031C64:
     .4byte clear_box
 .L_pool_06031C68:
-    .4byte 0x25E6E000
+    .4byte MAP_NBG1_RIGHT
 .L_pool_06031C6C:
-    .4byte 0x25F80020
+    .4byte VDP2_BGON
 .L_pool_06031C70:
-    .4byte 0x00296D70
+    .4byte OPT_KEYS_SIZE
 .L_pool_06031C74:
-    .4byte 0x25E00000
+    .4byte CHARS_TEXT
 .L_pool_06031C78:
-    .4byte 0x00294E30
+    .4byte OPT_KEYS_CHARS
 .L_copy_bytes_06031C7C:
     .4byte copy_bytes
 .L_pool_06031C80:
-    .4byte 0x00298F98
+    .4byte OPT_TYPES_SIZE
 .L_pool_06031C84:
-    .4byte 0x25E0A000
+    .4byte CHARS_OPTIONS
 .L_pool_06031C88:
-    .4byte 0x002970F8
+    .4byte OPT_TYPES_CHARS
 .L_draw_picture_06031C8C:
     .4byte draw_picture
 .L_pool_06031C90:
-    .4byte 0x25E60000
+    .4byte MAP_NBG2
 .L_pool_06031C94:
-    .4byte 0x00299104
+    .4byte OPT_KEY_CONFIG_MAP
 .L_pool_06031C98:
-    .4byte 0x00298F9C
+    .4byte OPT_PLAYER_1_MAP
 .L_pool_06031C9C:
-    .4byte 0x00298FD8
+    .4byte OPT_PLAYER_2_MAP
 .L_controller_page_unused_06031CA0:
     .4byte controller_page_unused
 .L_options_page_step_06031CA4:
     .4byte options_page_step
     /* == Ultimate: steering_menu == */
 .L_pool_06031CA8:
-    .4byte 0x002B1004  /* kc_sides, was 002FD72B (for mov.l at 06031C2C) */
+    .4byte OPT_OUR_KEYS_CODE_2  /* kc_sides, was 002FD72B (for mov.l at 06031C2C) */
 .L_06031CAC:
     mov r14, r4
     shll2 r4

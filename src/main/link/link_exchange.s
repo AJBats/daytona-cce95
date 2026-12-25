@@ -179,7 +179,7 @@ link_exchange:
     .2byte 0xFFFF
     .balign 4
 .L_pool_06008764:
-    .4byte 0x20000000
+    .4byte THROUGH
 .L_link_state_06008768:
     .4byte link_state
 .L_link_records_0600876C:

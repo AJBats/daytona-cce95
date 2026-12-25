@@ -12,7 +12,7 @@ render_context_slave:
 .L_pool_060453C0:
     .4byte DAT_060454AC
 .L_pool_060453C4:
-    .4byte 0x06057C00
+    .4byte RENDER_SLAVE
     .global FUN_060453C8
 FUN_060453C8:
     mov.l .L_pool_06045594, r4

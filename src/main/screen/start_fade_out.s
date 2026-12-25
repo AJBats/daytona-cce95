@@ -12,17 +12,17 @@ start_fade_out:
     .2byte 0xFF01
     .balign 4
 .L_pool_0600627C:
-    .4byte 0x25E00000
+    .4byte VDP2_VRAM
 .L_vdp2_registers_06006280:
     .4byte vdp2_registers
 .L_pool_06006284:
     .4byte 0x0000FFFF
 .L_pool_06006288:
-    .4byte 0x25F80000
+    .4byte VDP2_TVMD
 .L_pool_0600628C:
     .4byte 0x0000A080
 .L_pool_06006290:
-    .4byte 0x25E7FFFE
+    .4byte BACK_COLOUR
 .L_fade_state_06006294:
     .4byte fade_state
 .L_fade_level_06006298:
@@ -30,8 +30,8 @@ start_fade_out:
 .L_fade_speed_0600629C:
     .4byte fade_speed
 .L_pool_060062A0:
-    .4byte 0x25F80114
+    .4byte VDP2_COAR
 .L_pool_060062A4:
-    .4byte 0x25F80116
+    .4byte VDP2_COAG
 .L_pool_060062A8:
-    .4byte 0x25F80118
+    .4byte VDP2_COAB

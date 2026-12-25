@@ -28,35 +28,35 @@ draw_place:
     mov #0x10, r13
     .balign 4
 .L_pool_0602DD7C:
-    .4byte 0x25E6A0A6
+    .4byte HUD_SCREEN + 1*0x80 + 19*2
 .L_pool_0602DD80:
     .4byte main_divide_long
 .L_pool_0602DD84:
-    .4byte 0x002E1156
+    .4byte SIGN_CLOCK_DIGITS
 .L_divide_long_0602DD88:
     .4byte divide_long
 .L_pool_0602DD8C:
-    .4byte 0x25E6A0AA
+    .4byte HUD_SCREEN + 1*0x80 + 21*2
 .L_pool_0602DD90:
-    .4byte 0x25E6A0AE
+    .4byte HUD_SCREEN + 1*0x80 + 23*2
 .L_pool_0602DD94:
-    .4byte 0x002E11A6
+    .4byte SIGN_SPEED_DIGITS
 .L_pool_0602DD98:
-    .4byte 0x25E6A31E
+    .4byte HUD_SCREEN + 6*0x80 + 15*2
 .L_pool_0602DD9C:
-    .4byte 0x25E6A322
+    .4byte HUD_SCREEN + 6*0x80 + 17*2
 .L_pool_0602DDA0:
-    .4byte 0x25E6A326
+    .4byte HUD_SCREEN + 6*0x80 + 19*2
 .L_pool_0602DDA4:
-    .4byte 0x25E6A01E
+    .4byte HUD_SCREEN + 15*2
 .L_pool_0602DDA8:
-    .4byte 0x25E6A022
+    .4byte HUD_SCREEN + 17*2
 .L_pool_0602DDAC:
-    .4byte 0x25E6A026
+    .4byte HUD_SCREEN + 19*2
 .L_pool_0602DDB0:
-    .4byte 0x002E105E
+    .4byte SIGN_GEAR_DIGITS
 .L_pool_0602DDB4:
-    .4byte 0x25E6A334
+    .4byte HUD_SCREEN + 6*0x80 + 26*2
 .L_0602DDB8:
     bra .L_0602DDC8
     mov #0x2, r13

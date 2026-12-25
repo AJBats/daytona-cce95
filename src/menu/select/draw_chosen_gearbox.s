@@ -60,17 +60,17 @@ draw_chosen_gearbox:
     .2byte 0xFFFF
     .balign 4
 .L_pool_0602FD18:
-    .4byte 0x002BE0A4
+    .4byte SELECT_HORSE_1_SIZE
 .L_pool_0602FD1C:
-    .4byte 0x002BAA62
+    .4byte SELECT_HORSE_1_CHARS
 .L_pool_0602FD20:
-    .4byte 0x002BE0A8
+    .4byte SELECT_HORSE_1_MAP
 .L_pool_0602FD24:
-    .4byte 0x002C1928
+    .4byte SELECT_HORSE_2_SIZE
 .L_pool_0602FD28:
-    .4byte 0x002BE366
+    .4byte SELECT_HORSE_2_CHARS
 .L_pool_0602FD2C:
-    .4byte 0x002C192C
+    .4byte SELECT_HORSE_2_MAP
 .L_put_box_256_0602FD30:
     .4byte put_box_256
 .L_pool_0602FD34:
@@ -86,23 +86,23 @@ draw_chosen_gearbox:
 .L_menu_state_0602FD48:
     .4byte menu_state
 .L_pool_0602FD4C:
-    .4byte 0x25E60000
+    .4byte MAP_NBG2
 .L_draw_picture_0602FD50:
     .4byte draw_picture
 .L_pool_0602FD54:
-    .4byte 0x00284E28
+    .4byte SELECT_AT_MAP
 .L_pool_0602FD58:
     .4byte SHARED_MENU_PLAYER
 .L_pool_0602FD5C:
-    .4byte 0x25E00000
+    .4byte CHARS_TEXT
 .L_pool_0602FD60:
-    .4byte 0x00284E46
+    .4byte SELECT_MT_MAP
 .L_pool_0602FD64:
-    .4byte 0x25E0C000
+    .4byte CHARS_OTHER_CONSOLE
 .L_pool_0602FD68:
-    .4byte 0x002C3312
+    .4byte LINKED_AT_MAP
 .L_pool_0602FD6C:
-    .4byte 0x002C3330
+    .4byte LINKED_MT_MAP
 .L_0602FD70:
     bra .L_0602FD7A
     mov #0x4D, r6

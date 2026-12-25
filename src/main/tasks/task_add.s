@@ -34,4 +34,4 @@ task_add:
 .L_free_tasks_06013BAC:
     .4byte free_tasks
 .L_pool_06013BB0:
-    .4byte 0x060FFC00
+    .4byte TASK_LIST

@@ -117,7 +117,7 @@ records_table_step:
 .L_clear_records_list_060337F4:
     .4byte clear_records_list
 .L_pool_060337F8:
-    .4byte 0x25F800CE
+    .4byte VDP2_WPEY1
 .L_pool_060337FC:
     .4byte 0x0000FF48
 .L_select_substep_06033800:

@@ -34,8 +34,8 @@ slave_on:
 .L_wait_vblank_out_06007420:
     .4byte wait_vblank_out
 .L_pool_06007424:
-    .4byte 0x20100063
+    .4byte SMPC_SF
 .L_pool_06007428:
-    .4byte 0x2010001F
+    .4byte SMPC_COMREG
 .L_start_slave_loop_0600742C:
     .4byte start_slave_loop

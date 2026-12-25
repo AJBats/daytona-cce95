@@ -45,30 +45,30 @@ pause_menu_clear:
     .2byte 0xFFFF
     .balign 4
 .L_pool_0602E3BC:
-    .4byte 0x25E6A020
+    .4byte HUD_SCREEN + 16*2
 .L_pool_0602E3C0:
-    .4byte 0x002E1310
+    .4byte SIGN_PAUSE_YES
 .L_pool_0602E3C4:
-    .4byte 0x002E133C
+    .4byte SIGN_PAUSE_NO
 .L_pool_0602E3C8:
-    .4byte 0x002E1368
+    .4byte SIGN_PAUSE_RESTART
 .L_put_tiles_0602E3CC:
     .4byte put_tiles
 .L_pool_0602E3D0:
     .4byte PAUSE_LINE
 .L_pool_0602E3D4:
-    .4byte 0x002E1394
+    .4byte SIGN_PAUSE_YES_LIT
 .L_pool_0602E3D8:
-    .4byte 0x002E13C0
+    .4byte SIGN_PAUSE_NO_LIT
 .L_pool_0602E3DC:
-    .4byte 0x002E13EC
+    .4byte SIGN_PAUSE_RESTART_LIT
 .L_TWO_PLAYER_0602E3E0:
     .4byte TWO_PLAYER
 .L_CAMERA_CAR_0602E3E4:
     .4byte CAMERA_CAR
 .L_pool_0602E3E8:
-    .4byte 0x25F800FA
+    .4byte VDP2_PRINB
 .L_pool_0602E3EC:
-    .4byte 0x25E6A01C
+    .4byte HUD_SCREEN + 14*2
 .L_clear_tiles_0602E3F0:
     .4byte clear_tiles

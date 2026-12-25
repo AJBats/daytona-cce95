@@ -37,4 +37,4 @@ unused_task_insert:
 .L_free_tasks_06013C70:
     .4byte free_tasks
 .L_pool_06013C74:
-    .4byte 0x060FFC00
+    .4byte TASK_LIST

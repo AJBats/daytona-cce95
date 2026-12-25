@@ -48,5 +48,5 @@ bucket_scan_scan_link:  /* r0 the bucket's head, r3 the bucket: CCE's linking */
     nop  /* align */
     .balign 4
 .L_pool_bucket_scan_cmds_at:
-    .4byte 0x0601B000
+    .4byte COMMANDS
     .balign 4

@@ -38,17 +38,17 @@ cd_command_now:
 .L_pool_0600A12C:
     .4byte 0x25818000
 .L_pool_0600A130:
-    .4byte 0x25890008
+    .4byte CD_HIRQ
 .L_cd_flags_seen_0600A134:
     .4byte cd_flags_seen
 .L_pool_0600A138:
-    .4byte 0x2589000C
+    .4byte CD_HIRQ_MASK
 .L_pool_0600A13C:
     .4byte 0x25810028
 .L_cd_wait_data_0600A140:
     .4byte cd_wait_data
 .L_pool_0600A144:
-    .4byte 0x25898000
+    .4byte CD_DATA
 .L_cd_end_data_0600A148:
     .4byte cd_end_data
 .L_0600A14C:

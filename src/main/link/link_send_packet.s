@@ -64,7 +64,7 @@ link_send_packet:
     .2byte 0x00FF
     .balign 4
 .L_pool_060084DC:
-    .4byte 0x20000000
+    .4byte THROUGH
 .L_link_state_060084E0:
     .4byte link_state
 .L_link_records_060084E4:

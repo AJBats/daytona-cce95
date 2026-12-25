@@ -596,7 +596,7 @@ race_records_setup:
 .L_pool_0602B668:
     .4byte BEST_LAP_TIME
 .L_pool_0602B66C:
-    .4byte 0x00210F00
+    .4byte STORED_GHOSTS
 .L_pool_0602B670:
     .4byte SHARED_DISC_GHOST
 .L_pool_0602B674:

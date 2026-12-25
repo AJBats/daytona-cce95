@@ -26,4 +26,4 @@ unused_render_setup_two_player_call:
 .L_DAT_060334E4_0603368C:
     .4byte DAT_060334E4
 .L_pool_06033690:
-    .4byte 0x06057800
+    .4byte RENDER_MASTER

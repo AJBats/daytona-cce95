@@ -19,31 +19,31 @@ pause_menu_move:
     .2byte 0xFFFF
     .balign 4
 .L_pool_0602E280:
-    .4byte 0x25E6A018
+    .4byte HUD_SCREEN + 12*2
 .L_clear_tiles_0602E284:
     .4byte clear_tiles
 .L_pool_0602E288:
-    .4byte 0x25E6A01C
+    .4byte HUD_SCREEN + 14*2
 .L_pool_0602E28C:
-    .4byte 0x25F800FA
+    .4byte VDP2_PRINB
 .L_pool_0602E290:
-    .4byte 0x25E6A020
+    .4byte HUD_SCREEN + 16*2
 .L_pool_0602E294:
-    .4byte 0x002E12E4
+    .4byte SIGN_PAUSE_EXIT
 .L_put_tiles_0602E298:
     .4byte put_tiles
 .L_pool_0602E29C:
-    .4byte 0x002E1310
+    .4byte SIGN_PAUSE_YES
 .L_pool_0602E2A0:
-    .4byte 0x002E133C
+    .4byte SIGN_PAUSE_NO
 .L_pool_0602E2A4:
-    .4byte 0x002E1368
+    .4byte SIGN_PAUSE_RESTART
 .L_pool_0602E2A8:
     .4byte PAUSE_LINE
 .L_pool_0602E2AC:
-    .4byte 0x002E1394
+    .4byte SIGN_PAUSE_YES_LIT
 .L_pool_0602E2B0:
-    .4byte 0x002E13C0
+    .4byte SIGN_PAUSE_NO_LIT
 .L_pool_0602E2B4:
     .2byte 0x002E
 .L_0602E2B6:

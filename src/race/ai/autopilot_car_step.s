@@ -89,9 +89,9 @@ autopilot_car_step:
 .L_pool_0603CE70:
     .4byte DAT_0604F9BC
 .L_pool_0603CE74:
-    .4byte 0x00224000
+    .4byte GROUND_UPPER
 .L_pool_0603CE78:
-    .4byte 0x00220000
+    .4byte GROUND
 .L_ai_car_middle_step_call_0603CE7C:
     .4byte ai_car_middle_step_call
 .L_ground_at_0603CE80:

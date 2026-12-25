@@ -84,9 +84,9 @@ records_task:
 .L_pool_0603BA08:
     .4byte SHARED_TOP_RECORDS
 .L_pool_0603BA0C:
-    .4byte 0x25E6A200
+    .4byte HUD_SCREEN + 4*0x80
 .L_pool_0603BA10:
-    .4byte 0x25E6A204
+    .4byte HUD_SCREEN + 4*0x80 + 2*2
 .L_tuning_picture_2DF29C_0603BA14:
     .4byte tuning_picture_2DF29C
 .L_0603BA18:
@@ -300,15 +300,15 @@ records_task:
 .L_pool_0603BB98:
     .4byte main_divide_long
 .L_pool_0603BB9C:
-    .4byte 0x25E6A006
+    .4byte HUD_SCREEN + 3*2
 .L_tuning_record_pictures_0603BBA0:
     .4byte tuning_record_pictures
 .L_pool_0603BBA4:
-    .4byte 0x25E6A008
+    .4byte HUD_SCREEN + 4*2
 .L_pool_0603BBA8:
-    .4byte 0x25E6A00A
+    .4byte HUD_SCREEN + 5*2
 .L_pool_0603BBAC:
-    .4byte 0x25E6A034
+    .4byte HUD_SCREEN + 26*2
 .L_pool_0603BBB0:
     .4byte main_modulo_unsigned
 .L_pool_0603BBB4:
@@ -316,13 +316,13 @@ records_task:
 .L_tuning_digit_pictures_0603BBB8:
     .4byte tuning_digit_pictures
 .L_pool_0603BBBC:
-    .4byte 0x25E6A038
+    .4byte HUD_SCREEN + 28*2
 .L_pool_0603BBC0:
-    .4byte 0x25E6A028
+    .4byte HUD_SCREEN + 20*2
 .L_pool_0603BBC4:
-    .4byte 0x25E6A02C
+    .4byte HUD_SCREEN + 22*2
 .L_pool_0603BBC8:
-    .4byte 0x25E6A01C
+    .4byte HUD_SCREEN + 14*2
 .L_0603BBCC:
     mov.l .L_pool_0603BD0C, r0
     mov.l .L_pool_0603BD10, r3
@@ -507,23 +507,23 @@ records_task:
 .L_tuning_digit_pictures_0603BD1C:
     .4byte tuning_digit_pictures
 .L_pool_0603BD20:
-    .4byte 0x25E6A020
+    .4byte HUD_SCREEN + 16*2
 .L_pool_0603BD24:
-    .4byte 0x25E6A024
+    .4byte HUD_SCREEN + 18*2
 .L_tuning_picture_2DF6D2_0603BD28:
     .4byte tuning_picture_2DF6D2
 .L_pool_0603BD2C:
-    .4byte 0x25E6A030
+    .4byte HUD_SCREEN + 24*2
 .L_tuning_picture_2DF6DA_0603BD30:
     .4byte tuning_picture_2DF6DA
 .L_tuning_picture_2DF60E_0603BD34:
     .4byte tuning_picture_2DF60E
 .L_pool_0603BD38:
-    .4byte 0x25E6A00E
+    .4byte HUD_SCREEN + 7*2
 .L_tuning_letter_pictures_0603BD3C:
     .4byte tuning_letter_pictures
 .L_pool_0603BD40:
-    .4byte 0x25E6A012
+    .4byte HUD_SCREEN + 9*2
 .L_0603BD44:
     mov.w .L_wpool_0603BE28, r3
     mov #0x2, r7
@@ -656,13 +656,13 @@ records_task:
     .2byte 0xFFFF
     .balign 4
 .L_pool_0603BE34:
-    .4byte 0x25E6A012
+    .4byte HUD_SCREEN + 9*2
 .L_tuning_letter_pictures_0603BE38:
     .4byte tuning_letter_pictures
 .L_pool_0603BE3C:
-    .4byte 0x25E6A016
+    .4byte HUD_SCREEN + 11*2
 .L_pool_0603BE40:
-    .4byte 0x25E6A03E
+    .4byte HUD_SCREEN + 31*2
 .L_tuning_picture_2DF616_0603BE44:
     .4byte tuning_picture_2DF616
 .L_0603BE48:
@@ -835,15 +835,15 @@ records_task:
     .2byte 0x01E0
     .balign 4
 .L_pool_0603BF7C:
-    .4byte 0x25E6A03E
+    .4byte HUD_SCREEN + 31*2
 .L_tuning_picture_2DF622_0603BF80:
     .4byte tuning_picture_2DF622
 .L_pool_0603BF84:
-    .4byte 0x25E6A04E
+    .4byte HUD_SCREEN + 39*2
 .L_tuning_picture_2DF62E_0603BF88:
     .4byte tuning_picture_2DF62E
 .L_pool_0603BF8C:
-    .4byte 0x25E6A046
+    .4byte HUD_SCREEN + 35*2
 .L_tuning_record_pictures_last_0603BF90:
     .4byte tuning_record_pictures_last
 .L_divide_long_0603BF94:
@@ -851,4 +851,4 @@ records_task:
 .L_pool_0603BF98:
     .4byte main_task_remove
 .L_pool_0603BF9C:
-    .4byte 0x25E6A100
+    .4byte HUD_SCREEN + 2*0x80

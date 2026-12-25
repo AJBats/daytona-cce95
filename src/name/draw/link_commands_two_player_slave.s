@@ -33,20 +33,20 @@ link_commands_two_player_slave:
     .2byte 0x0000
     .balign 4
 .L_pool_06035A3C:
-    .4byte 0x26003F00
+    .4byte SLAVE_LIST_END_THROUGH
 .L_link_commands_two_player_slave_06035A40:
     .4byte link_commands_two_player_slave
 .L_pool_06035A44:
     .4byte main_run_on_slave
 .L_pool_06035A48:
-    .4byte 0x260627FC
+    .4byte THROUGH + BUCKETS + 0x27FC
 .L_pool_06035A4C:
     .4byte 0x00000500
 .L_pool_06035A50:
-    .4byte 0x0601B000
+    .4byte COMMANDS
 .L_pool_06035A54:
     .4byte main_wait_slave
 .L_pool_06035A58:
-    .4byte 0xFFFFFE92
+    .4byte SH2_CCR
 .L_pool_06035A5C:
-    .4byte 0x26064FFC
+    .4byte THROUGH + BUCKETS_SECOND_VIEW + 0x27FC

@@ -101,13 +101,13 @@ blink_rival_course_cursor:
 .L_pool_0602ECD4:
     .4byte SHARED_MODE
 .L_pool_0602ECD8:
-    .4byte 0x25E60000
+    .4byte MAP_NBG2
 .L_clear_box_0602ECDC:
     .4byte clear_box
 .L_pool_0602ECE0:
-    .4byte 0x25E0C000
+    .4byte CHARS_OTHER_CONSOLE
 .L_pool_0602ECE4:
-    .4byte 0x002C7C80
+    .4byte XBAND_HAND_MAP
 .L_draw_picture_0602ECE8:
     .4byte draw_picture
 .L_rival_course_place_0602ECEC:

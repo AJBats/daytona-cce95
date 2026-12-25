@@ -38,9 +38,9 @@ settings_to_rows:
 .L_pool_060324D8:
     .4byte SHARED_LAYOUTS_BY_PAD
 .L_pool_060324DC:
-    .4byte 0x25E0A000
+    .4byte CHARS_OPTIONS
 .L_pool_060324E0:
-    .4byte 0x25E60000
+    .4byte MAP_NBG2
 .L_draw_picture_060324E4:
     .4byte draw_picture
 .L_menu_ticks_060324E8:

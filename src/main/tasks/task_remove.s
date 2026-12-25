@@ -58,4 +58,4 @@ task_remove:
 .L_free_blocks_06013C10:
     .4byte free_blocks
 .L_pool_06013C14:
-    .4byte 0x060FFC00
+    .4byte TASK_LIST

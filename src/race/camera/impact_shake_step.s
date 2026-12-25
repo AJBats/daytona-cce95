@@ -149,7 +149,7 @@ impact_shake_step:
 .L_TWO_CARS_06039CE8:
     .4byte TWO_CARS
 .L_pool_06039CEC:
-    .4byte 0x25F80090
+    .4byte VDP2_SCXN2
 .L_pool_06039CF0:
     .4byte SHARED_MODE
 .L_pool_06039CF4:

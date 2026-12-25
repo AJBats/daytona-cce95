@@ -35,7 +35,7 @@ FUN_06038504:
     .2byte 0x0000
     .balign 4
 .L_pool_06038510:
-    .4byte 0x26003F00
+    .4byte SLAVE_LIST_END_THROUGH
 .L_DAT_060578F8_06038514:
     .4byte DAT_060578F8
 .L_pool_06038518:
@@ -43,7 +43,7 @@ FUN_06038504:
     .byte 0xFF, 0xFF, 0xFE, 0x92
     .balign 4
 .L_pool_06038520:
-    .4byte 0x06003F00
+    .4byte SLAVE_LIST_END
     /* Calls draw_model_mode. Nothing calls it. */
     .global unused_draw_model_mode_call
 unused_draw_model_mode_call:

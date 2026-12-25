@@ -26,11 +26,11 @@ draw_car_picture:
     .2byte 0x00B0
     .balign 4
 .L_pool_0602F868:
-    .4byte 0x25E00000
+    .4byte CHARS_TEXT
 .L_pool_0602F86C:
-    .4byte 0x25E60000
+    .4byte MAP_NBG2
 .L_pool_0602F870:
-    .4byte 0x00284A18
+    .4byte SELECT_CAR_SELECT_MAP
 .L_draw_picture_0602F874:
     .4byte draw_picture
 .L_menu_state_0602F878:
@@ -46,7 +46,7 @@ draw_car_picture:
 .L_pool_0602F88C:
     .4byte SHARED_MENU_PLAYER
 .L_pool_0602F890:
-    .4byte 0x25E10000
+    .4byte CHARS_CAR_1
 .L_0602F894:
     mov.l .L_pool_0602F8EC, r14
 .L_0602F896:
@@ -99,9 +99,9 @@ draw_car_picture:
     .2byte 0x00FE
     .balign 4
 .L_pool_0602F8EC:
-    .4byte 0x25E18000
+    .4byte CHARS_CAR_2
 .L_pool_0602F8F0:
-    .4byte 0x25E68000
+    .4byte MAP_NBG3
 .L_clear_box_256_0602F8F4:
     .4byte clear_box_256
 .L_copy_bytes_0602F8F8:
@@ -290,56 +290,56 @@ car_picture_all:
     nop
     .balign 4
 .L_pool_0602FA0C:
-    .4byte 0x002BA000
+    .4byte SELECT_OUR_CODE
     .balign 4
 .L_pool_0602FA24:
-    .4byte 0x00291D80
+    .4byte SELECT_BALANCE_SIZE
 .L_pool_0602FA28:
-    .4byte 0x0028CF40
+    .4byte SELECT_BALANCE_CHARS
 .L_pool_0602FA2C:
-    .4byte 0x00291D84
+    .4byte SELECT_BALANCE_MAP
 .L_pool_0602FA30:
-    .4byte 0x00296E44
+    .4byte SELECT_GALLOP_SIZE
 .L_pool_0602FA34:
-    .4byte 0x00292042
+    .4byte SELECT_GALLOP_CHARS
 .L_pool_0602FA38:
-    .4byte 0x00296E48
+    .4byte SELECT_GALLOP_MAP
 .L_pool_0602FA3C:
-    .4byte 0x0029C088
+    .4byte SELECT_HORNET_SIZE
 .L_pool_0602FA40:
-    .4byte 0x00297106
+    .4byte SELECT_HORNET_CHARS
 .L_pool_0602FA44:
-    .4byte 0x0029C08C
+    .4byte SELECT_HORNET_MAP
 .L_pool_0602FA48:
-    .4byte 0x002A12CC
+    .4byte SELECT_WOLF_SIZE
 .L_pool_0602FA4C:
-    .4byte 0x0029C34A
+    .4byte SELECT_WOLF_CHARS
 .L_pool_0602FA50:
-    .4byte 0x002A12D0
+    .4byte SELECT_WOLF_MAP
 .L_pool_0602FA54:
-    .4byte 0x002AB414
+    .4byte SELECT_MAGIC_SIZE
 .L_pool_0602FA58:
-    .4byte 0x002A6692
+    .4byte SELECT_MAGIC_CHARS
 .L_pool_0602FA5C:
-    .4byte 0x002AB418
+    .4byte SELECT_MAGIC_MAP
 .L_pool_0602FA60:
-    .4byte 0x002A63D0
+    .4byte SELECT_MAX_SIZE
 .L_pool_0602FA64:
-    .4byte 0x002A158E
+    .4byte SELECT_MAX_CHARS
 .L_pool_0602FA68:
-    .4byte 0x002A63D4
+    .4byte SELECT_MAX_MAP
 .L_pool_0602FA6C:
-    .4byte 0x002B05D8
+    .4byte SELECT_ORIOLE_SIZE
 .L_pool_0602FA70:
-    .4byte 0x002AB6D6
+    .4byte SELECT_ORIOLE_CHARS
 .L_pool_0602FA74:
-    .4byte 0x002B05DC
+    .4byte SELECT_ORIOLE_MAP
 .L_pool_0602FA78:
-    .4byte 0x002B4F5C
+    .4byte SELECT_PHOENIX_SIZE
 .L_pool_0602FA7C:
-    .4byte 0x002B089A
+    .4byte SELECT_PHOENIX_CHARS
 .L_pool_0602FA80:
-    .4byte 0x002B4F60
+    .4byte SELECT_PHOENIX_MAP
     /* == Ultimate: car_pictures == */
 DAT_0602FA84:
     .ascii "PICS95.B"  /* "PICS95.BIN" */

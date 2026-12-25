@@ -87,7 +87,7 @@ race_place:
 .L_CURRENT_PLAYER_0602C134:
     .4byte CURRENT_PLAYER
 .L_pool_0602C138:
-    .4byte 0x060FD400
+    .4byte AI_CARS
 .L_RACE_LAPS_0602C13C:
     .4byte RACE_LAPS
 .L_0602C140:

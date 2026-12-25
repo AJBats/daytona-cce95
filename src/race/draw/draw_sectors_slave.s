@@ -93,7 +93,7 @@ draw_sectors_slave:
 .L_pool_0602A0F0:
     .4byte MASTER_SECTORS_TO
 .L_pool_0602A0F4:
-    .4byte 0xFFFFFE92
+    .4byte SH2_CCR
 .L_pool_0602A0F8:
     .4byte main_timer_start
 .L_render_context_select_0602A0FC:
@@ -103,7 +103,7 @@ draw_sectors_slave:
 .L_set_near_plane_context_0602A104:
     .4byte set_near_plane_context
 .L_pool_0602A108:
-    .4byte 0x06005100
+    .4byte SLAVE_ROUTINE
 .L_draw_model_0602A10C:
     .4byte draw_model
 .L_pool_0602A110:

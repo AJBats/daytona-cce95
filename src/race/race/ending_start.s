@@ -158,7 +158,7 @@ ending_start:
 .L_pool_060321BC:
     .4byte AUTOPILOT_ON
 .L_pool_060321C0:
-    .4byte 0x002B0000
+    .4byte SCREEN_FILE
 .L_pool_060321C4:
     .4byte s_end_bin_name
 .L_pool_060321C8:

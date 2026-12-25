@@ -123,7 +123,7 @@ draw_sector_list:
 .L_pool_0602A1EC:
     .4byte main_wait_slave
 .L_pool_0602A1F0:
-    .4byte 0x06005100
+    .4byte SLAVE_ROUTINE
 .L_pool_0602A1F4:
     .4byte SLAVE_MATRICES
 .L_draw_sector_list_slave_0602A1F8:

@@ -24,6 +24,6 @@ unused_draw_billboard_tall_call:
     .2byte 0xFF00
     .balign 4
 .L_pool_0602EC04:
-    .4byte 0x06057800
+    .4byte RENDER_MASTER
 .L_pool_0602EC08:
-    .4byte 0x06057C00
+    .4byte RENDER_SLAVE

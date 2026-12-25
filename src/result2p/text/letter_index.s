@@ -20,7 +20,7 @@ letter_index:
     .2byte 0x00D0
     .balign 4
 .L_pool_06029770:
-    .4byte 0x25E00000
+    .4byte VDP2_VRAM
 .L_letter_maps_06029774:
     .4byte letter_maps
 .L_06029778:

@@ -26,9 +26,9 @@ replay_sign_setup:
 .L_pool_0602F544:
     .4byte PIT_SIGN_SHOWN
 .L_pool_0602F548:
-    .4byte 0x25E6A01A
+    .4byte HUD_SCREEN + 13*2
 .L_pool_0602F54C:
-    .4byte 0x002E15EA
+    .4byte SIGN_PIT_WORK_SIGN
 .L_put_tiles_0602F550:
     .4byte put_tiles
 .L_clear_tiles_0602F554:
@@ -36,6 +36,6 @@ replay_sign_setup:
 .L_PAUSED_0602F558:
     .4byte PAUSED
 .L_pool_0602F55C:
-    .4byte 0x25E6AC04
+    .4byte HUD_SCREEN + 24*0x80 + 2*2
 .L_pool_0602F560:
-    .4byte 0x002E1698
+    .4byte SIGN_REPLAY_SIGN

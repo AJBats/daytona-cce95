@@ -42,15 +42,15 @@ clear_song_name:
 .L_select_state_06031E28:
     .4byte select_state
 .L_pool_06031E2C:
-    .4byte 0x25F80020
+    .4byte VDP2_BGON
 .L_clear_layers_06031E30:
     .4byte clear_layers
 .L_pool_06031E34:
-    .4byte 0x0026C164
+    .4byte OPT_ROWS_SIZE
 .L_pool_06031E38:
-    .4byte 0x25E0A000
+    .4byte CHARS_OPTIONS
 .L_pool_06031E3C:
-    .4byte 0x00264B04
+    .4byte OPT_ROWS_CHARS
 .L_copy_bytes_06031E40:
     .4byte copy_bytes
 .L_light_option_rows_06031E44:

@@ -33,7 +33,7 @@ draw_record:
     add #0x7, r5
     jsr @r2
     mov.l @(8, r13), r4
-    mov.l .L_draw_car_word_06033F04, r3
+    mov.l .L_draw_car_icon_06033F04, r3
     add #0x8, r15
     mov.b @(4, r13), r0
     extu.b r11, r7
@@ -109,20 +109,20 @@ draw_record:
     .2byte 0x0090
     .balign 4
 .L_pool_06033EF8:
-    .4byte 0x25E68000
+    .4byte MAP_NBG3
 .L_draw_text_06033EFC:
     .4byte draw_text
 .L_draw_time_06033F00:
     .4byte draw_time
-.L_draw_car_word_06033F04:
-    .4byte draw_car_word
+.L_draw_car_icon_06033F04:
+    .4byte draw_car_icon
 .L_pool_06033F08:
-    .4byte 0x25E00000
+    .4byte CHARS_TEXT
 .L_pool_06033F0C:
-    .4byte 0x00270224
+    .4byte REC_AT_MAP
 .L_pool_06033F10:
-    .4byte 0x00270236
+    .4byte REC_MT_MAP
 .L_draw_picture_06033F14:
     .4byte draw_picture
 .L_pool_06033F18:
-    .4byte 0x00270248
+    .4byte REC_MIRROR_MARK_MAP

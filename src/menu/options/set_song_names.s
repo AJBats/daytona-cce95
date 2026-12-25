@@ -172,7 +172,7 @@ set_song_names:
     .2byte 0xFFFF
     .balign 4
 .L_pool_06031F88:
-    .4byte 0x25E60000
+    .4byte MAP_NBG2
 .L_clear_box_06031F8C:
     .4byte clear_box
 .L_sound_option_values_06031F90:
@@ -188,7 +188,7 @@ set_song_names:
     .4byte DAT_0604182E
     /* == Ultimate: bgm_menu == */
 .L_pool_06031F98:
-    .4byte 0x002AD470  /* the name table, was 0603F860 */
+    .4byte OPT_OUR_SONG_NAMES  /* the name table, was 0603F860 */
 .L_sound_rows_06031F9C:
     .4byte sound_rows
 .L_06031FA0:

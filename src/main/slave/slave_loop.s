@@ -47,14 +47,14 @@ slave_loop:
 .L_pool_0600747C:
     .4byte 0x534C4156
 .L_pool_06007480:
-    .4byte 0x26005100
+    .4byte SLAVE_ROUTINE_THROUGH
 .L_pool_06007484:
-    .4byte 0xFFFFFEE2
+    .4byte SH2_IPRA
 .L_pool_06007488:
-    .4byte 0xFFFFFE60
+    .4byte SH2_IPRB
 .L_pool_0600748C:
-    .4byte 0xFFFFFE10
+    .4byte SH2_TIER
 .L_pool_06007490:
     .4byte 0x46005100
 .L_pool_06007494:
-    .4byte 0x06005100
+    .4byte SLAVE_ROUTINE

@@ -37,12 +37,12 @@ unused_draw_model_on_slave:
     .2byte 0x0000
     .balign 4
 .L_pool_06045770:
-    .4byte 0x26003F00
+    .4byte SLAVE_LIST_END_THROUGH
 .L_pool_06045774:
     .4byte SLAVE_MODEL_JOBS
 .L_pool_06045778:
     .4byte 0x21000000
 .L_pool_0604577C:
-    .4byte 0xFFFFFE92
+    .4byte SH2_CCR
 .L_pool_06045780:
-    .4byte 0x06003F00
+    .4byte SLAVE_LIST_END

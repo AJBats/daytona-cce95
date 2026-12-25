@@ -18,18 +18,18 @@ FUN_0602A59E:
     .2byte 0xFFFF
     .balign 4
 .L_pool_0602A5B8:
-    .4byte 0x20100063
+    .4byte SMPC_SF
 .L_pool_0602A5BC:
-    .4byte 0x20100001
+    .4byte SMPC_IREG0
 .L_pool_0602A5C0:
-    .4byte 0x20100003
+    .4byte SMPC_IREG1
 .L_pool_0602A5C4:
-    .4byte 0x20100005
+    .4byte SMPC_IREG2
 .L_pool_0602A5C8:
-    .4byte 0x2010001F
+    .4byte SMPC_COMREG
 .L_pool_0602A5CC:
-    .4byte 0x20100023
+    .4byte SMPC_OREG1
 .L_clock_now_0602A5D0:
     .4byte clock_now
 .L_pool_0602A5D4:
-    .4byte 0x20100027
+    .4byte SMPC_OREG3

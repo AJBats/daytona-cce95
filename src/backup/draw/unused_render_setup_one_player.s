@@ -38,10 +38,10 @@ FUN_0602D6D8:
 .L_DAT_0602D80C_0602D704:
     .4byte DAT_0602D80C
 .L_pool_0602D708:
-    .4byte 0x06057C00
+    .4byte RENDER_SLAVE
 .L_DAT_0602D74C_0602D70C:
     .4byte DAT_0602D74C
 .L_pool_0602D710:
-    .4byte 0x06057800
+    .4byte RENDER_MASTER
 .L_unused_fill_grey_gouraud_0602D714:
     .4byte unused_fill_grey_gouraud

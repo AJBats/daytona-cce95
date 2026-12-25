@@ -50,43 +50,43 @@ start_board_wait:
 .L_TWO_PLAYER_0602F0C0:
     .4byte TWO_PLAYER
 .L_pool_0602F0C4:
-    .4byte 0x25E6C000
+    .4byte BOARD_SCREEN
 .L_clear_tiles_0602F0C8:
     .4byte clear_tiles
 .L_pool_0602F0CC:
-    .4byte 0x25E6C00A
+    .4byte BOARD_SCREEN + 5*2
 .L_pool_0602F0D0:
-    .4byte 0x25E6A59A
+    .4byte HUD_SCREEN + 11*0x80 + 13*2
 .L_pool_0602F0D4:
-    .4byte 0x25E6A41A
+    .4byte HUD_SCREEN + 8*0x80 + 13*2
 .L_pool_0602F0D8:
-    .4byte 0x25E6AB1A
+    .4byte HUD_SCREEN + 22*0x80 + 13*2
 .L_pool_0602F0DC:
     .4byte DAT_0604D174
 .L_pool_0602F0E0:
-    .4byte 0x25E6A524
+    .4byte HUD_SCREEN + 10*0x80 + 18*2
 .L_put_tiles_0602F0E4:
     .4byte put_tiles
 .L_pool_0602F0E8:
-    .4byte 0x25E6A424
+    .4byte HUD_SCREEN + 8*0x80 + 18*2
 .L_pool_0602F0EC:
-    .4byte 0x25E6AB24
+    .4byte HUD_SCREEN + 22*0x80 + 18*2
 .L_start_sign_task_0602F0F0:
     .4byte start_sign_task
 .L_PAUSED_0602F0F4:
     .4byte PAUSED
 .L_pool_0602F0F8:
-    .4byte 0x25E6A01C
+    .4byte HUD_SCREEN + 14*2
 .L_pool_0602F0FC:
-    .4byte 0x002E18A2
+    .4byte SIGN_GO_SIGN
 .L_pool_0602F100:
     .4byte main_task_remove
 .L_pool_0602F104:
     .4byte DAT_0604D180
 .L_pool_0602F108:
     /* == Ultimate: start_signal == */
-    .4byte 0x25E6A410  /* 1P board: NBG2 map row 8, cell 8 */
+    .4byte HUD_SCREEN + 8*0x80 + 8*2  /* 1P board: NBG2 map row 8, cell 8 */
 .L_pool_0602F10C:
-    .4byte 0x25E6A026
+    .4byte HUD_SCREEN + 19*2
 .L_start_board_wait_0602F110:
     .4byte start_board_wait

@@ -22,4 +22,4 @@ load_colours:
     nop
     .balign 4
 .L_pool_06029B28:
-    .4byte 0x25F00000
+    .4byte COLOUR_RAM

@@ -64,9 +64,9 @@ attract_to_fade:
 .L_pool_attract_offsets_at:
     .4byte FADE_OFFSETS
 .L_pool_attract_cd_at:
-    .4byte 0x25890018
+    .4byte CD_CR1
 .L_pool_attract_tvstat_at:
-    .4byte 0x25F80004
+    .4byte VDP2_TVSTAT
 .L_pool_attract_fade_at:
     .4byte fade_step
     .balign 4

@@ -39,9 +39,9 @@ unused_lap_character_index:
 .L_pool_0602CADC:
     .4byte main_divide_unsigned
 .L_pool_0602CAE0:
-    .4byte 0x25F00000
+    .4byte COLOUR_RAM
 .L_pool_0602CAE4:
-    .4byte 0x25E00000
+    .4byte CHARS_TEXT
 .L_pool_0602CAE8:
     .4byte 0x00000000
 .L_pool_0602CAEC:

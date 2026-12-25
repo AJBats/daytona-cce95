@@ -30,7 +30,7 @@ ground_at_height:
 .L_pool_06036B8C:
     .4byte DAT_0604E1DC
 .L_pool_06036B90:
-    .4byte 0x00224000
+    .4byte GROUND_UPPER
 .L_06036B94:
     mov.l .L_pool_06036BB4, r1
 .L_06036B96:
@@ -51,4 +51,4 @@ ground_at_height:
     nop
     .balign 4
 .L_pool_06036BB4:
-    .4byte 0x00220000
+    .4byte GROUND

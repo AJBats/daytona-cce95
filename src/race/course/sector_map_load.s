@@ -174,11 +174,11 @@ sector_map_load:
 .L_pool_06029948:
     .4byte DAT_0604ED34
 .L_pool_0602994C:
-    .4byte 0x060ED100
+    .4byte SECTOR_MAP_FILE
 .L_pool_06029950:
     .4byte DAT_0604ED5C
 .L_pool_06029954:
-    .4byte 0x060ED103
+    .4byte SECTOR_MAP_FILE + 0x3
 .L_wpool_06029958:
 DAT_06029958:
     .4byte COURSE_MODELS

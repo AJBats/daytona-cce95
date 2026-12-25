@@ -99,15 +99,15 @@ list_save_devices:
     .2byte 0x0FC1
     .balign 4
 .L_pool_0602A0A0:
-    .4byte 0x20100063
+    .4byte SMPC_SF
 .L_pool_0602A0A4:
-    .4byte 0x2010001F
+    .4byte SMPC_COMREG
 .L_save_device_parts_0602A0A8:
     .4byte save_device_parts
 .L_backup_work_0602A0AC:
     .4byte backup_work
 .L_pool_0602A0B0:
-    .4byte 0x060A0000
+    .4byte BACKUP_LIBRARY
 .L_backup_init_0602A0B4:
     .4byte backup_init
 .L_save_devices_0602A0B8:

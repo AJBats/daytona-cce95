@@ -44,17 +44,17 @@ clear_records:
     .2byte 0xFFFF
     .balign 4
 .L_pool_060346C4:
-    .4byte 0x0027E71C
+    .4byte REC_DESERT_PICTURE_SIZE
 .L_pool_060346C8:
-    .4byte 0x0027BE5C
+    .4byte REC_DESERT_PICTURE_CHARS
 .L_pool_060346CC:
-    .4byte 0x0027E720
+    .4byte REC_DESERT_PICTURE_MAP
 .L_pool_060346D0:
-    .4byte 0x00273100
+    .4byte REC_SEA_SIDE_PICTURE_SIZE
 .L_pool_060346D4:
-    .4byte 0x00270B40
+    .4byte REC_SEA_SIDE_PICTURE_CHARS
 .L_pool_060346D8:
-    .4byte 0x00273104
+    .4byte REC_SEA_SIDE_PICTURE_MAP
 .L_load_records_060346DC:
     .4byte load_records
 .L_DAT_0603FD24_060346E0:
@@ -70,7 +70,7 @@ clear_records:
 .L_rank_last_race_060346F4:
     .4byte rank_last_race
 .L_pool_060346F8:
-    .4byte 0x25E60000
+    .4byte MAP_NBG2
 .L_draw_two_digits_060346FC:
     .4byte draw_two_digits
 .L_draw_two_digits_spaced_06034700:
@@ -78,16 +78,16 @@ clear_records:
 .L_clear_box_06034704:
     .4byte clear_box
 .L_pool_06034708:
-    .4byte 0x25E62000
+    .4byte MAP_NBG2_RIGHT
 .L_pool_0603470C:
-    .4byte 0x25E68000
+    .4byte MAP_NBG3
 .L_fill_map_palette_06034710:
     .4byte fill_map_palette
 .L_pool_06034714:
-    .4byte 0x25E6A000
+    .4byte MAP_NBG3_RIGHT
 .L_pool_06034718:
-    .4byte 0x25E40000
+    .4byte CHARS_PICTURE
 .L_pool_0603471C:
-    .4byte 0x25E6C000
+    .4byte MAP_NBG1
 .L_fill_map_char_06034720:
     .4byte fill_map_char

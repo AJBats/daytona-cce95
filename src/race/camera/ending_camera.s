@@ -21,7 +21,7 @@ camera_end_tail:
 .L_pool_camera_end_centre_at:
     .4byte .L_wpool_06047A06
 .L_pool_camera_end_local_at:
-    .4byte 0x0601BD2E
+    .4byte COMMANDS_VIEW_1 + 0x2E
 .L_pool_camera_end_setup_at:
     .4byte ending_start
     .balign 4

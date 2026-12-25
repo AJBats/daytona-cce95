@@ -89,7 +89,7 @@ draw_map_cars:
 .L_pool_060448E4:
     .4byte AI_CARS_ORDER
 .L_pool_060448E8:
-    .4byte 0x060FD400
+    .4byte AI_CARS
 .L_pool_060448EC:
     .4byte 0xFD140210
 .L_RACE_PLACE_060448F0:

@@ -19,11 +19,11 @@ draw_best_lap:
     .2byte 0xFFFF
     .balign 4
 .L_pool_06029538:
-    .4byte 0x25E60000
+    .4byte MAP_NBG2
 .L_pool_0602953C:
-    .4byte 0x25E00000
+    .4byte CHARS_TEXT
 .L_pool_06029540:
-    .4byte 0x00269F18
+    .4byte NAMED_TOTAL_TIME_MAP
 .L_draw_picture_06029544:
     .4byte draw_picture
 .L_pool_06029548:
@@ -43,17 +43,17 @@ draw_best_lap:
 .L_pool_06029564:
     .4byte SHARED_NEW_PLACE
 .L_pool_06029568:
-    .4byte 0x00269750
+    .4byte NAMED_ST_MAP
 .L_pool_0602956C:
-    .4byte 0x00269762
+    .4byte NAMED_ND_MAP
 .L_pool_06029570:
-    .4byte 0x00269774
+    .4byte NAMED_RD_MAP
 .L_pool_06029574:
-    .4byte 0x00269786
+    .4byte NAMED_TH_MAP
 .L_draw_two_digits_spaced_06029578:
     .4byte draw_two_digits_spaced
 .L_pool_0602957C:
-    .4byte 0x00269F66
+    .4byte NAMED_LAP_TIME_MAP
 .L_pool_06029580:
     .4byte SHARED_LAP_TIMES
 .L_divide_long_06029584:

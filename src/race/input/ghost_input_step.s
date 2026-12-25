@@ -94,13 +94,13 @@ ghost_input_step:
 .L_pool_06044628:
     .4byte main_pad_types
 .L_pool_0604462C:
-    .4byte 0x0020DF00
+    .4byte DISC_GHOST
 .L_pool_06044630:
     .4byte 0xFFE00000
 .L_pool_06044634:
-    .4byte 0x00200004
+    .4byte RACE_RECORDING_SIZE
 .L_pool_06044638:
-    .4byte 0x00200000
+    .4byte RACE_RECORDING
 .L_pool_0604463C:
     .4byte RECORDING
 .L_PAD_COPIES_06044640:

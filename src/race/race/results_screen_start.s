@@ -147,7 +147,7 @@ results_screen_start:
 .L_pool_06032F50:
     .4byte main_tasks_init
 .L_pool_06032F54:
-    .4byte 0x002B0000
+    .4byte SCREEN_FILE
 .L_pool_06032F58:
     .4byte result_bin_name
 .L_pool_06032F5C:
@@ -157,47 +157,47 @@ results_screen_start:
 .L_put_tiles_06032F64:
     .4byte put_tiles
 .L_pool_06032F68:
-    .4byte 0x25E6A114
+    .4byte HUD_SCREEN + 2*0x80 + 10*2
 .L_pool_06032F6C:
-    .4byte 0x002E3AC0
+    .4byte RESULT_RESULTS
 .L_pool_06032F70:
-    .4byte 0x25E6AB12
+    .4byte HUD_SCREEN + 22*0x80 + 9*2
 .L_pool_06032F74:
-    .4byte 0x002E3D2C
+    .4byte RESULT_TOTAL_TIME
 .L_pool_06032F78:
-    .4byte 0x25E6AC16
+    .4byte HUD_SCREEN + 24*0x80 + 11*2
 .L_pool_06032F7C:
-    .4byte 0x002E434C
+    .4byte RESULT_DIGITS
 .L_PLAYER_RECORD_06032F80:
     .4byte PLAYER_RECORD
 .L_draw_medium_time_06032F84:
     .4byte draw_medium_time
 .L_pool_06032F88:
-    .4byte 0x25E6AB30
+    .4byte HUD_SCREEN + 22*0x80 + 24*2
 .L_pool_06032F8C:
-    .4byte 0x002E3D5C
+    .4byte RESULT_BEST_LAP
 .L_pool_06032F90:
-    .4byte 0x25E6AC30
+    .4byte HUD_SCREEN + 24*0x80 + 24*2
 .L_pool_06032F94:
-    .4byte 0x25E6A39A
+    .4byte HUD_SCREEN + 7*0x80 + 13*2
 .L_RACE_PLACE_06032F98:
     .4byte RACE_PLACE
 .L_pool_06032F9C:
     .4byte main_divide_long
 .L_pool_06032FA0:
-    .4byte 0x002E3E2C
+    .4byte RESULT_PLACE_DIGITS
 .L_pool_06032FA4:
-    .4byte 0x25E6A3A8
+    .4byte HUD_SCREEN + 7*0x80 + 20*2
 .L_pool_06032FA8:
-    .4byte 0x25E6A3A0
+    .4byte HUD_SCREEN + 7*0x80 + 16*2
 .L_divide_long_06032FAC:
     .4byte divide_long
 .L_pool_06032FB0:
-    .4byte 0x002E428C
+    .4byte RESULT_ST
 .L_pool_06032FB4:
-    .4byte 0x002E42B4
+    .4byte RESULT_ND
 .L_pool_06032FB8:
-    .4byte 0x002E42EC
+    .4byte RESULT_RD
 .L_06032FBC:
     mov.l .L_pool_06033084, r4
 .L_06032FBE:
@@ -309,7 +309,7 @@ results_screen_start:
     .2byte 0xFFFF
     .balign 4
 .L_pool_06033084:
-    .4byte 0x002E431C
+    .4byte RESULT_TH
 .L_pool_06033088:
     .4byte SHARED_CARS_OPEN
 .L_pool_0603308C:

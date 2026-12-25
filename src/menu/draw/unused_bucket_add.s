@@ -34,4 +34,4 @@ unused_bucket_add:
     .2byte 0x0000
     .balign 4
 .L_pool_06038BE0:
-    .4byte 0x0601B000
+    .4byte COMMANDS

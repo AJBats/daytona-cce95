@@ -107,18 +107,18 @@ save_output_setting:
 .L_pool_0602B73C:
     .4byte main_console_settings
 .L_pool_0602B740:
-    .4byte 0x20100063
+    .4byte SMPC_SF
 .L_pool_0602B744:
     .4byte SHARED_SOUND_OUTPUT
 .L_pool_0602B748:
     .4byte main_set_sound_output
 .L_pool_0602B74C:
-    .4byte 0x20100001
+    .4byte SMPC_IREG0
 .L_pool_0602B750:
-    .4byte 0x20100003
+    .4byte SMPC_IREG1
 .L_pool_0602B754:
-    .4byte 0x20100005
+    .4byte SMPC_IREG2
 .L_pool_0602B758:
-    .4byte 0x20100007
+    .4byte SMPC_IREG3
 .L_pool_0602B75C:
-    .4byte 0x2010001F
+    .4byte SMPC_COMREG

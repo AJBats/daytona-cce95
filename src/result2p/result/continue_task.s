@@ -258,9 +258,9 @@ continue_task:
 .L_pool_060285CC:
     .4byte main_add_vblank_routine
 .L_pool_060285D0:
-    .4byte 0x25F800D0
+    .4byte VDP2_WCTLA
 .L_pool_060285D4:
-    .4byte 0x25F800D2
+    .4byte VDP2_WCTLB
 .L_pool_060285D8:
     .4byte main_pads
 .L_pool_060285DC:
@@ -379,7 +379,7 @@ continue_task:
 .L_pool_060286AC:
     .4byte 0x00017100
 .L_pool_060286B0:
-    .4byte 0x25E24000
+    .4byte PAGES_NBG2
 .L_put_box_060286B4:
     .4byte put_box
 .L_countdown_vblank_060286B8:

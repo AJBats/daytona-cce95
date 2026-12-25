@@ -81,7 +81,7 @@ autopilot_place_rolling:
     .2byte 0x0082
     .balign 4
 .L_pool_0603D5EC:
-    .4byte 0x060FD400
+    .4byte AI_CARS
 .L_pool_0603D5F0:
     .4byte main_divide_long
 .L_pool_0603D5F4:
@@ -210,4 +210,4 @@ autopilot_place_rolling:
 .L_pool_0603D6DC:
     .4byte 0x01290000
 .L_pool_0603D6E0:
-    .4byte 0x00220000
+    .4byte GROUND

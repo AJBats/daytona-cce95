@@ -48,8 +48,8 @@ unused_draw_text:
     .2byte 0xFFFF
     .balign 4
 .L_pool_0602C2A0:
-    .4byte 0x25F00000
+    .4byte COLOUR_RAM
 .L_pool_0602C2A4:
-    .4byte 0x25E00000
+    .4byte CHARS_TEXT
 .L_pool_0602C2A8:
     .4byte 0x00251330

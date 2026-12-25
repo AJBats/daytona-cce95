@@ -17,4 +17,4 @@ first_in_buckets:
     .2byte 0x0000
     .balign 4
 .L_pool_06035A90:
-    .4byte 0x0601B002
+    .4byte COMMANDS_LINK

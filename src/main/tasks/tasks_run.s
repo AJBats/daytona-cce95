@@ -24,4 +24,4 @@ tasks_run:
     ldc.l @r15+, gbr
     .balign 4
 .L_pool_06013C9C:
-    .4byte 0x060FFC00
+    .4byte TASK_LIST

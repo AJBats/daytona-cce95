@@ -336,7 +336,7 @@ race_start_loaded:  /* load_attract_half in src/main comes back here */
 .L_pool_060293CC:
     .4byte main_load_blocks
 .L_pool_060293D0:
-    .4byte 0x00220000
+    .4byte LOAD_PLACE
 .L_IS_ATTRACT_060293D4:
     .4byte IS_ATTRACT
 .L_pool_060293D8:

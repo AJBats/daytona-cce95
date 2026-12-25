@@ -13,6 +13,6 @@ unused_set_screen_middle:
     mov.l r4, @r1
     .balign 4
 .L_pool_06033804:
-    .4byte 0x060578A0
+    .4byte RENDER_MASTER + 0xA0
 .L_pool_06033808:
-    .4byte 0x06057CA0
+    .4byte RENDER_SLAVE + 0xA0

@@ -49,19 +49,19 @@ copy_commands_to_vram:
 .L_pool_06047BE0:
     .4byte main_link_state + 0x20000000
 .L_pool_06047BE4:
-    .4byte 0x0601B000
+    .4byte COMMANDS
 .L_pool_06047BE8:
-    .4byte 0x25C00000
+    .4byte VDP1_VRAM
 .L_pool_06047BEC:
-    .4byte 0x26057888
+    .4byte THROUGH + RENDER_MASTER + 0x88
 .L_pool_06047BF0:
-    .4byte 0x25FE0000
+    .4byte SCU_D0R
 .L_pool_06047BF4:
-    .4byte 0x06021000
+    .4byte COMMANDS_SLAVE
 .L_pool_06047BF8:
-    .4byte 0x25C06000
+    .4byte VDP1_COMMANDS_SLAVE
 .L_pool_06047BFC:
-    .4byte 0x26057C88
+    .4byte THROUGH + RENDER_SLAVE + 0x88
 .L_06047C00:
     mov #-0x80, r1
     mov.l @(48, r1), r0
@@ -106,14 +106,14 @@ copy_commands_to_vram:
     .2byte 0x0000
     .balign 4
 .L_pool_06047C4C:
-    .4byte 0x26057888
+    .4byte THROUGH + RENDER_MASTER + 0x88
 .L_pool_06047C50:
-    .4byte 0x25C00000
+    .4byte VDP1_VRAM
 .L_pool_06047C54:
-    .4byte 0x0601B000
+    .4byte COMMANDS
 .L_pool_06047C58:
-    .4byte 0x26057C88
+    .4byte THROUGH + RENDER_SLAVE + 0x88
 .L_pool_06047C5C:
-    .4byte 0x25C06000
+    .4byte VDP1_COMMANDS_SLAVE
 .L_pool_06047C60:
-    .4byte 0x06021000
+    .4byte COMMANDS_SLAVE

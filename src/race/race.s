@@ -2,7 +2,9 @@
  * tools/build_race.py assembles these files in this order, from 06028000.
  * docs/race_source.md says how to work on it. */
 
+    .include "src/memory.s"
     .include "src/shared.s"
+    .include "src/race/memory.s"
     .include "src/race/names.s"
 
 /* The main program enters the race at its first instruction: race_frame stays first. */

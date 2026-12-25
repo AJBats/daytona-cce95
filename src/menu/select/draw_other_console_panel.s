@@ -1,6 +1,6 @@
 /* draw_other_console_panel: CCE's 060305D4-0603060B
- * Draws the 13 x 27 picture at 002C3054 over the place of the other console's car in a link. The
- * name is a guess. */
+ * Draws the 27 x 13 picture LINKED_PANEL_MAP, a shade, over the place of the other console's car in
+ * a link. */
     .global draw_other_console_panel
 draw_other_console_panel:
     sts.l pr, @-r15

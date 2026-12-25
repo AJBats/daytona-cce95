@@ -50,7 +50,7 @@ draw_course_names:
 .L_menu_state_0602E74C:
     .4byte menu_state
 .L_pool_0602E750:
-    .4byte 0x25E60000
+    .4byte MAP_NBG2
 .L_draw_select_time_0602E754:
     .4byte draw_select_time
 .L_pool_0602E758:

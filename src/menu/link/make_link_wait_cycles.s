@@ -168,13 +168,13 @@ make_link_wait_cycles:
     .2byte 0x0188
     .balign 4
 .L_pool_0602DBF4:
-    .4byte 0x002DB8DA
+    .4byte LINK_CABLE_COLOURS_1
 .L_link_glow_cycles_0602DBF8:
     .4byte link_glow_cycles
 .L_link_found_cycle_0602DBFC:
     .4byte link_found_cycle
 .L_pool_0602DC00:
-    .4byte 0x002DB900
+    .4byte LINK_CABLE_COLOURS_2_4
 .L_link_flash_cycles_0602DC04:
     .4byte link_flash_cycles
 .L_0602DC08:

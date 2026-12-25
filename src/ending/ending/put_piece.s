@@ -54,7 +54,7 @@ put_piece:
 .L_setup_screen_06028138:
     .4byte setup_screen
 .L_pool_0602813C:
-    .4byte 0x00220000
+    .4byte ROLL_MAP
 .L_end_data_file_06028140:
     .4byte end_data_file
 .L_pool_06028144:

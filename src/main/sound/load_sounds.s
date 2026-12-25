@@ -152,13 +152,13 @@ load_sounds:
 .L_sound_area_maps_06007760:
     .4byte sound_area_maps
 .L_pool_06007764:
-    .4byte 0x25A0A000
+    .4byte SOUND_MAPS
 .L_sound_area_map_sizes_06007768:
     .4byte sound_area_map_sizes
 .L_pool_0600776C:
-    .4byte 0x25A00483
+    .4byte SOUND_IS_MONO
 .L_pool_06007770:
-    .4byte 0x25A0B000
+    .4byte SOUND_FILE
 .L_load_file_06007774:
     .4byte load_file
 .L_daytona_snd_name_06007778:

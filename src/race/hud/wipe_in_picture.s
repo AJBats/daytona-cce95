@@ -37,7 +37,7 @@ wipe_in_picture:
 .L_divide_long_0603C0C8:
     .4byte divide_long
 .L_pool_0603C0CC:
-    .4byte 0x25E6AB18
+    .4byte HUD_SCREEN + 22*0x80 + 12*2
 .L_tuning_picture_2DF4CC_0603C0D0:
     .4byte tuning_picture_2DF4CC
 .L_credits_task_0603C0D4:
@@ -47,9 +47,9 @@ wipe_in_picture:
 .L_pool_0603C0DC:
     .4byte DAT_0604FB88
 .L_pool_0603C0E0:
-    .4byte 0x25E6A300
+    .4byte HUD_SCREEN + 6*0x80
 .L_pool_0603C0E4:
-    .4byte 0x25E6A2A2
+    .4byte HUD_SCREEN + 5*0x80 + 17*2
 .L_wipe_in_task_0603C0E8:
     .4byte wipe_in_task
 .L_0603C0EC:

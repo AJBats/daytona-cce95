@@ -35,9 +35,9 @@ check_soft_reset:
 .L_unused_boot_flag_06005418:
     .4byte unused_boot_flag
 .L_pool_0600541C:
-    .4byte 0x25F80000
+    .4byte VDP2_TVMD
 .L_pool_06005420:
-    .4byte 0x06000320
+    .4byte SYS_CHGSYSCK
 .L_init_vdp1_06005424:
     .4byte init_vdp1
 .L_init_vblank_06005428:
@@ -51,7 +51,7 @@ check_soft_reset:
 .L_frame_count_06005438:
     .4byte frame_count
 .L_pool_0600543C:
-    .4byte 0x00200000
+    .4byte LOW_RAM
 .L_pool_06005440:
     .4byte 0x00008000
 .L_pool_06005444:

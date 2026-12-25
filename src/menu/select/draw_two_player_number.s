@@ -41,7 +41,7 @@ draw_two_player_number:
 .L_draw_number_0602C4E8:
     .4byte draw_number
 .L_pool_0602C4EC:
-    .4byte 0x00286256
+    .4byte SELECT_TIME_LAG_ROW_MAP
 .L_menu_state_0602C4F0:
     .4byte menu_state
 .L_pool_0602C4F4:
@@ -202,17 +202,17 @@ draw_two_player_number:
 .L_draw_picture_0602C618:
     .4byte draw_picture
 .L_pool_0602C61C:
-    .4byte 0x25E00000
+    .4byte CHARS_TEXT
 .L_pool_0602C620:
-    .4byte 0x25E60000
+    .4byte MAP_NBG2
 .L_select_state_0602C624:
     .4byte select_state
 .L_pool_0602C628:
-    .4byte 0x00286064
+    .4byte SELECT_SEC_MAP
 .L_pool_0602C62C:
-    .4byte 0x002862C8
+    .4byte SELECT_ARROW_UP_MAP
 .L_pool_0602C630:
-    .4byte 0x002862B6
+    .4byte SELECT_ARROW_DOWN_MAP
 .L_clear_box_0602C634:
     .4byte clear_box
 .L_0602C638:

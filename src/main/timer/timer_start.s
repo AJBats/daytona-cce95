@@ -46,10 +46,10 @@ timer_read_rest:
     .2byte 0x0000
     .balign 4
 .L_pool_0600734C:
-    .4byte 0xFFFFFE16
+    .4byte SH2_TCR
 .L_pool_06007350:
-    .4byte 0xFFFFFE11
+    .4byte SH2_FTCSR
 .L_pool_06007354:
-    .4byte 0xFFFFFE12
+    .4byte SH2_FRC
 .L_pool_06007358:
     .4byte 0x000000FF

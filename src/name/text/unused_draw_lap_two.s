@@ -32,9 +32,9 @@ unused_draw_lap_two:
     mov.l @r15+, r14
     .balign 4
 .L_pool_0602DAE4:
-    .4byte 0x25F00000
+    .4byte COLOUR_RAM
 .L_pool_0602DAE8:
-    .4byte 0x25E00000
+    .4byte CHARS_TEXT
 .L_pool_0602DAEC:
     .4byte 0x00000000
 .L_divide_long_0602DAF0:

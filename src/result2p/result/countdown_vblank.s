@@ -70,17 +70,17 @@ countdown_vblank:
 .L_link_error_pictures_06028ED0:
     .4byte link_error_pictures
 .L_pool_06028ED4:
-    .4byte 0x25F80000
+    .4byte VDP2_TVMD
 .L_pool_06028ED8:
-    .4byte 0x25F80020
+    .4byte VDP2_BGON
 .L_pool_06028EDC:
-    .4byte 0x25F8003A
+    .4byte VDP2_PLSZ
 .L_pool_06028EE0:
     .4byte 0x0001B960
 .L_copy_to_vram_06028EE4:
     .4byte copy_to_vram
 .L_pool_06028EE8:
-    .4byte 0x25E24000
+    .4byte PAGES_NBG2
 .L_put_box_06028EEC:
     .4byte put_box
 .L_DAT_06099DD0_06028EF0:

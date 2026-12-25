@@ -50,53 +50,53 @@ FUN_0602879C:
     .2byte 0xFFFF
     .balign 4
 .L_pool_060287F4:
-    .4byte 0x00238844
+    .4byte LOGO_SECOND_SIZE
 .L_pool_060287F8:
-    .4byte 0x25E20000
+    .4byte CHARS_BACK
 .L_pool_060287FC:
-    .4byte 0x00231A84
+    .4byte LOGO_SECOND_CHARS
 .L_copy_bytes_06028800:
     .4byte copy_bytes
 .L_pool_06028804:
-    .4byte 0x25E66000
+    .4byte MAP_NBG0_RIGHT
 .L_pool_06028808:
-    .4byte 0x25E64000
+    .4byte MAP_NBG0
 .L_pool_0602880C:
-    .4byte 0x00238848
+    .4byte LOGO_SECOND_MAP
 .L_put_full_map_06028810:
     .4byte put_full_map
 .L_pool_06028814:
-    .4byte 0x0023AEC8
+    .4byte LOGO_SECOND_COLOURS
 .L_load_colours_06028818:
     .4byte load_colours
 .L_pool_0602881C:
-    .4byte 0x0024CD88
+    .4byte LOGO_THIRD_SIZE
 .L_pool_06028820:
-    .4byte 0x0023B0C8
+    .4byte LOGO_THIRD_CHARS
 .L_pool_06028824:
-    .4byte 0x0024CD8C
+    .4byte LOGO_THIRD_MAP
 .L_pool_06028828:
-    .4byte 0x0024F40C
+    .4byte LOGO_THIRD_COLOURS
 .L_pool_0602882C:
-    .4byte 0x0022F200
+    .4byte LOGO_NOTICE_SIZE
 .L_pool_06028830:
-    .4byte 0x00220000
+    .4byte LOGO
 .L_pool_06028834:
-    .4byte 0x0022F204
+    .4byte LOGO_NOTICE_MAP
 .L_pool_06028838:
-    .4byte 0x00231884
+    .4byte LOGO_NOTICE_COLOURS
 .L_pool_0602883C:
-    .4byte 0x00249BC4
+    .4byte LOGO2_SECOND_SIZE
 .L_pool_06028840:
-    .4byte 0x00231A84
+    .4byte LOGO_SECOND_CHARS
 .L_pool_06028844:
-    .4byte 0x00249BC8
+    .4byte LOGO2_SECOND_MAP
 .L_pool_06028848:
-    .4byte 0x0024C248
+    .4byte LOGO2_SECOND_COLOURS
 .L_unused_draw_two_digits_0602884C:
     .4byte unused_draw_two_digits
 .L_pool_06028850:
-    .4byte 0x25E60000
+    .4byte MAP_NBG2
 .L_check_state_06028854:
     .4byte check_state
 .L_memory_state_06028858:

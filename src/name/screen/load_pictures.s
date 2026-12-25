@@ -104,54 +104,54 @@ load_pictures:
 .L_setup_vdp2_06028970:
     .4byte setup_vdp2
 .L_pool_06028974:
-    .4byte 0x0026956C
+    .4byte NAMED_CHARS_SIZE
 .L_pool_06028978:
-    .4byte 0x25E00000
+    .4byte CHARS_TEXT
 .L_pool_0602897C:
-    .4byte 0x0025F7EC
+    .4byte NAMED_CHARS
 .L_copy_bytes_06028980:
     .4byte copy_bytes
 .L_load_colours_06028984:
     .4byte load_colours
 .L_pool_06028988:
-    .4byte 0x0026A34A
+    .4byte NAMED_COLOURS_0
 .L_pool_0602898C:
-    .4byte 0x0026A36A
+    .4byte NAMED_COLOURS_1
 .L_pool_06028990:
-    .4byte 0x0026A42A
+    .4byte NAMED_COLOURS_7
 .L_pool_06028994:
-    .4byte 0x0026A44A
+    .4byte NAMED_COLOURS_8
 .L_pool_06028998:
-    .4byte 0x0026A46A
+    .4byte NAMED_COLOURS_9
 .L_pool_0602899C:
-    .4byte 0x0026A48A
+    .4byte NAMED_COLOURS_10
 .L_pool_060289A0:
-    .4byte 0x0026A3AA
+    .4byte NAMED_COLOURS_3
 .L_pool_060289A4:
-    .4byte 0x0026A3CA
+    .4byte NAMED_COLOURS_4
 .L_pool_060289A8:
-    .4byte 0x0026A40A
+    .4byte NAMED_COLOURS_6
 .L_pool_060289AC:
-    .4byte 0x0026A38A
+    .4byte NAMED_COLOURS_2
 .L_pool_060289B0:
-    .4byte 0x00275EEC
+    .4byte NAMED_BACK_SIZE
 .L_pool_060289B4:
-    .4byte 0x25E20000
+    .4byte CHARS_BACK
 .L_pool_060289B8:
-    .4byte 0x0026A4AC
+    .4byte NAMED_BACK_CHARS
 .L_pool_060289BC:
-    .4byte 0x25E66000
+    .4byte MAP_NBG0_RIGHT
 .L_pool_060289C0:
-    .4byte 0x25E64000
+    .4byte MAP_NBG0
 .L_pool_060289C4:
-    .4byte 0x00275EF0
+    .4byte NAMED_BACK_MAP
 .L_put_full_map_060289C8:
     .4byte put_full_map
 .L_pool_060289CC:
-    .4byte 0x00278570
+    .4byte NAMED_BACK_COLOURS
 .L_pool_060289D0:
-    .4byte 0x0025F5EC
+    .4byte NAMED_CARS_COLOURS
 .L_pool_060289D4:
-    .4byte 0x0026A3EA
+    .4byte NAMED_COLOURS_5
 .L_clear_nbg3_060289D8:
     .4byte clear_nbg3

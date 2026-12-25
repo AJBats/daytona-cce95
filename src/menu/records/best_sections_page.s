@@ -75,7 +75,7 @@ best_sections_page:
 .L_pool_0603393C:
     .4byte main_pads
 .L_pool_06033940:
-    .4byte 0x25F800CE
+    .4byte VDP2_WPEY1
 .L_records_window_bottom_06033944:
     .4byte records_window_bottom
 .L_06033948:
@@ -192,7 +192,7 @@ best_sections_page:
     mov.l .L_draw_lap_time_06033A84, r3
     jsr @r3
     mov.l @(8, r4), r4
-    mov.l .L_draw_car_word_06033A88, r3
+    mov.l .L_draw_car_icon_06033A88, r3
     add #0x4, r15
     mov.l @(12, r15), r4
     mov r8, r7
@@ -231,23 +231,23 @@ best_sections_page:
 .L_draw_time_06033A68:
     .4byte draw_time
 .L_pool_06033A6C:
-    .4byte 0x25E68000
+    .4byte MAP_NBG3
 .L_sections_a_course_06033A70:
     .4byte sections_a_course
 .L_draw_picture_06033A74:
     .4byte draw_picture
 .L_pool_06033A78:
-    .4byte 0x25E00000
+    .4byte CHARS_TEXT
 .L_pool_06033A7C:
-    .4byte 0x002704AC
+    .4byte REC_FASTEST_SECTION_MAP
 .L_pool_06033A80:
     .4byte SHARED_SECTION_RECORDS
 .L_draw_lap_time_06033A84:
     .4byte draw_lap_time
-.L_draw_car_word_06033A88:
-    .4byte draw_car_word
+.L_draw_car_icon_06033A88:
+    .4byte draw_car_icon
 .L_pool_06033A8C:
-    .4byte 0x00270224
+    .4byte REC_AT_MAP
 .L_06033A90:
     mov.l r10, @-r15
     mov #0x4F, r6
@@ -404,17 +404,17 @@ best_sections_page:
     .2byte 0xFFFF
     .balign 4
 .L_pool_06033BA8:
-    .4byte 0x00270236
+    .4byte REC_MT_MAP
 .L_pool_06033BAC:
-    .4byte 0x00270248
+    .4byte REC_MIRROR_MARK_MAP
 .L_sections_a_course_06033BB0:
     .4byte sections_a_course
 .L_pool_06033BB4:
-    .4byte 0x002705C4
+    .4byte REC_TOTAL_MAP
 .L_draw_lap_time_06033BB8:
     .4byte draw_lap_time
 .L_pool_06033BBC:
-    .4byte 0x0027068C
+    .4byte REC_PRESS_A_BACK_MAP
 .L_sections_page_step_06033BC0:
     .4byte sections_page_step
 .L_pool_06033BC4:

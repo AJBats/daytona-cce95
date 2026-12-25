@@ -56,14 +56,14 @@ load_car_picture:
 .L_copy_bytes_06029C24:
     .4byte copy_bytes
 .L_pool_06029C28:
-    .4byte 0x25E6C000
+    .4byte MAP_NBG1
 .L_pool_06029C2C:
-    .4byte 0x25E40000
+    .4byte CHARS_PICTURE
     /* == Ultimate: name_pictures == */
     /* Where tools/name_pictures.py's code is, in NAMED.BIN's tail. */
     .global name_picture_at
 name_picture_at:
-    .4byte 0x00278780  /* name_picture, was 002FC230 (the car) */
+    .4byte NAMED_OUR_CODE  /* name_picture, was 002FC230 (the car) */
     .balign 4
 DAT_06029C34:
     .2byte .L_06029C86 - .L_base_06029C1C
@@ -223,59 +223,59 @@ DAT_06029C34:
     mov r13, r5
     .balign 4
 .L_pool_06029D58:
-    .4byte 0x0022BC84
+    .4byte NAMED_BALANCE_SIZE
 .L_pool_06029D5C:
-    .4byte 0x00226184
+    .4byte NAMED_BALANCE_CHARS
 .L_pool_06029D60:
-    .4byte 0x0022BC88
+    .4byte NAMED_BALANCE_MAP
 .L_pool_06029D64:
-    .4byte 0x00231A48
+    .4byte NAMED_GALLOP_SIZE
 .L_pool_06029D68:
-    .4byte 0x0022BF88
+    .4byte NAMED_GALLOP_CHARS
 .L_pool_06029D6C:
-    .4byte 0x00231A4C
+    .4byte NAMED_GALLOP_MAP
 .L_pool_06029D70:
-    .4byte 0x0023790C
+    .4byte NAMED_HORNET_SIZE
 .L_pool_06029D74:
-    .4byte 0x00231D4C
+    .4byte NAMED_HORNET_CHARS
 .L_pool_06029D78:
-    .4byte 0x00237910
+    .4byte NAMED_HORNET_MAP
 .L_pool_06029D7C:
-    .4byte 0x0023D790
+    .4byte NAMED_WOLF_SIZE
 .L_pool_06029D80:
-    .4byte 0x00237C10
+    .4byte NAMED_WOLF_CHARS
 .L_pool_06029D84:
-    .4byte 0x0023D794
+    .4byte NAMED_WOLF_MAP
 .L_pool_06029D88:
-    .4byte 0x00249358
+    .4byte NAMED_MAGIC_SIZE
 .L_pool_06029D8C:
-    .4byte 0x002437D8
+    .4byte NAMED_MAGIC_CHARS
 .L_pool_06029D90:
-    .4byte 0x0024935C
+    .4byte NAMED_MAGIC_MAP
 .L_pool_06029D94:
-    .4byte 0x002434D4
+    .4byte NAMED_MAX_SIZE
 .L_pool_06029D98:
-    .4byte 0x0023DA94
+    .4byte NAMED_MAX_CHARS
 .L_pool_06029D9C:
-    .4byte 0x002434D8
+    .4byte NAMED_MAX_MAP
 .L_pool_06029DA0:
-    .4byte 0x0024F21C
+    .4byte NAMED_ORIOLE_SIZE
 .L_pool_06029DA4:
-    .4byte 0x0024965C
+    .4byte NAMED_ORIOLE_CHARS
 .L_pool_06029DA8:
-    .4byte 0x0024F220
+    .4byte NAMED_ORIOLE_MAP
 .L_pool_06029DAC:
-    .4byte 0x00254760
+    .4byte NAMED_PHOENIX_SIZE
 .L_pool_06029DB0:
-    .4byte 0x0024F520
+    .4byte NAMED_PHOENIX_CHARS
 .L_pool_06029DB4:
-    .4byte 0x00254764
+    .4byte NAMED_PHOENIX_MAP
 .L_pool_06029DB8:
-    .4byte 0x00225E80
+    .4byte NAMED_DAYTONA_SIZE
 .L_pool_06029DBC:
-    .4byte 0x00220000
+    .4byte NAMED
 .L_pool_06029DC0:
-    .4byte 0x00225E84
+    .4byte NAMED_DAYTONA_MAP
 .L_06029DC4:
     mov.l .L_pool_06029FC4, r2
     mov.l @r2, r6

@@ -20,6 +20,6 @@ unused_render_context_select_call:
     .2byte 0x1800
     .balign 4
 .L_pool_06033788:
-    .4byte 0x06057800
+    .4byte RENDER_MASTER
 .L_pool_0603378C:
-    .4byte 0x06057C00
+    .4byte RENDER_SLAVE

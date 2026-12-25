@@ -1,5 +1,5 @@
 /* draw_course_name: CCE's 06029F68-0602A01F
- * Draws the course's picture of 40h x 3 cells at the top. That it is the course's name is a guess. */
+ * Draws the course's name, 64 x 3 cells, at the top. */
     .global draw_course_name
 draw_course_name:
     sts.l pr, @-r15
@@ -56,19 +56,19 @@ draw_course_name:
     .2byte 0xFFFF
     .balign 4
 .L_pool_06029FC4:
-    .4byte 0x00259EE4
+    .4byte NAMED_HORSE_1_SIZE
 .L_pool_06029FC8:
-    .4byte 0x00254A64
+    .4byte NAMED_HORSE_1_CHARS
 .L_pool_06029FCC:
-    .4byte 0x00259EE8
+    .4byte NAMED_HORSE_1_MAP
 .L_pool_06029FD0:
-    .4byte 0x0025F2E8
+    .4byte NAMED_HORSE_2_SIZE
 .L_pool_06029FD4:
-    .4byte 0x0025A228
+    .4byte NAMED_HORSE_2_CHARS
 .L_pool_06029FD8:
-    .4byte 0x0025F2EC
+    .4byte NAMED_HORSE_2_MAP
 .L_pool_06029FDC:
-    .4byte 0x25E60000
+    .4byte MAP_NBG2
 .L_pool_06029FE0:
     .4byte SHARED_LAPS_DONE
 .L_pool_06029FE4:
@@ -80,9 +80,9 @@ draw_course_name:
 .L_draw_text_06029FF0:
     .4byte draw_text
 .L_pool_06029FF4:
-    .4byte 0x25E00000
+    .4byte CHARS_TEXT
 .L_pool_06029FF8:
-    .4byte 0x0026A074
+    .4byte NAMED_BEST_LAP_MAP
 .L_draw_picture_06029FFC:
     .4byte draw_picture
 .L_pool_0602A000:
@@ -92,12 +92,12 @@ draw_course_name:
 .L_pool_0602A008:
     .4byte SHARED_TOP_LAP
 .L_pool_0602A00C:
-    .4byte 0x00269798
+    .4byte NAMED_THREE_SEVEN_MAP
 .L_pool_0602A010:
-    .4byte 0x00269918
+    .4byte NAMED_DINOSAUR_MAP
 .L_pool_0602A014:
-    .4byte 0x00269A98
+    .4byte NAMED_SEA_SIDE_MAP
 .L_pool_0602A018:
-    .4byte 0x00269C18
+    .4byte NAMED_NATIONAL_MAP
 .L_pool_0602A01C:
-    .4byte 0x00269D98
+    .4byte NAMED_DESERT_MAP

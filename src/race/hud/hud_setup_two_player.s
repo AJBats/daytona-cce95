@@ -266,50 +266,50 @@ hud_setup_two_player:
 .L_pool_0602D98C:
     .4byte SHARED_TWO_PLAYER_TYPE
 .L_pool_0602D990:
-    .4byte 0x25E6A01A
+    .4byte HUD_SCREEN + 13*2
 .L_pool_0602D994:
-    .4byte 0x25E6A004
+    .4byte HUD_SCREEN + 2*2
 .L_pool_0602D998:
-    .4byte 0x002E15AE
+    .4byte SIGN_TIME_DIFF_WORD
 .L_pool_0602D99C:
-    .4byte 0x25E6A008
+    .4byte HUD_SCREEN + 4*2
 .L_pool_0602D9A0:
-    .4byte 0x002E16E6
+    .4byte SIGN_SEC_WORD
 .L_pool_0602D9A4:
     .4byte SHARED_LEAD_SECONDS
 .L_pool_0602D9A8:
-    .4byte 0x002E16F2
+    .4byte SIGN_LEAD_DIGITS
 .L_pool_0602D9AC:
-    .4byte 0x002E1028
+    .4byte SIGN_LAP_WORD
 .L_pool_0602D9B0:
-    .4byte 0x25E6A006
+    .4byte HUD_SCREEN + 3*2
 .L_pool_0602D9B4:
-    .4byte 0x002E1030
+    .4byte SIGN_LAP_SLASH
 .L_pool_0602D9B8:
     .4byte RACE_LAPS_LOW
 .L_pool_0602D9BC:
-    .4byte 0x002E1066
+    .4byte SIGN_REV_COUNTER
 .L_pool_0602D9C0:
-    .4byte 0x25E6A032
+    .4byte HUD_SCREEN + 25*2
 .L_pool_0602D9C4:
-    .4byte 0x002E1050
+    .4byte SIGN_GEAR_BRACKET_LEFT
 .L_pool_0602D9C8:
-    .4byte 0x002E1052
+    .4byte SIGN_GEAR_BRACKET_RIGHT
 .L_pool_0602D9CC:
-    .4byte 0x002E105E
+    .4byte SIGN_GEAR_DIGITS
 .L_pool_0602D9D0:
-    .4byte 0x25E6A02A
+    .4byte HUD_SCREEN + 21*2
 .L_pool_0602D9D4:
-    .4byte 0x002E11F6
+    .4byte SIGN_KMH
 .L_pool_0602D9D8:
-    .4byte 0x002E1552
+    .4byte SIGN_LAP_TIME_WORD
 .L_pool_0602D9DC:
-    .4byte 0x002E1544
+    .4byte SIGN_BEST_LAP_WORD
 .L_pool_0602D9E0:
-    .4byte 0x25E6A04C
+    .4byte HUD_SCREEN + 38*2
 .L_pool_0602D9E4:
-    .4byte 0x002E114A
+    .4byte SIGN_POSITION_SLASH
 .L_pool_0602D9E8:
-    .4byte 0x25E6A04A
+    .4byte HUD_SCREEN + 37*2
 .L_pool_0602D9EC:
-    .4byte 0x002E2376
+    .4byte SIGN_PLACE_BOX

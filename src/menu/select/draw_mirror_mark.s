@@ -1,6 +1,5 @@
 /* draw_mirror_mark: CCE's 0602EAE0-0602EB6B
- * Draws the 24 x 5 picture at 00284EFA, called when 002FD728 (mirrored) is 1 in the car select. The
- * name is a guess. */
+ * Draws the 24 x 5 picture MIRROR MODE, called when SHARED_MIRRORED is 1 in the car select. */
     .global draw_mirror_mark
 draw_mirror_mark:
     mov.l r14, @-r15
@@ -51,11 +50,11 @@ draw_mirror_mark:
     .2byte 0x00D0
     .balign 4
 .L_pool_0602EB30:
-    .4byte 0x25E00000
+    .4byte CHARS_TEXT
 .L_pool_0602EB34:
-    .4byte 0x25E60000
+    .4byte MAP_NBG2
 .L_pool_0602EB38:
-    .4byte 0x0027C754
+    .4byte SELECT_COURSE_SELECT_MAP
 .L_draw_picture_0602EB3C:
     .4byte draw_picture
 .L_pool_0602EB40:
@@ -77,6 +76,6 @@ draw_mirror_mark:
 .L_rival_cycles_0602EB60:
     .4byte rival_cycles
 .L_pool_0602EB64:
-    .4byte 0x00284EFA
+    .4byte SELECT_MIRROR_MODE_MAP
 .L_pool_0602EB68:
     .4byte SHARED_MODE

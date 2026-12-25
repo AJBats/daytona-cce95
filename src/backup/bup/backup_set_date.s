@@ -26,6 +26,6 @@ backup_set_date:
     .2byte 0xFFFF
     .balign 4
 .L_pool_0603EE80:
-    .4byte 0x06000354
+    .4byte BUP_VECTORS
     .asciz "BUP Version 1.21 1996-08-06"
     .byte 0x00, 0x00, 0x00, 0x00, 0x00

@@ -41,12 +41,12 @@ clear_map:
     .2byte 0x00EF
     .balign 4
 .L_pool_06029394:
-    .4byte 0x25F800F8
+    .4byte VDP2_PRINA
 .L_pool_06029398:
-    .4byte 0x25F800FA
+    .4byte VDP2_PRINB
 .L_pool_0602939C:
-    .4byte 0x25E44000
+    .4byte PAGES_NBG0
 .L_pool_060293A0:
-    .4byte 0x25E01DE0
+    .4byte BLANK_CELL
 .L_pool_060293A4:
-    .4byte 0x25E20000
+    .4byte PAGES_NBG1

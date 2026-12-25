@@ -21,21 +21,21 @@ put_tiles_added:
     .2byte 0xFFFF
     .balign 4
 .L_pool_0602D0AC:
-    .4byte 0x002E1046
+    .4byte SIGN_AUTO_WORD
 .L_pool_0602D0B0:
-    .4byte 0x002E12E0
+    .4byte SIGN_GEAR_LIGHT_BLUE
 .L_pool_0602D0B4:
     .4byte SHARED_MODE
 .L_pool_0602D0B8:
-    .4byte 0x25E6A54A
+    .4byte HUD_SCREEN + 10*0x80 + 37*2
 .L_pool_0602D0BC:
-    .4byte 0x25E6A3B0
+    .4byte HUD_SCREEN + 7*0x80 + 24*2
 .L_pool_0602D0C0:
-    .4byte 0x25E6A030
+    .4byte HUD_SCREEN + 24*2
 .L_pool_0602D0C4:
-    .4byte 0x25E6A04E
+    .4byte HUD_SCREEN + 39*2
 .L_pool_0602D0C8:
-    .4byte 0x25F80000
+    .4byte VDP2_TVMD
 .L_pool_0602D0CC:
     .4byte 0x00008000
 .L_0602D0D0:

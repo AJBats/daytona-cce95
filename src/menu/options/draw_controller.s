@@ -24,17 +24,17 @@ draw_controller:
 .L_sound_test_letters_060321FC:
     .4byte sound_test_letters
 .L_pool_06032200:
-    .4byte 0x0028A7A0
+    .4byte OPT_TESTS_SIZE
 .L_pool_06032204:
-    .4byte 0x25E01000
+    .4byte CHARS_TEXT + 0x1000
 .L_pool_06032208:
-    .4byte 0x00283420
+    .4byte OPT_TESTS_CHARS
 .L_copy_bytes_0603220C:
     .4byte copy_bytes
 .L_pool_06032210:
-    .4byte 0x0029439C
+    .4byte OPT_TESTS_2_SIZE
 .L_pool_06032214:
-    .4byte 0x0028B43A
+    .4byte OPT_TESTS_2_CHARS
 .L_sound_test_row_06032218:
     .4byte sound_test_row
 .L_sound_test_names_0603221C:

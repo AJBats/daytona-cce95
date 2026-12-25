@@ -235,11 +235,11 @@ scroll_records:
 .L_records_page_060341D4:
     .4byte records_page
 .L_pool_060341D8:
-    .4byte 0x25E00000
+    .4byte CHARS_TEXT
 .L_pool_060341DC:
-    .4byte 0x25E60000
+    .4byte MAP_NBG2
 .L_pool_060341E0:
-    .4byte 0x00270734
+    .4byte REC_X_UP_Z_DOWN_MAP
 .L_draw_picture_060341E4:
     .4byte draw_picture
 .L_records_course_060341E8:
@@ -247,7 +247,7 @@ scroll_records:
 .L_records_course_was_060341EC:
     .4byte records_course_was
 .L_pool_060341F0:
-    .4byte 0x25E68000
+    .4byte MAP_NBG3
 .L_draw_two_digits_spaced_060341F4:
     .4byte draw_two_digits_spaced
 .L_pool_060341F8:
@@ -374,11 +374,11 @@ scroll_records:
     .2byte 0xFFFF
     .balign 4
 .L_pool_060342DC:
-    .4byte 0x25E00000
+    .4byte CHARS_TEXT
 .L_pool_060342E0:
-    .4byte 0x25E60000
+    .4byte MAP_NBG2
 .L_pool_060342E4:
-    .4byte 0x00270404
+    .4byte REC_FASTEST_LAP_MAP
 .L_draw_picture_060342E8:
     .4byte draw_picture
 .L_records_page_060342EC:

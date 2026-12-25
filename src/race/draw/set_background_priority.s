@@ -10,17 +10,17 @@ set_background_priority:
     .2byte 0x0C00
     .balign 4
 .L_pool_0602CD6C:
-    .4byte 0x25E00000
+    .4byte VDP2_VRAM
 .L_pool_0602CD70:
-    .4byte 0x25E20000
+    .4byte SIGN_CHARS
 .L_pool_0602CD74:
-    .4byte 0x25E40000
+    .4byte HOOD_LINES + 0x800
 .L_pool_0602CD78:
-    .4byte 0x25E68000
+    .4byte HOOD_SCREEN
 .L_pool_0602CD7C:
     .4byte main_vdp2_registers
 .L_pool_0602CD80:
-    .4byte 0x25F80000
+    .4byte VDP2_TVMD
 .L_pool_0602CD84:
     .4byte 0x0000FFFF
 .L_COURSE_0602CD88:
@@ -28,6 +28,6 @@ set_background_priority:
 .L_pool_0602CD8C:
     .4byte DAT_0604EFF0
 .L_pool_0602CD90:
-    .4byte 0x25E7FFFE
+    .4byte BACK_COLOUR
 .L_pool_0602CD94:
-    .4byte 0x25F800F8
+    .4byte VDP2_PRINA

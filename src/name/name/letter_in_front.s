@@ -50,19 +50,19 @@ letter_in_front:
 .L_pool_060296B0:
     .4byte SHARED_TOP_LAP
 .L_pool_060296B4:
-    .4byte 0x25E60000
+    .4byte MAP_NBG2
 .L_pool_060296B8:
     .4byte SHARED_NEW_LAP_IS
 .L_draw_time_060296BC:
     .4byte draw_time
 .L_pool_060296C0:
-    .4byte 0x25E00000
+    .4byte CHARS_TEXT
 .L_pool_060296C4:
-    .4byte 0x00269FAE
+    .4byte NAMED_FASTEST_LAP_MAP
 .L_draw_picture_060296C8:
     .4byte draw_picture
 .L_pool_060296CC:
-    .4byte 0x0026A002
+    .4byte NAMED_COURSE_RECORD_MAP
 .L_pool_060296D0:
     .4byte SHARED_TOP_RECORDS
 .L_pool_060296D4:

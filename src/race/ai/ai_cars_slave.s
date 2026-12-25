@@ -59,4 +59,4 @@ ai_cars_slave:
 .L_AI_CAR_COUNT_0603E44C:
     .4byte AI_CAR_COUNT
 .L_pool_0603E450:
-    .4byte 0xFFFFFE92
+    .4byte SH2_CCR

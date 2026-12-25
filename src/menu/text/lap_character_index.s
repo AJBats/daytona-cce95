@@ -39,10 +39,10 @@ lap_character_index:
 .L_pool_06029B84:
     .4byte main_divide_unsigned
 .L_pool_06029B88:
-    .4byte 0x25F00000
+    .4byte COLOUR_RAM
 .L_pool_06029B8C:
-    .4byte 0x25E00000
+    .4byte CHARS_TEXT
 .L_pool_06029B90:
-    .4byte 0x002707A4
+    .4byte REC_DIGITS_MAP
 .L_pool_06029B94:
     .4byte main_modulo_unsigned

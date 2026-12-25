@@ -138,7 +138,7 @@ show_course_picture:
 .L_pool_0602B678:
     .4byte main_load_file
 .L_pool_0602B67C:
-    .4byte 0x00220000
+    .4byte START_PICTURE
 .L_pool_0602B680:
     .4byte SHARED_COURSE
 .L_start0_bin_name_0602B684:
@@ -154,41 +154,41 @@ show_course_picture:
 .L_pool_0602B698:
     .4byte 0x00008001
 .L_pool_0602B69C:
-    .4byte 0x25F80000
+    .4byte VDP2_TVMD
 .L_pool_0602B6A0:
-    .4byte 0x25F80020
+    .4byte VDP2_BGON
 .L_pool_0602B6A4:
-    .4byte 0x00220000
+    .4byte START_PICTURE
 .L_pool_0602B6A8:
-    .4byte 0x00232B04
+    .4byte START0_MAP
 .L_pool_0602B6AC:
-    .4byte 0x00232B00
+    .4byte START0_SIZE
 .L_pool_0602B6B0:
-    .4byte 0x002334A4
+    .4byte START0_COLOURS
 .L_pool_0602B6B4:
-    .4byte 0x00220000
+    .4byte START_PICTURE
 .L_pool_0602B6B8:
-    .4byte 0x002333C4
+    .4byte START1_MAP
 .L_pool_0602B6BC:
-    .4byte 0x002333C0
+    .4byte START1_SIZE
 .L_pool_0602B6C0:
-    .4byte 0x00233D64
+    .4byte START1_COLOURS
 .L_pool_0602B6C4:
-    .4byte 0x00220000
+    .4byte START_PICTURE
 .L_pool_0602B6C8:
-    .4byte 0x00233384
+    .4byte START2_MAP
 .L_pool_0602B6CC:
-    .4byte 0x00233380
+    .4byte START2_SIZE
 .L_pool_0602B6D0:
-    .4byte 0x00233D24
+    .4byte START2_COLOURS
 .L_pool_0602B6D4:
-    .4byte 0x00220000
+    .4byte START_PICTURE
 .L_pool_0602B6D8:
-    .4byte 0x00232E84
+    .4byte START3_MAP
 .L_pool_0602B6DC:
-    .4byte 0x00232E80
+    .4byte START3_SIZE
 .L_pool_0602B6E0:
-    .4byte 0x00233824
+    .4byte START3_COLOURS
 .L_0602B6E4:
     mov.l .L_pool_0602B764, r4
     mov.l .L_pool_0602B768, r13
@@ -262,19 +262,19 @@ show_course_picture:
     .2byte 0xFFFF
     .balign 4
 .L_pool_0602B764:
-    .4byte 0x00220000
+    .4byte START_PICTURE
 .L_pool_0602B768:
-    .4byte 0x00231E04
+    .4byte START4_MAP
 .L_pool_0602B76C:
-    .4byte 0x00231E00
+    .4byte START4_SIZE
 .L_pool_0602B770:
-    .4byte 0x002327A4
+    .4byte START4_COLOURS
 .L_pool_0602B774:
-    .4byte 0x25E20000
+    .4byte CHARS_BACK
 .L_copy_bytes_0602B778:
     .4byte copy_bytes
 .L_pool_0602B77C:
-    .4byte 0x25E64000
+    .4byte MAP_NBG0
 .L_put_map_box_256_0602B780:
     .4byte put_map_box_256
 .L_load_colours_0602B784:

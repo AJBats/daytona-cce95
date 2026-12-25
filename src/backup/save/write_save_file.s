@@ -133,9 +133,9 @@ write_save_file:
 .L_backup_set_date_0602A394:
     .4byte backup_set_date
 .L_pool_0602A398:
-    .4byte 0x20100063
+    .4byte SMPC_SF
 .L_pool_0602A39C:
-    .4byte 0x2010001F
+    .4byte SMPC_COMREG
 .L_save_devices_0602A3A0:
     .4byte save_devices
 .L_backup_write_0602A3A4:

@@ -47,7 +47,7 @@ cd_boot_disc:
 .L_cd_stop_file_0600991C:
     .4byte cd_stop_file
 .L_pool_06009920:
-    .4byte 0x06002000
+    .4byte MASTER_STACK
 .L_swap_stack_06009924:
     .4byte swap_stack
 .L_boot_disc_stack_06009928:
@@ -55,6 +55,6 @@ cd_boot_disc:
 .L_pool_0600992C:
     .4byte 0x00E4E1C0
 .L_pool_06009930:
-    .4byte 0x06000288
+    .4byte KERNEL_START_DISC
 .L_pool_06009934:
-    .4byte 0x0600026C
+    .4byte SYS_EXECDMP

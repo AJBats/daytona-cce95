@@ -127,7 +127,7 @@ gfs_init:
 .L_dma_copying_0600A2FC:
     .4byte dma_copying
 .L_pool_0600A300:
-    .4byte 0x06000344
+    .4byte SYS_CHGSCUIM
 .L_gfs_memory_0600A304:
     .4byte gfs_memory
 .L_gfs_clear_memory_0600A308:

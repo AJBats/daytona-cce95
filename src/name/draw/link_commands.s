@@ -86,23 +86,23 @@ unused_link_buckets_slave:
 .L_pool_06035984:
     .4byte main_wait_slave
 .L_pool_06035988:
-    .4byte 0xFFFFFE92
+    .4byte SH2_CCR
 .L_VDP1_IS_SPLIT_0603598C:
     .4byte VDP1_IS_SPLIT
 .L_pool_06035990:
-    .4byte 0x26003F00
+    .4byte SLAVE_LIST_END_THROUGH
 .L_unused_link_buckets_slave_06035994:
     .4byte unused_link_buckets_slave
 .L_pool_06035998:
     .4byte main_run_on_slave
 .L_pool_0603599C:
-    .4byte 0x260627FC
+    .4byte THROUGH + BUCKETS + 0x27FC
 .L_pool_060359A0:
     .4byte 0x00000A00
 .L_pool_060359A4:
-    .4byte 0x0601B000
+    .4byte COMMANDS
 .L_pool_060359A8:
-    .4byte 0x26064FFC
+    .4byte THROUGH + BUCKETS_SECOND_VIEW + 0x27FC
 .L_060359AC:
     mov.w .L_wpool_06035A2E, r8
     mov.w .L_wpool_06035A30, r9

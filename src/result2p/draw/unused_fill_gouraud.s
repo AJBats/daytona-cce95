@@ -63,7 +63,7 @@ unused_fill_gouraud:
     .2byte 0x0000
     .balign 4
 .L_pool_0602B3CC:
-    .4byte 0x0601B000
+    .4byte COMMANDS
     .balign 4
 DAT_0602B3D0:
     .2byte .L_0602B382 - .L_base_0602B382

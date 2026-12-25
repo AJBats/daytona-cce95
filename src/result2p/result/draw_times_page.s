@@ -213,7 +213,7 @@ draw_times_page:
 .L_pool_060288DC:
     .4byte 0x00011480
 .L_pool_060288E0:
-    .4byte 0x25E24000
+    .4byte PAGES_NBG2
 .L_DAT_060327EE_060288E4:
     .4byte DAT_060327EE
 .L_DAT_06032926_060288E8:

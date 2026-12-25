@@ -49,17 +49,17 @@ unused_copy_commands_to_vram:
 .L_pool_0602CFFC:
     .4byte main_link_state + 0x20000000
 .L_pool_0602D000:
-    .4byte 0x0601B000
+    .4byte COMMANDS
 .L_pool_0602D004:
-    .4byte 0x25C00000
+    .4byte VDP1_VRAM
 .L_pool_0602D008:
     .4byte DAT_06057888 + 0x20000000
 .L_pool_0602D00C:
-    .4byte 0x25FE0000
+    .4byte SCU_D0R
 .L_pool_0602D010:
-    .4byte 0x06021000
+    .4byte COMMANDS_SLAVE
 .L_pool_0602D014:
-    .4byte 0x25C06000
+    .4byte VDP1_COMMANDS_SLAVE
 .L_pool_0602D018:
     .4byte DAT_06057C88 + 0x20000000
 .L_0602D01C:
@@ -107,12 +107,12 @@ unused_copy_commands_to_vram:
 .L_pool_0602D068:
     .4byte DAT_06057888 + 0x20000000
 .L_pool_0602D06C:
-    .4byte 0x25C00000
+    .4byte VDP1_VRAM
 .L_pool_0602D070:
-    .4byte 0x0601B000
+    .4byte COMMANDS
 .L_pool_0602D074:
     .4byte DAT_06057C88 + 0x20000000
 .L_pool_0602D078:
-    .4byte 0x25C06000
+    .4byte VDP1_COMMANDS_SLAVE
 .L_pool_0602D07C:
-    .4byte 0x06021000
+    .4byte COMMANDS_SLAVE

@@ -47,23 +47,23 @@ clear_gearboxes:
 .L_draw_picture_0602FEE0:
     .4byte draw_picture
 .L_pool_0602FEE4:
-    .4byte 0x25E60000
+    .4byte MAP_NBG2
 .L_pool_0602FEE8:
     .4byte SHARED_GEARBOX_1
 .L_pool_0602FEEC:
-    .4byte 0x00284E28
+    .4byte SELECT_AT_MAP
 .L_pool_0602FEF0:
-    .4byte 0x00284E46
+    .4byte SELECT_MT_MAP
 .L_pool_0602FEF4:
     .4byte SHARED_MENU_PLAYER
 .L_pool_0602FEF8:
-    .4byte 0x25E00000
+    .4byte CHARS_TEXT
 .L_pool_0602FEFC:
-    .4byte 0x25E0C000
+    .4byte CHARS_OTHER_CONSOLE
 .L_pool_0602FF00:
-    .4byte 0x002C3312
+    .4byte LINKED_AT_MAP
 .L_pool_0602FF04:
-    .4byte 0x002C3330
+    .4byte LINKED_MT_MAP
 .L_secret_cars_open_0602FF08:
     .4byte secret_cars_open
 .L_DAT_0603F61C_0602FF0C:

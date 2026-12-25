@@ -62,7 +62,7 @@ xband_say_goodbye:
 .L_xband_received_06019758:
     .4byte xband_received
 .L_pool_0601975C:
-    .4byte 0x06002F9C
+    .4byte XBAND_EXCHANGE
 .L_link_error_06019760:
     .4byte link_error
 .L_xband_error_06019764:

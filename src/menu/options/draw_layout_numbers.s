@@ -85,4 +85,4 @@ draw_layout_numbers:
     mov r10, r4  /* the player */
     .balign 4
 .L_pool_06032418:
-    .4byte 0x002B1000  /* kc_tail */
+    .4byte OPT_OUR_KEYS_CODE  /* kc_tail */

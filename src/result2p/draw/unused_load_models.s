@@ -13,4 +13,4 @@ unused_load_models:
     .2byte 0x0000
     .balign 4
 .L_pool_0602D6A4:
-    .4byte 0x0609A6C4
+    .4byte LIB_MODEL_SPACE

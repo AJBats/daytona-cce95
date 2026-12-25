@@ -67,9 +67,9 @@ put_hood_two_player:
 .L_VIEW_MIRRORED_0602E850:
     .4byte VIEW_MIRRORED
 .L_pool_0602E854:
-    .4byte 0x002F2CC0
+    .4byte HOOD_MAP
 .L_pool_0602E858:
-    .4byte 0x25E68700
+    .4byte HOOD_SCREEN + 14*0x80
 .L_put_tiles_added_0602E85C:
     .4byte put_tiles_added
 .L_0602E860:

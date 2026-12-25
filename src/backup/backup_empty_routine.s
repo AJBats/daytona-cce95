@@ -11,13 +11,13 @@ backup_empty_routine:
 .L_pool_0603EC5C:
     .4byte program_ram + 0x8
 .L_pool_0603EC60:
-    .4byte 0x06000358
+    .4byte BUP_LIBRARY
 .L_pool_0603EC64:
-    .4byte 0x20100063
+    .4byte SMPC_SF
 .L_pool_0603EC68:
-    .4byte 0x2010001F
+    .4byte SMPC_COMREG
 .L_pool_0603EC6C:
-    .4byte 0x06000340
+    .4byte SYS_SETSCUIM
 .L_pool_0603EC70:
     .4byte program_ram
 .L_backup_empty_routine_0603EC74:
@@ -25,4 +25,4 @@ backup_empty_routine:
 .L_pool_0603EC78:
     .4byte program_ram + 0x4
 .L_pool_0603EC7C:
-    .4byte 0x06000344
+    .4byte SYS_CHGSCUIM

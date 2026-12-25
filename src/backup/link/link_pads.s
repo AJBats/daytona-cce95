@@ -28,7 +28,7 @@ link_pads:
 .L_pool_06035248:
     .4byte main_xband_on
 .L_pool_0603524C:
-    .4byte 0x06002FB8
+    .4byte XBAND_IS_SECOND
 .L_pool_06035250:
     .4byte main_link_state + 0x20000000
 .L_pool_06035254:

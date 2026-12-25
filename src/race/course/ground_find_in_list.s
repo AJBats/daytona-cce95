@@ -110,9 +110,9 @@ ground_find_in_list:
     .2byte 0x0000
     .balign 4
 .L_pool_06036A58:
-    .4byte 0xFFFFFF00
+    .4byte SH2_DVSR
 .L_pool_06036A5C:
-    .4byte 0x00228000
+    .4byte GROUND_PIECES
 .L_06036A60:
     dt r13
     bf/s .L_0603699E

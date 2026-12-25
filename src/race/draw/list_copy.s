@@ -25,7 +25,7 @@ vdp1x_list_go:
     nop  /* align */
     .balign 4
 .L_pool_vdp1x_edsr_at:
-    .4byte 0x25D00010
+    .4byte VDP1_EDSR
 .L_pool_vdp1x_count:
     .4byte 0x00000000
 .L_pool_vdp1x_race_block_at:

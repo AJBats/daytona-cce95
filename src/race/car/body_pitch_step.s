@@ -46,9 +46,9 @@ body_pitch_step:
 .L_TWO_CARS_06038CA4:
     .4byte TWO_CARS
 .L_pool_06038CA8:
-    .4byte 0x060FFB00
+    .4byte AUTOPILOT_1
 .L_pool_06038CAC:
-    .4byte 0x060FD400
+    .4byte AI_CARS
 .L_multiply_fixed_06038CB0:
     .4byte multiply_fixed
 .L_pool_06038CB4:

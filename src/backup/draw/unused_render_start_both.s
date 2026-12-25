@@ -19,14 +19,14 @@ unused_render_start_both:
 .L_unused_vdp1_setup_two_player_0602D958:
     .4byte unused_vdp1_setup_two_player
 .L_pool_0602D95C:
-    .4byte 0x0605781A
+    .4byte RENDER_MASTER + 0x1A
 .L_pool_0602D960:
-    .4byte 0x06057C1A
+    .4byte RENDER_SLAVE + 0x1A
 .L_unused_render_setup_two_player_slave_0602D964:
     .4byte unused_render_setup_two_player_slave
 .L_pool_0602D968:
     .4byte main_run_on_slave
 .L_pool_0602D96C:
-    .4byte 0x06057800
+    .4byte RENDER_MASTER
 .L_pool_0602D970:
-    .4byte 0x06057C00
+    .4byte RENDER_SLAVE

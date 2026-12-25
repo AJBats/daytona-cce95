@@ -121,28 +121,28 @@ draw_records_courses:
 .L_records_cursor_06033DF8:
     .4byte records_cursor
 .L_pool_06033DFC:
-    .4byte 0x25E00000
+    .4byte CHARS_TEXT
 .L_pool_06033E00:
-    .4byte 0x25E60000
+    .4byte MAP_NBG2
 .L_pool_06033E04:
-    .4byte 0x0026FE34
+    .4byte REC_ARCADE_MAP
 .L_draw_picture_06033E08:
     .4byte draw_picture
 .L_pool_06033E0C:
-    .4byte 0x0026FEC4
+    .4byte REC_TIME_ATTACK_MAP
 .L_pool_06033E10:
-    .4byte 0x00270254
+    .4byte REC_NORMAL_MAP
 .L_pool_06033E14:
-    .4byte 0x002702E4
+    .4byte REC_GRAND_PRIX_MAP
 .L_pool_06033E18:
-    .4byte 0x00270374
+    .4byte REC_ENDURANCE_MAP
 .L_pool_06033E1C:
-    .4byte 0x0026FF54
+    .4byte REC_THREE_SEVEN_MAP
 .L_pool_06033E20:
-    .4byte 0x0026FFE4
+    .4byte REC_DINOSAUR_MAP
 .L_pool_06033E24:
-    .4byte 0x00270074
+    .4byte REC_SEA_SIDE_MAP
 .L_pool_06033E28:
-    .4byte 0x00270194
+    .4byte REC_NATIONAL_MAP
 .L_pool_06033E2C:
-    .4byte 0x00270104
+    .4byte REC_DESERT_MAP

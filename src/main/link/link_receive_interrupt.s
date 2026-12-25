@@ -74,7 +74,7 @@ link_receive_interrupt:
 .L_serial_init_060081B8:
     .4byte serial_init
 .L_pool_060081BC:
-    .4byte 0x06000310
+    .4byte SYS_SETSINT
 .L_link_sent_interrupt_060081C0:
     .4byte link_sent_interrupt
 .L_link_receive_interrupt_060081C4:
@@ -84,7 +84,7 @@ link_receive_interrupt:
 .L_pool_060081CC:
     .4byte 0x0000F000
 .L_pool_060081D0:
-    .4byte 0x20000000
+    .4byte THROUGH
 .L_link_state_060081D4:
     .4byte link_state
 .L_link_start_serial_060081D8:

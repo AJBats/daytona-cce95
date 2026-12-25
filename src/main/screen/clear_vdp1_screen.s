@@ -42,7 +42,7 @@ clear_vdp1_screen:
     .2byte 0xFFFF
     .balign 4
 .L_pool_060072BC:
-    .4byte 0x25C00000
+    .4byte VDP1_VRAM
 .L_pool_060072C0:
     .4byte 0x00008000
     /* Two records of 12 bytes, a pad each: held, pressed, repeating, the last held. */

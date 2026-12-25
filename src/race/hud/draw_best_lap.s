@@ -20,16 +20,16 @@ draw_best_lap:
 .L_pool_0602E5F0:
     .4byte main_divide_long
 .L_pool_0602E5F4:
-    .4byte 0x002E1484
+    .4byte SIGN_BIG_DIGITS
 .L_put_tiles_0602E5F8:
     .4byte put_tiles
 .L_pool_0602E5FC:
-    .4byte 0x002E14EC
+    .4byte SIGN_MEDIUM_DIGITS_RED
 .L_pool_0602E600:
-    .4byte 0x002E151C
+    .4byte SIGN_MEDIUM_DIGITS_YELLOW
 .L_pool_0602E604:
-    .4byte 0x25E6A142
+    .4byte HUD_SCREEN + 2*0x80 + 33*2
 .L_pool_0602E608:
-    .4byte 0x25E6A342
+    .4byte HUD_SCREEN + 6*0x80 + 33*2
 .L_pool_0602E60C:
-    .4byte 0x25E6A542
+    .4byte HUD_SCREEN + 10*0x80 + 33*2

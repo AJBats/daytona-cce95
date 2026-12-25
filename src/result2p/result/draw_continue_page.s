@@ -71,7 +71,7 @@ draw_continue_page:
 .L_pool_06028A10:
     .4byte 0x00013640
 .L_pool_06028A14:
-    .4byte 0x25E24000
+    .4byte PAGES_NBG2
 .L_DAT_06032758_06028A18:
     .4byte DAT_06032758
 .L_pool_06028A1C:

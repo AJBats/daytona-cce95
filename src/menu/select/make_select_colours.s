@@ -202,7 +202,7 @@ make_select_colours:
 .L_lit_colours_modem_0602AAD4:
     .4byte lit_colours_modem
 .L_pool_0602AAD8:
-    .4byte 0x0028CDE0
+    .4byte SELECT_COLOURS_1
 .L_lit_colours_arcade_0602AADC:
     .4byte lit_colours_arcade
 .L_make_gradient_0602AAE0:
@@ -214,13 +214,13 @@ make_select_colours:
 .L_lit_colours_attack_0602AAEC:
     .4byte lit_colours_attack
 .L_pool_0602AAF0:
-    .4byte 0x0028CDC0
+    .4byte SELECT_COLOURS_0
 .L_pool_0602AAF4:
-    .4byte 0x0028CE40
+    .4byte SELECT_COLOURS_4
 .L_pool_0602AAF8:
-    .4byte 0x0028CE00
+    .4byte SELECT_COLOURS_2
 .L_pool_0602AAFC:
-    .4byte 0x0028CE20
+    .4byte SELECT_COLOURS_3
 .L_dimmed_cycles_0602AB00:
     .4byte dimmed_cycles
 .L_0602AB04:
@@ -348,7 +348,7 @@ make_select_colours:
 .L_pool_0602ABEC:
     .4byte SHARED_MODE
 .L_pool_0602ABF0:
-    .4byte 0x0028CEC0
+    .4byte SELECT_COLOURS_8
 .L_0602ABF4:
     mov.l .L_pool_0602ACD8, r10
     mov r6, r11
@@ -471,4 +471,4 @@ make_select_colours:
     .2byte 0xFFFF
     .balign 4
 .L_pool_0602ACD8:
-    .4byte 0x0028CE80
+    .4byte SELECT_COLOURS_6

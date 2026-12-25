@@ -49,7 +49,7 @@ draw_best_lap:
     jsr @r3
     mov r14, r4
     add #0x8, r15
-    mov.l .L_draw_car_word_06034010, r3
+    mov.l .L_draw_car_icon_06034010, r3
     extu.b r8, r7
     mov.b @(4, r14), r0
     extu.b r11, r6
@@ -125,20 +125,20 @@ draw_best_lap:
     .2byte 0xFFFF
     .balign 4
 .L_pool_06034004:
-    .4byte 0x25E60000
+    .4byte MAP_NBG2
 .L_draw_time_06034008:
     .4byte draw_time
 .L_draw_text_0603400C:
     .4byte draw_text
-.L_draw_car_word_06034010:
-    .4byte draw_car_word
+.L_draw_car_icon_06034010:
+    .4byte draw_car_icon
 .L_pool_06034014:
-    .4byte 0x25E00000
+    .4byte CHARS_TEXT
 .L_pool_06034018:
-    .4byte 0x00270224
+    .4byte REC_AT_MAP
 .L_pool_0603401C:
-    .4byte 0x00270236
+    .4byte REC_MT_MAP
 .L_draw_picture_06034020:
     .4byte draw_picture
 .L_pool_06034024:
-    .4byte 0x00270248
+    .4byte REC_MIRROR_MARK_MAP

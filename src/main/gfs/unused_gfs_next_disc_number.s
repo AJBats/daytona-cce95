@@ -41,6 +41,6 @@ unused_gfs_next_disc_number:
 .L_copy_struct_0600B0FC:
     .4byte copy_struct
 .L_pool_0600B100:
-    .4byte 0x06000CCC
+    .4byte KERNEL_DISC_IS
 .L_pool_0600B104:
-    .4byte 0x06000CCD
+    .4byte KERNEL_DISC_IS_1

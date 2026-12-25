@@ -172,7 +172,7 @@ autopilot_from_car:
     .2byte 0x00A8
     .balign 4
 .L_pool_0603D828:
-    .4byte 0x060FD400
+    .4byte AI_CARS
 .L_CARS_0603D82C:
     .4byte CARS
 .L_pool_0603D830:

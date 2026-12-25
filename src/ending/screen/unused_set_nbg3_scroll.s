@@ -16,42 +16,42 @@ unused_set_nbg3_scroll:
     .2byte 0x07FF
     .balign 4
 .L_pool_06028598:
-    .4byte 0x25F800C0
+    .4byte VDP2_WPSX0
 .L_pool_0602859C:
-    .4byte 0x25F800C2
+    .4byte VDP2_WPSY0
 .L_pool_060285A0:
-    .4byte 0x25F800C4
+    .4byte VDP2_WPEX0
 .L_pool_060285A4:
-    .4byte 0x25F800D2
+    .4byte VDP2_WCTLB
 .L_pool_060285A8:
-    .4byte 0x25F80040
+    .4byte VDP2_MPABN0
 .L_pool_060285AC:
-    .4byte 0x25F80042
+    .4byte VDP2_MPCDN0
 .L_pool_060285B0:
-    .4byte 0x25F80044
+    .4byte VDP2_MPABN1
 .L_pool_060285B4:
-    .4byte 0x25F80046
+    .4byte VDP2_MPCDN1
 .L_pool_060285B8:
-    .4byte 0x25F80048
+    .4byte VDP2_MPABN2
 .L_pool_060285BC:
-    .4byte 0x25F8004A
+    .4byte VDP2_MPCDN2
 .L_pool_060285C0:
-    .4byte 0x25F8004C
+    .4byte VDP2_MPABN3
 .L_pool_060285C4:
-    .4byte 0x25F8004E
+    .4byte VDP2_MPCDN3
 .L_pool_060285C8:
-    .4byte 0x25F80070
+    .4byte VDP2_SCXIN0
 .L_pool_060285CC:
-    .4byte 0x25F80074
+    .4byte VDP2_SCYIN0
 .L_pool_060285D0:
-    .4byte 0x25F80080
+    .4byte VDP2_SCXIN1
 .L_pool_060285D4:
-    .4byte 0x25F80084
+    .4byte VDP2_SCYIN1
 .L_pool_060285D8:
-    .4byte 0x25F80090
+    .4byte VDP2_SCXN2
 .L_pool_060285DC:
-    .4byte 0x25F80092
+    .4byte VDP2_SCYN2
 .L_pool_060285E0:
-    .4byte 0x25F80094
+    .4byte VDP2_SCXN3
 .L_pool_060285E4:
-    .4byte 0x25F80096
+    .4byte VDP2_SCYN3

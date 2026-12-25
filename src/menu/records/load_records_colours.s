@@ -50,26 +50,26 @@ load_records_colours:
     .2byte 0xFFFF
     .balign 4
 .L_pool_06034904:
-    .4byte 0x0026FC44
+    .4byte REC_CHARS_SIZE
 .L_pool_06034908:
-    .4byte 0x25E00000
+    .4byte CHARS_TEXT
 .L_pool_0603490C:
-    .4byte 0x00264984
+    .4byte REC_CHARS
 .L_copy_bytes_06034910:
     .4byte copy_bytes
 .L_load_colours_06034914:
     .4byte load_colours
 .L_pool_06034918:
-    .4byte 0x002709FE
+    .4byte REC_COLOURS_4
 .L_pool_0603491C:
-    .4byte 0x0027097E
+    .4byte REC_COLOURS_0
 .L_pool_06034920:
-    .4byte 0x0027099E
+    .4byte REC_COLOURS_1
 .L_pool_06034924:
-    .4byte 0x002709BE
+    .4byte REC_COLOURS_2
 .L_pool_06034928:
-    .4byte 0x002709DE
+    .4byte REC_COLOURS_3
 .L_pool_0603492C:
-    .4byte 0x00270A3E
+    .4byte REC_COLOURS_6
 .L_pool_06034930:
-    .4byte 0x00270A5E
+    .4byte REC_COLOURS_7

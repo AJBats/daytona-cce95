@@ -95,7 +95,7 @@ draw_player_mark:
 .L_pool_06028DB4:
     .4byte 0x000151E0
 .L_pool_06028DB8:
-    .4byte 0x25E24000
+    .4byte PAGES_NBG2
 .L_DAT_06032B5E_06028DBC:
     .4byte DAT_06032B5E
 .L_put_box_06028DC0:

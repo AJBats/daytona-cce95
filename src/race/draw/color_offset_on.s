@@ -32,6 +32,6 @@ color_offset_on:
 .L_clear_screens_0602E764:
     .4byte clear_screens
 .L_pool_0602E768:
-    .4byte 0x25F80110
+    .4byte VDP2_CLOFEN
 .L_pool_0602E76C:
     .4byte BACKGROUND_CHOICE

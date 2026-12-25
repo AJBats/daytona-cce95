@@ -43,16 +43,16 @@ unused_vdp1_setup_two_player:
     .2byte 0x0000
     .balign 4
 .L_pool_0602CE6C:
-    .4byte 0x0609A6C0
+    .4byte LIB_TWO_VIEWS
 .L_pool_0602CE70:
-    .4byte 0x0601B000
+    .4byte COMMANDS
 .L_pool_0602CE74:
-    .4byte 0x0601BD00
+    .4byte COMMANDS_VIEW_1
 .L_DAT_0602CE18_0602CE78:
     .4byte DAT_0602CE18
 .L_DAT_0602CE88_0602CE7C:
     .4byte DAT_0602CE88
 .L_pool_0602CE80:
-    .4byte 0x0601BE00
+    .4byte COMMANDS_VIEW_2
 .L_DAT_0602CE94_0602CE84:
     .4byte DAT_0602CE94

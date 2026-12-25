@@ -64,7 +64,7 @@ course_2_flying_animal_step:
     .2byte 0xFFFF
     .balign 4
 .L_pool_06042B68:
-    .4byte 0x00224000
+    .4byte GROUND_UPPER
 .L_ground_at_06042B6C:
     .4byte ground_at
 .L_sine_cosine_store_06042B70:

@@ -20,7 +20,7 @@ light_sound_rows:
     .2byte 0x0009
     .balign 4
 .L_pool_060312D8:
-    .4byte 0x002AD468
+    .4byte OPT_OUR_CODE
     /* The Sound page's draw after its first steps, which tools/options_sound.py's code has done. */
     .global sound_rows_rest
 sound_rows_rest:
@@ -647,10 +647,10 @@ DAT_060313B4:
 .L_sound_test_name_x_06031758:
     .4byte sound_test_name_x
 .L_pool_0603175C:
-    .4byte 0x25E0A000
+    .4byte CHARS_OPTIONS
 .L_pool_06031760:
-    .4byte 0x25E60000
+    .4byte MAP_NBG2
 .L_pool_06031764:
-    .4byte 0x25E01000
+    .4byte CHARS_TEXT + 0x1000
 .L_draw_picture_06031768:
     .4byte draw_picture

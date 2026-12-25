@@ -154,6 +154,6 @@ make_link_wait_colours:
 .L_link_wait_cycles_1_0602DAC4:
     .4byte link_wait_cycles_1
 .L_pool_0602DAC8:
-    .4byte 0x002DE6E8
+    .4byte LINK_PLAYERS_COLOURS
 .L_make_gradient_0602DACC:
     .4byte make_gradient

@@ -60,7 +60,7 @@ link_wait_glow:
     .2byte 0xFFFF
     .balign 4
 .L_pool_0602DD44:
-    .4byte 0x25E60000
+    .4byte MAP_NBG2
 .L_clear_box_0602DD48:
     .4byte clear_box
 .L_draw_link_number_0602DD4C:

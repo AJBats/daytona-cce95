@@ -95,9 +95,9 @@ path_point_near_car:
     .2byte 0xFFFF
     .balign 4
 .L_pool_0603DC4C:
-    .4byte 0x00220000
+    .4byte GROUND
 .L_pool_0603DC50:
-    .4byte 0x00224000
+    .4byte GROUND_UPPER
 .L_COURSE_0603DC54:
     .4byte COURSE
 .L_pool_0603DC58:

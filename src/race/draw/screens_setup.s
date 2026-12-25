@@ -105,19 +105,19 @@ screens_setup:
 .L_fade_reset_0602CE50:
     .4byte fade_reset
 .L_pool_0602CE54:
-    .4byte 0x25E7FFFE
+    .4byte BACK_COLOUR
 .L_pool_0602CE58:
     .4byte 0x00008000
 .L_pool_0602CE5C:
-    .4byte 0x25F80000
+    .4byte VDP2_TVMD
 .L_pool_0602CE60:
     .4byte 0x0000E4A5
 .L_pool_0602CE64:
     .4byte 0x0000C000
 .L_pool_0602CE68:
-    .4byte 0x25F80030
+    .4byte VDP2_PNCN0
 .L_pool_0602CE6C:
-    .4byte 0x25F8009A
+    .4byte VDP2_SCRCTL
 .L_TWO_PLAYER_0602CE70:
     .4byte TWO_PLAYER
 .L_pool_0602CE74:
@@ -125,25 +125,25 @@ screens_setup:
 .L_pool_0602CE78:
     .4byte 0x00400000
 .L_pool_0602CE7C:
-    .4byte 0x25F800A0
+    .4byte VDP2_LSTA0U
 .L_pool_0602CE80:
     .4byte 0x0000F800
 .L_pool_0602CE84:
-    .4byte 0x25F800A2
+    .4byte VDP2_LSTA0L
 .L_pool_0602CE88:
     .4byte 0x0000C044
 .L_pool_0602CE8C:
-    .4byte 0x25F80034
+    .4byte VDP2_PNCN2
 .L_pool_0602CE90:
     .4byte 0x0000C008
 .L_pool_0602CE94:
-    .4byte 0x25F80032
+    .4byte VDP2_PNCN1
 .L_pool_0602CE98:
-    .4byte 0x25F800F8
+    .4byte VDP2_PRINA
 .L_pool_0602CE9C:
     .4byte 0x0000FC00
 .L_pool_0602CEA0:
-    .4byte 0x25F800A6
+    .4byte VDP2_LSTA1L
 .L_hood_lines_clear_0602CEA4:
     .4byte hood_lines_clear
 .L_pool_0602CEA8:
@@ -151,11 +151,11 @@ screens_setup:
 .L_pool_0602CEAC:
     .4byte START_SIGN_SCROLL
 .L_pool_0602CEB0:
-    .4byte 0x25F800FA
+    .4byte VDP2_PRINB
 .L_pool_0602CEB4:
-    .4byte 0x25F80020
+    .4byte VDP2_BGON
 .L_pool_0602CEB8:
-    .4byte 0x25F800F0
+    .4byte VDP2_PRISA
 .L_IS_ATTRACT_0602CEBC:
     .4byte IS_ATTRACT
 .L_pool_0602CEC0:

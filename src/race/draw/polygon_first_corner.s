@@ -95,7 +95,7 @@ line_direction_guard_out:
     nop
     .balign 4
 .L_pool_line_direction_list_at:
-    .4byte 0x0601B000
+    .4byte COMMANDS
 .L_0604761C:
     mov.l r1, @(12, r7)
     mov.l r2, @(16, r7)

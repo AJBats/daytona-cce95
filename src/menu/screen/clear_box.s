@@ -35,15 +35,15 @@ clear_box:
     .2byte 0xFFFF
     .balign 4
 .L_pool_06028BB8:
-    .4byte 0x25F800C0
+    .4byte VDP2_WPSX0
 .L_pool_06028BBC:
-    .4byte 0x25F800C2
+    .4byte VDP2_WPSY0
 .L_pool_06028BC0:
-    .4byte 0x25F800C4
+    .4byte VDP2_WPEX0
 .L_pool_06028BC4:
-    .4byte 0x25F800D0
+    .4byte VDP2_WCTLA
 .L_pool_06028BC8:
-    .4byte 0x25F800D2
+    .4byte VDP2_WCTLB
 .L_06028BCC:
     mov.w .L_wpool_06028D10, r10
     extu.b r12, r3

@@ -68,7 +68,7 @@ road_direction_step:
 .L_pool_06038634:
     .4byte DAT_0604F9BC
 .L_pool_06038638:
-    .4byte 0x00220000
+    .4byte GROUND
 .L_0603863C:
     mov.b @r6, r1
     extu.b r1, r1
@@ -160,6 +160,6 @@ road_direction_step:
     .2byte 0xFBFF
     .balign 4
 .L_pool_060386D0:
-    .4byte 0x00224000
+    .4byte GROUND_UPPER
 .L_pool_060386D4:
-    .4byte 0x00220000
+    .4byte GROUND

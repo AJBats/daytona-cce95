@@ -77,7 +77,7 @@ draw_gearbox_sign:
 .L_pool_0602CF94:
     .4byte BACKGROUND_CHOICE
 .L_pool_0602CF98:
-    .4byte 0x25F80112
+    .4byte VDP2_CLOFSL
 .L_fade_in_0602CF9C:
     .4byte fade_in
 .L_IS_ATTRACT_0602CFA0:
@@ -97,9 +97,9 @@ draw_gearbox_sign:
 .L_pool_0602CFBC:
     .4byte CARS_MANUAL
 .L_pool_0602CFC0:
-    .4byte 0x002E1054
+    .4byte SIGN_SHIFT_WORD
 .L_pool_0602CFC4:
-    .4byte 0x002E12E2
+    .4byte SIGN_GEAR_LIGHT_RED
 .L_0602CFC8:
     mov.l .L_pool_0602D0AC, r4
     mov.l .L_pool_0602D0B0, r14

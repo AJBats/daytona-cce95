@@ -58,6 +58,6 @@ set_sound_output:
 .L_cd_seek_06007C44:
     .4byte cd_seek
 .L_pool_06007C48:
-    .4byte 0x25A00483
+    .4byte SOUND_IS_MONO
 .L_reset_cd_direction_task_06007C4C:
     .4byte reset_cd_direction_task

@@ -155,7 +155,7 @@ load_start_picture:
 .L_pool_0602D2B4:
     .4byte main_play_sound
 .L_pool_0602D2B8:
-    .4byte 0x00220000
+    .4byte START_PICTURE
 .L_pool_0602D2BC:
     .4byte main_load_file
 .L_pool_0602D2C0:
@@ -173,41 +173,41 @@ load_start_picture:
 .L_pool_0602D2D8:
     .4byte 0x00008001
 .L_pool_0602D2DC:
-    .4byte 0x25F80000
+    .4byte VDP2_TVMD
 .L_pool_0602D2E0:
-    .4byte 0x25F80020
+    .4byte VDP2_BGON
 .L_pool_0602D2E4:
-    .4byte 0x00220000
+    .4byte START_PICTURE
 .L_pool_0602D2E8:
-    .4byte 0x00232B04
+    .4byte START0_MAP
 .L_pool_0602D2EC:
-    .4byte 0x00232B00
+    .4byte START0_SIZE
 .L_pool_0602D2F0:
-    .4byte 0x002334A4
+    .4byte START0_COLOURS
 .L_pool_0602D2F4:
-    .4byte 0x00220000
+    .4byte START_PICTURE
 .L_pool_0602D2F8:
-    .4byte 0x002333C4
+    .4byte START1_MAP
 .L_pool_0602D2FC:
-    .4byte 0x002333C0
+    .4byte START1_SIZE
 .L_pool_0602D300:
-    .4byte 0x00233D64
+    .4byte START1_COLOURS
 .L_pool_0602D304:
-    .4byte 0x00220000
+    .4byte START_PICTURE
 .L_pool_0602D308:
-    .4byte 0x00233384
+    .4byte START2_MAP
 .L_pool_0602D30C:
-    .4byte 0x00233380
+    .4byte START2_SIZE
 .L_pool_0602D310:
-    .4byte 0x00233D24
+    .4byte START2_COLOURS
 .L_pool_0602D314:
-    .4byte 0x00220000
+    .4byte START_PICTURE
 .L_pool_0602D318:
-    .4byte 0x00232E84
+    .4byte START3_MAP
 .L_pool_0602D31C:
-    .4byte 0x00232E80
+    .4byte START3_SIZE
 .L_pool_0602D320:
-    .4byte 0x00233824
+    .4byte START3_COLOURS
 .L_0602D324:
     mov.l .L_pool_0602D468, r4
     mov.l .L_pool_0602D46C, r11

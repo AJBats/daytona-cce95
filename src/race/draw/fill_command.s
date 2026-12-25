@@ -130,7 +130,7 @@ fill_command:
     .2byte 0x0000
     .balign 4
 .L_pool_06045F20:
-    .4byte 0x0601B000
+    .4byte COMMANDS
 .L_wpool_06045F24:
     .2byte 0x1004
 .L_wpool_06045F26:

@@ -150,7 +150,7 @@ pit_crew_setup:
     .2byte 0x01CC
     .balign 4
 .L_pool_06042F10:
-    .4byte 0x002E3AD0
+    .4byte PIT_CREW_MOTIONS + 0x10
 .L_pool_06042F14:
     .4byte PIT_CREW_PLACES
 .L_pool_06042F18:

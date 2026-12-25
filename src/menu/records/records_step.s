@@ -262,17 +262,17 @@ records_step:
 .L_pool_06033234:
     .4byte main_stop_sound
 .L_pool_06033238:
-    .4byte 0x25F80020
+    .4byte VDP2_BGON
 .L_pool_0603323C:
     .4byte 0x0000C008
 .L_pool_06033240:
-    .4byte 0x25F80032
+    .4byte VDP2_PNCN1
 .L_pool_06033244:
-    .4byte 0x25F80108
+    .4byte VDP2_CCRNA
 .L_pool_06033248:
-    .4byte 0x25E6E000
+    .4byte MAP_NBG1_RIGHT
 .L_pool_0603324C:
-    .4byte 0x25E6C000
+    .4byte MAP_NBG1
 .L_set_nbg1_maps_06033250:
     .4byte set_nbg1_maps
 .L_pool_06033254:
@@ -282,9 +282,9 @@ records_step:
 .L_records_cycles_0603325C:
     .4byte records_cycles
 .L_pool_06033260:
-    .4byte 0x002709FE
+    .4byte REC_COLOURS_4
 .L_pool_06033264:
-    .4byte 0x00270A1E
+    .4byte REC_COLOURS_5
 .L_make_gradient_06033268:
     .4byte make_gradient
 .L_set_cycled_colour_0603326C:
@@ -294,11 +294,11 @@ records_step:
 .L_load_colours_06033274:
     .4byte load_colours
 .L_pool_06033278:
-    .4byte 0x00270A7E
+    .4byte REC_COLOURS_8
 .L_pool_0603327C:
-    .4byte 0x00270A9E
+    .4byte REC_COLOURS_9
 .L_pool_06033280:
-    .4byte 0x00270ABE
+    .4byte REC_COLOURS_10
 .L_06033284:
     mov.l .L_pool_06033334, r4
     jsr @r12
@@ -394,39 +394,39 @@ records_step:
     .2byte 0x0200
     .balign 4
 .L_pool_06033334:
-    .4byte 0x00270ADE
+    .4byte REC_COLOURS_11
 .L_pool_06033338:
-    .4byte 0x00270AFE
+    .4byte REC_COLOURS_12
 .L_pool_0603333C:
-    .4byte 0x00270B1E
+    .4byte REC_COLOURS_13
 .L_pool_06033340:
-    .4byte 0x00262100
+    .4byte REC_BACK_SIZE
 .L_pool_06033344:
-    .4byte 0x25E20000
+    .4byte CHARS_BACK
 .L_pool_06033348:
-    .4byte 0x00250000
+    .4byte REC
 .L_copy_bytes_0603334C:
     .4byte copy_bytes
 .L_pool_06033350:
-    .4byte 0x25E66000
+    .4byte MAP_NBG0_RIGHT
 .L_pool_06033354:
-    .4byte 0x25E64000
+    .4byte MAP_NBG0
 .L_pool_06033358:
-    .4byte 0x00262104
+    .4byte REC_BACK_MAP
 .L_put_full_map_0603335C:
     .4byte put_full_map
 .L_pool_06033360:
-    .4byte 0x00264784
+    .4byte REC_BACK_COLOURS
 .L_pool_06033364:
-    .4byte 0x00273100
+    .4byte REC_SEA_SIDE_PICTURE_SIZE
 .L_pool_06033368:
-    .4byte 0x25E6C000
+    .4byte MAP_NBG1
 .L_pool_0603336C:
-    .4byte 0x00270B40
+    .4byte REC_SEA_SIDE_PICTURE_CHARS
 .L_pool_06033370:
-    .4byte 0x0027E9B4
+    .4byte REC_COURSES_COLOURS
 .L_pool_06033374:
-    .4byte 0x25F8010A
+    .4byte VDP2_CCRNB
 .L_start_fade_in_06033378:
     .4byte start_fade_in
 .L_menu_ticks_0603337C:
@@ -584,27 +584,27 @@ records_step:
     .2byte 0xFFFF
     .balign 4
 .L_pool_06033494:
-    .4byte 0x25F800C8
+    .4byte VDP2_WPSX1
 .L_pool_06033498:
-    .4byte 0x25F800CA
+    .4byte VDP2_WPSY1
 .L_pool_0603349C:
-    .4byte 0x25F800CC
+    .4byte VDP2_WPEX1
 .L_set_nbg0_scroll_060334A0:
     .4byte set_nbg0_scroll
 .L_set_nbg3_scroll_060334A4:
     .4byte set_nbg3_scroll
 .L_pool_060334A8:
-    .4byte 0x25F800D0
+    .4byte VDP2_WCTLA
 .L_pool_060334AC:
-    .4byte 0x25F800D2
+    .4byte VDP2_WCTLB
 .L_pool_060334B0:
-    .4byte 0x25E40000
+    .4byte CHARS_PICTURE
 .L_pool_060334B4:
-    .4byte 0x25E6C000
+    .4byte MAP_NBG1
 .L_fill_map_char_060334B8:
     .4byte fill_map_char
 .L_pool_060334BC:
-    .4byte 0x25E6E000
+    .4byte MAP_NBG1_RIGHT
 .L_records_colours_060334C0:
     .4byte records_colours
 .L_pool_060334C4:

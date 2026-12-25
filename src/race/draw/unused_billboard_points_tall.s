@@ -70,6 +70,6 @@ unused_billboard_points_tall:
     .2byte 0x0000
     .balign 4
 .L_pool_06046984:
-    .4byte 0x06057800
+    .4byte RENDER_MASTER
 .L_pool_06046988:
-    .4byte 0x06057C00
+    .4byte RENDER_SLAVE

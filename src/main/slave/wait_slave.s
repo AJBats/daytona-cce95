@@ -19,6 +19,6 @@ wait_slave:
     add #0x1, r2
     .balign 4
 .L_pool_06007534:
-    .4byte 0x26005100
+    .4byte SLAVE_ROUTINE_THROUGH
 .L_pool_06007538:
     .4byte 0x21000000

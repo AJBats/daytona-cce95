@@ -52,21 +52,21 @@ load_course_picture:
     .2byte 0x00A0
     .balign 4
 .L_pool_0602E860:
-    .4byte 0x25E00000
+    .4byte CHARS_TEXT
 .L_pool_0602E864:
-    .4byte 0x25E60000
+    .4byte MAP_NBG2
 .L_draw_picture_0602E868:
     .4byte draw_picture
 .L_pool_0602E86C:
-    .4byte 0x0027C9F0
+    .4byte SELECT_THREE_SEVEN_NAME_MAP
 .L_pool_0602E870:
-    .4byte 0x0027C94E
+    .4byte SELECT_DINOSAUR_NAME_MAP
 .L_pool_0602E874:
-    .4byte 0x0027C87C
+    .4byte SELECT_SEA_SIDE_NAME_MAP
 .L_pool_0602E878:
-    .4byte 0x0027CAC8
+    .4byte SELECT_NATIONAL_NAME_MAP
 .L_pool_0602E87C:
-    .4byte 0x0027CBA6
+    .4byte SELECT_DESERT_NAME_MAP
 .L_course_picture_map_0602E880:
     .4byte course_picture_map
 .L_course_picture_data_0602E884:
@@ -74,23 +74,23 @@ load_course_picture:
 .L_course_picture_size_0602E888:
     .4byte course_picture_size
 .L_pool_0602E88C:
-    .4byte 0x002614B0
+    .4byte SELECT_THREE_SEVEN_CHARS
 .L_pool_0602E890:
-    .4byte 0x0026A6B4
+    .4byte SELECT_THREE_SEVEN_MAP
 .L_pool_0602E894:
-    .4byte 0x0026A6B2
+    .4byte SELECT_THREE_SEVEN_SIZE
 .L_pool_0602E898:
-    .4byte 0x0026AC72
+    .4byte SELECT_NATIONAL_CHARS
 .L_pool_0602E89C:
-    .4byte 0x002713F8
+    .4byte SELECT_NATIONAL_MAP
 .L_pool_0602E8A0:
-    .4byte 0x002713F6
+    .4byte SELECT_NATIONAL_SIZE
 .L_pool_0602E8A4:
-    .4byte 0x00257454
+    .4byte SELECT_DINOSAUR_CHARS
 .L_pool_0602E8A8:
-    .4byte 0x00260D18
+    .4byte SELECT_DINOSAUR_MAP
 .L_pool_0602E8AC:
-    .4byte 0x00260D16
+    .4byte SELECT_DINOSAUR_SIZE
 .L_0602E8B0:
     mov.l .L_pool_0602E9BC, r0
     mov.l r0, @r13

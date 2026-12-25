@@ -115,19 +115,19 @@ pad_port_interrupt:
 .L_pad_port_state_0600BEB0:
     .4byte pad_port_state
 .L_pool_0600BEB4:
-    .4byte 0x20100061
+    .4byte SMPC_SR
 .L_pad_port_mode_0600BEB8:
     .4byte pad_port_mode
 .L_smpc_console_info_0600BEBC:
     .4byte smpc_console_info
 .L_pool_0600BEC0:
-    .4byte 0x20100031
+    .4byte SMPC_OREG8
 .L_pool_0600BEC4:
-    .4byte 0x20100033
+    .4byte SMPC_OREG9
 .L_pool_0600BEC8:
-    .4byte 0x20100039
+    .4byte SMPC_OREG12
 .L_pool_0600BECC:
-    .4byte 0x20100021
+    .4byte SMPC_OREG0
 .L_console_time_read_0600BED0:
     .4byte console_time_read
 .L_0600BED4:
@@ -275,7 +275,7 @@ pad_port_interrupt:
 .L_console_time_filling_0600BFD0:
     .4byte console_time_filling
 .L_pool_0600BFD4:
-    .4byte 0x20100021
+    .4byte SMPC_OREG0
 .L_pad_port_interrupt_count_0600BFD8:
     .4byte pad_port_interrupt_count
 .L_pad_port_register_0600BFDC:
@@ -692,7 +692,7 @@ pad_port_interrupt:
 .L_pad_port_data_from_0600C2DC:
     .4byte pad_port_data_from
 .L_pool_0600C2E0:
-    .4byte 0x20100021
+    .4byte SMPC_OREG0
 .L_pad_port_rest_end_0600C2E4:
     .4byte pad_port_rest_end
 .L_pad_port_device_count_0600C2E8:

@@ -19,14 +19,14 @@ render_start_both:
 .L_vdp1_setup_two_player_060336F0:
     .4byte vdp1_setup_two_player
 .L_pool_060336F4:
-    .4byte 0x0605781A
+    .4byte RENDER_MASTER + 0x1A
 .L_pool_060336F8:
-    .4byte 0x06057C1A
+    .4byte RENDER_SLAVE + 0x1A
 .L_render_setup_two_player_slave_060336FC:
     .4byte render_setup_two_player_slave
 .L_pool_06033700:
     .4byte main_run_on_slave
 .L_pool_06033704:
-    .4byte 0x06057800
+    .4byte RENDER_MASTER
 .L_pool_06033708:
-    .4byte 0x06057C00
+    .4byte RENDER_SLAVE

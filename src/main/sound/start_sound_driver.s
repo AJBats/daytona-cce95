@@ -117,13 +117,13 @@ start_sound_driver:
     .2byte 0x0800
     .balign 4
 .L_pool_06007608:
-    .4byte 0x20100063
+    .4byte SMPC_SF
 .L_pool_0600760C:
-    .4byte 0x2010001F
+    .4byte SMPC_COMREG
 .L_pool_06007610:
-    .4byte 0x25B00400
+    .4byte SOUND_CHIP + 0x400
 .L_pool_06007614:
-    .4byte 0x25A00000
+    .4byte SOUND_RAM
 .L_pool_06007618:
     .4byte 0x0000B000
 .L_sddrvs_tsk_name_0600761C:
@@ -133,13 +133,13 @@ start_sound_driver:
 .L_sound_area_maps_06007624:
     .4byte sound_area_maps
 .L_pool_06007628:
-    .4byte 0x25A0A000
+    .4byte SOUND_MAPS
 .L_sound_area_map_sizes_0600762C:
     .4byte sound_area_map_sizes
 .L_pool_06007630:
-    .4byte 0x25A004E0
+    .4byte SOUND_WAITING
 .L_pool_06007634:
-    .4byte 0x25A004E1
+    .4byte SOUND_PARTS_OFF
 .L_console_time_read_06007638:
     .4byte console_time_read
 .L_smpc_console_info_0600763C:
@@ -147,9 +147,9 @@ start_sound_driver:
 .L_pool_06007640:
     .4byte 0x0007F000
 .L_pool_06007644:
-    .4byte 0x25A06F18
+    .4byte SOUND_ENGINE + 0x18
 .L_pool_06007648:
-    .4byte 0x25A06F1C
+    .4byte SOUND_ENGINE + 0x1C
 .L_sound_on_0600764C:
     .4byte sound_on
 .L_cd_music_on_06007650:

@@ -295,30 +295,30 @@ draw_car_names:
 .L_draw_picture_0602F764:
     .4byte draw_picture
 .L_pool_0602F768:
-    .4byte 0x25E00000
+    .4byte CHARS_TEXT
 .L_pool_0602F76C:
-    .4byte 0x25E60000
+    .4byte MAP_NBG2
 .L_pool_0602F770:
-    .4byte 0x00284BB8
+    .4byte SELECT_HORNET_NAME_MAP
 .L_pool_0602F774:
-    .4byte 0x00284B64
+    .4byte SELECT_GALLOP_NAME_MAP
 .L_pool_0602F778:
-    .4byte 0x00284CB4
+    .4byte SELECT_MAX_NAME_MAP
 .L_pool_0602F77C:
-    .4byte 0x00284D5C
+    .4byte SELECT_PHOENIX_NAME_MAP
 .L_pool_0602F780:
-    .4byte 0x00284C60
+    .4byte SELECT_ORIOLE_NAME_MAP
 .L_pool_0602F784:
-    .4byte 0x00284C0C
+    .4byte SELECT_MAGIC_NAME_MAP
 .L_pool_0602F788:
-    .4byte 0x00284DB0
+    .4byte SELECT_WOLF_NAME_MAP
 .L_pool_0602F78C:
-    .4byte 0x00284B10
+    .4byte SELECT_BALANCE_NAME_MAP
 .L_secret_cars_open_0602F790:
     .4byte secret_cars_open
 .L_pool_0602F794:
-    .4byte 0x00284E64
+    .4byte SELECT_DAYTONA_NAME_MAP
 .L_pool_0602F798:
-    .4byte 0x00284D08
+    .4byte SELECT_UMA_NAME_MAP
 .L_pool_0602F79C:
-    .4byte 0x00284EB8
+    .4byte SELECT_UMA_2_NAME_MAP

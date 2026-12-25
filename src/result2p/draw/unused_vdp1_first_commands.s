@@ -56,4 +56,4 @@ unused_vdp1_first_commands:
 .L_pool_0602CEF4:
     .4byte 0x08C00000
 .L_pool_0602CEF8:
-    .4byte 0x25F80000
+    .4byte VDP2_TVMD

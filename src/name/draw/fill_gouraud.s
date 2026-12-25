@@ -63,7 +63,7 @@ fill_gouraud:
     .2byte 0x0000
     .balign 4
 .L_pool_060340A8:
-    .4byte 0x0601B000
+    .4byte COMMANDS
     .balign 4
 DAT_060340AC:
     .2byte .L_0603405E - .L_base_0603405E

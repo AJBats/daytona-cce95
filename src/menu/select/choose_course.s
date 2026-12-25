@@ -157,23 +157,23 @@ choose_course:
 .L_start_pressed_0602E160:
     .4byte start_pressed
 .L_pool_0602E164:
-    .4byte 0x25F80108
+    .4byte VDP2_CCRNA
 .L_pool_0602E168:
-    .4byte 0x25E60000
+    .4byte MAP_NBG2
 .L_clear_box_0602E16C:
     .4byte clear_box
 .L_pool_0602E170:
-    .4byte 0x25E62000
+    .4byte MAP_NBG2_RIGHT
 .L_fill_map_palette_0602E174:
     .4byte fill_map_palette
 .L_clear_nbg3_0602E178:
     .4byte clear_nbg3
 .L_pool_0602E17C:
-    .4byte 0x0027C750
+    .4byte SELECT_NAMES_SIZE
 .L_pool_0602E180:
-    .4byte 0x25E00000
+    .4byte CHARS_TEXT
 .L_pool_0602E184:
-    .4byte 0x002780D0
+    .4byte SELECT_NAMES_CHARS
 .L_copy_bytes_0602E188:
     .4byte copy_bytes
 .L_select_ticks_unused_0602E18C:
@@ -557,7 +557,7 @@ choose_course:
 .L_start_fade_out_0602E448:
     .4byte start_fade_out
 .L_pool_0602E44C:
-    .4byte 0x00220000
+    .4byte LOAD_PLACE
 .L_titled_bin_name_11F0_0602E450:
     .4byte titled_bin_name_11F0
 .L_pool_0602E454:
@@ -670,11 +670,11 @@ choose_course:
 .L_rival_cursor_on_0602E510:
     .4byte rival_cursor_on
 .L_pool_0602E514:
-    .4byte 0x25F80108
+    .4byte VDP2_CCRNA
 .L_pool_0602E518:
-    .4byte 0x25E40000
+    .4byte CHARS_PICTURE
 .L_pool_0602E51C:
-    .4byte 0x25E6C000
+    .4byte MAP_NBG1
 .L_fill_map_char_0602E520:
     .4byte fill_map_char
 .L_pool_0602E524:
@@ -688,7 +688,7 @@ choose_course:
 .L_menu_state_0602E534:
     .4byte menu_state
 .L_pool_0602E538:
-    .4byte 0x25F8002A
+    .4byte VDP2_CHCTLB
 .L_select_colours_0602E53C:
     .4byte select_colours
 .L_pool_0602E540:
@@ -813,9 +813,9 @@ choose_course:
 .L_draw_countdown_0602E61C:
     .4byte draw_countdown
 .L_pool_0602E620:
-    .4byte 0x25E40000
+    .4byte CHARS_PICTURE
 .L_pool_0602E624:
-    .4byte 0x25E6C000
+    .4byte MAP_NBG1
 .L_fill_map_char_0602E628:
     .4byte fill_map_char
 .L_pool_0602E62C:

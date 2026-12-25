@@ -38,10 +38,10 @@ set_nbg1_maps:
     .2byte 0xFFFF
     .balign 4
 .L_pool_0602BB24:
-    .4byte 0x25F80040
+    .4byte VDP2_MPABN0
 .L_pool_0602BB28:
-    .4byte 0x25F80042
+    .4byte VDP2_MPCDN0
 .L_pool_0602BB2C:
-    .4byte 0x25F80044
+    .4byte VDP2_MPABN1
 .L_pool_0602BB30:
-    .4byte 0x25F80046
+    .4byte VDP2_MPCDN1

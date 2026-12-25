@@ -42,26 +42,26 @@ draw_link_digits:
     .2byte 0xFFFF
     .balign 4
 .L_pool_06029E38:
-    .4byte 0x25F00000
+    .4byte COLOUR_RAM
 .L_pool_06029E3C:
-    .4byte 0x25E00000
+    .4byte CHARS_TEXT
 .L_pool_06029E40:
-    .4byte 0x00285C80
+    .4byte SELECT_DIGITS_MAP
 .L_pool_06029E44:
     .4byte main_divide_long
 .L_divide_long_06029E48:
     .4byte divide_long
 .L_pool_06029E4C:
-    .4byte 0x25F000F0
+    .4byte COLOUR_RAM + 0xF0
 .L_pool_06029E50:
-    .4byte 0x25E09000
+    .4byte CHARS_DIGITS
 .L_pool_06029E54:
-    .4byte 0x25E60000
+    .4byte MAP_NBG2
 .L_pool_06029E58:
-    .4byte 0x002C5394
+    .4byte XBAND_COUNTDOWN_DIGITS_MAP
 .L_pool_06029E5C:
-    .4byte 0x25F00020
+    .4byte COLOUR_RAM + 0x20
 .L_pool_06029E60:
-    .4byte 0x25E02000
+    .4byte CHARS_LINK_DIGITS
 .L_pool_06029E64:
-    .4byte 0x002DDD20
+    .4byte LINK_DIGITS_MAP

@@ -32,21 +32,21 @@ link_check_reset_button:
     .2byte 0xFFFF
     .balign 4
 .L_pool_06008060:
-    .4byte 0x06002FC8
+    .4byte XBAND_END_CALL
 .L_xband_call_data_06008064:
     .4byte xband_call_data
 .L_pool_06008068:
-    .4byte 0x06002FBC
+    .4byte XBAND_CLOSE
 .L_pool_0600806C:
-    .4byte 0x06002FF8
+    .4byte XBAND_LEAVE
 .L_pool_06008070:
-    .4byte 0x20100063
+    .4byte SMPC_SF
 .L_pool_06008074:
-    .4byte 0x2010001F
+    .4byte SMPC_COMREG
 .L_leave_game_06008078:
     .4byte leave_game
 .L_pool_0600807C:
-    .4byte 0x06002FF4
+    .4byte XBAND_2FF4
 .L_reset_button_06008080:
     .4byte reset_button
 .L_link_error_06008084:

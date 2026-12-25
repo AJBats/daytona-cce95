@@ -266,9 +266,9 @@ ai_cars_step:
 .L_pool_0603E324:
     .4byte AI_GROUND_SECTORS
 .L_pool_0603E328:
-    .4byte 0x00224000
+    .4byte GROUND_UPPER
 .L_pool_0603E32C:
-    .4byte 0x00220000
+    .4byte GROUND
 .L_ai_car_sounds_0603E330:
     .4byte ai_car_sounds
 .L_pool_0603E334:

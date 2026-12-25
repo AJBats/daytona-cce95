@@ -133,6 +133,6 @@ DAT_06040200:
 .L_pool_06040250:
     .4byte 0x00006AD5
 .L_pool_06040254:
-    .4byte 0xFFFFFF00
+    .4byte SH2_DVSR
 .L_pool_06040258:
     .4byte 0x5A827999

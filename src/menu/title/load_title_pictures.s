@@ -66,38 +66,38 @@ load_title_pictures:
     .2byte 0xFFFF
     .balign 4
 .L_pool_060287C0:
-    .4byte 0x25E00000
+    .4byte CHARS_TEXT
 .L_pool_060287C4:
-    .4byte 0x25E60000
+    .4byte MAP_NBG2
 .L_pool_060287C8:
-    .4byte 0x002421DC
+    .4byte TITLED_PRESS_START_MAP
 .L_draw_picture_060287CC:
     .4byte draw_picture
 .L_pool_060287D0:
-    .4byte 0x00238140
+    .4byte TITLED_TITLE_SIZE
 .L_pool_060287D4:
-    .4byte 0x25E20000
+    .4byte CHARS_BACK
 .L_pool_060287D8:
-    .4byte 0x00220000
+    .4byte TITLED
 .L_copy_bytes_060287DC:
     .4byte copy_bytes
 .L_pool_060287E0:
-    .4byte 0x25E66000
+    .4byte MAP_NBG0_RIGHT
 .L_pool_060287E4:
-    .4byte 0x25E64000
+    .4byte MAP_NBG0
 .L_pool_060287E8:
-    .4byte 0x00238144
+    .4byte TITLED_TITLE_MAP
 .L_put_full_map_060287EC:
     .4byte put_full_map
 .L_load_colours_060287F0:
     .4byte load_colours
 .L_pool_060287F4:
-    .4byte 0x0023A7C4
+    .4byte TITLED_TITLE_COLOURS
 .L_pool_060287F8:
-    .4byte 0x0023F372
+    .4byte TITLED_MODES_COLOURS
 .L_pool_060287FC:
-    .4byte 0x002421D8
+    .4byte TITLED_PRESS_START_SIZE
 .L_pool_06028800:
-    .4byte 0x002412B8
+    .4byte TITLED_PRESS_START_CHARS
 .L_pool_06028804:
-    .4byte 0x002422CC
+    .4byte TITLED_PRESS_START_COLOURS

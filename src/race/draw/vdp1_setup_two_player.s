@@ -46,15 +46,15 @@ vdp1_setup_two_player:
 .L_pool_06047A50:
     .4byte VDP1_IS_SPLIT
 .L_pool_06047A54:
-    .4byte 0x0601B000
+    .4byte COMMANDS
 .L_pool_06047A58:
-    .4byte 0x0601BD00
+    .4byte COMMANDS_VIEW_1
 .L_pool_06047A5C:
     .4byte DAT_060479FC
 .L_pool_06047A60:
     .4byte DAT_06047A6C
 .L_pool_06047A64:
-    .4byte 0x0601BE00
+    .4byte COMMANDS_VIEW_2
 .L_pool_06047A68:
     .4byte DAT_06047A78
 .L_wpool_06047A6C:

@@ -24,7 +24,7 @@ wipe_in_task:
     .2byte 0xFFFF
     .balign 4
 .L_pool_0603C1CC:
-    .4byte 0x25E20000
+    .4byte SIGN_CHARS
 .L_pool_0603C1D0:
     .4byte 0x0000F000
 .L_0603C1D4:

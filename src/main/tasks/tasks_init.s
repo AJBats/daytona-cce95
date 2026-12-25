@@ -56,4 +56,4 @@ tasks_init:
 .L_block_size_06013B54:
     .4byte block_size
 .L_pool_06013B58:
-    .4byte 0x060FFC00
+    .4byte TASK_LIST

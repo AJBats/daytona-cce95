@@ -88,11 +88,11 @@ recording_step:
 .L_pool_060443E0:
     .4byte AUTOPILOT_ON
 .L_pool_060443E4:
-    .4byte 0x00200014
+    .4byte RACE_RECORDING_DATA
 .L_pool_060443E8:
     .4byte RECORDING
 .L_pool_060443EC:
-    .4byte 0x00200000
+    .4byte RACE_RECORDING
 .L_IS_REPLAY_060443F0:
     .4byte IS_REPLAY
 .L_pool_060443F4:
@@ -108,9 +108,9 @@ recording_step:
 .L_COURSE_06044408:
     .4byte COURSE
 .L_pool_0604440C:
-    .4byte 0x00210F00
+    .4byte STORED_GHOSTS
 .L_pool_06044410:
-    .4byte 0x0020DF00
+    .4byte DISC_GHOST
 .L_pool_06044414:
     .4byte SHARED_TIME_ATTACK_TYPE
 .L_pool_06044418:

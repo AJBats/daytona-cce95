@@ -95,9 +95,9 @@ draw_records_course:
 .L_set_cycled_colour_06034544:
     .4byte set_cycled_colour
 .L_pool_06034548:
-    .4byte 0x25E6C000
+    .4byte MAP_NBG1
 .L_pool_0603454C:
-    .4byte 0x25E40000
+    .4byte CHARS_PICTURE
 .L_fill_map_char_06034550:
     .4byte fill_map_char
 .L_put_box_256_06034554:
@@ -107,23 +107,23 @@ draw_records_course:
 .L_records_course_0603455C:
     .4byte records_course
 .L_pool_06034560:
-    .4byte 0x002792F4
+    .4byte REC_THREE_SEVEN_PICTURE_SIZE
 .L_pool_06034564:
-    .4byte 0x00276774
+    .4byte REC_THREE_SEVEN_PICTURE_CHARS
 .L_pool_06034568:
-    .4byte 0x002792F8
+    .4byte REC_THREE_SEVEN_PICTURE_MAP
 .L_pool_0603456C:
-    .4byte 0x0027BC74
+    .4byte REC_NATIONAL_PICTURE_SIZE
 .L_pool_06034570:
-    .4byte 0x00279534
+    .4byte REC_NATIONAL_PICTURE_CHARS
 .L_pool_06034574:
-    .4byte 0x0027BC78
+    .4byte REC_NATIONAL_PICTURE_MAP
 .L_pool_06034578:
-    .4byte 0x002764B0
+    .4byte REC_DINOSAUR_PICTURE_SIZE
 .L_pool_0603457C:
-    .4byte 0x002733B0
+    .4byte REC_DINOSAUR_PICTURE_CHARS
 .L_pool_06034580:
-    .4byte 0x002764B4
+    .4byte REC_DINOSAUR_PICTURE_MAP
 .L_06034584:
     mov.l .L_pool_060346C4, r3
     mov.l @r3, r6

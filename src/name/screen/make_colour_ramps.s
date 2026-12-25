@@ -71,8 +71,8 @@ make_colour_ramps:
 .L_colour_ramps_0602A2D4:
     .4byte colour_ramps
 .L_pool_0602A2D8:
-    .4byte 0x0026A3CA
+    .4byte NAMED_COLOURS_4
 .L_make_gradient_0602A2DC:
     .4byte make_gradient
 .L_pool_0602A2E0:
-    .4byte 0x0026A3AA
+    .4byte NAMED_COLOURS_3

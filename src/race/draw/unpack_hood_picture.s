@@ -140,12 +140,12 @@ unpack_hood_picture:
 .L_pool_06033DB0:
     .4byte 0x0000F600
 .L_pool_06033DB4:
-    .4byte 0x25E41400
+    .4byte HOOD_CHARS
 .L_pool_06033DB8:
-    .4byte 0x002F2CC0
+    .4byte HOOD_MAP
 .L_pool_06033DBC:
-    .4byte 0x002E2780
+    .4byte SECOND_HOOD_MAP
 .L_pool_06033DC0:
-    .4byte 0x25F00600
+    .4byte HOOD_COLOURS
 .L_pool_06033DC4:
-    .4byte 0x25F00800
+    .4byte HOOD_COLOURS_DARK

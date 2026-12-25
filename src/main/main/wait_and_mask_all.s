@@ -15,6 +15,6 @@ wait_and_mask_all:
     .2byte 0x0000
     .balign 4
 .L_pool_060072F8:
-    .4byte 0x06002000
+    .4byte MASTER_STACK
 .L_pool_060072FC:
     .4byte 0x000010C2

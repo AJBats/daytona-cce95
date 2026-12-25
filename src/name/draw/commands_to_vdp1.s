@@ -43,16 +43,16 @@ commands_to_vdp1:
     .2byte 0x0C00
     .balign 4
 .L_pool_06035C84:
-    .4byte 0x0601B000
+    .4byte COMMANDS
 .L_pool_06035C88:
-    .4byte 0x25C00000
+    .4byte VDP1_VRAM
 .L_pool_06035C8C:
-    .4byte 0x26057888
+    .4byte THROUGH + RENDER_MASTER + 0x88
 .L_pool_06035C90:
-    .4byte 0x25FE0000
+    .4byte SCU_D0R
 .L_pool_06035C94:
-    .4byte 0x06021000
+    .4byte COMMANDS_SLAVE
 .L_pool_06035C98:
-    .4byte 0x25C06000
+    .4byte VDP1_COMMANDS_SLAVE
 .L_pool_06035C9C:
-    .4byte 0x26057C88
+    .4byte THROUGH + RENDER_SLAVE + 0x88

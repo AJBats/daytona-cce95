@@ -107,7 +107,7 @@ time_lead_task:
 .L_medium_digits_0602C9F0:
     .4byte medium_digits
 .L_pool_0602C9F4:
-    .4byte 0x25E6A000
+    .4byte HUD_SCREEN
 .L_draw_medium_time_0602C9F8:
     .4byte draw_medium_time
 .L_clear_tiles_0602C9FC:

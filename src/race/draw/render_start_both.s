@@ -21,14 +21,14 @@ render_start_both:
     /* == Ultimate: camera == */
     .4byte camera_view_2p  /* was 06047A08, the 2P VDP1 setup */
 .L_pool_060455FC:
-    .4byte 0x0605781A
+    .4byte RENDER_MASTER + 0x1A
 .L_pool_06045600:
-    .4byte 0x06057C1A
+    .4byte RENDER_SLAVE + 0x1A
 .L_render_setup_two_player_slave_06045604:
     .4byte render_setup_two_player_slave
 .L_pool_06045608:
     .4byte main_run_on_slave
 .L_pool_0604560C:
-    .4byte 0x06057800
+    .4byte RENDER_MASTER
 .L_pool_06045610:
-    .4byte 0x06057C00
+    .4byte RENDER_SLAVE

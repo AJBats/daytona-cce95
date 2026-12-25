@@ -23,6 +23,6 @@ set_light_straight:
     mov r1, r0
     .balign 4
 .L_pool_0603A7A0:
-    .4byte 0x06057850
+    .4byte RENDER_MASTER + 0x50
 .L_pool_0603A7A4:
-    .4byte 0x06057C50
+    .4byte RENDER_SLAVE + 0x50

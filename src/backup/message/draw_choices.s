@@ -85,14 +85,14 @@ draw_choices:
 .L_colour_cycle_speed_0602A7FC:
     .4byte colour_cycle_speed
 .L_pool_0602A800:
-    .4byte 0x25E30000
+    .4byte CHARS_MESSAGE
 .L_pool_0602A804:
-    .4byte 0x25E64000
+    .4byte MAP_NBG0
 .L_clear_box_256_0602A808:
     .4byte clear_box_256
 .L_put_box_256_0602A80C:
     .4byte put_box_256
 .L_pool_0602A810:
-    .4byte 0x00220C84
+    .4byte MES_BG_YES_MAP
 .L_pool_0602A814:
-    .4byte 0x00220CAE
+    .4byte MES_BG_NO_MAP

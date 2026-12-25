@@ -189,9 +189,9 @@ link_error:
 .L_pool_0602DF1C:
     .4byte 0x00008001
 .L_pool_0602DF20:
-    .4byte 0x25F80000
+    .4byte VDP2_TVMD
 .L_pool_0602DF24:
-    .4byte 0x25F80020
+    .4byte VDP2_BGON
 .L_clear_nbg2_0602DF28:
     .4byte clear_nbg2
 .L_draw_picture_0602DF2C:
@@ -199,31 +199,31 @@ link_error:
 .L_copy_bytes_0602DF30:
     .4byte copy_bytes
 .L_pool_0602DF34:
-    .4byte 0x25E60000
+    .4byte MAP_NBG2
 .L_pool_0602DF38:
-    .4byte 0x25E00000
+    .4byte CHARS_TEXT
 .L_pool_0602DF3C:
     .4byte main_link_error
 .L_pool_0602DF40:
-    .4byte 0x002C9530
+    .4byte XBAND_DOOR_SIZE
 .L_pool_0602DF44:
-    .4byte 0x002C7CD0
+    .4byte XBAND_DOOR_CHARS
 .L_pool_0602DF48:
-    .4byte 0x002C9534
+    .4byte XBAND_DOOR_MAP
 .L_pool_0602DF4C:
-    .4byte 0x002CB8F4
+    .4byte XBAND_RESET_SIZE
 .L_pool_0602DF50:
-    .4byte 0x002C9ED4
+    .4byte XBAND_RESET_CHARS
 .L_pool_0602DF54:
-    .4byte 0x002CB8F8
+    .4byte XBAND_RESET_MAP
 .L_pool_0602DF58:
-    .4byte 0x002CD2F8
+    .4byte XBAND_LINE_SIZE
 .L_pool_0602DF5C:
-    .4byte 0x002CC298
+    .4byte XBAND_LINE_CHARS
 .L_pool_0602DF60:
-    .4byte 0x002CD2FC
+    .4byte XBAND_LINE_MAP
 .L_pool_0602DF64:
-    .4byte 0x002CDC9C
+    .4byte XBAND_ERROR_COLOURS
 .L_load_colours_0602DF68:
     .4byte load_colours
 .L_start_fade_in_0602DF6C:

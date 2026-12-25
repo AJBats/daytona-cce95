@@ -54,9 +54,9 @@ unused_link_agree:
 .L_pool_0603512C:
     .4byte main_soft_reset_on
 .L_pool_06035130:
-    .4byte 0x20100063
+    .4byte SMPC_SF
 .L_pool_06035134:
-    .4byte 0x2010001F
+    .4byte SMPC_COMREG
 .L_pool_06035138:
     .4byte main_link_reset_input
 .L_pool_0603513C:

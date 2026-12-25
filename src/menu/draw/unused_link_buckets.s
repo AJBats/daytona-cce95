@@ -25,4 +25,4 @@ unused_link_buckets:
     mov r4, r8
     .balign 4
 .L_pool_0603A508:
-    .4byte 0x0601B000
+    .4byte COMMANDS

@@ -268,47 +268,47 @@ options_step:
 .L_set_window_060308DC:
     .4byte set_window
 .L_pool_060308E0:
-    .4byte 0x25F800CA
+    .4byte VDP2_WPSY1
 .L_pool_060308E4:
-    .4byte 0x25F800CE
+    .4byte VDP2_WPEY1
 .L_pool_060308E8:
-    .4byte 0x25F80108
+    .4byte VDP2_CCRNA
 .L_pool_060308EC:
-    .4byte 0x25E20000
+    .4byte CHARS_BACK
 .L_pool_060308F0:
-    .4byte 0x25E66000
+    .4byte MAP_NBG0_RIGHT
 .L_pool_060308F4:
-    .4byte 0x25E64000
+    .4byte MAP_NBG0
 .L_pool_060308F8:
-    .4byte 0x00262284
+    .4byte OPT_BACK_MAP
 .L_put_full_map_060308FC:
     .4byte put_full_map
 .L_pool_06030900:
-    .4byte 0x00264904
+    .4byte OPT_BACK_COLOURS
 .L_load_colours_06030904:
     .4byte load_colours
 .L_pool_06030908:
-    .4byte 0x00299BC2
+    .4byte OPT_COLOURS_3
 .L_pool_0603090C:
-    .4byte 0x00262280
+    .4byte OPT_BACK_SIZE
 .L_pool_06030910:
-    .4byte 0x00250000
+    .4byte OPT
 .L_copy_bytes_06030914:
     .4byte copy_bytes
 .L_pool_06030918:
-    .4byte 0x0026C164
+    .4byte OPT_ROWS_SIZE
 .L_pool_0603091C:
-    .4byte 0x25E0A000
+    .4byte CHARS_OPTIONS
 .L_pool_06030920:
-    .4byte 0x00264B04
+    .4byte OPT_ROWS_CHARS
 .L_pool_06030924:
-    .4byte 0x00241298
+    .4byte TITLED_LETTERS_COLOURS
 .L_pool_06030928:
-    .4byte 0x00299B62
+    .4byte OPT_COLOURS_0
 .L_pool_0603092C:
-    .4byte 0x00299BA2
+    .4byte OPT_COLOURS_2
 .L_pool_06030930:
-    .4byte 0x00299B82
+    .4byte OPT_COLOURS_1
 .L_option_cycles_06030934:
     .4byte option_cycles
 .L_make_gradient_06030938:
@@ -479,23 +479,23 @@ options_step:
 .L_set_cycled_colour_06030A74:
     .4byte set_cycled_colour
 .L_pool_06030A78:
-    .4byte 0x00299B82
+    .4byte OPT_COLOURS_1
 .L_pool_06030A7C:
-    .4byte 0x00299BA2
+    .4byte OPT_COLOURS_2
 .L_make_gradient_06030A80:
     .4byte make_gradient
 .L_pool_06030A84:
-    .4byte 0x00299B62
+    .4byte OPT_COLOURS_0
 .L_pool_06030A88:
-    .4byte 0x002AD268
+    .4byte OPT_PADS_COLOURS
 .L_load_colours_06030A8C:
     .4byte load_colours
 .L_pool_06030A90:
-    .4byte 0x002AC364
+    .4byte OPT_PADS_SIZE
 .L_pool_06030A94:
-    .4byte 0x25E40000
+    .4byte CHARS_PICTURE
 .L_pool_06030A98:
-    .4byte 0x00299BE4
+    .4byte OPT_PADS_CHARS
 .L_copy_bytes_06030A9C:
     .4byte copy_bytes
 .L_menu_ticks_06030AA0:
@@ -505,7 +505,7 @@ options_step:
 .L_pool_06030AA8:
     .4byte main_add_vblank_routine
 .L_pool_06030AAC:
-    .4byte 0x25F8010A
+    .4byte VDP2_CCRNB
 .L_start_fade_in_06030AB0:
     .4byte start_fade_in
 .L_pool_06030AB4:

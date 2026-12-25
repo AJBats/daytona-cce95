@@ -18,6 +18,6 @@ fill_grey_gouraud:
     nop
     .balign 4
 .L_pool_060452E8:
-    .4byte 0x0601BF00
+    .4byte GREY_SHADES
 .L_pool_060452EC:
     .4byte 0x04210421

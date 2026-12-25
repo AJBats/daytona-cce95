@@ -52,22 +52,22 @@ link_buckets_slave:
 .L_pool_06047890:
     .4byte main_wait_slave
 .L_pool_06047894:
-    .4byte 0xFFFFFE92
+    .4byte SH2_CCR
 .L_pool_06047898:
     .4byte VDP1_IS_SPLIT
 .L_pool_0604789C:
-    .4byte 0x26003F00
+    .4byte SLAVE_LIST_END_THROUGH
 .L_link_buckets_slave_060478A0:
     .4byte link_buckets_slave
 .L_pool_060478A4:
     .4byte main_run_on_slave
 .L_pool_060478A8:
     /* == Ultimate: bucket_scan == */
-    .4byte 0x060627FC  /* was 260627FC: the master's buckets, from the top */
+    .4byte BUCKETS + 0x27FC  /* was 260627FC: the master's buckets, from the top */
 .L_pool_060478AC:
     .4byte 0x00000A00
 .L_pool_060478B0:
-    .4byte 0x0601B000
+    .4byte COMMANDS
 .L_pool_060478B4:
     /* == Ultimate: bucket_scan == */
-    .4byte 0x06064FFC  /* was 26064FFC: the slave's */
+    .4byte BUCKETS_SECOND_VIEW + 0x27FC  /* was 26064FFC: the slave's */

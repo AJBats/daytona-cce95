@@ -57,8 +57,8 @@ unused_in_view_at:
 .L_pool_0602FA94:
     .4byte 0x012C0000
 .L_pool_0602FA98:
-    .4byte 0x06057880
+    .4byte RENDER_MASTER + 0x80
 .L_pool_0602FA9C:
-    .4byte 0x06057800
+    .4byte RENDER_MASTER
 .L_pool_0602FAA0:
-    .4byte 0x0605788C
+    .4byte RENDER_MASTER + 0x8C

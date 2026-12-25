@@ -23,6 +23,6 @@ set_lens_ratio:
     .2byte 0x0000
     .balign 4
 .L_pool_060337DC:
-    .4byte 0x06057800
+    .4byte RENDER_MASTER
 .L_pool_060337E0:
-    .4byte 0x06057C00
+    .4byte RENDER_SLAVE

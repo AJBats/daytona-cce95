@@ -33,7 +33,7 @@ unused_link_commands_two_player_slave:
     .2byte 0x0000
     .balign 4
 .L_pool_0602CD64:
-    .4byte 0x26003F00
+    .4byte SLAVE_LIST_END_THROUGH
 .L_unused_link_commands_two_player_slave_0602CD68:
     .4byte unused_link_commands_two_player_slave
 .L_pool_0602CD6C:
@@ -43,10 +43,10 @@ unused_link_commands_two_player_slave:
 .L_pool_0602CD74:
     .4byte 0x00000500
 .L_pool_0602CD78:
-    .4byte 0x0601B000
+    .4byte COMMANDS
 .L_pool_0602CD7C:
     .4byte main_wait_slave
 .L_pool_0602CD80:
-    .4byte 0xFFFFFE92
+    .4byte SH2_CCR
 .L_pool_0602CD84:
     .4byte DAT_06064FFC + 0x20000000

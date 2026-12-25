@@ -42,9 +42,9 @@ unused_draw_link_digits:
     .2byte 0xFFFF
     .balign 4
 .L_pool_0602CD90:
-    .4byte 0x25F00000
+    .4byte COLOUR_RAM
 .L_pool_0602CD94:
-    .4byte 0x25E00000
+    .4byte CHARS_TEXT
 .L_pool_0602CD98:
     .4byte 0x00000000
 .L_pool_0602CD9C:
@@ -52,16 +52,16 @@ unused_draw_link_digits:
 .L_unused_divide_long_0602CDA0:
     .4byte unused_divide_long
 .L_pool_0602CDA4:
-    .4byte 0x25F000F0
+    .4byte COLOUR_RAM + 0xF0
 .L_pool_0602CDA8:
-    .4byte 0x25E09000
+    .4byte CHARS_DIGITS
 .L_pool_0602CDAC:
-    .4byte 0x25E60000
+    .4byte MAP_NBG2
 .L_pool_0602CDB0:
     .4byte 0x00000000
 .L_pool_0602CDB4:
-    .4byte 0x25F00020
+    .4byte COLOUR_RAM + 0x20
 .L_pool_0602CDB8:
-    .4byte 0x25E02000
+    .4byte CHARS_LINK_DIGITS
 .L_pool_0602CDBC:
     .4byte 0x00000000

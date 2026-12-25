@@ -17,34 +17,34 @@ clear_nbg3:
     .2byte 0xFFFF
     .balign 4
 .L_pool_06028F4C:
-    .4byte 0x25F80048
+    .4byte VDP2_MPABN2
 .L_pool_06028F50:
-    .4byte 0x25F8004A
+    .4byte VDP2_MPCDN2
 .L_pool_06028F54:
-    .4byte 0x25F8004C
+    .4byte VDP2_MPABN3
 .L_pool_06028F58:
-    .4byte 0x25F8004E
+    .4byte VDP2_MPCDN3
 .L_pool_06028F5C:
-    .4byte 0x25F80070
+    .4byte VDP2_SCXIN0
 .L_pool_06028F60:
-    .4byte 0x25F80074
+    .4byte VDP2_SCYIN0
 .L_pool_06028F64:
-    .4byte 0x25F80080
+    .4byte VDP2_SCXIN1
 .L_pool_06028F68:
-    .4byte 0x25F80090
+    .4byte VDP2_SCXN2
 .L_pool_06028F6C:
-    .4byte 0x25F80092
+    .4byte VDP2_SCYN2
 .L_pool_06028F70:
-    .4byte 0x25F80094
+    .4byte VDP2_SCXN3
 .L_pool_06028F74:
-    .4byte 0x25F80096
+    .4byte VDP2_SCYN3
 .L_pool_06028F78:
-    .4byte 0x25E60000
+    .4byte MAP_NBG2
 .L_pool_06028F7C:
-    .4byte 0x25E62000
+    .4byte MAP_NBG2_RIGHT
 .L_pool_06028F80:
-    .4byte 0x25E10000
+    .4byte CHARS_CAR_1
 .L_pool_06028F84:
-    .4byte 0x25E68000
+    .4byte MAP_NBG3
 .L_pool_06028F88:
-    .4byte 0x25E6A000
+    .4byte MAP_NBG3_RIGHT

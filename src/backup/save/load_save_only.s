@@ -103,6 +103,6 @@ load_save_only:
 .L_unpack_save_06028AEC:
     .4byte unpack_save
 .L_pool_06028AF0:
-    .4byte 0x20100063
+    .4byte SMPC_SF
 .L_pool_06028AF4:
-    .4byte 0x2010001F
+    .4byte SMPC_COMREG

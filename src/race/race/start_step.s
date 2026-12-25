@@ -242,7 +242,7 @@ start_step:
 .L_ai_cars_go_060311BC:
     .4byte ai_cars_go
 .L_pool_060311C0:
-    .4byte 0x25F800FA
+    .4byte VDP2_PRINB
 .L_pool_060311C4:
     .4byte STEERING_ALLOWED
 .L_CARS_060311C8:

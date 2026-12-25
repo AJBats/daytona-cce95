@@ -72,7 +72,7 @@ play_sound:
     .2byte 0x0080
     .balign 4
 .L_pool_060079D4:
-    .4byte 0x25A004E0
+    .4byte SOUND_WAITING
 .L_sound_value_groups_060079D8:
     .4byte sound_value_groups
 .L_sound_on_060079DC:

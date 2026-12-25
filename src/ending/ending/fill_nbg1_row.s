@@ -80,15 +80,15 @@ fill_nbg1_row:
     .2byte 0xFFFF
     .balign 4
 .L_pool_06028808:
-    .4byte 0x00220080
+    .4byte ROLL_MAP_RIGHT
 .L_pool_0602880C:
-    .4byte 0x25E66000
+    .4byte MAP_NBG0_RIGHT
 .L_modulo_06028810:
     .4byte modulo
 .L_pool_06028814:
-    .4byte 0x00220000
+    .4byte ROLL_MAP
 .L_pool_06028818:
-    .4byte 0x25E6C000
+    .4byte MAP_NBG1
 .L_0602881C:
     mov.w r5, @r7
 .L_0602881E:
@@ -162,6 +162,6 @@ fill_nbg1_row:
     .2byte 0xFFFF
     .balign 4
 .L_pool_06028890:
-    .4byte 0x00220080
+    .4byte ROLL_MAP_RIGHT
 .L_pool_06028894:
-    .4byte 0x25E6E000
+    .4byte MAP_NBG1_RIGHT

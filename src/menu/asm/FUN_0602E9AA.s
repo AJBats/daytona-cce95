@@ -15,19 +15,19 @@ FUN_0602E9AA:
     .2byte 0xFFFF
     .balign 4
 .L_pool_0602E9BC:
-    .4byte 0x0027192A
+    .4byte SELECT_DESERT_CHARS
 .L_pool_0602E9C0:
-    .4byte 0x00277870
+    .4byte SELECT_DESERT_MAP
 .L_pool_0602E9C4:
-    .4byte 0x0027786E
+    .4byte SELECT_DESERT_SIZE
 .L_pool_0602E9C8:
-    .4byte 0x00250000
+    .4byte SELECT
 .L_pool_0602E9CC:
-    .4byte 0x00256DC4
+    .4byte SELECT_SEA_SIDE_MAP
 .L_pool_0602E9D0:
-    .4byte 0x00256DC2
+    .4byte SELECT_SEA_SIDE_SIZE
 .L_pool_0602E9D4:
-    .4byte 0x25E40000
+    .4byte CHARS_PICTURE
 .L_copy_bytes_0602E9D8:
     .4byte copy_bytes
 .L_course_picture_size_0602E9DC:
@@ -43,7 +43,7 @@ FUN_0602E9AA:
 .L_course_picture_y_0602E9F0:
     .4byte course_picture_y
 .L_pool_0602E9F4:
-    .4byte 0x25E6C000
+    .4byte MAP_NBG1
 .L_course_picture_map_0602E9F8:
     .4byte course_picture_map
 .L_put_box_256_0602E9FC:

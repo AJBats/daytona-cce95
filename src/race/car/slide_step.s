@@ -651,7 +651,7 @@ rotation_clamp_negative:
     /* == Ultimate: slip_limit == */
     .4byte 0xFFFFCD80  /* spin-out limit */
 .L_pool_060362D8:
-    .4byte 0x20000000
+    .4byte THROUGH
 .L_pool_060362DC:
     .4byte 0x40000000
 .L_060362E0:

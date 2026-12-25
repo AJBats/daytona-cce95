@@ -126,7 +126,7 @@ race_load:
 .L_pool_06028EAC:
     .4byte SHARED_LINK_PLAYER
 .L_pool_06028EB0:
-    .4byte 0x06002FB8
+    .4byte XBAND_IS_SECOND
 .L_TWO_PLAYER_06028EB4:
     .4byte TWO_PLAYER
 .L_pool_06028EB8:
@@ -383,11 +383,11 @@ race_load:
 .L_load_ai_paths_06029078:
     .4byte load_ai_paths
 .L_pool_0602907C:
-    .4byte 0x06069000
+    .4byte MODELS
 .L_set_model_space_06029080:
     .4byte set_model_space
 .L_pool_06029084:
-    .4byte 0x25C10100
+    .4byte TEXTURES
 .L_set_texture_space_06029088:
     .4byte set_texture_space
 .L_load_course_models_0602908C:
@@ -543,7 +543,7 @@ race_load:
 .L_pool_06029198:
     .4byte main_xband_on
 .L_pool_0602919C:
-    .4byte 0x002BB000
+    .4byte LINK_ERROR_PICTURES
 .L_pool_060291A0:
     .4byte xberr_bin_name
 .L_pool_060291A4:
@@ -551,9 +551,9 @@ race_load:
 .L_pool_060291A8:
     .4byte LINK_MESSAGE_LOADED
 .L_pool_060291AC:
-    .4byte 0x20100063
+    .4byte SMPC_SF
 .L_pool_060291B0:
-    .4byte 0x2010001F
+    .4byte SMPC_COMREG
 .L_pool_060291B4:
     .4byte main_load_sounds
 .L_vdp1x_list_copy_060291B8:

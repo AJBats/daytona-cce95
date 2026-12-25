@@ -324,9 +324,9 @@ race_frame:
 .L_pool_060281EC:
     .4byte main_link_clear
 .L_pool_060281F0:
-    .4byte 0x20100063
+    .4byte SMPC_SF
 .L_pool_060281F4:
-    .4byte 0x2010001F
+    .4byte SMPC_COMREG
 .L_pool_060281F8:
     .4byte main_link_mode_on
 .L_pool_060281FC:
@@ -852,7 +852,7 @@ race_frame:
     /* The attract's tick (06031DFA, called through this literal) runs from */
     /* src/attract.c's blob in work RAM (DEMOTTL.BIN, loaded with the attract): */
     /* CCE's tick, then DUSA's camera. */
-    .4byte 0x002E2780  /* was 06031DFA */
+    .4byte SECOND_HOOD_MAP  /* was 06031DFA */
 .L_ATTRACT_RESULT_060285B0:
     .4byte ATTRACT_RESULT
 .L_fade_out_060285B4:

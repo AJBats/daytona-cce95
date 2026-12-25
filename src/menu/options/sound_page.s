@@ -108,7 +108,7 @@ sound_page:
     nop
     .balign 4
 .L_pool_06031834:
-    .4byte 0x002AD46C
+    .4byte OPT_OUR_CODE_SOUND
     /* The Sound page's input after the cursor has moved. tools/options_sound.py's code comes back
      * here. */
     .global sound_page_moved
@@ -152,27 +152,27 @@ sound_page_moved:
 .L_copy_bytes_0603188C:
     .4byte copy_bytes
 .L_pool_06031890:
-    .4byte 0x0028A7A0
+    .4byte OPT_TESTS_SIZE
 .L_pool_06031894:
-    .4byte 0x25E01000
+    .4byte CHARS_TEXT + 0x1000
 .L_pool_06031898:
-    .4byte 0x00283420
+    .4byte OPT_TESTS_CHARS
 .L_pool_0603189C:
-    .4byte 0x002819DC
+    .4byte OPT_SOUND_SIZE
 .L_pool_060318A0:
-    .4byte 0x25E0A000
+    .4byte CHARS_OPTIONS
 .L_pool_060318A4:
-    .4byte 0x0026C8FA
+    .4byte OPT_SOUND_CHARS
 .L_pool_060318A8:
-    .4byte 0x00299AC8
+    .4byte OPT_SOUND_WORD_SIZE
 .L_pool_060318AC:
-    .4byte 0x25E00000
+    .4byte CHARS_TEXT
 .L_pool_060318B0:
-    .4byte 0x00299208
+    .4byte OPT_SOUND_WORD_CHARS
 .L_pool_060318B4:
-    .4byte 0x25E68000
+    .4byte MAP_NBG3
 .L_pool_060318B8:
-    .4byte 0x00299ACC
+    .4byte OPT_SOUND_WORD_MAP
 .L_draw_picture_060318BC:
     .4byte draw_picture
 .L_pool_060318C0:

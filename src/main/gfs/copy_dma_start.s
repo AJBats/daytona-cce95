@@ -52,9 +52,9 @@ copy_dma_start:
 .L_pool_0600D79C:
     .4byte 0x0FFFFFFF
 .L_pool_0600D7A0:
-    .4byte 0x05A00000
+    .4byte SOUND_RAM_NO_CACHE_BIT
 .L_pool_0600D7A4:
-    .4byte 0x05FE0000
+    .4byte SCU_NO_CACHE_BIT
 .L_0600D7A8:
     mov #0x2, r2
     mov.l r2, @(16, r15)

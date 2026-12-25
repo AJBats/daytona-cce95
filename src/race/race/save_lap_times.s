@@ -51,11 +51,11 @@ save_lap_times:
 .L_COURSE_OBJECTS_ON_06033594:
     .4byte COURSE_OBJECTS_ON
 .L_pool_06033598:
-    .4byte 0x002E4348
+    .4byte RESULT_SECOND
 .L_pool_0603359C:
-    .4byte 0x002E4344
+    .4byte RESULT_MINUTE
 .L_pool_060335A0:
-    .4byte 0x002E4374
+    .4byte RESULT_DASH
 .L_put_tiles_060335A4:
     .4byte put_tiles
 .L_PLAYER_RECORD_060335A8:

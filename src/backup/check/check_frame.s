@@ -83,9 +83,9 @@ check_frame:
 .L_pool_06028088:
     .4byte 0x000080C3
 .L_pool_0602808C:
-    .4byte 0x25F80000
+    .4byte VDP2_TVMD
 .L_pool_06028090:
-    .4byte 0x00220000
+    .4byte LOGO
 .L_logo2_dat_name_06028094:
     .4byte logo2_dat_name
 .L_06028098:
@@ -136,7 +136,7 @@ check_frame:
     .balign 4
 .L_base_060280E0:
 .L_pool_060280E0:
-    .4byte 0x00220000
+    .4byte LOGO
 .L_logo_dat_name_060280E4:
     .4byte logo_dat_name
 .L_pool_060280E8:

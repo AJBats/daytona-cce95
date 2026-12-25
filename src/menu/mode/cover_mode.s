@@ -44,30 +44,30 @@ cover_mode:
     .2byte 0x00FF
     .balign 4
 .L_pool_0602A7C8:
-    .4byte 0x0023EC68
+    .4byte TITLED_ARCADE_MAP
 .L_pool_0602A7CC:
-    .4byte 0x0023F022
+    .4byte TITLED_TIME_ATTACK_MAP
 .L_pool_0602A7D0:
-    .4byte 0x0023EEE4
+    .4byte TITLED_TWO_PLAYER_MAP
 .L_pool_0602A7D4:
-    .4byte 0x0023F29E
+    .4byte TITLED_LINK_MAP
 .L_pool_0602A7D8:
-    .4byte 0x0023EDA6
+    .4byte TITLED_RECORDS_MAP
 .L_pool_0602A7DC:
-    .4byte 0x0023F160
+    .4byte TITLED_OPTIONS_MAP
 .L_pool_0602A7E0:
-    .4byte 0x25E60000
+    .4byte MAP_NBG2
 .L_fill_map_palette_0602A7E4:
     .4byte fill_map_palette
 .L_pool_0602A7E8:
-    .4byte 0x25E62000
+    .4byte MAP_NBG2_RIGHT
 .L_pool_0602A7EC:
-    .4byte 0x25E00000
+    .4byte CHARS_TEXT
 .L_mode_pictures_0602A7F0:
     .4byte mode_pictures
 .L_draw_picture_0602A7F4:
     .4byte draw_picture
 .L_pool_0602A7F8:
-    .4byte 0x25E68000
+    .4byte MAP_NBG3
 .L_clear_box_0602A7FC:
     .4byte clear_box

@@ -25,7 +25,7 @@ wait_vblank_in:
     .4byte set_vdp1_vblank_erase
     .endif
 .L_pool_06005714:
-    .4byte 0x06000340
+    .4byte SYS_SETSCUIM
 .L_vblank_in_wait_06005718:
     .4byte vblank_in_wait
 .L_watch_cd_drive_0600571C:

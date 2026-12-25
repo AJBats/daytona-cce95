@@ -44,34 +44,34 @@ draw_gas_sign_two_player:
 .L_pool_0602EE20:
     .4byte 0x0000FF00
 .L_pool_0602EE24:
-    .4byte 0x25F80114
+    .4byte VDP2_COAR
 .L_pool_0602EE28:
-    .4byte 0x25F80116
+    .4byte VDP2_COAG
 .L_pool_0602EE2C:
-    .4byte 0x25F80118
+    .4byte VDP2_COAB
 .L_pool_0602EE30:
-    .4byte 0x25E6C700
+    .4byte BOARD_SCREEN + 14*0x80
 .L_pool_0602EE34:
     .4byte DAT_0604F684
 .L_put_tiles_added_0602EE38:
     .4byte put_tiles_added
 .L_pool_0602EE3C:
-    .4byte 0x25E6C70A
+    .4byte BOARD_SCREEN + 14*0x80 + 5*2
 .L_pool_0602EE40:
     .4byte DAT_0604F6A2
 .L_pool_0602EE44:
-    .4byte 0x25F800FA
+    .4byte VDP2_PRINB
 .L_pool_0602EE48:
-    .4byte 0x25E6C600
+    .4byte BOARD_SCREEN + 12*0x80
 .L_pool_0602EE4C:
-    .4byte 0x25E6C60A
+    .4byte BOARD_SCREEN + 12*0x80 + 5*2
 .L_pool_0602EE50:
     .4byte HUD_HIDDEN
 .L_pool_0602EE54:
-    .4byte 0x25E6A59A
+    .4byte HUD_SCREEN + 11*0x80 + 13*2
 .L_pool_0602EE58:
     .4byte DAT_0604D16C
 .L_put_tiles_0602EE5C:
     .4byte put_tiles
 .L_pool_0602EE60:
-    .4byte 0x25E6A01A
+    .4byte HUD_SCREEN + 13*2

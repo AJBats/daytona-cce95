@@ -25,4 +25,4 @@ unused_block_take:
 .L_free_blocks_06013CC4:
     .4byte free_blocks
 .L_pool_06013CC8:
-    .4byte 0x060FFC00
+    .4byte TASK_LIST

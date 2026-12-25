@@ -18,4 +18,4 @@ unused_task_free_record:
 .L_free_tasks_06013C30:
     .4byte free_tasks
 .L_pool_06013C34:
-    .4byte 0x060FFC00
+    .4byte TASK_LIST

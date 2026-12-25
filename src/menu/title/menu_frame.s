@@ -194,11 +194,11 @@ menu_frame:
 .L_pool_06028120:
     .4byte 0x0000FF01
 .L_pool_06028124:
-    .4byte 0x25F80114
+    .4byte VDP2_COAR
 .L_pool_06028128:
-    .4byte 0x25F80116
+    .4byte VDP2_COAG
 .L_pool_0602812C:
-    .4byte 0x25F80118
+    .4byte VDP2_COAB
 .L_fade_state_06028130:
     .4byte fade_state
 .L_fade_level_06028134:
@@ -303,7 +303,7 @@ menu_frame:
 .L_DAT_0602FA84_060281EC:
     .4byte DAT_0602FA84
 .L_pool_060281F0:
-    .4byte 0x060B0000
+    .4byte PICS95
 .L_06028208:
     mov.l .L_rec_dat_name_0602828C, r4
     mov #0x7, r3
@@ -363,11 +363,11 @@ menu_frame:
     nop
     .balign 4
 .L_pool_06028268:
-    .4byte 0x00220000
+    .4byte TITLED
 .L_titled_bin_name_0602826C:
     .4byte titled_bin_name
 .L_pool_06028270:
-    .4byte 0x00250000
+    .4byte MODE_FILE
 .L_start_fade_in_06028274:
     .4byte start_fade_in
 DAT_06028278:
@@ -540,14 +540,14 @@ DAT_06028278:
 .L_clear_layers_060283AC:
     .4byte clear_layers
 .L_pool_060283B0:
-    .4byte 0x25F80108
+    .4byte VDP2_CCRNA
 .L_pool_060283B4:
-    .4byte 0x25F8010A
+    .4byte VDP2_CCRNB
 .L_draw_modes_060283B8:
     .4byte draw_modes
     /* == Ultimate: menu_title == */
 .L_pool_060283BC:
-    .4byte 0x00242300  /* title_on, was 06034CC2 (state 0 to 3) */
+    .4byte TITLED_OUR_CODE  /* title_on, was 06034CC2 (state 0 to 3) */
 .L_set_nbg0_scroll_060283C0:
     .4byte set_nbg0_scroll
 .L_setup_window_060283C4:
@@ -704,10 +704,10 @@ DAT_06028278:
 .L_start_fade_out_060284D8:
     .4byte start_fade_out
 .L_pool_060284DC:
-    .4byte 0x25F8010A
+    .4byte VDP2_CCRNB
     /* == Ultimate: menu_title == */
 .L_pool_060284E0:
-    .4byte 0x00242308  /* title_menu, was 0602A800 (state 5) */
+    .4byte TITLED_OUR_CODE + 0x8  /* title_menu, was 0602A800 (state 5) */
 .L_060284E4:
     mov.w @r13, r1
     mov #0x18, r2
@@ -781,7 +781,7 @@ DAT_06028278:
     mov.l @r15+, r14
     .balign 4
 .L_pool_06028568:
-    .4byte 0x25F8010A
+    .4byte VDP2_CCRNB
 .L_mode_menu_0602856C:
     .4byte mode_menu
 .L_title_flash_step_06028570:
@@ -790,7 +790,7 @@ DAT_06028278:
     .4byte menu_result
     /* == Ultimate: menu_title == */
 .L_pool_06028578:
-    .4byte 0x00242310  /* title_leave, was 06005876 (state 8) */
+    .4byte TITLED_OUR_CODE + 0x10  /* title_leave, was 06005876 (state 8) */
 .L_pool_0602857C:
     .4byte main_close_queued_files
 .L_fade_step_06028580:

@@ -69,7 +69,7 @@ pad_port_ask:
 .L_pad_port_state_0600C540:
     .4byte pad_port_state
 .L_pool_0600C544:
-    .4byte 0x20100063
+    .4byte SMPC_SF
 .L_0600C548:
     mov.b r5, @r6
     mov.l .L_smpc_command_bytes_0600C65C, r5

@@ -104,7 +104,7 @@ draw_car_cursor:
     .2byte 0x0080
     .balign 4
 .L_pool_0603002C:
-    .4byte 0x25E60000
+    .4byte MAP_NBG2
 .L_clear_box_06030030:
     .4byte clear_box
 .L_pool_06030034:
@@ -122,13 +122,13 @@ draw_car_cursor:
 .L_car_cursor_rows_0603004C:
     .4byte car_cursor_rows
 .L_pool_06030050:
-    .4byte 0x25E0C000
+    .4byte CHARS_OTHER_CONSOLE
 .L_pool_06030054:
-    .4byte 0x002C3030
+    .4byte LINKED_CURSOR_1_MAP
 .L_pool_06030058:
-    .4byte 0x25E00000
+    .4byte CHARS_TEXT
 .L_pool_0603005C:
-    .4byte 0x00284E04
+    .4byte SELECT_CURSOR_1_MAP
 .L_06030060:
     mov r7, r0
     cmp/eq #0xD, r0

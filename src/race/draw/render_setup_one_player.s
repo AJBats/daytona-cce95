@@ -44,10 +44,10 @@ FUN_06045378:
 .L_pool_060453A4:
     .4byte DAT_060454AC
 .L_pool_060453A8:
-    .4byte 0x06057C00
+    .4byte RENDER_SLAVE
 .L_pool_060453AC:
     .4byte DAT_060453EC
 .L_pool_060453B0:
-    .4byte 0x06057800
+    .4byte RENDER_MASTER
 .L_fill_grey_gouraud_060453B4:
     .4byte fill_grey_gouraud

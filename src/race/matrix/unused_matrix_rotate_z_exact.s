@@ -71,9 +71,9 @@ unused_matrix_rotate_z_exact:
     mov.l r4, @r1
     .balign 4
 .L_pool_060452B0:
-    .4byte 0x0605782C
+    .4byte RENDER_MASTER + 0x2C
 .L_pool_060452B4:
-    .4byte 0x06057C2C
+    .4byte RENDER_SLAVE + 0x2C
     mov #-0x20, r1
     mov.w @(2, r1), r0
     cmp/pz r0
@@ -85,6 +85,6 @@ unused_matrix_rotate_z_exact:
     mov.l @r1, r4
     .balign 4
 .L_pool_060452C8:
-    .4byte 0x0605782C
+    .4byte RENDER_MASTER + 0x2C
 .L_pool_060452CC:
-    .4byte 0x06057C2C
+    .4byte RENDER_SLAVE + 0x2C

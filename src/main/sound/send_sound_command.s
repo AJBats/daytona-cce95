@@ -61,12 +61,12 @@ send_sound_command:
 .L_goal_snd_name_060078A4:
     .4byte goal_snd_name
 .L_pool_060078A8:
-    .4byte 0x25A00410
+    .4byte SOUND_TEST_RESULT
 .L_pool_060078AC:
-    .4byte 0x25A00504
+    .4byte SOUND_MAP_LOADED
 .L_sound_area_map_sizes_060078B0:
     .4byte sound_area_map_sizes
 .L_pool_060078B4:
-    .4byte 0x25A004E0
+    .4byte SOUND_WAITING
 .L_pool_060078B8:
-    .4byte 0x25A00700
+    .4byte SOUND_COMMANDS

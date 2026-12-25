@@ -202,27 +202,27 @@ draw_button_words:
     .2byte 0xFFFF
     .balign 4
 .L_pool_06032748:
-    .4byte 0x25E68000
+    .4byte MAP_NBG3
 .L_clear_box_0603274C:
     .4byte clear_box
 .L_pool_06032750:
-    .4byte 0x00296D74
+    .4byte OPT_ACCEL_MAP
 .L_pool_06032754:
-    .4byte 0x00296DB0
+    .4byte OPT_BRAKE_MAP
 .L_pool_06032758:
     .4byte main_pad_types
 .L_pool_0603275C:
     .4byte SHARED_LAYOUTS_BY_PAD
 .L_pool_06032760:
-    .4byte 0x00296EA0
+    .4byte OPT_SHIFT_UP_MAP
 .L_pool_06032764:
-    .4byte 0x00296E64
+    .4byte OPT_SHIFT_DOWN_MAP
 .L_pool_06032768:
-    .4byte 0x00296E28
+    .4byte OPT_NOT_USED_MAP
 .L_pool_0603276C:
-    .4byte 0x00296EDC
+    .4byte OPT_VIEW_UP_MAP
 .L_pool_06032770:
-    .4byte 0x00296DEC
+    .4byte OPT_VIEW_DOWN_MAP
 .L_06032774:
     mov.l .L_pool_060329AC, r4
     mov r14, r7
@@ -519,31 +519,31 @@ draw_button_words:
     nop
     .balign 4
 .L_pool_060329AC:
-    .4byte 0x00296EDC
+    .4byte OPT_VIEW_UP_MAP
 .L_pool_060329B0:
-    .4byte 0x00296DEC
+    .4byte OPT_VIEW_DOWN_MAP
 .L_pool_060329B4:
-    .4byte 0x00296E28
+    .4byte OPT_NOT_USED_MAP
 .L_pool_060329B8:
-    .4byte 0x00296F54
+    .4byte OPT_GEAR_2_MAP
 .L_pool_060329BC:
-    .4byte 0x00296F90
+    .4byte OPT_GEAR_3_MAP
 .L_pool_060329C0:
-    .4byte 0x00296FCC
+    .4byte OPT_GEAR_4_MAP
 .L_pool_060329C4:
-    .4byte 0x00296F18
+    .4byte OPT_GEAR_1_MAP
 .L_pool_060329C8:
-    .4byte 0x002970BC
+    .4byte OPT_VIEW_4_MAP
 .L_pool_060329CC:
-    .4byte 0x00296E64
+    .4byte OPT_SHIFT_DOWN_MAP
 .L_pool_060329D0:
-    .4byte 0x00296EA0
+    .4byte OPT_SHIFT_UP_MAP
 .L_pool_060329D4:
-    .4byte 0x00297008
+    .4byte OPT_VIEW_1_MAP
 .L_pool_060329D8:
-    .4byte 0x00297044
+    .4byte OPT_VIEW_2_MAP
 .L_pool_060329DC:
-    .4byte 0x00297080
+    .4byte OPT_VIEW_3_MAP
 .L_060329E0:
     mov.l .L_pool_06032C44, r4
     mov r14, r7
@@ -865,31 +865,31 @@ draw_button_words:
     mov #0xA, r5
     .balign 4
 .L_pool_06032C44:
-    .4byte 0x00296F90
+    .4byte OPT_GEAR_3_MAP
 .L_pool_06032C48:
-    .4byte 0x00296F54
+    .4byte OPT_GEAR_2_MAP
 .L_pool_06032C4C:
-    .4byte 0x00296F18
+    .4byte OPT_GEAR_1_MAP
 .L_pool_06032C50:
-    .4byte 0x00296DEC
+    .4byte OPT_VIEW_DOWN_MAP
 .L_pool_06032C54:
-    .4byte 0x00296FCC
+    .4byte OPT_GEAR_4_MAP
 .L_pool_06032C58:
-    .4byte 0x00296EDC
+    .4byte OPT_VIEW_UP_MAP
 .L_pool_06032C5C:
-    .4byte 0x00297080
+    .4byte OPT_VIEW_3_MAP
 .L_pool_06032C60:
-    .4byte 0x00297044
+    .4byte OPT_VIEW_2_MAP
 .L_pool_06032C64:
-    .4byte 0x00297008
+    .4byte OPT_VIEW_1_MAP
 .L_pool_06032C68:
-    .4byte 0x00296E64
+    .4byte OPT_SHIFT_DOWN_MAP
 .L_pool_06032C6C:
-    .4byte 0x002970BC
+    .4byte OPT_VIEW_4_MAP
 .L_pool_06032C70:
-    .4byte 0x00296EA0
+    .4byte OPT_SHIFT_UP_MAP
 .L_pool_06032C74:
-    .4byte 0x00296E28
+    .4byte OPT_NOT_USED_MAP
 .L_06032C78:
     mov r14, r7
     mov #0x21, r6
@@ -1080,28 +1080,28 @@ draw_button_words:
     .2byte 0xFFFF
     .balign 4
 .L_pool_06032DE4:
-    .4byte 0x00296E28
+    .4byte OPT_NOT_USED_MAP
 .L_pool_06032DE8:
-    .4byte 0x00296EDC
+    .4byte OPT_VIEW_UP_MAP
 .L_pool_06032DEC:
-    .4byte 0x00296F18
+    .4byte OPT_GEAR_1_MAP
 .L_pool_06032DF0:
-    .4byte 0x00296F90
+    .4byte OPT_GEAR_3_MAP
 .L_pool_06032DF4:
-    .4byte 0x00296FCC
+    .4byte OPT_GEAR_4_MAP
 .L_pool_06032DF8:
-    .4byte 0x00296F54
+    .4byte OPT_GEAR_2_MAP
 .L_pool_06032DFC:
-    .4byte 0x00296DEC
+    .4byte OPT_VIEW_DOWN_MAP
 .L_pool_06032E00:
-    .4byte 0x00296EA0
+    .4byte OPT_SHIFT_UP_MAP
 .L_pool_06032E04:
-    .4byte 0x00296E64
+    .4byte OPT_SHIFT_DOWN_MAP
 .L_pool_06032E08:
-    .4byte 0x00297044
+    .4byte OPT_VIEW_2_MAP
 .L_pool_06032E0C:
-    .4byte 0x00297080
+    .4byte OPT_VIEW_3_MAP
 .L_pool_06032E10:
-    .4byte 0x002970BC
+    .4byte OPT_VIEW_4_MAP
 .L_pool_06032E14:
-    .4byte 0x00297008
+    .4byte OPT_VIEW_1_MAP

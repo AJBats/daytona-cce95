@@ -43,12 +43,12 @@ ghost_load:
 .L_COURSE_060446DC:
     .4byte COURSE
 .L_pool_060446E0:
-    .4byte 0x00210F00
+    .4byte STORED_GHOSTS
 .L_pool_060446E4:
-    .4byte 0x00200000
+    .4byte RACE_RECORDING
 .L_pool_060446E8:
     .4byte SHARED_DISC_GHOST
 .L_pool_060446EC:
-    .4byte 0x0020DF00
+    .4byte DISC_GHOST
 .L_VIEW_MIRRORED_060446F0:
     .4byte VIEW_MIRRORED

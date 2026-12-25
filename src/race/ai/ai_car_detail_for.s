@@ -63,9 +63,9 @@ ai_car_detail_for:
 .L_pool_0603E124:
     .4byte AI_GROUND_SECTORS
 .L_pool_0603E128:
-    .4byte 0x00224000
+    .4byte GROUND_UPPER
 .L_pool_0603E12C:
-    .4byte 0x00220000
+    .4byte GROUND
 .L_ai_car_sounds_two_player_0603E130:
     .4byte ai_car_sounds_two_player
 .L_pool_0603E134:

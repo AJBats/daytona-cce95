@@ -31,17 +31,17 @@ draw_car_class:
 .L_pool_060302C8:
     .4byte SHARED_MENU_PLAYER
 .L_pool_060302CC:
-    .4byte 0x25E0C000
+    .4byte CHARS_OTHER_CONSOLE
 .L_pool_060302D0:
-    .4byte 0x002C3042
+    .4byte LINKED_CURSOR_2_MAP
 .L_clear_box_060302D4:
     .4byte clear_box
 .L_pool_060302D8:
-    .4byte 0x25E00000
+    .4byte CHARS_TEXT
 .L_pool_060302DC:
-    .4byte 0x00284E16
+    .4byte SELECT_CURSOR_2_MAP
 .L_pool_060302E0:
-    .4byte 0x25E60000
+    .4byte MAP_NBG2
 .L_clear_mirror_mark_060302E4:
     .4byte clear_mirror_mark
 .L_menu_state_060302E8:
@@ -49,7 +49,7 @@ draw_car_class:
 .L_pool_060302EC:
     .4byte SHARED_CAR_1
 .L_pool_060302F0:
-    .4byte 0x0028516A
+    .4byte SELECT_STAR_MAP
 .L_draw_picture_060302F4:
     .4byte draw_picture
 .L_DAT_0603F62C_060302F8:
@@ -84,11 +84,11 @@ draw_car_class:
     .2byte 0xFFFF
     .balign 4
 .L_pool_0603032C:
-    .4byte 0x0028540A
+    .4byte SELECT_SPECIAL_MAP
 .L_pool_06030330:
-    .4byte 0x002853B0
+    .4byte SELECT_NORMAL_MAP
 .L_pool_06030334:
-    .4byte 0x00285356
+    .4byte SELECT_EXPERT_MAP
 .L_pool_06030338:
     .4byte SHARED_CAR_1
     .balign 4

@@ -35,7 +35,7 @@ draw_record:
     add #0x7, r5
     jsr @r3
     mov.l @(8, r13), r4
-    mov.l .L_draw_car_word_06029250, r3
+    mov.l .L_draw_car_icon_06029250, r3
     add #0x8, r15
     mov.b @(4, r13), r0
     extu.b r12, r7

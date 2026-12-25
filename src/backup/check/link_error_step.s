@@ -168,41 +168,41 @@ link_error_step:
 .L_pool_06028990:
     .4byte 0x00008001
 .L_pool_06028994:
-    .4byte 0x25F80000
+    .4byte VDP2_TVMD
 .L_pool_06028998:
-    .4byte 0x25F80020
+    .4byte VDP2_BGON
 .L_clear_nbg2_0602899C:
     .4byte clear_nbg2
 .L_copy_bytes_060289A0:
     .4byte copy_bytes
 .L_pool_060289A4:
-    .4byte 0x25E60000
+    .4byte MAP_NBG2
 .L_pool_060289A8:
-    .4byte 0x25E00000
+    .4byte CHARS_TEXT
 .L_pool_060289AC:
     .4byte main_link_error
 .L_pool_060289B0:
-    .4byte 0x0024DCA8
+    .4byte LOGO2_ERROR_1_SIZE
 .L_pool_060289B4:
-    .4byte 0x0024C448
+    .4byte LOGO2_ERROR_1_CHARS
 .L_pool_060289B8:
-    .4byte 0x0024DCAC
+    .4byte LOGO2_ERROR_1_MAP
 .L_pool_060289BC:
-    .4byte 0x0025006C
+    .4byte LOGO2_ERROR_2_SIZE
 .L_pool_060289C0:
-    .4byte 0x0024E64C
+    .4byte LOGO2_ERROR_2_CHARS
 .L_pool_060289C4:
-    .4byte 0x00250070
+    .4byte LOGO2_ERROR_2_MAP
 .L_pool_060289C8:
-    .4byte 0x00251A70
+    .4byte LOGO2_ERROR_3_SIZE
 .L_pool_060289CC:
-    .4byte 0x00250A10
+    .4byte LOGO2_ERROR_3_CHARS
 .L_pool_060289D0:
-    .4byte 0x00251A74
+    .4byte LOGO2_ERROR_3_MAP
 .L_draw_picture_060289D4:
     .4byte draw_picture
 .L_pool_060289D8:
-    .4byte 0x00252414
+    .4byte LOGO2_ERROR_COLOURS
 .L_load_colours_060289DC:
     .4byte load_colours
 .L_start_fade_in_060289E0:

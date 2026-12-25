@@ -33,7 +33,7 @@ course_first_level:
     .2byte 0xFFFF
     .balign 4
 .L_pool_0603DAA4:
-    .4byte 0x060FD400
+    .4byte AI_CARS
 .L_pool_0603DAA8:
     .4byte AI_PATH_1
 .L_COURSE_0603DAAC:

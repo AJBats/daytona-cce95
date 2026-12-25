@@ -181,47 +181,47 @@ result_setup:
     .2byte 0x0200
     .balign 4
 .L_pool_060290D0:
-    .4byte 0x25F80000
+    .4byte VDP2_TVMD
 .L_pool_060290D4:
-    .4byte 0x25F80020
+    .4byte VDP2_BGON
 .L_pool_060290D8:
-    .4byte 0x25F8000E
+    .4byte VDP2_RAMCTL
 .L_pool_060290DC:
-    .4byte 0x25F80028
+    .4byte VDP2_CHCTLA
 .L_pool_060290E0:
     .4byte 0x0000C000
 .L_pool_060290E4:
-    .4byte 0x25F80030
+    .4byte VDP2_PNCN0
 .L_pool_060290E8:
     .4byte 0x0000C020
 .L_pool_060290EC:
-    .4byte 0x25F80032
+    .4byte VDP2_PNCN1
 .L_pool_060290F0:
     .4byte 0x0000C00C
 .L_pool_060290F4:
-    .4byte 0x25F80010
+    .4byte VDP2_CYCA0L
 .L_pool_060290F8:
-    .4byte 0x25F80014
+    .4byte VDP2_CYCA1L
 .L_pool_060290FC:
-    .4byte 0x25F80018
+    .4byte VDP2_CYCB0L
 .L_pool_06029100:
-    .4byte 0x25F8001C
+    .4byte VDP2_CYCB1L
 .L_pool_06029104:
-    .4byte 0x25F800EC
+    .4byte VDP2_CCCTL
 .L_pool_06029108:
-    .4byte 0x25F80108
+    .4byte VDP2_CCRNA
 .L_pool_0602910C:
-    .4byte 0x25F80110
+    .4byte VDP2_CLOFEN
 .L_pool_06029110:
-    .4byte 0x25F80118
+    .4byte VDP2_COAB
 .L_pool_06029114:
-    .4byte 0x25E7FFFE
+    .4byte BACK_COLOUR
 .L_pool_06029118:
-    .4byte 0x25F8003A
+    .4byte VDP2_PLSZ
 .L_pool_0602911C:
-    .4byte 0x25F8003C
+    .4byte VDP2_MPOFN
 .L_pool_06029120:
-    .4byte 0x25F80040
+    .4byte VDP2_MPABN0
 .L_set_window_06029124:
     .4byte set_window
 .L_laps_scroll_06029128:
@@ -229,14 +229,14 @@ result_setup:
 .L_pool_0602912C:
     .4byte 0xFF780000
 .L_pool_06029130:
-    .4byte 0x25F800D0
+    .4byte VDP2_WCTLA
 .L_pool_06029134:
     .4byte 0x0000FEA8
     /* == Ultimate: result2p_pictures == */
     /* Where tools/name_pictures.py's code is, past the program's end. */
     .global r2p_setup_at
 r2p_setup_at:
-    .4byte 0x0609B000  /* r2p_setup, was 06029DE4 (NBG0's scroll) */
+    .4byte OUR_PICTURES_CODE  /* r2p_setup, was 06029DE4 (NBG0's scroll) */
 .L_copy_to_vram_0602913C:
     .4byte copy_to_vram
 .L_DAT_0603AC48_06029140:
@@ -267,12 +267,12 @@ r2p_setup_at:
     /* Its table of the cars' pictures. */
     .global r2p_table_at
 r2p_table_at:
-    .4byte 0x0609B200  /* table, was 0608C344 */
+    .4byte OUR_CAR_PICTURES  /* table, was 0608C344 */
     /* == Ultimate: result2p_pictures == */
     /* Its two cars. */
     .global r2p_cars_at
 r2p_cars_at:
-    .4byte 0x0609B2D0  /* cars, was 002FC230 (player 1's car) */
+    .4byte OUR_CAR_1  /* cars, was 002FC230 (player 1's car) */
 .L_06029178:
     mov.l r6, @r15
     mov.l @(12, r6), r6
@@ -461,7 +461,7 @@ r2p_cars_at:
     /* The second of them. */
     .global r2p_car_2_at
 r2p_car_2_at:
-    .4byte 0x0609B2D1  /* cars + 1, was 002FC231 (player 2's car) */
+    .4byte OUR_CAR_2  /* cars + 1, was 002FC231 (player 2's car) */
 .L_pool_060292D0:
     .4byte 0x0000B080
 .L_DAT_0608C3F4_060292D4:
@@ -499,13 +499,13 @@ r2p_car_2_at:
 .L_course_names_06029314:
     .4byte course_names
 .L_pool_06029318:
-    .4byte 0x25E24000
+    .4byte PAGES_NBG2
 .L_put_box_0602931C:
     .4byte put_box
 .L_pool_06029320:
     .4byte 0x00060000
 .L_pool_06029324:
-    .4byte 0x25E40000
+    .4byte PAGES_NBG3
 .L_DAT_06033C20_06029328:
     .4byte DAT_06033C20
 .L_put_box_256_0602932C:
@@ -514,6 +514,6 @@ r2p_car_2_at:
     /* The two cars again, for the maps. */
     .global r2p_cars_again_at
 r2p_cars_again_at:
-    .4byte 0x0609B2D0  /* cars, was 002FC230 (both cars, for the maps) */
+    .4byte OUR_CAR_1  /* cars, was 002FC230 (both cars, for the maps) */
 .L_pool_06029334:
-    .4byte 0x25E44000
+    .4byte PAGES_NBG0

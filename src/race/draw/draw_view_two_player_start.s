@@ -20,7 +20,7 @@ draw_view_two_player_start:
 .L_pool_0602AE34:
     .4byte main_wait_slave
 .L_pool_0602AE38:
-    .4byte 0x06005100
+    .4byte SLAVE_ROUTINE
 .L_draw_view_two_player_slave_0602AE3C:
     .4byte draw_view_two_player_slave
 .L_pool_0602AE40:

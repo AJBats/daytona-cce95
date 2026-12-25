@@ -235,33 +235,33 @@ title_vbl_done:
     mov.l @r15+, r0
     .balign 4
 .L_pool_title_tvmd_at:
-    .4byte 0x25F80000
+    .4byte VDP2_TVMD
 .L_pool_title_stage_at:
-    .4byte 0x25E40040
+    .4byte HOOD_LINES + 0x840
 .L_pool_title_chars_to:
-    .4byte 0x25E00000
+    .4byte VDP2_VRAM
 .L_pool_title_bg_to:
-    .4byte 0x25E5E000
+    .4byte TITLE_CHARS_2
 .L_pool_title_logo_to:
-    .4byte 0x25E7C000
+    .4byte TITLE_SCREEN_1
 .L_pool_title_page1_to:
-    .4byte 0x25E7E000
+    .4byte TITLE_SCREEN_2
 .L_pool_title_xfade_at:
     .4byte TITLE_FADE
 .L_pool_title_still_at:
     .4byte RACE_DRAW_OFF
 .L_pool_title_vec_at:
-    .4byte 0x06000100
+    .4byte VBLANK_IN_VECTOR
 .L_pool_title_vbl_at:
     .4byte title_title_vbl
 .L_pool_title_demo_vbl_at:
     .4byte attract_demo_vbl  /* attract's demo_vbl; its saved handler at +24 */
 .L_pool_title_scxn2_at:
-    .4byte 0x25F80090
+    .4byte VDP2_SCXN2
 .L_pool_title_ps_cells:
-    .4byte 0x25E7CB96  /* NBG3 row 23, column 11 */
+    .4byte TITLE_SCREEN_1 + 0xB96  /* NBG3 row 23, column 11 */
 .L_pool_title_clofen_at:
-    .4byte 0x25F80110
+    .4byte VDP2_CLOFEN
 .L_pool_title_fade_cur:
     .4byte FADE_OFFSETS
 .L_pool_title_vdp1_mode:

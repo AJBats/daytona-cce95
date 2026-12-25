@@ -133,7 +133,7 @@ game_over_letters_step:
 .L_pool_06032C98:
     .4byte GAME_OVER_LETTERS
 .L_pool_06032C9C:
-    .4byte 0x25C0D100
+    .4byte GAME_OVER_PICTURES
 .L_cosine_06032CA0:
     .4byte cosine
 .L_sine_06032CA4:

@@ -32,11 +32,11 @@ draw_lap_two:
     mov.l @r15+, r14
     .balign 4
 .L_pool_06029A6C:
-    .4byte 0x25F00000
+    .4byte COLOUR_RAM
 .L_pool_06029A70:
-    .4byte 0x25E00000
+    .4byte CHARS_TEXT
 .L_pool_06029A74:
-    .4byte 0x002707A4
+    .4byte REC_DIGITS_MAP
 .L_divide_long_06029A78:
     .4byte divide_long
 .L_pool_06029A7C:

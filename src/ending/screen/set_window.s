@@ -27,16 +27,16 @@ set_window:
 .L_pool_0602842C:
     .4byte main_remove_vblank_routine
 .L_pool_06028430:
-    .4byte 0x25F80114
+    .4byte VDP2_COAR
 .L_pool_06028434:
-    .4byte 0x25F80116
+    .4byte VDP2_COAG
 .L_pool_06028438:
-    .4byte 0x25F80118
+    .4byte VDP2_COAB
 .L_pool_0602843C:
-    .4byte 0x25F800C0
+    .4byte VDP2_WPSX0
 .L_pool_06028440:
-    .4byte 0x25F800C2
+    .4byte VDP2_WPSY0
 .L_pool_06028444:
-    .4byte 0x25F800C4
+    .4byte VDP2_WPEX0
 .L_pool_06028448:
-    .4byte 0x25F800D0
+    .4byte VDP2_WCTLA

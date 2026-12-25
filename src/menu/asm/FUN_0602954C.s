@@ -62,13 +62,13 @@ FUN_0602954C:
     .2byte 0x1000
     .balign 4
 .L_pool_060295BC:
-    .4byte 0x25E60000
+    .4byte MAP_NBG2
 .L_pool_060295C0:
-    .4byte 0x25E62000
+    .4byte MAP_NBG2_RIGHT
 .L_pool_060295C4:
-    .4byte 0x25E68000
+    .4byte MAP_NBG3
 .L_pool_060295C8:
-    .4byte 0x25E6A000
+    .4byte MAP_NBG3_RIGHT
 .L_pool_060295CC:
     .4byte main_divide_long
 .L_divide_long_060295D0:

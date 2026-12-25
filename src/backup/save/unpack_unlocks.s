@@ -19,15 +19,15 @@ unpack_unlocks:
 .L_read_ghosts_06034F28:
     .4byte read_ghosts
 .L_pool_06034F2C:
-    .4byte 0x00210F00
+    .4byte STORED_GHOSTS
 .L_pool_06034F30:
-    .4byte 0x00213F00
+    .4byte STORED_GHOST_2
 .L_pool_06034F34:
-    .4byte 0x00216F00
+    .4byte STORED_GHOST_3
 .L_pool_06034F38:
-    .4byte 0x00219F00
+    .4byte STORED_GHOST_4
 .L_pool_06034F3C:
-    .4byte 0x0021CF00
+    .4byte STORED_GHOST_5
 .L_pack_ghost_06034F40:
     .4byte pack_ghost
 .L_write_ghost_06034F44:

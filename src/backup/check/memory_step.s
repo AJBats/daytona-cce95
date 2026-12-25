@@ -83,17 +83,17 @@ memory_step:
 .L_message_shown_06028384:
     .4byte message_shown
 .L_pool_06028388:
-    .4byte 0x25E20000
+    .4byte CHARS_BACK
 .L_DAT_06035374_0602838C:
     .4byte DAT_06035374
 .L_copy_bytes_06028390:
     .4byte copy_bytes
 .L_pool_06028394:
-    .4byte 0x25E64000
+    .4byte MAP_NBG0
 .L_fill_map_char_06028398:
     .4byte fill_map_char
 .L_pool_0602839C:
-    .4byte 0x25E66000
+    .4byte MAP_NBG0_RIGHT
 .L_save_output_setting_060283A0:
     .4byte save_output_setting
 .L_pool_060283A4:
@@ -111,7 +111,7 @@ memory_step:
 .L_tries_060283BC:
     .4byte tries
 .L_pool_060283C0:
-    .4byte 0x00210F00
+    .4byte STORED_GHOSTS
 .L_ghost_data_060283C4:
     .4byte ghost_data
 .L_message_step_060283C8:

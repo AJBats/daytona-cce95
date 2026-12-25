@@ -29,7 +29,7 @@ set_color_offsets:
 .L_pool_0602F378:
     .4byte DAT_0604F000
 .L_pool_0602F37C:
-    .4byte 0x25E6A000
+    .4byte HUD_SCREEN
 .L_pool_0602F380:
     .4byte VIEW_MIRRORED
     .balign 4
@@ -42,15 +42,15 @@ set_color_offsets:
 .L_clear_tiles_0602F390:
     .4byte clear_tiles
 .L_pool_0602F394:
-    .4byte 0x002E15E2
+    .4byte SIGN_MINUS_SIGN
 .L_pool_0602F398:
-    .4byte 0x002E15DA
+    .4byte SIGN_PLUS_SIGN
 .L_pool_0602F39C:
-    .4byte 0x002E14EC
+    .4byte SIGN_MEDIUM_DIGITS_RED
 .L_pool_0602F3A0:
-    .4byte 0x002E151C
+    .4byte SIGN_MEDIUM_DIGITS_YELLOW
 .L_pool_0602F3A4:
-    .4byte 0x25E6A004
+    .4byte HUD_SCREEN + 2*2
 .L_TWO_PLAYER_0602F3A8:
     .4byte TWO_PLAYER
 .L_CURRENT_PLAYER_0602F3AC:
@@ -67,24 +67,24 @@ set_color_offsets:
 .L_pool_0602F3C0:
     .4byte TIME_DIFFERENCE_TASK_ON
 .L_pool_0602F3C4:
-    .4byte 0x25E6A016
+    .4byte HUD_SCREEN + 11*2
 .L_pool_0602F3C8:
-    .4byte 0x002E21BE
+    .4byte SIGN_WINNER_SIGN
 .L_pool_0602F3CC:
-    .4byte 0x002E229A
+    .4byte SIGN_LOSER_SIGN
 .L_pool_0602F3D0:
-    .4byte 0x25E6A516
+    .4byte HUD_SCREEN + 10*0x80 + 11*2
 .L_pool_0602F3D4:
-    .4byte 0x25F80090
+    .4byte VDP2_SCXN2
 .L_pool_0602F3D8:
-    .4byte 0x25E6A080
+    .4byte HUD_SCREEN + 1*0x80
 .L_pool_0602F3DC:
-    .4byte 0x002E3B88
+    .4byte RESULT_CONGRATULATIONS
 .L_pool_0602F3E0:
     .4byte main_fade_level
 .L_pool_0602F3E4:
-    .4byte 0x25F80110
+    .4byte VDP2_CLOFEN
 .L_pool_0602F3E8:
-    .4byte 0x25F80112
+    .4byte VDP2_CLOFSL
 .L_pool_0602F3EC:
-    .4byte 0x25F80114
+    .4byte VDP2_COAR

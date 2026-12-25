@@ -23,12 +23,12 @@ cd_read_answer:
 .L_pool_0600A214:
     .4byte 0x0000FFFE
 .L_pool_0600A218:
-    .4byte 0x25890008
+    .4byte CD_HIRQ
 .L_pool_0600A21C:
     .4byte 0x00240000
 .L_pool_0600A220:
-    .4byte 0x25890018
+    .4byte CD_CR1
 .L_pool_0600A224:
-    .4byte 0x2589001C
+    .4byte CD_CR2
 .L_pool_0600A228:
-    .4byte 0x25890020
+    .4byte CD_CR3

@@ -166,17 +166,17 @@ arcade_list_step:
 .L_set_window_06028AF8:
     .4byte set_window
 .L_pool_06028AFC:
-    .4byte 0x25F800C8
+    .4byte VDP2_WPSX1
 .L_pool_06028B00:
-    .4byte 0x25F800CA
+    .4byte VDP2_WPSY1
 .L_pool_06028B04:
-    .4byte 0x25F800CC
+    .4byte VDP2_WPEX1
 .L_pool_06028B08:
-    .4byte 0x25F800CE
+    .4byte VDP2_WPEY1
 .L_pool_06028B0C:
-    .4byte 0x25E00000
+    .4byte CHARS_TEXT
 .L_pool_06028B10:
-    .4byte 0x25E68000
+    .4byte MAP_NBG3
 .L_06028B14:
     mov.l r8, @r15
 .L_06028B16:
@@ -459,13 +459,13 @@ arcade_list_step:
 .L_draw_two_digits_spaced_06028D14:
     .4byte draw_two_digits_spaced
 .L_pool_06028D18:
-    .4byte 0x00269750
+    .4byte NAMED_ST_MAP
 .L_pool_06028D1C:
-    .4byte 0x00269762
+    .4byte NAMED_ND_MAP
 .L_pool_06028D20:
-    .4byte 0x00269774
+    .4byte NAMED_RD_MAP
 .L_pool_06028D24:
-    .4byte 0x00269786
+    .4byte NAMED_TH_MAP
 .L_draw_picture_06028D28:
     .4byte draw_picture
 .L_pool_06028D2C:
@@ -607,7 +607,7 @@ arcade_list_step:
     .2byte 0x00B0
     .balign 4
 .L_pool_06028E28:
-    .4byte 0x00269786
+    .4byte NAMED_TH_MAP
 .L_draw_picture_06028E2C:
     .4byte draw_picture
 .L_pool_06028E30:
@@ -623,9 +623,9 @@ arcade_list_step:
 .L_replay_chosen_06028E44:
     .4byte replay_chosen
 .L_pool_06028E48:
-    .4byte 0x25E60000
+    .4byte MAP_NBG2
 .L_pool_06028E4C:
-    .4byte 0x0026A10A
+    .4byte NAMED_REPLAY_MAP
 .L_pool_06028E50:
     .4byte main_play_sound
 .L_pool_06028E54:

@@ -64,7 +64,7 @@ link_wait:
 .L_countdown_ticks_0602D584:
     .4byte countdown_ticks
 .L_pool_0602D588:
-    .4byte 0x25E60000
+    .4byte MAP_NBG2
 .L_clear_box_0602D58C:
     .4byte clear_box
 .L_draw_countdown_number_0602D590:
@@ -226,61 +226,61 @@ link_wait:
 .L_clear_layers_0602D6BC:
     .4byte clear_layers
 .L_pool_0602D6C0:
-    .4byte 0x25F80020
+    .4byte VDP2_BGON
 .L_copy_bytes_0602D6C4:
     .4byte copy_bytes
 .L_pool_0602D6C8:
-    .4byte 0x002D7DB0
+    .4byte LINK_WAIT_SIZE
 .L_pool_0602D6CC:
-    .4byte 0x25E20000
+    .4byte CHARS_BACK
 .L_pool_0602D6D0:
-    .4byte 0x002C3370
+    .4byte LINKED_MORE_CHARS
 .L_pool_0602D6D4:
-    .4byte 0x25E66000
+    .4byte MAP_NBG0_RIGHT
 .L_pool_0602D6D8:
-    .4byte 0x25E64000
+    .4byte MAP_NBG0
 .L_pool_0602D6DC:
-    .4byte 0x002D7DB4
+    .4byte LINK_WAIT_MAP
 .L_put_full_map_0602D6E0:
     .4byte put_full_map
 .L_load_colours_0602D6E4:
     .4byte load_colours
 .L_pool_0602D6E8:
-    .4byte 0x002DA434
+    .4byte LINK_WAIT_COLOURS
 .L_pool_0602D6EC:
-    .4byte 0x002DB594
+    .4byte LINK_CABLE_SIZE
 .L_pool_0602D6F0:
-    .4byte 0x25E00000
+    .4byte CHARS_TEXT
 .L_pool_0602D6F4:
-    .4byte 0x002DA634
+    .4byte LINK_CABLE_CHARS
 .L_pool_0602D6F8:
-    .4byte 0x002DB8DA
+    .4byte LINK_CABLE_COLOURS_1
 .L_pool_0602D6FC:
-    .4byte 0x002DB8FA
+    .4byte LINK_CABLE_COLOURS_2
 .L_pool_0602D700:
-    .4byte 0x25E60000
+    .4byte MAP_NBG2
 .L_pool_0602D704:
-    .4byte 0x002DB598
+    .4byte LINK_CABLE_1_MAP
 .L_draw_picture_0602D708:
     .4byte draw_picture
 .L_pool_0602D70C:
-    .4byte 0x002DB718
+    .4byte LINK_CABLE_2_MAP
 .L_pool_0602D710:
-    .4byte 0x002DDD1C
+    .4byte LINK_DIGITS_SIZE
 .L_pool_0602D714:
-    .4byte 0x25E02000
+    .4byte CHARS_LINK_DIGITS
 .L_pool_0602D718:
-    .4byte 0x002DB91A
+    .4byte LINK_DIGITS_CHARS
 .L_pool_0602D71C:
-    .4byte 0x002DE63C
+    .4byte LINK_PLAYERS_SIZE
 .L_pool_0602D720:
-    .4byte 0x25E01000
+    .4byte CHARS_TEXT + 0x1000
 .L_pool_0602D724:
-    .4byte 0x002DDFFC
+    .4byte LINK_PLAYERS_CHARS
 .L_pool_0602D728:
-    .4byte 0x002DDFDC
+    .4byte LINK_DIGITS_COLOURS
 .L_pool_0602D72C:
-    .4byte 0x002DE6E8
+    .4byte LINK_PLAYERS_COLOURS
 .L_start_fade_in_0602D730:
     .4byte start_fade_in
 .L_link_wait_glow_0602D734:
@@ -425,13 +425,13 @@ link_wait:
 .L_pool_0602D838:
     .4byte SHARED_MENU_PLAYER
 .L_pool_0602D83C:
-    .4byte 0x25E01000
+    .4byte CHARS_TEXT + 0x1000
 .L_pool_0602D840:
-    .4byte 0x25E60000
+    .4byte MAP_NBG2
 .L_pool_0602D844:
-    .4byte 0x002DE640
+    .4byte LINK_PLAYER_1_MAP
 .L_pool_0602D848:
-    .4byte 0x002DE694
+    .4byte LINK_PLAYER_2_MAP
 .L_draw_picture_0602D84C:
     .4byte draw_picture
 .L_link_wait_flash_0602D850:

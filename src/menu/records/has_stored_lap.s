@@ -27,28 +27,28 @@ has_stored_lap:
 .L_clear_box_06034874:
     .4byte clear_box
 .L_pool_06034878:
-    .4byte 0x25E60000
+    .4byte MAP_NBG2
 .L_pool_0603487C:
-    .4byte 0x25E62000
+    .4byte MAP_NBG2_RIGHT
 .L_pool_06034880:
-    .4byte 0x25E68000
+    .4byte MAP_NBG3
 .L_fill_map_palette_06034884:
     .4byte fill_map_palette
 .L_pool_06034888:
-    .4byte 0x25E6A000
+    .4byte MAP_NBG3_RIGHT
 .L_records_course_0603488C:
     .4byte records_course
 .L_pool_06034890:
-    .4byte 0x25E00000
+    .4byte CHARS_TEXT
 .L_pool_06034894:
-    .4byte 0x002705F4
+    .4byte REC_PRESS_C_MAP
 .L_draw_picture_06034898:
     .4byte draw_picture
 .L_pool_0603489C:
-    .4byte 0x002706E0
+    .4byte REC_PRESS_A_ON_MAP
 .L_draw_two_digits_spaced_060348A0:
     .4byte draw_two_digits_spaced
 .L_pool_060348A4:
     .4byte SHARED_ATTACK_RECORDS
 .L_pool_060348A8:
-    .4byte 0x00210F00
+    .4byte STORED_GHOSTS

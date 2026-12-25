@@ -179,7 +179,7 @@ cce_attract_tick:
 .L_TITLE_FADE_WAIT_06031EF0:
     .4byte TITLE_FADE_WAIT
 .L_pool_06031EF4:
-    .4byte 0x25F80108
+    .4byte VDP2_CCRNA
 .L_pool_06031EF8:
     .4byte title_vbl_slide  /* CCE's still title was here */
 .L_RACE_DRAW_OFF_06031EFC:

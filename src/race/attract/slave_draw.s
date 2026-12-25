@@ -12,7 +12,7 @@ attract_slave_draw:
     nop
     .balign 4
 .L_pool_attract_ccr_at:
-    .4byte 0xFFFFFE92
+    .4byte SH2_CCR
 .L_pool_attract_draw_at:
     .4byte car_job_slave_cars
     .balign 4

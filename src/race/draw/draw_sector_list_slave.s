@@ -71,11 +71,11 @@ draw_sector_list_slave:
     .2byte 0x0000
     .balign 4
 .L_pool_0602A288:
-    .4byte 0xFFFFFE92
+    .4byte SH2_CCR
 .L_render_context_select_0602A28C:
     .4byte render_context_select
 .L_pool_0602A290:
-    .4byte 0x06005100
+    .4byte SLAVE_ROUTINE
 .L_SECTOR_MAP_0602A294:
     .4byte SECTOR_MAP
 .L_pool_0602A298:

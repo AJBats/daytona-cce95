@@ -13,9 +13,9 @@ copy_room_left:
 .L_pool_0600DBA8:
     .4byte 0x0FFFFFFF
 .L_pool_0600DBAC:
-    .4byte 0x00200000
+    .4byte LOW_RAM
 .L_pool_0600DBB0:
-    .4byte 0x00300000
+    .4byte LOW_RAM_END
 .L_pool_0600DBB4:
     .4byte 0x02000000
 .L_pool_0600DBB8:

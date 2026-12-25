@@ -464,19 +464,19 @@ blend_player_colours:
 .L_pool_0602B064:
     .4byte SHARED_MODE
 .L_pool_0602B068:
-    .4byte 0x0028CEDC
+    .4byte SELECT_COLOURS_8_LAST
 .L_lit_colours_modem_0602B06C:
     .4byte lit_colours_modem
 .L_rival_colours_modem_0602B070:
     .4byte rival_colours_modem
 .L_pool_0602B074:
-    .4byte 0x0028CE40
+    .4byte SELECT_COLOURS_4
 .L_rival_colours_modem_lit_0602B078:
     .4byte rival_colours_modem_lit
 .L_rival_colours_modem_player_2_0602B07C:
     .4byte rival_colours_modem_player_2
 .L_pool_0602B080:
-    .4byte 0x002C7CB0
+    .4byte XBAND_HAND_COLOURS
 .L_0602B084:
     addc r1, r2
     shar r2
@@ -1108,13 +1108,13 @@ blend_player_colours:
     .2byte 0xFFFF
     .balign 4
 .L_pool_0602B55C:
-    .4byte 0x0028CE9C
+    .4byte SELECT_COLOURS_6_LAST
 .L_lit_colours_link_0602B560:
     .4byte lit_colours_link
 .L_rival_colours_link_0602B564:
     .4byte rival_colours_link
 .L_pool_0602B568:
-    .4byte 0x0028CE20
+    .4byte SELECT_COLOURS_3
 .L_rival_colours_link_lit_0602B56C:
     .4byte rival_colours_link_lit
 .L_lit_cycles_0602B570:

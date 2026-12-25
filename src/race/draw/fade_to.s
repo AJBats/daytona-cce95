@@ -29,7 +29,7 @@ fade_to:
     .2byte 0xFFFF
     .balign 4
 .L_pool_0602FAB8:
-    .4byte 0x25F80114
+    .4byte VDP2_COAR
 .L_pool_0602FABC:
     .4byte FADE_TARGETS
 .L_FADE_OFFSETS_0602FAC0:
@@ -37,4 +37,4 @@ fade_to:
 .L_FADE_STATE_0602FAC4:
     .4byte FADE_STATE
 .L_pool_0602FAC8:
-    .4byte 0x25F80110
+    .4byte VDP2_CLOFEN

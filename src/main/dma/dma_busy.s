@@ -34,11 +34,11 @@ dma_busy:
     .2byte 0xFFFF
     .balign 4
 .L_pool_06009A70:
-    .4byte 0x25FE0000
+    .4byte SCU_D0R
 .L_pool_06009A74:
-    .4byte 0x25FE0004
+    .4byte SCU_D0W
 .L_pool_06009A78:
-    .4byte 0x25FE0008
+    .4byte SCU_D0C
 .L_dma_end_0_06009A7C:
     .4byte dma_end_0
 .L_pool_06009A80:
@@ -52,12 +52,12 @@ dma_busy:
 .L_dma_old_scu_routines_06009A90:
     .4byte dma_old_scu_routines
 .L_pool_06009A94:
-    .4byte 0x06000314
+    .4byte SYS_GETSINT
 .L_dma_running_06009A98:
     .4byte dma_running
 .L_set_interrupt_routine_06009A9C:
     .4byte set_interrupt_routine
 .L_pool_06009AA0:
-    .4byte 0x06000310
+    .4byte SYS_SETSINT
 .L_pool_06009AA4:
-    .4byte 0x25FE0010
+    .4byte SCU_D0EN

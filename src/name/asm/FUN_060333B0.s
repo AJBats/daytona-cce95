@@ -13,6 +13,6 @@ FUN_060333B0:
     mov.l @r1, r4
     .balign 4
 .L_pool_060333C0:
-    .4byte 0x0605782C
+    .4byte RENDER_MASTER + 0x2C
 .L_pool_060333C4:
-    .4byte 0x06057C2C
+    .4byte RENDER_SLAVE + 0x2C

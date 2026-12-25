@@ -30,13 +30,13 @@ pad_port_merge_port:
 .L_smpc_command_bytes_0600C65C:
     .4byte smpc_command_bytes
 .L_pool_0600C660:
-    .4byte 0x20100001
+    .4byte SMPC_IREG0
 .L_pool_0600C664:
-    .4byte 0x20100003
+    .4byte SMPC_IREG1
 .L_pool_0600C668:
-    .4byte 0x20100005
+    .4byte SMPC_IREG2
 .L_pool_0600C66C:
-    .4byte 0x2010001F
+    .4byte SMPC_COMREG
 .L_pad_port_device_count_0600C670:
     .4byte pad_port_device_count
 .L_pad_port_devices_left_0600C674:

@@ -34,8 +34,8 @@ has_cartridge:
 .L_save_device_status_06035988:
     .4byte save_device_status
 .L_pool_0603598C:
-    .4byte 0x20100063
+    .4byte SMPC_SF
 .L_pool_06035990:
-    .4byte 0x2010001F
+    .4byte SMPC_COMREG
 .L_backup_format_06035994:
     .4byte backup_format

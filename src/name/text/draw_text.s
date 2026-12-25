@@ -48,8 +48,8 @@ draw_text:
     .2byte 0xFFFF
     .balign 4
 .L_pool_0602D3C0:
-    .4byte 0x25F00000
+    .4byte COLOUR_RAM
 .L_pool_0602D3C4:
-    .4byte 0x25E00000
+    .4byte CHARS_TEXT
 .L_pool_0602D3C8:
-    .4byte 0x00269570
+    .4byte NAMED_LETTERS_MAP

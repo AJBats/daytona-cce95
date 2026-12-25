@@ -38,31 +38,31 @@ link_wait_ready:
 .L_fade_to_06034CA8:
     .4byte fade_to
 .L_pool_06034CAC:
-    .4byte 0x25F80020
+    .4byte VDP2_BGON
 .L_pool_06034CB0:
-    .4byte 0x25F800F0
+    .4byte VDP2_PRISA
 .L_pool_06034CB4:
-    .4byte 0x002BB000
+    .4byte LINK_ERROR_PICTURES
 .L_pool_06034CB8:
     .2byte 0x002B
 .L_06034CBA:
     .2byte 0xB004
     .balign 4
 .L_pool_06034CBC:
-    .4byte 0x25E20040
+    .4byte SIGN_CHARS + 0x40
 .L_pool_06034CC0:
-    .4byte 0x002BB010
+    .4byte LINK_ERROR_PICTURES + 0x10
 .L_pool_06034CC4:
     .2byte 0x25F0
 .L_06034CC6:
     .2byte 0x0400
     .balign 4
 .L_pool_06034CC8:
-    .4byte 0x002BB00C
+    .4byte LINK_ERROR_PICTURES + 0xC
 .L_pool_06034CCC:
-    .4byte 0x002BB008
+    .4byte LINK_ERROR_PICTURES + 0x8
 .L_pool_06034CD0:
-    .4byte 0x25E6A000
+    .4byte HUD_SCREEN
 .L_put_tiles_06034CD4:
     .4byte put_tiles
 .L_screen_on_06034CD8:

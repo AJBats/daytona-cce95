@@ -97,7 +97,7 @@ pack_ghost:
 .L_ghost_data_0603690C:
     .4byte ghost_data
 .L_pool_06036910:
-    .4byte 0x00210F00
+    .4byte STORED_GHOSTS
 .L_pool_06036914:
     .4byte 0x0000F10D
 .L_pool_06036918:
@@ -115,6 +115,6 @@ pack_ghost:
 .L_save_place_06036930:
     .4byte save_place
 .L_pool_06036934:
-    .4byte 0x0021FF00
+    .4byte GHOST_SAVE
 .L_pool_06036938:
     .4byte SHARED_GHOST_TIMES

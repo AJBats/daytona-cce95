@@ -183,89 +183,89 @@ DAT_0602A860:
     .2byte 0xFFFF
     .balign 4
 .L_pool_0602A948:
-    .4byte 0x00240000
+    .4byte MES
 .L_pool_0602A94C:
-    .4byte 0x00247DC4
+    .4byte MES1_MAP
 .L_pool_0602A950:
-    .4byte 0x00247DC0
+    .4byte MES1_SIZE
 .L_pool_0602A954:
-    .4byte 0x00240000
+    .4byte MES
 .L_pool_0602A958:
-    .4byte 0x00244BC4
+    .4byte MES2_MAP
 .L_pool_0602A95C:
-    .4byte 0x00244BC0
+    .4byte MES2_SIZE
 .L_pool_0602A960:
-    .4byte 0x00240000
+    .4byte MES
 .L_pool_0602A964:
-    .4byte 0x00242744
+    .4byte MES3_MAP
 .L_pool_0602A968:
-    .4byte 0x00242740
+    .4byte MES3_SIZE
 .L_pool_0602A96C:
-    .4byte 0x00240000
+    .4byte MES
 .L_pool_0602A970:
-    .4byte 0x00243D04
+    .4byte MES4_MAP
 .L_pool_0602A974:
-    .4byte 0x00243D00
+    .4byte MES4_SIZE
 .L_pool_0602A978:
-    .4byte 0x00240000
+    .4byte MES
 .L_pool_0602A97C:
-    .4byte 0x00247844
+    .4byte MES5_MAP
 .L_pool_0602A980:
-    .4byte 0x00247840
+    .4byte MES5_SIZE
 .L_pool_0602A984:
-    .4byte 0x00240000
+    .4byte MES
 .L_pool_0602A988:
-    .4byte 0x00242E44
+    .4byte MES6_MAP
 .L_pool_0602A98C:
-    .4byte 0x00242E40
+    .4byte MES6_SIZE
 .L_pool_0602A990:
-    .4byte 0x00240000
+    .4byte MES
 .L_pool_0602A994:
-    .4byte 0x00244204
+    .4byte MES7_MAP
 .L_pool_0602A998:
-    .4byte 0x00244200
+    .4byte MES7_SIZE
 .L_pool_0602A99C:
-    .4byte 0x00240000
+    .4byte MES
 .L_pool_0602A9A0:
-    .4byte 0x002439C4
+    .4byte MES8_MAP
 .L_pool_0602A9A4:
-    .4byte 0x002439C0
+    .4byte MES8_SIZE
 .L_pool_0602A9A8:
-    .4byte 0x00240000
+    .4byte MES
 .L_pool_0602A9AC:
-    .4byte 0x00245A44
+    .4byte MES9_MAP
 .L_pool_0602A9B0:
-    .4byte 0x00245A40
+    .4byte MES9_SIZE
 .L_pool_0602A9B4:
-    .4byte 0x00240000
+    .4byte MES
 .L_pool_0602A9B8:
-    .4byte 0x0024DA44
+    .4byte MES10_MAP
 .L_pool_0602A9BC:
-    .4byte 0x0024DA40
+    .4byte MES10_SIZE
 .L_pool_0602A9C0:
-    .4byte 0x00240000
+    .4byte MES
 .L_pool_0602A9C4:
-    .4byte 0x00248984
+    .4byte MES11_MAP
 .L_pool_0602A9C8:
-    .4byte 0x00248980
+    .4byte MES11_SIZE
 .L_pool_0602A9CC:
-    .4byte 0x00240000
+    .4byte MES
 .L_pool_0602A9D0:
-    .4byte 0x00248A44
+    .4byte MES12_MAP
 .L_pool_0602A9D4:
-    .4byte 0x00248A40
+    .4byte MES12_SIZE
 .L_pool_0602A9D8:
-    .4byte 0x00240000
+    .4byte MES
 .L_pool_0602A9DC:
-    .4byte 0x00251A04
+    .4byte MES13_MAP
 .L_pool_0602A9E0:
-    .4byte 0x00251A00
+    .4byte MES13_SIZE
 .L_pool_0602A9E4:
-    .4byte 0x00240000
+    .4byte MES
 .L_pool_0602A9E8:
-    .4byte 0x00245C84
+    .4byte MES14_MAP
 .L_pool_0602A9EC:
-    .4byte 0x00245C80
+    .4byte MES14_SIZE
 .L_0602A9F0:
     mov.l .L_pool_0602AAC0, r4
     mov.l .L_pool_0602AAC4, r13
@@ -387,58 +387,58 @@ DAT_0602A860:
     .2byte 0x0200
     .balign 4
 .L_pool_0602AAC0:
-    .4byte 0x00240000
+    .4byte MES
 .L_pool_0602AAC4:
-    .4byte 0x0024D9C4
+    .4byte MES15_MAP
 .L_pool_0602AAC8:
-    .4byte 0x0024D9C0
+    .4byte MES15_SIZE
 .L_pool_0602AACC:
-    .4byte 0x00240000
+    .4byte MES
 .L_pool_0602AAD0:
-    .4byte 0x00244344
+    .4byte MES16_MAP
 .L_pool_0602AAD4:
-    .4byte 0x00244340
+    .4byte MES16_SIZE
 .L_pool_0602AAD8:
-    .4byte 0x00240000
+    .4byte MES
 .L_pool_0602AADC:
-    .4byte 0x00245484
+    .4byte MES17_MAP
 .L_pool_0602AAE0:
-    .4byte 0x00245480
+    .4byte MES17_SIZE
 .L_pool_0602AAE4:
-    .4byte 0x00240000
+    .4byte MES
 .L_pool_0602AAE8:
-    .4byte 0x00246044
+    .4byte MES18_MAP
 .L_pool_0602AAEC:
-    .4byte 0x00246040
+    .4byte MES18_SIZE
 .L_pool_0602AAF0:
-    .4byte 0x00240000
+    .4byte MES
 .L_pool_0602AAF4:
-    .4byte 0x00248304
+    .4byte MES19_MAP
 .L_pool_0602AAF8:
-    .4byte 0x00248300
+    .4byte MES19_SIZE
 .L_pool_0602AAFC:
-    .4byte 0x00240000
+    .4byte MES
 .L_pool_0602AB00:
-    .4byte 0x0024A2C4
+    .4byte MES20_MAP
 .L_pool_0602AB04:
-    .4byte 0x0024A2C0
+    .4byte MES20_SIZE
 .L_pool_0602AB08:
-    .4byte 0x25E20000
+    .4byte CHARS_BACK
 .L_copy_bytes_0602AB0C:
     .4byte copy_bytes
 .L_pool_0602AB10:
-    .4byte 0x25E64000
+    .4byte MAP_NBG0
 .L_fill_map_char_0602AB14:
     .4byte fill_map_char
 .L_pool_0602AB18:
-    .4byte 0x25E66000
+    .4byte MAP_NBG0_RIGHT
 .L_answer_yes_0602AB1C:
     .4byte answer_yes
 .L_pool_0602AB20:
-    .4byte 0x00220C80
+    .4byte MES_BG_SIZE
 .L_pool_0602AB24:
-    .4byte 0x25E30000
+    .4byte CHARS_MESSAGE
 .L_pool_0602AB28:
-    .4byte 0x00220000
+    .4byte MES_BG
 .L_put_box_256_0602AB2C:
     .4byte put_box_256

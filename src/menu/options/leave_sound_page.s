@@ -52,9 +52,9 @@ leave_sound_page:
     .2byte 0xFFFF
     .balign 4
 .L_pool_06032F20:
-    .4byte 0x25E00000
+    .4byte CHARS_TEXT
 .L_pool_06032F24:
-    .4byte 0x25E68000
+    .4byte MAP_NBG3
 .L_draw_picture_06032F28:
     .4byte draw_picture
 .L_pool_06032F2C:
@@ -63,7 +63,7 @@ leave_sound_page:
     .4byte main_tasks_init
     /* == Ultimate: bgm_menu == */
 .L_pool_06032F34:
-    .4byte 0x002AD5F0  /* the track table, was 0603FCF8 */
+    .4byte OPT_OUR_SONG_TRACKS  /* the track table, was 0603FCF8 */
 .L_pool_06032F38:
     .4byte main_play_cd_once
 .L_pool_06032F3C:
@@ -85,11 +85,11 @@ leave_sound_page:
 .L_clear_layers_06032F5C:
     .4byte clear_layers
 .L_pool_06032F60:
-    .4byte 0x0026C164
+    .4byte OPT_ROWS_SIZE
 .L_pool_06032F64:
-    .4byte 0x25E0A000
+    .4byte CHARS_OPTIONS
 .L_pool_06032F68:
-    .4byte 0x00264B04
+    .4byte OPT_ROWS_CHARS
 .L_copy_bytes_06032F6C:
     .4byte copy_bytes
 .L_light_option_rows_06032F70:

@@ -8,4 +8,4 @@ FUN_0602D67C:
     .2byte 0x0000
     .balign 4
 .L_pool_0602D684:
-    .4byte 0x0609A6C4
+    .4byte LIB_MODEL_SPACE

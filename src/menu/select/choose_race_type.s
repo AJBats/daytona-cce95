@@ -55,25 +55,25 @@ choose_race_type:
 .L_pool_0602C00C:
     .4byte SHARED_MODE
 .L_pool_0602C010:
-    .4byte 0x25E10000
+    .4byte CHARS_CAR_1
 .L_pool_0602C014:
-    .4byte 0x25E68000
+    .4byte MAP_NBG3
 .L_pool_0602C018:
-    .4byte 0x25E6A000
+    .4byte MAP_NBG3_RIGHT
 .L_pool_0602C01C:
-    .4byte 0x0028CDBC
+    .4byte SELECT_TYPES_SIZE
 .L_pool_0602C020:
-    .4byte 0x25E00000
+    .4byte CHARS_TEXT
 .L_pool_0602C024:
-    .4byte 0x002862DA
+    .4byte SELECT_TYPES_CHARS
 .L_pool_0602C028:
-    .4byte 0x002C7738
+    .4byte XBAND_BOOST_NOTE_SIZE
 .L_pool_0602C02C:
-    .4byte 0x25E0C000
+    .4byte CHARS_OTHER_CONSOLE
 .L_pool_0602C030:
-    .4byte 0x002C5638
+    .4byte XBAND_BOOST_NOTE_CHARS
 .L_pool_0602C034:
-    .4byte 0x002C799C
+    .4byte XBAND_BOOST_NOTE_COLOURS
 .L_select_countdown_0602C038:
     .4byte select_countdown
 .L_load_start_picture_0602C03C:
@@ -282,7 +282,7 @@ choose_race_type:
 .L_pool_0602C1AC:
     .4byte SHARED_DISC_GHOST
 .L_pool_0602C1B0:
-    .4byte 0x0020DF00
+    .4byte DISC_GHOST
 .L_pool_0602C1B4:
     .4byte main_load_file
 .L_pool_0602C1B8:

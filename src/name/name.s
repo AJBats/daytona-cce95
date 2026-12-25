@@ -1,5 +1,7 @@
 /* The name program, its files in order. */
+    .include "src/memory.s"
     .include "src/shared.s"
+    .include "src/name/memory.s"
     .text
     .include "src/name/name/name_frame.s"
     .include "src/name/name/enter_initials.s"
@@ -166,7 +168,7 @@
     .include "src/name/asm/FUN_0602E260.s"
     .include "src/name/asm/FUN_0602E268.s"
     .include "src/name/records/records_scroll.s"
-    .include "src/name/results/draw_car_word.s"
+    .include "src/name/results/draw_car_icon.s"
     .include "src/name/asm/FUN_0602E45C.s"
     .include "src/name/asm/load_saves.s"
     .include "src/name/asm/has_save_file.s"

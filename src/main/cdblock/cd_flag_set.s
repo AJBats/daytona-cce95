@@ -21,17 +21,17 @@ cd_flag_set:
     .2byte 0xFFFF
     .balign 4
 .L_pool_06009818:
-    .4byte 0x06000340
+    .4byte SYS_SETSCUIM
 .L_pool_0600981C:
     .4byte 0x0000BFFF
 .L_pool_06009820:
-    .4byte 0x06000CCC
+    .4byte KERNEL_DISC_IS
 .L_pool_06009824:
-    .4byte 0x0600026C
+    .4byte SYS_EXECDMP
 .L_pool_06009828:
-    .4byte 0x0600029C
+    .4byte KERNEL_CHECK_DISC
 .L_pool_0600982C:
-    .4byte 0x06000320
+    .4byte SYS_CHGSYSCK
 .L_cd_init_06009830:
     .4byte cd_init
 .L_cd_get_flags_06009834:

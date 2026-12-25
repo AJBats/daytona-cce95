@@ -1,5 +1,7 @@
 /* The backup program, its files in order. */
+    .include "src/memory.s"
     .include "src/shared.s"
+    .include "src/backup/memory.s"
     .text
     .include "src/backup/check/check_frame.s"
     .include "src/backup/check/hurry_logos.s"

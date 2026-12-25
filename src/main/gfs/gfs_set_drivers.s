@@ -19,7 +19,7 @@ gfs_set_drivers:
     .2byte 0xFFFF
     .balign 4
 .L_pool_0600B1C4:
-    .4byte 0x06000CCC
+    .4byte KERNEL_DISC_IS
 .L_cdr_reserve_last_part_0600B1C8:
     .4byte cdr_reserve_last_part
 .L_gfs_go_root_0600B1CC:
@@ -27,7 +27,7 @@ gfs_set_drivers:
 .L_gfs_memory_0600B1D0:
     .4byte gfs_memory
 .L_pool_0600B1D4:
-    .4byte 0x06000CCE
+    .4byte KERNEL_DISC_IS_2
 .L_drive_step_0600B1D8:
     .4byte drive_step
 .L_drive_stop_0600B1DC:

@@ -13,7 +13,7 @@ unused_do_nothing:
 .L_load_sounds_0601949C:
     .4byte load_sounds
 .L_pool_060194A0:
-    .4byte 0x06028000
+    .4byte OVERLAY
 .L_load_file_060194A4:
     .4byte load_file
 .L_bkup_bin_name_060194A8:
@@ -27,7 +27,7 @@ unused_do_nothing:
 .L_race_bin_name_060194B8:
     .4byte race_bin_name
 .L_pool_060194BC:
-    .4byte 0x00220000
+    .4byte LOAD_PLACE
 .L_named_bin_name_060194C0:
     .4byte named_bin_name
 .L_name_bin_name_060194C4:

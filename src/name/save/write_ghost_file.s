@@ -135,9 +135,9 @@ write_ghost_file:
 .L_pool_0602BC8C:
     .4byte 0x0000F111
 .L_pool_0602BC90:
-    .4byte 0x20100063
+    .4byte SMPC_SF
 .L_pool_0602BC94:
-    .4byte 0x2010001F
+    .4byte SMPC_COMREG
 .L_save_devices_0602BC98:
     .4byte save_devices
 .L_backup_write_0602BC9C:

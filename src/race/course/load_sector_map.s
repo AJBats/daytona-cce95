@@ -138,6 +138,6 @@ load_sector_map:
 .L_pool_06033A6C:
     .4byte csx_2_blk_text
 .L_pool_06033A70:
-    .4byte 0x060ED100
+    .4byte SECTOR_MAP_FILE
 .L_sector_map_load_06033A74:
     .4byte sector_map_load

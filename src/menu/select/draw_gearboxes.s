@@ -8,7 +8,7 @@ draw_gearboxes:
     nop
     .balign 4
 .L_pool_0602FAEC:
-    .4byte 0x002BA004
+    .4byte SELECT_OUR_CODE_GEARBOXES
     /* draw_gearboxes after its first steps, which tools/car_pictures.py's code has done. */
     .global draw_gearboxes_rest
 draw_gearboxes_rest:

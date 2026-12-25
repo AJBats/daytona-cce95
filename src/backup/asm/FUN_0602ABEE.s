@@ -75,19 +75,19 @@ FUN_0602ABEE:
     .2byte 0xFFFF
     .balign 4
 .L_pool_0602AC70:
-    .4byte 0x25E20000
+    .4byte CHARS_BACK
 .L_pool_0602AC74:
-    .4byte 0x25E64000
+    .4byte MAP_NBG0
 .L_fill_map_char_0602AC78:
     .4byte fill_map_char
 .L_pool_0602AC7C:
-    .4byte 0x25E66000
+    .4byte MAP_NBG0_RIGHT
 .L_load_colours_0602AC80:
     .4byte load_colours
 .L_pool_0602AC84:
-    .4byte 0x002218EA
+    .4byte MES_BG_COLOURS_2
 .L_pool_0602AC88:
-    .4byte 0x002216EA
+    .4byte MES_BG_COLOURS_1
 .L_colour_cycle_place_0602AC8C:
     .4byte colour_cycle_place
 .L_colour_cycle_speed_0602AC90:

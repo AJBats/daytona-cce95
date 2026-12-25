@@ -176,7 +176,7 @@ choose_car:
     .2byte 0x0009
     .balign 4
 .L_pool_0602EE34:
-    .4byte 0x002BA008
+    .4byte SELECT_OUR_CODE_3
     /* Player 1's car list after up is pressed. tools/car_pictures.py's code comes back here, and at
      * the next names that say so. */
     .global car_list_1p_up
@@ -702,7 +702,7 @@ car_list_1p_done:
     nop
     .balign 4
 .L_pool_0602F1D8:
-    .4byte 0x002BA00C
+    .4byte SELECT_OUR_CODE_4
     /* Player 2's car list after up is pressed. tools/car_pictures.py's code comes back here. */
     .global car_list_2p_up
 car_list_2p_up:

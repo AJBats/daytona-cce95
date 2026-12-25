@@ -20,23 +20,23 @@ FUN_06030564:
     .2byte 0xFFFF
     .balign 4
 .L_pool_06030584:
-    .4byte 0x002852FC
+    .4byte SELECT_BEGINNER_MAP
 .L_pool_06030588:
-    .4byte 0x25E00000
+    .4byte CHARS_TEXT
 .L_pool_0603058C:
-    .4byte 0x25E60000
+    .4byte MAP_NBG2
 .L_draw_picture_06030590:
     .4byte draw_picture
 .L_menu_state_06030594:
     .4byte menu_state
 .L_pool_06030598:
-    .4byte 0x0028523C
+    .4byte SELECT_PLAYERS_MAP
 .L_pool_0603059C:
-    .4byte 0x002850AA
+    .4byte SELECT_GRIP_MAP
 .L_pool_060305A0:
-    .4byte 0x00284FEA
+    .4byte SELECT_ACCELERATION_MAP
 .L_pool_060305A4:
-    .4byte 0x0028517C
+    .4byte SELECT_MAX_SPEED_MAP
 .L_car_1_cycle_place_060305A8:
     .4byte car_1_cycle_place
 .L_car_1_cycle_speed_060305AC:

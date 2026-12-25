@@ -31,11 +31,11 @@ pause_menu_draw:
 .L_pool_0602E12C:
     .4byte main_divide_long
 .L_pool_0602E130:
-    .4byte 0x25E6A004
+    .4byte HUD_SCREEN + 2*2
 .L_pool_0602E134:
-    .4byte 0x25E6A002
+    .4byte HUD_SCREEN + 1*2
 .L_pool_0602E138:
-    .4byte 0x002E120E
+    .4byte SIGN_LIST_DIGITS
 .L_divide_long_0602E13C:
     .4byte divide_long
 .L_CARS_0602E140:
@@ -43,11 +43,11 @@ pause_menu_draw:
 .L_TWO_PLAYER_0602E144:
     .4byte TWO_PLAYER
 .L_pool_0602E148:
-    .4byte 0x25E6A034
+    .4byte HUD_SCREEN + 26*2
 .L_pool_0602E14C:
-    .4byte 0x002E105E
+    .4byte SIGN_GEAR_DIGITS
 .L_pool_0602E150:
-    .4byte 0x25E6A418
+    .4byte HUD_SCREEN + 8*0x80 + 12*2
 .L_clear_tiles_0602E154:
     .4byte clear_tiles
 .L_0602E158:

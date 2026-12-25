@@ -35,11 +35,11 @@ unused_course_picture_fade_step:
 .L_pool_0602CF10:
     .4byte main_remove_vblank_routine
 .L_pool_0602CF14:
-    .4byte 0x25F80114
+    .4byte VDP2_COAR
 .L_pool_0602CF18:
-    .4byte 0x25F80116
+    .4byte VDP2_COAG
 .L_pool_0602CF1C:
-    .4byte 0x25F80118
+    .4byte VDP2_COAB
 .L_course_picture_fade_0602CF20:
     .4byte course_picture_fade
 .L_course_picture_blend_0602CF24:

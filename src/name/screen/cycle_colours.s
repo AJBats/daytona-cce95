@@ -76,11 +76,11 @@ cycle_colours:
 .L_pool_0602A204:
     .4byte 0x0000FF01
 .L_pool_0602A208:
-    .4byte 0x25F80114
+    .4byte VDP2_COAR
 .L_pool_0602A20C:
-    .4byte 0x25F80116
+    .4byte VDP2_COAG
 .L_pool_0602A210:
-    .4byte 0x25F80118
+    .4byte VDP2_COAB
 .L_pool_0602A214:
     .4byte main_set_frame_rate
 .L_commands_to_vdp1_0602A218:

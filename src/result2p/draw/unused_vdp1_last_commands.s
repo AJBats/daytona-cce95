@@ -20,4 +20,4 @@ unused_vdp1_last_commands:
     .2byte 0x8000
     .balign 4
 .L_pool_0602CF18:
-    .4byte 0x0609A6B8
+    .4byte LIB_COMMAND_LAST

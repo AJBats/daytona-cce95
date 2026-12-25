@@ -67,7 +67,7 @@ pad_port_get:
 .L_set_interrupt_routine_0600BC38:
     .4byte set_interrupt_routine
 .L_pool_0600BC3C:
-    .4byte 0x06000344
+    .4byte SYS_CHGSCUIM
 .L_pad_port_state_0600BC40:
     .4byte pad_port_state
 .L_pad_port_mode_0600BC44:
@@ -205,7 +205,7 @@ pad_port_get:
 .L_reset_button_calls_0600BD30:
     .4byte reset_button_calls
 .L_pool_0600BD34:
-    .4byte 0x20100061
+    .4byte SMPC_SR
 .L_pad_port_calls_0600BD38:
     .4byte pad_port_calls
 .L_pad_port_every_0600BD3C:

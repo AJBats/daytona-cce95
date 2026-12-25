@@ -37,7 +37,7 @@ link_send_pads:
 .L_link_sent_packets_06008608:
     .4byte link_sent_packets
 .L_pool_0600860C:
-    .4byte 0x20000000
+    .4byte THROUGH
 .L_link_state_06008610:
     .4byte link_state
 .L_link_pads_out_06008614:

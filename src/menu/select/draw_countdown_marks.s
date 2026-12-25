@@ -43,19 +43,19 @@ draw_countdown_marks:
     .2byte 0x00F0
     .balign 4
 .L_pool_0602D468:
-    .4byte 0x00220000
+    .4byte START_PICTURE
 .L_pool_0602D46C:
-    .4byte 0x00231E04
+    .4byte START4_MAP
 .L_pool_0602D470:
-    .4byte 0x00231E00
+    .4byte START4_SIZE
 .L_pool_0602D474:
-    .4byte 0x002327A4
+    .4byte START4_COLOURS
 .L_pool_0602D478:
-    .4byte 0x25E20000
+    .4byte CHARS_BACK
 .L_copy_bytes_0602D47C:
     .4byte copy_bytes
 .L_pool_0602D480:
-    .4byte 0x25E64000
+    .4byte MAP_NBG0
 .L_put_map_box_256_0602D484:
     .4byte put_map_box_256
 .L_load_colours_0602D488:
@@ -71,14 +71,14 @@ draw_countdown_marks:
 .L_rows_to_settings_0602D49C:
     .4byte rows_to_settings
 .L_pool_0602D4A0:
-    .4byte 0x25E60000
+    .4byte MAP_NBG2
 .L_clear_box_0602D4A4:
     .4byte clear_box
 .L_pool_0602D4A8:
-    .4byte 0x25E09000
+    .4byte CHARS_DIGITS
 .L_pool_0602D4AC:
-    .4byte 0x002C55C4
+    .4byte XBAND_BRACKET_LEFT_MAP
 .L_draw_picture_0602D4B0:
     .4byte draw_picture
 .L_pool_0602D4B4:
-    .4byte 0x002C55EE
+    .4byte XBAND_BRACKET_RIGHT_MAP

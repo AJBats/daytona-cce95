@@ -56,11 +56,11 @@ draw_course_by_direction_slave:
     nop
     .balign 4
 .L_pool_0602A6C8:
-    .4byte 0xFFFFFE92
+    .4byte SH2_CCR
 .L_render_context_select_0602A6CC:
     .4byte render_context_select
 .L_pool_0602A6D0:
-    .4byte 0x06005100
+    .4byte SLAVE_ROUTINE
 .L_pool_0602A6D4:
     .4byte SECTORS_DRAWN + 0x20000000  /* past the cache */
 .L_pool_0602A6D8:

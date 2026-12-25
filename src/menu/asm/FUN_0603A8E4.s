@@ -43,16 +43,16 @@ FUN_0603A8E4:
     .2byte 0x0C00
     .balign 4
 .L_pool_0603A92C:
-    .4byte 0x0601B000
+    .4byte COMMANDS
 .L_pool_0603A930:
-    .4byte 0x25C00000
+    .4byte VDP1_VRAM
 .L_pool_0603A934:
     .4byte DAT_06057888 + 0x20000000
 .L_pool_0603A938:
-    .4byte 0x25FE0000
+    .4byte SCU_D0R
 .L_pool_0603A93C:
-    .4byte 0x06021000
+    .4byte COMMANDS_SLAVE
 .L_pool_0603A940:
-    .4byte 0x25C06000
+    .4byte VDP1_COMMANDS_SLAVE
 .L_pool_0603A944:
     .4byte .L_06057C88 + 0x20000000

@@ -68,13 +68,13 @@ choose_two_player_number:
     .2byte 0xFFFF
     .balign 4
 .L_pool_0602C7C8:
-    .4byte 0x00286064
+    .4byte SELECT_SEC_MAP
 .L_pool_0602C7CC:
-    .4byte 0x0028601C
+    .4byte SELECT_PLAYER_MAP
 .L_pool_0602C7D0:
-    .4byte 0x002862C8
+    .4byte SELECT_ARROW_UP_MAP
 .L_pool_0602C7D4:
-    .4byte 0x002862B6
+    .4byte SELECT_ARROW_DOWN_MAP
 .L_number_highest_0602C7D8:
     .4byte number_highest
 .L_clear_box_0602C7DC:
@@ -223,17 +223,17 @@ choose_two_player_number:
     .2byte 0xFFFF
     .balign 4
 .L_pool_0602C8E0:
-    .4byte 0x25E00000
+    .4byte CHARS_TEXT
 .L_pool_0602C8E4:
-    .4byte 0x25E60000
+    .4byte MAP_NBG2
 .L_pool_0602C8E8:
-    .4byte 0x0028619E
+    .4byte SELECT_TIME_LAG_MAP
 .L_draw_picture_0602C8EC:
     .4byte draw_picture
 .L_pool_0602C8F0:
     .4byte SHARED_LEAD_SECONDS
 .L_pool_0602C8F4:
-    .4byte 0x00285E5C
+    .4byte SELECT_DELAY_TIME_MAP
 .L_pool_0602C8F8:
     .4byte SHARED_HANDICAP
 .L_select_substep_0602C8FC:

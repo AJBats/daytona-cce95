@@ -55,7 +55,7 @@ dma_end_2:
 .L_set_interrupt_routine_06009BB4:
     .4byte set_interrupt_routine
 .L_pool_06009BB8:
-    .4byte 0x06000310
+    .4byte SYS_SETSINT
 .L_dma_old_scu_routines_06009BBC:
     .4byte dma_old_scu_routines
 .L_dma_running_1_06009BC0:

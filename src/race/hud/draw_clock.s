@@ -52,9 +52,9 @@ draw_clock:
 .L_pool_0602DB04:
     .4byte main_divide_long
 .L_pool_0602DB08:
-    .4byte 0x25E6A100
+    .4byte HUD_SCREEN + 2*0x80
 .L_pool_0602DB0C:
-    .4byte 0x002E1000
+    .4byte SIGN_LAP_DIGITS
 .L_divide_long_0602DB10:
     .4byte divide_long
 .L_pool_0602DB14:

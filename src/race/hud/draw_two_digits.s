@@ -60,21 +60,21 @@ draw_two_digits:
 .L_pool_0602E000:
     .4byte HUD_HIDDEN
 .L_pool_0602E004:
-    .4byte 0x002E1236
+    .4byte SIGN_TIME_DIGITS_RED
 .L_pool_0602E008:
-    .4byte 0x002E1250
+    .4byte SIGN_MINUTE_RED
 .L_pool_0602E00C:
-    .4byte 0x002E1252
+    .4byte SIGN_SECOND_RED
 .L_pool_0602E010:
-    .4byte 0x002E1222
+    .4byte SIGN_TIME_DIGITS_YELLOW
 .L_pool_0602E014:
-    .4byte 0x002E124C
+    .4byte SIGN_MINUTE_YELLOW
 .L_pool_0602E018:
-    .4byte 0x002E124E
+    .4byte SIGN_SECOND_YELLOW
 .L_pool_0602E01C:
     .4byte main_divide_unsigned
 .L_pool_0602E020:
-    .4byte 0x25E6A004
+    .4byte HUD_SCREEN + 2*2
 .L_pool_0602E024:
     .4byte main_modulo_unsigned
 .L_pool_0602E028:
@@ -85,8 +85,8 @@ draw_two_digits:
     .2byte 0xA000
     .balign 4
 .L_pool_0602E030:
-    .4byte 0x002E124A
+    .4byte SIGN_TIME_BLANK
 .L_divide_long_0602E034:
     .4byte divide_long
 .L_pool_0602E038:
-    .4byte 0x25E6A002
+    .4byte HUD_SCREEN + 1*2

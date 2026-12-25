@@ -20,10 +20,10 @@ draw_view_two_player_slave:
     nop
     .balign 4
 .L_pool_0602AE64:
-    .4byte 0xFFFFFE92
+    .4byte SH2_CCR
 .L_render_context_select_0602AE68:
     .4byte render_context_select
 .L_pool_0602AE6C:
-    .4byte 0x06005100
+    .4byte SLAVE_ROUTINE
 .L_draw_view_two_player_0602AE70:
     .4byte draw_view_two_player

@@ -24,4 +24,4 @@ FUN_0602D96A:
 .L_pool_0602D98C:
     .4byte main_divide_long
 .L_pool_0602D990:
-    .4byte 0x25E60000
+    .4byte MAP_NBG2

@@ -60,9 +60,9 @@ init_and_load_crash_screen:
     .2byte 0x0009
     .balign 4
 .L_pool_060059B0:
-    .4byte 0x00200000
+    .4byte CRASH_FILE
 .L_pool_060059B4:
-    .4byte 0x20200000
+    .4byte CRASH_FILE_THROUGH
 .L_load_file_060059B8:
     .4byte load_file
 .L_pool_060059BC:

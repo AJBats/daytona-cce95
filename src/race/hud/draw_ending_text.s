@@ -1,5 +1,5 @@
 /* draw_ending_text: CCE's 0602F32A-0602F349
- * Clears the screen and puts up a text of five lines for the ending. */
+ * Clears the screen and puts up Congratulations! for the ending. */
     .global draw_ending_text
 draw_ending_text:
     mov #0x0, r3

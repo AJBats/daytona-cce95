@@ -19,6 +19,6 @@ coach_speaking:
     nop
     .balign 4
 .L_pool_06007D8C:
-    .4byte 0x25A0078C
+    .4byte SOUND_CONTROL_6
 .L_pool_06007D90:
-    .4byte 0x25A0078E
+    .4byte SOUND_CONTROL_7

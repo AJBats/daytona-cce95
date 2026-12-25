@@ -130,19 +130,19 @@ message_step:
 .L_message_ticks_0602A6C0:
     .4byte message_ticks
 .L_pool_0602A6C4:
-    .4byte 0x25F80114
+    .4byte VDP2_COAR
 .L_pool_0602A6C8:
-    .4byte 0x25F80116
+    .4byte VDP2_COAG
 .L_pool_0602A6CC:
-    .4byte 0x25F80118
+    .4byte VDP2_COAB
 .L_pool_0602A6D0:
-    .4byte 0x00220000
+    .4byte MES_BG
 .L_mes_bg_dat_name_0602A6D4:
     .4byte mes_bg_dat_name
 .L_pool_0602A6D8:
     .4byte main_load_file
 .L_pool_0602A6DC:
-    .4byte 0x00240000
+    .4byte MES
 .L_message_number_0602A6E0:
     .4byte message_number
 .L_message_files_0602A6E4:

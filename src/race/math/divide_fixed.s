@@ -18,4 +18,4 @@ divide_fixed:
     .2byte 0x0009
     .balign 4
 .L_pool_060481A4:
-    .4byte 0xFFFFFF00
+    .4byte SH2_DVSR

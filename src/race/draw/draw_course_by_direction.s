@@ -139,7 +139,7 @@ draw_course_by_direction:
 .L_pool_0602A644:
     .4byte main_wait_slave
 .L_pool_0602A648:
-    .4byte 0x06005100
+    .4byte SLAVE_ROUTINE
 .L_pool_0602A64C:
     .4byte SLAVE_MATRICES
 .L_draw_course_by_direction_slave_0602A650:

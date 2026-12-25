@@ -87,9 +87,9 @@ fill_nbg0_row:
 .L_modulo_06028708:
     .4byte modulo
 .L_pool_0602870C:
-    .4byte 0x00220000
+    .4byte ROLL_MAP
 .L_pool_06028710:
-    .4byte 0x25E64000
+    .4byte MAP_NBG0
 .L_06028714:
     mov.w r5, @r7
 .L_06028716:

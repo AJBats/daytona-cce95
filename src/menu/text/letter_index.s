@@ -56,13 +56,13 @@ letter_index:
     .2byte 0x00C9
     .balign 4
 .L_pool_06029478:
-    .4byte 0x25F00000
+    .4byte COLOUR_RAM
 .L_pool_0602947C:
-    .4byte 0x25E09000
+    .4byte CHARS_DIGITS
 .L_pool_06029480:
-    .4byte 0x00285C08
+    .4byte SELECT_SMALL_DIGITS_MAP
 .L_pool_06029484:
-    .4byte 0x25E60000
+    .4byte MAP_NBG2
 .L_06029488:
     mov #0x27, r0
     rts

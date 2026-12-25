@@ -341,7 +341,7 @@ car_setup:
 .L_pool_060351AC:
     .4byte DAT_0604F85C
 .L_pool_060351B0:
-    .4byte 0x00224000
+    .4byte GROUND_UPPER
 .L_TWO_CARS_060351B4:
     .4byte TWO_CARS
 .L_ghost_input_step_060351B8:

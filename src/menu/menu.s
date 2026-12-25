@@ -1,5 +1,7 @@
 /* The menu program, its files in order. */
+    .include "src/memory.s"
     .include "src/shared.s"
+    .include "src/menu/memory.s"
     .text
     .include "src/menu/title/menu_frame.s"
     .include "src/menu/screen/setup_vdp2.s"
@@ -175,7 +177,7 @@
     .include "src/menu/records/has_stored_lap.s"
     .include "src/menu/records/load_records_colours.s"
     .include "src/menu/records/records_scroll.s"
-    .include "src/menu/records/draw_car_word.s"
+    .include "src/menu/records/draw_car_icon.s"
     .include "src/menu/fade/fade_step.s"
     .include "src/menu/fade/start_fade_in.s"
     .include "src/menu/fade/start_fade_out.s"

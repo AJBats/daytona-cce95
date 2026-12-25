@@ -11,4 +11,4 @@ cache_clear:
     .2byte 0x0000
     .balign 4
 .L_pool_0602B228:
-    .4byte 0xFFFFFE92
+    .4byte SH2_CCR

@@ -149,7 +149,7 @@ times_task:
 .L_pool_06028224:
     .4byte 0x000080C3
 .L_pool_06028228:
-    .4byte 0x25F80000
+    .4byte VDP2_TVMD
 .L_time_left_0602822C:
     .4byte time_left
 .L_countdown_column_06028230:

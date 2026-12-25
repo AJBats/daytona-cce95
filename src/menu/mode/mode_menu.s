@@ -197,7 +197,7 @@ DAT_06029F18:
 .L_select_state_0602A014:
     .4byte select_state
 .L_pool_0602A018:
-    .4byte 0x25F8010A
+    .4byte VDP2_CCRNB
 .L_0602A01C:
     mov.l .L_mode_blend_high_0602A144, r2
     mov.w r5, @r2
@@ -364,39 +364,39 @@ DAT_06029F18:
 .L_clear_layers_0602A14C:
     .4byte clear_layers
 .L_pool_0602A150:
-    .4byte 0x0023F372
+    .4byte TITLED_MODES_COLOURS
 .L_load_colours_0602A154:
     .4byte load_colours
 .L_pool_0602A158:
-    .4byte 0x0023A7C4
+    .4byte TITLED_TITLE_COLOURS
 .L_pool_0602A15C:
-    .4byte 0x00238140
+    .4byte TITLED_TITLE_SIZE
 .L_pool_0602A160:
-    .4byte 0x25E20000
+    .4byte CHARS_BACK
 .L_pool_0602A164:
-    .4byte 0x00220000
+    .4byte TITLED
 .L_copy_bytes_0602A168:
     .4byte copy_bytes
 .L_pool_0602A16C:
-    .4byte 0x25E66000
+    .4byte MAP_NBG0_RIGHT
 .L_pool_0602A170:
-    .4byte 0x25E64000
+    .4byte MAP_NBG0
 .L_pool_0602A174:
-    .4byte 0x00238144
+    .4byte TITLED_TITLE_MAP
 .L_put_full_map_0602A178:
     .4byte put_full_map
 .L_pool_0602A17C:
-    .4byte 0x25F8010A
+    .4byte VDP2_CCRNB
 .L_pool_0602A180:
-    .4byte 0x25F80020
+    .4byte VDP2_BGON
 .L_pool_0602A184:
     .4byte 0x0000C000
 .L_pool_0602A188:
-    .4byte 0x25F80036
+    .4byte VDP2_PNCN3
 .L_set_nbg3_scroll_0602A18C:
     .4byte set_nbg3_scroll
 .L_pool_0602A190:
-    .4byte 0x25F800CE
+    .4byte VDP2_WPEY1
 .L_set_window_0602A194:
     .4byte set_window
 .L_start_fade_in_0602A198:
@@ -764,7 +764,7 @@ DAT_06029F18:
 .L_DAT_0602FA84_0602A420:
     .4byte DAT_0602FA84
 .L_pool_0602A424:
-    .4byte 0x060B0000
+    .4byte PICS95
     .balign 4
 .L_pool_0602A434:
     .4byte SHARED_WON_SKILL_1
@@ -779,7 +779,7 @@ DAT_06029F18:
 .L_pool_0602A448:
     .4byte main_queue_file
 .L_pool_0602A44C:
-    .4byte 0x00250000
+    .4byte MODE_FILE
 DAT_0602A450:
     .4byte rec_dat_name_1140
     .4byte opt_dat_name
@@ -1083,37 +1083,37 @@ DAT_0602A450:
 .L_clear_layers_0602A684:
     .4byte clear_layers
 .L_pool_0602A688:
-    .4byte 0x25F80108
+    .4byte VDP2_CCRNA
 .L_pool_0602A68C:
-    .4byte 0x25E20000
+    .4byte CHARS_BACK
 .L_pool_0602A690:
-    .4byte 0x25E66000
+    .4byte MAP_NBG0_RIGHT
 .L_pool_0602A694:
-    .4byte 0x25E64000
+    .4byte MAP_NBG0
 .L_pool_0602A698:
-    .4byte 0x00238144
+    .4byte TITLED_TITLE_MAP
 .L_put_full_map_0602A69C:
     .4byte put_full_map
 .L_pool_0602A6A0:
-    .4byte 0x002421D8
+    .4byte TITLED_PRESS_START_SIZE
 .L_pool_0602A6A4:
-    .4byte 0x25E00000
+    .4byte CHARS_TEXT
 .L_pool_0602A6A8:
-    .4byte 0x002412B8
+    .4byte TITLED_PRESS_START_CHARS
 .L_copy_bytes_0602A6AC:
     .4byte copy_bytes
 .L_pool_0602A6B0:
-    .4byte 0x25E60000
+    .4byte MAP_NBG2
 .L_pool_0602A6B4:
-    .4byte 0x002421DC
+    .4byte TITLED_PRESS_START_MAP
 .L_draw_picture_0602A6B8:
     .4byte draw_picture
 .L_pool_0602A6BC:
-    .4byte 0x002422CC
+    .4byte TITLED_PRESS_START_COLOURS
 .L_load_colours_0602A6C0:
     .4byte load_colours
 .L_pool_0602A6C4:
-    .4byte 0x0023A7C4
+    .4byte TITLED_TITLE_COLOURS
 .L_set_window_0602A6C8:
     .4byte set_window
 .L_set_nbg0_scroll_0602A6CC:

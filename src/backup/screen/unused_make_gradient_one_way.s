@@ -132,7 +132,7 @@ unused_make_gradient_one_way:
     mov.l @r15+, r14
     .balign 4
 .L_pool_0602BED8:
-    .4byte 0x25F00000
+    .4byte COLOUR_RAM
 .L_unused_divide_long_0602BEDC:
     .4byte unused_divide_long
 .L_pool_0602BEE0:

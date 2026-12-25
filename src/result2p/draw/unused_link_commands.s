@@ -82,15 +82,15 @@ FUN_0602CC82:
     .2byte 0x01AC
     .balign 4
 .L_pool_0602CCA8:
-    .4byte 0x0609A6B8
+    .4byte LIB_COMMAND_LAST
 .L_pool_0602CCAC:
     .4byte main_wait_slave
 .L_pool_0602CCB0:
-    .4byte 0xFFFFFE92
+    .4byte SH2_CCR
 .L_pool_0602CCB4:
-    .4byte 0x0609A6C0
+    .4byte LIB_TWO_VIEWS
 .L_pool_0602CCB8:
-    .4byte 0x26003F00
+    .4byte SLAVE_LIST_END_THROUGH
 .L_FUN_0602CC82_0602CCBC:
     .4byte FUN_0602CC82
 .L_pool_0602CCC0:
@@ -100,7 +100,7 @@ FUN_0602CC82:
 .L_pool_0602CCC8:
     .4byte 0x00000A00
 .L_pool_0602CCCC:
-    .4byte 0x0601B000
+    .4byte COMMANDS
 .L_pool_0602CCD0:
     .4byte DAT_06064FFC + 0x20000000
 .L_0602CCD4:

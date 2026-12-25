@@ -1,5 +1,7 @@
 /* The ending program, its files in order. */
+    .include "src/memory.s"
     .include "src/shared.s"
+    .include "src/ending/memory.s"
     .include "src/ending/names.s"
     .text
     .include "src/ending/ending/ending_frame.s"

@@ -35,15 +35,15 @@ FUN_0602AB80:
     .2byte 0x0000
     .balign 4
 .L_pool_0602AB8C:
-    .4byte 0x26003F00
+    .4byte SLAVE_LIST_END_THROUGH
 .L_pool_0602AB90:
-    .4byte 0x0609A678
+    .4byte LIB_MATRICES_SLAVE
 .L_pool_0602AB94:
     .4byte 0x21000000
     .byte 0xFF, 0xFF, 0xFE, 0x92
     .balign 4
 .L_pool_0602AB9C:
-    .4byte 0x06003F00
+    .4byte SLAVE_LIST_END
 FUN_0602ABA0:
     mov.l r13, @-r15
     mov.l r12, @-r15

@@ -74,9 +74,9 @@ draw_option_rows:
     .2byte 0xFFFF
     .balign 4
 .L_pool_06032340:
-    .4byte 0x25E40000
+    .4byte CHARS_PICTURE
 .L_pool_06032344:
-    .4byte 0x25E6C000
+    .4byte MAP_NBG1
 .L_clear_box_256_06032348:
     .4byte clear_box_256
 .L_put_box_256_0603234C:
@@ -84,19 +84,19 @@ draw_option_rows:
 .L_pool_06032350:
     .4byte main_pad_types
 .L_pool_06032354:
-    .4byte 0x002ACD68
+    .4byte OPT_PAD_02_MAP
 .L_pool_06032358:
-    .4byte 0x002AC368
+    .4byte OPT_PAD_13_MAP
 .L_pool_0603235C:
-    .4byte 0x002AC868
+    .4byte OPT_PAD_16_MAP
 .L_option_rows_06032360:
     .4byte option_rows
 .L_draw_picture_06032364:
     .4byte draw_picture
 .L_pool_06032368:
-    .4byte 0x25E0A000
+    .4byte CHARS_OPTIONS
 .L_pool_0603236C:
-    .4byte 0x25E60000
+    .4byte MAP_NBG2
 .L_draw_option_rows_06032370:
     .4byte draw_option_rows
 .L_pool_06032374:

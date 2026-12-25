@@ -11,4 +11,4 @@ unused_render_context_slave:
 .L_DAT_060335A4_060334B8:
     .4byte DAT_060335A4
 .L_pool_060334BC:
-    .4byte 0x06057C00
+    .4byte RENDER_SLAVE

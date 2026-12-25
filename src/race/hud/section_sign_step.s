@@ -135,40 +135,40 @@ section_sign_step:
 .L_pool_0602E4E8:
     .4byte BEST_LAP_DONE
 .L_pool_0602E4EC:
-    .4byte 0x25E6A418
+    .4byte HUD_SCREEN + 8*0x80 + 12*2
 .L_pool_0602E4F0:
-    .4byte 0x002E1418
+    .4byte SIGN_TIME_EXTENSION
 .L_put_tiles_0602E4F4:
     .4byte put_tiles
 .L_PLAYER_RECORD_0602E4F8:
     .4byte PLAYER_RECORD
 .L_pool_0602E4FC:
-    .4byte 0x002E1470
+    .4byte SIGN_BEST_LAP_SIGN
 .L_pool_0602E500:
-    .4byte 0x002E145C
+    .4byte SIGN_LAP_TIME_SIGN
 .L_pool_0602E504:
-    .4byte 0x25E6A51E
+    .4byte HUD_SCREEN + 10*0x80 + 15*2
 .L_pool_0602E508:
     .4byte LAST_LAP_TIME
 .L_pool_0602E50C:
-    .4byte 0x25E6A596
+    .4byte HUD_SCREEN + 11*0x80 + 11*2
 .L_pool_0602E510:
     .4byte main_divide_unsigned
 .L_pool_0602E514:
-    .4byte 0x25E6A5A2
+    .4byte HUD_SCREEN + 11*0x80 + 17*2
 .L_pool_0602E518:
     .4byte main_modulo_unsigned
 .L_pool_0602E51C:
-    .4byte 0x25E6A5AE
+    .4byte HUD_SCREEN + 11*0x80 + 23*2
 .L_pool_0602E520:
-    .4byte 0x25E6A59E
+    .4byte HUD_SCREEN + 11*0x80 + 15*2
 .L_pool_0602E524:
-    .4byte 0x002E14D4
+    .4byte SIGN_BIG_MINUTE
 .L_pool_0602E528:
-    .4byte 0x25E6A5AA
+    .4byte HUD_SCREEN + 11*0x80 + 21*2
 .L_pool_0602E52C:
-    .4byte 0x002E14DC
+    .4byte SIGN_BIG_SECOND
 .L_pool_0602E530:
-    .4byte 0x25E6A416
+    .4byte HUD_SCREEN + 8*0x80 + 11*2
 .L_clear_tiles_0602E534:
     .4byte clear_tiles

@@ -90,7 +90,7 @@ autopilot_step:
 .L_cache_clear_06035264:
     .4byte cache_clear
 .L_pool_06035268:
-    .4byte 0x060FFB00
+    .4byte AUTOPILOT_1
 .L_autopilot_from_car_0603526C:
     .4byte autopilot_from_car
 .L_autopilot_car_step_06035270:
@@ -161,4 +161,4 @@ autopilot_step:
     .2byte 0x0234
     .balign 4
 .L_pool_060352E4:
-    .4byte 0x060FFA00
+    .4byte AUTOPILOT_2

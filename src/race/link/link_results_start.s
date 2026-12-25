@@ -50,7 +50,7 @@ link_results_start:
 .L_pool_06034788:
     .4byte LINK_WAIT_TICKS
 .L_pool_0603478C:
-    .4byte 0x20000000
+    .4byte THROUGH
 .L_pool_06034790:
     .4byte main_link_state
 .L_pool_06034794:

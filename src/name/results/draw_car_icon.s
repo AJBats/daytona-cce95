@@ -1,10 +1,10 @@
-/* draw_car_word: CCE's 06034948-06034AEB
- * Draws car r4's short name (0-0A) at column r6, row r7. */
-    .global draw_car_word
-draw_car_word:
+/* draw_car_icon: CCE's 0602E2B8-0602E45B
+ * Draws the small picture of car r4 (0-0A) at column r6, row r7 of the map r5. */
+    .global draw_car_icon
+draw_car_icon:
     mov.l r14, @-r15
     extu.w r7, r14
-    mov.l .L_pool_06034990, r0
+    mov.l .L_pool_0602E300, r0
     mov.l r13, @-r15
     mov.l r12, @-r15
     extu.w r6, r13
@@ -12,157 +12,157 @@ draw_car_word:
     mov.l r10, @-r15
     mov.l r9, @-r15
     mov #0x3, r10
-    mov.l .L_pool_06034988, r11
+    mov.l .L_pool_0602E2F8, r11
     mov r5, r9
-    mov.l .L_draw_picture_0603498C, r12
+    mov.l .L_draw_picture_0602E2FC, r12
     mov.l r8, @-r15
     sts.l pr, @-r15
     add #-0x4, r15
-    mov.w .L_wpool_06034984, r8
+    mov.w .L_wpool_0602E2F4, r8
     mov.l r0, @r15
     exts.b r4, r0
     mov #0xB, r1
     cmp/hs r1, r0
-    bf .L_06034978
-    bra .L_06034A92
+    bf .L_0602E2E8
+    bra .L_0602E402
     nop
-.L_06034978:
+.L_0602E2E8:
     shll r0
     mov r0, r1
-    mova DAT_06034994, r0
+    mova DAT_0602E304, r0
     mov.w @(r0, r1), r0
     braf r0
     nop
-.L_base_06034984:
-.L_wpool_06034984:
+.L_base_0602E2F4:
+.L_wpool_0602E2F4:
     .2byte 0x00A0
     .2byte 0xFFFF
     .balign 4
-.L_pool_06034988:
-    .4byte 0x25E00000
-.L_draw_picture_0603498C:
+.L_pool_0602E2F8:
+    .4byte CHARS_TEXT
+.L_draw_picture_0602E2FC:
     .4byte draw_picture
-.L_pool_06034990:
-    .4byte 0x00270942
+.L_pool_0602E300:
+    .4byte NAMED_HORSE_2_SMALL_MAP
     .balign 4
-DAT_06034994:
-    .2byte .L_060349AA - .L_base_06034984
-    .2byte .L_060349BE - .L_base_06034984
-    .2byte .L_060349D2 - .L_base_06034984
-    .2byte .L_060349E8 - .L_base_06034984
-    .2byte .L_060349FE - .L_base_06034984
-    .2byte .L_06034A14 - .L_base_06034984
-    .2byte .L_06034A2A - .L_base_06034984
-    .2byte .L_06034A3E - .L_base_06034984
-    .2byte .L_06034A7E - .L_base_06034984
-    .2byte .L_06034A52 - .L_base_06034984
-    .2byte .L_06034A68 - .L_base_06034984
-.L_060349AA:
+DAT_0602E304:
+    .2byte .L_0602E31A - .L_base_0602E2F4
+    .2byte .L_0602E32E - .L_base_0602E2F4
+    .2byte .L_0602E342 - .L_base_0602E2F4
+    .2byte .L_0602E358 - .L_base_0602E2F4
+    .2byte .L_0602E36E - .L_base_0602E2F4
+    .2byte .L_0602E384 - .L_base_0602E2F4
+    .2byte .L_0602E39A - .L_base_0602E2F4
+    .2byte .L_0602E3AE - .L_base_0602E2F4
+    .2byte .L_0602E3EE - .L_base_0602E2F4
+    .2byte .L_0602E3C2 - .L_base_0602E2F4
+    .2byte .L_0602E3D8 - .L_base_0602E2F4
+.L_0602E31A:
     mov #0x5, r3
-    mov.l .L_pool_06034AC4, r4
+    mov.l .L_pool_0602E434, r4
     mov r14, r7
     mov.l r8, @-r15
     mov r13, r6
     mov.l r11, @-r15
     mov.l r10, @-r15
     mov.l r3, @-r15
-    bra .L_06034AA6
+    bra .L_0602E416
     mov r9, r5
-.L_060349BE:
+.L_0602E32E:
     mov #0x5, r3
-    mov.l .L_pool_06034AC8, r4
+    mov.l .L_pool_0602E438, r4
     mov r14, r7
     mov.l r8, @-r15
     mov r13, r6
     mov.l r11, @-r15
     mov.l r10, @-r15
     mov.l r3, @-r15
-    bra .L_06034AA6
+    bra .L_0602E416
     mov r9, r5
-.L_060349D2:
+.L_0602E342:
     mov #0x5, r2
-    mov.l .L_pool_06034ACC, r4
+    mov.l .L_pool_0602E43C, r4
     mov r14, r7
-    mov.w .L_wpool_06034ABE, r3
+    mov.w .L_wpool_0602E42E, r3
     mov r13, r6
     mov.l r3, @-r15
     mov.l r11, @-r15
     mov.l r10, @-r15
     mov.l r2, @-r15
-    bra .L_06034AA6
+    bra .L_0602E416
     mov r9, r5
-.L_060349E8:
-    mov.w .L_wpool_06034AC0, r2
+.L_0602E358:
+    mov.w .L_wpool_0602E430, r2
     mov #0x5, r3
-    mov.l .L_pool_06034AD0, r4
+    mov.l .L_pool_0602E440, r4
     mov r14, r7
     mov.l r2, @-r15
     mov r13, r6
     mov.l r11, @-r15
     mov.l r10, @-r15
     mov.l r3, @-r15
-    bra .L_06034AA6
+    bra .L_0602E416
     mov r9, r5
-.L_060349FE:
+.L_0602E36E:
     mov #0x5, r2
-    mov.l .L_pool_06034AD4, r4
+    mov.l .L_pool_0602E444, r4
     mov r14, r7
-    mov.w .L_wpool_06034ABE, r3
+    mov.w .L_wpool_0602E42E, r3
     mov r13, r6
     mov.l r3, @-r15
     mov.l r11, @-r15
     mov.l r10, @-r15
     mov.l r2, @-r15
-    bra .L_06034AA6
+    bra .L_0602E416
     mov r9, r5
-.L_06034A14:
-    mov.w .L_wpool_06034AC0, r2
+.L_0602E384:
+    mov.w .L_wpool_0602E430, r2
     mov #0x5, r3
-    mov.l .L_pool_06034AD8, r4
+    mov.l .L_pool_0602E448, r4
     mov r14, r7
     mov.l r2, @-r15
     mov r13, r6
     mov.l r11, @-r15
     mov.l r10, @-r15
     mov.l r3, @-r15
-    bra .L_06034AA6
+    bra .L_0602E416
     mov r9, r5
-.L_06034A2A:
+.L_0602E39A:
     mov #0x5, r3
-    mov.l .L_pool_06034ADC, r4
+    mov.l .L_pool_0602E44C, r4
     mov r14, r7
     mov.l r8, @-r15
     mov r13, r6
     mov.l r11, @-r15
     mov.l r10, @-r15
     mov.l r3, @-r15
-    bra .L_06034AA6
+    bra .L_0602E416
     mov r9, r5
-.L_06034A3E:
+.L_0602E3AE:
     mov #0x5, r3
-    mov.l .L_pool_06034AE0, r4
+    mov.l .L_pool_0602E450, r4
     mov r14, r7
     mov.l r8, @-r15
     mov r13, r6
     mov.l r11, @-r15
     mov.l r10, @-r15
     mov.l r3, @-r15
-    bra .L_06034AA6
+    bra .L_0602E416
     mov r9, r5
-.L_06034A52:
+.L_0602E3C2:
     mov #0x5, r2
-    mov.l .L_pool_06034AE4, r4
+    mov.l .L_pool_0602E454, r4
     mov r14, r7
-    mov.w .L_wpool_06034AC2, r3
+    mov.w .L_wpool_0602E432, r3
     mov r13, r6
     mov.l r3, @-r15
     mov.l r11, @-r15
     mov.l r10, @-r15
     mov.l r2, @-r15
-    bra .L_06034AA6
+    bra .L_0602E416
     mov r9, r5
-.L_06034A68:
-    mov.w .L_wpool_06034AC2, r2
+.L_0602E3D8:
+    mov.w .L_wpool_0602E432, r2
     mov #0x5, r3
     mov.l r2, @-r15
     mov r14, r7
@@ -171,22 +171,22 @@ DAT_06034994:
     mov.l r10, @-r15
     mov.l r3, @-r15
     mov.l @(16, r15), r4
-    bra .L_06034AA6
+    bra .L_0602E416
     mov r9, r5
-.L_06034A7E:
+.L_0602E3EE:
     mov #0x5, r2
-    mov.l .L_pool_06034AE8, r4
+    mov.l .L_pool_0602E458, r4
     mov r14, r7
     mov.l r8, @-r15
     mov r13, r6
     mov.l r11, @-r15
     mov.l r10, @-r15
     mov.l r2, @-r15
-    bra .L_06034AA6
+    bra .L_0602E416
     mov r9, r5
-.L_06034A92:
+.L_0602E402:
     mov #0x5, r3
-    mov.w .L_wpool_06034AC2, r2
+    mov.w .L_wpool_0602E432, r2
     mov r14, r7
     mov.l r2, @-r15
     mov r13, r6
@@ -195,7 +195,7 @@ DAT_06034994:
     mov.l r10, @-r15
     mov.l r3, @-r15
     mov.l @(16, r15), r4
-.L_06034AA6:
+.L_0602E416:
     jsr @r12
     nop
     add #0x14, r15
@@ -208,30 +208,30 @@ DAT_06034994:
     mov.l @r15+, r13
     rts
     mov.l @r15+, r14
-.L_wpool_06034ABE:
+.L_wpool_0602E42E:
     .2byte 0x00C0
-.L_wpool_06034AC0:
+.L_wpool_0602E430:
     .2byte 0x00B0
-.L_wpool_06034AC2:
+.L_wpool_0602E432:
     .2byte 0x00D0
     .balign 4
-.L_pool_06034AC4:
-    .4byte 0x00270870
-.L_pool_06034AC8:
-    .4byte 0x00270852
-.L_pool_06034ACC:
-    .4byte 0x002708AC
-.L_pool_06034AD0:
-    .4byte 0x002708E8
-.L_pool_06034AD4:
-    .4byte 0x002708CA
-.L_pool_06034AD8:
-    .4byte 0x0027088E
-.L_pool_06034ADC:
-    .4byte 0x00270906
-.L_pool_06034AE0:
-    .4byte 0x00270834
-.L_pool_06034AE4:
-    .4byte 0x00270924
-.L_pool_06034AE8:
-    .4byte 0x00270960
+.L_pool_0602E434:
+    .4byte NAMED_HORNET_SMALL_MAP
+.L_pool_0602E438:
+    .4byte NAMED_GALLOP_SMALL_MAP
+.L_pool_0602E43C:
+    .4byte NAMED_MAX_SMALL_MAP
+.L_pool_0602E440:
+    .4byte NAMED_PHOENIX_SMALL_MAP
+.L_pool_0602E444:
+    .4byte NAMED_ORIOLE_SMALL_MAP
+.L_pool_0602E448:
+    .4byte NAMED_MAGIC_SMALL_MAP
+.L_pool_0602E44C:
+    .4byte NAMED_WOLF_SMALL_MAP
+.L_pool_0602E450:
+    .4byte NAMED_BALANCE_SMALL_MAP
+.L_pool_0602E454:
+    .4byte NAMED_HORSE_1_SMALL_MAP
+.L_pool_0602E458:
+    .4byte NAMED_DAYTONA_SMALL_MAP
