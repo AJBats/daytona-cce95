@@ -1,6 +1,7 @@
 """The race program for prove.py: the "before" it is held to, where the game enters it, what is data in it."""
 import bisect
 import collections
+import gzip
 import hashlib
 import io
 import json
@@ -10,6 +11,8 @@ import struct
 import subprocess
 import sys
 import tarfile
+import time
+import zlib
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 sys.path.insert(0, os.path.join(ROOT, 'tools'))
@@ -63,6 +66,38 @@ def shared(name):
     """build/proof/NAME of the main folder: one copy of the memory the tests start from, for every checkout."""
     main = os.path.dirname(os.path.abspath(os.path.join(ROOT, git('rev-parse', '--git-common-dir').decode().strip())))
     return os.path.join(main, 'build', 'proof', name)
+
+
+def patiently(do, *args):
+    """do(*args), again for up to 5 s while Windows refuses it: another test reads or swaps the file just now."""
+    for left in range(50, -1, -1):
+        try:
+            return do(*args)
+        except PermissionError:
+            if not left:
+                raise
+            time.sleep(0.1)
+
+
+def put(path, data):
+    """Writes a file of the shared ones in one go: a test that runs in another checkout reads the old one or the new."""
+    beside = f'{path}.{os.getpid()}'
+    with open(beside, 'wb') as f:
+        f.write(data)
+    try:
+        patiently(os.replace, beside, path)
+    except PermissionError:
+        os.remove(beside)
+        raise
+
+
+def unzip(path):
+    with patiently(open, path, 'rb') as f:
+        data = f.read()                         # and closed at once: put can't swap a file that is open
+    try:
+        return gzip.decompress(data)
+    except (EOFError, gzip.BadGzipFile, zlib.error) as e:
+        raise ValueError(f'{path} is damaged: {e}') from None
 
 
 def before():

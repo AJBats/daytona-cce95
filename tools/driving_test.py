@@ -33,6 +33,7 @@ import hashlib
 import multiprocessing
 import os
 import random
+import struct
 import sys
 import time
 
@@ -145,10 +146,23 @@ def check_ground(job):
         return str(e)
     if cut != new or open(os.path.join(ground_split.CUT, name), 'rb').read() != new:
         return f'{path} is not {uncut} as tools/ground_split.py cuts it'
+    if why := other_pieces(old, new):
+        return f'{path}: {why}'
     try:
         ground_split.check(old, new, random.Random(name))
     except AssertionError as e:
         return f'{path} gives another piece: {e}'
+
+
+def other_pieces(old, new):
+    """What the cut ground has otherwise than the uncut one before the lists, or None: the pieces have to be the same
+    bytes. Shares nothing with ground_split.py, which made the cut one."""
+    grids, load, pieces = 0x8000, 0x00220000, 0x8000
+    first, now = (min(p for p, in struct.iter_unpack('>I', d[:grids]) if p) - load for d in (old, new))
+    if now < first:
+        return f'its lists begin at {now:X}, among the pieces, which end at {first:X}'
+    at = next((i for i in range(pieces, first) if old[i] != new[i]), None)
+    return None if at is None else f'the piece at {at:X} is another'
 
 
 def check_data(files):
@@ -193,9 +207,9 @@ def moved(p, where):
 
 def drives(old, new, p, jobs, where, kept):
     pairs = moved(p, where)
-    rams = drive.rams()
-    if not rams:
-        return say(False, f'driving: no memory to start from in {drive.RAM}: driving_test.py --states DIR')
+    rams, bad = drive.rams(), drive.wrong()
+    if bad:
+        return say(False, f'driving: the moments in {drive.RAM} can\'t be used ({"; ".join(bad)}): driving_test.py --states DIR')
     t = time.time()
     setups = [(car, pad, gears) for car in range(11) for pad in range(3) for gears in range(2)]
     todo = [(old, new, pairs, rams[(i + i // len(rams)) % len(rams)], *s, i, TICKS, True, kept) for i, s in enumerate(setups)]
@@ -371,9 +385,30 @@ def check_rewritten_breaks(count, jobs, was, now):
     return ok
 
 
+def check_data_breaks():
+    """One height changed in each course's ground is caught, and moments that are missing or the same."""
+    missed = []
+    for name in ground_split.FILES:
+        old, new = (open(os.path.join(d, name), 'rb').read() for d in (ground_split.UNCUT, ground_split.CUT))
+        n = next(iter(ground_split.squares(old)))[0]                # a list; its first piece
+        at = 0x8000 + 52 * struct.unpack_from('>H', old, n + 2)[0] + 51
+        if not other_pieces(old, new[:at] + bytes([new[at] ^ 1]) + new[at + 1:]):
+            missed.append(name)
+    ok = say(not missed, 'break: one height changed in a course\'s ground is ' +
+             ('caught, in each of them' if not missed else f'UNNOTICED in {", ".join(missed)}'))
+    names = drive.rams()
+    moments = {n: race.unzip(os.path.join(drive.RAM, n + '.gz')) for n in names}
+    missed = [what for what, m in (('one is missing', {n: moments[n] for n in names[1:]}),
+                                   ('two are the same', {**moments, 'sea_30': moments['sea_10']}),
+                                   ('all are the same', dict.fromkeys(names, moments['sea_10']))) if not drive.faults(m)]
+    return ok & say(not missed, 'break: a moment that is missing or there twice is ' +
+                    ('caught' if not missed else f'UNNOTICED: {", ".join(missed)}'))
+
+
 def check_breaks(count, jobs, new, labels, was, now):
     t = time.time()
     ok = check_on_purpose(new, labels)
+    ok &= check_data_breaks()
     ok &= check_rewritten_breaks(count, jobs, was, now)
     with multiprocessing.Pool(jobs) as pool:
         for slip, why in pool.imap(try_cleanup, [None, *cleanup.SLIPS]):
@@ -438,17 +473,20 @@ def main():
     ap.add_argument('--jobs', type=int, default=max(1, (os.cpu_count() or 2) * 3 // 4))
     a = ap.parse_args()
     bot = os.path.join(os.path.dirname(os.path.dirname(drive.RAM)), 'bot')
-    if not drive.rams() and not a.states and os.path.isdir(os.path.join(bot, drive.COURSES['desert'])):
-        drive.keep(bot)
-    if a.states:
-        drive.keep(a.states)
-        print(f'{len(drive.rams())} in {drive.RAM}')
-        return
-    if a.rivals:
-        if a.disc:
-            rivals.make(a.disc, a.rivals)
-        rivals.keep(a.rivals)
-        print(f'{len(rivals.COURSES)} in {rivals.RAM}')
+    try:
+        if not os.path.isdir(drive.RAM) and not a.states and os.path.isdir(os.path.join(bot, drive.COURSES['desert'][0])):
+            drive.keep(bot)
+        if a.states:
+            drive.keep(a.states)
+            print(f'{len(drive.rams())} in {drive.RAM}')
+        if a.rivals:
+            if a.disc:
+                rivals.make(a.disc, a.rivals)
+            rivals.keep(a.rivals)
+            print(f'{len(rivals.COURSES)} in {rivals.RAM}')
+    except (OSError, ValueError) as e:
+        raise SystemExit(f'nothing kept: {e}')
+    if a.states or a.rivals:
         return
     new = open(a.race, 'rb').read()
     print(f'{a.race}: {len(new):,} bytes, SHA-1 {hashlib.sha1(new).hexdigest()}')

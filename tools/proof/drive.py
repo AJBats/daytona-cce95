@@ -28,29 +28,65 @@ KEYS_GAS, KEYS_BRAKE, ON_GAS_TRIGGER, ON_BRAKE_TRIGGER = 0x18, 0x1A, 0x80, 0x08
 EXTRA_BEFORE, EXTRA = 0x002FE7C0, 0x002FD740     # the save's extra part, where the before has it and where we do
 GAS, BRAKE, RIGHT, LEFT, UP, DOWN = 0x0100, 0x0200, 0x8000, 0x4000, 0x0080, 0x0008
 RAM = race.shared('ram')
-COURSES = {'desert': 'opt2_desert', 'dino': 'opt2_dino', 'np': 'opt2_np', 'sea': 'opt2_sea'}
+# A course: the folder of the bot's race on it, its ground; and which of that race's states are taken
+COURSES = {'desert': ('opt2_desert', 'CS4_COL.BIN'), 'dino': ('opt2_dino', 'CS1_COL.BIN'),
+           'np': ('opt2_np', 'CS3_COL.BIN'), 'sea': ('opt2_sea', 'CS2_COL.BIN')}
+MOMENTS = (10, 30)
 
 
 def from_state(path):
-    d = gzip.decompress(open(path, 'rb').read())
+    d = race.unzip(path)
     out = []
     for name in (b'\x08WorkRAMH', b'\x08WorkRAML'):
-        at = d.index(name + struct.pack('<I', 0x100000)) + len(name) + 4
+        at = d.find(name + struct.pack('<I', 0x100000)) + len(name) + 4
+        if at < len(name) + 4 or len(d) < at + 0x100000:
+            raise ValueError(f'{path} is damaged, or no save state of the Saturn\'s: it has no work RAM')
         out.append(np.frombuffer(d[at:at + 0x100000], '<u2').astype('>u2').tobytes())
     return b''.join(out)
 
 
 def keep(states):
     """Keeps the memory of two moments of the bot's race on each course, out of its save states."""
+    moments = {f'{course}_{n}': from_state(os.path.join(states, folder, 'states', f's{n:03d}.mcs'))
+               for course, (folder, _) in COURSES.items() for n in MOMENTS}
+    if bad := faults(moments):
+        raise ValueError('; '.join(bad))
     os.makedirs(RAM, exist_ok=True)
-    for course, folder in COURSES.items():
-        for n in (10, 30):
-            data = from_state(os.path.join(states, folder, 'states', f's{n:03d}.mcs'))
-            open(os.path.join(RAM, f'{course}_{n}.gz'), 'wb').write(gzip.compress(data, 6, mtime=0))
+    for name, ram in moments.items():
+        race.put(os.path.join(RAM, name + '.gz'), gzip.compress(ram, 6, mtime=0))
 
 
 def rams():
-    return sorted(f[:-3] for f in os.listdir(RAM) if f.endswith('.gz')) if os.path.isdir(RAM) else []
+    return sorted(f'{course}_{n}' for course in COURSES for n in MOMENTS)
+
+
+def faults(moments):
+    """What is wrong with {name: memory}, the moments the drives start from: all there, each on its course, no two alike."""
+    out, seen = [f'{n} isn\'t there' for n in rams() if n not in moments], {}
+    for name, ram in sorted(moments.items()):
+        try:
+            ground = cut_ground(ram, bytearray(0x100000))
+        except Stuck as e:
+            ground = str(e)
+        if ground != COURSES[name.split('_')[0]][1]:
+            out.append(f'{name} isn\'t on its course: {ground}')
+        if ram in seen:
+            out.append(f'{name} is the same as {seen[ram]}')
+        seen[ram] = name
+    return out
+
+
+def wrong():
+    """What is wrong with the moments that are kept."""
+    moments = {}
+    for name in rams():
+        path = os.path.join(RAM, name + '.gz')
+        try:
+            if os.path.exists(path):
+                moments[name] = race.unzip(path)
+        except ValueError as e:
+            return [str(e)]
+    return faults(moments)
 
 
 class Side:
@@ -122,7 +158,7 @@ def scenario(job):
     of its program it read)"""
     old, new, pairs, ram_name, car, controller, gearbox, seed, ticks, cut, kept = job
     name = f'{ram_name} car {car} controller {controller} {"MT" if gearbox else "AT"}'
-    ram = gzip.decompress(open(os.path.join(RAM, ram_name + '.gz'), 'rb').read())
+    ram = race.unzip(os.path.join(RAM, ram_name + '.gz'))
     where = pairs.get
     sides = [Side(old, ram, lambda a: a, kept[0]), Side(new, ram, where, kept[1])]
     if cut:     # new searches the cut squares; a before with a bit flipped has CCE's search

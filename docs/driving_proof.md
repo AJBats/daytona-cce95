@@ -67,6 +67,8 @@ The last is the jump into the search for the piece of ground under a point. The 
 squares into quarters). CCE's own test then runs on the piece found and gives the answer, and that test is in the proof. That the
 piece is the one CCE would have found is tested, not proven:
 
+- The pieces themselves are the same bytes in the cut file as in the uncut one. The test compares them without
+  `ground_split.py`, which could be the one that is wrong.
 - `ground_split.py --check`, which the test runs, compares old and new at some 302,000 points: random ones, and the
   pieces' corners and edges.
 - The 66 drives run the before on CCE's lists and this program on the cut ones.
@@ -204,6 +206,7 @@ A label from `tools/race_syms.py` that is gone fails too.
   build has to notice each. Sixteen mistakes are put in the source, one at a time. Twelve are in the rewritten files, six of
   them a label moved or added with the bytes unchanged: the comparison itself has to notice those twelve. Four are outside: a
   moved label at a file's end is the comparison's to notice, the others are the proof's. That takes some minutes.
+- One height changed in each course's ground has to be caught, and a moment of the drives' that is missing or there twice.
 - Mistakes in `ai_early.s` have to be caught: seven in its instructions, and each flag's address changed for another flag's.
 - A race of another course, or without its computer's cars, has to be refused.
 
@@ -224,7 +227,8 @@ The memory the tests start from is the game's, so it isn't in git. One copy, abo
 the main folder's `build/proof`, where the cleanup (docs/disk.md) never goes.
 
 `ram` holds the eight moments the drives start from. The test makes them from the driving bot's save states in the main
-folder's `build/bot` (`--states DIR` for another place), and fails if there are none.
+folder's `build/bot` (`--states DIR` for another place), and fails unless all eight are there, each on its course, no
+two the same.
 
 `ram_rivals` holds the five races with computer's cars, and the test fails without them. Each has to be on its own course,
 with all its computer's cars, and from a disc whose race program is laid out as the before's: else the pointers in its

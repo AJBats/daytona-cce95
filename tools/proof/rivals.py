@@ -61,11 +61,10 @@ def keep(folder):
     races = {c: drive.from_state(os.path.join(folder, c + '.mcs')) for c in COURSES}
     for course, ram in races.items():
         if why := isnt(course, ram):
-            raise SystemExit(f'{os.path.join(folder, course)}.mcs: {why}')
+            raise ValueError(f'{os.path.join(folder, course)}.mcs: {why}')
     os.makedirs(RAM, exist_ok=True)
     for course, ram in races.items():
-        with open(os.path.join(RAM, course + '.gz'), 'wb') as f:
-            f.write(gzip.compress(ram, 6, mtime=0))
+        race.put(os.path.join(RAM, course + '.gz'), gzip.compress(ram, 6, mtime=0))
 
 
 def isnt(course, ram):
@@ -95,16 +94,18 @@ def wrong():
     """What is wrong with the races that are kept."""
     out = []
     for course in COURSES:
-        if not os.path.exists(os.path.join(RAM, course + '.gz')):
+        try:
+            if why := isnt(course, load(course)):
+                out.append(f'{course}: {why}')
+        except FileNotFoundError:
             out.append(f'{course} isn\'t there')
-        elif why := isnt(course, load(course)):
-            out.append(f'{course}: {why}')
+        except ValueError as e:
+            out.append(str(e))
     return out
 
 
 def load(course):
-    with open(os.path.join(RAM, course + '.gz'), 'rb') as f:
-        return gzip.decompress(f.read())
+    return race.unzip(os.path.join(RAM, course + '.gz'))
 
 
 class Pair(CPU):
