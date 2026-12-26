@@ -12,11 +12,21 @@ ai_cars_slave:
     nop
 .L_0603E3A4:
     sts.l pr, @-r15
-.L_0603E3A6:
-    ldc r14, gbr
+    /* With the arcade's AI the cache is emptied once, not before each car, which had every car load the code anew. It
+     * is enough: no car's step reads another computer's car, and the other CPU changes nothing else it reads. */
     mov.l .L_pool_0603E450, r1
     mov #0x11, r0
     mov.b r0, @r1
+.L_0603E3A6:
+    ldc r14, gbr
+    mov.l .L_arcade_ai_slave, r1
+    mov.b @r1, r1
+    tst r1, r1
+    bf .L_ai_slave_keep_cache
+    mov.l .L_pool_0603E450, r1
+    mov #0x11, r0
+    mov.b r0, @r1
+.L_ai_slave_keep_cache:
     /* == Ultimate: ai_split == */
     mov r13, r0  /* the slave's loop: the others (its bt skips the master's) */
     tst #3, r0  /* tst #3,r0 */
@@ -58,5 +68,7 @@ ai_cars_slave:
     .4byte AI_CARS_FIRST
 .L_AI_CAR_COUNT_0603E44C:
     .4byte AI_CAR_COUNT
+.L_arcade_ai_slave:
+    .4byte ARCADE_AI + 14  /* 1 in a race with the arcade's */
 .L_pool_0603E450:
     .4byte SH2_CCR

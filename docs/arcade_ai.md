@@ -27,27 +27,39 @@ lane, and 896 is the middle.
 | 0x129EC | **Ranks.** Of the cars in race order, the 8 ahead of the player and the 8 behind get a rank, 8 for the nearest. Bits say who is within 32 m, who is just ahead (8 m), and which are the first two behind. With more than one machine linked it does nothing |
 | 0x13CCC | **The lane a car wants.** Below 100 km/h, or farther than 32 m from the player, its racing line's. Near the player: the grid's slow cars (class 0) spread out over the road beside the player; a car just ahead that is faster goes round what is before it, a slower one keeps its lane; the first two behind pull two lanes to the side; the rest go round a slower car, or into a faster one's lane within 10 m, its slipstream |
 | 0x13EB0 | **Going round a car.** Two lanes to its side, for a car within 20 m ahead and two lanes, until it is 6 m away |
+| 0x112A8 | **Back to its line.** A lane chosen near the player holds for 224 ticks (0x146 of the car), about 4 seconds. Then the car goes back to its own racing line, one of 8 a course |
 | 0x140F0 | **Changing lanes.** It speeds up and slows down sideways, at most 0.19 m a tick |
-| 0x1140C | **Catch-up.** About 1 km/h more for each segment the car is behind the player, less when ahead, inside limits by difficulty (from 63 down to 2 or 0), and up to 8 more or less by its place next to the player's |
-| 0x15D64 | **Spins ahead.** On the three easier difficulties, from the second lap (the fourth on the beginner course), a class 0 car 8 to 88 m ahead of the player spins, at most one every 320 ticks |
-| 0x15508 | **Contacts.** Two cars that touch at a difference of 100 km/h (85 after the first lap) both spin; at 158 they flip |
+| 0x1140C | **Speed.** The path's speed at that point x the car's own in the grid / 334 km/h, and catch-up: about 1 km/h more for each segment the car is behind the player, less when ahead, inside limits by difficulty (from 63 down to 2 or 0), and up to 8 more or less by its place next to the player's |
+| 0x15D64 | **Spins ahead.** On the three easier difficulties, once a car's lap count passes 4 on the beginner course and 2 on the others, a class 0 car 8 to 88 m ahead of the player spins, at most one every 320 ticks. Seaside has two laps, so there it never happens |
+| 0x15BE0 | **Off the road.** A car on grass at more than 100, 200 or 300 km/h by its class spins, and goes on 50 km/h slower than the player. One that meets ground of another kind, taken here for the walls, at more than 240 (class 0) or 310 km/h flips |
+| 0x15508 | **Contacts.** Two cars that touch at a difference of 100 km/h (85 after the first lap) both spin; at 158 they flip. With the player 120 and 160 (155) |
+| 0x15200, 0x15954 | **The shove.** A car that was hit slides on for 24 ticks, x0.75 a tick, and leaves its lane for 16 |
 
-Tables: the grid's classes are in the grid (byte 3 of 6 a car), the same bytes in CCE's. The path data is at
-0x02000000 + the table at 0x4770: 8 paths a course, chosen by place, each point with a lane and a speed.
+Tables: the grid is at 0x0281E3D4, 48 bytes a car: path +32, speed +40 (km/h), class +44. Only four cars of Three Seven's 39
+are class 0; CCE's own grid byte isn't the class. The path data is at
+0x02000000 + the table at 0x4770: 8 paths a course, chosen by place, each point of 28 bytes with its place (x +0, z +8) and a speed (+12).
 
 ## What arcade_ai does
 
-The ranks, the lanes, going round, the catch-up, the spins ahead and the contacts, once a tick on the master CPU
-before CCE's code moves the cars. CCE's code still does the rest: it follows its path, steers, changes the lane and
-works out the contact.
+All of the table above, once a tick on the master CPU before CCE's code moves the cars. CCE's code still does the
+rest: it follows its path, steers, moves the car across and works out the contact.
+
+`tools/arcade_speeds.py` writes `src/race/ai/arcade_speeds.h` from the ROM: the speed at each point of CCE's paths, the
+grid's speeds, classes and paths, and four of the eight racing lines (the others run close to one of them).
 
 What differs from the arcade:
 
-- **The lane away from the player** is CCE's, not the arcade's racing lines, which exist for three of the five courses only.
-- **Lanes are clamped** to the width CCE's path gives each point: some places are only 2 m to each side. The narrowest of the next six points counts.
-- **A lane change** takes the time CCE's `ai_lane_change_start` gives it.
-- **The difficulties:** CCE's three are the arcade's 1, 2 and 3 for the catch-up. The slow cars spin on the first two.
-- **Contacts between two computer's cars** count within 52 m of the player, CCE's own limit. The player's contacts are CCE's.
+- **National Park and Desert City** aren't in the arcade. Their speeds are our test driver's laps, and their lines lie 1 m apart.
+- **Seaside's road** isn't quite where CCE's is, so its lines are taken from the middle of the eight.
+- **A lane near the player is clamped** to the width CCE's path gives: the narrowest of the next six points counts. The arcade clamps to its 8 lanes everywhere.
+- **The difficulties:** CCE's three have the arcade's 0, 1 and 2 for the catch-up. The slow cars spin on all three.
+- **Contacts between two computer's cars** count within 52 m of the player, CCE's own limit.
+- **Walls** are CCE's: a car that was hit and has a wheel in one. What the arcade's ground flag for it is hasn't been settled.
+- **The player's car** drives as in CCE. How the arcade's differs hasn't been compared.
+
+Two things of CCE's stand aside in these races: ai_car_far_step held a car far from the player at the course's speed, so one left
+behind never caught up; and the CPUs drew every other car each. The slave now draws three in four, and each CPU empties
+its cache once for all the cars it drives, not before each (docs/cpu_trace.md).
 
 It runs only in one player's race against the computer. Two players on one console have no computer's cars. In Link Battle
 and XBAND each console works out every car by itself and nothing corrects a difference, and the arcade's own cars
@@ -55,5 +67,20 @@ don't do this when machines are linked either, so there the cars stay exactly CC
 
 Everything comes from the race's own state, so a replay should go as the race did. That hasn't been checked yet.
 
-It takes 0.15 to 0.33 ms of the master CPU a tick of 33.3 ms, in Mednafen: 0.33 on Three Seven Speedway with its 39 cars, 0.19 on
-Seaside Street Galaxy, 0.15 on Dinosaur Canyon. CCE's own step for the cars takes 1.3, 0.9 and 0.5 ms there.
+It takes some 0.75 ms of the master CPU in a tick of 33.3 ms on Three Seven Speedway with its 39 cars, in Mednafen slowed to the Saturn.
+
+## Races of the test driver, December 25, 2026
+
+About 2.5 minutes each, in Mednafen, one race each, before the two changes to the CPUs' work:
+
+| | spins | flips | cars within 32 m, mean |
+|---|---|---|---|
+| Three Seven, easy | 0 | 0 | 4.4 |
+| Three Seven, normal | 1 | 1 | 5.4 |
+| Three Seven, hard | 2 | 2 | 5.4 |
+| Dinosaur Canyon, normal | 4 | 4 | 1.5 |
+| Seaside, normal | 0 | 1 | 0.5 |
+| National Park, normal | 8 | 7 | 1.0 |
+| Desert City, normal | 1 | 0 | 2.4 |
+
+The arcade program itself hasn't been run to count its own.

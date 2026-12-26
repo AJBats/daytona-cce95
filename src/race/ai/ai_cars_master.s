@@ -35,11 +35,19 @@ ai_cars_master:
     nop
 .L_0603E350:
     sts.l pr, @-r15
+    mov.l .L_pool_0603E450, r1  /* as in ai_cars_slave */
+    mov #0x11, r0
+    mov.b r0, @r1
 .L_0603E352:
     ldc r14, gbr
+    mov.l .L_arcade_ai_slave, r1
+    mov.b @r1, r1
+    tst r1, r1
+    bf .L_ai_master_keep_cache
     mov.l .L_pool_0603E450, r1
     mov #0x11, r0
     mov.b r0, @r1
+.L_ai_master_keep_cache:
     /* == Ultimate: ai_split == */
     mov r13, r0  /* was mov.b @(193,gbr),r0 */
     tst #3, r0  /* tst #3,r0 (was tst r0,r0): every fourth car the master's */
@@ -64,9 +72,11 @@ ai_cars_master:
     mov r0, r14
     dt r13
     bf .L_0603E352
+    mov.l .L_pool_0603E450, r1  /* no lines of cars the slave is moving stay in the cache */
+    mov #0x11, r0
     lds.l @r15+, pr
     rts
-    nop
+    mov.b r0, @r1
     .balign 4
 .L_pool_0603E388:
     /* == Ultimate: attract == */

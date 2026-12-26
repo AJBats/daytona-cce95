@@ -165,6 +165,9 @@ ai_early_rest:
  * only while the slave is at work: r14 and r13 say where it stopped. */
 ai_early_cars:
     sts.l pr, @-r15
+    mov.l .L_ai_early_ccr, r1  /* as in ai_cars_slave */
+    mov #0x11, r0
+    mov.b r0, @r1
 ai_early_next:
     tst r13, r13
     bt ai_early_cars_done
@@ -179,9 +182,14 @@ ai_early_next:
     tst r0, r0
     bt ai_early_cars_done
 ai_early_run:
+    mov.l .L_ai_early_arcade, r1
+    mov.b @r1, r1
+    tst r1, r1
+    bf ai_early_keep_cache
     mov.l .L_ai_early_ccr, r1
     mov #0x11, r0
     mov.b r0, @r1
+ai_early_keep_cache:
     clrmac
     mov.b @(152, gbr), r0
     mov.l @(0, r14), r5
@@ -247,5 +255,7 @@ ai_early_cars_done:
     .4byte ai_cars_slave
 .L_ai_early_gate:
     .4byte attract_ai_gate
+.L_ai_early_arcade:
+    .4byte ARCADE_AI + 14  /* 1 in a race with the arcade's */
 .L_ai_early_ccr:
     .4byte SH2_CCR
