@@ -552,6 +552,8 @@
     .include "src/race/draw/set_lens.s"
     .include "src/race/draw/set_lens_context.s"
     .include "src/race/draw/draw_model_mode.s"
+    .include "src/race/draw/bucket_add_inline.s"
+    .include "src/race/draw/quad_inline.s"
     .include "src/race/draw/draw_model.s"
     .include "src/race/draw/draw_model_clipped.s"
     .include "src/race/draw/draw_model_begin.s"
