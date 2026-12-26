@@ -27,14 +27,9 @@ link_commands:
     mov.l .L_pool_060478A4, r0
     jsr @r0
     nop
-    mov.l .L_pool_060478A8, r4
-    mov.l .L_pool_060478AC, r5
-    bsr first_in_buckets
-    nop
-    mov.l r0, @-r15
     mov.w .L_wpool_06047888, r4
-    mov.l .L_pool_060478A8, r5
-    mov.l .L_pool_060478AC, r6
+    mov.l .L_pool_notes_split, r8
+    mov.l .L_pool_notes, r10
     bsr link_buckets
     nop
     mov.l .L_pool_060478B0, r1
@@ -51,8 +46,9 @@ link_commands:
     mov.b r0, @r1
     mov.l .L_pool_0604789C, r1
     mov.l @(4, r1), r4
+    mov.l .L_pool_master_first, r5  /* the far part's last command links on to the near part's first */
     bsr link_last_command
-    mov.l @r15+, r5
+    mov.w @r5, r5
     lds.l @r15+, pr
     rts
     nop

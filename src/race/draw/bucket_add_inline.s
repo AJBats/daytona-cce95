@@ -1,7 +1,8 @@
 /* bucket_add_inline: ours, not in CCE
  * A macro: bucket_add's steps, for the routine itself and for draw_model_clipped's own loop. In: r4 = the depth, r0 =
  * the polygon's first command's slot, r14 = the render context. \last: how many slots after the first its last command
- * is: a register, or nothing for a polygon of one command. Out: r0 = the last command's slot. Uses r1 to r4. */
+ * is: a register, or nothing for a polygon of one command. Out: r0 = the last command's slot. Uses r1 to r4.
+ * The first command in a bucket also leaves the note that linking goes by (bucket_scan.s). */
     .macro bucket_add_inline last
     mov.l @(32, r14), r2
     shlr8 r4
@@ -25,6 +26,11 @@
 .L_pool_bucket_commands\@:
     .4byte COMMANDS
 .Lbucket_empty\@:
+    mov.l @(36, r14), r0  /* BUCKET_NOTES */
+    shlr2 r4  /* the bucket's place / 8: a note a depth */
+    shlr r4
+    mov #1, r1
+    mov.b r1, @(r0, r4)
     mov r3, r0
     mov.w r0, @r2
 .Lbucket_tail\@:

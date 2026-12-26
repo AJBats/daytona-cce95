@@ -17,3 +17,6 @@ link_last_command:
 .L_06047982:
     rts
     mov.w r5, @r4
+    .balign 4
+.L_pool_0604799C:
+    .4byte COMMANDS_LINK

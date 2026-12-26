@@ -81,6 +81,8 @@
     .set BUCKETS, 0x06060000  /* the drawing order: 2560 depths of 8 bytes, a list for the master, one for the slave */
     .set BUCKETS_SECOND_VIEW, BUCKETS + 0x2800
     .set BUCKET_FLAGS, 0x06065000  /* where the buckets end: whether a bucket has anything: b for the master, b for the slave */
+    .set BUCKET_NOTES, BUCKET_FLAGS + 16  /* the race's use of the place: a byte a depth, 1 if it has a command. Either CPU writes it, link_buckets reads and clears it. The long before it is never 0 */
+    .set BUCKET_NOTES_SIZE, 2560
     .set MODELS, 0x06069000  /* the race's models. Each file goes on where the last one's list of pointers was */
 
     .set BACKUP_LIBRARY, 0x060A0000  /* where the BIOS unpacks its backup library, for the menu, name entry and backup programs */

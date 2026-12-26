@@ -1,25 +1,7 @@
 /* link_buckets_slave: CCE's 06047866-060478B7
  * The slave CPU's half of the depth buckets. */
 
-/* Ultimate, bucket_scan:
- * The depth buckets are linked into the command list faster: through the
- * cache, two to a loop.
- *
- * After both CPUs have drawn, each links half of the depth buckets into
- * VDP1's command list (06047748, a one-player race's: 2560 buckets at
- * 06060000-060627FF for the master, 06062800-06064FFF for the slave, a
- * word head and a word tail each, scanned from the top). Nearly all are
- * empty, and CCE read each cache-through, one bus read and a taken branch
- * a bucket: 2.6 ms on each CPU every tick in the Three Seven attract
- * (calibrated Mednafen). Both CPUs purge their caches right before the scan
- * (06047810, 06047868), and the drawing writes the buckets cache-through,
- * so read through the cache they are fresh and come four to a line; the
- * scan's clearing writes go through to memory as every write does, and the
- * next drawing uses the buckets cache-through again. The loop (bucket_scan.s)
- * takes two buckets a turn and branches out only
- * on a full one. The two-player scan (06047770) keeps its own literals and
- * loop.
- */
+/* After both CPUs have drawn, each links a part of the depths into VDP1's command list, the slave the far part. */
 
     .global link_buckets_slave
 link_buckets_slave:
@@ -29,8 +11,8 @@ link_buckets_slave:
     mov.b r0, @r1
     mov.l .L_pool_0604789C, r1
     mov.l @(4, r1), r4
-    mov.l .L_pool_060478B4, r5
-    mov.l .L_pool_060478AC, r6
+    mov.l .L_pool_notes_end, r8
+    mov.l .L_pool_notes_split, r10
     bsr link_buckets
     nop
     mov.l .L_pool_0604789C, r1
@@ -61,13 +43,13 @@ link_buckets_slave:
     .4byte link_buckets_slave
 .L_pool_060478A4:
     .4byte main_run_on_slave
-.L_pool_060478A8:
-    /* == Ultimate: bucket_scan == */
-    .4byte BUCKETS + 0x27FC  /* was 260627FC: the master's buckets, from the top */
-.L_pool_060478AC:
-    .4byte 0x00000A00
+.L_pool_notes:
+    .4byte BUCKET_NOTES
+.L_pool_notes_split:
+    .4byte BUCKET_NOTES + 768  /* the master links the depths before it, the slave those from it on: about as much work */
+.L_pool_master_first:
+    .4byte COMMANDS_LINK + 0x1BC * 8  /* the link of the command its half begins with */
 .L_pool_060478B0:
     .4byte COMMANDS
-.L_pool_060478B4:
-    /* == Ultimate: bucket_scan == */
-    .4byte BUCKETS_SECOND_VIEW + 0x27FC  /* was 26064FFC: the slave's */
+.L_pool_notes_end:
+    .4byte BUCKET_NOTES + BUCKET_NOTES_SIZE
