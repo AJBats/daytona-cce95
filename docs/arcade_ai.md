@@ -54,7 +54,7 @@ What differs from the arcade:
 - **The racing lines' speeds:** each of the eight has its own, and the outer ones are longer. A lap of the slowest takes 6% longer than the fastest's on Three Seven. Ours has one speed a point and each line's share of it (`path_shares`).
 - **Seaside's road** isn't quite where CCE's is, so its lines are taken from the middle of the eight.
 - **A lane near the player is clamped** to the width CCE's path gives: the narrowest of the next six points counts. The arcade clamps to its 8 lanes everywhere.
-- **The difficulties:** the arcade has one speed for its cars. Ours are the arcade's on normal; easy and hard scale every car's speed as CCE's levels do (0.90, 0.92 and 0.96 on Three Seven).
+- **The difficulty:** the arcade's is a setting in its test menu (backup byte 0x1D00020, copied to 0x5FE59C) that changes the time limits only, not its cars. Ours has normal's time limit.
 - **The view** is counted from the player's place and the path's direction, without the arcade's test for what a hill or a bend hides.
 - **Contacts between two computer's cars** count within 52 m of the player, CCE's own limit.
 - **Walls** are CCE's: a car that was hit and has a wheel in one. What the arcade's ground flag for it is hasn't been settled.
@@ -64,7 +64,9 @@ Two things of CCE's stand aside in these races: ai_car_far_step held a car far f
 behind never caught up; and the CPUs drew every other car each. The slave now draws five in eight, and each CPU empties
 its cache once for all the cars it drives, not before each (docs/cpu_trace.md).
 
-It runs only in one player's race against the computer. Two players on one console have no computer's cars. In Link Battle
+It runs only in one player's race against the computer with Options > DIFFICULTY at ARCADE, the fourth value (SHARED_SKILL 3, which fits the save's
+two bits). EASY, NORMAL and HARD have CCE's cars as they were. To the rest of the game ARCADE is normal: ai_cars_setup makes AI_LEVEL 1 of it
+and race_records_setup takes normal's time; a win counts as one on normal, since only 2 counts as hard. Two players on one console have no computer's cars. In Link Battle
 and XBAND each console works out every car by itself and nothing corrects a difference, and the arcade's own cars
 don't do this when machines are linked either, so there the cars stay exactly CCE's. The attract and the ending are CCE's too.
 
@@ -87,24 +89,22 @@ The two that touched and didn't crash caught the car's side. Before that day's f
 
 ## Races of the test driver, December 25, 2026
 
-About 2.5 minutes each, in Mednafen, one race each, before the two changes to the CPUs' work:
+About 2.5 minutes each, in Mednafen, one race each, at what is now ARCADE, before the two changes to the CPUs' work:
 
 | | spins | flips | cars within 32 m, mean |
 |---|---|---|---|
-| Three Seven, easy | 0 | 0 | 4.4 |
-| Three Seven, normal | 1 | 1 | 5.4 |
-| Three Seven, hard | 2 | 2 | 5.4 |
-| Dinosaur Canyon, normal | 4 | 4 | 1.5 |
-| Seaside, normal | 0 | 1 | 0.5 |
-| National Park, normal | 8 | 7 | 1.0 |
-| Desert City, normal | 1 | 0 | 2.4 |
+| Three Seven | 1 | 1 | 5.4 |
+| Dinosaur Canyon | 4 | 4 | 1.5 |
+| Seaside | 0 | 1 | 0.5 |
+| National Park | 8 | 7 | 1.0 |
+| Desert City | 1 | 0 | 2.4 |
 
 The arcade program itself hasn't been run to count its own.
 
 
 ## The field over a race, against the arcade
 
-Measured on the arcade itself: `tools/arcade_race.lua` drives its Three Seven in MAME and logs every car (2026-12-25). Metres, normal, our test driver in both; `cars together` is the most cars within 100 m of one of them.
+Measured on the arcade itself: `tools/arcade_race.lua` drives its Three Seven in MAME and logs every car (2026-12-25). Metres, our test driver in both; `cars together` is the most cars within 100 m of one of them.
 
 | | first to middle, 15 s | 60 s | 120 s | cars together, 60 to 140 s |
 |---|---|---|---|---|

@@ -91,7 +91,7 @@ in src/race. The old files are in git before the commit that removed them.
 
 | Change | Files under src/race |
 |---|---|
-| arcade_ai (docs/arcade_ai.md) | ai/arcade_ai.c, ai/arcade_ai_calls, ai/ai_cars_place, ai/ai_cars_step, ai/ai_speed_step, car/one_player_cars_step |
+| arcade_ai (docs/arcade_ai.md) | ai/arcade_ai.c, ai/arcade_ai_calls, ai/ai_cars_place, ai/ai_cars_setup, ai/ai_cars_step, ai/ai_speed_step, car/one_player_cars_step, race/race_records_setup |
 | ai_split | ai/ai_cars_master, ai/ai_cars_slave, ai/ai_split, race/race_frame |
 | attract | ai/ai_cars_master, ai/ai_cars_slave, attract/attract_fade, attract/hold_ai_cars, attract/slave_draw, draw/draw_ai_cars, race/race_frame, race/race_load, race/race_start |
 | attract_choice | race/race_start |

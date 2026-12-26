@@ -17,6 +17,13 @@ ai_cars_setup:
     mov.b r2, @r7
     mov.l .L_pool_0603D028, r2
     mov.b @r2, r1
+    /* == Ultimate: arcade_ai == */
+    mov #3, r0  /* DIFFICULTY : ARCADE: the arcade's cars, at normal's level */
+    cmp/eq r0, r1
+    bf .L_arcade_skill_level
+    mov #1, r1
+.L_arcade_skill_level:
+    /* CCE's again */
     mov.l .L_pool_0603D030, r0
     mov.b r1, @r13
     mov.l @r4, r1

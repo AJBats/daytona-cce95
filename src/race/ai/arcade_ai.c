@@ -13,9 +13,9 @@
  * CCE's own code still changes the lanes, moves the cars and works out their contacts; arcade_contact and
  * arcade_player_contact say when one of those is hard enough for a spin or a flip.
  *
- * One player's races only. In a linked race each console works out every car by itself, and the arcade
- * leaves its cars' lanes alone too when consoles are linked (0x129F4), so there CCE's cars are as
- * they were. Everything here comes from the race's own state, so a replay should go as the race did.
+ * One player's races with DIFFICULTY at ARCADE only; at the other three CCE's cars are as they were. In a linked
+ * race each console works out every car by itself, and the arcade leaves its cars' lanes alone too when
+ * consoles are linked (0x129F4), so there CCE's cars are as they were. Everything here comes from the race's own state, so a replay should go as the race did.
  *
  * tools/build_race.py compiles this into build/race/arcade_ai.s, which race.s includes. */
 
@@ -95,7 +95,7 @@ extern Car *AI_CARS_FIRST asm("AI_CARS_FIRST");
 extern s8 AI_CAR_COUNT asm("AI_CAR_COUNT"), AI_CARS_DONE asm("AI_CARS_DONE");
 extern u8 AI_CARS_ORDER[] asm("AI_CARS_ORDER");
 extern const Point *AI_PATH_1 asm("AI_PATH_1");
-extern s8 AI_LEVEL asm("AI_LEVEL"), COURSE asm("COURSE");
+extern s8 COURSE asm("COURSE");
 extern s32 sine(s32) asm("sine"), cosine(s32) asm("cosine");
 extern void arcade_start_spin(Car *, s32 side) asm("arcade_start_spin");
 extern void arcade_start_flip(Car *) asm("arcade_start_flip");
@@ -136,9 +136,6 @@ static const s8 limits[6][2] = {{-63, 63}, {-32, 32}, {-16, 8}, {-8, 2}, {-2, 0}
 /* Cars in view to a step of the limits: the arcade's 4 or 2 (0x8410), and for the two courses it hasn't got,
  * that of its own course with as many cars */
 static const u8 view_step[5] = {4, 2, 4, 2, 2};
-/* What a level does to every car's speed, 1/32768: as much as in CCE (DAT_06050288, DAT_06050244), with the
- * arcade's speeds on normal. Three Seven, then the others. */
-static const u16 level_speed[2][3] = {{32056, 32768, 34193}, {31374, 32768, 34860}};
 #define VIEW FIXED(256)         /* how far ahead a car counts as in view */
 /* km/h to add by place: the car just ahead of the player, the player, the six behind (0x230DB6) */
 static const s8 by_place[8] = {8, 0, 8, 2, -8, -8, -8, -6};
@@ -337,7 +334,7 @@ void arcade_ai(void)
     Near near[NEAR_MOST], *n, *player = near, *end = near;
     s32 count = AI_CAR_COUNT, points = AI_CARS_FIRST->points, course = COURSE;
     s32 k, ahead = 0, in_view = 0, sin, cos, step;
-    u32 share, faster = level_speed[course != 0][AI_LEVEL];
+    u32 share;
     u8 *order = AI_CARS_ORDER + AI_CARS_DONE;
 
     follow_player(points);
@@ -385,7 +382,7 @@ void arcade_ai(void)
         add = (add << 8) - car->catch_up;
         car->catch_up += clamp(add, -77, 77);
         /* 2 km/h x 1/256 x 64; the path's speed is the arcade's, or for the two courses it hasn't got, the bot's */
-        share = course < 3 ? faster * path_shares[course][grid_path[order[k]]] >> 16 : faster;
+        share = course < 3 ? path_shares[course][grid_path[order[k]]] >> 1 : 32768;
         add = (s32)((u32)(path_speeds[path_start[course] + car->point] * grid_speeds[order[k]]) * share >> 16) + (car->catch_up >> 2);
         car->wanted = add < 40 * 64 ? 40 * 64 : add;
         if (car->shoved) {

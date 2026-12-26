@@ -1,5 +1,5 @@
 /* draw_option_rows: CCE's 060322B8-06032377
- * VBlank routine, once: draws the 44 entries of the options page. */
+ * VBlank routine, once: draws the 46 entries of the options page. */
     .global draw_option_rows
 draw_option_rows:
     mov.l r14, @-r15
@@ -54,7 +54,8 @@ draw_option_rows:
     mov.l @r13, r4
     add #0x20, r15
     add #0x2, r9
-    mov #0x2C, r3
+    /* == Ultimate: arcade_skill == */
+    mov #0x2E, r3  /* was 44 entries */
     cmp/hs r3, r9
     bf/s .L_060322D4
     add #0xC, r14
