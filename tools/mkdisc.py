@@ -16,7 +16,7 @@ the directory says. A file not on the disc is added the same way, at the
 end of the files, with a record after the last one of its directory, in
 that directory's last sector. Records keep their order, so GFS's file
 numbers of the files already there don't change; its directory table holds
-256, CCE's DAYTONA has 205. When the last sector is full, the directory
+DIRECTORY_HOLDS, CCE's DAYTONA has 205. When the last sector is full, the directory
 moves to the end of the files with one more sector (its record in the
 root, its '.' record and the path tables follow; the old copy stays where
 it was). Only the files listed in <patchdir>/PATCHED.txt are used.
@@ -47,6 +47,7 @@ import sys
 
 from cdimage import DirectoryFull, Image, SECTOR, USER
 import housekeep
+import shared_syms
 
 # The Saturn BIOS boots a disc only where it lists the console's area: the
 # header's area symbols, and after the security code one block per area (a
@@ -65,6 +66,7 @@ AREA_BLOCKS = 0xE00
 MAKE_ROOM = {'DAYTONA/SCREEN.BIN': ('DAYTONA/RESULT.BIN',)}
 BLOCK_HEAD = bytes.fromhex('a00e0009')   # bra over the string; nop
 TITLE = 'DAYTONA USA ULTIMATE'           # the header's game name, 0x60-0xCF
+DIRECTORY_HOLDS = (0x00300000 - shared_syms.names()['DISC_DIRECTORY']) // 24   # entries, src/main/load/init_files.s
 RING_LBA = 299150                        # where the CD block reads the security ring from
 RING_CAP = 298000                        # the most a disc may run, with a margin before RING_LBA
 
@@ -194,6 +196,9 @@ def main():
         if (lba, len(data)) != records[rel][:2]:
             img.set_extent(at, lba, len(data))
         patched.append(rel)
+    held = 2 + sum(p.startswith('DAYTONA/') and not p.endswith('/') for p, *_ in img.records())
+    if held > DIRECTORY_HOLDS:
+        sys.exit(f'error: DAYTONA has {held} entries, and the game finds only the first {DIRECTORY_HOLDS}')
     # the audio tracks: CCE's, with --from's in their slots or after them
     cce_tracks = cue_tracks(cue)
     audio = {n: (os.path.join(srcdir, name), block) for n, (name, _, block) in cce_tracks.items() if n > 1}

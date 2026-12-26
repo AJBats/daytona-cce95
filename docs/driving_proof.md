@@ -37,7 +37,7 @@ place is a failure. The proof says nothing about what these changes do. The driv
 `--break` tries that with each of their bits. The bytes of the patches given above count the 148 of
 sector_fallback, which are the before's in the proof, not the ones the program has.
 
-The two there now, a pointer in draw_course_two_player and sector_fallback_sector_lookup, were looked at on 2026-12-25:
+The first two, a pointer in draw_course_two_player and sector_fallback_sector_lookup, were looked at on 2026-12-25:
 
 - With them taken back the program is, byte for byte, the one without them.
 - Nothing jumps into the lookup, points into it or reads its constants from outside.
@@ -50,6 +50,26 @@ The two there now, a pointer in draw_course_two_player and sector_fallback_secto
 - The sectors drawn follow from that, and with AUTOPILOT_ON the computer's cars look at them, for how closely each is
   run (ai_cars_step). So in the attract and the ending, with the camera off the map, those cars may move otherwise.
   While a player drives they don't look.
+
+The next four are one change: in one-player races the master steps computer's cars while the slave still draws
+(`src/race/ai/ai_early.s`). Each is a pointer that now leads to a routine there, and with the four put back the program is
+the before's again. The routine itself is new, so the proof says nothing about it: it runs the before's own steps in
+another order. `tools/same_race.py` shows that they come to the same. It races two discs with the same pad and compares the
+race's memory and every computer's car each tick:
+
+    python tools/same_race.py BEFORE.cue BEFORE.elf AFTER.cue AFTER.elf --course dino --slow 100 700 --early
+
+Two players, link and XBAND races, the attract and the ending take the old order: `ai_early_may` says no there.
+
+The last is the jump into the search for the piece of ground under a point. The search is new
+(`src/race/course/ground_find_near.s`), and so are the lists it reads (`tools/ground_split.py`, which cuts crowded map
+squares into quarters). CCE's own test then runs on the piece found and gives the answer, and that test is in the proof. That the
+piece is the one CCE would have found is tested, not proven:
+
+- `ground_split.py --check`, which the test runs, compares old and new at some 302,000 points: random ones, and the
+  pieces' corners and edges.
+- The 66 drives run the before on CCE's lists and this program on the cut ones.
+- `tools/same_race.py` races both.
 
 ### Files that change the driving on purpose
 
@@ -113,7 +133,7 @@ They don't cover Three Seven Speedway, two players, contact with other cars beyo
 or the start and the goal. The proof does.
 
 The files the driving reads besides the race program are compared by SHA-1: the cars' tuning
-(CMVDATA.BIN) and the ground of each course (CS*_COL.BIN). If one is changed on purpose, its line in
+(CMVDATA.BIN) and the ground of each course (CS*_COL.BIN), as it was before its squares were cut (`build/ground`). If one is changed on purpose, its line in
 `tools/driving_test.py` changes with it.
 
 The main program can change and move without touching this test. The race program is linked once more with the main program's

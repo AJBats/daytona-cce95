@@ -1,0 +1,18 @@
+# The stages the replay disc stamps (tools/replay_build.py, as tools/cpu_trace_stages.txt). Few, because the stamps of a
+# whole race have to fit the low work RAM a race leaves free, and each costs the CPU some microseconds.
+
+timer_start                 clock
+wait_frame                  wait
+wait_slave                  wait
+run_on_slave                wait
+player_car_tick             work
+course_list_course_draw     work
+ai_cars_step_call           work
+draw_sectors_slave          job
+draw_sector_list_slave      job
+render_start_slave          job
+attract_slave_draw          job
+link_buckets_slave          job
+ai_cars_slave               job
+vblank_in                   irq
+vblank_out                  irq

@@ -1824,7 +1824,7 @@ race_frame:
     mov #0x5, r2
     mov.b r2, @r10
 .L_06028C9C:
-    mov.l .L_pool_06028E20, r3
+    mov.l .L_ai_early_frame_end_at, r3
     jsr @r3
     nop
     mov.l .L_link_commands_call_06028E24, r1

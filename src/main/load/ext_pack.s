@@ -2,7 +2,7 @@
  * Packs the records file's extra settings. */
 
 /* Ultimate, save_ext:
- * The records file's extension: 64 bytes of our own settings in the save, kept in RAM at 002FE7C0
+ * The records file's extension: 64 bytes of our own settings in the save, kept in RAM at 002FD740
  * (docs/backup.md).
  *
  * The records file (DAYULT_B2_0 since tools/save_name.py, CCE's DAYTONA96_0)
@@ -15,9 +15,9 @@
  * byte, so everything after moves 64 bytes on and the file ends at 3935. The
  * file's name is our own, so no CCE save is ever read with this layout.
  *
- * The extension (002FE7C0-002FE7FF) is the end of the stretch CCE's boot
- * clears (002FC000-002FE7FF, 06005368), which nothing else reads or writes;
- * it reads as zeros without a save. Zero is every setting's default.
+ * The extension (002FD740-002FD77F) is the end of the stretch the boot
+ * clears (002FC000-002FD77F, init_all); the disc's directory follows it.
+ * It reads as zeros without a save. Zero is every setting's default.
  * +0  steering, player 1: 0 AUTO, 1 WHEEL, 2 STICK (patches/steering_choice.s)
  * +1  steering, player 2
  * +2  EDIT layouts, 5 bytes each (patches/edit_keys.s), to +31

@@ -124,7 +124,7 @@ split_sectors_by_cost:
 .L_pool_06029F48:
     .4byte SECTOR_STEP
 .L_pool_06029F4C:
-    .4byte main_wait_slave
+    .4byte ai_early_course_wait  /* main_wait_slave, but for the last wait: src/race/ai/ai_early.s */
 .L_pool_06029F50:
     .4byte SLAVE_ROUTINE
 .L_pool_06029F54:

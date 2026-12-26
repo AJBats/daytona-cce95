@@ -18,7 +18,7 @@
  * - the high-speed grip loss (wheel_grip_loss.s);
  * - the front term's slope (rotation_atan).
  * They now ask steer_model: the device's own steering, or the player's
- * choice (002FE7C0 + player, src/main/load/ext_pack.s, kept in the save) when it
+ * choice (002FD740 + player, src/main/load/ext_pack.s, kept in the save) when it
  * isn't AUTO. So a USB wheel on a 3D pad adapter, its pedals the triggers,
  * can steer as the Arcade Racer does with WHEEL, and the Arcade Racer can
  * take the stick's steering with STICK. A pad has no analog steering: the
