@@ -232,7 +232,7 @@ moved-others:
 
 race: build/race/race.bin
 
-build/race/race.bin: $(MAIN) $(TUNING) tools/build_race.py tools/main_syms.py tools/tuning_syms.py $(wildcard src/race/*.* src/race/*/*.s src/race/*/*.c)
+build/race/race.bin: $(MAIN) $(TUNING) tools/build_race.py tools/main_syms.py tools/tuning_syms.py $(wildcard src/race/*.* src/race/*/*.s src/race/*/*.c src/race/*/*.h)
 	$(PY) tools/build_race.py
 
 tuning: $(TUNING)
