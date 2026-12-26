@@ -178,6 +178,7 @@ def check_main(path):
 
 
 def drives(old, new, p, jobs, where, kept):
+    old = on_purpose.driving_put_in(old)
     pairs = dict(p.map)
     pairs.update((a, min(b)) for a, b in p.pointers.items())
     pairs.update(p.pairs)
@@ -395,7 +396,7 @@ def main():
         ok &= drives(old, now.data, p, a.jobs, c.where, (rewritten.KEPT_BEFORE, rewritten.kept(now.labels)))
     if a.breaks is not None:
         ok &= check_breaks(a.breaks, a.jobs, was.data, labels, was, now)
-    print('PASS: the driving is the before\'s, but for the rewritten files' if ok else 'FAIL')
+    print('PASS: the driving is the before\'s, but for the rewritten files and slide_step\'s number' if ok else 'FAIL')
     sys.exit(not ok)
 
 

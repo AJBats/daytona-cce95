@@ -1901,9 +1901,11 @@ CCE's per-car bytes (docs/driving_model.md, per-car table) split two ways:
   - +0x1CB grip-limit filter, 1/16 a tick: 1 - (15/16)^(2/3) = 0.0421 a 30
     Hz tick (patches/grip_filter.s; patch 26 had the Hornet's step / 4,
     0.0437).
-  - +0x1CB == 0 slide-rate lag, 1/4 a tick: 1 - (3/4)^(2/3) = 0.1745
-    (patches/car_traits.s). These cars' slides build over 0.17 s where
-    CCE's took 0.12 s.
+  - +0x1CB == 0 slide-rate lag, 1/4 a tick. From 2026-11-08 to 2026-12-26 it
+    was 1 - (3/4)^(2/3) = 0.1745, and these cars' slides built over 0.17 s
+    where CCE's took 0.12 s: the user found the secret car's steering like
+    jello. CCE tuned its number at its own 30 Hz, so it's 1/4 again
+    (docs/driving_model.md, the secret car's steering).
   - +0x148 high-speed snap: scales DUSA's grip threshold, (+0x148 >> 16) x
     13: Hornet 0x6800 (DUSA's), Phoenix 0x7500, the secret car and horse 2
     0x4E00, Balance 0x0D00 (patches/high_speed_grip_loss.s). In CCE the value
@@ -1917,7 +1919,7 @@ poked on the Hornet, registers from logging breakpoints):
   0x9000000 -> 0x7500, 0x6000000 -> 0x4E00, 0x1000000 -> 0x0D00, with the
   negative bound -0x7500 for 0x9000000.
 - Lag with +0x1CB poked to 0, 8 ticks steering: each rate step is the
-  target gap x 0.1745, rounded down (31 -> 5, 38 -> 6, -44 -> -8). The
+  target gap x 0.1745 (the share then), rounded down (31 -> 5, 38 -> 6, -44 -> -8). The
   Hornet's path (+0x1CB = 2) never enters the cave.
 
 ## Patch 28: the standing start (patches/grid_pedals.patch, 2026-11-09)
