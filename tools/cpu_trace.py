@@ -185,6 +185,9 @@ def run(a):
         arcade = race.get('ARCADE_AI')          # its last 4 bytes: spin_wait, in_view, found, ahead
         count = symbols(os.path.join(a.elfs, 'main', 'main.elf'))['frame_count']
         ticks_run = m.word(count)
+        while m.word(count) == ticks_run:       # from a tick's first field on: read later in the tick, a late one would not show
+            m.frames(1)
+        ticks_run = m.word(count)
 
         def collect():
             if a.bare:
