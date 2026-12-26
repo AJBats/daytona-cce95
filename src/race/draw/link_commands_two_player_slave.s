@@ -9,8 +9,8 @@ link_commands_two_player_slave:
     mov.l .L_pool_06047948, r1
     mov.l @(4, r1), r6
     mov.l @(8, r1), r7
-    mov.l .L_pool_06047968, r4
-    mov.l .L_pool_06047958, r5
+    mov.l .L_pool_notes_end_two_player, r8
+    mov.l .L_pool_notes_split_two_player, r10
     bsr link_buckets_two_player
     nop
     mov.l .L_pool_06047948, r1
@@ -39,10 +39,14 @@ link_commands_two_player_slave:
     .4byte link_commands_two_player_slave
 .L_pool_06047950:
     .4byte main_run_on_slave
-.L_pool_06047954:
-    .4byte THROUGH + BUCKETS + 0x27FC
-.L_pool_06047958:
-    .4byte 0x00000500
+.L_pool_notes_two_player:
+    .4byte BUCKET_NOTES
+.L_pool_notes_split_two_player:
+    .4byte BUCKET_NOTES + 544  /* nearer than with one player: each view shows less of the course */
+.L_pool_first_view_master:
+    .4byte COMMANDS_LINK + 0x1BC * 8  /* the link the first view's near part begins with */
+.L_pool_second_view_master:
+    .4byte COMMANDS_LINK + 0x1DC * 8
 .L_pool_0604795C:
     .4byte COMMANDS
 .L_pool_06047960:
@@ -50,5 +54,5 @@ link_commands_two_player_slave:
     .balign 4
 .L_pool_06047964:
     .4byte SH2_CCR
-.L_pool_06047968:
-    .4byte THROUGH + BUCKETS_SECOND_VIEW + 0x27FC
+.L_pool_notes_end_two_player:
+    .4byte BUCKET_NOTES + BUCKET_NOTES_SIZE

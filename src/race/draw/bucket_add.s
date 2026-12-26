@@ -1,5 +1,6 @@
 /* bucket_add: CCE's 06045E06-06045E43
- * Puts a VDP1 command in the depth bucket for r4, linked after the last one there. */
+ * Puts a VDP1 command in the depth bucket for r4, linked after the last one there. The first one in a bucket also
+ * leaves the note link_buckets goes by (bucket_scan.s). */
     .global bucket_add
 bucket_add:
     mov.l @(32, r14), r2
@@ -26,6 +27,12 @@ bucket_add:
     mov.w r0, @(2, r2)
 .L_06045E32:
     mov.w r0, @r2
+    mov.l @(36, r14), r1  /* BUCKET_NOTES */
+    shlr2 r4  /* the bucket's place / 8: a note a depth */
+    shlr r4
+    add r4, r1
+    mov #1, r0
+    mov.b r0, @r1
     mov.b @(155, gbr), r0
     add #-0x4, r0
     add r3, r0

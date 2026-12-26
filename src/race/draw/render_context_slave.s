@@ -87,7 +87,7 @@ DAT_060453EC:
 .L_wpool_06045410:
     .2byte 0x0606
 .L_wpool_06045412:
-    .2byte 0x5000
+    .2byte 0x5010  /* BUCKET_NOTES, the same for both CPUs; CCE had 5000, which nothing used */
 .L_wpool_06045414:
     .2byte 0x0000
 .L_wpool_06045416:
@@ -281,7 +281,7 @@ DAT_060454AC:
 .L_wpool_060454D0:
     .2byte 0x0606
 .L_wpool_060454D2:
-    .2byte 0x5001
+    .2byte 0x5010  /* BUCKET_NOTES, the same for both CPUs; CCE had 5001, which nothing used */
 .L_wpool_060454D4:
     .2byte 0x0000
 .L_wpool_060454D6:

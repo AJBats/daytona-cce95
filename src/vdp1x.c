@@ -166,7 +166,9 @@ static const vx_tex *vx_cuttable(const unsigned short *cmd)
    last slot in the table at work + 32, by depth / 1024, none while the first is 0) gets them at its end */
 static void vx_link(unsigned char *work, unsigned int depth, unsigned int first, unsigned int last)
 {
-    unsigned short *d = (unsigned short *)(*(unsigned char **)(work + 32) + ((depth >> 10) & ~7u));
+    unsigned int n = depth >> 13;
+    unsigned short *d = *(unsigned short **)(work + 32) + 4 * n;
+    (*(unsigned char **)(work + 36))[n] = 1;    /* the note link_buckets goes by (src/race/draw/bucket_scan.s) */
     if (d[0]) LIST[4 * d[1] + 1] = (unsigned short)first;
     else d[0] = (unsigned short)first;
     d[1] = (unsigned short)last;

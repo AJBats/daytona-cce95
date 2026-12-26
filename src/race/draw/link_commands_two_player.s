@@ -11,16 +11,10 @@ link_commands_two_player:
     mov.l .L_pool_06047950, r0
     jsr @r0
     nop
-    mov.l .L_pool_06047954, r4
-    mov.l .L_pool_06047958, r5
-    bsr first_in_buckets_two_player
-    nop
-    mov.l r1, @-r15
-    mov.l r0, @-r15
-    mov.l .L_pool_06047954, r4
-    mov.l .L_pool_06047958, r5
     mov.w .L_wpool_0604793E, r6
     mov.w .L_wpool_06047940, r7
+    mov.l .L_pool_notes_split_two_player, r8
+    mov.l .L_pool_notes_two_player, r10
     bsr link_buckets_two_player
     nop
     mov.l .L_pool_0604795C, r1
@@ -42,12 +36,14 @@ link_commands_two_player:
     mov.b r0, @r1
     mov.l .L_pool_06047948, r1
     mov.l @(4, r1), r4
+    mov.l .L_pool_first_view_master, r5  /* each view's far part links on to the first of its near part */
     bsr link_last_command
-    mov.l @r15+, r5
+    mov.w @r5, r5
     mov.l .L_pool_06047948, r1
     mov.l @(8, r1), r4
+    mov.l .L_pool_second_view_master, r5
     bsr link_last_command
-    mov.l @r15+, r5
+    mov.w @r5, r5
     lds.l @r15+, pr
     rts
     nop
