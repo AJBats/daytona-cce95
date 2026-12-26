@@ -28,6 +28,9 @@ DUSA_TRACKS += 23=6 24=7 25=8 26=10 27=11 28=12 29=14 30=15 31=16
 endif
 CCE     := $(ER)/Daytona USA - Circuit Edition (Japan)/Daytona USA - Circuit Edition (Japan) (Track 01).bin
 
+# The programs are built side by side, each into a folder of its own; a recipe's steps still go in order.
+MAKEFLAGS += -j4
+
 .PHONY: all extract disc check main race menu name backup result2p ending tuning sound test driving-test clean-disc attract-vis release-patch release release-zip stickviz moved moved-others probe-cce
 
 all: disc
@@ -164,40 +167,41 @@ endif
 # tools/cached.py writes back what a step made last time, in any worktree,
 # while nothing it reads has changed. The steps that put code beside the art
 # (car_pictures.py, name_pictures.py) are apart from it, and quick.
+# tools/steps.py runs them all in one process, for starting Python 27 times took longer than most.
 # No test runs here, so none holds a disc up: they are in make check.
 # First, tools/housekeep.py clears old named discs and test output, and tools/disk_cap.py stops the build when
 # Daytona is near its 50 GB on this PC (docs/disk.md).
-disc: extract build/attract/dusa_cars.npz $(MAIN) $(RACE) $(MENU) $(NAME_BIN) $(BACKUP_BIN) $(RESULT2P_BIN) $(ENDING_BIN) $(TUNING) $(SOUND)
-	$(PY) tools/housekeep.py --if-due
-	$(PY) tools/disk_cap.py --check
-	$(PY) tools/apply_patches.py extracted/cce $(FILES) --base DAYTONA/0=$(MAIN) --base DAYTONA/RACE.BIN=$(RACE) --base DAYTONA/SLCT.BIN=$(MENU) --base DAYTONA/NAME.BIN=$(NAME_BIN) --base DAYTONA/BKUP.BIN=$(BACKUP_BIN) --base DAYTONA/RESULT2P.BIN=$(RESULT2P_BIN) --base DAYTONA/ENDING.BIN=$(ENDING_BIN) --base DAYTONA/CMVDATA.BIN=$(TUNING) --base DAYTONA/SDDRVS.TSK=$(SOUND) $(PATCHES)
-	$(PY) tools/race_syms.py $(FILES)
-	$(PY) tools/turn_quads.py extracted/cce $(FILES)
-	$(PY) tools/vdp1x.py extracted/cce $(FILES)
-	$(PY) tools/race_block.py extracted/cce $(FILES)
-	$(PY) tools/crash.py $(FILES)
-	$(if $(BOT),$(PY) tools/bot_build.py $(FILES))
-	$(PY) tools/cached.py tools/car_convert.py extracted/dusa extracted/cce $(FILES)
-	$(PY) tools/cached.py tools/car_art.py extracted/dusa extracted/cce $(ART)
-	$(PY) tools/car_pictures.py $(ART) extracted/cce $(FILES)
-	$(PY) tools/engine_convert.py extracted/dusa extracted/cce $(FILES)
-	$(PY) tools/col_convert.py extracted/dusa extracted/cce $(FILES)
-	$(PY) tools/cached.py tools/ground_split.py $(FILES)
-	$(PY) tools/build_attract.py extracted/dusa build/attract $(FILES)
-	$(PY) tools/title_convert.py extracted/dusa extracted/cce $(FILES) build/attract/attract.bin build/attract/cars.blk
-	$(PY) tools/options_sound.py extracted/cce $(FILES) $(MUSIC)
-	$(PY) tools/options_keys.py extracted/cce $(FILES)
-	$(PY) tools/menu_title.py extracted/dusa extracted/cce $(FILES)
-	$(PY) tools/menu_subtitle.py extracted/cce $(FILES)
-	$(PY) tools/cached.py tools/name_art.py extracted/dusa extracted/cce $(ART)
-	$(PY) tools/name_pictures.py $(ART) extracted/cce $(FILES)
-	$(PY) tools/cached.py tools/hoods.py extracted/dusa extracted/cce $(FILES)
-	$(PY) tools/backup_messages.py extracted/cce $(FILES)
-	$(PY) tools/save_name.py $(FILES)
-	$(if $(TRACE),$(PY) tools/cpu_trace_build.py $(FILES))
-	$(if $(REPLAY),$(PY) tools/replay_build.py $(FILES))
-	$(if $(FULL),$(PY) tools/files_test.py fill $(FILES))
-	$(PY) tools/mkdisc.py "$(CCE_CUE)" $(FILES) $(DISC_OUT) --from "$(DUSA_CUE)" $(DUSA_TRACKS)
+disc: extract build/attract/dusa_cars.npz build/attract/course_vis.npz $(MAIN) $(RACE) $(MENU) $(NAME_BIN) $(BACKUP_BIN) $(RESULT2P_BIN) $(ENDING_BIN) $(TUNING) $(SOUND)
+	@$(PY) tools/steps.py tools/housekeep.py --if-due \
+		+ tools/disk_cap.py --check \
+		+ tools/apply_patches.py extracted/cce $(FILES) --base DAYTONA/0=$(MAIN) --base DAYTONA/RACE.BIN=$(RACE) --base DAYTONA/SLCT.BIN=$(MENU) --base DAYTONA/NAME.BIN=$(NAME_BIN) --base DAYTONA/BKUP.BIN=$(BACKUP_BIN) --base DAYTONA/RESULT2P.BIN=$(RESULT2P_BIN) --base DAYTONA/ENDING.BIN=$(ENDING_BIN) --base DAYTONA/CMVDATA.BIN=$(TUNING) --base DAYTONA/SDDRVS.TSK=$(SOUND) $(PATCHES) \
+		+ tools/race_syms.py $(FILES) \
+		+ tools/turn_quads.py extracted/cce $(FILES) \
+		+ tools/vdp1x.py extracted/cce $(FILES) \
+		+ tools/race_block.py extracted/cce $(FILES) \
+		+ tools/crash.py $(FILES) \
+		$(if $(BOT),+ tools/bot_build.py $(FILES)) \
+		+ tools/cached.py tools/car_convert.py extracted/dusa extracted/cce $(FILES) \
+		+ tools/cached.py tools/car_art.py extracted/dusa extracted/cce $(ART) \
+		+ tools/car_pictures.py $(ART) extracted/cce $(FILES) \
+		+ tools/cached.py tools/engine_convert.py extracted/dusa extracted/cce $(FILES) \
+		+ tools/cached.py tools/col_convert.py extracted/dusa extracted/cce $(FILES) \
+		+ tools/cached.py tools/ground_split.py $(FILES) \
+		+ tools/build_attract.py extracted/dusa build/attract $(FILES) \
+		+ tools/title_convert.py extracted/dusa extracted/cce $(FILES) build/attract/attract.bin build/attract/cars.blk \
+		+ tools/options_sound.py extracted/cce $(FILES) $(MUSIC) \
+		+ tools/options_keys.py extracted/cce $(FILES) \
+		+ tools/menu_title.py extracted/dusa extracted/cce $(FILES) \
+		+ tools/cached.py tools/menu_subtitle.py extracted/cce $(FILES) \
+		+ tools/cached.py tools/name_art.py extracted/dusa extracted/cce $(ART) \
+		+ tools/name_pictures.py $(ART) extracted/cce $(FILES) \
+		+ tools/cached.py tools/hoods.py extracted/dusa extracted/cce $(FILES) \
+		+ tools/backup_messages.py extracted/cce $(FILES) \
+		+ tools/save_name.py $(FILES) \
+		$(if $(TRACE),+ tools/cpu_trace_build.py $(FILES)) \
+		$(if $(REPLAY),+ tools/replay_build.py $(FILES)) \
+		$(if $(FULL),+ tools/files_test.py fill $(FILES)) \
+		+ tools/mkdisc.py "$(CCE_CUE)" $(FILES) $(DISC_OUT) --from "$(DUSA_CUE)" $(DUSA_TRACKS)
 
 # What can be checked once the disc is there, without an emulator: CCE's live code reaches no bytes
 # we changed (a literal pool under new code, or a cave something still calls or points at), and the
@@ -274,9 +278,13 @@ ending: $(ENDING_BIN)
 build/ending/ending.bin: $(MAIN) tools/build_prog.py tools/main_syms.py src/overlay.ld $(wildcard src/ending/*.s src/ending/*/*.s)
 	$(PY) tools/build_prog.py ending
 
-# DUSA's attract cars, recorded once from DUSA running in the debugger (about a minute)
+# DUSA's attract cars, recorded once from DUSA running in the debugger (about a minute); a new worktree has them
+# from the main checkout, and the blocks below too
 build/attract/dusa_cars.npz:
-	$(PY) tools/attract_record.py $@
+	$(PY) tools/recordings.py $@ || $(PY) tools/attract_record.py $@
+
+build/attract/course_vis.npz:
+	$(PY) tools/recordings.py $@ || echo "$@: none recorded, so the attract draws CCE's own choice of blocks (make attract-vis)"
 
 # The course blocks on screen through DUSA's demos (tools/attract_vis.py), recorded
 # from a disc built with CCE's own choice of blocks (COURSE_LISTS=0), then the disc

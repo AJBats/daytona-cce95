@@ -18,7 +18,8 @@ Every checkout uses the same store, build/steps in the main one: records in
 <tool>-<hash of its arguments>/, one for each state of the inputs seen, and
 the outputs' contents in blobs/. So a new worktree starts with what the others
 have made, and going back to an earlier state finds its files again. A record
-used is touched; tools/housekeep.py clears the ones long unused.
+used is touched; tools/housekeep.py clears the ones long unused. STEPS=FOLDER in the
+environment keeps them there instead (an empty one: every step runs).
 
 The step's last argument is its output folder (build/cce_files, or a test
 disc's): paths in it are kept as <out>/..., and the record's key names it
@@ -55,7 +56,7 @@ def main_checkout():
     return ROOT
 
 
-CACHE = os.path.join(main_checkout(), 'build', 'steps')
+CACHE = os.path.abspath(os.environ.get('STEPS') or os.path.join(main_checkout(), 'build', 'steps'))
 BLOBS = os.path.join(CACHE, 'blobs')
 LISTING = 'PATCHED.txt'
 WRITES = os.O_WRONLY | os.O_RDWR | os.O_APPEND | os.O_CREAT | os.O_TRUNC
