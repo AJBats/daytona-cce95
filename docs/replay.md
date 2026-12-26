@@ -85,7 +85,8 @@ The means of work are within 2% of Mednafen's at 1350 1380. Late on Three Seven 
 The results screen rolled up the picture, a different way in every shot, though each was readable. The likely cause: it wrote 0
 to TVMD before each page, which is the 320-dot width while the clock is the 352-dot one's. Now it writes the mode once and hides
 a page with BGON while it draws. A first version waited for a VBlank before that write and stayed black on the Saturn, in the
-second run that evening; the wait is gone. That last version has run in Mednafen only.
+second run that evening; the wait is gone, and in the third run every page stood still.
+That run's times repeat the table: the same late counts and race ends, and the means within 0.01 ms.
 
 In that second run the races' pictures stood still, and so did the crash screen's (make disc CRASH_TEST=illegal, replay_hw.py
 --crash). The replay disc has 260 files, and its last ones, past the old limit of 256, were found: all four races came up.
