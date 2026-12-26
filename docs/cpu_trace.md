@@ -96,6 +96,23 @@ The arcade-ai branch at e76b579 on its own disc of that day (disc_ai2), the same
 
 The cars drive differently, so the two races aren't the same race: one run each says which way it goes, not how far.
 
+## The slave's interrupts
+
+While the slave's interrupts were on, VDP2's blanks reached it as levels, for as long as each lasts. The handler is the BIOS's and
+only returns, so the slave took the same interrupt again after every instruction or two. Work that ran into a vertical blank nearly
+stood still there. When the computer's cars were being stepped at that moment, their job took up to 7.3 ms instead of 3.8 and ran into
+the next tick, and the master waited for it: runs of late ticks. slave_loop now masks them. Nothing on the slave waits for one.
+
+Arcade AI (8022517) at ARCADE, traced, without and with that:
+
+| | late | slave, work, mean | master, work, mean | master done after, most |
+|---|---|---|---|---|
+| Desert City, 1,999 ticks, from place 8 | 10, 0 | 13.78, 9.58 | 21.29, 20.44 | 32.19, 28.38 |
+| Three Seven, 2,599 ticks, from place 10 | 1, 0 | 18.06, 12.25 | 23.80, 22.95 | 31.07, 27.26 |
+| Three Seven, 4,599 ticks, from place 5 | 10, 0 | 17.74, 11.77 | 23.78, 22.57 | 31.61, 28.03 |
+
+All in Mednafen. Whether the Saturn repeats the interrupt that way, and so lost the same time, hasn't been measured.
+
 ## The slow place on Dinosaur Canyon, before the cut ground
 
 Near x 44, z -485 (racing line points 1107 to 1127) 6 ticks in a row were late, 14 with the arcade AI (1,500 ticks, traced). It was

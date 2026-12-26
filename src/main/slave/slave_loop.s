@@ -1,7 +1,15 @@
 /* slave_loop: CCE's 06007430-06007497
- * What the slave CPU runs: waits for a routine in 06005100, calls it, clears the place. */
+ * What the slave CPU runs: waits for a routine in 06005100, calls it, clears the place.
+ *
+ * Ultimate: with its interrupts off. The slave gets VDP2's blanks as levels, for as long as they last, and its handler for
+ * them is the BIOS's, which only returns: with them on it took the same interrupt after every instruction or two, and
+ * work that ran into a vertical blank lost 2 to 3 ms there. Nothing on the slave waits for an interrupt: a job's
+ * start is a flag it reads (TIER's neighbor, FTCSR). */
     .global slave_loop
 slave_loop:
+    stc sr, r0
+    or #0xF0, r0
+    ldc r0, sr
     sts.l pr, @-r15
     mov.l .L_pool_0600747C, r0
     mov.l .L_pool_06007480, r1
@@ -15,7 +23,6 @@ slave_loop:
     mov #0x0, r0
     mov.w r0, @r1
     mov.l .L_pool_06007488, r1
-    mov #0x0, r0
     mov.w r0, @r1
     mov.l .L_pool_0600748C, r1
     mov #0x1, r0
@@ -39,10 +46,8 @@ slave_loop:
     lds.l @r15+, pr
     mov.l .L_pool_06007480, r1
     mov #0x0, r0
-    mov.l r0, @(0, r1)
     bra .L_06007452
-    nop
-    .2byte 0x0000
+    mov.l r0, @(0, r1)
     .balign 4
 .L_pool_0600747C:
     .4byte 0x534C4156
