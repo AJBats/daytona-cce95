@@ -47,6 +47,7 @@ reflection_slave_copy       job
 # after the race program
 tasks_run                   work
 ai_cars_step_call           work    # the computer's cars' driving: the master's part
+arcade_ai_tick              work    # the arcade AI's own tick, before CCE's code moves the cars
 fade_step                   work
 cd_fade_step                work
 ring_sound_driver           work

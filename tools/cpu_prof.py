@@ -1,10 +1,14 @@
 """Where a race tick's time goes, function by function, on both CPUs: every instruction of a few ticks, traced in
 Mednafen (tools/cpu_med.py) and followed call by call.
 
-usage: cpu_prof.py run CUE NAME [--course t7] [--at TICKS ...] [--ticks 2]
+usage: cpu_prof.py run CUE NAME [--course t7] [--at TICKS ...] [--ticks 2] [--level 1]
          drives a race on the pad and traces --ticks ticks once it has raced each of --at ticks; build/cpu_prof/NAME_<at>.json
        cpu_prof.py show JSON [--depth 6] [--min 0.05] [--cpu m|s] [--flat]
          the call tree of each CPU, ms a tick: with all it calls, and its own
+       cpu_prof.py asm JSON ROUTINE [--cpu m|s]
+         that routine's instructions: how often each ran, and its cycles a time, waits for memory included
+       cpu_prof.py stalls JSON [--cpu m|s] [--min 0.05]
+         the single instructions that held a CPU up for longer than --min ms, and when in the tick
 
 The programs' symbols come from build/main/main.elf and build/race/race.elf, or --elfs MAIN RACE: they have to be
 the disc's own. Needs about 0.3 GB of disk for each tick while it reads it; nothing of that stays.
@@ -44,19 +48,29 @@ class Cpu:
         self.raw = self.base = 0        # the trace's clock starts again each field
         self.wait = None                # what the last instruction left to do: 'call', 'jump', 'rte'
         self.slot = False
+        self.pc, self.ins, self.stalls = None, {}, []     # each instruction's cycles and runs; the long waits
         self.on = False                 # whether the time counts: between the first tick's start and the last's end
 
     def name(self, pc):
         i = bisect.bisect_right(self.starts, pc) - 1
         return self.syms[i][1] if i >= 0 and pc < 0x06050000 else ('BIOS' if pc < 0x06004000 else f'{pc:08X}')
 
-    def step(self, t, pc, op):
+    def step(self, t, pc, op, args=''):
         if not 0 <= t - self.raw < 1000000:
             self.base += self.raw - t
         self.raw = t
         t += self.base
         if self.on and self.t is not None and self.path is not None:
             self.own[self.path] = self.own.get(self.path, 0) + t - self.t
+        if self.on and self.t is not None and self.pc is not None:
+            e = self.ins[self.pc]
+            e[0] += t - self.t
+            e[1] += 1
+            if t - self.t > 500:
+                self.stalls.append([self.t, self.pc, t - self.t])
+        if pc not in self.ins:
+            self.ins[pc] = [0, 0, f"{op.lower()} {args.split('R0=')[0]}".strip()]
+        self.pc = pc
         self.t = t
         if self.slot:                   # a delay slot: its address isn't its own
             self.slot = False
@@ -128,7 +142,7 @@ def read_trace(path, syms, main, ticks):
                     c.on = len(entries) <= ticks
                 if len(entries) > ticks:
                     break
-            cpus[p[1]].step(t, pc, p[3].upper())
+            cpus[p[1]].step(t, pc, p[3].upper(), p[4].strip() if len(p) > 4 else '')
     return cpus, entries
 
 
@@ -144,11 +158,19 @@ def run(a):
             if m.word(race['RACE_STATE'], '>B') == 1:
                 break
             m.frames(4)
+        if a.level is not None:
+            m.send(f'poke {race["AI_LEVEL"]:08X} {a.level:02X}', 'ok poke')
         tick = 0
+        ran_to = m.word(main['frame_count'])
         for at in sorted(a.at):
             while tick < at:
                 x, z, kmh = driver.step()
-                m.frames(2)
+                m.frames(2)         # as tools/cpu_trace.py steps, so the same race
+                for _ in range(18):
+                    if m.word(main['frame_count']) != ran_to:
+                        break
+                    m.frames(1)
+                ran_to = m.word(main['frame_count'])
                 tick += 1
                 if tick % 100 == 0:
                     print(f'  tick {tick}: {kmh} km/h, point {driver.at}', flush=True)
@@ -164,6 +186,7 @@ def run(a):
             m.send('unified_trace_stop', 'ok unified_trace_stop')
             ran = count() - n
             tick += ran
+            ran_to = count()
             cpus, entries = read_trace(out + '.txt', syms, main, a.ticks)
             if len(entries) <= a.ticks:
                 raise SystemExit(f'{out}: only {len(entries)} ticks began in the trace')
@@ -171,6 +194,9 @@ def run(a):
             os.remove(out + '.txt')
             d = {'name': a.name, 'at': at, 'ticks': a.ticks, 'ran': ran, 'kmh': kmh,
                  'ms': [(y - x) / CLOCK * 1000 for x, y in zip(entries, entries[1:])],
+                 'entries': entries,
+                 'ins': {c: [[pc] + v for pc, v in sorted(cpus[c].ins.items()) if v[1]] for c in cpus},
+                 'stalls': {c: cpus[c].stalls for c in cpus},
                  'own': {c: [[list(k), v, cpus[c].runs.get(k, 0)] for k, v in cpus[c].own.items()] for c in cpus}}
             json.dump(d, open(out + '.json', 'w'))
             print(f'{out}.json: ticks of {", ".join(f"{x:.1f}" for x in d["ms"])} ms at {kmh} km/h ({size >> 20} MB read)', flush=True)
@@ -214,6 +240,36 @@ def show(a):
         walk((), 0)
 
 
+def owner(syms, starts, pc):
+    i = bisect.bisect_right(starts, pc) - 1
+    return f'{syms[i][1]}+{pc - syms[i][0]:X}' if i >= 0 else f'{pc:08X}'
+
+
+def asm(a):
+    d = json.load(open(a.json))
+    syms = names(*a.elfs)
+    at = next(v for v, n in syms if n == a.routine)
+    end = min(v for v, n in syms if v > at and not n.startswith(('DAT_', 'xref_')))
+    for cpu in a.cpu or 'ms':
+        rows = [x for x in d['ins'][cpu] if at <= x[0] < end]
+        total = sum(x[1] for x in rows)
+        print(f"{'master' if cpu == 'm' else 'slave'}: {total / CLOCK * 1000 / d['ticks']:.2f} ms a tick")
+        for pc, cycles, n, text in rows:
+            print(f'  {pc:08X} {n:6} x {cycles / n:7.1f}  {text}')
+
+
+def stalls(a):
+    d = json.load(open(a.json))
+    syms = names(*a.elfs)
+    starts = [v for v, _ in syms]
+    for cpu in a.cpu or 'ms':
+        print('master' if cpu == 'm' else 'slave')
+        for t, pc, dt in d['stalls'][cpu]:
+            if dt / CLOCK * 1000 >= a.min:
+                k = bisect.bisect_right(d['entries'], t) - 1
+                print(f"  tick {k}, {(t - d['entries'][k]) / CLOCK * 1000:6.2f} ms: {dt / CLOCK * 1000:5.2f} ms at {owner(syms, starts, pc)}")
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest='what', required=True)
@@ -223,6 +279,7 @@ def main():
     r.add_argument('--course', default='t7')
     r.add_argument('--at', type=int, nargs='+', default=[60])
     r.add_argument('--ticks', type=int, default=2)
+    r.add_argument('--level', type=int, help='0 easy, 1 normal, 2 hard; the menu\'s without it')
     r.add_argument('--elfs', nargs=2, default=[os.path.join(ROOT, 'build', p, p + '.elf') for p in ('main', 'race')])
     s = sub.add_parser('show')
     s.add_argument('json')
@@ -230,8 +287,16 @@ def main():
     s.add_argument('--min', type=float, default=0.05)
     s.add_argument('--cpu', choices='ms')
     s.add_argument('--flat', action='store_true')
+    for name in ('asm', 'stalls'):
+        q = sub.add_parser(name)
+        q.add_argument('json')
+        if name == 'asm':
+            q.add_argument('routine')
+        q.add_argument('--cpu', choices='ms')
+        q.add_argument('--min', type=float, default=0.05)
+        q.add_argument('--elfs', nargs=2, default=[os.path.join(ROOT, 'build', p, p + '.elf') for p in ('main', 'race')])
     a = ap.parse_args()
-    run(a) if a.what == 'run' else show(a)
+    {'run': run, 'show': show, 'asm': asm, 'stalls': stalls}[a.what](a)
 
 
 if __name__ == '__main__':
