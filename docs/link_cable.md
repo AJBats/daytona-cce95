@@ -14,9 +14,24 @@ Seven Speedway to the result and back to the menu.
 
 ## What to expect of a comparison
 
-The two consoles of one race don't stay exactly alike: after about 320 steps of two frames the cars' places differ by a
-little, and so do two runs of the same disc whose START presses fall a few frames apart. Compare a change with that, not
-with zero.
+**Within one race, zero.** Both consoles have every car in the same place on every tick, with the ghost fix (caa33d1) in:
+three races of 1,200 ticks. A difference between them is a fault. Without that fix they drift apart, in every race tried
+(OPEN_ISSUES.md, "The two consoles of a link race drifted apart"). Compare tick by tick, not by reading both at the same
+frame: the consoles aren't at the same point of a tick then. The flags for sounds and effects (CAR_EVENTS) do differ on
+a few ticks.
+
+**Between two runs,** the same disc with the same presses on the same frames gives the same race, tick for tick (two
+pairs of runs). If the START presses fall a few frames apart it is another race, so don't compare those.
+
+## When both emulators stop answering
+
+**Seen** when a race's load hung on one console (the sound CPU's crash, OPEN_ISSUES.md): about 10 s later neither
+emulator finished its next frame_advance. This is the emulators' link, not the game. Each waits when it is more than about
+48 microseconds ahead of the other. Here the two consoles' frames ended one TV line (63.5 microseconds) apart, so one
+stood at the end of its frame, paused, and the other waited for it.
+
+**Way out:** give the paused one another frame_advance. The other finishes at once. Stepping both one after the other
+can meet this; it isn't the standstill at start-up below, where frames go on.
 
 ## Open: it can stand still at start-up
 
