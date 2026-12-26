@@ -58,7 +58,7 @@ What differs from the arcade:
 - **The player's car** drives as in CCE. How the arcade's differs hasn't been compared.
 
 Two things of CCE's stand aside in these races: ai_car_far_step held a car far from the player at the course's speed, so one left
-behind never caught up; and the CPUs drew every other car each. The slave now draws three in four, and each CPU empties
+behind never caught up; and the CPUs drew every other car each. The slave now draws five in eight, and each CPU empties
 its cache once for all the cars it drives, not before each (docs/cpu_trace.md).
 
 It runs only in one player's race against the computer. Two players on one console have no computer's cars. In Link Battle

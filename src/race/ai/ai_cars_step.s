@@ -130,8 +130,8 @@ ai_cars_step:
     mov #0x0, r6
     mov.l .L_pool_0603E2E8, r4
     mov.b @(r0, r4), r5
-    /* with the arcade's AI more cars are close: the slave, idle while the master draws the player's car, draws three
-     * in four, the master the first of each detail and every fourth after it */
+    /* with the arcade's AI more cars are close: the slave, idle while the master draws the player's car, draws five
+     * in eight: of each detail the master has the first, the fourth, the seventh and so on */
     mov.l .L_arcade_ai_split, r1
     mov.b @r1, r1
     tst r1, r1
@@ -139,11 +139,15 @@ ai_cars_step:
     mov r5, r1
     add #0x1, r5
     mov.b r5, @(r0, r4)
+    mov r1, r5  /* 3 x its place, by 8: 0 to 2 the master's */
+    shll r5
+    add r5, r1
+    mov #0x7, r5
+    and r5, r1
     mov #0x3, r5
-    tst r5, r1
-    bt .L_ai_split_done
+    cmp/ge r5, r1
     bra .L_ai_split_done
-    add #0x1, r6
+    movt r6
 .L_ai_split_in_two:
     tst r5, r5
     bt .L_0603E23C
