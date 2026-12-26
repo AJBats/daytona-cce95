@@ -133,6 +133,14 @@ def main():
         line_starts.append(at)
         at += len(lines_of[c])
         flat += [f'    /* {LINES[c]} */', rows([v for four in lines_of[c] for v in four])]
+    # What a car can gain in a tick, the arcade's 0x11A68: speed wanted / its top speed x the engine's pull at the speed
+    # it has, less the drag, +320. A tick of ours takes a car as far as 230.4 / 108 of the arcade's do.
+    gain = f(0x286F6B8) / 2 * 230.4 * 230.4 / 108
+    pull = [f(0x2872500 + 4 * v) / f(0x286F6FC) / 230.4 * gain * 2 ** 22 for v in range(2, 352, 4)]
+    drag = [(f(0x286FC80 + 4 * v) + f(0x286F774)) * gain * 4096 for v in range(2, 352, 4)]
+    out[-1:] = ['/* The engine at each 4 km/h: its pull, km/h a tick for each km/h the car wants, 1/2^22, and the drag, km/h a tick, 1/4096 */',
+                'static const u16 engine_pull[88] = {', rows([round(v) for v in pull]), '};',
+                'static const s16 engine_drag[88] = {', rows([round(v) for v in drag]), '};', '']
     out[-1:] = ['/* Four of the arcade\'s racing lines, at every second point of the path: metres from its middle, 1/8 */',
                 'static const s8 racing_lines[] = {', *flat, '};',
                 'static const u16 lines_start[3] = {' + ', '.join(map(str, line_starts)) + '};',

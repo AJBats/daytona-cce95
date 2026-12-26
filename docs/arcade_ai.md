@@ -30,6 +30,8 @@ lane, and 896 is the middle.
 | 0x112A8 | **Back to its line.** A lane chosen near the player holds for 224 ticks (0x146 of the car), about 4 seconds. Then the car goes back to its own racing line, one of 8 a course |
 | 0x140F0 | **Changing lanes.** It speeds up and slows down sideways, at most 0.19 m a tick |
 | 0x1140C | **Speed.** The path's speed at that point x the car's own in the grid / 334 km/h, and catch-up: about 1 km/h more for each segment the car is behind the player, less when ahead, inside limits, and up to 8 more or less by its place next to the player's |
+| 0x113C8 | **When the catch-up counts.** It moves toward its aim by 0.16 km/h a tick. Only in a tick in which it's already there does the car look for a new aim, and in that tick the speed it wants has no catch-up at all. A car far behind or ahead, whose aim stays at the limit, runs at its path's speed: in our recorded races that's nearly half of the samples of cars more than 63 segments behind |
+| 0x11A68 | **The engine.** What 0x1140C gives is only the speed a car wants. It gains the engine's pull at the speed it has, x the speed it wants / its top speed, less the drag; at 300 km/h that's 11 km/h a second. It brakes by at most 1.4 km/h a tick. So one tick without the catch-up costs a chasing car several ticks to gain back |
 | 0x95A0, 0x8298 | **The catch-up's limits.** The arcade counts the cars in the player's view, up to 256 m ahead, and divides by 4 (Dinosaur: 2). 0 gives 63 segments either way, then 32, then 16 ahead and 8 behind, 8 and 2, 2 and 0, and from 5 on none. So a pack in view comes apart. The difficulty setting only picks the time limits |
 | 0x15D64 | **Spins ahead.** With fewer than 12 cars in view (Dinosaur: 6), once a car's lap count passes 4 on the beginner course and 2 on the others, a class 0 car 8 to 88 m ahead of the player spins, at most one every 320 ticks. Seaside has two laps, so there it never happens |
 | 0x15BE0 | **Off the road.** A car on grass at more than 100, 200 or 300 km/h by its class spins, and goes on 50 km/h slower than the player. One that meets ground of another kind, taken here for the walls, at more than 240 (class 0) or 310 km/h flips |
@@ -55,6 +57,8 @@ What differs from the arcade:
 - **The start:** on Three Seven and Dinosaur Canyon each car stands where the arcade's is when the player gets to the start line, measured in the arcade's
   program in MAME; on Three Seven with the catch-up it has by then. CCE's front car started 95 m farther ahead there. Sea-Side keeps CCE's start: its front car is
   some 795 m ahead, the arcade's 736.
+- **The catch-up's gaps and the engine** (`arcade_speed`) are the arcade's on Three Seven and Dinosaur Canyon, two of its ticks in one of ours. On Sea-Side the
+  catch-up always counts and the cars gain speed as CCE's do, for the race that gives; so too on the two courses the arcade hasn't got.
 - **Seaside's road** isn't quite where CCE's is, so its lines are taken from the middle of the eight.
 - **A lane near the player is clamped** to the width CCE's path gives: the narrowest of the next six points counts. The arcade clamps to its 8 lanes everywhere.
 - **The difficulty:** the arcade's is a setting in its test menu (backup byte 0x1D00020, copied to 0x5FE59C) that changes the time limits only, not its cars. Ours has normal's time limit.

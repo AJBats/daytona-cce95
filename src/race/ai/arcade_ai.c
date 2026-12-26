@@ -38,7 +38,9 @@ typedef struct {
     s32 across;                 /* +0x4C, metres from the path's middle, 16.16 */
     u8 pad50[0x60 - 0x50];
     s32 along;                  /* +0x60, how far from its point to the next, 0 to 1 */
-    u8 pad64[0x80 - 0x64];
+    u8 pad64[0x78 - 0x64];
+    s32 gains;                  /* +0x78, how fast it gains speed, by CCE's table of km/h, 16.16 */
+    u8 pad7c[0x80 - 0x7C];
     s16 point;                  /* +0x80 */
     s16 points;                 /* +0x82 */
     u8 pad84[0x8C - 0x84];
@@ -175,6 +177,8 @@ static s32 __attribute__((noinline)) distance(s32 x, s32 z)
     return t > x ? t : x;
 }
 
+#define GAINS_MOST 307          /* CCE's quickest car: above what arcade_speed asks at any speed */
+
 /* Finds the player's point and how far across the path the car is */
 static void follow_player(s32 points)
 {
@@ -194,6 +198,8 @@ static void follow_player(s32 points)
         }
         d = i - last->point;
         ARCADE_AI.lap = last->lap - (d > points / 2) + (d < -points / 2);
+        for (k = 0; COURSE < 2 && k < AI_CAR_COUNT; k++)
+            AI_CARS_FIRST[k].gains = GAINS_MOST;
         ARCADE_AI.found = 1;
     }
     for (tries = 4; tries; tries--) {
@@ -351,6 +357,9 @@ static const struct { u8 ahead; s8 catch_up; } start_three_seven[39] = {
 #define RUN_UP 68               /* points of the path the cars go before the race starts, all at one speed */
 static const u8 start_dinosaur[19] = {4, 4, 8, 8, 12, 12, 16, 16, 20, 20, 24, 24, 28, 28, 36, 36, 44, 44, 52};
 
+/* The catch-up each car is going to, km/h: arcade_speed */
+static s8 aims[39];
+
 /* Gives a car its place at the start, before ai_car_place_on_path. */
 void arcade_grid(Car *) asm("arcade_grid");
 void arcade_grid(Car *car)
@@ -365,11 +374,47 @@ void arcade_grid(Car *car)
         return;
     car->point = at >> 16;
     car->along = at & 0xFFFF;
+    aims[number] = 0;
     if (COURSE == 0) {
-        car->catch_up = start_three_seven[number].catch_up << 8;
+        aims[number] = start_three_seven[number].catch_up;
+        car->catch_up = aims[number] << 8;
         car->across = racing_line(car, 0) << 13;
         car->point += 128 - RUN_UP;
     }
+}
+
+/* The arcade's speed of a car, two of its frames in a tick of ours (0x113C8, 0x11A68). path: what its path has here, km/h,
+ * 1/64; aim: the catch-up for where it is now, km/h.
+ * The catch-up goes to the aim it last took by 0.16 km/h a frame, and only a frame in which it's there already looks for a
+ * new aim. In that frame the speed the car wants has no catch-up: it brakes, and takes several frames to gain that back. So
+ * a car far behind, whose aim stays at the limit, runs at its path's speed.
+ * The engine's pull less the drag at that speed: at 300 km/h a car gains 11 km/h a second, where CCE's gain up to 15. */
+#define CATCH_UP_STEP 43        /* km/h, 8.8 */
+#define BRAKES 96338            /* km/h, 16.16 */
+static void arcade_speed(Car *car, s8 *held, s32 path, s32 aim)
+{
+    s32 speed = car->speed, frame;
+    u32 k = (u32)speed >> 18;
+
+    if (k > 87)
+        k = 87;
+    for (frame = 0; frame < 2; frame++) {
+        s32 wanted = path, more = (*held << 8) - car->catch_up, up;
+
+        if (more) {
+            car->catch_up += clamp(more, -CATCH_UP_STEP, CATCH_UP_STEP);
+            wanted += car->catch_up >> 2;
+        } else
+            *held = aim;
+        if (wanted < 40 * 64)
+            wanted = 40 * 64;
+        up = speed + (s32)(((u32)(wanted * engine_pull[k]) >> 16) - engine_drag[k]) * 8;
+        wanted <<= 10;
+        if (wanted < speed - BRAKES)
+            wanted = speed - BRAKES;
+        speed = up < wanted ? up : wanted;
+    }
+    car->wanted = (u32)(speed + 512) >> 10;     /* ai_speed_step goes there at once: it may gain and brake more than that */
 }
 
 /* A tick, before CCE's code moves the cars. r0-r7 are its to use. */
@@ -379,7 +424,7 @@ void arcade_ai(void)
     Near near[NEAR_MOST], *n, *player = near, *end = near;
     s32 count = AI_CAR_COUNT, points = AI_CARS_FIRST->points, course = COURSE;
     s32 k, ahead = 0, in_view = 0, sin, cos, step;
-    u32 share;
+    u32 share, own;
     u8 *order = AI_CARS_ORDER + AI_CARS_DONE;
 
     follow_player(points);
@@ -424,12 +469,17 @@ void arcade_ai(void)
         add = clamp(add, limits[step][0], limits[step][1]);
         if ((u32)place < 8)
             add = clamp(add + by_place[place], -63, 63);
-        add = (add << 8) - car->catch_up;
-        car->catch_up += clamp(add, -77, 77);
         /* 2 km/h x 1/256 x 64; the path's speed is the arcade's, or for the two courses it hasn't got, the bot's */
         share = course < 3 ? path_shares[course][grid_path[order[k]]] >> 1 : 32768;
-        add = (s32)((u32)(path_speeds[path_start[course] + car->point] * grid_speeds[order[k]]) * share >> 16) + (car->catch_up >> 2);
-        car->wanted = add < 40 * 64 ? 40 * 64 : add;
+        own = (u32)(path_speeds[path_start[course] + car->point] * grid_speeds[order[k]]) * share >> 16;
+        if (course < 2)
+            arcade_speed(car, &aims[order[k]], own, add);
+        else {
+            add = (add << 8) - car->catch_up;
+            car->catch_up += clamp(add, -77, 77);
+            add = own + (car->catch_up >> 2);
+            car->wanted = add < 40 * 64 ? 40 * 64 : add;
+        }
         if (car->shoved) {
             car->shoved--;
             arcade_shove(car, car->shove_x << 4, car->shove_z << 4);
