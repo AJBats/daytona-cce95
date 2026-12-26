@@ -132,6 +132,26 @@ src/race/car/car_setup.s 2:
     0120 0168 0174 01c9 0140 0134 01ae 01c3 016a 0009 {PLAYER_CONFIG} {DAT_0604F85C} 0022 4000 {TWO_CARS}
     {ghost_input_step} {recording_step} {PLAYER_INPUT_STATE} {MIRRORED} {edit_keys_edit_fill} {place_corners}
 
+src/race/car/grip_filter.s 0:
+  at 000 grip_filter_grip_filter
+  at 020 grip_filter_scale
+  at 036 .L_wpool_grip_filter_slide_path
+  at 038 .L_pool_grip_filter_k
+  at 03C .L_pool_grip_filter_k_other
+  at 040 .L_pool_grip_filter_k_gallop
+    6313 7304 021e 043e 3a28 3b48 9513 065c e502 3560 d508 8903 2668 d508 8900 d508 3a5d 060a 0a1a 2a6d 3b5d 060a
+    0b1a 2b6d 32ac 000b 34bc 01cb 0000 2cb9 0000 0ac8 0000 15ce
+
+src/race/car/grip_filter.s 2:
+  at 000 grip_filter_grip_filter
+  at 020 grip_filter_scale
+  at 036 .L_wpool_grip_filter_slide_path
+  at 038 .L_pool_grip_filter_k
+  at 03C .L_pool_grip_filter_k_other
+  at 040 .L_pool_grip_filter_k_gallop
+    6313 7304 021e 043e 3a28 3b48 9513 065c e502 3560 d508 8903 2668 d508 8900 d508 3a5d 060a 0a1a 2a6d 3b5d 060a
+    0b1a 2b6d 32ac 000b 34bc 01cb 0000 2cb9 0000 0ac8 0000 15ce
+
 src/race/input/steer_hold.s 0:
   at 000 steer_hold_steer_hold
   at 01C .L_pool_steer_hold_state_at

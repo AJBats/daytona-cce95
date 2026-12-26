@@ -32,7 +32,7 @@ sys.path.insert(0, os.path.join(ROOT, 'tools'))
 from proof import changed, main_before, race, variables  # noqa: E402
 
 OLD_COMMIT = '873e2f588d27af65162c9fae83e39a726e63df5d'
-WHY = 'each car keeps its own ground record and input counts: two CPUs step two cars at once (GitHub 15)'
+WHY = 'each car keeps its own ground record and input counts: two CPUs step two cars at once (GitHub 15); and the Gallop\'s grip limits follow quicker'
 # What a player can get from it that the before didn't give, and why that is meant
 DIFFERENCES = (
     ('restart', 'a restart from the pause menu starts with clean pedal and steering history; the before carried the last '
@@ -40,11 +40,14 @@ DIFFERENCES = (
     ('two players', 'the slow release of the gas and the grid\'s pedals count per player, where both cars shared one count: '
                     'either car\'s pedal can be a step off the before\'s. And each car has its own ground record, where the '
                     'two CPUs, a car each, wrote to one: its pitch can differ from the before\'s'),
+    ('the Gallop', 'its grip limits follow by 0.0852 of the way a tick, the before\'s by 0.0421 (src/race/car/grip_filter.s). The '
+                   'drives give the before that number too, for this car alone'),
     ('ghost', 'the ghost\'s car drives as it was recorded; before, it and the player\'s car changed each other\'s'),
 )
 # (file, SHA-1 of its old text, its first label, the first label behind it), in the program's order
 FILES = (
     ('src/race/car/car_setup.s', 'f12848ac2bcb6af94bf46fb0efcab092d5cb5de6', 'car_setup', 'autopilot_step'),
+    ('src/race/car/grip_filter.s', '43789ea80ad7b5f88518e773d2ce0373ed2e1101', 'grip_filter_grip_filter', 'grip_events'),
     ('src/race/input/steer_hold.s', '937abf2eaa33486adc94fb28b26c1f6529720f24', 'steer_hold_steer_hold', 'grid_input_pad'),
     ('src/race/input/throttle.s', 'e6811fca3936911cdebeedc1f4c32f28fbfd2958', 'throttle_throttle', 'brake_button'),
     ('src/race/input/grid_pedals.s', 'd7a1597b6aa90a830441ff4ee051d6c65df22f80', 'grid_pedals_grid_throttle', 'car_hits_wall'),

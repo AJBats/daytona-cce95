@@ -48,6 +48,8 @@ CHANGES = (
 
 DRIVING = {('DAT_0604D258', 2): 0x0604D25A, ('DAT_0604D258', 8): 0x0604D260}      # the ones of them that are in the driving: where the before has the place
 
+GALLOP, GRIP_STEP = 1, 0x06037028      # its number; where the before has the step of every car's grip limits but the Hornet's kind
+
 
 def spelled(text, labels, at):
     text = re.sub(r'\{bra (\w+)\}', lambda m: struct.pack('>H', 0xA000 | (labels[m[1]] - at - 4) // 2 & 0xFFF).hex(), text)
@@ -88,9 +90,14 @@ def take_back(new, labels):
     return bytes(out), whys, bad
 
 
-def driving_put_in(before):
-    """The before with DRIVING's changes in it, for the drives to hold this program to."""
+def driving_put_in(before, car=None):
+    """The before with DRIVING's changes in it, for the drives to hold this program to. car: the Gallop's drives have
+    its quicker grip limits too, which src/race/car/grip_filter.s gives to it alone (rewritten.py)."""
     out = bytearray(before)
+    if car == GALLOP:
+        at = GRIP_STEP - race.BASE
+        assert out[at:at + 4] == bytes.fromhex('00000ac8')
+        out[at:at + 4] = bytes.fromhex('000015ce')
     for label, past, was, now, _ in CHANGES:
         if (label, past) in DRIVING:
             at = DRIVING[label, past] - race.BASE

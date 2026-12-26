@@ -102,7 +102,7 @@ horses. What each per-car byte does (2026-11-07, read from RACE.BIN):
 | `+0x1C6` | 0604DC40 (off-road drag) | 0 DUSA's four-wheel drag, 1 heavy table x2 (DUSA's cars 8-9), 2 none (DUSA's cars 4-5); CCE's own: 0 light table, front corners only | 0 | 2: Max, horses; 1: Phoenix, secret |
 | `+0x1C7` | 06035AD0 (tyre step) | scrub factor 0x72 (DUSA 0x100 ×4/9) or 0x89, now 0x8E (DUSA's 0x140 for its cars 4-5, ×4/9) | 0 | 1: Max, Magic, secret, horses |
 | `+0x1C8` | 06035B76 (wheelspin onset) | when set, no wheelspin onset below 4th gear | 0 | 1: Max, Oriole, Magic, Wolf, Balance, secret, horses |
-| `+0x1CB` | 06035604 (grip-limit filter), 0603613C (slide rate) | 2: DUSA's path; 1: grip limits follow 1/16 a tick; 0: that and the slide rate moves 1/4 of the way to its target each tick. Both now as if written at 20 Hz: 0.0421 and 0.1745 a tick | 2 | 1: Gallop; 0: Max, Balance, secret, horse 2 |
+| `+0x1CB` | 06035604 (grip-limit filter), 0603613C (slide rate) | 2: DUSA's path; 1: grip limits follow 1/16 a tick; 0: that and the slide rate moves 1/4 of the way to its target each tick. Both now as if written at 20 Hz: 0.0421 and 0.1745 a tick; the Gallop's grip limits 0.0852 since 2026-12-26 | 2 | 1: Gallop; 0: Max, Balance, secret, horse 2 |
 | `+0x148` | 06035F72 (high-speed grip loss) | CCE: rear-limit check, dropped by patch 6; now scales DUSA's grip threshold: (`+0x148` >> 16) x 13 | 0x8000000 (0x6800) | Phoenix 0x9000000 (0x7500), Balance 0x1000000 (0x0D00), secret and horse 2 0x6000000 (0x4E00) |
 
 `+0x1C5` to `+0x1C8` are DUSA's own mechanisms keyed by car number in DUSA
@@ -136,6 +136,25 @@ Seven at 301 km/h, left held for 6 ticks (0.2 s), then let go, in Mednafen:
 | Horse 1 | 11.5 | 0 | 3.1 |
 | Wolf | 10.7 | 0 | 2.7 |
 | Oriole | 10.1 | 0 | 2.9 |
+
+The Gallop's power slide (2026-12-26). The user couldn't take Three Seven's
+turn 3 with the Gallop, 4-1-3-4 on the manual gearbox: it slid out to the
+outer wall. It is the only car with `+0x1CB` = 1, grip limits that follow at
+0.0421 a tick. In Mednafen, entered at 324 km/h with the gas held, twelve
+passes with different timings, tuned on the Hornet, the same buttons for every car:
+
+| Grip limits a tick | passes without the wall | largest slide, degrees |
+|---|---|---|
+| Hornet, 0.1747 | 12 | 37-46 |
+| Gallop, 0.0421 as before | 2 | 30-42 |
+| Gallop, 0.0625 (CCE's 1/16, unconverted) | 5 | 34-44 |
+| **Gallop now, 0.0852** | 12 | 38-55 |
+| Gallop, 0.1747 | 12 | 39-52 |
+
+With the slow limits it turned in less and ran wide. The Hornet with
+0.0421 hit the wall in 6 of 6. The Gallop now has 1 - (7/8)^(2/3), an eighth a
+tick at 20 Hz (grip_filter.s); Balance and horse 2 keep 0.0421. The change of
+2026-11-26 in the wheelspin (row 39) made no difference to these passes.
 
 The rotation term's numerator doesn't overflow with the largest gains: at
 most 26,728 for horse 2 and 26,246 for the secret car, of the 1.4 billion that
