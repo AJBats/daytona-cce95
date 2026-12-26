@@ -107,19 +107,39 @@ def check(race):
         record['files'].get(f), CHANGED.get(f, ('', ''))[1], record['renamed']['files'].get(f)))
 
 
-def relink(race, out):
-    """The race program with the main program where it was: its .bin and .elf at out."""
+# The race program with its variables away from everything else (variables.APART)
+APART_SCRIPT = """OUTPUT_FORMAT("elf32-sh")
+OUTPUT_ARCH(sh)
+SECTIONS
+{
+    . = 0x06028000;
+    .text : { *(.text*) }
+    .rodata : { *(.rodata*) }
+    . = ALIGN(. + 8, 16) - 8;
+    .tables : { *(.tables) }
+    program_end = .;
+    . = 0x%08X;
+    .variables (NOLOAD) : { *(.bss) *(.far) }
+    /DISCARD/ : { *(.comment) *(.note*) *(.eh_frame) *(.data*) }
+}
+"""
+
+
+def relink(race, out, apart=None):
+    """The race program with the main program where it was: its .bin and .elf at out. apart: put its variables there."""
     record = json.load(open(RECORD))
     os.makedirs(os.path.dirname(out), exist_ok=True)
     stem = os.path.splitext(out)[0]
     with open(stem + '_main.ld', 'w') as f:
         f.write(''.join(f'main_{n} = 0x{a:08X};\n' for n, a in (record['labels'] | record['renamed']['labels']).items()))
-    subprocess.run([build_race.TOOLS + 'ld', '-T', os.path.join(ROOT, 'src', 'race', 'race.ld'),
+    script = os.path.join(ROOT, 'src', 'race', 'race.ld')
+    if apart:
+        script = stem + '_apart.ld'
+        with open(script, 'w') as f:
+            f.write(APART_SCRIPT % apart)
+    subprocess.run([build_race.TOOLS + 'ld', '-T', script,
                     os.path.splitext(race)[0] + '.o', stem + '_main.ld',
                     tuning_syms.linker_names(stem + '_tuning.ld'), '-o', stem + '.elf'], check=True)
-    if race_syms.elf_labels(stem + '.elf')['race_ram'] != 0x06051608:
-        sys.exit('the race program is so long now that its tables and variables stand further on: the proof '
-                 'takes them to be where the before had them (tools/proof/main_before.py, relink)')
     subprocess.run([build_race.TOOLS + 'objcopy', '-O', 'binary', stem + '.elf', out], check=True)
     return out
 

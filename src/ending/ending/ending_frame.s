@@ -1,7 +1,8 @@
 /* ending_frame: CCE's 06028000-060280E3
  * The staff roll, a frame at a time: at the first call (r4 not 0) it sets the screen up and lays
  * the credits out at 00220000, 128 cells to the row, from the 42 pieces of credit_pieces. Then it
- * moves both layers up a line a frame. Returns 1 when 18B0h lines have gone by. */
+ * moves both layers up a line a frame. Returns 1 when 18B0h lines have gone by, or when a button
+ * has skipped the rest (skip_credits). */
     .global ending_frame
 ending_frame:
     mov.l r14, @-r15
@@ -105,6 +106,10 @@ ending_frame:
     mov.l .L_fade_step_06028168, r2
     jsr @r2
     mov.l r3, @r10
+    /* == Ultimate: skip_credits == */
+    bsr skip_credits
+    nop
+    mov r0, r8
     mov.w .L_wpool_0602812C, r1
     mov.l @r11, r2
     cmp/ge r1, r2
