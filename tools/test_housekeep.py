@@ -7,6 +7,7 @@ import sys
 import tempfile
 import time
 import unittest
+from unittest import mock
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import bot_med  # noqa: E402
@@ -198,6 +199,56 @@ class Case(unittest.TestCase):
             self.assertEqual(disk_cap.check(self.trees, cache), 1)
         finally:
             disk_cap.WORKTREE_STOP_GB, disk_cap.STOP_GB = was
+
+    def vanishing(self, *names):
+        """os.lstat, where files of these names are gone by the time they are looked at."""
+        real = os.lstat
+
+        def lstat(path, *a, **k):
+            if os.path.basename(os.fspath(path)) in names:
+                raise FileNotFoundError(2, 'No such file or directory', path)
+            return real(path, *a, **k)
+        return mock.patch('os.lstat', lstat)
+
+    def test_a_file_that_vanishes_is_passed_over(self):
+        old, busy = self.scratch('old', 5), self.scratch('busy', 5, tree=self.tree)
+        self.file(busy, 'run', 'action.txt.tmp', days=5)
+        for p in (os.path.join(busy, 'run'), busy):
+            self.age(p, 5)
+        with self.vanishing('action.txt.tmp'):
+            self.sweep()
+            self.assertGreater(disk_cap.count(self.trees)['total'], 0)
+        self.assertFalse(os.path.exists(old))
+        self.assertTrue(os.path.exists(busy), 'a program is at work in it')
+
+    def test_a_count_passes_over_what_vanishes(self):
+        gone = self.file(self.main, 'build', 'gone', 'a.bin')
+        self.file(self.main, 'build', 'here', 'a.bin')
+        with self.vanishing('gone'):
+            built = disk_cap.count(self.trees)['build']
+        self.assertIn(os.path.join(self.main, 'build', 'here'), built)
+        self.assertNotIn(os.path.dirname(gone), built)
+
+    def test_a_folder_that_cannot_be_read_stays(self):
+        top = self.scratch('shut', 5)
+        real = os.scandir
+
+        def scandir(path):
+            if os.path.basename(path) == 'run':
+                raise PermissionError(13, 'Access is denied', path)
+            return real(path)
+        with mock.patch('os.scandir', scandir):
+            self.sweep()
+        self.assertTrue(os.path.exists(top))
+
+    def test_nothing_wrong_here_stops_a_build(self):
+        for args, stops in ((['--if-due'], False), ([], True)):
+            with mock.patch.object(sys, 'argv', ['housekeep.py'] + args), \
+                    mock.patch.object(hk.disk_cap, 'worktrees', side_effect=OSError('broken')):
+                if stops:
+                    self.assertRaises(OSError, hk.main)
+                else:
+                    hk.main()
 
     def test_a_home_links_the_bios(self):
         src = os.path.join(self.home, 'src')

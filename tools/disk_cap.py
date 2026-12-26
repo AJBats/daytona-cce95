@@ -62,7 +62,10 @@ def roots(trees):
 def files_under(top):
     """(path, size, identity) of every file, identity None for a file with one name."""
     if os.path.isfile(top):
-        return [(top, os.path.getsize(top), None)]
+        try:
+            return [(top, os.path.getsize(top), None)]
+        except OSError:
+            return []
     out, stack = [], [top]
     while stack:
         try:
@@ -83,6 +86,22 @@ def files_under(top):
     return out
 
 
+def listed(folder):
+    """What a folder holds; nothing if it isn't one, or has gone."""
+    try:
+        return list(os.scandir(folder))
+    except OSError:
+        return []
+
+
+def reparse(path):
+    """Whether it is a junction or a link, or has gone."""
+    try:
+        return bool(getattr(os.lstat(path), 'st_file_attributes', 0) & REPARSE)
+    except OSError:
+        return True
+
+
 def count(trees):
     """{'total': bytes, 'trees': {folder or loose file: bytes}, 'build': {folder under a build/: bytes}}"""
     tops = roots(trees)
@@ -91,12 +110,12 @@ def count(trees):
     owners.sort(key=lambda o: norm(o) != norm(trees[0]))
     parts = []
     for o in owners:
-        for e in os.scandir(o) if os.path.isdir(o) else ():
+        for e in listed(o):
             # build/ holds nearly all of it: its folders are walked side by side
-            parts += [(o, p.path) for p in os.scandir(e.path)] if e.is_dir() and e.name == 'build' else [(o, e.path)]
+            parts += [(o, p.path) for p in listed(e.path)] if e.is_dir() and e.name == 'build' else [(o, e.path)]
         if os.path.isfile(o):
             parts.append((o, o))
-    parts = [p for p in parts if not getattr(os.lstat(p[1]), 'st_file_attributes', 0) & REPARSE]
+    parts = [p for p in parts if not reparse(p[1])]
     with ThreadPoolExecutor(8) as pool:
         walked = list(pool.map(lambda p: files_under(p[1]), parts))
     seen, by_tree, by_build = set(), {}, {}
