@@ -1,6 +1,7 @@
 """The race program for prove.py: the "before" it is held to, where the game enters it, what is data in it."""
 import bisect
 import collections
+import gzip
 import hashlib
 import io
 import json
@@ -10,6 +11,8 @@ import struct
 import subprocess
 import sys
 import tarfile
+import time
+import zlib
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 sys.path.insert(0, os.path.join(ROOT, 'tools'))
@@ -27,12 +30,14 @@ SH = os.path.join(ROOT, 'tools', 'sh-gcc', 'bin', 'sh2eb-elf-')
 OUT = os.path.join(ROOT, 'build', 'proof', 'before')
 
 BASE, END = 0x06028000, 0x06051608
+VARIABLES_END = 0x06056A58      # its variables, right behind it (tools/proof/variables.py)
 # Of the before (it never changes), as tools/check_moves.py found them:
 LOOKALIKES = {0x0602CE4C, 0x0604CA18, 0x0604FEA8, 0x06050004, 0x060500AC}
 TABLES = [(0x06035314, 0x0603533C), (0x0604D1CC, 0x0604D380), (0x0604D3C0, 0x0604D438), (0x0604F684, END),
           (0x0603631C, 0x06036354)]     # the wheel's gains, over the core step 0604D434 still names
 # Where two blocks of data meet that may be moved apart
 SPLITS = (0x06043C20, 0x0604F684,
+          0x06034D6C,       # the lens the camera writes ends (its own word, before the first car's constants)
           0x0602F7BE,       # the title's shake ends; a word of CCE's nothing loads follows
           0x06032AAC,       # the gas pedal's count of ticks ends; a pointer nothing loads follows
           0x0603C5C8,       # steer_hold's words for two players end; a pointer nothing loads follows
@@ -59,6 +64,44 @@ def git(*args):
     return subprocess.run(['git', '-C', ROOT, *args], check=True, capture_output=True).stdout
 
 
+def shared(name):
+    """build/proof/NAME of the main folder: one copy of the memory the tests start from, for every checkout."""
+    main = os.path.dirname(os.path.abspath(os.path.join(ROOT, git('rev-parse', '--git-common-dir').decode().strip())))
+    return os.path.join(main, 'build', 'proof', name)
+
+
+def patiently(do, *args):
+    """do(*args), again for up to 5 s while Windows refuses it: another test reads or swaps the file just now."""
+    for left in range(50, -1, -1):
+        try:
+            return do(*args)
+        except PermissionError:
+            if not left:
+                raise
+            time.sleep(0.1)
+
+
+def put(path, data):
+    """Writes a file of the shared ones in one go: a test that runs in another checkout reads the old one or the new."""
+    beside = f'{path}.{os.getpid()}'
+    with open(beside, 'wb') as f:
+        f.write(data)
+    try:
+        patiently(os.replace, beside, path)
+    except PermissionError:
+        os.remove(beside)
+        raise
+
+
+def unzip(path):
+    with patiently(open, path, 'rb') as f:
+        data = f.read()                         # and closed at once: put can't swap a file that is open
+    try:
+        return gzip.decompress(data)
+    except (EOFError, gzip.BadGzipFile, zlib.error) as e:
+        raise ValueError(f'{path} is damaged: {e}') from None
+
+
 def before():
     """The before's race.bin and labels, built from its commit the first time."""
     path = os.path.join(OUT, 'race.bin')
@@ -81,7 +124,7 @@ def before_labels():
 def patch_lines():
     """Every change to the race program, as the patches had it: (first, end, bytes, patch)."""
     out = []
-    for name in git('ls-tree', '-r', '--name-only', PATCHES_COMMIT, 'patches/').decode().split('\n'):
+    for name in git('ls-tree', '--full-tree', '-r', '--name-only', PATCHES_COMMIT, 'patches/').decode().split('\n'):
         if re.fullmatch(r'patches/\w+\.patch', name):
             for line in git('show', f'{PATCHES_COMMIT}:{name}').decode().split('\n'):
                 f = line.split('#', 1)[0].split()
@@ -157,12 +200,13 @@ def usual():
     return _usual
 
 
-def prove(new, labels, track=False, stop=200):
-    """A proof of the before against new (a race.bin's bytes and its labels), run to its end."""
+def prove(new, labels, track=False, stop=200, variables=None):
+    """A proof of the before against new (a race.bin's bytes and its labels), run to its end. variables: where new has
+    them, if not where the before does (variables.Linked)."""
     old, _ = before()
     b = Before(old)
     itself = new == old and labels == before_labels()
-    p = Proof(Image(old, BASE, tables(old)), Image(new, BASE, tables(new)), b.is_code, LOOKALIKES, b.data_end,
+    p = Proof(Image(old, BASE, tables(old)), Image(new, BASE, tables(new), variables), b.is_code, LOOKALIKES, b.data_end,
               track=track, max_failures=stop, usual=None if itself else usual())
     p.pointer(BASE, BASE, 'outside')
     for v, (_, label) in race_syms.NAMES.items():

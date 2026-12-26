@@ -11,6 +11,10 @@ Mednafen is Tomb Raider's build (build/mednafen_sat2.exe, or CPU_MED_EXE) with b
 measured on its Saturn. That was for its own game: a change's size can be trusted more than a total, and the Saturn
 has the last word.
 
+The .exe isn't in git. It is a copy of `mednafen_sat/mednafen_sat2.exe` in the Tomb Raider project's folder. To build it
+again: the fork of tools/mednafen at commit c1f9f0a, branch `sat-cost`, which is only in that project's repository, by
+its BUILD_WINDOWS.md (WSL; `cat build_with_gcc494.sh | tr -d '\r' | bash`). The result is src/mednafen.exe.
+
 ## The trace disc
 
 ```

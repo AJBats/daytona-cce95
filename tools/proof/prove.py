@@ -108,8 +108,9 @@ def op2(o, x, y):
 class Image:
     """One build of the race program."""
 
-    def __init__(self, data, base, traced):
+    def __init__(self, data, base, traced, variables=None):
         self.data, self.base, self.end = data, base, base + len(data)
+        self.variables = variables          # proof/variables.py's: where a had what stands at an address in this one
         self.traced = traced                # cave_check.py's Program of it, for its switch tables
 
     def inside(self, a, n=1):
@@ -130,7 +131,7 @@ class Image:
         if self.inside(v & ~0x20000000):
             p = mk('p', v & ~0x20000000)
             return add(p, c(0x20000000)) if v & 0x20000000 else p
-        return c(v)
+        return c(v) if self.variables is None else self.variables.value(v)
 
 
 def at(node):
@@ -531,6 +532,7 @@ class Proof:
         self.a_seen, self.b_seen = set(), set()     # instructions walked
         self.a_lits, self.b_lits = {}, {}
         self.a_tables = {}                  # switch tables: start -> end
+        self.b_tables = {}                  # b's: start -> (what the distances in it count from, the cases)
         self.pairs = set()
         self.arith = {}                     # a's place -> what it does with a moved address
         self.assumed = collections.defaultdict(set)
@@ -578,6 +580,13 @@ class Proof:
                     for i in range(4):
                         self.map[x + i], self.back[y + i] = y + i, x + i
                     self.pointer(at(pv), at(pw), f'data {x:08X}')
+                    x += 4
+                    continue
+                if y % 4 == 0 and (pw[0] != 'c' or pw[1] != w):     # a variable's address, which may have moved
+                    if pw is not pv:
+                        return self.fail(frm, f'data {x:08X}: {v:08X} became {w:08X} at {y:08X}: {show(pw)}')
+                    for i in range(4):
+                        self.map[x + i], self.back[y + i] = y + i, x + i
                     x += 4
                     continue
             if a.data[x - a.base] != b.data[y - b.base]:
@@ -830,6 +839,7 @@ class Proof:
             raise Unproven('a switch that is not read from a table')
         p, q = p[0][1], q[0][1]
         self.a_tables[p] = p + 2 * len(x.term[2])
+        self.b_tables[q] = y.term[3], y.term[2][:len(x.term[2])]
         return p, q
 
     def ways(self, pa, pb, ra, rb):
