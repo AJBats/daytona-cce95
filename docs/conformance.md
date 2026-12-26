@@ -407,8 +407,8 @@ So ~25% of the tap gap is DUSA's input sampling, not its physics.
 
 DUSA's tick sees LEFT/RIGHT if held in any frame since its previous tick.
 CCE's steering now gets the pad word OR'ed with the previous tick's word
-(routine in the cave; pedals and gears untouched; one slot per key config,
-two in all, so each player in 2-player play has their own hold).
+(src/race/input/steer_hold.s; pedals and gears untouched; the word is kept by player,
+so each player in 2-player play, and the ghost, has their own hold).
 
 12-frame tap, steering frames / ramp sum:
 
@@ -418,14 +418,13 @@ two in all, so each player in 2-player play has their own hold).
 | CCE before | 2 | 12, 12 | -392 |
 | CCE patch 15 | 2 | 14, 14 | -506 |
 
-Hot-patching note: the routine keeps state in the cave (two slots of key
-config and previous word at 0603C5B8), so those words must not be re-poked
-every tick.
+Hot-patching note: the previous words are in PLAYER_INPUT_STATE, 8 bytes a
+player (steer_hold.s), cleared as each car is set up; they must not be
+re-poked every tick.
 
 In 2-player play (Three Seven, 12-frame LEFT tap on one pad after P2's
 start lockout ends), each car steers for 14 frames with the same ramp
-(-11 ... -57) and the other car doesn't move; the slots hold P1's key
-config 0605273C and P2's 06052764.
+(-11 ... -57) and the other car doesn't move.
 
 ## Patch 16: brake pedal (patches/brake_pedal.patch)
 
@@ -473,7 +472,7 @@ per tick above 176, then -raw/16 per tick) and press (+10/tick and a jump to
 full at 160 in DUSA; +6/tick, no jump in CCE) are per-tick steps CCE kept
 at 30 Hz. Patch 17 replaces the throttle function (cave routine; the call
 literal 06036DEC is shared by all controller paths): +7 per tick with
-DUSA's jump, the slow phase steps on two ticks of three, the fast phase
+DUSA's jump, the slow phase steps on two ticks of three (counted per player), the fast phase
 removes raw/24.
 
 | bhold | DUSA | p16 | p17 |

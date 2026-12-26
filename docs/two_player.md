@@ -26,8 +26,9 @@ same as 1P.
 | | 2P now | |
 |---|---|---|
 | Handling (throttle, brake, steering filters, grip filter, rotation, ground pitch, road direction, car rescale) | per car | same as 1P |
-| Steering hold (patches/steer_hold.s) | per player | was one slot, so neither player got the hold; now two |
-| Throttle slow-release phase | one counter for both cars | each car still steps on two ticks of three: two calls a tick walk every car through all three phases |
+| Steering hold (patches/steer_hold.s) | per player | the last tick's pad word is kept by player, in PLAYER_INPUT_STATE (src/race/input/steer_hold.s) |
+| Throttle slow release, the grid's pedals | per player | the counts are in PLAYER_INPUT_STATE too, cleared as each car is set up: a car steps on two ticks of three whatever the other car does |
+| Ground pitch | per car | its record is on the stack of the CPU that steps the car (src/race/car/ground_pitch.s) |
 | Chase camera (patches/camera.s) | CCE's, by the user's choice | the chase and yaw routines branch to CCE's rules in mode 2; lens 0x80 kept. The user: the split screen changes how framing works and CCE's camera works fine there |
 | Car model | DUSA's low-detail Gallop | below |
 | Livery (patches/livery.s) | per player | below |
