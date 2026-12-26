@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Check that the race program still does exactly what it did before the cleanups (docs/driving_proof.md).
 
-usage: driving_test.py [race.bin] [--files DIR] [--break [N]] [--jobs N]
+usage: driving_test.py [race.bin] [--files DIR] [--break [N]] [--jobs N] [--all]
 
 The before is commit 69686d8's race program, SHA-1 c3647619..., built from git. race.bin (build/race/race.bin
 by default; its .elf and .o beside it) is held to it in five ways:
@@ -23,24 +23,38 @@ by default; its .elf and .o beside it) is held to it in five ways:
 --break checks the test itself: two caves really cleaned up have to pass, the same with a mistake in it has to
 fail, and so has the program with a bit flipped, N times (400 by default), in the changes' code. So has any bit
 flipped where the program is changed on purpose, and mistakes in the source, in the rewritten files and beside them.
+The mistakes put in the before don't depend on today's program: once caught, they are only made again when the test's own
+code, or the memory the drives start from, has changed (--all: every time).
+
+A branch that changes other files of the race on purpose, the computer's cars or the drawing, lists them in
+tools/proof/changed.txt (tools/proof/changed.py). Nothing is proven of those, and each run names them.
 
 Exits with 1 if anything differs or couldn't be checked.
 """
 import argparse
 import bisect
+import collections
+import contextlib
 import copy
+import ctypes
+import functools
+import glob
 import hashlib
+import io
+import json
 import multiprocessing
 import os
+import pickle
 import random
 import struct
 import sys
 import time
 
+os.environ.setdefault('OPENBLAS_NUM_THREADS', '1')      # numpy sets memory aside for each of its threads, in every worker
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, 'tools'))
 import ground_split  # noqa: E402
-from proof import breaks, cleanup, drive, main_before, on_purpose, race, rewritten, rivals  # noqa: E402
+from proof import breaks, changed, cleanup, drive, main_before, on_purpose, race, rewritten, rivals, variables  # noqa: E402
 
 # What the driving reads besides the race program, at the before
 DATA = {
@@ -53,6 +67,7 @@ DATA = {
     'CS4_COL.BIN': '5b9809d7861599db3b6547fa9aed6f3063895039',
 }
 TICKS = 100
+EACH = 250 << 20        # the memory a worker takes, bytes
 # In the patches, read by nothing: two fillers between constants, and a pointer left over
 UNUSED = ((0x06035720, 0x06035722), (0x0604DCAC, 0x0604DCB0), (0x0603E4F0, 0x0603E4F4))
 
@@ -66,7 +81,8 @@ class Name:
     """An address of a build as label+offset."""
 
     def __init__(self, labels):
-        at = sorted((v, k) for k, v in labels.items() if race.BASE <= v < race.END and not k.startswith('.L'))
+        end = labels.get('program_end', race.END)
+        at = sorted((v, k) for k, v in labels.items() if race.BASE <= v < end and not k.startswith(('.L', 'proof_')))
         self.at, self.names = [v for v, _ in at], [k for _, k in at]
 
     def __call__(self, a):
@@ -79,13 +95,19 @@ def say(ok, text):
     return ok
 
 
-def check_proof(new, labels):
+def itself():
+    """The instructions of the before the proof goes through when both programs are the before."""
+    p = race.prove(race.before()[0], race.before_labels())
+    return p.a_seen if not p.failures else None
+
+
+def check_proof(new, labels, pool):
     t = time.time()
-    old, _ = race.before()
-    itself = race.prove(old, race.before_labels())
-    p = race.prove(new, labels)
-    missing = itself.a_seen - p.a_seen
-    ok = say(not (itself.failures or p.failures or missing),
+    every = pool.apply_async(itself)
+    p = race.prove(new, labels, variables=variables.Linked(labels))
+    every = every.get()
+    missing = every - p.a_seen if every else {0}
+    ok = say(not (p.failures or missing),
              f'proof: {len(p.a_seen):,} instructions and {len(p.map):,} bytes of data do the same; '
              f'{sum(a != b for a, b in p.pairs):,} of {len(p.pairs):,} places have moved ({time.time() - t:.0f} s)')
     name = Name(labels)
@@ -95,7 +117,7 @@ def check_proof(new, labels):
     if len(p.failures) > 20:
         print(f'      and {len(p.failures) - 20} more')
     if missing and not p.failures:
-        print(f'      {len(missing)} instructions were never compared, the first at {min(missing):08X}')
+        print(f'      {len(missing):,} instructions were never compared, the first at {min(missing):08X}')
     return p, ok
 
 
@@ -165,7 +187,7 @@ def other_pieces(old, new):
     return None if at is None else f'the piece at {at:X} is another'
 
 
-def check_data(files):
+def check_data(files, pool):
     d = os.path.join(files, 'DAYTONA')
     bad, ground = [], []
     for name, want in DATA.items():
@@ -179,8 +201,7 @@ def check_data(files):
         data = open(path, 'rb').read()
         if hashlib.sha1(data).hexdigest() != want:
             bad.append(f'{path} is not the before\'s')
-    with multiprocessing.Pool(len(ground_split.FILES)) as pool:
-        bad += filter(None, pool.map(check_ground, ground))
+    bad += filter(None, pool.map(check_ground, ground, 1))
     say(not bad, f'data: the {len(DATA)} files the driving reads are the before\'s, but for the cuts in the ground\'s '
                  f'{len(ground)}, which give the same pieces')
     for b in bad:
@@ -197,31 +218,74 @@ def check_main(path):
     return not bad
 
 
-def moved(p, where):
-    """An address in the before's program -> the one in the program as it is. where: from the build that was proven."""
+def moved(p, where, labels):
+    """An address in the before's program or variables -> the one in the program as it is. where: from the build that was
+    proven; labels: the program's."""
     pairs = dict(p.map)
     pairs.update((a, min(b)) for a, b in p.pointers.items())
     pairs.update(p.pairs)
-    return {a: where(b) for a, b in pairs.items()}
+    return {a: where(b) for a, b in pairs.items()} | variables.pairs(labels)
 
 
-def drives(old, new, p, jobs, where, kept):
-    pairs = moved(p, where)
+# --- what the workers share: written to a file once, and read by each of them once
+
+def share(name, *values):
+    path = os.path.join(ROOT, 'build', 'proof', f'share_{name}_{time.time_ns()}.pickle')
+    for old in os.listdir(os.path.dirname(path)):
+        if old.startswith(f'share_{name}_'):
+            os.remove(os.path.join(os.path.dirname(path), old))
+    with open(path, 'wb') as f:
+        pickle.dump(values, f, pickle.HIGHEST_PROTOCOL)
+    return path
+
+
+@functools.lru_cache(3)
+def shared(path):
+    with open(path, 'rb') as f:
+        return pickle.load(f)
+
+
+def one_drive(job):
+    path, n, ram, setup = job
+    old, new, pairs, kept = shared(path)
+    return drive.scenario((old, new, pairs, ram, *setup, n, TICKS, True, kept))
+
+
+def one_order(job):
+    path, course, seed = job
+    old, new, labels, pairs = shared(path)
+    return rivals.order((old, new, labels, pairs, course, seed))
+
+
+def one_alone(job):
+    path, course = job
+    _, new, labels, pairs = shared(path)
+    return rivals.alone((new, labels, pairs, course))
+
+
+def start_drives(old, now, pairs, pool):
+    """The drives, begun: for drives()."""
     rams, bad = drive.rams(), drive.wrong()
     if bad:
-        return say(False, f'driving: the moments in {drive.RAM} can\'t be used ({"; ".join(bad)}): driving_test.py --states DIR')
-    t = time.time()
+        return bad, None, 0, 0
+    path = share('drives', old, now.data, pairs, (rewritten.KEPT_BEFORE, rewritten.kept(now.labels)))
     setups = [(car, pad, gears) for car in range(11) for pad in range(3) for gears in range(2)]
-    todo = [(old, new, pairs, rams[(i + i // len(rams)) % len(rams)], *s, i, TICKS, True, kept) for i, s in enumerate(setups)]
+    todo = [(path, i, rams[(i + i // len(rams)) % len(rams)], s) for i, s in enumerate(setups)]
+    return None, pool.imap_unordered(one_drive, todo), len(todo), time.time()
+
+
+def drives(begun, p):
+    wrong, results, count, t = begun
+    if wrong:
+        return say(False, f'driving: the moments in {drive.RAM} can\'t be used ({"; ".join(wrong)}): driving_test.py --states DIR')
     ran, read, writes, ticks, bad = set(), set(), 0, 0, []
-    with multiprocessing.Pool(jobs) as pool:
-        for name, n, why, w, places, bytes_ in pool.imap_unordered(drive.scenario, todo):
-            ran.update(places)
-            read.update(bytes_)
-            ticks, writes = ticks + n, writes + w
-            if why:
-                bad.append(f'{name}: {why}')
-    ok = say(not bad, f'driving: {len(todo) - len(bad)} of {len(todo)} drives the same, {ticks:,} ticks, '
+    for name, n, why, w, places, bytes_ in results:
+        ran.update(places)
+        read.update(bytes_)
+        ticks, writes = ticks + n, writes + w
+        if why:
+            bad.append(f'{name}: {why}')
+    ok = say(not bad, f'driving: {count - len(bad)} of {count} drives the same, {ticks:,} ticks, '
                       f'{writes:,} writes ({time.time() - t:.0f} s)')
     for b in bad[:10]:
         print('      ' + b)
@@ -231,23 +295,38 @@ def drives(old, new, p, jobs, where, kept):
     return ok
 
 
-def check_rivals(old, new, labels, pairs, jobs):
+def rivals_against(old, c, now, pairs):
+    """What the computer's cars are held to: (the before's program, None), or (None, the files in changed.txt they go
+    through), and then the program is held to itself."""
+    ran = rivals.steps(now.data, pairs, 't7')
+    own = [f for lo, hi, f in c.not_held() if any(lo <= a < hi for a in ran)]
+    return (None, own) if own else (old, None)
+
+
+def start_rivals(old, now, pairs, pool):
+    """The computer's cars' races, begun: for check_rivals()."""
+    if bad := rivals.wrong():
+        return bad, None, None, 0
+    path = share('rivals', old, now.data, now.labels, pairs)
+    orders = pool.map_async(one_order, [(path, c, s) for s in range(rivals.SEEDS) for c in rivals.COURSES], 1)
+    return None, orders, pool.map_async(one_alone, [(path, c) for c in rivals.COURSES], 1), time.time()
+
+
+def check_rivals(begun, own, now, pairs):
     """The computer's cars stepped early do as they do in CCE's order."""
-    courses, bad = list(rivals.COURSES), rivals.wrong()
+    bad, orders, alone, t = begun
     if bad:
         return say(False, f'computer\'s cars: the races in {rivals.RAM} can\'t be used ({"; ".join(bad)}): '
                           'docs/driving_proof.md says how to make them')
-    t = time.time()
-    with multiprocessing.Pool(jobs) as pool:
-        orders = pool.map_async(rivals.order, [(old, new, labels, pairs, c, s) for s in range(rivals.SEEDS) for c in courses], 1)
-        alone = pool.map(rivals.alone, [(new, labels, pairs, c) for c in courses], 1)
-        orders = orders.get()
+    orders, alone = orders.get(), alone.get()
     bad = [f'{n}: {why}' for n, _, _, why in orders if why]
     ok = say(not bad, f'computer\'s cars: early or in CCE\'s order, the same memory in {sum(o[1] for o in orders):,} ticks of '
-                      f'{len(courses)} courses, {sum(o[2] for o in orders):,} steps ({time.time() - t:.0f} s)')
+                      f'{len(rivals.COURSES)} courses, {sum(o[2] for o in orders):,} steps ({time.time() - t:.0f} s)')
+    if own:
+        print(f'      held to themselves, not to the before\'s: they go through {", ".join(own)}, changed on purpose')
     touch = [f'{c}: {why}' for c, _, why in alone if why]
     ok &= say(not touch, f'computer\'s cars: none of {sum(a[1] for a in alone):,} steps touches another computer\'s car')
-    count, wrong = rivals.refusals(new, labels, pairs)
+    count, wrong = rivals.refusals(now.data, now.labels, pairs)
     ok &= say(not wrong, f'computer\'s cars: stepped early only when they may be, in {count} cases')
     for b in (bad + touch + wrong)[:10]:
         print('      ' + b)
@@ -264,25 +343,26 @@ RIVAL_SLIPS = (('the cars left not noted', 'ai_early_frame_end', '10d2', '0009')
                ('the second player\'s race let in', 'ai_early_may', '4001', '4009'))
 
 
-def check_rival_breaks(old, new, labels, pairs, jobs):
+def check_rival_breaks(old, now, pairs, pool):
     """Mistakes in ai_early.s are caught, and a race that isn't its course's."""
-    ok = True
-
-    def caught(what, broken, drive_too=True):
-        why = rivals.refusals(broken, labels, pairs)[1]
-        if not why and drive_too:
-            with multiprocessing.Pool(jobs) as pool:
-                why = [o[3] for o in pool.map(rivals.order, [(old, broken, labels, pairs, c, 0) for c in rivals.COURSES], 1)
-                       if o[3]]
-        return say(bool(why), f'break: computer\'s cars with {what} are ' + (f'caught: {why[0]}' if why else 'UNNOTICED'))
+    new, labels, ok, todo = now.data, now.labels, True, []
     for what, label, right, wrong in RIVAL_SLIPS:
         broken, at = bytearray(new), labels[label] - race.BASE
         at = next(k for k in range(at, at + 0x100, 2) if new[k:k + 2].hex().startswith(right))
         broken[at:at + 2] = bytes.fromhex(wrong)
-        ok &= caught(what, bytes(broken))
+        todo.append((what, bytes(broken), True))
     for flag in (*rivals.NO, 'mode'):       # each flag's address is another's
         at, other = (labels['.L_ai_early_' + n] - race.BASE for n in (flag, 'paused' if flag != 'paused' else 'restart'))
-        ok &= caught(f'{flag} not asked about', new[:at] + new[other:other + 4] + new[at + 4:], False)
+        todo.append((f'{flag} not asked about', new[:at] + new[other:other + 4] + new[at + 4:], False))
+    noticed = {what: rivals.refusals(broken, labels, pairs)[1] for what, broken, _ in todo}
+    driven = {}                             # the ones only a race shows, all begun at once
+    for what, broken, drive_too in todo:
+        if drive_too and not noticed[what]:
+            path = share('slip' + str(len(driven)), old, broken, labels, pairs)
+            driven[what] = pool.map_async(one_order, [(path, c, 0) for c in rivals.COURSES], 1)
+    for what, *_ in todo:
+        why = noticed[what] or [o[3] for o in driven[what].get() if o[3]] if what in driven else noticed[what]
+        ok &= say(bool(why), f'break: computer\'s cars with {what} are ' + (f'caught: {why[0]}' if why else 'UNNOTICED'))
     ram = rivals.load('t7')
     count, first = rivals.COUNT & 0xFFFFF, rivals.FIRST & 0xFFFFF
     taken = [w for w, course, r in (
@@ -327,6 +407,32 @@ def check_rewritten(was, now):
     return c
 
 
+def check_changed():
+    """The files in changed.txt are as they were when they were looked at. Names each: nothing here is proven of them."""
+    commit, files = changed.read()
+    if not files:
+        return True
+    stale = changed.stale()
+    say(not stale, f'NOT PROVEN: {len(files)} files are changed on purpose (tools/proof/changed.txt), and are the ones that were '
+                   f'looked at; the proof has them as at {commit}' if not stale else
+        f'changed on purpose, and again since that was looked at: {", ".join(stale)}. tools/proof/changed.py --add')
+    whys = collections.defaultdict(list)
+    for f, (_, why) in files.items():
+        whys[why].append(f)
+    for why, names in whys.items():
+        print(f'      {why}: {", ".join(names)}')
+    return not stale
+
+
+def check_variables(labels):
+    """Says where the variables are."""
+    there, lacks = variables.stretches(labels)
+    away = [s for s in there if s[0] != s[2]]
+    say(True, f'variables: {sum(n for _, n, _ in there):,} bytes, ' + ('where the before had them' if not away else
+        f'{sum(n for _, n, _ in away):,} of them elsewhere, held to the before by their names') +
+        (f'; {len(lacks)} are gone' if lacks else ''))
+
+
 def flipped(now, at, bit):
     data = bytearray(now.data)
     data[at - race.BASE] ^= 1 << bit
@@ -337,52 +443,92 @@ def flipped(now, at, bit):
 
 def through(job):
     """The flipped bits of a list that the comparison with the proven build doesn't notice."""
-    was, now, flips = job
-    return [f'{a:08X} bit {b}' for a, b in flips if not rewritten.Compared(was, flipped(now, a, b)).bad]
+    path, flips = job
+    was, now, c = shared(path)
+    return [f'{a:08X} bit {b}' for a, b in flips if not rewritten.Compared(was, flipped(now, a, b), c).bad]
 
 
 def slipped(job):
     """The source with a mistake in it, checked as the driving test does: (what, what has to notice it, {what noticed:
     how})"""
-    n, (what, by_what, path, text, by) = job
-    out = os.path.join(rewritten.OUT, f'slip{n}')
+    text_of, now, (what, by_what, path, text, by) = job
+    # a folder of its own, by the mistake: another's file in it would be a second mistake
+    out = os.path.join(rewritten.OUT, 'slip_' + hashlib.sha1(repr((what, path, text, by)).encode()).hexdigest()[:10])
     over = os.path.join(out, 'over')
-    source = open(os.path.join(ROOT, path)).read()
+    source = text_of if path == changed.MASTER else open(os.path.join(ROOT, path)).read()
     wrong, count = text.subn(by, source) if hasattr(text, 'subn') else (source.replace(text, by), source.count(text))
     if count != 1:
         return what, by_what, {'nothing': f'the text to change is {count} times in {path}'}
     os.makedirs(os.path.dirname(os.path.join(over, path)), exist_ok=True)
     with open(os.path.join(over, path), 'w', newline='\n') as f:
         f.write(wrong)
-    obj = rewritten.assemble(os.path.join(out, 'now.o'), [over])
-    now = rewritten.Build(main_before.relink(os.path.join(out, 'now.bin'), os.path.join(out, 'now_linked.bin')), obj)
-    was = rewritten.held([over], out)
+    if path == changed.MASTER:
+        now, over = rewritten.built(wrong, out), []
+    else:
+        gaps, over = now.gaps, [over]
+        now = rewritten.built(text_of, out, over)
+        now.gaps = gaps
+    was = rewritten.held(now, over, out)
     held, _, bad = on_purpose.take_back(was.data, was.labels)
-    p = race.prove(held, was.labels)
-    was.code = p.b_seen
+    p = race.prove(held, was.labels, variables=variables.Linked(was.labels))
+    was.code, was.switches = p.b_seen, p.b_tables
     found = {'proof': bad or [f'{a}: {b}' for a, b in p.failures], 'comparison': rewritten.Compared(was, now).bad}
     return what, by_what, {k: v[0] for k, v in found.items() if v}
 
 
-def check_rewritten_breaks(count, jobs, was, now):
+def check_rewritten_breaks(count, was, now, c, text, pool):
     t = time.time()
-    inside = [(a, b) for lo, hi in rewritten.Compared(was, now).file_ranges() for a in range(lo, hi) for b in range(8)]
-    own = {a for a, _ in inside}
+    path = share('flips', was, now, c)
+    inside = [(a, b) for lo, hi in c.file_ranges() for a in range(lo, hi) for b in range(8)]
+    own = {a for a, _ in inside} | {a for lo, hi, _ in c.not_held() for a in range(lo, hi)}
     rng = random.Random(count)
-    rest = [a for a in range(race.BASE, now.end) if a not in own and not now.text_end <= a < now.tables]
+    rest = [a for a in range(race.BASE, now.end) if a not in own]
     outside = [(rng.choice(rest), rng.randrange(8)) for _ in range(count)]
+    loose = set(changed.read()[1])
+    slips = [s for s in rewritten.SLIPS if s[2] not in loose or s[2] == changed.MASTER]
+    results = pool.imap(slipped, [(text, now, s) for s in slips])
     ok = True
-    with multiprocessing.Pool(jobs) as pool:
-        for flips, what in ((inside, 'bits of the rewritten files\' bytes, every one,'),
-                            (outside, 'random bits of the rest of the program')):
-            missed = sum(pool.map(through, [(was, now, flips[i::4 * jobs]) for i in range(4 * jobs)]), [])
-            ok &= say(not missed, f'break: {len(flips):,} {what} are held' if not missed else
-                      f'break: UNNOTICED: {", ".join(missed[:10])}')
-        for what, by_what, found in pool.imap(slipped, enumerate(rewritten.SLIPS)):
-            ok &= say(by_what in found, f'break: {what} is caught by the {by_what}: {found[by_what]}' if by_what in found
-                      else f'break: {what} went UNNOTICED by the {by_what}; {found or "nothing noticed"}')
+    for flips, what in ((inside, 'bits of the rewritten files\' bytes, every one,'),
+                        (outside, 'random bits of the rest of the program')):
+        missed = sum(pool.map(through, [(path, flips[i::40]) for i in range(40)]), [])
+        ok &= say(not missed, f'break: {len(flips):,} {what} are held' if not missed else
+                  f'break: UNNOTICED: {", ".join(missed[:10])}')
+    for what, by_what, found in results:
+        ok &= say(by_what in found, f'break: {what} is caught by the {by_what}: {found[by_what]}' if by_what in found
+                  else f'break: {what} went UNNOTICED by the {by_what}; {found or "nothing noticed"}')
+    if len(slips) < len(rewritten.SLIPS):
+        print(f'      {len(rewritten.SLIPS) - len(slips)} mistakes weren\'t made: their files are in changed.txt')
     print(f'      ({time.time() - t:.0f} s)')
     return ok
+
+
+def check_longer(was, now, p, text, pool):
+    """The program with so much more in it that its variables move does the same; with one of their addresses left it doesn't."""
+    more = max(now.labels['race_ram'] - now.end, 0) + 0x400
+    tables = '    .section .tables, "a"\n'
+    if text.count(tables) != 1:
+        return say(False, f'break: race.s has {text.count(tables)} times {tables.strip()}')
+    longer = rewritten.built(text.replace(tables, f'    .space {more}\n' + tables), os.path.join(rewritten.OUT, 'longer'))
+    longer.gaps = now.gaps
+    c = rewritten.Compared(was, longer)
+    far = longer.labels['race_ram'] - now.labels['race_ram']
+    why = c.bad or ([] if far > 0 else ['its variables didn\'t move'])
+    if not why:
+        path = share('longer', race.before()[0], longer.data, moved(p, c.where, longer.labels),
+                     (rewritten.KEPT_BEFORE, rewritten.kept(longer.labels)))
+        why = [f'{x[0]}: {x[2]}' for x in pool.map(one_drive, [(path, i, drive.rams()[2 * i], s) for i, s in enumerate(
+            ((0, 0, 0), (4, 2, 1), (8, 1, 0)))], 1) if x[2]]
+    ok = say(not why, f'break: the program with {more:,} bytes more and its variables {far:,} further on passes' if not why
+             else f'break: the program with {more:,} bytes more fails: {why[0]}')
+    name = 'CONTACT_SOUND_WAIT_A'
+    at = next(a for a in sorted(longer.addresses) if longer.long(a) == longer.labels[name])
+    data = bytearray(longer.data)
+    data[at - race.BASE:at - race.BASE + 4] = now.labels[name].to_bytes(4, 'big')
+    left = copy.copy(longer)
+    left.data = bytes(data)
+    bad = rewritten.Compared(was, left, c).bad
+    return ok & say(bool(bad), 'break: the same with one variable\'s address left where it was is ' +
+                    (f'caught: {bad[0]}' if bad else 'UNNOTICED'))
 
 
 def check_data_breaks():
@@ -405,43 +551,77 @@ def check_data_breaks():
                     ('caught' if not missed else f'UNNOTICED: {", ".join(missed)}'))
 
 
-def check_breaks(count, jobs, new, labels, was, now):
-    t = time.time()
-    ok = check_on_purpose(new, labels)
-    ok &= check_data_breaks()
-    ok &= check_rewritten_breaks(count, jobs, was, now)
-    with multiprocessing.Pool(jobs) as pool:
-        for slip, why in pool.imap(try_cleanup, [None, *cleanup.SLIPS]):
-            if slip is None:
-                ok &= say(not why, 'break: two caves cleaned up for real pass')
-            else:
-                ok &= say(bool(why), f'break: the same with {slip} is caught' if why else
-                          f'break: the same with {slip} went UNNOTICED')
+def check_before_breaks(count, jobs, pool):
+    """What the proof and the drives notice with mistakes in the before itself: the program as it is has no part in it."""
+    t, ok = time.time(), True
+    cleaned = pool.imap(try_cleanup, [None, *cleanup.SLIPS])
     lines = race.patch_lines()
-    old, _ = race.before()
-    p = race.prove(old, race.before_labels())
+    p = race.prove(race.before()[0], race.before_labels())
     words = sorted({a & ~1 for s, e, _, _ in lines for a in range(s, e)} & p.a_seen)
     rng = random.Random(count)
     todo = [(rng.choice(words), rng.randrange(16)) for _ in range(count)]
+    for slip, why in cleaned:
+        if slip is None:
+            ok &= say(not why, 'break: two caves cleaned up for real pass')
+        else:
+            ok &= say(bool(why), f'break: the same with {slip} is caught' if why else
+                      f'break: the same with {slip} went UNNOTICED')
     same, through = [], []
-    with multiprocessing.Pool(jobs, breaks.start) as pool:
-        for part in pool.imap_unordered(breaks.flips, [todo[i:i + 10] for i in range(0, count, 10)]):
+    with multiprocessing.Pool(jobs, breaks.start) as flipping:
+        known = flipping.imap_unordered(breaks.flips, [[x] for x in UNDRIVEN])
+        for part in flipping.imap_unordered(breaks.flips, [todo[i:i + 10] for i in range(0, count, 10)]):
             same += [(a, b) for a, b, why in part if why is None]
-        for part in pool.imap_unordered(breaks.flips, [[x] for x in UNDRIVEN]):
+        for part in known:
             through += [f'{a:08X} bit {b}' for a, b, why in part if why is None]
     ok &= say(not through, f'break: {len(UNDRIVEN)} flipped bits the drives can\'t notice are caught' if not through
               else f'break: UNNOTICED: {", ".join(through)}')
     # A bit that makes no difference (in a filler instruction, say) can't be caught by anyone: the drives, which
     # know nothing of the proof, have to find it harmless too.
-    unlike = []
-    if same:
-        with multiprocessing.Pool(jobs) as pool:
-            unlike = [f'{a:08X} bit {b}: {why}' for a, b, why in pool.imap_unordered(harmless, same) if why]
+    unlike = [f'{a:08X} bit {b}: {why}' for a, b, why in pool.imap_unordered(harmless, same) if why]
     ok &= say(not unlike, f'break: of {count} flipped bits in the changes\' code {count - len(same)} are caught; the '
                           f'other {len(same)} change nothing, and drive the same ({time.time() - t:.0f} s)')
     for u in unlike:
         print('      the proof missed ' + u)
     return ok
+
+
+def once(what, do):
+    """do(), or what it printed the last time if that was all right and nothing it depends on has changed since."""
+    code = [os.path.join(ROOT, 'tools', f) for f in ('driving_test.py', 'cave_check.py', 'race_syms.py', 'ground_split.py')]
+    code += glob.glob(os.path.join(ROOT, 'tools', 'proof', '*.py')) + glob.glob(os.path.join(drive.RAM, '*.gz'))
+    code += glob.glob(os.path.join(ground_split.UNCUT, '*.BIN'))
+    key = hashlib.sha1(f'{what} {sys.version}'.encode())
+    for f in sorted(code):
+        key.update(os.path.basename(f).encode() + hashlib.sha1(open(f, 'rb').read()).digest())
+    path = os.path.join(ROOT, 'build', 'proof', 'kept.json')
+    kept = json.load(open(path)) if os.path.exists(path) else {}
+    if kept.get(what, {}).get('key') == key.hexdigest():
+        print(kept[what]['text'] + f'      (from {kept[what]["when"]}: nothing it depends on has changed)', flush=True)
+        return True
+    text = io.StringIO()
+    with contextlib.redirect_stdout(text):
+        ok = do()
+    print(text.getvalue(), end='', flush=True)
+    if ok:
+        kept[what] = {'key': key.hexdigest(), 'when': time.strftime('%Y-%m-%d %H:%M'), 'text': text.getvalue()}
+        with open(path, 'w') as f:
+            json.dump(kept, f, indent=1)
+    return ok
+
+
+def workers():
+    """How many workers: three quarters of the CPU's threads, if there is memory for them."""
+    most = max(1, (os.cpu_count() or 2) * 3 // 4)
+    if os.name != 'nt':
+        return most
+
+    class Memory(ctypes.Structure):
+        _fields_ = [('size', ctypes.c_ulong), ('load', ctypes.c_ulong)] + [(n, ctypes.c_ulonglong) for n in (
+            'all', 'free', 'all_paged', 'free_paged', 'all_virtual', 'free_virtual', 'extended')]
+    m = Memory()
+    m.size = ctypes.sizeof(m)
+    ctypes.windll.kernel32.GlobalMemoryStatusEx(ctypes.byref(m))
+    return max(2, min(most, int((m.free - 2**30) / EACH)))
 
 
 def harmless(flip):
@@ -450,7 +630,7 @@ def harmless(flip):
     a, bit = flip
     new = bytearray(old)
     new[a - race.BASE + (bit < 8)] ^= 1 << bit % 8
-    where = {x: x for x in range(race.BASE, race.END)}
+    where = {x: x for x in range(race.BASE, race.VARIABLES_END)}
     rams = drive.rams()
     for i, (car, pad, gears) in enumerate(((0, 0, 0), (4, 2, 1), (8, 1, 0))):
         why = drive.scenario((old, bytes(new), where, rams[(a // 2 + i) % len(rams)], car, pad, gears, i, 40, False,
@@ -470,7 +650,8 @@ def main():
     ap.add_argument('--rivals', help='keep the races with computer\'s cars from the save states in DIR, one a course '
                                      '(t7, dino, sea, np, desert .mcs), and stop')
     ap.add_argument('--disc', help='with --rivals: make the states that DIR hasn\'t got first, from boot with this disc\'s .cue')
-    ap.add_argument('--jobs', type=int, default=max(1, (os.cpu_count() or 2) * 3 // 4))
+    ap.add_argument('--jobs', type=int, default=0)
+    ap.add_argument('--all', action='store_true', help='make every mistake again')
     a = ap.parse_args()
     bot = os.path.join(os.path.dirname(os.path.dirname(drive.RAM)), 'bot')
     try:
@@ -490,37 +671,51 @@ def main():
         return
     new = open(a.race, 'rb').read()
     print(f'{a.race}: {len(new):,} bytes, SHA-1 {hashlib.sha1(new).hexdigest()}')
-    # the same with the main program where it was for the before
-    linked = main_before.relink(a.race, os.path.join(ROOT, 'build', 'proof', 'race.bin'))
-    now = rewritten.Build(linked, os.path.splitext(a.race)[0] + '.o')
-    was = rewritten.held()
-    labels = was.labels
-    old, _ = race.before()
-    held, whys, bad = on_purpose.take_back(was.data, labels)
-    fits = say(not bad, f'on purpose: {len(whys)} places are not the before\'s, by tools/proof/on_purpose.py; the proof '
-                        f'takes them back first' if not bad else 'on purpose: ' + '; '.join(bad))
+    race.before()                           # built once, before the workers all want it
+    a.jobs = a.jobs or workers()
+    with multiprocessing.Pool(a.jobs) as pool:
+        ok = check(a, pool)
+    print('PASS: the driving is the before\'s, but for the rewritten files' + (
+        ' and the ones in tools/proof/changed.txt' if changed.read()[1] else '') if ok else 'FAIL')
+    sys.exit(not ok)
+
+
+def check(a, pool):
+    # the program with the main program where it was for the before, and the build that is proven
+    now = rewritten.real(a.race, os.path.join(ROOT, 'build', 'proof', 'now'))
+    was = rewritten.held(now)
+    ok = check_changed()
+    held, whys, bad = on_purpose.take_back(was.data, was.labels)
+    ok &= say(not bad, f'on purpose: {len(whys)} places are not the before\'s, by tools/proof/on_purpose.py; the proof '
+                       f'takes them back first' if not bad else 'on purpose: ' + '; '.join(bad))
     for why in whys:
         print('      ' + why)
-    p, ok = check_proof(held, labels)
-    ok &= fits
-    was.code = p.b_seen
+    p, proven = check_proof(held, was.labels, pool)
+    was.code, was.switches = p.b_seen, p.b_tables
+    check_variables(now.labels)
     c = check_rewritten(was, now)
-    ok &= not c.bad
-    ok &= check_data(a.files)
-    ok &= check_main(a.race)
+    ok &= proven and not c.bad
+    old, _ = race.before()
     if p.failures or c.bad:
+        ok &= check_data(a.files, pool) & check_main(a.race)
         ok = say(False, 'patches and driving: not checked, the lines above say where to look')
     else:
-        ok &= check_patches(p)
-        ok &= drives(old, now.data, p, a.jobs, c.where, (rewritten.KEPT_BEFORE, rewritten.kept(now.labels)))
-        pairs = moved(p, c.where)
-        ok &= check_rivals(old, now.data, now.labels, pairs, a.jobs)
+        pairs = moved(p, c.where, now.labels)
+        against, own = rivals_against(old, c, now, pairs)
+        races, driven = start_rivals(against, now, pairs, pool), start_drives(old, now, pairs, pool)
+        ok &= check_data(a.files, pool) & check_main(a.race) & check_patches(p)
+        ok &= drives(driven, p) & check_rivals(races, own, now, pairs)
     if a.breaks is not None:
-        ok &= check_breaks(a.breaks, a.jobs, was.data, labels, was, now)
+        ok &= check_on_purpose(was.data, was.labels)
+        ok &= check_data_breaks()
+        text = rewritten.order(a.race)[0]
+        ok &= check_rewritten_breaks(a.breaks, was, now, c, text, pool)
+        ok &= check_longer(was, now, p, text, pool)
+        of_before = functools.partial(check_before_breaks, a.breaks, a.jobs, pool)
+        ok &= of_before() if a.all else once(f'{a.breaks} mistakes in the before', of_before)
         if not p.failures and not c.bad and not rivals.wrong():
-            ok &= check_rival_breaks(old, now.data, now.labels, moved(p, c.where), a.jobs)
-    print('PASS: the driving is the before\'s, but for the rewritten files' if ok else 'FAIL')
-    sys.exit(not ok)
+            ok &= check_rival_breaks(against, now, pairs, pool)
+    return ok
 
 
 if __name__ == '__main__':
