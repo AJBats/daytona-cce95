@@ -37,13 +37,33 @@ DRAWING = {'MASTER_SECTORS_FROM', 'MASTER_SECTORS_TO', 'SLAVE_SECTORS_TIME', 'SE
 LEFTOVER = {'PAD_WAS+7', 'PAD_WAS+13'}
 
 
+def places(race):
+    """Where a build has the race's variables: from, to."""
+    return [(race[n] & ~3, race[n + '_end']) for n in ('race_ram', 'race_far_ram') if n in race]
+
+
+def variables(race):
+    """A build's variables in order, but for the names of the stretches: [(address, name)]."""
+    return sorted((v, k) for k, v in race.items() if any(first <= v < end for first, end in places(race))
+                  and not k.startswith(('.', 'race_ram', 'race_far_ram')))
+
+
+def in_order(ram, race, names):
+    """A tick's variables as one string, each name's as long as names, the other build's, has it."""
+    out = []
+    for name, size in names:
+        first = max(f for f in ram if f <= race[name])
+        out.append(ram[first][race[name] - first:race[name] - first + size])
+    return b''.join(out)
+
+
 def run(a, side, cue, elf, out):
     race = symbols(elf)
     ticks_at = race['main_frame_count']
     m = Mednafen(cue, f'same_{side}_{a.name}')
     try:
         race_state(m, a.course, os.path.join(ROOT, 'build', 'scratch', 'cpu_med', 'states_' + os.path.basename(os.path.dirname(cue))))
-        start, end = race['race_ram'] & ~3, race['race_ram_end']
+        start, parts = race['race_ram'] & ~3, places(race)
         drive = Driver(m, race, os.path.join(ROOT, 'build', 'bot_lines', a.course + '.csv'))
         stopped_at = race.get('.L_ai_early_car') if a.early else None     # the car and how many are left; only read
         last, fields, late, early, cars, stopped = None, 0, [], 0, None, None
@@ -56,8 +76,8 @@ def run(a, side, cue, elf, out):
             if last is not None and fields > 2:
                 late.append(len(out))
             fields, last = 0, t
-            ram = m.read(start, end - start)
-            first = struct.unpack_from('>I', ram, race['AI_CARS_FIRST'] - start)[0]
+            ram = {first: m.read(first, end - first) for first, end in parts}
+            first = struct.unpack_from('>I', ram[start], race['AI_CARS_FIRST'] - start)[0]
             if cars is None and first >> 24 == 6:
                 cars = first & ~0xFF
             out.append((ram, m.read(cars, 40 * AI_CAR) if cars else b''))
@@ -94,8 +114,6 @@ def main():
     a.name = '_'.join((a.course,) + tuple(a.slow))
     cpu_med.SLOW = tuple(a.slow)
     outs = [], []
-    if symbols(a.before_elf)['race_ram'] != symbols(a.after_elf)['race_ram']:
-        sys.exit('the variables have moved, and they are compared address by address')
     jobs = [threading.Thread(target=run, args=(a, *j)) for j in
             (('before', a.before, a.before_elf, outs[0]), ('after', a.after, a.after_elf, outs[1]))]
     for j in jobs:
@@ -103,8 +121,20 @@ def main():
     for j in jobs:
         j.join()
     old, where = symbols(a.before_elf), mover(a.before_elf, a.after_elf)
-    start = old['race_ram'] & ~3
-    names = sorted((v, k) for k, v in old.items() if start <= v < old['race_ram_end'] and not k.startswith('.'))
+    # each variable of the build before against the same one after, wherever it stands there
+    listed, ends = variables(old), dict(places(old))
+    sizes = []
+    for i, (v, k) in enumerate(listed):
+        end = next(e for f, e in ends.items() if f <= v < e)
+        sizes.append((k, (min(listed[i + 1][0], end) if i + 1 < len(listed) and listed[i + 1][0] > v else end) - v))
+    sizes = [(k, n) for i, (k, n) in enumerate(sizes) if i + 1 == len(listed) or listed[i + 1][0] != listed[i][0]]
+    for out, race in zip(outs, (old, symbols(a.after_elf))):
+        out[:] = [(in_order(ram, race, sizes), cars) for ram, cars in out]
+    names, at = [], 0
+    for k, n in sizes:
+        names.append((at, k))
+        at += n
+    start = 0
 
     def name_of(at):
         v, k = names[bisect.bisect_right(names, (at, '~')) - 1]

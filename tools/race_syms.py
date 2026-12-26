@@ -121,8 +121,9 @@ def var(label):
 
 @functools.lru_cache(None)
 def variables():
-    first, end = labels()['race_ram'], labels()['race_ram_end']
-    return {n: a for n, a in labels().items() if first <= a < end and re.fullmatch(r'[A-Za-z_]\w*', n) and n != 'race_ram'}
+    here = [(labels()[n], labels()[n + '_end']) for n in ('race_ram', 'race_far_ram') if n in labels()]
+    return {n: a for n, a in labels().items() if any(first <= a < end for first, end in here) and
+            re.fullmatch(r'[A-Za-z_]\w*', n) and n not in ('race_ram', 'race_far_ram')}
 
 
 def variable_defines():

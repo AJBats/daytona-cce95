@@ -651,6 +651,11 @@ BALLOONS:  /* course 4's seven things in the air, 12 bytes each */
     .global COURSE_RANDOM
 COURSE_RANDOM:  /* course_objects_step's random number, from 12345678 */
     .space 0x4
+/* From here to TWO_CARS the variables stand apart, at 06066000: they leave room for the program's code. Nothing reaches
+ * them from a label outside, or what stands outside from one of theirs. */
+    .section .far, "aw", @nobits
+    .global race_far_ram
+race_far_ram:
     .global LOOSE_THINGS
 LOOSE_THINGS:  /* what a car can knock over, 40 bytes each, 35 at most */
     .space 0x578
@@ -690,6 +695,10 @@ PIT_CREW:  /* three men, 100 bytes each, a player */
     .global START_LIGHTS
 START_LIGHTS:  /* the start lights, 56 bytes a player */
     .space 0x70
+    .balign 4
+    .global race_far_ram_end
+race_far_ram_end:
+    .section .bss
     .global TWO_CARS
 TWO_CARS:  /* 1: in one-player, a second car runs and is drawn. car_from_autopilot moves it from a recording: the ghost */
     .space 0x1

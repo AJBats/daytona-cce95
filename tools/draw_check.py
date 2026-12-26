@@ -31,7 +31,8 @@ COMMANDS, BUCKETS, POINTS, CONTEXT = 0x1B000, 0x60000, 0x58000, 0x57800
 def capture(a):
     os.makedirs(KEPT, exist_ok=True)
     race = symbols(os.path.join(ROOT, 'build', 'race', 'race.elf'))
-    json.dump({k: race[k] for k in ('race_ram', 'race_ram_end', 'bucket_add')}, open(os.path.join(KEPT, 'disc.json'), 'w'))
+    json.dump({k: race[k] for k in ('race_ram', 'race_ram_end', 'race_far_ram', 'race_far_ram_end', 'LOOSE_THINGS', 'TWO_CARS',
+                                    'bucket_add') if k in race}, open(os.path.join(KEPT, 'disc.json'), 'w'))
     for course in a.courses:
         m = Mednafen(a.cue, 'draw_check_' + course)
         try:
@@ -60,12 +61,15 @@ class Side:
     def __init__(self, elf, program, ram, disc):
         self.sym = symbols(elf)
         high = bytearray(ram[:0x100000])
-        first, end = disc['race_ram'] & 0xFFFFF, disc['race_ram_end'] & 0xFFFFF
-        variables = bytes(high[first:end])
+        apart = ('race_ram', 'LOOSE_THINGS', 'TWO_CARS')  # the stretches a build may have in different places
+        ends = [disc['TWO_CARS' if 'race_far_ram' in disc else 'LOOSE_THINGS'],
+                disc.get('race_far_ram_end', disc['TWO_CARS']), disc['race_ram_end']]
+        variables = {k: bytes(high[disc[k] & 0xFFFFF:end & 0xFFFFF]) for k, end in zip(apart, ends)}
         code = open(program, 'rb').read()
         high[BASE:BASE + len(code)] = code
-        at = self.sym['race_ram'] & 0xFFFFF
-        high[at:at + len(variables)] = variables
+        for k, held in variables.items():
+            at = self.sym[k] & 0xFFFFF
+            high[at:at + len(held)] = held
         # the block outside the race program (src/vdp1x.c) calls the race's bucket_add
         links, tail = struct.pack('>I', disc['bucket_add']), struct.pack('>I', self.sym['bucket_add'])
         high[:BASE] = high[:BASE].replace(links, tail)
