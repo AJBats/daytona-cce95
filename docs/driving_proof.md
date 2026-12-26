@@ -38,8 +38,8 @@ place is a failure. The proof says nothing about what these changes do. The driv
 `--break` tries that with each of their bits. The bytes of the patches given above count the 148 of
 sector_fallback, which are the before's in the proof, not the ones the program has.
 
-One of them is in the driving after all: the secret car's CAR_SLIDE_KIND, 2 for CCE's 0 (2026-12-26). The drives put it in
-the before too (`DRIVING` in on_purpose.py), so all else that car does is still held to it, and every other car whole.
+Two of them are in the driving after all: Max's and the secret car's CAR_SLIDE_KIND, 2 for CCE's 0 (2026-12-26). The drives
+put them in the before too (`DRIVING` in on_purpose.py), so all else those two do is still held to it, and every other car whole.
 
 The first two, a pointer in draw_course_two_player and sector_fallback_sector_lookup, were looked at on 2026-12-25:
 

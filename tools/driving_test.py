@@ -675,7 +675,7 @@ def main():
     a.jobs = a.jobs or workers()
     with multiprocessing.Pool(a.jobs) as pool:
         ok = check(a, pool)
-    print('PASS: the driving is the before\'s, but for the slide kind in on_purpose.py and the rewritten files' + (
+    print('PASS: the driving is the before\'s, but for the two slide kinds in on_purpose.py and the rewritten files' + (
         ' and the ones in tools/proof/changed.txt' if changed.read()[1] else '') if ok else 'FAIL')
     sys.exit(not ok)
 

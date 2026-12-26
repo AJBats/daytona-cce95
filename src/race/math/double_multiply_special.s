@@ -581,10 +581,10 @@ DAT_0604D24A:
 .L_wpool_0604D256:
     .2byte 0x0000
 .L_wpool_0604D258:
-DAT_0604D258:  /* CAR_SLIDE_KIND, a byte a car; the ninth is the secret car's: 2 for CCE's 0 */
+DAT_0604D258:  /* CAR_SLIDE_KIND, a byte a car; 2 for CCE's 0 in Max, the third, and the secret car, the ninth */
     .2byte 0x0201
 .L_wpool_0604D25A:
-    .2byte 0x0002
+    .2byte 0x0202
 .L_wpool_0604D25C:
     .2byte 0x0202
 .L_wpool_0604D25E:

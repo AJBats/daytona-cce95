@@ -34,7 +34,7 @@ per-tick *multiplier* m becomes m^(2/3), and a *tick count* ×3/2.
 | 17 | Slip angle limit | 0602D76A / 060362A4 | spin-out flag at ±0x3280 → ±0x3400, clamp ±0x3400 → ±0x3600 (angles, no tick conversion) | **fixed (patch 25)** |
 | 18 | High-speed grip loss | same | ≥ 240 km/h with grip < 0x6800: grip cut over 10 ticks (0.5 s). CCE: a lift-off check against the per-car `+0x148`, only nearly straight, 48 ticks (1.6 s), and a floor on the countdown that DUSA lacks (its last tick can give grip x 1.1 or 1.2) | **converted (patch 6); per-car threshold from `+0x148`; floor removed** |
 | 19 | Slide-rate reversal | same | CCE rate briefly flips sign mid-spin; DUSA doesn't | ? (inserted clamp code) |
-| 20 | Extra slide damping | — / 06035F48 | per-car byte +0x1CB; when 0, the rate moves 1/4 of the way to its target each tick (Max, Balance, horse 2; CCE's secret car too, ours has 2). Hornet has 2, DUSA's path | per car, **as 20 Hz code: 0.1745 a tick (car_traits)** |
+| 20 | Extra slide damping | — / 06035F48 | per-car byte +0x1CB; when 0, the rate moves 1/4 of the way to its target each tick (Balance, horse 2; CCE's Max and secret car too, ours have 2). Hornet has 2, DUSA's path | per car, **as 20 Hz code: 0.1745 a tick (car_traits)** |
 | 21 | Tyre forces / yaw | 0602CA84 / 06035904 | constants ×2.25 (correct); 0.96 similar | ok |
 | 22 | Integration (velocity → position) | 0602CDF6 / 06035C98 | 0x2C → 0x40 (×1.5 ok); 0x154 → 0x44 and 0x444 → 0x38E unexplained | ? |
 | 23 | Speed / rpm | 0602D814 / 060366EC | identical, rpm scale ×1.5 | ok |
@@ -111,23 +111,27 @@ choice of cars. `+0x1CB` and `+0x148` are CCE's; they now run as if written
 into DUSA's 20 Hz code (patches/car_traits.s, grip_filter.s,
 high_speed_grip_loss.s).
 
-The secret car's steering (2026-12-26). The user found it like steering
+The secret car's and Max's steering (2026-12-26). The user found it like steering
 through jello: it had the lagged slide and, but for horse 2, the largest
 gains. Its `+0x1CB` is now 2, the Hornet's, so its grip limits also follow at
-the Hornet's 0.1747 a tick and not 0.0421. Every other number of it is kept, and every other car. Three
+the Hornet's 0.1747 a tick and not 0.0421. Max, which felt bad
+in the same way, got the same. The race of beta 2.1 (3e414f8) had the lag too: since then the
+driving has changed only in the wheelspin (5721260), for all cars. Every other number of the two
+cars is kept, and every other car. Three
 Seven at 301 km/h, left held for 6 ticks (0.2 s), then let go, in Mednafen:
 
 | | turns, degrees | turns back | slip at most |
 |---|---|---|---|
 | Horse 2 | 17.0 | 2.4 | 4.2 |
 | Secret car, `+0x1CB` = 0 as before | 16.3 | 2.2 | 4.0 |
-| Max | 15.1 | 1.8 | 3.6 |
+| Max, `+0x1CB` = 0 as before | 15.1 | 1.8 | 3.6 |
 | Balance | 14.4 | 1.9 | 3.6 |
 | Secret car, `+0x1CB` = 1: no lag, slow grip limits | 13.3 | 0 | 3.7 |
 | **Secret car now, `+0x1CB` = 2** | 12.8 | 0 | 3.6 |
 | Gallop | 12.2 | 0 | 3.5 |
 | Magic | 12.1 | 0 | 4.1 |
 | Phoenix | 12.0 | 0 | 3.8 |
+| **Max now, `+0x1CB` = 2** | 11.9 | 0 | 3.3 |
 | Hornet | 11.6 | 0 | 3.4 |
 | Horse 1 | 11.5 | 0 | 3.1 |
 | Wolf | 10.7 | 0 | 2.7 |
