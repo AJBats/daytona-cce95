@@ -7,7 +7,7 @@ change to `src/race` that isn't meant to change how the game plays.
     make disc                                             (once: it makes the data files that are checked)
     make driving-test
     python tools/driving_test.py build/moves/fit0.bin     (another build, with its .elf and .o beside it)
-    python tools/driving_test.py --break                  (checks the test itself: a few minutes more)
+    python tools/driving_test.py --break                  (checks the test itself: some minutes more)
 
 The **before** is commit 69686d8's race program, the one with all 59 changes of Ultimate in it (SHA-1
 c3647619c06915914f847f4e2285cd0a2d9cbc16). The test builds it from git, so no edit to `src/race` can touch it.
@@ -74,6 +74,44 @@ piece is the one CCE would have found is tested, not proven:
 
 The search doesn't look which way round a piece of three edges has the point, as CCE's test does. That only matters in a
 piece wound the other way. No course has one, and `ground_split.py` refuses a file that does.
+
+### Files that change the driving on purpose
+
+`on_purpose.py` takes a place back in memory, so it can only hold a change of the same length, outside the driving. The
+ghost fix (GitHub 15) rewrites five files of the driving itself, longer and shorter than they were. For those there is
+`tools/proof/rewritten.py`:
+
+1. The race is built a second time from the same source, but with these five files as they were (commit 873e2f5, each
+   held to its SHA-1). That **held build** is what the proof above proves, whole.
+2. The real program is compared with the held build, byte by byte. The five files' own bytes have to be the ones in
+   `rewritten_bytes.txt`, which has labels where addresses go. Everything else has to be the held build's. Only a word that
+   says where something is may differ (an address the linker put there, a branch, a constant loaded from further on), and
+   it has to lead to the same place.
+
+   Places count, not names. How far into its file each label of the five is, is written down in `rewritten_bytes.txt` too, and
+   what points into the files is held to that. A label that moved, went or came fails, also where the bytes stay the same. For
+   a label outside the files its place in the held build counts, which the proof holds to the before; the five files may
+   point only to outside places that the old ones pointed to.
+3. The drives run the real program. Writes to what the five files keep for themselves are left out, as each build keeps
+   it elsewhere (KEPT_BEFORE, KEPT_NOW); every other write has to be the same.
+
+Three things are meant to differ, and the test names them each time (DIFFERENCES):
+
+- **Restart:** a restart from the pause menu starts with clean pedal and steering history. The before carried the last
+  race's over. CCE's original starts clean: on its disc, five races with different last buttons, each restarted, drove 600 ticks
+  exactly as a race that wasn't restarted.
+- **Two players:** the slow release of the gas and the grid's pedals count per player, not one count for both, so either
+  car's pedal can be a step off the before's. Each car also has its own ground record: the slave steps the second car while the
+  master steps the first (`race_frame_two_player.s`), and both wrote to one, so a car's pitch can differ from the before's. That
+  is read in the source, not seen: in 8 starts of 900 ticks on National Park, a build with only the ground record changed
+  drove both cars as the before did.
+- **Ghost:** the ghost's car drives as it was recorded.
+
+So one more change in the five files fails in the comparison, and one in any other file fails in the proof. That the
+five files do the right thing is not proven. The drives have one car on one CPU, and there the fix changes nothing; what it is
+for, two cars at once, was tested in races (OPEN_ISSUES.md). After a change to one of them that was looked at,
+`rewritten.py --write` writes the bytes down anew. The program has to have its files in race.s's order: a build with its parts
+shuffled fails the comparison.
 
 The proof rests on these, which it doesn't prove:
 
@@ -155,6 +193,10 @@ A label from `tools/race_syms.py` that is gone fails too.
 - Random bits are flipped in the patches' code. Each has to be caught, or make no difference (a bit in a
   filler, say), and then the drives have to agree that it doesn't.
 - Ten flipped bits in code and data the drives never reach have to be caught by the proof alone.
+- Every bit of the rewritten files' bytes is flipped, and random bits of the rest of the program: the comparison with the held
+  build has to notice each. Sixteen mistakes are put in the source, one at a time. Twelve are in the rewritten files, six of
+  them a label moved or added with the bytes unchanged: the comparison itself has to notice those twelve. Four are outside: a
+  moved label at a file's end is the comparison's to notice, the others are the proof's. That takes some minutes.
 - Five mistakes in `ai_early.s` have to be caught, and a piece of ground wound the other way.
 
 On 2026-12-22 every one of the 65,424 bits of the patches' code was flipped, one at a time. 64,194 were caught. The

@@ -17,7 +17,7 @@ grid_pedals_grid_throttle:  /* the button */
     mov #1, r5
 grid_pedals_t_common:  /* r4 = target, r5 = pressed */
     mov.w .L_wpool_grid_pedals_raw_throttle, r3
-    mov.l .L_pool_grid_pedals_phases, r6
+    mov #5, r6
     mov #3, r8
     mov #-1, r9
     bra grid_pedals_step
@@ -44,8 +44,7 @@ grid_pedals_grid_brake:  /* the button; r1 = pad word */
     mov #1, r5
 grid_pedals_b_common:
     mov.w .L_wpool_grid_pedals_raw_brake, r3
-    mov.l .L_pool_grid_pedals_phases, r6
-    add #2, r6
+    mov #6, r6
     mov #3, r8
     mov #1, r9
     bra grid_pedals_step
@@ -66,15 +65,23 @@ FUN_060375F6:
     add #32, r2
     bra grid_pedals_b_common
     add r2, r4
-grid_pedals_step:  /* r3 = raw field, r4 = target, r5 = pressed, r6 = phase word, */
+grid_pedals_step:  /* r3 = raw field, r4 = target, r5 = pressed, r6 = where its phase is in PLAYER_INPUT_STATE, */
     /* r8 = step up, r9 = its change on phase 0, r10 = step down */
-    mov.w @r6, r7
+    mov #CAR_PLAYER, r2
+    add r0, r2
+    mov.b @r2, r2
+    mov.l .L_pool_grid_pedals_state_at, r7
+    shll2 r2
+    shll r2
+    add r7, r2
+    add r2, r6
+    mov.b @r6, r7
     add #-1, r7
     cmp/pz r7
     bt grid_pedals_s_phase
     mov #2, r7
 grid_pedals_s_phase:
-    mov.w r7, @r6  /* 2, 1, 0 */
+    mov.b r7, @r6  /* 2, 1, 0 */
     mov r3, r2
     add #-4, r2
     mov.l r5, @(r0, r2)  /* pressed flag, the field before raw */
@@ -119,8 +126,5 @@ grid_pedals_s_store:
     .2byte 0x0098
     nop  /* align */
     .balign 4
-.L_pool_grid_pedals_phases:
-    .4byte .L_wpool_grid_pedals_phase_words
-.L_wpool_grid_pedals_phase_words:
-    .2byte 0x0000  /* throttle */
-    .2byte 0x0000  /* brake */
+.L_pool_grid_pedals_state_at:
+    .4byte PLAYER_INPUT_STATE
