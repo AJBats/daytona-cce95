@@ -37,10 +37,6 @@ place is a failure. The proof says nothing about what these changes do. The driv
 `--break` tries that with each of their bits. The bytes of the patches given above count the 148 of
 sector_fallback, which are the before's in the proof, not the ones the program has.
 
-One of them is in the driving, slide_step's (2026-12-26): how fast the slide of Max, Balance, the secret car and
-horse 2 follows is CCE's number again (docs/driving_model.md, the secret car's steering). The drives put it in the
-before too (`DRIVING` in on_purpose.py), so everything else those cars do is still held to it.
-
 The first two, a pointer in draw_course_two_player and sector_fallback_sector_lookup, were looked at on 2026-12-25:
 
 - With them taken back the program is, byte for byte, the one without them.

@@ -445,7 +445,7 @@ rotation_clamp_negative:
     .2byte 0x0200  /* clamp, +0x1CB clear path */
     .balign 4
 .L_pool_car_traits_lag_share:
-    .4byte 0x00004000  /* 1/4, 16.16, as in CCE at its own 30 Hz */
+    .4byte 0x00002CAD  /* 1 - (3/4)^(2/3), 16.16 */
 .L_06036192:
     cmp/gt r5, r3
     bt .L_06036198

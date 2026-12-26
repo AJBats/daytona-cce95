@@ -1,4 +1,4 @@
-"""What the race program does otherwise than the before on purpose. One of them is in the driving: slide_step's.
+"""What the race program does otherwise than the before on purpose, and none of it in the driving.
 
 The proof takes these places back to what the before has, in memory, and holds everything else to the before.
 Each is known by its bytes, so one more change in the same place is a failure. The drives run the program as
@@ -38,15 +38,10 @@ CHANGES = (
     # same ones; CCE's test of a piece still has the last word, and is in the proof.
     ('ground_find', 0x2C, '{bra ground_find_in_list}', '{bra ground_find_near}',
      'the piece of ground under a point is looked for in cut squares (src/race/course/ground_find_near.s)'),
-    # The one change in the driving. It's for the cars whose slide lags (CAR_SLIDE_KIND 0) and no other.
-    ('slide_step', 0x274, '0000 2cad', '0000 4000',
-     'Max, Balance, the secret car and horse 2: the slide follows as fast as in CCE'),
     # The save's extra part made room for a longer list of the disc's files (src/shared.s, DISC_DIRECTORY).
     ('steering_choice_steer_model', 0x3C, '002f e7c0', '002f d740', 'the STEERING choice is kept in another place'),
     ('edit_keys_edit_fill', 0x1E4, '002f e7c2', '002f d742', 'the EDIT layouts are kept in another place'),
 )
-
-DRIVING = {'slide_step': 0x06035F44}      # the ones of them that are in the driving: where the before has the place
 
 
 def spelled(text, labels, at):
@@ -86,15 +81,3 @@ def take_back(new, labels):
         elif have != was:
             bad.append(f'{label}+{past:X}: neither the before\'s nor the change written down here')
     return bytes(out), whys, bad
-
-
-def driving_put_in(before):
-    """The before with DRIVING's changes in it, for the drives to hold this program to."""
-    out = bytearray(before)
-    for label, _, was, now, _ in CHANGES:
-        if label in DRIVING:
-            at = DRIVING[label] - race.BASE
-            was, now = spelled(was, {}, 0), spelled(now, {}, 0)
-            assert out[at:at + len(was)] == was, label
-            out[at:at + len(now)] = now
-    return bytes(out)
