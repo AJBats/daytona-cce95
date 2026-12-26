@@ -268,7 +268,7 @@ def start_drives(old, now, pairs, pool):
     rams, bad = drive.rams(), drive.wrong()
     if bad:
         return bad, None, 0, 0
-    path = share('drives', old, now.data, pairs, (rewritten.KEPT_BEFORE, rewritten.kept(now.labels)))
+    path = share('drives', on_purpose.driving_put_in(old), now.data, pairs, (rewritten.KEPT_BEFORE, rewritten.kept(now.labels)))
     setups = [(car, pad, gears) for car in range(11) for pad in range(3) for gears in range(2)]
     todo = [(path, i, rams[(i + i // len(rams)) % len(rams)], s) for i, s in enumerate(setups)]
     return None, pool.imap_unordered(one_drive, todo), len(todo), time.time()
@@ -675,7 +675,7 @@ def main():
     a.jobs = a.jobs or workers()
     with multiprocessing.Pool(a.jobs) as pool:
         ok = check(a, pool)
-    print('PASS: the driving is the before\'s, but for the rewritten files' + (
+    print('PASS: the driving is the before\'s, but for the slide kind in on_purpose.py and the rewritten files' + (
         ' and the ones in tools/proof/changed.txt' if changed.read()[1] else '') if ok else 'FAIL')
     sys.exit(not ok)
 
