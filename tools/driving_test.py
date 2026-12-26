@@ -4,7 +4,7 @@
 usage: driving_test.py [race.bin] [--files DIR] [--break [N]] [--jobs N]
 
 The before is commit 69686d8's race program, SHA-1 c3647619..., built from git. race.bin (build/race/race.bin
-by default; its .elf and .o beside it) is held to it in four ways:
+by default; its .elf and .o beside it) is held to it in five ways:
 1. Proof: from every place the rest of the game enters the race program, both do the same reads, writes and
    branches, for any input, wherever each keeps its code (tools/proof/prove.py). Changes made on purpose
    outside the driving are taken back for it first (tools/proof/on_purpose.py).
@@ -14,6 +14,8 @@ by default; its .elf and .o beside it) is held to it in four ways:
    everywhere it was tried. And so is the source of what the race calls in the main program (tools/proof/main_before.py).
 4. Driving: both drive the car on a race's memory, every car, controller and gearbox, and every write to
    memory is the same (tools/proof/drive.py). It shares no code with the proof.
+5. Computer's cars: stepped early (src/race/ai/ai_early.s) they do the same as in CCE's order, on every course
+   (tools/proof/rivals.py).
 
 --break checks the test itself: two caves really cleaned up have to pass, the same with a mistake in it has to
 fail, and so has the program with a bit flipped, N times (400 by default), in the changes' code. So has any bit
@@ -27,13 +29,14 @@ import hashlib
 import multiprocessing
 import os
 import random
+import struct
 import sys
 import time
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, 'tools'))
 import ground_split  # noqa: E402
-from proof import breaks, cleanup, drive, main_before, on_purpose, race  # noqa: E402
+from proof import breaks, cleanup, drive, main_before, on_purpose, race, rivals  # noqa: E402
 
 # What the driving reads besides the race program, at the before
 DATA = {
@@ -133,7 +136,11 @@ def check_ground(job):
     old, new = open(uncut, 'rb').read(), open(path, 'rb').read()
     if hashlib.sha1(old).hexdigest() != want:
         return f'{uncut} is not the before\'s'
-    if ground_split.split(name, old)[0] != new or open(os.path.join(ground_split.CUT, name), 'rb').read() != new:
+    try:
+        cut = ground_split.split(name, old)[0]
+    except SystemExit as e:
+        return str(e)
+    if cut != new or open(os.path.join(ground_split.CUT, name), 'rb').read() != new:
         return f'{path} is not {uncut} as tools/ground_split.py cuts it'
     try:
         ground_split.check(old, new, random.Random(name))
@@ -173,10 +180,16 @@ def check_main(path):
     return not bad
 
 
-def drives(old, new, p, jobs):
+def moved(p):
+    """An address in the before's program -> this one's."""
     pairs = dict(p.map)
     pairs.update((a, min(b)) for a, b in p.pointers.items())
     pairs.update(p.pairs)
+    return pairs
+
+
+def drives(old, new, p, jobs):
+    pairs = moved(p)
     rams = drive.rams()
     if not rams:
         return say(False, f'driving: no memory to start from in {drive.RAM}: driving_test.py --states DIR')
@@ -199,6 +212,65 @@ def drives(old, new, p, jobs):
     ok &= say(not unknown, f'reads: all {len(read):,} bytes of the program they read are in the proof' if not unknown
               else f'reads: the proof never compared {", ".join(f"{a:08X}" for a in unknown[:20])}')
     return ok
+
+
+def check_rivals(old, new, labels, pairs, jobs):
+    """The computer's cars stepped early do as they do in CCE's order."""
+    courses = rivals.rams()
+    if len(courses) < len(rivals.COURSES):
+        return say(False, f'computer\'s cars: no races to start from in {rivals.RAM}: driving_test.py --rivals DIR')
+    t = time.time()
+    with multiprocessing.Pool(jobs) as pool:
+        orders = pool.map_async(rivals.order, [(old, new, labels, pairs, c, s) for s in range(rivals.SEEDS) for c in courses], 1)
+        alone = pool.map(rivals.alone, [(new, labels, pairs, c) for c in courses], 1)
+        orders = orders.get()
+    bad = [f'{n}: {why}' for n, _, _, why in orders if why]
+    ok = say(not bad, f'computer\'s cars: early or in CCE\'s order, the same memory in {sum(o[1] for o in orders):,} ticks of '
+                      f'{len(courses)} courses, {sum(o[2] for o in orders):,} steps ({time.time() - t:.0f} s)')
+    touch = [f'{c}: {why}' for c, _, why in alone if why]
+    ok &= say(not touch, f'computer\'s cars: none of {sum(a[1] for a in alone):,} steps touches another computer\'s car')
+    count, wrong = rivals.refusals(new, labels, pairs)
+    ok &= say(not wrong, f'computer\'s cars: stepped early only when they may be, in {count} cases')
+    for b in (bad + touch + wrong)[:10]:
+        print('      ' + b)
+    return ok
+
+
+# Mistakes in ai_early.s: (what, a label before it, the instruction, the wrong one)
+RIVAL_SLIPS = (('the cars left not noted', 'ai_early_frame_end', '10d2', '0009'),
+               ('every second car the master\'s', 'ai_early_cars', 'c803', 'c801'),
+               ('the autopilot not asked about', '.L_ai_early_autopilot', None, None),
+               ('the second player\'s race let in', 'ai_early_may', '4001', '4009'))
+
+
+def check_rival_breaks(old, new, labels, pairs, jobs):
+    """Mistakes in ai_early.s are caught, and a piece of ground wound the other way."""
+    ok = True
+    for what, label, right, wrong in RIVAL_SLIPS:
+        broken, at = bytearray(new), labels[label] - race.BASE
+        if right:
+            at = next(k for k in range(at, at + 0x100, 2) if new[k:k + 2].hex() == right)
+            broken[at:at + 2] = bytes.fromhex(wrong)
+        else:                   # its flag is another's
+            broken[at:at + 4] = new[labels['.L_ai_early_paused'] - race.BASE:][:4]
+        broken = bytes(broken)
+        with multiprocessing.Pool(jobs) as pool:
+            whys = [o[3] for o in pool.map(rivals.order, [(old, broken, labels, pairs, c, 0) for c in rivals.COURSES], 1)]
+        caught = any(whys) or rivals.refusals(broken, labels, pairs, new)[1]
+        ok &= say(bool(caught), f'break: computer\'s cars with {what} are ' + ('caught' if caught else 'UNNOTICED'))
+    name = ground_split.FILES[0]
+    data = bytearray(open(os.path.join(ground_split.UNCUT, name), 'rb').read())
+    lists = {p for p, _ in ground_split.squares(data)}
+    n = next(i for p in sorted(lists) for i in struct.unpack_from('>%dH' % struct.unpack_from('>H', data, p)[0], data, p + 2)
+             if ground_split.edges(data, i)[0])
+    at = ground_split.PIECES + ground_split.PIECE * n
+    data[at + 4:at + 20] = data[at + 12:at + 20] + data[at + 4:at + 12]     # two corners change places
+    try:
+        ground_split.split(name, bytes(data))
+        caught = False
+    except SystemExit:
+        caught = True
+    return ok & say(caught, 'break: a piece of ground wound the other way is ' + ('caught' if caught else 'UNNOTICED'))
 
 
 def try_cleanup(slip):
@@ -280,6 +352,8 @@ def main():
     ap.add_argument('--break', dest='breaks', nargs='?', type=int, const=400)
     ap.add_argument('--states', help='make the drives\' starting memory from the bot\'s save states in DIR '
                                      '(build/bot), and stop')
+    ap.add_argument('--rivals', help='keep the races with computer\'s cars from the save states in DIR, one a course '
+                                     '(t7, dino, sea, np, desert .mcs), and stop')
     ap.add_argument('--jobs', type=int, default=max(1, (os.cpu_count() or 2) * 3 // 4))
     a = ap.parse_args()
     bot = os.path.join(ROOT, 'build', 'bot')
@@ -288,6 +362,10 @@ def main():
     if a.states:
         drive.keep(a.states)
         print(f'{len(drive.rams())} in {drive.RAM}')
+        return
+    if a.rivals:
+        rivals.keep(a.rivals)
+        print(f'{len(rivals.rams())} in {rivals.RAM}')
         return
     new = open(a.race, 'rb').read()
     print(f'{a.race}: {len(new):,} bytes, SHA-1 {hashlib.sha1(new).hexdigest()}')
@@ -310,8 +388,11 @@ def main():
     else:
         ok &= check_patches(p)
         ok &= drives(old, new, p, a.jobs)
+        ok &= check_rivals(old, new, labels, moved(p), a.jobs)
     if a.breaks is not None:
         ok &= check_breaks(a.breaks, a.jobs, new, labels)
+        if not p.failures and len(rivals.rams()) == len(rivals.COURSES):
+            ok &= check_rival_breaks(old, new, labels, moved(p), a.jobs)
     print('PASS: the driving is the before\'s' if ok else 'FAIL')
     sys.exit(not ok)
 

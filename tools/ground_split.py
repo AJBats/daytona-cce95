@@ -13,6 +13,8 @@ A piece is left out of a quarter only when the game's own test can't pass anywhe
 each edge the point is, and a piece has it when all sides are the same. A side changes along a straight line, so when
 all four corners of the quarter are on one side of an edge, so is every point in it. The square's last piece stays the
 last of every quarter: the game gives it when no piece has the point.
+The search doesn't look which way round a piece of three edges has the point, as CCE's test does: it takes that all of them
+are wound the one way. A file with one that isn't is refused.
 The files as they were are kept in build/ground, and as they are now in build/ground/cut, for
   tools/driving_test.py.
 --check runs both searches on points in every square, on the edges of the pieces too, and compares.
@@ -62,6 +64,12 @@ def holds(piece, x, z):
     three, es = piece
     s = [side(e, x, z) >= 0 for e in es]
     return all(s) or not three and not any(s)
+
+
+def wound_wrong(pieces):
+    """The pieces of three edges wound the other way: CCE's test never passes in them, but ground_find_near would stop
+    there. The three sides of a point add up to twice the area, so in any other piece they can't all be below 0."""
+    return [i for i, (three, es) in sorted(pieces.items()) if three and side(es[0], *es[1][1]) < 0]
 
 
 def cut(ids, pieces, x, z, size, deep):
@@ -127,6 +135,9 @@ def split(name, data):
     assert not any(data[end:]), 'something lies behind the lists'
     pieces = {i: edges(data, i) for ids in lists.values() for i in ids}
     assert PIECES + PIECE * (max(pieces) + 1) <= start
+    if wrong := wound_wrong(pieces):
+        raise SystemExit(f'{name}: {len(wrong)} pieces of three edges are wound the wrong way for ground_find_near.s, the '
+                         f'first is {wrong[0]}')
     trees = {(p, s): cut(lists[p], pieces, (s & 63) * SQUARE - MIDDLE, MIDDLE - (s >> 6) * SQUARE - SQUARE + 1, SQUARE, DEEP)
              for p, s in was}
     for limit in range(SHORT, 1000):

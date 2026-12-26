@@ -1,13 +1,13 @@
 # Proving the driving unchanged
 
 `make driving-test` checks that the race program in `src/race` drives exactly as it did before its code was
-moved and its code caves cleaned up. It takes about 30 seconds and ends in PASS or FAIL. Run it after every
+moved and its code caves cleaned up. It takes about two minutes and ends in PASS or FAIL. Run it after every
 change to `src/race` that isn't meant to change how the game plays.
 
     make disc                                             (once: it makes the data files that are checked)
     make driving-test
     python tools/driving_test.py build/moves/fit0.bin     (another build, with its .elf and .o beside it)
-    python tools/driving_test.py --break                  (checks the test itself: about a minute more)
+    python tools/driving_test.py --break                  (checks the test itself: a few minutes more)
 
 The **before** is commit 69686d8's race program, the one with all 59 changes of Ultimate in it (SHA-1
 c3647619c06915914f847f4e2285cd0a2d9cbc16). The test builds it from git, so no edit to `src/race` can touch it.
@@ -54,7 +54,8 @@ The first two, a pointer in draw_course_two_player and sector_fallback_sector_lo
 The next four are one change: in one-player races the master steps computer's cars while the slave still draws
 (`src/race/ai/ai_early.s`). Each is a pointer that now leads to a routine there, and with the four put back the program is
 the before's again. The routine itself is new, so the proof says nothing about it: it runs the before's own steps in
-another order. `tools/same_race.py` shows that they come to the same. It races two discs with the same pad and compares the
+another order. The test's part for the computer's cars (below) shows that they come to the same, and so does
+`tools/same_race.py`, on whole discs with both CPUs at work. It races two discs with the same pad and compares the
 race's memory and every computer's car each tick:
 
     python tools/same_race.py BEFORE.cue BEFORE.elf AFTER.cue AFTER.elf --course dino --slow 100 700 --early
@@ -70,6 +71,9 @@ piece is the one CCE would have found is tested, not proven:
   pieces' corners and edges.
 - The 66 drives run the before on CCE's lists and this program on the cut ones.
 - `tools/same_race.py` races both.
+
+The search doesn't look which way round a piece of three edges has the point, as CCE's test does. That only matters in a
+piece wound the other way. No course has one, and `ground_split.py` refuses a file that does.
 
 The proof rests on these, which it doesn't prove:
 
@@ -101,6 +105,17 @@ Nearly every instruction of the handling patches runs in them.
 
 They don't cover Three Seven Speedway, two players, contact with other cars beyond what the saved moments hold,
 or the start and the goal. The proof does.
+
+`tools/proof/rivals.py` does it for the computer's cars, on a race of each course with 19 to 39 of them. The before steps
+them in CCE's order, the program by `ai_early.s`, with the slave done drawing after none, some or all of the master's cars.
+After each tick all of work RAM has to be the same, but for the stacks, the program and the word that holds the slave's
+job. It also checks that
+
+- no car's step reads or writes another computer's car, which is what makes the order free,
+- nothing is stepped early where `ai_early_may` has to say no: two players, link, XBAND, a pause, a restart, the
+  autopilot, the attract, a result, the debug camera, another task first.
+
+There the slave runs before or after the master, never at the same moment. It says nothing of the cache.
 
 The files the driving reads besides the race program are compared by SHA-1: the cars' tuning
 (CMVDATA.BIN) and the ground of each course (CS*_COL.BIN), as it was before its squares were cut (`build/ground`). If one is changed on purpose, its line in
@@ -139,6 +154,7 @@ A label from `tools/race_syms.py` that is gone fails too.
 - Random bits are flipped in the patches' code. Each has to be caught, or make no difference (a bit in a
   filler, say), and then the drives have to agree that it doesn't.
 - Ten flipped bits in code and data the drives never reach have to be caught by the proof alone.
+- Four mistakes in `ai_early.s` have to be caught, and a piece of ground wound the other way.
 
 On 2026-12-22 every one of the 65,424 bits of the patches' code was flipped, one at a time. 64,194 were caught. The
 other 1,230 change nothing the program does, and no drive changed with them:
@@ -156,3 +172,7 @@ closed, in places the drives don't reach. The numbers above are the proof's as i
 `build/proof/ram` holds the eight moments the drives start from. They are the game's memory, so they aren't in git.
 The test makes them from the driving bot's save states in `build/bot` (`--states DIR` for another place), and
 fails if there are none.
+
+`build/proof/ram_rivals` holds the five races with computer's cars. `driving_test.py --rivals DIR` takes them from the save
+states t7, dino, sea, np and desert (.mcs) in DIR. They have to come from a disc whose race program is laid out as the
+before's, or the pointers in its memory lead elsewhere; it refuses others. The test fails without them.
