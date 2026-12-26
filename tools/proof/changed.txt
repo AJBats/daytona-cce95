@@ -5,6 +5,7 @@ ca6b9a9e1d76820f824a0324ac4a14e57aee5fa8 build/race/arcade_ai.s faster drawing a
 c4be8c05d133dd44e7c115029c2ee575b22ec853 src/race/ai/ai_car_far_step.s faster drawing and sorting, room for variables, the arcade's computer cars, contacts, or the VDP1 list's copy (test disc)
 a1bc760d28874a5f88c182d37a93936736c5a6a9 src/race/ai/ai_cars_contact.s faster drawing and sorting, room for variables, the arcade's computer cars, contacts, or the VDP1 list's copy (test disc)
 99f19a80ec105cf68ff12b279f13f0585c747dd5 src/race/ai/ai_cars_master.s faster drawing and sorting, room for variables, the arcade's computer cars, contacts, or the VDP1 list's copy (test disc)
+745eaca8834b5ace18acfb55074b2f854bde6312 src/race/ai/ai_cars_place.s the arcade's computer cars: their places at the start line at ARCADE
 9bc95bfecfb76b378956b9b41a08233b5fb6ba51 src/race/ai/ai_cars_setup.s faster drawing and sorting, room for variables, the arcade's computer cars, contacts, or the VDP1 list's copy (test disc)
 e34e359573758bb0c4c1b681c22844bc1b9bf319 src/race/ai/ai_cars_slave.s faster drawing and sorting, room for variables, the arcade's computer cars, contacts, or the VDP1 list's copy (test disc)
 8ba903d678408d6060f1bca53d223a5bdcb3a0ba src/race/ai/ai_cars_step.s faster drawing and sorting, room for variables, the arcade's computer cars, contacts, or the VDP1 list's copy (test disc)
