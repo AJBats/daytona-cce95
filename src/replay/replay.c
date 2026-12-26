@@ -344,9 +344,9 @@ static void show(void)
     __asm__ volatile ("ldc %0, sr" : : "r" (0xF0));         /* no interrupt of the game's touches the screen now */
     for (i = 0; i < 3; i++)
         U32(0x25FE0010 + i * 0x20) = 0;
-    /* The mode is written once, in the VBlank, at the width the clock is set for (the BIOS's note at 06000324): another
-     * width, even for the moment a page takes to draw, and the picture rolls on a Saturn. BGON hides that moment. */
-    wait_fields(1);
+    /* The mode is written once, at the width the clock is set for (the BIOS's note at 06000324): another width, even for
+     * the moment a page takes to draw, and the picture rolls on a Saturn. BGON hides that moment. There is no waiting for
+     * a VBlank before this: with the display off, its flag stays set on a Saturn. */
     VDP2(0) = 0x8000 | (U32(0x06000324) & 1);
     for (;;) {
         for (i = 0x0E; i < 0x120; i += 2)
