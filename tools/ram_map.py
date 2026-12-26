@@ -51,7 +51,7 @@ def labels(program):
             found.append((int(parts[0], 16), parts[2]))
     sizes = subprocess.run([tool('size'), '-A', elf], capture_output=True, text=True, check=True).stdout
     end = max(int(p[1]) + int(p[2]) for p in (l.split() for l in sizes.splitlines())
-              if len(p) == 3 and p[0].startswith('.') and int(p[2]))
+              if len(p) == 3 and p[0].startswith('.') and p[0] != '.far' and int(p[2]))
     return found, end
 
 

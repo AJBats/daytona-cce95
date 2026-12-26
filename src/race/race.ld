@@ -32,7 +32,7 @@ SECTIONS
     ASSERT(. <= 0x06057800, "the race program and its variables run into 06057800: too much new code")
 
     /* More variables (src/race/ram.s), in the 16 KB between the drawing order and the models that CCE kept for a mark a
-     * depth and never used (BUCKET_FLAGS). The first 4 KB of them are still free. */
+     * depth (BUCKET_FLAGS). The first 4 KB of them are the notes' (BUCKET_NOTES). */
     . = 0x06066000;
     .far (NOLOAD) : {
         *(.far)
