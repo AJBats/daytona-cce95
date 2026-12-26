@@ -13,6 +13,7 @@ import os
 import struct
 import subprocess
 import sys
+import threading
 import time
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -24,6 +25,7 @@ EXE = os.environ.get('CPU_MED_EXE', os.path.join(ROOT, 'build', 'mednafen_sat2.e
 SLOW = os.environ.get('CPU_MED_SLOW', '1350,1380').split(',')
 NM = os.path.join(ROOT, 'tools', 'sh-gcc', 'bin', 'sh2eb-elf-nm')
 CLOCK = 28636360
+LOG_MOST = 50_000_000
 COURSES = ['t7', 'dino', 'sea', 'np', 'desert']
 
 
@@ -34,7 +36,7 @@ def symbols(elf):
 
 class Mednafen:
     def __init__(self, cue, name, life=3600):
-        self.dir = os.path.join(ROOT, 'build', 'cpu_med', name)
+        self.dir = os.path.join(ROOT, 'build', 'scratch', 'cpu_med', name)
         home = os.path.join(self.dir, 'home')
         self.ipc = os.path.join(self.dir, 'ipc')
         os.makedirs(self.ipc, exist_ok=True)
@@ -46,15 +48,27 @@ class Mednafen:
             os.makedirs(os.path.join(home, 'firmware'))
             for n in ['mednafen.cfg'] + ['firmware/' + f for f in os.listdir(os.path.join(src, 'firmware'))]:
                 open(os.path.join(home, n), 'wb').write(open(os.path.join(src, n), 'rb').read())
-        env = dict(os.environ, MEDNAFEN_HOME=home, MEDNAFEN_ALLOWMULTI='1')
+        # its log in this run's ipc folder: by itself it keeps one beside the .exe, for all
+        env = dict(os.environ, MEDNAFEN_HOME=home, MEDNAFEN_ALLOWMULTI='1', MEDNAFEN_NOSTDREDIR='1')
         self.err = open(os.path.join(self.ipc, 'stderr.txt'), 'w')
         self.proc = subprocess.Popen(
             [EXE, '--sound', '0', '-cd.image_memcache', '1', '-video.frameskip', '0'] + CALIBRATED
             + ['-ss.sh2.cost.slow', SLOW[0], '-ss.sh2.cost.slow_slave', SLOW[1], '--automation', self.ipc,
                os.path.abspath(cue)], stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=self.err, env=env)
         medguard.guard(self.proc, name, life)
+        threading.Thread(target=self.cap_log, daemon=True).start()
         self.seq = int.from_bytes(os.urandom(3), 'big')
         time.sleep(4)
+
+    def cap_log(self):
+        """Ends the emulator once its log is past LOG_MOST: a crashed game writes hundreds of MB a minute."""
+        with open(self.err.name, 'rb') as f:        # by a handle: the folder shows an open file's old size
+            while self.proc.poll() is None:
+                if f.seek(0, 2) > LOG_MOST:
+                    print(f'stopped: {self.err.name} is past {LOG_MOST // 1000000} MB', flush=True)
+                    self.proc.kill()
+                    return
+                time.sleep(1)
 
     def send(self, cmd, key, timeout=600):
         """cmd, and its answer: the acknowledgement that has key in it."""

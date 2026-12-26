@@ -42,7 +42,7 @@ def run(a, side, cue, elf, out):
     ticks_at = race['main_frame_count']
     m = Mednafen(cue, f'same_{side}_{a.name}')
     try:
-        race_state(m, a.course, os.path.join(ROOT, 'build', 'cpu_med', 'states_' + os.path.basename(os.path.dirname(cue))))
+        race_state(m, a.course, os.path.join(ROOT, 'build', 'scratch', 'cpu_med', 'states_' + os.path.basename(os.path.dirname(cue))))
         start, end = race['race_ram'] & ~3, race['race_ram_end']
         drive = Driver(m, race, os.path.join(ROOT, 'build', 'bot_lines', a.course + '.csv'))
         stopped_at = race.get('.L_ai_early_car') if a.early else None     # the car and how many are left; only read

@@ -11,6 +11,9 @@
  * CPU's free-running timer in the low one (128 cycles a count, 4.47 us; timer_start zeroes it on the master each race
  * tick and on the slave before its sectors, and is a stage itself, so nothing is lost there). The rings are in low
  * work RAM that a race leaves free (docs/ram_map.md), and nothing is written while trace_on is 0.
+ *
+ * The replay disc (REPLAY defined, tools/replay_build.py) times whole races with nobody reading along: there a
+ * CPU's stamps go from where src/replay/replay.c says up to an end, and stop. trace_init loads that program too.
  */
     .equ RING_SIZE, 0x8000
     .equ RINGS, 0x002C8000          /* the master's, then the slave's; each at a multiple of its size */
@@ -41,10 +44,28 @@ trace_init:                         /* at boot, once this is in memory */
     mov.l @r14, r3
     jsr @r3
     mov #0x41, r4
+    .ifdef REPLAY
+    mov.l replay_name_at, r4
+    mov.l replay_through, r5
+    mov.l load_file_at, r3
+    jsr @r3
+    nop
+    mov.l replay_through, r1
+    mov.l @(4, r1), r3              /* replay_init, from its header */
+    jsr @r3
+    nop
+    .endif
     lds.l @r15+, pr
     rts
     mov.l @r15+, r14
     .balign 4
+    .ifdef REPLAY
+replay_name_at:     .long replay_name
+replay_through:     .long REPLAY_AT + 0x20000000
+load_file_at:       .long LOAD_FILE
+replay_name:        .asciz "REPLAY.BIN"
+    .balign 4
+    .endif
 main_calls_at:      .long trace_main_calls
 set_interrupt_at:   .long SET_INTERRUPT
 vblank_in_door:     .long VBLANK_IN_DOOR
@@ -120,6 +141,11 @@ stamp:                              /* r0 the stamp's high word, r1 the CPU's co
     tst r2, r2
     bt 3f
     mov.l @r1, r2
+    .ifdef REPLAY
+    mov.l @(8, r1), r3
+    cmp/hs r3, r2
+    bt 3f                           /* no room left */
+    .endif
     mov.w r0, @r2
     mov.l frc_at, r3
     mov.b @r3+, r0                  /* the high byte first: it holds the low one still */
@@ -128,12 +154,15 @@ stamp:                              /* r0 the stamp's high word, r1 the CPU's co
     mov r3, r0
     mov.b r0, @(3, r2)
     add #4, r2
+    .ifndef REPLAY
     mov.l ring_mask, r3
     tst r3, r2
     bf 4f
     mov.l ring_size, r3
     sub r3, r2
-4:  mov.l r2, @r1
+4:
+    .endif
+    mov.l r2, @r1
 3:  mov.l @r15+, r3
     mov.l @r15+, r2
     mov.l @r15+, r1
@@ -146,24 +175,37 @@ trace_rte:
     nop
     .balign 4
 targets_at:     .long trace_targets
+    .ifdef REPLAY
+contexts_at:    .long trace_contexts + 0x20000000   /* the master sets both CPUs', so not through a cache */
+    .else
 contexts_at:    .long trace_contexts
+    .endif
 master_stack:   .long 0x1000
 leave_at:       .long trace_leave
 rte_at:         .long trace_rte
 first_irq_at:   .long TRACE_FIRST_IRQ
 on_at:          .long trace_on + 0x20000000
 frc_at:         .long FRC
+    .ifndef REPLAY
 ring_mask:      .long RING_SIZE - 1
 ring_size:      .long RING_SIZE
+    .endif
 
     .balign 16
 trace_contexts:                     /* where the CPU's next stamp goes, its stack of (PR, stage), that stack */
+    .ifdef REPLAY                   /* and before the stack where its stamps end */
+    .long 0, trace_contexts + 12, 0
+    .space CONTEXT_SIZE - 12
+    .long 0, trace_contexts + CONTEXT_SIZE + 12, 0
+    .space CONTEXT_SIZE - 12
+    .else
     .long RINGS
     .long trace_contexts + 8
     .space CONTEXT_SIZE - 8
     .long RINGS + RING_SIZE
     .long trace_contexts + CONTEXT_SIZE + 8
     .space CONTEXT_SIZE - 8
+    .endif
 
     .macro door number
     .balign 4

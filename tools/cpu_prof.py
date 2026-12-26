@@ -138,7 +138,7 @@ def run(a):
     os.makedirs(OUT, exist_ok=True)
     m = Mednafen(a.cue, f'prof_{a.name}_{min(a.at)}')
     try:
-        race_state(m, a.course, os.path.join(ROOT, 'build', 'cpu_med', 'states_' + a.name))
+        race_state(m, a.course, os.path.join(ROOT, 'build', 'scratch', 'cpu_med', 'states_' + a.name))
         driver = Driver(m, race, os.path.join(LINES, a.course + '.csv'))
         for _ in range(900):
             if m.word(race['RACE_STATE'], '>B') == 1:

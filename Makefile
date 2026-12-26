@@ -91,6 +91,12 @@ ifdef TRACE
 FILES := build/cce_files_trace
 DISC_OUT := build/disc_trace
 endif
+# make disc REPLAY=1 builds a disc that races by itself from boot and shows how long both CPUs took (docs/replay.md),
+# in build/disc_replay: src/replay, tools/replay_build.py.
+ifdef REPLAY
+FILES := build/cce_files_replay
+DISC_OUT := build/disc_replay
+endif
 # The race program (DAYTONA/RACE.BIN) is built from src/race (docs/race_source.md).
 # make disc RACE=<race.bin> takes another build of it (tools/check_moves.py's, with its
 # .elf beside it), in build/disc_race.
@@ -180,6 +186,7 @@ disc: extract build/attract/dusa_cars.npz $(MAIN) $(RACE) $(MENU) $(NAME_BIN) $(
 	$(PY) tools/save_name.py $(FILES)
 	$(PY) tools/cave_check.py check extracted/cce $(FILES)
 	$(if $(TRACE),$(PY) tools/cpu_trace_build.py $(FILES))
+	$(if $(REPLAY),$(PY) tools/replay_build.py $(FILES))
 	$(PY) tools/mkdisc.py "$(CCE_CUE)" $(FILES) $(DISC_OUT) --from "$(DUSA_CUE)" $(DUSA_TRACKS)
 
 # A disc with everything in our programs moved, in build/disc_moved (tools/move_prog.py): if the source
