@@ -77,11 +77,13 @@ typedef struct {
 } Point;
 
 /* The player's car */
-#define PLAYER ((s32 *)CARS)
+#define PLAYER CARS
 #define PLAYER_X PLAYER[0]
 #define PLAYER_Z PLAYER[2]
 #define PLAYER_CAR ((Car *)CARS)
+#define SPEED (0x24 / 4)                    /* PLAYER[SPEED], metres a tick */
 #define PLAYER_KMH PLAYER[0x34 / 4]
+#define HEADING (0x3C / 4)
 #define PLAYER_TRAVEL PLAYER[0x38 / 4]      /* the way it goes, as a car's yaw */
 #define PLAYER_SPIN_OUT PLAYER[0xB0 / 4]
 #define PLAYER_FLIP PLAYER[0xB4 / 4]
@@ -90,7 +92,7 @@ typedef struct {
 #define PLAYER_EVENTS PLAYER[0x30 / 4]
 #define PLAYER_IMPACT_SIDES PLAYER[0x128 / 4]
 
-extern u8 CARS[] asm("CARS");
+extern s32 CARS[] asm("CARS");    /* longs: gcc reads bytes one by one */
 extern Car *AI_CARS_FIRST asm("AI_CARS_FIRST");
 extern s8 AI_CAR_COUNT asm("AI_CAR_COUNT"), AI_CARS_DONE asm("AI_CARS_DONE");
 extern u8 AI_CARS_ORDER[] asm("AI_CARS_ORDER");
@@ -115,6 +117,9 @@ extern struct {
     s8 ahead;                   /* how many cars were ahead of the player last tick */
     u8 pad[0x100 - 16];
     u8 crash_wait;              /* in the second car's record: ticks before a contact may crash the player again */
+    s32 heading;                /* the player's before this tick's contacts */
+    s32 speed;                  /* and speed, metres a tick */
+    s32 change;                 /* what the hardest of them does to it */
 } ARCADE_AI asm("ARCADE_AI");
 
 /* A car near the player, or the player, in the order they run */
@@ -473,11 +478,66 @@ void arcade_shoved(const Contact *c)
     c->car->shove_z = clamp((c->z >> 4) * 21 >> 4, -SHOVE_MOST, SHOVE_MOST);
 }
 
+#define FRONT FIXED(3)          /* a car's length less its width, by car_radius: farther ahead than aside by this is the front */
+
+/* Contacts never turn the player's car, as in the arcade (0x158CC only moves it), and change its speed once a
+ * tick at most (0x5014EC), however many cars touch it: the hardest one counts. CCE turned it to the other car's
+ * heading at once, and added half of each car's lead in speed.
+ * lead: how much faster it goes than the other car along its own way, km/h. A contact takes at most half of that
+ * from it, or gives it half when the other is faster; one side to side, at most SIDE_MOST, and nose to tail END_MOST: a
+ * car hit from behind by a much faster one gathers speed over a few ticks, not in one. */
+#define SIDE_MOST FIXED(2 / 108.0)
+#define END_MOST FIXED(30 / 108.0)
+static s32 arcade_part(s32 change, s32 most)    /* change, as far as it goes from 0 to most */
+{
+    s32 back = most < 0;
+
+    if (back)
+        change = -change, most = -most;
+    change = clamp(change, 0, most);
+    return back ? -change : change;
+}
+
+static void arcade_soften(s32 lead, s32 side)
+{
+    s32 *p = PLAYER, change = p[SPEED] - ARCADE_AI.speed;
+
+    p[SPEED] = ARCADE_AI.speed;
+    p[HEADING] = ARCADE_AI.heading;
+    lead = -multiply(lead, FIXED(0.5 / 108.0));
+    side = side ? SIDE_MOST : END_MOST;
+    change = arcade_part(change, clamp(lead, -side, side));
+    if (absolute(change) > absolute(ARCADE_AI.change))
+        ARCADE_AI.change = change;
+}
+
+/* one_player_cars_step's call of ai_car_contacts: every contact of the player's car in a tick */
+#define PUSH_MOST FIXED(0.25)   /* under that many metres a tick, each way, from all the cars together */
+extern void ai_car_contacts(void *) asm("ai_car_contacts");
+void arcade_player_contacts(void) asm("arcade_player_contacts");
+void arcade_player_contacts(void)
+{
+    s32 *p = PLAYER, x = p[0], z = p[2], push_x, push_z;
+
+    ARCADE_AI.heading = p[HEADING];
+    ARCADE_AI.speed = p[SPEED];
+    ARCADE_AI.change = 0;
+    ai_car_contacts(p);
+    if (!ARCADE_AI.found)
+        return;
+    p[SPEED] += ARCADE_AI.change;
+    push_x = p[0] - x;
+    push_z = p[2] - z;
+    while ((absolute(push_x) | absolute(push_z)) & -PUSH_MOST)
+        push_x >>= 1, push_z >>= 1;
+    p[0] = x + push_x;
+    p[2] = z + push_z;
+}
+
 /* The same for one with the player's car, and whether the two spin or flip: the arcade's 0x15508. There only the
  * player's own front starts a crash (0x1560C), not a car that hits it from behind or the side, nor one that is
  * spinning already, nor any for 224 ticks after the last crash (0x501124). CCE spins the player alone at 150 km/h
  * and flips at 300. */
-#define FRONT FIXED(3)          /* a car's length less its width, by car_radius: farther ahead than aside by this is the front */
 void arcade_player_contact(Contact *) asm("arcade_player_contact");
 void arcade_player_contact(Contact *c)
 {
@@ -498,6 +558,7 @@ void arcade_player_contact(Contact *c)
     z = car->z - PLAYER_Z;
     front = multiply(z, cos) - multiply(x, sin) + multiply(closing, FIXED(1 / 108.0));
     side = multiply(x, cos) + multiply(z, sin);
+    arcade_soften(closing, absolute(front) - absolute(side) < FRONT);
     closing = absolute(closing) >> 16;
     PLAYER_EVENTS &= ~(PLAYER_SPINS | PLAYER_FLIPS);
     if (closing < 120 || front - absolute(side) < FRONT || ARCADE_AI.crash_wait || PLAYER_SPIN_OUT || PLAYER_FLIP || car->spin || car->flip)

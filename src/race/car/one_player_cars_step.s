@@ -19,7 +19,9 @@ one_player_cars_step:
     mov.l .L_horse_step_0603984C, r2
     jsr @r2
     mov r14, r4
-    bsr ai_car_contacts
+    /* == Ultimate: arcade_ai == */
+    mov.l .L_pool_arcade_player_contacts, r2  /* was bsr ai_car_contacts */
+    jsr @r2
     mov r13, r4
     mov #CAR_MODE, r0
     mov.l @(r0, r13), r4
@@ -127,6 +129,8 @@ one_player_cars_step:
 .L_wpool_06039842:
     .2byte 0x0098
     .balign 4
+.L_pool_arcade_player_contacts:
+    .4byte arcade_player_contacts
 .L_cache_clear_06039844:
     .4byte cache_clear
 .L_CARS_06039848:

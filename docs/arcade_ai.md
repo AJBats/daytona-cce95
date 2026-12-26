@@ -87,6 +87,23 @@ player driven into a car that much slower spun both. Ours, a car put 6 m behind 
 
 The two that touched and didn't crash caught the car's side. Before that day's fix the speed alone decided, so a fast car from behind flipped the player.
 
+## Contacts with the player, audited December 26, 2026
+
+CCE's contact code was run on its own over 24,000 random placings of one to four cars around the player's, and
+followed by a second of the game's own driving after 480 staged pile-ups on four courses. What it does to the
+player's car, and what an Arcade race does instead (`arcade_player_contacts`, `arcade_soften`):
+
+| CCE | the worst found, in one tick | in an Arcade race |
+|---|---|---|
+| A faster car that touches the player's side turns the player's car to its own heading at once, and with it the way it slides. Several can in one tick, and the last one counts | 124 degrees | A contact never turns the player's car. The arcade's (0x158CC) only moves it |
+| Each car that is faster adds half of its lead in speed, or its side's | 125 km/h with one car, 166 with four | Only the hardest contact of a tick counts, as in the arcade (0x5014EC). At most half the lead counted along the way the player goes, and 30 km/h nose to tail or 2 side to side a tick. The arcade changes about 1 km/h a tick at the side |
+| Each car's push is added to the others' | 1.1 m | Under 0.25 m each way, from all of them together |
+| Height isn't looked at: a car on the other level of Desert City's crossing, 23.5 m away, hits the player | | Not touched when more than 3 m above or below |
+
+No push went toward the car that was hit, and nothing overflowed or wrapped. Easy, normal, hard and linked races of CCE's own
+cars keep CCE's contacts, faults included. The nose to tail limit of 30 km/h is ours: the arcade passes on 0.8 of the
+difference at once, straight ahead.
+
 ## Races of the test driver, December 25, 2026
 
 About 2.5 minutes each, in Mednafen, one race each, at what is now ARCADE, before the two changes to the CPUs' work:
