@@ -33,7 +33,6 @@ import hashlib
 import multiprocessing
 import os
 import random
-import struct
 import sys
 import time
 
@@ -220,9 +219,10 @@ def drives(old, new, p, jobs, where, kept):
 
 def check_rivals(old, new, labels, pairs, jobs):
     """The computer's cars stepped early do as they do in CCE's order."""
-    courses = rivals.rams()
-    if len(courses) < len(rivals.COURSES):
-        return say(False, f'computer\'s cars: no races to start from in {rivals.RAM}: driving_test.py --rivals DIR')
+    courses, bad = list(rivals.COURSES), rivals.wrong()
+    if bad:
+        return say(False, f'computer\'s cars: the races in {rivals.RAM} can\'t be used ({"; ".join(bad)}): '
+                          'docs/driving_proof.md says how to make them')
     t = time.time()
     with multiprocessing.Pool(jobs) as pool:
         orders = pool.map_async(rivals.order, [(old, new, labels, pairs, c, s) for s in range(rivals.SEEDS) for c in courses], 1)
@@ -240,42 +240,43 @@ def check_rivals(old, new, labels, pairs, jobs):
     return ok
 
 
-# Mistakes in ai_early.s: (what, a label before it, the instruction, the wrong one)
+# Mistakes in ai_early.s: (what, a label before it, how the instruction starts, the wrong one)
 RIVAL_SLIPS = (('the cars left not noted', 'ai_early_frame_end', '10d2', '0009'),
                ('every second car the master\'s', 'ai_early_cars', 'c803', 'c801'),
                ('ai_early_start_slave an instruction late', 'ai_early_start_slave', 'c7', '0009'),
-               ('the autopilot not asked about', '.L_ai_early_autopilot', None, None),
+               ('r9 not given back', 'ai_early_frame_end', '69f6', '60f6'),
+               ('gbr not given back', 'ai_early_frame_end', '4f17', '60f6'),
+               ('r14 lost in the wait', 'ai_early_course_wait', '4f26', '6ef6'),
                ('the second player\'s race let in', 'ai_early_may', '4001', '4009'))
 
 
 def check_rival_breaks(old, new, labels, pairs, jobs):
-    """Mistakes in ai_early.s are caught, and a piece of ground wound the other way."""
+    """Mistakes in ai_early.s are caught, and a race that isn't its course's."""
     ok = True
+
+    def caught(what, broken, drive_too=True):
+        why = rivals.refusals(broken, labels, pairs)[1]
+        if not why and drive_too:
+            with multiprocessing.Pool(jobs) as pool:
+                why = [o[3] for o in pool.map(rivals.order, [(old, broken, labels, pairs, c, 0) for c in rivals.COURSES], 1)
+                       if o[3]]
+        return say(bool(why), f'break: computer\'s cars with {what} are ' + (f'caught: {why[0]}' if why else 'UNNOTICED'))
     for what, label, right, wrong in RIVAL_SLIPS:
         broken, at = bytearray(new), labels[label] - race.BASE
-        if right:
-            at = next(k for k in range(at, at + 0x100, 2) if new[k:k + 2].hex().startswith(right))
-            broken[at:at + 2] = bytes.fromhex(wrong)
-        else:                   # its flag is another's
-            broken[at:at + 4] = new[labels['.L_ai_early_paused'] - race.BASE:][:4]
-        broken = bytes(broken)
-        with multiprocessing.Pool(jobs) as pool:
-            whys = [o[3] for o in pool.map(rivals.order, [(old, broken, labels, pairs, c, 0) for c in rivals.COURSES], 1)]
-        caught = any(whys) or rivals.refusals(broken, labels, pairs, new)[1]
-        ok &= say(bool(caught), f'break: computer\'s cars with {what} are ' + ('caught' if caught else 'UNNOTICED'))
-    name = ground_split.FILES[0]
-    data = bytearray(open(os.path.join(ground_split.UNCUT, name), 'rb').read())
-    lists = {p for p, _ in ground_split.squares(data)}
-    n = next(i for p in sorted(lists) for i in struct.unpack_from('>%dH' % struct.unpack_from('>H', data, p)[0], data, p + 2)
-             if ground_split.edges(data, i)[0])
-    at = ground_split.PIECES + ground_split.PIECE * n
-    data[at + 4:at + 20] = data[at + 12:at + 20] + data[at + 4:at + 12]     # two corners change places
-    try:
-        ground_split.split(name, bytes(data))
-        caught = False
-    except SystemExit:
-        caught = True
-    return ok & say(caught, 'break: a piece of ground wound the other way is ' + ('caught' if caught else 'UNNOTICED'))
+        at = next(k for k in range(at, at + 0x100, 2) if new[k:k + 2].hex().startswith(right))
+        broken[at:at + 2] = bytes.fromhex(wrong)
+        ok &= caught(what, bytes(broken))
+    for flag in (*rivals.NO, 'mode'):       # each flag's address is another's
+        at, other = (labels['.L_ai_early_' + n] - race.BASE for n in (flag, 'paused' if flag != 'paused' else 'restart'))
+        ok &= caught(f'{flag} not asked about', new[:at] + new[other:other + 4] + new[at + 4:], False)
+    ram = rivals.load('t7')
+    count, first = rivals.COUNT & 0xFFFFF, rivals.FIRST & 0xFFFFF
+    taken = [w for w, course, r in (
+        ('Three Seven\'s race for Seaside', 'sea', ram),
+        ('a race with one car counted', 't7', ram[:count] + b'\1' + ram[count + 1:]),
+        ('a race with no car in the row', 't7', ram[:first] + bytes(4) + ram[first + 4:])) if not rivals.isnt(course, r)]
+    return ok & say(not taken, 'break: a race of another course or without its cars is refused' if not taken
+                    else f'break: UNNOTICED: {", ".join(taken)}')
 
 
 def try_cleanup(slip):
@@ -433,9 +434,10 @@ def main():
                                      '(build/bot), and stop')
     ap.add_argument('--rivals', help='keep the races with computer\'s cars from the save states in DIR, one a course '
                                      '(t7, dino, sea, np, desert .mcs), and stop')
+    ap.add_argument('--disc', help='with --rivals: make the states that DIR hasn\'t got first, from boot with this disc\'s .cue')
     ap.add_argument('--jobs', type=int, default=max(1, (os.cpu_count() or 2) * 3 // 4))
     a = ap.parse_args()
-    bot = os.path.join(ROOT, 'build', 'bot')
+    bot = os.path.join(os.path.dirname(os.path.dirname(drive.RAM)), 'bot')
     if not drive.rams() and not a.states and os.path.isdir(os.path.join(bot, drive.COURSES['desert'])):
         drive.keep(bot)
     if a.states:
@@ -443,8 +445,10 @@ def main():
         print(f'{len(drive.rams())} in {drive.RAM}')
         return
     if a.rivals:
+        if a.disc:
+            rivals.make(a.disc, a.rivals)
         rivals.keep(a.rivals)
-        print(f'{len(rivals.rams())} in {rivals.RAM}')
+        print(f'{len(rivals.COURSES)} in {rivals.RAM}')
         return
     new = open(a.race, 'rb').read()
     print(f'{a.race}: {len(new):,} bytes, SHA-1 {hashlib.sha1(new).hexdigest()}')
@@ -475,7 +479,7 @@ def main():
         ok &= check_rivals(old, now.data, now.labels, pairs, a.jobs)
     if a.breaks is not None:
         ok &= check_breaks(a.breaks, a.jobs, was.data, labels, was, now)
-        if not p.failures and not c.bad and len(rivals.rams()) == len(rivals.COURSES):
+        if not p.failures and not c.bad and not rivals.wrong():
             ok &= check_rival_breaks(old, now.data, now.labels, moved(p, c.where), a.jobs)
     print('PASS: the driving is the before\'s, but for the rewritten files' if ok else 'FAIL')
     sys.exit(not ok)

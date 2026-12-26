@@ -72,8 +72,7 @@ piece is the one CCE would have found is tested, not proven:
 - The 66 drives run the before on CCE's lists and this program on the cut ones.
 - `tools/same_race.py` races both.
 
-The search doesn't look which way round a piece of three edges has the point, as CCE's test does. That only matters in a
-piece wound the other way. No course has one, and `ground_split.py` refuses a file that does.
+Both searches take a piece of three edges only one way round, so one wound the other way is found by neither. No course has one.
 
 ### Files that change the driving on purpose
 
@@ -145,16 +144,24 @@ They don't cover Three Seven Speedway, two players, contact with other cars beyo
 or the start and the goal. The proof does.
 
 `tools/proof/rivals.py` does it for the computer's cars, on a race of each course with 19 to 39 of them. The before steps
-them in CCE's order, the program by `ai_early.s`, with the slave done drawing before any car is stepped, or after none, some or all of the
-master's cars.
-After each tick all of work RAM has to be the same, but for the stacks, the program and the word that holds the slave's
+them in CCE's order, the program by `ai_early.s`, with the slave done drawing before any car is stepped, or after none, some
+or all of the master's cars. After each tick all of work RAM has to be the same, but for the stacks, the program and the word that holds the slave's
 job. It also checks that
 
 - no car's step reads or writes another computer's car, which is what makes the order free,
 - nothing is stepped early where `ai_early_may` has to say no: two players, link, XBAND, a pause, a restart, the
   autopilot, the attract, a result, the debug camera, another task first.
 
-There the slave runs before or after the master, never at the same moment. It says nothing of the cache.
+- `ai_early.s`, started with random numbers in the registers, gives back those its callers go on with: r8 to r15 and gbr,
+  and r3 to r7 too after the wait at the end of draw_course, as `main_wait_slave` leaves them alone.
+
+Where the flags of `ai_early_may` are is written down in `rivals.py`, not read from the program that is tested.
+
+**What this doesn't show:** two CPUs at the same moment. The slave's cars run before or after the master's, and the slave's
+drawing, which goes on while the master steps cars, isn't run at all. That the two don't touch each other's memory rests
+on `tools/same_race.py`, where both CPUs run, and on reading the source. Nor is the cache there: a mistake in when
+`ai_early.s` clears it goes unnoticed. Its `clrmac` could go as well, as no car's step uses what the multiplier held
+(tried on 750 steps).
 
 The files the driving reads besides the race program are compared by SHA-1: the cars' tuning
 (CMVDATA.BIN) and the ground of each course (CS*_COL.BIN), as it was before its squares were cut (`build/ground`). If one is changed on purpose, its line in
@@ -197,7 +204,8 @@ A label from `tools/race_syms.py` that is gone fails too.
   build has to notice each. Sixteen mistakes are put in the source, one at a time. Twelve are in the rewritten files, six of
   them a label moved or added with the bytes unchanged: the comparison itself has to notice those twelve. Four are outside: a
   moved label at a file's end is the comparison's to notice, the others are the proof's. That takes some minutes.
-- Five mistakes in `ai_early.s` have to be caught, and a piece of ground wound the other way.
+- Mistakes in `ai_early.s` have to be caught: seven in its instructions, and each flag's address changed for another flag's.
+- A race of another course, or without its computer's cars, has to be refused.
 
 On 2026-12-22 every one of the 65,424 bits of the patches' code was flipped, one at a time. 64,194 were caught. The
 other 1,230 change nothing the program does, and no drive changed with them:
@@ -212,10 +220,17 @@ closed, in places the drives don't reach. The numbers above are the proof's as i
 
 ## The drives' memory
 
-`build/proof/ram` holds the eight moments the drives start from. They are the game's memory, so they aren't in git.
-The test makes them from the driving bot's save states in `build/bot` (`--states DIR` for another place), and
-fails if there are none.
+The memory the tests start from is the game's, so it isn't in git. One copy, about 11 MB, serves every checkout: it is in
+the main folder's `build/proof`, where the cleanup (docs/disk.md) never goes.
 
-`build/proof/ram_rivals` holds the five races with computer's cars. `driving_test.py --rivals DIR` takes them from the save
-states t7, dino, sea, np and desert (.mcs) in DIR. They have to come from a disc whose race program is laid out as the
-before's, or the pointers in its memory lead elsewhere; it refuses others. The test fails without them.
+`ram` holds the eight moments the drives start from. The test makes them from the driving bot's save states in the main
+folder's `build/bot` (`--states DIR` for another place), and fails if there are none.
+
+`ram_rivals` holds the five races with computer's cars, and the test fails without them. Each has to be on its own course,
+with all its computer's cars, and from a disc whose race program is laid out as the before's: else the pointers in its
+memory lead elsewhere. If they are lost, this makes them again from boot. Commit 9ef8048 is the last whose disc has the
+before's program (69686d8's own disc doesn't build). In a new checkout that disc takes about an hour, the races then four
+minutes. The Mednafen is the one of docs/cpu_trace.md:
+
+    git worktree add --detach ../DaytonaDecompV2-before 9ef8048     (then `make disc` in it, with the folders linked as in any worktree)
+    python tools/driving_test.py --rivals build/scratch/rivals --disc ../DaytonaDecompV2-before/build/disc/cce.cue

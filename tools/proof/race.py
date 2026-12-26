@@ -59,6 +59,12 @@ def git(*args):
     return subprocess.run(['git', '-C', ROOT, *args], check=True, capture_output=True).stdout
 
 
+def shared(name):
+    """build/proof/NAME of the main folder: one copy of the memory the tests start from, for every checkout."""
+    main = os.path.dirname(os.path.abspath(os.path.join(ROOT, git('rev-parse', '--git-common-dir').decode().strip())))
+    return os.path.join(main, 'build', 'proof', name)
+
+
 def before():
     """The before's race.bin and labels, built from its commit the first time."""
     path = os.path.join(OUT, 'race.bin')

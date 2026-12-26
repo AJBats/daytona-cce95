@@ -3,7 +3,10 @@
 Each run starts from a race with computer's cars on the emulated Saturn, like drive.py's. A tick is the player's
 car on random buttons in both programs, then the computer's cars. The before steps them as CCE does. The other goes
 through ai_early_frame_end, as if the slave were still drawing for some of the master's cars (every fifth tick
-it is done already), then ai_early_task_step for the rest. The slave's cars run before or after the master's, at random: one CPU after the other, never at the same moment.
+it is done already), then ai_early_task_step for the rest. The slave's cars run before or after the master's, at
+random: one CPU after the other, never at the same moment. Its drawing isn't run at all.
+
+ai_early.s starts with random numbers in the registers and has to give back the ones its callers go on with.
 
 What makes the order free is that no car's step touches another computer's car: that is looked at by itself. And
 where ai_early_may has to say no, nothing may be stepped early.
@@ -17,41 +20,91 @@ import numpy as np
 from proof import drive, race
 from proof.sh2run import CPU, Stuck
 
-COURSES = ('t7', 'dino', 'sea', 'np', 'desert')
-RAM = os.path.join(race.ROOT, 'build', 'proof', 'ram_rivals')
+# A course's race: its number in COURSE, its ground, its computer's cars
+COURSES = {'t7': (0, 'CS0_COL.BIN', 39), 'dino': (1, 'CS1_COL.BIN', 19), 'sea': (2, 'CS2_COL.BIN', 29),
+           'np': (3, 'CS3_COL.BIN', 19), 'desert': (4, 'CS4_COL.BIN', 19)}
+RAM = race.shared('ram_rivals')
 SEEDS, TICKS = 2, 70
 # The before's
 AI_CARS_STEP, CAR_ROUTINE = 0x0603E14C, 'attract_ai_gate'
 # The main program's, where the before has it, and the race program's variables, the same in both
 RUN_ON_SLAVE, WAIT_SLAVE, SLAVE_ROUTINE, TASK_LIST = 0x06007500, 0x0600751C, 0x06005100, 0x060FFC00
 FIRST, COUNT, ORDER, ORDER_END = 0x060529A8, 0x060529AC, 0x060529AE, 0x060529E0
+COURSE = 0x06054920
 NEXT, LEVEL, RECORD = 0x84, 0x98, 0x100         # in a computer's car
 CCR, WHICH_CPU = 0xFFFFFE92, 0xFFFFFFE2
 SLAVE_STACK = 0x06001000
-NO = ('paused', 'debug_camera', 'restart', 'autopilot', 'attract', 'result')     # ai_early_may's flags
+# ai_early_may's flags, where the before has them: not from the program that is tested, as it may ask about another
+MODE = 0x002FC233
+NO = {'paused': 0x06051608, 'debug_camera': 0x06051614, 'restart': 0x06051609, 'autopilot': 0x06054924,
+      'attract': 0x0601335C, 'result': 0x06051615}
+# What the callers go on with: after the wait at the end of draw_course all that main_wait_slave leaves alone
+KEEPS = {'ai_early_frame_end': range(8, 16), 'ai_early_course_wait': range(3, 16)}
+
+
+def make(cue, folder):
+    """Races on each course from boot, by tools/cpu_med.py, for keep(). The disc's race program has to be the before's."""
+    import cpu_med
+    m = cpu_med.Mednafen(cue, 'rivals', 1800)
+    try:
+        for course in COURSES:
+            state = cpu_med.race_state(m, course, folder)
+            if isnt(course, drive.from_state(state)):       # that disc takes longer to load than ours now
+                m.frames(450)
+                m.save(state)
+    finally:
+        m.quit()
 
 
 def keep(folder):
     """Keeps the memory of a race on each course, out of the save states <course>.mcs in folder."""
-    before, _ = race.before()
+    races = {c: drive.from_state(os.path.join(folder, c + '.mcs')) for c in COURSES}
+    for course, ram in races.items():
+        if why := isnt(course, ram):
+            raise SystemExit(f'{os.path.join(folder, course)}.mcs: {why}')
     os.makedirs(RAM, exist_ok=True)
+    for course, ram in races.items():
+        with open(os.path.join(RAM, course + '.gz'), 'wb') as f:
+            f.write(gzip.compress(ram, 6, mtime=0))
+
+
+def isnt(course, ram):
+    """Why a memory isn't a race on the course with all its computer's cars, or None."""
+    number, ground, count = COURSES[course]
+    before, _ = race.before()
+    if (np.frombuffer(ram, 'u1', len(before), race.BASE & 0xFFFFF) == np.frombuffer(before, 'u1')).mean() < 0.99:
+        return 'its race program isn\'t laid out as the before\'s, so its pointers lead elsewhere'
+    if ram[COURSE & 0xFFFFF] != number:
+        return f'a race on course {ram[COURSE & 0xFFFFF]}, not {number}'
+    try:
+        name = drive.cut_ground(ram, bytearray(0x100000))
+    except Stuck as e:
+        return str(e)
+    if name != ground:
+        return f'the ground is {name}, not {ground}'
+    cars, x = [], int.from_bytes(ram[FIRST & 0xFFFFF:][:4], 'big')
+    while x and x not in cars and 0x06000000 <= x < 0x06100000 - RECORD:
+        cars.append(x)
+        x = int.from_bytes(ram[(x & 0xFFFFF) + NEXT:][:4], 'big')
+    if x or len(cars) != count or ram[COUNT & 0xFFFFF] != count:
+        return f'{len(cars)} computer\'s cars in a row and {ram[COUNT & 0xFFFFF]} counted, not {count}'
+    return None
+
+
+def wrong():
+    """What is wrong with the races that are kept."""
+    out = []
     for course in COURSES:
-        path = os.path.join(folder, course + '.mcs')
-        ram = drive.from_state(path)
-        own = np.frombuffer(ram, 'u1', len(before), race.BASE & 0xFFFFF)
-        if (own == np.frombuffer(before, 'u1')).mean() < 0.99:
-            raise SystemExit(f'{path}: its race program isn\'t laid out as the before\'s, so its pointers lead elsewhere')
-        if not ram[COUNT & 0xFFFFF]:
-            raise SystemExit(f'{path}: no computer\'s cars')
-        open(os.path.join(RAM, course + '.gz'), 'wb').write(gzip.compress(ram, 6, mtime=0))
-
-
-def rams():
-    return [c for c in COURSES if os.path.exists(os.path.join(RAM, c + '.gz'))]
+        if not os.path.exists(os.path.join(RAM, course + '.gz')):
+            out.append(f'{course} isn\'t there')
+        elif why := isnt(course, load(course)):
+            out.append(f'{course}: {why}')
+    return out
 
 
 def load(course):
-    return gzip.decompress(open(os.path.join(RAM, course + '.gz'), 'rb').read())
+    with open(os.path.join(RAM, course + '.gz'), 'rb') as f:
+        return gzip.decompress(f.read())
 
 
 class Pair(CPU):
@@ -95,6 +148,15 @@ class Pair(CPU):
     def master(self, at, r4=0):
         self.r[15] = drive.STACK
         return super().call(at, r4)
+
+    def early(self, at, rng, keeps=()):
+        """Runs a routine of ai_early.s with anything in the registers: which of keeps, and gbr, it didn't give back."""
+        self.r[:] = [rng.getrandbits(32) for _ in range(15)] + [drive.STACK]
+        self.gbr, self.mach, self.macl = (rng.getrandbits(32) for _ in range(3))
+        was, gbr = self.r[:], self.gbr
+        super().call(at, self.r[4])
+        lost = [f'r{i}' for i in keeps if self.r[i] != was[i]] + ['gbr'] * (bool(keeps) and self.gbr != gbr)
+        return ' and '.join(lost)
 
 
 def side(program, ram, where):
@@ -163,12 +225,14 @@ def order(job):
                             slave_draws(False)
                     slave_draws(not done)
                     c.on_purge = purge
-                    c.master(labels['ai_early_frame_end'])
+                    lost = c.early(labels['ai_early_frame_end'], rng, KEEPS['ai_early_frame_end'])
                     c.on_purge = None
+                    if lost:
+                        return f'{course} {seed}', tick, cars, f'ai_early_frame_end changes {lost}'
                     if bool(c.rd(labels['.L_ai_early_begun'], 4)) == done:
                         return f'{course} {seed}', tick, cars, 'stepped early with nothing to wait for' if done else \
                             'nothing was stepped early'
-                    c.master(labels['ai_early_task_step'])
+                    c.early(labels['ai_early_task_step'], rng)
                 for at in late:
                     c.on_slave(at)
             cars += a.rd(COUNT, 1)
@@ -211,21 +275,15 @@ def alone(job):
     return course, steps, None
 
 
-def refusals(new, labels, pairs, addresses=None):
-    """What is wrong where the cars mustn't be stepped early, each condition by itself; and that they are without.
-    addresses: the program to take the flags' addresses from, if not new."""
-    course = rams()[0]
-    ram = load(course)
+def refusals(new, labels, pairs):
+    """(cases, what is wrong) where the cars mustn't be stepped early, each condition by itself; and that they are
+    without."""
+    ram, rng = load('t7'), random.Random(1)
     c = side(new, ram, pairs.get).cpu
-    program = (addresses or new)[labels['ai_early_may'] - race.BASE:]
-
-    def at(name):
-        k = labels['.L_ai_early_' + name] - labels['ai_early_may']
-        return int.from_bytes(program[k:k + 4], 'big')
     task = c.rd(TASK_LIST, 4)
     c.wr(task + 0x12, 1, 4)
-    cases = [('one player', at('mode'), 1, 1, True), ('nothing', at('mode'), 1, 0, True)]
-    cases += [(n, at(n), 1, 1, False) for n in NO] + [(f'mode {m}', at('mode'), 1, m, False) for m in (2, 3, 4)]
+    cases = [('one player', MODE, 1, 1, True), ('nothing', MODE, 1, 0, True)]
+    cases += [(n, a, 1, 1, False) for n, a in NO.items()] + [(f'mode {m}', MODE, 1, m, False) for m in (2, 3, 4)]
     cases += [(f'the task in state {k}', task + 0x12, 1, k, False) for k in (0, 1, 2, 3, 5, 6)]
     cases += [('another task first', task + 12, 4, 0x06028000, False), ('no task', TASK_LIST, 4, 0, False)]
     high, low, bad = bytes(c.high), bytes(c.low), []
@@ -233,9 +291,8 @@ def refusals(new, labels, pairs, addresses=None):
     for name, a, n, v, may in cases:
         for entry in ('ai_early_frame_end', 'ai_early_course_wait'):
             c.high[:], c.low[:] = high, low
-            for flag in NO:
-                c.wr(at(flag), 1, 0)
-            c.wr(at('mode'), 1, 0)
+            for flag in (*NO.values(), MODE):
+                c.wr(flag, 1, 0)
             c.wr(a, n, v)
             c.wr(SLAVE_ROUTINE, 4, labels['draw_sector_list_slave'])
             waits, c.log = [], []
@@ -245,7 +302,7 @@ def refusals(new, labels, pairs, addresses=None):
                 c.high[SLAVE_ROUTINE & 0xFFFFF:(SLAVE_ROUTINE & 0xFFFFF) + 4] = bytes(4)
             c.stand_in(WAIT_SLAVE, wait)
             try:
-                c.master(labels[entry])
+                lost = c.early(labels[entry], rng, KEEPS[entry])
             except Stuck as e:
                 bad.append(f'{name}: {entry}: {e}')
                 continue
@@ -258,4 +315,6 @@ def refusals(new, labels, pairs, addresses=None):
                 right = len(waits) == 1 and bool(begun) == may and (may or not wrote)
             if not right:
                 bad.append(f'{name}: {entry} ' + ('doesn\'t go on' if may else 'goes on'))
+            if lost:
+                bad.append(f'{name}: {entry} changes {lost}')
     return len(cases), bad
