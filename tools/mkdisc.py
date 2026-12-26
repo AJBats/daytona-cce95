@@ -46,6 +46,7 @@ import re
 import sys
 
 from cdimage import DirectoryFull, Image, SECTOR, USER
+import housekeep
 
 # The Saturn BIOS boots a disc only where it lists the console's area: the
 # header's area symbols, and after the security code one block per area (a
@@ -260,6 +261,7 @@ def main():
           + (f'; tracks from {os.path.basename(other_cue)}: '
              + ', '.join(f'{t} as {s}' for s, t in sorted(takes.items())) if takes else '')
           + f'; the disc runs {mmss(total)}, {mmss(RING_CAP - total)} short of {mmss(RING_CAP)}')
+    housekeep.record(outdir, patchdir)
 
 
 if __name__ == '__main__':
