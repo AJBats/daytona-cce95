@@ -10,6 +10,9 @@
  * (3/4)^(2/3) of the gap per tick, i.e. step 0.1747. The other cars' / 16 is
  * read as if written into DUSA's 20 Hz code (car_traits): keep
  * (15/16)^(2/3) of the gap, step 0.0421.
+ * The Gallop (the only car with +0x1CB == 1) follows by an eighth in DUSA's 20 Hz: keep (7/8)^(2/3), step
+ * 0.0852, half the Hornet's. At CCE's sixteenth its rear let go too slowly on a drop from 4th to 1st, and it
+ * ran out to the wall of Three Seven's turn 3 (docs/driving_model.md, the Gallop's power slide).
  * Evidence (straight braking, throttle released, patches 16-17 in): with
  * CCE's 1/4 the rear limit fell faster than DUSA's (75.1 vs 86.5 at frame
  * 18) and the rear locked 2 frames early; converted, it tracks DUSA's within
@@ -37,7 +40,10 @@ grip_filter_grip_filter:
     cmp/eq r6, r5
     mov.l .L_pool_grip_filter_k, r5
     bt grip_filter_scale
+    tst r6, r6
     mov.l .L_pool_grip_filter_k_other, r5
+    bt grip_filter_scale
+    mov.l .L_pool_grip_filter_k_gallop, r5
 grip_filter_scale:
     dmuls.l r5, r10
     sts mach, r6
@@ -57,4 +63,6 @@ grip_filter_scale:
     .4byte 0x00002CB9  /* 1 - (3/4)^(2/3) = 0.17470, x 65536 */
 .L_pool_grip_filter_k_other:
     .4byte 0x00000AC8  /* 1 - (15/16)^(2/3) = 0.04211, x 65536 */
+.L_pool_grip_filter_k_gallop:
+    .4byte 0x000015CE  /* 1 - (7/8)^(2/3) = 0.08517, x 65536 */
     .balign 4

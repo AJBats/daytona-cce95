@@ -1,4 +1,4 @@
-"""What the race program does otherwise than the before on purpose, and none of it in the driving.
+"""What the race program does otherwise than the before on purpose. Two are in the driving: Max's and the secret car's slide.
 
 The proof takes these places back to what the before has, in memory, and holds everything else to the before.
 Each is known by its bytes, so one more change in the same place is a failure. The drives run the program as
@@ -38,10 +38,17 @@ CHANGES = (
     # same ones; CCE's test of a piece still has the last word, and is in the proof.
     ('ground_find', 0x2C, '{bra ground_find_in_list}', '{bra ground_find_near}',
      'the piece of ground under a point is looked for in cut squares (src/race/course/ground_find_near.s)'),
+    # The only changes in the driving, one car's byte each (docs/driving_model.md, the secret car's steering).
+    ('DAT_0604D258', 2, '0002', '0202', 'Max slides as the Hornet does, with no lag'),
+    ('DAT_0604D258', 8, '0002', '0202', 'the secret car slides as the Hornet does, with no lag'),
     # The save's extra part made room for a longer list of the disc's files (src/shared.s, DISC_DIRECTORY).
     ('.L_pool_steering_choice_sm_choice', 0, '002f e7c0', '002f d740', 'the STEERING choice is kept in another place'),
     ('.L_pool_edit_keys_ef_layouts', 0, '002f e7c2', '002f d742', 'the EDIT layouts are kept in another place'),
 )
+
+DRIVING = {('DAT_0604D258', 2): 0x0604D25A, ('DAT_0604D258', 8): 0x0604D260}      # the ones of them that are in the driving: where the before has the place
+
+GALLOP, GRIP_STEP = 1, 0x06037028      # its number; where the before has the step of every car's grip limits but the Hornet's kind
 
 
 def spelled(text, labels, at):
@@ -81,3 +88,20 @@ def take_back(new, labels):
         elif have != was:
             bad.append(f'{label}+{past:X}: neither the before\'s nor the change written down here')
     return bytes(out), whys, bad
+
+
+def driving_put_in(before, car=None):
+    """The before with DRIVING's changes in it, for the drives to hold this program to. car: the Gallop's drives have
+    its quicker grip limits too, which src/race/car/grip_filter.s gives to it alone (rewritten.py)."""
+    out = bytearray(before)
+    if car == GALLOP:
+        at = GRIP_STEP - race.BASE
+        assert out[at:at + 4] == bytes.fromhex('00000ac8')
+        out[at:at + 4] = bytes.fromhex('000015ce')
+    for label, past, was, now, _ in CHANGES:
+        if (label, past) in DRIVING:
+            at = DRIVING[label, past] - race.BASE
+            was, now = spelled(was, {}, 0), spelled(now, {}, 0)
+            assert out[at:at + len(was)] == was, label
+            out[at:at + len(now)] = now
+    return bytes(out)

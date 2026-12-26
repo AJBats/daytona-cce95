@@ -1225,10 +1225,9 @@ Hornet's: new = CCE value x (Hornet DUSA-converted / Hornet CCE).
   per tick against the Hornet path's 1/4; now 0.1747 / 4 = 0.0437
   (patches/grip_filter.s).
 
-Not measured yet; only the Hornet has been compared with DUSA. To check:
-the largest gains (cars 8 and 10) make the rotation term's numerator about
-1.9x the Hornet's, so watch for overflow in CCE's atan2 (06047E0C) at low
-speed with large grip.
+Only the Hornet has been compared with DUSA. The largest gains (cars 8 and
+10) make the rotation term's numerator about 1.9x the Hornet's: no overflow
+(docs/driving_model.md, the secret car's steering).
 
 ## Turns 1-2 banks: the car rocks against the camera (2026-10-24)
 

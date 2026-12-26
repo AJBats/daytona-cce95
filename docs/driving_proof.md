@@ -38,6 +38,9 @@ place is a failure. The proof says nothing about what these changes do. The driv
 `--break` tries that with each of their bits. The bytes of the patches given above count the 148 of
 sector_fallback, which are the before's in the proof, not the ones the program has.
 
+Two of them are in the driving after all: Max's and the secret car's CAR_SLIDE_KIND, 2 for CCE's 0 (2026-12-26). The drives
+put them in the before too (`DRIVING` in on_purpose.py), so all else those two do is still held to it, and every other car whole.
+
 The first two, a pointer in draw_course_two_player and sector_fallback_sector_lookup, were looked at on 2026-12-25:
 
 - With them taken back the program is, byte for byte, the one without them.
@@ -99,7 +102,10 @@ ghost fix (GitHub 15) rewrites five files of the driving itself, longer and shor
 3. The drives run the real program. Writes to what the five files keep for themselves are left out, as each build keeps
    it elsewhere (KEPT_BEFORE, KEPT_NOW); every other write has to be the same.
 
-Three things are meant to differ, and the test names them each time (DIFFERENCES):
+A sixth file, `grip_filter.s`, gives the Gallop's grip limits a quicker step (2026-12-26). The drives put that step in the
+before too, for the Gallop's drives alone (`driving_put_in` in on_purpose.py), so all it does is held to it.
+
+Four things are meant to differ, and the test names them each time (DIFFERENCES):
 
 - **Restart:** a restart from the pause menu starts with clean pedal and steering history. The before carried the last
   race's over. CCE's original starts clean: on its disc, five races with different last buttons, each restarted, drove 600 ticks
@@ -110,6 +116,7 @@ Three things are meant to differ, and the test names them each time (DIFFERENCES
   is read in the source, not seen: in 8 starts of 900 ticks on National Park, a build with only the ground record changed
   drove both cars as the before did.
 - **Ghost:** the ghost's car drives as it was recorded.
+- **The Gallop:** its grip limits.
 
 So one more change in the five files fails in the comparison, and one in any other file fails in the proof. That the
 five files do the right thing is not proven. The drives have one car on one CPU, and there the fix changes nothing; what it is

@@ -34,7 +34,7 @@ per-tick *multiplier* m becomes m^(2/3), and a *tick count* ×3/2.
 | 17 | Slip angle limit | 0602D76A / 060362A4 | spin-out flag at ±0x3280 → ±0x3400, clamp ±0x3400 → ±0x3600 (angles, no tick conversion) | **fixed (patch 25)** |
 | 18 | High-speed grip loss | same | ≥ 240 km/h with grip < 0x6800: grip cut over 10 ticks (0.5 s). CCE: a lift-off check against the per-car `+0x148`, only nearly straight, 48 ticks (1.6 s), and a floor on the countdown that DUSA lacks (its last tick can give grip x 1.1 or 1.2) | **converted (patch 6); per-car threshold from `+0x148`; floor removed** |
 | 19 | Slide-rate reversal | same | CCE rate briefly flips sign mid-spin; DUSA doesn't | ? (inserted clamp code) |
-| 20 | Extra slide damping | — / 06035F48 | per-car byte +0x1CB; when 0, the rate moves 1/4 of the way to its target each tick (Max, Balance, the secret car, horse 2). Hornet has 2, DUSA's path | per car, **as 20 Hz code: 0.1745 a tick (car_traits)** |
+| 20 | Extra slide damping | — / 06035F48 | per-car byte +0x1CB; when 0, the rate moves 1/4 of the way to its target each tick (Balance, horse 2; CCE's Max and secret car too, ours have 2). Hornet has 2, DUSA's path | per car, **as 20 Hz code: 0.1745 a tick (car_traits)** |
 | 21 | Tyre forces / yaw | 0602CA84 / 06035904 | constants ×2.25 (correct); 0.96 similar | ok |
 | 22 | Integration (velocity → position) | 0602CDF6 / 06035C98 | 0x2C → 0x40 (×1.5 ok); 0x154 → 0x44 and 0x444 → 0x38E unexplained | ? |
 | 23 | Speed / rpm | 0602D814 / 060366EC | identical, rpm scale ×1.5 | ok |
@@ -102,7 +102,7 @@ horses. What each per-car byte does (2026-11-07, read from RACE.BIN):
 | `+0x1C6` | 0604DC40 (off-road drag) | 0 DUSA's four-wheel drag, 1 heavy table x2 (DUSA's cars 8-9), 2 none (DUSA's cars 4-5); CCE's own: 0 light table, front corners only | 0 | 2: Max, horses; 1: Phoenix, secret |
 | `+0x1C7` | 06035AD0 (tyre step) | scrub factor 0x72 (DUSA 0x100 ×4/9) or 0x89, now 0x8E (DUSA's 0x140 for its cars 4-5, ×4/9) | 0 | 1: Max, Magic, secret, horses |
 | `+0x1C8` | 06035B76 (wheelspin onset) | when set, no wheelspin onset below 4th gear | 0 | 1: Max, Oriole, Magic, Wolf, Balance, secret, horses |
-| `+0x1CB` | 06035604 (grip-limit filter), 0603613C (slide rate) | 2: DUSA's path; 1: grip limits follow 1/16 a tick; 0: that and the slide rate moves 1/4 of the way to its target each tick. Both now as if written at 20 Hz: 0.0421 and 0.1745 a tick | 2 | 1: Gallop; 0: Max, Balance, secret, horse 2 |
+| `+0x1CB` | 06035604 (grip-limit filter), 0603613C (slide rate) | 2: DUSA's path; 1: grip limits follow 1/16 a tick; 0: that and the slide rate moves 1/4 of the way to its target each tick. Both now as if written at 20 Hz: 0.0421 and 0.1745 a tick; the Gallop's grip limits 0.0852 since 2026-12-26 | 2 | 1: Gallop; 0: Max, Balance, secret, horse 2 |
 | `+0x148` | 06035F72 (high-speed grip loss) | CCE: rear-limit check, dropped by patch 6; now scales DUSA's grip threshold: (`+0x148` >> 16) x 13 | 0x8000000 (0x6800) | Phoenix 0x9000000 (0x7500), Balance 0x1000000 (0x0D00), secret and horse 2 0x6000000 (0x4E00) |
 
 `+0x1C5` to `+0x1C8` are DUSA's own mechanisms keyed by car number in DUSA
@@ -110,6 +110,57 @@ horses. What each per-car byte does (2026-11-07, read from RACE.BIN):
 choice of cars. `+0x1CB` and `+0x148` are CCE's; they now run as if written
 into DUSA's 20 Hz code (patches/car_traits.s, grip_filter.s,
 high_speed_grip_loss.s).
+
+The secret car's and Max's steering (2026-12-26). The user found it like steering
+through jello: it had the lagged slide and, but for horse 2, the largest
+gains. Its `+0x1CB` is now 2, the Hornet's, so its grip limits also follow at
+the Hornet's 0.1747 a tick and not 0.0421. Max, which felt bad
+in the same way, got the same. The race of beta 2.1 (3e414f8) had the lag too: since then the
+driving has changed only in the wheelspin (5721260), for all cars. Every other number of the two
+cars is kept, and every other car. Three
+Seven at 301 km/h, left held for 6 ticks (0.2 s), then let go, in Mednafen:
+
+| | turns, degrees | turns back | slip at most |
+|---|---|---|---|
+| Horse 2 | 17.0 | 2.4 | 4.2 |
+| Secret car, `+0x1CB` = 0 as before | 16.3 | 2.2 | 4.0 |
+| Max, `+0x1CB` = 0 as before | 15.1 | 1.8 | 3.6 |
+| Balance | 14.4 | 1.9 | 3.6 |
+| Secret car, `+0x1CB` = 1: no lag, slow grip limits | 13.3 | 0 | 3.7 |
+| **Secret car now, `+0x1CB` = 2** | 12.8 | 0 | 3.6 |
+| Gallop | 12.2 | 0 | 3.5 |
+| Magic | 12.1 | 0 | 4.1 |
+| Phoenix | 12.0 | 0 | 3.8 |
+| **Max now, `+0x1CB` = 2** | 11.9 | 0 | 3.3 |
+| Hornet | 11.6 | 0 | 3.4 |
+| Horse 1 | 11.5 | 0 | 3.1 |
+| Wolf | 10.7 | 0 | 2.7 |
+| Oriole | 10.1 | 0 | 2.9 |
+
+The Gallop's power slide (2026-12-26). The user couldn't take Three Seven's
+turn 3 with the Gallop, 4-1-3-4 on the manual gearbox: it slid out to the
+outer wall. It is the only car with `+0x1CB` = 1, grip limits that follow at
+0.0421 a tick. In Mednafen, entered at 324 km/h with the gas held, twelve
+passes with different timings, tuned on the Hornet, the same buttons for every car:
+
+| Grip limits a tick | passes without the wall | largest slide, degrees |
+|---|---|---|
+| Hornet, 0.1747 | 12 | 37-46 |
+| Gallop, 0.0421 as before | 2 | 30-42 |
+| Gallop, 0.0625 (CCE's 1/16, unconverted) | 5 | 34-44 |
+| **Gallop now, 0.0852** | 12 | 38-55 |
+| Gallop, 0.1747 | 12 | 39-52 |
+
+With the slow limits it turned in less and ran wide. The Hornet with
+0.0421 hit the wall in 6 of 6. The Gallop now has 1 - (7/8)^(2/3), an eighth a
+tick at 20 Hz (grip_filter.s); Balance and horse 2 keep 0.0421. The change of
+2026-11-26 in the wheelspin (row 39) made no difference to these passes.
+
+The rotation term's numerator doesn't overflow with the largest gains: at
+most 26,728 for horse 2 and 26,246 for the secret car, of the 1.4 billion that
+fit (tools/proof/drive.py's simulator, 350 ticks of random buttons, three
+runs each, 0 to 310 km/h). At a standstill the divide can saturate, and then atan2 gives the
+angle.
 
 Player config bytes (060540B5 + player·6): [1] car, [2] steering speed
 (`+0x1C9`), [3] transmission (`+0x174`), [5] controller ID (2 = pad → `+0x16A`=0,
