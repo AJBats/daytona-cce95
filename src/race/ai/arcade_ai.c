@@ -2,14 +2,16 @@
  * The computer's cars take notice of the player and of each other, as in Sega's arcade game (Model 2,
  * 1994). docs/arcade_ai.md has the arcade's own code, with addresses, and what was left out.
  *
- * CCE's cars follow a path, each in its lane, and never look at the player. Once a tick, before
- * CCE's code moves them, this:
+ * CCE's cars follow a path, each in its lane and at its speed, and never look at the player. Once a tick,
+ * before CCE's code moves them, this:
  * - follows the player's car along the computer cars' path, for its lane and its place in the race;
- * - gives each car a speed to add, by how far it is ahead of or behind the player (arcade_ai);
+ * - gives each car the speed it wants: the path's there, its own share of it, and more or less by how far it
+ *   is behind or ahead of the player (arcade_ai);
+ * - lets a car that was hit slide on (arcade_shoved);
  * - picks a lane for the cars within 32 m of the player (pick_lane);
  * - lets one of the slow cars ahead of the player spin now and then (arcade_ai).
- * CCE's own code still changes the lanes, moves the cars and works out their contacts; arcade_contact
- * says when one of those is hard enough for a spin or a flip.
+ * CCE's own code still changes the lanes, moves the cars and works out their contacts; arcade_contact and
+ * arcade_player_contact say when one of those is hard enough for a spin or a flip.
  *
  * One player's races only. In a linked race each console works out every car by itself, and the arcade
  * leaves its cars' lanes alone too when consoles are linked (0x129F4), so there CCE's cars are as
@@ -26,10 +28,12 @@ typedef unsigned int u32;
 
 #define FIXED(x) ((s32)((x) * 65536.0))
 
-/* A computer's car, 256 bytes. The last three fields are ours: CCE uses nothing past +0xC3. */
+/* A computer's car, 256 bytes. The fields from +0xE0 on are ours: CCE uses nothing past +0xC3. */
 typedef struct {
     s32 x, y, z;                /* +0x00, metres, 16.16 */
-    u8 pad0c[0x48 - 0x0C];
+    u8 pad0c[0x0E - 0x0C];
+    s16 yaw;                    /* +0x0E */
+    u8 pad10[0x48 - 0x10];
     s32 speed;                  /* +0x48, km/h, 16.16 */
     s32 across;                 /* +0x4C, metres from the path's middle, 16.16 */
     u8 pad50[0x60 - 0x50];
@@ -37,7 +41,9 @@ typedef struct {
     u8 pad64[0x80 - 0x64];
     s16 point;                  /* +0x80 */
     s16 points;                 /* +0x82 */
-    u8 pad84[0x94 - 0x84];
+    u8 pad84[0x8C - 0x84];
+    s32 in_wall;                /* +0x8C, a bit for each wheel */
+    u8 pad90[0x94 - 0x90];
     s8 waiting;                 /* +0x94 */
     s8 lap;                     /* +0x95 */
     s8 spin, flip;              /* +0x96, ticks left */
@@ -52,9 +58,14 @@ typedef struct {
     u8 padc3[0xE0 - 0xC3];
     s16 catch_up;               /* +0xE0, km/h to add to the speed it wants, 8.8 */
     u8 avoiding;                /* +0xE2, the car it is going round: its number + 1, 255 the player, 0 none */
-    u8 grid_class;              /* +0xE3, from the grid: 0 the slow ones, the others up to 4 */
+    u8 on_grass;                /* +0xE3, a wheel is: ai_on_ground says so, near the player only */
     u8 arcade_ai[16];           /* +0xE4, the first car's: ARCADE_AI */
-    u8 padf4[0x100 - 0xF4];
+    s16 wanted;                 /* +0xF4, km/h, 1/64: ai_speed_step takes it and sets it to 0 */
+    s16 shove_x, shove_z;       /* +0xF6, what the next tick of a shove moves it by, metres, 1/4096 */
+    u8 shoved;                  /* +0xFA, the shove's ticks left */
+    u8 lane_ticks;              /* +0xFB, how long it keeps to lane_to; then it goes back to its racing line */
+    s16 lane_to;                /* +0xFC, a place across the path, metres, 8.8 */
+    s16 lane_step;              /* +0xFE, metres a tick it moves sideways, 1/4096 */
 } Car;
 
 /* A point of the path, 24 bytes */
@@ -71,6 +82,12 @@ typedef struct {
 #define PLAYER_Z PLAYER[2]
 #define PLAYER_CAR ((Car *)CARS)
 #define PLAYER_KMH PLAYER[0x34 / 4]
+#define PLAYER_TRAVEL PLAYER[0x38 / 4]      /* the way it goes, as a car's yaw */
+#define PLAYER_SPIN_OUT PLAYER[0xB0 / 4]
+#define PLAYER_FLIP PLAYER[0xB4 / 4]
+#define PLAYER_SPINS 0x30000000
+#define PLAYER_EVENTS PLAYER[0x30 / 4]
+#define PLAYER_IMPACT_SIDES PLAYER[0x128 / 4]
 
 extern u8 CARS[] asm("CARS");
 extern Car *AI_CARS_FIRST asm("AI_CARS_FIRST");
@@ -79,8 +96,11 @@ extern u8 AI_CARS_ORDER[] asm("AI_CARS_ORDER");
 extern const Point *AI_PATH_1 asm("AI_PATH_1");
 extern s8 AI_LEVEL asm("AI_LEVEL"), COURSE asm("COURSE");
 extern s32 sine(s32) asm("sine"), cosine(s32) asm("cosine");
-extern void arcade_change_lane(Car *, s32 to) asm("arcade_change_lane");
 extern void arcade_start_spin(Car *, s32 side) asm("arcade_start_spin");
+extern void arcade_start_flip(Car *) asm("arcade_start_flip");
+extern void arcade_shove(Car *, s32 x, s32 z) asm("arcade_shove");
+
+#include "arcade_speeds.h"
 
 /* Where the player is on the computer cars' path. It stands in the first car's record, past what a car uses there;
  * ai_cars_place clears it with the cars at a race's start. */
@@ -107,8 +127,8 @@ typedef struct {
 /* Metres between two points of each course's path, in the arcade's segments of 8 m, 4.4 */
 static const u8 spacing[5] = {24, 25, 45, 44, 31};
 /* Segments to the player that count for the catch-up, behind the player and ahead: the arcade's
- * difficulties 1, 2 and 3 (0x230DE8) for our three */
-static const s8 limits[3][2] = {{-32, 32}, {-16, 8}, {-8, 2}};
+ * difficulties 0, 1 and 2 (0x230DE8) for our three */
+static const s8 limits[3][2] = {{-63, 63}, {-32, 32}, {-16, 8}};
 /* km/h to add by place: the car just ahead of the player, the player, the six behind (0x230DB6) */
 static const s8 by_place[8] = {8, 0, 8, 2, -8, -8, -8, -6};
 
@@ -200,6 +220,12 @@ static s32 lane(Car *car)
     return -(car == PLAYER_CAR ? ARCADE_AI.across : car->across);
 }
 
+/* The arcade's: 0 its four slow cars, 1 or 2 the others */
+static s32 class_of(Car *car)
+{
+    return grid_class[car - AI_CARS_FIRST];
+}
+
 static s32 kmh(Car *car)
 {
     return car == PLAYER_CAR ? PLAYER_KMH : car->speed >> 16;
@@ -232,7 +258,7 @@ static s32 pick_lane(Car *me, Car *ahead, s32 from)
 {
     s32 mine = lane(me), players = lane(PLAYER_CAR);
 
-    if (me->grid_class == 0) {
+    if (class_of(me) == 0) {
         /* the slow ones spread out over the road: the nearest to its edge */
         s32 lanes = 9 - absolute(from);
         return players < mine ? players + (lanes + 1) * LANE : players - lanes * LANE;
@@ -254,26 +280,43 @@ static s32 pick_lane(Car *me, Car *ahead, s32 from)
     return go_round(me, ahead);
 }
 
-/* Gives a car a lane, as the arcade counts them, unless it is there or on the way. The lane is kept inside the
- * narrowest place of the next LOOK points, so that no car is still out wide where the road narrows. */
+/* Gives a car a lane, as the arcade counts them, for the arcade's 224 ticks. The lane is kept inside the narrowest
+ * place of the next LOOK points, so that no car is still out wide where the road narrows. */
 #define LOOK 6
 static void change_lane(Car *car, s32 to)
 {
-    s32 width = 0x7FFFFFFF, k, i = car->point, going;
+    s32 width = 0x7FFFFFFF, k, i = car->point;
 
     for (k = 0; k < LOOK; k++) {
-        s32 here = AI_PATH_1[i].width << 8;
+        s32 here = AI_PATH_1[i].width;
         if (here < width)
             width = here;
         if (++i >= car->points)
             i = 0;
     }
-    to = clamp(-to, -width, width);
-    going = car->across;
-    if (car->change_ticks)
-        going += car->change_step * car->change_ticks;
-    if (absolute(to - going) > LANE / 2)
-        arcade_change_lane(car, to);
+    car->lane_to = clamp(-to >> 8, -width, width);
+    car->lane_ticks = TICKS(224);
+}
+
+/* A tick of a car's move across the path to its lane or, when it has none, its racing line: the arcade's 0x140F0,
+ * up to 10.8 m/s, in 16 ticks. CCE's ai_lane_change_step does the move. */
+#define SIDEWAYS 1475           /* 0.36 m a tick, 1/4096 */
+static void keep_lane(Car *car, s32 course)
+{
+    static const u8 kept[8] = {0, 1, 2, 1, 0, 3, 2, 3};
+    s32 path = grid_path[car - AI_CARS_FIRST], to;
+
+    if (car->lane_ticks) {
+        car->lane_ticks--;
+        to = car->lane_to << 4;
+    } else if (course < 3)
+        to = racing_lines[(lines_start[course] + (car->point >> 1)) * 4 + kept[path]] << 9;
+    else
+        to = (path * 2 - 7) << 11;      /* no arcade course: 1 m apart */
+    to = clamp((to - (car->across >> 4)) >> 2, -SIDEWAYS, SIDEWAYS) - car->lane_step;
+    car->lane_step += clamp(to, -SIDEWAYS / 8, SIDEWAYS / 8);
+    car->change_step = car->lane_step << 4;
+    car->change_ticks = 1;
 }
 
 /* A tick, before CCE's code moves the cars. r0-r7 are its to use. */
@@ -304,17 +347,37 @@ void arcade_ai(void)
         if (add < 0)
             ahead++;
         place = k - ARCADE_AI.ahead + (k >= ARCADE_AI.ahead) + 1;
-        if (car->grid_class == 0 && !ARCADE_AI.spin_wait && level < 2 && car->lap > (course ? 1 : 3)
-            && add <= -1 && add >= -11 && !car->spin && !car->flip && !car->waiting) {
-            /* a slow car ahead spins: the arcade's 0x15D64 */
-            ARCADE_AI.spin_wait = TICKS(320);
-            arcade_start_spin(car, 0);
+        if (!car->spin && !car->flip && !car->waiting) {
+            s32 class = class_of(car), front = (way * spacing[course]) >> 4;
+            if (car->shoved && car->in_wall && kmh(car) > (class ? 310 : 240))
+                arcade_start_flip(car);     /* knocked into a wall: the arcade's 0x15BE0 */
+            else if (car->on_grass && kmh(car) > 100 * (class + 1)) {
+                /* off the road: the same routine. It ends up slower than the player. */
+                car->speed = PLAYER_KMH > 50 ? (PLAYER_KMH - 50) << 16 : 0;
+                arcade_start_spin(car, car->across > 0);
+            } else if (class == 0 && !ARCADE_AI.spin_wait && car->lap > (course ? 2 : 4) && front >= 1 && front <= 11) {
+                /* a slow car in front spins, a lap behind or not: the arcade's 0x15D64 */
+                ARCADE_AI.spin_wait = TICKS(320);
+                arcade_start_spin(car, 0);
+            }
         }
         add = clamp(add, limits[level][0], limits[level][1]);
         if ((u32)place < 8)
-            add += by_place[place];
+            add = clamp(add + by_place[place], -63, 63);
         add = (add << 8) - car->catch_up;
         car->catch_up += clamp(add, -77, 77);
+        /* 2 km/h x 1/256 x 64; the path's speed is the arcade's, or for the two courses it hasn't got, the bot's */
+        add = (path_speeds[path_start[course] + car->point] * grid_speeds[order[k]] >> 1) + (car->catch_up >> 2);
+        car->wanted = add < 40 * 64 ? 40 * 64 : add;
+        if (car->shoved) {
+            car->shoved--;
+            arcade_shove(car, car->shove_x << 4, car->shove_z << 4);
+            car->shove_x = car->shove_x * 9 >> 4;       /* the arcade's 0.75 a tick */
+            car->shove_z = car->shove_z * 9 >> 4;
+        }
+        car->on_grass = 0;
+        if ((car->detail >> 8) > 1 && !car->waiting && !car->spin && !car->flip && car->shoved <= 4)
+            keep_lane(car, course);
 
         /* is it near? */
         x = car->x - PLAYER_X;
@@ -340,11 +403,12 @@ void arcade_ai(void)
     for (n = near; n < end; n++) {
         s32 from = player - n, to;
         Car *car = n->car;
-        if (!from || absolute(from) > 8 || kmh(car) <= 100 || car->waiting || car->spin || car->flip
+        if (!from || absolute(from) > 8 || kmh(car) <= 100 || car->waiting || car->spin || car->flip || car->shoved > 4
             || apart(car, PLAYER_CAR) > FIXED(32))
             continue;
         to = pick_lane(car, n == near ? 0 : n[-1].car, from);
-        change_lane(car, to != NOWHERE ? to : lane(car));
+        if (to != NOWHERE)
+            change_lane(car, to);
     }
 }
 
@@ -364,4 +428,51 @@ s32 arcade_contact(Car *a, Car *b)
     if (closing > (first_lap ? 100 : 85) || (!first_lap && closing >= 80 && (a->spin | b->spin)))
         return SPIN | (a->across > b->across);
     return 0;
+}
+
+/* What a contact does to a computer's car, on its way to ai_take_contact: the car, its heading, the move, the
+ * heading and the speed it gets, then SPIN and FLIP. The car slides on after the move, as the arcade's does (0x15954):
+ * there 24 ticks, each 0.75 of the one before. */
+typedef struct {
+    Car *car;
+    s32 yaw, x, z, new_yaw, speed;
+    u32 what;
+} Contact;
+
+#define SHOVE_MOST 6144         /* 1.5 m */
+void arcade_shoved(const Contact *) asm("arcade_shoved");
+void arcade_shoved(const Contact *c)
+{
+    if (!ARCADE_AI.found)
+        return;
+    c->car->shoved = TICKS(24);
+    c->car->shove_x = clamp((c->x >> 4) * 21 >> 4, -SHOVE_MOST, SHOVE_MOST);
+    c->car->shove_z = clamp((c->z >> 4) * 21 >> 4, -SHOVE_MOST, SHOVE_MOST);
+}
+
+/* The same for one with the player's car, and whether the two spin or flip: the arcade's 0x15508. CCE spins the
+ * player alone at 150 km/h and flips at 300. */
+void arcade_player_contact(Contact *) asm("arcade_player_contact");
+void arcade_player_contact(Contact *c)
+{
+    Car *car = c->car;
+    s32 turn = PLAYER_TRAVEL - car->yaw, closing, mine = PLAYER_KMH << 16;
+
+    if (!ARCADE_AI.found)
+        return;
+    arcade_shoved(c);
+    /* the difference of their velocities */
+    closing = distance(mine - multiply(car->speed, cosine(turn)), multiply(car->speed, sine(turn))) >> 16;
+    if (closing < 120 || PLAYER_SPIN_OUT || PLAYER_FLIP || car->spin || car->flip)
+        return;
+    PLAYER_EVENTS &= ~PLAYER_SPINS;
+    if (closing >= (ARCADE_AI.lap <= 0 ? 160 : 155)) {
+        c->what = FLIP;
+        PLAYER_EVENTS |= 0x800;
+        PLAYER_IMPACT_SIDES = 0x3C0;
+    } else {
+        s32 side = car->across > ARCADE_AI.across;
+        c->what = SPIN | side;
+        PLAYER_EVENTS |= side ? 0x28000000 : 0x18000000;
+    }
 }

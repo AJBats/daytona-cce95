@@ -172,6 +172,13 @@ ai_car_far_step:
     mov.l @(116, gbr), r0
     bsr ai_speed_step
     mov.l r0, @(112, gbr)
+    /* == Ultimate: arcade_ai == */
+    /* CCE keeps a far car to its speed for the course; the arcade's may catch up. */
+    mov.l .L_pool_arcade_ai_found, r0
+    mov.b @r0, r0
+    tst r0, r0
+    bf .L_0603E90E
+    /* CCE's again */
     mov.b @(148, gbr), r0
     tst r0, r0
     bf .L_0603E90E
@@ -186,3 +193,6 @@ ai_car_far_step:
     lds.l @r15+, pr
     rts
     nop
+    .balign 4
+.L_pool_arcade_ai_found:
+    .4byte ARCADE_AI + 14  /* 1 in a race with the arcade's */

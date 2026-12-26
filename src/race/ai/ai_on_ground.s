@@ -236,6 +236,29 @@ ai_on_ground:
     mov #0x44, r12
     mov #0x4, r3
     add r13, r12
+    /* == Ultimate: arcade_ai == */
+    mov r12, r4
+    mov #0x4, r5
+    mov #0x0, r6
+.L_arcade_ai_wheel:
+    mov.l @(16, r4), r0
+    cmp/eq #3, r0  /* the kinds of grass */
+    bt .L_arcade_ai_grass
+    cmp/eq #13, r0
+    bt .L_arcade_ai_grass
+    cmp/eq #17, r0
+    bt .L_arcade_ai_grass
+    cmp/eq #20, r0
+    bf .L_arcade_ai_no_grass
+.L_arcade_ai_grass:
+    mov #0x1, r6
+.L_arcade_ai_no_grass:
+    dt r5
+    bf/s .L_arcade_ai_wheel
+    add #0x14, r4
+    mov r6, r0
+    mov.b r0, @(CAR_ON_GRASS, gbr)
+    /* CCE's again */
     mov #0x2, r1
 .L_0603F324:
     mov.l @(16, r12), r2

@@ -1,0 +1,135 @@
+"""How fast the computer's cars run where, for src/race/ai/arcade_ai.c: writes src/race/ai/arcade_speeds.h.
+
+    python tools/arcade_speeds.py [ARCADE_DIR] [LINES_DIR]
+
+The arcade's three courses lie at the same coordinates as CCE's versions of them. Each has eight paths with a speed at
+each point; a point of CCE's path gets the mean of the nearest points of the eight (Seaside's bends are wider in CCE, up to 70 m
+off, so the search keeps to the same share of the lap). National Park and Desert City aren't in the arcade: they get the speeds of the bot's
+laps, which the grid's cars then take 0.7 to 1 of. LINES_DIR (build/ai_scripts/laps) has those as x, z, km/h, a row a point.
+ARCADE_DIR has the ROM's chips put together (docs/arcade_ai.md). The build reads the .h only."""
+import csv
+import math
+import os
+import struct
+import sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from i960dis import Rom  # noqa: E402
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+KMH = 0.00434028                # the arcade's metres a tick for 1 km/h
+FULL = 1.44965 / KMH            # the grid speed that takes the path's as it is
+GRID, GRID_CARS = 0x0281E3D4, 40
+ARCADES = {0: 0, 1: 2, 2: 1}    # CCE's course: the arcade's
+LINES_KEPT = (0, 1, 2, 5)
+LINES = ['t7', 'dino', 'sea', 'np', 'desert']
+
+
+def cce_path(course):
+    d = open(os.path.join(ROOT, 'extracted', 'cce', 'DAYTONA', f'OTLINE{course}.BIN'), 'rb').read()
+    first, second = struct.unpack('>I', d[:4])[0], struct.unpack('>I', d[4:8])[0]
+    return d, first, second
+
+
+def points_of(course, count):
+    d, first, _ = cce_path(course)
+    return [tuple(v / 65536 for v in struct.unpack('>3i', d[first + 24 * i:first + 24 * i + 12])) for i in range(count)]
+
+
+def apart(p, x, z):
+    return math.hypot(p[0] - x, p[1] - z)
+
+
+def along(path, points):
+    """The path's nearest point to each of points, looked for where that share of the lap is, 6% of it either way"""
+    def lengths(line):
+        total = [0]
+        for i, p in enumerate(line):
+            q = line[(i + 1) % len(line)]
+            total.append(total[-1] + math.hypot(p[0] - q[0], p[1] - q[1]))
+        return [t / total[-1] for t in total[:-1]]
+
+    # both start at the start line
+    mine, theirs = lengths([(x, z) for x, _, z in points]), lengths(path)
+    out = []
+    for (x, _, z), share in zip(points, mine):
+        out.append(min((p for p, t in zip(path, theirs) if abs((t - share + 0.5) % 1 - 0.5) < 0.06), key=lambda p: apart(p, x, z)))
+    return out
+
+
+def across(course, near):
+    """Four of the arcade's eight lines (LINES_KEPT; the others run close to one of them), at every second point: metres from
+    the middle of CCE's path, 1/8. Seaside's road isn't where CCE's is, so there from the middle of the eight."""
+    d, first, _ = cce_path(course)
+    out = []
+    for i in range(0, len(near[0]), 2):
+        x, _, z, _, _, _, _, yaw, _ = struct.unpack('>3i2h2Hhh', d[first + 24 * i:first + 24 * i + 24])
+        yaw *= math.pi / 32768
+        at = [(p[i][0] - x / 65536) * math.cos(yaw) + (p[i][1] - z / 65536) * math.sin(yaw) for p in near]
+        middle = (min(at) + max(at)) / 2 if course == 2 else 0
+        out.append([max(-128, min(127, round(8 * (at[k] - middle)))) for k in LINES_KEPT])
+    return out
+
+
+def main():
+    arcade = Rom(sys.argv[1] if len(sys.argv) > 1 else os.path.join(ROOT, 'external_resources', 'daytona_arcade'))
+    lines = sys.argv[2] if len(sys.argv) > 2 else os.path.join(ROOT, 'build', 'ai_scripts', 'laps')
+    f = arcade.f32
+    counts = [128, 300, 342, 135, 227]      # points of CCE's paths: DAT_06050160's first word a course
+    speeds, laps, lines_of = {}, {}, {}
+    for c in range(5):
+        with open(os.path.join(lines, LINES[c] + '.csv')) as file:
+            lap = [(int(r['x']) / 65536, int(r['z']) / 65536, float(r['kmh'])) for r in csv.DictReader(file)]
+        laps[c] = [v for _, _, v in lap]
+        assert len(lap) == counts[c]
+    for c, a in ARCADES.items():
+        head = arcade.u32(0x4770 + 4 * a)
+        table = arcade.u32(head + 16)
+        paths = []
+        for k in range(8):
+            at, n = arcade.u32(table + 8 * k), arcade.u32(table + 8 * k + 4)
+            paths.append([(f(at + 28 * i), f(at + 28 * i + 8), f(at + 28 * i + 12) / KMH) for i in range(n)])
+        points = points_of(c, counts[c])
+        near = [along(p, points) for p in paths]
+        far = max(min(apart(p[i], x, z) for p in near) for i, (x, _, z) in enumerate(points))
+        assert far < 70, f'the paths do not lie on each other: {far:.0f} m'
+        speeds[c] = [sum(p[i][2] for p in near) / 8 for i in range(len(points))]
+        lines_of[c] = across(c, near)
+    for c in (3, 4):
+        lap = laps[c]
+        # over five points: the arcade's speeds change slowly along a lap
+        speeds[c] = [sum(lap[(i + k) % len(lap)] for k in range(-2, 3)) / 5 for i in range(len(lap))]
+    for c in range(5):
+        print(f'{LINES[c]}: {min(speeds[c]):.0f} to {max(speeds[c]):.0f}, mean {sum(speeds[c]) / counts[c]:.0f} km/h; the bot {sum(laps[c]) / counts[c]:.0f}')
+    # CCE's first car is the arcade's second: the arcade's first is a player's
+    grid = [min(255, round(256 * f(GRID + 48 * i + 40) / FULL)) for i in range(1, GRID_CARS)]
+    classes = [arcade.u32(GRID + 48 * i + 44) for i in range(1, GRID_CARS)]
+
+    def rows(values):
+        return '\n'.join('    ' + ' '.join(f'{v},' for v in values[i:i + 20]) for i in range(0, len(values), 20))
+
+    out = ['/* Written by tools/arcade_speeds.py */',
+           '/* The speed at each point of each course\'s path, 2 km/h a unit, the courses one after another */',
+           'static const u8 path_speeds[] = {']
+    starts, at = [], 0
+    for c in range(5):
+        starts.append(at)
+        at += counts[c]
+        out += [f'    /* {LINES[c]} */', rows([min(255, round(v / 2)) for v in speeds[c]])]
+    out += ['};', 'static const u16 path_start[5] = {' + ', '.join(map(str, starts)) + '};',
+            '/* What each car of the grid takes of it, in 256ths */', 'static const u8 grid_speeds[] = {', rows(grid), '};',
+           '/* Its class: 0 the slow ones */', 'static const u8 grid_class[] = {', rows(classes), '};', '']
+    line_starts, at, flat = [], 0, []
+    for c in range(3):
+        line_starts.append(at)
+        at += len(lines_of[c])
+        flat += [f'    /* {LINES[c]} */', rows([v for four in lines_of[c] for v in four])]
+    out[-1:] = ['/* Four of the arcade\'s racing lines, at every second point of the path: metres from its middle, 1/8 */',
+                'static const s8 racing_lines[] = {', *flat, '};',
+                'static const u16 lines_start[3] = {' + ', '.join(map(str, line_starts)) + '};',
+                '/* Which of the eight each car of the grid has */', 'static const u8 grid_path[] = {',
+                rows([arcade.u32(GRID + 48 * i + 32) for i in range(1, GRID_CARS)]), '};', '']
+    open(os.path.join(ROOT, 'src', 'race', 'ai', 'arcade_speeds.h'), 'w', newline='\n').write('\n'.join(out))
+
+
+main()

@@ -29,9 +29,15 @@ ai_speed_step:
     mov.l @r4, r5
     /* == Ultimate: arcade_ai == */
     mov r0, r2
-    mov.w @(CAR_CATCH_UP, gbr), r0  /* km/h, 8.8: 0 but in one player's races */
-    shll8 r0
-    add r0, r5
+    mov.w @(CAR_WANTED, gbr), r0  /* km/h, 1/64: 0 but in one player's races */
+    tst r0, r0
+    bt .L_arcade_ai_speed
+    mov r0, r5
+    shll8 r5
+    shll2 r5
+    mov #0, r0
+    mov.w r0, @(CAR_WANTED, gbr)
+.L_arcade_ai_speed:
     mov r2, r0
     mov.l .L_pool_0603F09C, r4
     shll2 r0

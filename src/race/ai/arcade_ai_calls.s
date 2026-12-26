@@ -34,42 +34,6 @@ arcade_ai_tick:
     rts
     nop
 
-    /* arcade_change_lane(r4 = the car, r5 = the place across the path): CCE's ai_lane_change_start from
-     * after its test of how far that is, which would refuse some of these moves. */
-arcade_change_lane:
-    stc.l gbr, @-r15
-    mov.l r14, @-r15
-    sts.l pr, @-r15
-    mov r4, r14
-    ldc r4, gbr
-    mov.l @(72, gbr), r0  /* the metres a tick it can move sideways, in r6 */
-    mov.l .L_pool_arcade_ai_kmh, r7
-    dmuls.l r0, r7
-    sts mach, r7
-    sts macl, r6
-    xtrct r7, r6
-    mov.l @(176, gbr), r0
-    dmuls.l r0, r6
-    sts mach, r7
-    sts macl, r6
-    xtrct r7, r6
-    mov.l @(76, gbr), r0  /* how far, in r4, and which way, in r7 */
-    mov r5, r4
-    sub r0, r4
-    cmp/pz r4
-    movt r7
-    bt .L_arcade_change_lane_right
-    neg r4, r4
-.L_arcade_change_lane_right:
-    mov.l .L_pool_arcade_ai_lane, r0
-    jsr @r0
-    nop
-.L_arcade_ai_back:
-    lds.l @r15+, pr
-    mov.l @r15+, r14
-    rts
-    ldc.l @r15+, gbr
-
     /* arcade_start_spin(r4 = the car, r5 = which way, 0 or 1): CCE's ai_spin_start */
 arcade_start_spin:
     stc.l gbr, @-r15
@@ -82,6 +46,67 @@ arcade_start_spin:
     mov r5, r4
     bra .L_arcade_ai_back
     nop
+
+    /* arcade_start_flip(r4 = the car): CCE's ai_flip_start */
+arcade_start_flip:
+    stc.l gbr, @-r15
+    mov.l r14, @-r15
+    sts.l pr, @-r15
+    mov r4, r14
+    ldc r4, gbr
+    mov.l .L_pool_arcade_ai_flip, r0
+    jsr @r0
+    nop
+.L_arcade_ai_back:
+    lds.l @r15+, pr
+    mov.l @r15+, r14
+    rts
+    ldc.l @r15+, gbr
+
+    /* arcade_shove(r4 = the car, r5, r6 = metres in x and z): CCE's ai_shove */
+arcade_shove:
+    stc.l gbr, @-r15
+    mov.l r14, @-r15
+    mov.l r13, @-r15
+    mov.l r12, @-r15
+    mov.l r11, @-r15
+    mov.l r10, @-r15
+    mov.l r9, @-r15
+    mov.l r8, @-r15
+    sts.l pr, @-r15
+    mov r4, r14
+    ldc r4, gbr
+    mov r5, r1
+    mov.l .L_pool_arcade_ai_shove, r0
+    jsr @r0
+    mov r6, r3
+    lds.l @r15+, pr
+    mov.l @r15+, r8
+    mov.l @r15+, r9
+    mov.l @r15+, r10
+    mov.l @r15+, r11
+    mov.l @r15+, r12
+    mov.l @r15+, r13
+    mov.l @r15+, r14
+    rts
+    ldc.l @r15+, gbr
+
+    /* ai_take_contact, with the arcade's part first: a contact with another computer's car, and with the player's */
+arcade_take_contact:
+    mov.l .L_pool_arcade_ai_shoved, r0
+    bra .L_arcade_take_contact
+    nop
+arcade_take_player_contact:
+    mov.l .L_pool_arcade_ai_player_contact, r0
+.L_arcade_take_contact:
+    sts.l pr, @-r15
+    jsr @r0
+    mov.l r4, @-r15
+    mov.l @r15+, r4
+    mov.l .L_pool_arcade_ai_take, r0
+    jmp @r0
+    lds.l @r15+, pr
+
     /* What GCC calls for r4 >> 8. It changes no other register: GCC counts on that. */
 ___ashiftrt_r4_8:
     shar r4
@@ -106,9 +131,15 @@ ___ashiftrt_r4_8:
     .4byte CARS + CAR_MODE
 .L_pool_arcade_ai:
     .4byte arcade_ai
-.L_pool_arcade_ai_lane:
-    .4byte .L_0603F5BC
-.L_pool_arcade_ai_kmh:
-    .4byte 0x0000025E
+.L_pool_arcade_ai_flip:
+    .4byte ai_flip_start
+.L_pool_arcade_ai_shove:
+    .4byte ai_shove
+.L_pool_arcade_ai_shoved:
+    .4byte arcade_shoved
+.L_pool_arcade_ai_player_contact:
+    .4byte arcade_player_contact
+.L_pool_arcade_ai_take:
+    .4byte ai_take_contact
 .L_pool_arcade_ai_spin:
     .4byte ai_spin_start

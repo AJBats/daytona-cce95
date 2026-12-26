@@ -517,4 +517,5 @@ car_contact_slower:
 .L_CONTACT_CAR_0603AEF8:
     .4byte CONTACT_CAR
 .L_ai_take_contact_0603AEFC:
-    .4byte ai_take_contact
+    /* == Ultimate: arcade_ai == */
+    .4byte arcade_take_player_contact

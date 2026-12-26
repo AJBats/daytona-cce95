@@ -390,7 +390,8 @@ ai_cars_contact:
 .L_sine_0603B514:
     .4byte sine
 .L_ai_take_contact_0603B518:
-    .4byte ai_take_contact
+    /* == Ultimate: arcade_ai == */
+    .4byte arcade_take_contact
 .L_atan2_0603B51C:
     .4byte atan2
 .L_tuning_car_radius_0603B520:
@@ -642,7 +643,8 @@ ai_cars_contact:
 .L_sine_0603B6F0:
     .4byte sine
 .L_ai_take_contact_0603B6F4:
-    .4byte ai_take_contact
+    /* == Ultimate: arcade_ai == */
+    .4byte arcade_take_contact
 .L_wpool_0603B6F8:
 DAT_0603B6F8:
     .2byte 0x0000

@@ -36,7 +36,8 @@ note_contact_side:
 .L_pool_0603AB4C:
     .4byte 0x00008000
 .L_ai_take_contact_0603AB50:
-    .4byte ai_take_contact
+    /* == Ultimate: arcade_ai == */
+    .4byte arcade_take_player_contact
 .L_pool_0603AB54:
     .4byte DAT_0603B6F8
 .L_0603AB58:
