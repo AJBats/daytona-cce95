@@ -51,9 +51,16 @@ the files of build/cce_files_race copied to build/race_old/files, and build/grou
 
 ## The disc is nearly full of files
 
-The game's table of the disc's directory holds 256 files (DISC_DIRECTORY), and ours has 252 besides the directory's own two
-entries. A file past that isn't found, and the game goes back to the console's menu. This disc leaves out the cars PLCAR55 to
-PLCAR58, which nobody drives in it. New files for the game need a larger table, or files put together.
+The limit is ours, not the disc's or the console's. The file library copies the folder DAYTONA into a table in RAM
+(DISC_DIRECTORY, 002FE800 to the end of work RAM low): 256 entries of 24 bytes, set in src/main/load/init_files.s. It holds 254:
+the folder's own two, 112 of the cars (PLCAR 56, HOOD 32, EMCAR 8, two .BIN for each of the eight cars), 73 of the courses
+(CS, COURSE, OTLINE, START), 21 of MES, and 46 programs, menu pages, sounds and others. A file past 256 isn't found, and the game goes back to the console's menu. This disc leaves out the cars PLCAR55
+to PLCAR58, which nobody drives in it.
+
+Read in the source, not tried: the library takes the count from init_files (gfs_directory_record) and has no 256 of its own.
+The 4.1 KB before the table (002FD732 to 002FE7BF) are free, so a table from 002FD780 would hold 432. In its way are the
+save's 64 bytes at 002FE7C0 (SHARED_STEERING, SHARED_EDIT_LAYOUTS), which move, and the start's clearing of 002FC000 to
+002FE7FF, which has to end before the table.
 
 ## In Mednafen, 2026-12-25
 
@@ -69,4 +76,24 @@ and with both programs: B154878A on Three Seven, 13C975EE on Dinosaur Canyon. At
 | master's waits for the slave | 0.89 | 0.51 | 0.53 | 0.54 |
 | slave's work | 19.82 | 19.49 | 16.14 | 15.99 |
 
-They agree with tools/cpu_trace.py's on Dinosaur Canyon to 0.04 ms for a stage. Not run on a Saturn yet.
+They agree with tools/cpu_trace.py's on Dinosaur Canyon to 0.04 ms for a stage.
+
+## On the Saturn, 2026-12-25
+
+One run of tools/replay_hw.py, 0108878, nobody at the console. Every race ended as in Mednafen (CARS END AT 4878A and 975EE).
+
+| | Three Seven, without | with | Dinosaur, without | with |
+|---|---|---|---|---|
+| late ticks | 13 of 1,299 | 3 | 6 of 1,499 | 0 |
+| master's work, mean | 24.30 | 23.95 | 22.17 | 21.67 |
+| master's work, most | 28.25 | 28.12 | 33.44 | 27.89 |
+| master done, mean | 25.32 | 24.58 | 22.79 | 22.30 |
+| master done, 1 in 100 | 30.92 | 28.80 | 28.51 | 27.80 |
+| master done, most | 35.57 | 34.17 | 35.59 | 28.23 |
+| master's waits for the slave | 1.02 | 0.62 | 0.62 | 0.63 |
+| slave's work | 20.02 | 19.71 | 16.13 | 15.97 |
+
+The means of work are within 2% of Mednafen's at 1350 1380. Late on Three Seven with the speedups: ticks 31, 82 and 87.
+
+The results screen rolled up the picture, a different way in every shot, though each was readable. Whether the races rolled too
+isn't known: no picture of one was kept. src/crash.c sets the screen up the same way.
