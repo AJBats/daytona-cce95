@@ -676,3 +676,28 @@ flashes on the Saturn where Mednafen shows no late frame. Were the Saturn's
 VDP1 10% slower, by the same lists 302 would be late before and 142 after.
 Mednafen lets VDP1 draw on while it erases in VBlank; whether the Saturn
 does isn't tested. If not, the wait gains nothing and loses nothing.
+
+### Grass strips drawn from below (2026-12-26)
+
+One Three Seven texture (record 2, the grass behind the walls) took 9.2% of
+a frame in the heaviest lists. 357 of its polygons lack the one-sided bit
+(16) that nearly all the course's other flat ground has, so CCE draws them
+from below and edge on, where the walls hide them, as slivers that cost many
+times their area. tools/turn_quads.py (ONE_SIDED) sets the bit. From above
+they show through the fences and stay. The same race again:
+
+| Three Seven, 1,200 lists | before (2869c4d) | wait + turned | + one-sided |
+|---|---|---|---|
+| late | 58 | 6 | 0 |
+| most, % of a frame | 102.8 | 100.2 | 94.8 |
+| late, were VDP1 5% slower (calculated) | 161 | 47 | 7 |
+| late, were VDP1 10% slower (calculated) | 302 | 142 | 76 |
+
+400 pictures from both discs' lists: 5 of 78,848 pixels differ on average,
+141 at most. No other texture costs much for so few visible pixels. The
+other courses have next to no such ground (National Park 44 polygons, left).
+
+Not built, as it changes the picture: the course's polygons under 16 pixels
+in one flat colour save 3.9% of a frame in the heaviest lists (measured
+before the one-sided bit), leaving them out 9.6% but with a black gap along
+the far road. The CPU time isn't measured.
