@@ -159,8 +159,10 @@ endif
 # The car and its pictures take minutes and
 # their inputs rarely change: tools/cached.py writes back what they made last
 # time while nothing they read has changed.
-# First, tools/disk_cap.py stops the build when Daytona is near its 50 GB on this PC.
+# First, tools/housekeep.py clears old named discs and test output, and tools/disk_cap.py stops the build when
+# Daytona is near its 50 GB on this PC (docs/disk.md).
 disc: extract build/attract/dusa_cars.npz $(MAIN) $(RACE) $(MENU) $(NAME_BIN) $(BACKUP_BIN) $(RESULT2P_BIN) $(ENDING_BIN) $(TUNING) $(SOUND)
+	$(PY) tools/housekeep.py --if-due
 	$(PY) tools/disk_cap.py --check
 	$(PY) tools/apply_patches.py extracted/cce $(FILES) --base DAYTONA/0=$(MAIN) --base DAYTONA/RACE.BIN=$(RACE) --base DAYTONA/SLCT.BIN=$(MENU) --base DAYTONA/NAME.BIN=$(NAME_BIN) --base DAYTONA/BKUP.BIN=$(BACKUP_BIN) --base DAYTONA/RESULT2P.BIN=$(RESULT2P_BIN) --base DAYTONA/ENDING.BIN=$(ENDING_BIN) --base DAYTONA/CMVDATA.BIN=$(TUNING) --base DAYTONA/SDDRVS.TSK=$(SOUND) $(PATCHES)
 	$(PY) tools/race_syms.py $(FILES)
