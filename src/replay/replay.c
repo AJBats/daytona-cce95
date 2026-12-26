@@ -250,6 +250,7 @@ void replay_tick(void)
 /* ---- the screen: src/crash.c's, with a page a screenful ---- */
 
 #define VDP2(off) (*(volatile unsigned short *)(0x25F80000 + (off)))
+#define BGON 0x20
 #define VRAM ((volatile unsigned short *)0x25E00000)
 #define PITCH 512
 
@@ -343,12 +344,16 @@ static void show(void)
     __asm__ volatile ("ldc %0, sr" : : "r" (0xF0));         /* no interrupt of the game's touches the screen now */
     for (i = 0; i < 3; i++)
         U32(0x25FE0010 + i * 0x20) = 0;
+    /* The mode is written once, in the VBlank, at the width the clock is set for (the BIOS's note at 06000324): another
+     * width, even for the moment a page takes to draw, and the picture rolls on a Saturn. BGON hides that moment. */
+    wait_fields(1);
+    VDP2(0) = 0x8000 | (U32(0x06000324) & 1);
     for (;;) {
-        VDP2(0) = 0;
         for (i = 0x0E; i < 0x120; i += 2)
             VDP2(i) = 0;
         for (i = 0; i < sizeof setup / sizeof setup[0]; i++)
             VDP2(setup[i][0]) = setup[i][1];
+        VDP2(BGON) = 0;
         page("PAGE 1 OF 2: MS A TICK      " BUILD);
         for (k = 0; k < ROWS; k++) {
             row(names[k]);
@@ -358,9 +363,9 @@ static void show(void)
         row("CARS END AT");
         for (i = 0; i < RACES; i++)
             number(results[i].hash, 16, 5, 0, 18 + 6 * i);
-        VDP2(0) = 0x8000 | (U32(0x06000324) & 1);
+        VDP2(BGON) = 1;
         wait_fields(900);
-        VDP2(0) = 0;
+        VDP2(BGON) = 0;
         page("PAGE 2 OF 2: LATE TICKS     " BUILD);
         for (k = 0; k < LATE; k++) {
             row("");
@@ -368,7 +373,7 @@ static void show(void)
                 if (k < results[i].row[1])
                     number(results[i].late[k], 10, 6, 0, 18 + 6 * i);
         }
-        VDP2(0) = 0x8000 | (U32(0x06000324) & 1);
+        VDP2(BGON) = 1;
         wait_fields(600);
     }
 }
