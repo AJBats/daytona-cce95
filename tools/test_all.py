@@ -6,7 +6,8 @@ usage: test_all.py [race.bin] [--files DIR] [--cce BIN] [--extracted DIR] [--all
 
 The fast ones, under 10 minutes together with room to spare, need no emulator:
   driving      driving_test.py --break: the race drives as it did before our cleanups, and the test notices mistakes
-  caves        cave_check.py: no code that runs leads into the places our changes fill (make disc runs it too)
+  caves        cave_check.py: no code that runs leads into the places our changes fill (make check runs it too)
+  car bodies   car_convert.py --check: the race's table of bodies agrees with the liveries (make check runs it too)
   disc image   test_cdimage.py: the error correction we write into a disc's sectors is what real sectors have
   housekeeping test_housekeep.py: what clears old test output leaves everything else alone, and the disk cap stops a build
 
@@ -74,6 +75,7 @@ def main():
             raise SystemExit(f'{a.files} has no files of a disc: make disc once, or --files')
         parts = [('driving', tool('driving_test.py', a.race, '--files', a.files, '--break', *['--all'] * a.all)),
                  ('caves', tool('cave_check.py', 'check', a.extracted, a.files)),
+                 ('car bodies', tool('car_convert.py', '--check')),
                  ('housekeeping', tool('test_housekeep.py'))]
         if a.cce:
             parts.append(('disc image', tool('test_cdimage.py', a.cce)))

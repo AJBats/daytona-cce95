@@ -493,11 +493,12 @@ TOP_PX = 480                            # pixels a unit of CCE's cars drawn from
 CCE_TEXELS = 83                         # texels a unit across CCE's hood
 
 
-def cce_top(src, car):
+@functools.cache
+def top_of(cce, car):
     """CCE's car from above in its textures' own colours, TOP_PX a unit, and
     the world (x, z) of its middle pixel (car_sheet's mirrored frame)."""
     import car_sheet as cs
-    mesh = cs.cce_mesh(src.cce, car, '')
+    mesh = cs.cce_mesh(cce, car, '')
     lo, hi = mesh.verts.min(0), mesh.verts.max(0)
     w, h = int((hi[0] - lo[0]) * TOP_PX) + 8, int((hi[2] - lo[2]) * TOP_PX) + 8
     px, ss = cs.PX, cs.SS
@@ -506,7 +507,12 @@ def cce_top(src, car):
         img = np.asarray(cs.render(mesh, 0, 90, w, h, lit_from=None)).astype(float) / 255
     finally:
         cs.PX, cs.SS = px, ss
+    img.setflags(write=False)           # kept: a car's art asks for it several times
     return img, ((hi + lo) / 2)[[0, 2]]
+
+
+def cce_top(src, car):
+    return top_of(src.cce, car)
 
 
 class Logo:

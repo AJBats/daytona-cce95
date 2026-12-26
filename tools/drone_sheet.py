@@ -20,7 +20,7 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 
 sys.path.insert(0, os.path.dirname(__file__))
-import car_pictures as cp  # noqa: E402
+import car_art as cp  # noqa: E402
 import car_sheet as cs  # noqa: E402
 
 BANKS = 0x060684EC

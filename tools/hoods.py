@@ -6,8 +6,7 @@ usage: hoods.py <dusa extracted dir> <cce extracted dir> <out dir>
   Writes HOOD<n><A|M><1|2>P.BIN for car n (a '95 car's number from 1, or
   9 for DUSA's car), automatic or manual, one or two players, under
   <out dir>/DAYTONA, and lists them in PATCHED.txt. The pictures take a
-  few minutes; they are kept in build/hoods and rendered again only when
-  what they are made from changes.
+  few minutes, so make disc runs this through tools/cached.py.
 
 CCE's in-car view lays a picture of the car's hood over the bottom of the
 3D view, and with one player the dashboard under it: VDP2 cells, a file a
@@ -35,6 +34,7 @@ across the front (crumple), the same folds for every car. Below the cowl
 the dashboard is CCE's, taken from the car's own file, colours and all;
 the hood gets the rest of the palette.
 """
+import hashlib
 import math
 import os
 import struct
@@ -44,8 +44,9 @@ import cv2
 import numpy as np
 
 sys.path.insert(0, os.path.dirname(__file__))
+import car_art as cp  # noqa: E402
 import car_convert as cc  # noqa: E402
-import car_pictures as cp  # noqa: E402
+import jobs  # noqa: E402
 import liveries  # noqa: E402
 
 # CCE's hood files, by car from 0 (the secret car's last)
@@ -145,9 +146,10 @@ def cowl_line(cce):
 
 # ---------------------------------------------------------------- rendering
 
-def body_mesh(poly, tex):
+def body_mesh(poly, texes):
     """DUSA's body's quads (corners, colours, pixels, transparent, h flip,
-    v flip) with textures tex, glass left out; its vertices."""
+    v flip) with the textures of each of texes, one car's liveries, their
+    colours side by side; glass left out; its vertices."""
     vo, nv, fo, nf = cc.BODY
     verts = np.array([struct.unpack_from('>iii', poly, vo + 12 * i) for i in range(nv)], float) / 65536
     verts *= [-1, 1, 1]
@@ -157,18 +159,19 @@ def body_mesh(poly, tex):
         attr, tid, idx = f[3], f[4], f[5:9]
         if tid == cc.WINDOW_TEX:
             continue
-        col, px = tex[tid]
+        col, px = np.concatenate([tex[tid][0] for tex in texes], -1), texes[0][tid][1]
+        assert all(np.array_equal(tex[tid][1], px) for tex in texes)
         quads.append((idx, col, px, bool(attr & 0x10), bool(attr & 0x80), bool(attr & 0x40)))
     return verts, quads
 
 
 def top_view(verts, quads, n=8):
-    """The body from above on the field's grid: (colour, top's height,
+    """The body from above on the field's grid: ([colour in each livery], top's height,
     covered), rows along z from the nose, columns along x."""
     xs = np.arange(*FIELD_X, RES) + RES / 2
     zs = np.arange(*FIELD_Z, RES) + RES / 2
     h, w = len(zs), len(xs)
-    col = np.zeros((h, w, 3))
+    col = np.zeros((h, w, quads[0][1].shape[-1]))
     top = np.full((h, w), -np.inf)
     uu, vv = np.meshgrid(np.linspace(0, 1, n + 1), np.linspace(0, 1, n + 1))
     w4 = np.stack([(1 - uu) * (1 - vv), uu * (1 - vv), uu * vv, (1 - uu) * vv], -1)
@@ -211,13 +214,13 @@ def top_view(verts, quads, n=8):
                         col[z0:z1 + 1, x0:x1 + 1][m] = sample[m]
     covered = np.isfinite(top)
     # colours carried a few cells past the edge, so samples there aren't black
-    grown, m = col.copy(), covered.astype(np.uint8)
+    colours, m = [col[..., i:i + 3].copy() for i in range(0, col.shape[-1], 3)], covered.astype(np.uint8)
     for _ in range(8):
-        wider = cv2.dilate(grown, np.ones((3, 3), np.uint8))
         more = cv2.dilate(m, np.ones((3, 3), np.uint8))
-        grown = np.where(((m == 0) & (more == 1))[..., None], wider, grown)
+        edge = ((m == 0) & (more == 1))[..., None]
+        colours = [np.where(edge, cv2.dilate(c, np.ones((3, 3), np.uint8)), c) for c in colours]
         m = more
-    return xs, zs, grown, np.where(covered, top, OUTSIDE), covered
+    return xs, zs, colours, np.where(covered, top, OUTSIDE), covered
 
 
 def smoothstep(e0, e1, x):
@@ -284,10 +287,19 @@ def rays(lines):
     return d / np.linalg.norm(d, axis=-1, keepdims=True)
 
 
-def picture(xs, zs, colour, height, covered, rows=ROWS_1P, steps=400):
-    """The hood seen from the eye: (colour, coverage) rows x 8 lines."""
-    eye = np.array([0.0, CAMERA['height'], CAMERA['z']])
-    d = rays(rows * 8).reshape(-1, 3)
+SEEN = {}                               # where the sight lines meet a height field: every car has the same body
+
+
+def sight(rows):
+    """The eye, and each sample's line of sight."""
+    return np.array([0.0, CAMERA['height'], CAMERA['z']]), rays(rows * 8).reshape(-1, 3)
+
+
+def meet(xs, zs, height, eye, d, steps=400):
+    """How far along each line of sight d from the eye the field is, NaN where it misses."""
+    key = hashlib.sha1(height.tobytes() + d.tobytes() + bytes(str(steps), 'ascii')).digest()
+    if key in SEEN:
+        return SEEN[key]
 
     def ground(p):
         return bilinear(height, (p[:, 0] - xs[0]) / RES, (p[:, 2] - zs[0]) / RES)
@@ -318,6 +330,14 @@ def picture(xs, zs, colour, height, covered, rows=ROWS_1P, steps=400):
             prev = t
         if not len(idx):
             break
+    SEEN[key] = hit_t
+    return hit_t
+
+
+def picture(xs, zs, colour, height, covered, rows=ROWS_1P):
+    """The hood seen from the eye: (colour, coverage) rows x 8 lines."""
+    eye, d = sight(rows)
+    hit_t = meet(xs, zs, height, eye, d)
     p = eye + np.nan_to_num(hit_t)[:, None] * d
     gx, gz = (p[:, 0] - xs[0]) / RES, (p[:, 2] - zs[0]) / RES
     inside = (gx >= 0) & (gx < len(xs) - 1) & (gz >= 0) & (gz < len(zs) - 1)
@@ -366,16 +386,29 @@ def foreshortened(colour, xs, zs, height):
     return out[lo, rows] * (1 - f) + out[hi, rows] * f
 
 
-def hood_pictures(poly, tex):
-    """The four hood pictures (colour, coverage) of DUSA's body in tex."""
-    xs, zs, colour, top, covered = top_view(*body_mesh(poly, tex))
+def field(xs, zs, smooth, covered, sides):
+    """The height field with the front crumpled on sides."""
+    return smooth + crumple(xs, zs, sides) * covered
+
+
+def meet_body(job):
+    """SEEN for DUSA's body crumpled on sides, on a process of its own: half the work of a car's pictures."""
+    dusa, cce, sides = job
+    poly = open(os.path.join(dusa, 'POLYGON.BIN'), 'rb').read()
+    tex = cp.textures(liveries.Sources(dusa, cce).texpl, False)
+    xs, zs, _, top, covered = top_view(*body_mesh(poly, [tex]))
+    height = field(xs, zs, cv2.GaussianBlur(top, (0, 0), SMOOTH / RES), covered, sides)
+    meet(xs, zs, height, *sight(ROWS_1P))
+    return SEEN
+
+
+def hood_pictures(poly, texes):
+    """The four hood pictures (colour, coverage) of DUSA's body in each of texes."""
+    xs, zs, colours, top, covered = top_view(*body_mesh(poly, texes))
     smooth = cv2.GaussianBlur(top, (0, 0), SMOOTH / RES)
-    colour = foreshortened(colour, xs, zs, smooth)
-    out = []
-    for sides in DAMAGE:
-        height = smooth + crumple(xs, zs, sides) * covered
-        out.append(picture(xs, zs, colour, height, covered))
-    return out
+    colours = [foreshortened(c, xs, zs, smooth) for c in colours]
+    heights = [field(xs, zs, smooth, covered, sides) for sides in DAMAGE]
+    return [[picture(xs, zs, c, height, covered) for height in heights] for c in colours]
 
 
 # ---------------------------------------------------------------- the files
@@ -464,68 +497,42 @@ CARS = (2, 3, 4, 5, 6, 7, 8, DUSA_CAR)
 # whose dashboard a car's pictures keep: its own file's, DUSA's car the
 # Hornet's (the secret car's dashboard is another, but below the screen)
 DASH = {DUSA_CAR: 'HORNET'}
-CACHE = 'build/hoods'
-# what the pictures are made from, for the cache's key
-SOURCES = ('hoods.py', 'liveries.py', 'car_pictures.py', 'car_convert.py', 'dusa_lzss.py')
 
 
 def car_files(job):
-    """One car and gearbox's two files: [(name, data)]."""
-    dusa, cce, car, manual, cowl = job
+    """One car's files, two for each gearbox: [(name, data)]."""
+    dusa, cce, car, cowl, seen = job
+    SEEN.update(seen)
     poly = open(os.path.join(dusa, 'POLYGON.BIN'), 'rb').read()
     src = liveries.Sources(dusa, cce)
     if car == DUSA_CAR:
-        tex = cp.textures(src.texpl, manual)
+        texes = [cp.textures(src.texpl, manual) for manual in (0, 1)]
     else:
         art = liveries.ninety_five_art(car, src, ART_SCALE, smooth=True)
-        tex = cp.paint_textures(liveries.NINETY_FIVE[car](src), manual, art[manual])
-    hoods = hood_pictures(poly, tex)
+        paint = liveries.NINETY_FIVE[car](src)
+        texes = [cp.paint_textures(paint, manual, art[manual]) for manual in (0, 1)]
     dash = DASH.get(car, CCE_FILES[car - 1])
-    gear = 'AM'[manual]
-    return [(f'HOOD{car}{gear}1P.BIN', one_player(hoods, os.path.join(cce, 'DAYTONA', dash + '.BIN'), cowl)),
-            (f'HOOD{car}{gear}2P.BIN', two_players(hoods))]
+    out = []
+    for gear, hoods in zip('AM', hood_pictures(poly, texes)):
+        out += [(f'HOOD{car}{gear}1P.BIN', one_player(hoods, os.path.join(cce, 'DAYTONA', dash + '.BIN'), cowl)),
+                (f'HOOD{car}{gear}2P.BIN', two_players(hoods))]
+    return out
 
 
 def build(dusa, cce, cars):
-    """{file name: data} for each car digit in cars, both gearboxes, each
+    """{file name: data} for each car digit in cars, both gearboxes, a car
     on a process of its own."""
-    import multiprocessing
     cowl = cowl_line(cce)
-    jobs = [(dusa, cce, car, manual, cowl) for car in cars for manual in (0, 1)]
-    with multiprocessing.Pool(min(len(jobs), os.cpu_count() or 1)) as pool:
-        return dict(f for files in pool.map(car_files, jobs) for f in files)
-
-
-def key(dusa, cce):
-    """A hash of everything the pictures are made from."""
-    import hashlib
-    h = hashlib.sha1(repr(CARS).encode())
-    here = os.path.dirname(os.path.abspath(__file__))
-    for name in SOURCES:
-        h.update(open(os.path.join(here, name), 'rb').read())
-    for path in sorted([os.path.join(dusa, 'POLYGON.BIN'), os.path.join(dusa, 'TEX_PL.BIN')]
-                       + [os.path.join(cce, 'DAYTONA', n) for n in os.listdir(os.path.join(cce, 'DAYTONA'))
-                          if n.startswith('PLCAR') or os.path.splitext(n)[0] in CCE_FILES]):
-        h.update(open(path, 'rb').read())
-    return h.hexdigest()
+    seen = {}
+    for part in jobs.run(meet_body, [(dusa, cce, sides) for sides in DAMAGE]):
+        seen.update(part)
+    work = [(dusa, cce, car, cowl, seen) for car in cars]
+    return dict(f for files in jobs.run(car_files, work) for f in files)
 
 
 def main():
     dusa, cce, dst = sys.argv[1], sys.argv[2], sys.argv[3]
-    stamp = os.path.join(CACHE, 'key.txt')
-    k = key(dusa, cce)
-    if os.path.exists(stamp) and open(stamp).read() == k:
-        out = {n: open(os.path.join(CACHE, n), 'rb').read() for n in sorted(os.listdir(CACHE)) if n != 'key.txt'}
-        how = 'unchanged, from ' + CACHE
-    else:
-        out = build(dusa, cce, CARS)
-        os.makedirs(CACHE, exist_ok=True)
-        for n in os.listdir(CACHE):
-            os.remove(os.path.join(CACHE, n))
-        for name, data in out.items():
-            open(os.path.join(CACHE, name), 'wb').write(data)
-        open(stamp, 'w').write(k)
-        how = 'rendered'
+    out = build(dusa, cce, CARS)
     os.makedirs(os.path.join(dst, 'DAYTONA'), exist_ok=True)
     for name, data in out.items():
         open(os.path.join(dst, 'DAYTONA', name), 'wb').write(data)
@@ -533,8 +540,9 @@ def main():
     have = open(listing).read().split() if os.path.exists(listing) else []
     have += [f'DAYTONA/{n}' for n in out if f'DAYTONA/{n}' not in have]
     open(listing, 'w').write(''.join(n + '\n' for n in sorted(have)))
-    print(f'hoods: {len(out)} files for cars {list(CARS)}, {how}')
+    print(f'hoods: {len(out)} files for cars {list(CARS)}')
 
 
 if __name__ == '__main__':
-    main()
+    import hoods                        # by its own name, for the processes that draw
+    hoods.main()

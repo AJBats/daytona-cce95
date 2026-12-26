@@ -11,8 +11,9 @@ never deletes.
 
 Real use: a file with several names (the discs' audio tracks are hard links to the rips) counts once, and
 junctions (a worktree's external_resources, .venv, tools/mednafen...) aren't followed. Explorer does neither
-and shows about double. A count is kept CACHE_S seconds in the main folder's build/disk_cap.json for the next
---check, from any worktree; nothing is refused on a kept count, it is counted again first.
+and shows about double. A count is kept in the main folder's build/disk_cap.json for the next --check, from any
+worktree. Counting takes seconds, so a count older than CACHE_S that leaves ROOM_GB is still gone by, for up to
+OLD_S, while a new one is made in the background. Nothing is refused on a kept count: it is counted again first.
 """
 import argparse
 import json
@@ -28,6 +29,8 @@ STOP_GB = 45
 WORKTREE_GB = 1         # what one worktree should use of its own
 WORKTREE_STOP_GB = 3    # and where nothing more is written in it
 CACHE_S = 600
+OLD_S = 6 * 3600
+ROOM_GB = 3             # below STOP_GB, and below WORKTREE_STOP_GB a third of it
 GB = 1e9
 REPARSE = 0x400         # FILE_ATTRIBUTE_REPARSE_POINT: junctions and symlinks
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -59,7 +62,10 @@ def roots(trees):
 def files_under(top):
     """(path, size, identity) of every file, identity None for a file with one name."""
     if os.path.isfile(top):
-        return [(top, os.path.getsize(top), None)]
+        try:
+            return [(top, os.path.getsize(top), None)]
+        except OSError:
+            return []
     out, stack = [], [top]
     while stack:
         try:
@@ -80,6 +86,22 @@ def files_under(top):
     return out
 
 
+def listed(folder):
+    """What a folder holds; nothing if it isn't one, or has gone."""
+    try:
+        return list(os.scandir(folder))
+    except OSError:
+        return []
+
+
+def reparse(path):
+    """Whether it is a junction or a link, or has gone."""
+    try:
+        return bool(getattr(os.lstat(path), 'st_file_attributes', 0) & REPARSE)
+    except OSError:
+        return True
+
+
 def count(trees):
     """{'total': bytes, 'trees': {folder or loose file: bytes}, 'build': {folder under a build/: bytes}}"""
     tops = roots(trees)
@@ -88,12 +110,12 @@ def count(trees):
     owners.sort(key=lambda o: norm(o) != norm(trees[0]))
     parts = []
     for o in owners:
-        for e in os.scandir(o) if os.path.isdir(o) else ():
+        for e in listed(o):
             # build/ holds nearly all of it: its folders are walked side by side
-            parts += [(o, p.path) for p in os.scandir(e.path)] if e.is_dir() and e.name == 'build' else [(o, e.path)]
+            parts += [(o, p.path) for p in listed(e.path)] if e.is_dir() and e.name == 'build' else [(o, e.path)]
         if os.path.isfile(o):
             parts.append((o, o))
-    parts = [p for p in parts if not getattr(os.lstat(p[1]), 'st_file_attributes', 0) & REPARSE]
+    parts = [p for p in parts if not reparse(p[1])]
     with ThreadPoolExecutor(8) as pool:
         walked = list(pool.map(lambda p: files_under(p[1]), parts))
     seen, by_tree, by_build = set(), {}, {}
@@ -111,11 +133,11 @@ def count(trees):
     return {'total': sum(by_tree.values()), 'trees': by_tree, 'build': by_build}
 
 
-def kept(cache):
+def kept(cache, seconds):
     try:
         with open(cache, encoding='utf-8') as f:
             state = json.load(f)
-        if 0 <= time.time() - state['time'] < CACHE_S:
+        if 0 <= time.time() - state['time'] < seconds:
             return state
     except (OSError, ValueError, KeyError):
         pass
@@ -134,6 +156,17 @@ def fresh(trees, cache):
     except OSError:
         pass
     return state
+
+
+def count_behind(cache):
+    """Counts again in a process of its own, that nobody waits for."""
+    try:
+        os.utime(cache)                 # the next --check needn't start another
+        subprocess.Popen([sys.executable, os.path.abspath(__file__), '--count'], stdin=subprocess.DEVNULL,
+                         stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+                         creationflags=getattr(subprocess, 'CREATE_NO_WINDOW', 0) | getattr(subprocess, 'BELOW_NORMAL_PRIORITY_CLASS', 0))
+    except OSError:
+        pass
 
 
 def largest(state, n):
@@ -156,7 +189,13 @@ def check(trees, cache):
     """0, or 1 when there is no room left to write."""
     here = next((t for t in trees[1:] if norm(REPO) == norm(t) or inside(REPO, t)), None)
     full = lambda s: s['total'] >= STOP_GB * GB or own_use(s, here) >= WORKTREE_STOP_GB
-    state = kept(cache)
+    state = kept(cache, CACHE_S)
+    if not state:
+        old = kept(cache, OLD_S)
+        if old and old['total'] < (STOP_GB - ROOM_GB) * GB and own_use(old, here) < WORKTREE_STOP_GB - ROOM_GB / 3:
+            state = old
+            if time.time() - os.path.getmtime(cache) >= CACHE_S:
+                count_behind(cache)
     if not state or full(state):
         state = fresh(trees, cache)
     used = state['total'] / GB
@@ -183,9 +222,13 @@ def main():
     p = argparse.ArgumentParser(description='Daytona\'s disk use against its 50 GB')
     p.add_argument('--check', action='store_true')
     p.add_argument('--main-only', action='store_true')
+    p.add_argument('--count', action='store_true', help='only count, for the next --check')
     args = p.parse_args()
     trees = worktrees()
     cache = os.path.join(trees[0], 'build', 'disk_cap.json')
+    if args.count:
+        fresh(trees, cache)
+        return 0
     if args.main_only and norm(REPO) != norm(trees[0]):
         print(f'disk_cap: the disc builder is compiled in {trees[0]} alone, not in a worktree.')
         return 1

@@ -15,7 +15,7 @@ from PIL import Image, ImageDraw, ImageFont
 
 sys.path.insert(0, os.path.dirname(__file__))
 import car_convert as cc  # noqa: E402
-import car_pictures as cp  # noqa: E402
+import car_art as cp  # noqa: E402
 import car_sheet as cs  # noqa: E402
 import liveries  # noqa: E402
 import rebake  # noqa: E402
