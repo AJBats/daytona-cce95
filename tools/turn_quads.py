@@ -47,6 +47,7 @@ import numpy as np
 
 CHOICES = os.environ.get('TURNED_QUADS',       # another list, to measure against (an empty one: none turned)
                          os.path.join(os.path.dirname(os.path.abspath(__file__)), 'turned_quads.json'))
+ONE_SIDED = {0: (2,)}       # by course, the texture records of ground CCE draws from below too (docs/performance.md)
 
 
 def tables(mdl):
@@ -124,6 +125,34 @@ def turn_course(mdl, tex, wanted):
     return bytes(mdl), bytes(tex), len(turned), quads
 
 
+def one_side(mdl, course):
+    """Three Seven's grass strips behind its walls (ONE_SIDED) get the one-sided bit all other flat ground has, so they
+    aren't drawn from below or edge on, where the walls hide them. Not one with ground under it."""
+    mdl = bytearray(mdl)
+    _, _, blocks = tables(mdl)
+    flat, found = [], []
+    for at in blocks:
+        count, npoly, voff, poff = struct.unpack_from('>HHII', mdl, at)
+        points = np.frombuffer(bytes(mdl[at + voff:at + voff + 6 * count]), '>i2').reshape(-1, 3).astype(float)
+        o = at + poff
+        for _ in range(npoly):
+            attr, word = struct.unpack_from('>HH', mdl, o)
+            k = 3 if attr & 1 else 4
+            p = points[[i // 16 for i in struct.unpack_from(f'>{k}H', mdl, o + 4)]]
+            n = np.cross(p[1] - p[0], p[2] - p[0])
+            if abs(n[1]) > 3 * np.hypot(n[0], n[2]):
+                flat.append((p[:, 1].mean(), p.min(0), p.max(0)))
+                if not attr & 16 and n[1] < 0 and (attr >> 5) & 15 == 2 and word // 8 in ONE_SIDED.get(course, ()):
+                    found.append((o, attr, p.mean(0)))
+            o += 4 + 2 * k + (6 if attr & 32 else 0)
+    done = 0
+    for o, attr, (x, y, z) in found:
+        if not any(h < y - 48 and lo[0] < x < hi[0] and lo[2] < z < hi[2] for h, lo, hi in flat):
+            struct.pack_into('>H', mdl, o, attr | 16)
+            done += 1
+    return bytes(mdl), done
+
+
 def main():
     cce, dst = sys.argv[1], sys.argv[2]
     choices = json.load(open(CHOICES))['courses']
@@ -132,11 +161,13 @@ def main():
         mdl = open(os.path.join(cce, 'DAYTONA', f'COURSE{course}.MDL'), 'rb').read()
         tex = open(os.path.join(cce, 'DAYTONA', f'COURSE{course}.TEX'), 'rb').read()
         mdl, tex, n_tex, n_quads = turn_course(mdl, tex, [tuple(t) for t in wanted])
+        mdl, n_sided = one_side(mdl, int(course))
         os.makedirs(os.path.join(dst, 'DAYTONA'), exist_ok=True)
         for ext, data in (('MDL', mdl), ('TEX', tex)):
             open(os.path.join(dst, 'DAYTONA', f'COURSE{course}.{ext}'), 'wb').write(data)
             names.append(f'DAYTONA/COURSE{course}.{ext}')
-        print(f'turned quads: course {course}, {n_tex} of {len(wanted)} textures listed, {n_quads} quads')
+        print(f'turned quads: course {course}, {n_tex} of {len(wanted)} textures listed, {n_quads} quads'
+              + (f'; {n_sided} grass polygons one-sided' if n_sided else ''))
     listing = os.path.join(dst, 'PATCHED.txt')
     have = open(listing).read().split() if os.path.exists(listing) else []
     have += [n for n in names if n not in have]
