@@ -152,9 +152,8 @@ only a TEX of its own, padded to the size of the Gallop's. The '95 files
 are new on the disc: tools/mkdisc.py adds a file not on the disc at the
 end of the data, with a record after the last one in its directory's last
 sector (DAYTONA's had room for about 18). Records keep their order, so
-the GFS file numbers of the files already there don't change. CCE's GFS
-directory table (work + 0x98: type 1 = names, 256 entries at 002FE800)
-holds 256; DAYTONA has 205 now.
+the GFS file numbers of the files already there don't change. The game's
+table of the directory holds 432 (docs/main_source.md); CCE's held 256.
 
 ## Racing one (patches/car_choice.s, patches/livery.s)
 

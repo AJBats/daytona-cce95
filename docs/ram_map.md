@@ -74,9 +74,9 @@ and that no two things share a place without saying when.
 | 002F8348 | 002FA387 | 8.1 KB | the race | The first points of the paths once more: ai_cars_setup copies them behind the end, so that a car near the finish line can look ahead without going back to the start. On course 2 it ends here, on the others before. |
 | 002FA388 | 002FBFFF | 7.1 KB | the race | **Free:** behind that. |
 | 002FC000 | 002FD731 | 5.8 KB | all | The settings, results and records that the programs hand to each other: src/shared.s has each by name. Nothing uses 002FC08B, 002FC209 to 002FC20B, 002FC222 to 002FC22E and 002FC239 to 002FC23B, 20 bytes between them. |
-| 002FD732 | 002FE7BF | 4.1 KB | all | **Free:** in the middle of the shared block. The main program clears it at the start, so it stays 0. |
-| 002FE7C0 | 002FE7FF | 64 | all | The save's extra part, 64 bytes that go with the records file: the steering models and the EDIT layouts (SHARED_STEERING, SHARED_EDIT_LAYOUTS), to 002FE7DF. The other 32 are saved too and have no use yet. |
-| 002FE800 | 002FFFFF | 6.0 KB | all | The disc's directory for the file library, 256 entries of 24 bytes (DISC_DIRECTORY). |
+| 002FD732 | 002FD73F | 14 | all | **Free:** in the middle of the shared block. The main program clears it at the start, so it stays 0. |
+| 002FD740 | 002FD77F | 64 | all | The save's extra part, 64 bytes that go with the records file: the steering models and the EDIT layouts (SHARED_STEERING, SHARED_EDIT_LAYOUTS), to 002FD75F. The other 32 are saved too and have no use yet. |
+| 002FD780 | 002FFFFF | 10 KB | all | The disc's directory for the file library, 432 entries of 24 bytes (DISC_DIRECTORY). |
 
 ## Work RAM high, 06000000 to 060FFFFF
 
@@ -294,7 +294,7 @@ Nothing in the source uses these, and the recording saw nothing use them. A plac
 | 002F2C3C | 002F2CBF | 132 | the race | between the movements and the hood. The routine that copies a movement reads one long past the last, 002F2C3C, and drops it. |
 | 002F408C | 002FBFFF | 32 KB | the menu | behind the longest page. What the race left there is still in it. |
 | 002FA388 | 002FBFFF | 7.1 KB | the race | behind that. |
-| 002FD732 | 002FE7BF | 4.1 KB | all | in the middle of the shared block. The main program clears it at the start, so it stays 0. |
+| 002FD732 | 002FD73F | 14 | all | in the middle of the shared block. The main program clears it at the start, so it stays 0. |
 | 06005118 | 060051FF | 232 | all | before the main program. |
 | 06018E52 | 0601AFFF | 8.4 KB | all | the room the main program can grow in. |
 | 0602FE08 | 060FFBFF | 831 KB | the staff roll | behind the program. |
@@ -344,7 +344,7 @@ Empty stretches in a program's own file. The code behind them can move up if the
 
 | From | To | Bytes | Program | Behind | |
 |---|---|---|---|---|---|
-| 060500F8 | 06051607 | 5.3 KB | the race | program_end | Free: room for code. The variables behind it stay where they are until it is full (src/race/race.ld). |
+| 06050398 | 06051607 | 4.6 KB | the race | program_end | Free: room for code. The variables behind it stay where they are until it is full (src/race/race.ld). |
 | 0603DAD8 | 0604DC2F | 64 KB | the menu | records_window_bottom | Nothing leads here. The recording saw it cleared when the menu starts and never read. |
 | 0603CE70 | 0603D64C | 2.0 KB | the menu | course_ticks_unused | The same. |
 | 060317E8 | 060353AB | 15 KB | the backup check | colour_cycles_1 | Colour cycles that only unused functions fill. |

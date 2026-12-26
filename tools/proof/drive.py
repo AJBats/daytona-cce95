@@ -13,17 +13,19 @@ import struct
 
 import numpy as np
 
+import ground_split
 from proof import race
 from proof.sh2run import CPU, Stuck
 
 CAR, CONFIG = 0x0605224C, 0x060540B4
 CAR_TICK, CAR_SETUP = 0x06037E28, 0x060352E8     # the before's: the player's car a tick; its own part, by mode
+GROUND = 0x20000                                 # the course's ground, in low work RAM
 STACK = 0x06003F00                               # out of the way of the game's
 ANALOG = 0x060540F8                              # what the analog controllers' pointers are made to point at
 MODE, PADS, TYPE, KIND, GEARBOX = 0x5C, 0x15C, 0x16A, 0x168, 0x174
 SPIN, FLIP = 0xB0, 0xB4
 KEYS_GAS, KEYS_BRAKE, ON_GAS_TRIGGER, ON_BRAKE_TRIGGER = 0x18, 0x1A, 0x80, 0x08
-STEERING = 0x002FE7C0                            # the STEERING choice: the controller's own, or one of two
+EXTRA_BEFORE, EXTRA = 0x002FE7C0, 0x002FD740     # the save's extra part, where the before has it and where we do
 GAS, BRAKE, RIGHT, LEFT, UP, DOWN = 0x0100, 0x0200, 0x8000, 0x4000, 0x0080, 0x0008
 RAM = os.path.join(race.ROOT, 'build', 'proof', 'ram')
 COURSES = {'desert': 'opt2_desert', 'dino': 'opt2_dino', 'np': 'opt2_np', 'sea': 'opt2_sea'}
@@ -77,6 +79,16 @@ class Side:
         return [w for w in c.log if type(w) is str or not STACK - 0x800 <= w[0] < STACK]
 
 
+def cut_ground(ram, low):
+    """Puts the course's ground as the disc has it now, its squares cut, in place of the before's."""
+    for name in ground_split.FILES:
+        old, new = (open(os.path.join(d, name), 'rb').read() for d in (ground_split.UNCUT, ground_split.CUT))
+        if ram[0x100000 + GROUND:0x100000 + GROUND + len(old)] == old:
+            low[GROUND:GROUND + len(new)] = new
+            return name
+    raise Stuck('the memory has none of the grounds')
+
+
 def same(w, v, where):
     """Whether a write of the before's is the other's, wherever that has what the addresses mean."""
     if w == v:
@@ -101,14 +113,17 @@ def buttons(rng, ticks):
 
 
 def scenario(job):
-    """(before's program, other's, the pairs of addresses, ram's name, car, controller, gearbox, seed, ticks)
+    """(before's program, other's, the pairs of addresses, ram's name, car, controller, gearbox, seed, ticks,
+    whether the other searches the cut ground)
     -> (name, ticks run, what differs first or None, writes compared, the before's places run, the bytes
     of its program it read)"""
-    old, new, pairs, ram_name, car, controller, gearbox, seed, ticks = job
+    old, new, pairs, ram_name, car, controller, gearbox, seed, ticks, cut = job
     name = f'{ram_name} car {car} controller {controller} {"MT" if gearbox else "AT"}'
     ram = gzip.decompress(open(os.path.join(RAM, ram_name + '.gz'), 'rb').read())
     where = pairs.get
     sides = [Side(old, ram, lambda a: a), Side(new, ram, where)]
+    if cut:     # new searches the cut squares; a before with a bit flipped has CCE's search
+        cut_ground(ram, sides[1].cpu.low)
     rng = random.Random(seed)
     writes, before_pad = 0, 0
     a = sides[0].cpu
@@ -136,7 +151,11 @@ def scenario(job):
     each(CAR + TYPE, 2, controller)
     each(CAR + GEARBOX, 2, gearbox)
     each(CAR + 0x1C9, 1, rng.randrange(3))
-    each(STEERING, 1, rng.randrange(3))
+    for k in range(0, 64, 4):
+        each(EXTRA + k, 4, a.rd(EXTRA_BEFORE + k, 4))
+    steering = rng.randrange(3)                 # the STEERING choice: the controller's own, or one of two
+    for extra in (EXTRA_BEFORE, EXTRA):
+        each(extra, 1, steering)
     if controller == 2 and rng.random() < 0.7:
         each(pads + KEYS_GAS, 2, ON_GAS_TRIGGER)
         each(pads + KEYS_BRAKE, 2, ON_BRAKE_TRIGGER)

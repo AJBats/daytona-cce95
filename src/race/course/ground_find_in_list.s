@@ -1,6 +1,7 @@
 /* ground_find_in_list: CCE's 06036990-06036A6F
  * Tries a map square's pieces of ground one by one for one that has the point inside its three or
- * four edges. r0 = not 0 if found. */
+ * four edges. r0 = not 0 if found. The game gets here through ground_find_near, which has searched already: it enters at
+ * ground_find_test for the one piece it found, and nothing runs the lines before that. */
     .global ground_find_in_list
 ground_find_in_list:
     mov.l @r6, r6
@@ -10,6 +11,10 @@ ground_find_in_list:
     mov.w @r6+, r13
     mov.w .L_wpool_06036A54, r12
     mov.w @r6+, r0
+    /* ground_find_test: the test of one piece, r0. ground_find_near comes in here with the piece it has found, as
+     * the last of a list. */
+    .global ground_find_test
+ground_find_test:
 .L_0603699E:
     mulu.w r12, r0
     mov #0x0, r11

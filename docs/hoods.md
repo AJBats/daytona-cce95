@@ -113,7 +113,7 @@ dashboard; the secret car's own file has a different one, but it sits
 below the screen's edge. The right side's crumpled picture is the left's
 folds mirrored; both sides crumpled take two other sets.
 
-32 files of 20-75 KB. DAYTONA then holds 251 files, of the 256 GFS's
+32 files of 20-75 KB. DAYTONA then holds 251 files, of the 432 the game's
 directory table takes. Rendering them all takes a few minutes on a
 process a car and gearbox; tools/hoods.py keeps them in build/hoods with a
 hash of what they are made from and renders again only when that changes.

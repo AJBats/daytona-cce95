@@ -54,8 +54,8 @@ CCE's layout ends at 3871 with zeros to 4029; ours at 3935.
 
 src/main/load/ext_pack.s: after the three bytes of 002FC087, each program's
 helper jumps to the main program, which packs them and then copies 64
-bytes from 002FE7C0, byte for byte (and back on reading). That's the end
-of the stretch CCE's boot clears (002FC000-002FE7FF), which nothing else
+bytes from 002FD740, byte for byte (and back on reading). That's the end
+of the stretch the boot clears (002FC000-002FD77F), which nothing else
 reads or writes (checked through the menus, a save and a race), so without
 a save it reads as zeros. Zero is every setting's default.
 

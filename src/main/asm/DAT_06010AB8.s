@@ -696,7 +696,7 @@ cd_flags_at_change:
     .global gfs_memory_area
 gfs_memory_area:
     .space 4512
-    /* What the file library gets for the disc's directory: 1, 100h entries, their address 002FE800. */
+    /* What the file library gets for the disc's directory: 1, 432 entries, their address DISC_DIRECTORY. */
     .global gfs_directory_record
 gfs_directory_record:
     .byte 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
