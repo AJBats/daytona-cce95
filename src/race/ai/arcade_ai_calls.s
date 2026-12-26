@@ -38,6 +38,33 @@ arcade_ai_tick:
     rts
     nop
 
+    /* ai_car_place_on_path as the cars are set up for a race, r4 = the car: with arcade_grid first in the races
+     * arcade_ai_tick lets the arcade's cars drive in */
+arcade_ai_place:
+    mov.l .L_pool_arcade_ai_skill, r0
+    mov.b @r0, r0
+    cmp/eq #3, r0
+    bf .L_arcade_ai_place_cces
+    mov.l .L_pool_arcade_ai_mode, r0
+    mov #2, r1
+    mov.b @r0, r0
+    cmp/ge r1, r0
+    bt .L_arcade_ai_place_cces
+    mov.l .L_pool_arcade_ai_attract, r0
+    mov.b @r0, r0
+    tst r0, r0
+    bf .L_arcade_ai_place_cces
+    sts.l pr, @-r15
+    mov.l .L_pool_arcade_ai_grid, r0
+    jsr @r0
+    mov.l r4, @-r15
+    mov.l @r15+, r4
+    lds.l @r15+, pr
+.L_arcade_ai_place_cces:
+    mov.l .L_pool_arcade_ai_on_path, r0
+    jmp @r0
+    nop
+
     /* arcade_start_spin(r4 = the car, r5 = which way, 0 or 1): CCE's ai_spin_start */
 arcade_start_spin:
     stc.l gbr, @-r15
@@ -149,3 +176,7 @@ ___ashiftrt_r4_8:
     .4byte ai_take_contact
 .L_pool_arcade_ai_spin:
     .4byte ai_spin_start
+.L_pool_arcade_ai_grid:
+    .4byte arcade_grid
+.L_pool_arcade_ai_on_path:
+    .4byte ai_car_place_on_path

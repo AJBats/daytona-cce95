@@ -340,8 +340,11 @@ ai_cars_place:
     mov.w .L_wpool_0603D414, r3
     add r14, r3
     mov.l r0, @r3
-    bsr ai_car_place_on_path
+    /* == Ultimate: arcade_ai == */
+    mov.l .L_arcade_ai_place, r1  /* at DIFFICULTY : ARCADE the arcade's places at the start line */
+    jsr @r1
     mov r14, r4
+    /* CCE's again */
     add #-0x8, r15
     mov.b @r13, r0
     extu.b r0, r0
@@ -478,6 +481,8 @@ ai_cars_place:
     .4byte AI_LEVEL
 .L_multiply_fixed_0603D444:
     .4byte multiply_fixed
+.L_arcade_ai_place:
+    .4byte arcade_ai_place
 .L_0603D448:
     mov.w .L_wpool_0603D528, r0
     mov.b r9, @(r0, r14)

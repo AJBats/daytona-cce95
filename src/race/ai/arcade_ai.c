@@ -311,25 +311,65 @@ static void change_lane(Car *car, s32 to)
     car->lane_ticks = TICKS(224);
 }
 
+/* The car's own racing line at its point, metres from the path's middle, 1/8 */
+static s32 racing_line(Car *car, s32 course)
+{
+    static const u8 kept[8] = {0, 1, 2, 1, 0, 3, 2, 3};
+    return racing_lines[(lines_start[course] + (car->point >> 1)) * 4 + kept[grid_path[car - AI_CARS_FIRST]]];
+}
+
 /* A tick of a car's move across the path to its lane or, when it has none, its racing line: the arcade's 0x140F0,
  * up to 10.8 m/s, in 16 ticks. CCE's ai_lane_change_step does the move. */
 #define SIDEWAYS 1475           /* 0.36 m a tick, 1/4096 */
 static void keep_lane(Car *car, s32 course)
 {
-    static const u8 kept[8] = {0, 1, 2, 1, 0, 3, 2, 3};
-    s32 path = grid_path[car - AI_CARS_FIRST], to;
+    s32 to;
 
     if (car->lane_ticks) {
         car->lane_ticks--;
         to = car->lane_to << 4;
     } else if (course < 3)
-        to = racing_lines[(lines_start[course] + (car->point >> 1)) * 4 + kept[path]] << 9;
+        to = racing_line(car, course) << 9;
     else
-        to = (path * 2 - 7) << 11;      /* no arcade course: 1 m apart */
+        to = (grid_path[car - AI_CARS_FIRST] * 2 - 7) << 11;      /* no arcade course: 1 m apart */
     to = clamp((to - (car->across >> 4)) >> 2, -SIDEWAYS, SIDEWAYS) - car->lane_step;
     car->lane_step += clamp(to, -SIDEWAYS / 8, SIDEWAYS / 8);
     car->change_step = car->lane_step << 4;
     car->change_ticks = 1;
+}
+
+/* Where the arcade's cars are when the player gets to the start line, by their number: the arcade's segments ahead of
+ * the player and, on Three Seven, the catch-up they have by then, km/h. There they come up to the line from 700 m
+ * before it with the catch-up at work; CCE's cars start at the line, 95 m farther ahead, and with none. Measured in the
+ * arcade's program in MAME. */
+static const struct { u8 ahead; s8 catch_up; } start_three_seven[39] = {
+    {5, -3}, {3, 3}, {8, -6}, {6, -6}, {12, -7}, {10, -7}, {16, -7}, {12, -7}, {17, -7}, {18, -18},
+    {25, -7}, {22, -7}, {28, -25}, {25, -25}, {36, -26}, {32, -29}, {42, -43}, {33, -41}, {41, -50}, {44, -49},
+    {52, -56}, {49, -56}, {59, -60}, {58, -60}, {67, -53}, {63, -53}, {74, -45}, {70, -42}, {64, -37}, {74, -38},
+    {40, -37}, {43, -37}, {49, -37}, {51, -37}, {57, -37}, {59, -37}, {79, -37}, {75, -37}, {76, -37},
+};
+#define RUN_UP 68               /* points of the path the cars go before the race starts, all at one speed */
+static const u8 start_dinosaur[19] = {4, 4, 8, 8, 12, 12, 16, 16, 20, 20, 24, 24, 28, 28, 36, 36, 44, 44, 52};
+
+/* Gives a car its place at the start, before ai_car_place_on_path. */
+void arcade_grid(Car *) asm("arcade_grid");
+void arcade_grid(Car *car)
+{
+    s32 number = car - AI_CARS_FIRST, at;
+
+    if (COURSE == 0)
+        at = start_three_seven[number].ahead * FIXED(128 / 196.0);
+    else if (COURSE == 1)
+        at = start_dinosaur[number] * FIXED(300 / 487.0) - FIXED(1.5);      /* the player starts that far before the line */
+    else
+        return;
+    car->point = at >> 16;
+    car->along = at & 0xFFFF;
+    if (COURSE == 0) {
+        car->catch_up = start_three_seven[number].catch_up << 8;
+        car->across = racing_line(car, 0) << 13;
+        car->point += 128 - RUN_UP;
+    }
 }
 
 /* A tick, before CCE's code moves the cars. r0-r7 are its to use. */
