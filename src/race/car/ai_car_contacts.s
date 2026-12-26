@@ -82,6 +82,22 @@ ai_car_contacts:
     mov.l .L_pool_06039490, r3
     cmp/ge r3, r13
     bt .L_06039466
+    /* == Ultimate: arcade_ai == */
+    /* in an Arcade race a car more than 3 m above or below isn't touched: Desert City's road crosses over itself */
+    mov.l .L_pool_arcade_ai_contacts_found, r1
+    mov.b @r1, r0
+    tst r0, r0
+    bt .L_arcade_ai_contacts_level
+    mov.l @(4, r10), r2
+    mov.l @(4, r14), r3
+    sub r3, r2
+    swap.w r2, r2
+    exts.w r2, r2
+    add #3, r2
+    mov #5, r3
+    cmp/hi r3, r2
+    bt .L_06039466
+.L_arcade_ai_contacts_level:
     mov.l .L_pool_06039494, r1
     mov.l @(40, r10), r2
     cmp/ge r1, r2
@@ -165,3 +181,5 @@ ai_car_contacts:
     .4byte car_contact_faster
 .L_AI_CAR_COUNT_060394A4:
     .4byte AI_CAR_COUNT
+.L_pool_arcade_ai_contacts_found:
+    .4byte ARCADE_AI + 14
