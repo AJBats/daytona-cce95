@@ -10,6 +10,9 @@ ai_early.s starts with random numbers in the registers and has to give back the 
 
 What makes the order free is that no car's step touches another computer's car: that is looked at by itself. And
 where ai_early_may has to say no, nothing may be stepped early.
+
+A branch that changes what the computer's cars do on purpose (changed.py) can't be held to the before here. Then both sides
+are the program as it is: one steps its cars in CCE's order, the other early.
 """
 import gzip
 import os
@@ -27,10 +30,12 @@ RAM = race.shared('ram_rivals')
 SEEDS, TICKS = 2, 70
 # The before's
 AI_CARS_STEP, CAR_ROUTINE = 0x0603E14C, 'attract_ai_gate'
-# The main program's, where the before has it, and the race program's variables, the same in both
+# The main program's, where the before has it, and the race program's variables, where the before has them
 RUN_ON_SLAVE, WAIT_SLAVE, SLAVE_ROUTINE, TASK_LIST = 0x06007500, 0x0600751C, 0x06005100, 0x060FFC00
 FIRST, COUNT, ORDER, ORDER_END = 0x060529A8, 0x060529AC, 0x060529AE, 0x060529E0
 COURSE = 0x06054920
+# Kept in the first car's record for all of them, by label and how far past it: they may read it, and not write it
+READ_BY_ALL = (('ARCADE_AI', 14),)              # 1 in a race with the arcade's cars; not in every build
 NEXT, LEVEL, RECORD = 0x84, 0x98, 0x100         # in a computer's car
 CCR, WHICH_CPU = 0xFFFFFE92, 0xFFFFFFE2
 SLAVE_STACK = 0x06001000
@@ -162,18 +167,36 @@ class Pair(CPU):
 
 def side(program, ram, where):
     s = drive.Side(program, ram, where)
-    s.cpu.high[ORDER & 0xFFFFF:ORDER_END & 0xFFFFF] = ram[ORDER & 0xFFFFF:ORDER_END & 0xFFFFF]   # bytes, no pointers
+    for a in range(ORDER, ORDER_END):       # bytes, no pointers
+        s.cpu.high[s.at(a) & 0xFFFFF] = ram[a & 0xFFFFF]
     s.cpu = Pair(s.cpu.high, s.cpu.low)
     s.cpu.io[WHICH_CPU] = 0
     return s
 
 
-def differs(x, y, where, ground):
-    """The first place in work RAM where two sides aren't the same, or None."""
+def variables(x, y):
+    """Where two sides have each long of the before's variables: two lists of places in high work RAM, and all of them."""
+    both = [(x.where(a), y.where(a)) for a in range(race.END, race.VARIABLES_END, 4)]
+    both = [(p & 0xFFFFF, q & 0xFFFFF) for p, q in both if p is not None and q is not None]
+    if any((p | q) & 3 for p, q in both):
+        raise SystemExit('the variables aren\'t a multiple of 4 from where they were')
+    return [np.array(k) // 4 for k in zip(*both)] + [{0x06000000 + p for k in both for p in k}]
+
+
+def differs(xs, ys, ground, at):
+    """The first place in work RAM where two sides aren't the same, or None. at: variables()."""
+    x, y = xs.cpu, ys.cpu
+    where = (lambda a: a) if xs.where is ys.where else ys.where
+    m, n = (np.frombuffer(c.high, '>u4') for c in (x, y))
+    for i in np.nonzero(m[at[0]] != n[at[1]])[0]:
+        a, b = (0x06000000 + 4 * int(k[i]) for k in at[:2])
+        u, v = x.rd(a, 4), y.rd(b, 4)
+        if not drive.same((a, 4, u), (a, 4, v), lambda k: a if k == a else where(k)):
+            return f'{a:08X}: {u:08X} became {v:08X}' + (f' at {b:08X}' if a != b else '')
     for base, m, n in ((0x06000000, x.high, y.high), (0x00200000, x.low, y.low)):
         for i in np.nonzero(np.frombuffer(m, '>u4') != np.frombuffer(n, '>u4'))[0]:
             a = base + 4 * int(i)
-            if race.BASE <= a < race.END or a == SLAVE_ROUTINE or SLAVE_STACK - 0x400 <= a < SLAVE_STACK or \
+            if race.BASE <= a < drive.RACE_END or a in at[2] or a == SLAVE_ROUTINE or SLAVE_STACK - 0x400 <= a < SLAVE_STACK or \
                     drive.STACK - 0x800 <= a < drive.STACK or 0 <= a - 0x00200000 - drive.GROUND < ground:
                 continue
             u, v = x.rd(a, 4), y.rd(a, 4)
@@ -184,27 +207,32 @@ def differs(x, y, where, ground):
 
 def order(job):
     """(before's program, other's, its labels, the pairs of addresses, course, seed) -> (name, ticks, cars stepped, what
-    differs first or None)"""
+    differs first or None). Without a before the other is held to itself."""
     old, new, labels, pairs, course, seed = job
     ram, where, rng = load(course), pairs.get, random.Random(f'{course} {seed}')
-    sides = [side(old, ram, lambda a: a), side(new, ram, where)]
+    sides = [side(old, ram, lambda a: a) if old else side(new, ram, where), side(new, ram, where)]
     a, b = (s.cpu for s in sides)
     name = drive.cut_ground(ram, b.low)
+    if not old:
+        drive.cut_ground(ram, a.low)
+    at = variables(*sides)
     ground = os.path.getsize(os.path.join(drive.ground_split.CUT, name))
-    pads = a.rd(drive.CAR + drive.PADS, 4)
-    held, pushed = a.rd(pads + 4, 4), a.rd(pads, 4)
+    buttons_at = []                         # each side's two words: the buttons held, and the ones just pressed
+    for s in sides:
+        pads = s.rd(drive.CAR + drive.PADS, 4)
+        buttons_at.append((s.cpu.rd(pads + 4, 4), s.cpu.rd(pads, 4)))
     before_pad = cars = 0
 
     def slave_draws(on):
-        at = SLAVE_ROUTINE & 0xFFFFF
-        b.high[at:at + 4] = (labels['draw_sector_list_slave'] if on else 0).to_bytes(4, 'big')
+        k = SLAVE_ROUTINE & 0xFFFFF
+        b.high[k:k + 4] = (labels['draw_sector_list_slave'] if on else 0).to_bytes(4, 'big')
 
     for c in (a, b):
         c.wr(c.rd(TASK_LIST, 4) + 0x12, 1, 4)           # the task steps the cars
     b.stand_in(WAIT_SLAVE, lambda: slave_draws(False))
     try:
         for tick, word in enumerate(drive.buttons(rng, TICKS)):
-            for s in sides:
+            for s, (held, pushed) in zip(sides, buttons_at):
                 s.cpu.wr(held, 2, word)
                 s.cpu.wr(pushed, 2, word & ~before_pad)
                 s.call(drive.CAR_TICK, 0)
@@ -215,7 +243,7 @@ def order(job):
                 c.stand_in(RUN_ON_SLAVE, (lambda: c.on_slave(c.r[4])) if rng.random() < 0.5 else
                            (lambda: late.append(c.r[4])))
                 if c is a:
-                    c.master(AI_CARS_STEP)
+                    c.master(sides[0].at(AI_CARS_STEP))
                 else:
                     done = tick % 5 == 4            # the slave has drawn already: the task does it all
                     left = [rng.choice((0, 1, 2, 3, 5, 99))]        # cars until it has
@@ -234,10 +262,10 @@ def order(job):
                         return f'{course} {seed}', tick, cars, 'stepped early with nothing to wait for' if done else \
                             'nothing was stepped early'
                     c.early(labels['ai_early_task_step'], rng)
-                for at in late:
-                    c.on_slave(at)
-            cars += a.rd(COUNT, 1)
-            why = differs(a, b, where, ground)
+                for routine in late:
+                    c.on_slave(routine)
+            cars += sides[0].rd(COUNT, 1)
+            why = differs(*sides, ground, at)
             if why:
                 return f'{course} {seed}', tick, cars, f'tick {tick}, {why}'
     except Stuck as e:
@@ -249,13 +277,15 @@ def alone(job):
     """(program, its labels, the pairs, course) -> (course, steps looked at, a car's step that touches another's or None)"""
     new, labels, pairs, course = job
     ram = load(course)
-    c = side(new, ram, pairs.get).cpu
+    s = side(new, ram, pairs.get)
+    c = s.cpu
     drive.cut_ground(ram, c.low)
-    cars, x = [], c.rd(FIRST, 4)
-    for _ in range(c.rd(COUNT, 1)):
+    cars, x = [], s.rd(FIRST, 4)
+    for _ in range(s.rd(COUNT, 1)):
         cars.append(x)
         x = c.rd(x + NEXT, 4)
     high, steps = bytes(c.high), 0
+    by_all = {labels[n] + far for n, far in READ_BY_ALL if n in labels}
     for x in cars:
         for level in range(6):
             c.high[:] = high
@@ -270,17 +300,30 @@ def alone(job):
             (reads, writes), c.touched = c.touched, None
             steps += 1
             for y in cars:
-                hit = [p for p in reads | writes if y <= p < y + RECORD]
+                hit = [p for p in reads - by_all | writes if y <= p < y + RECORD]
                 if y != x and hit:
                     return course, steps, f'the step of the car at {x:08X} touches {min(hit):08X}, of the one at {y:08X}'
     return course, steps, None
+
+
+def steps(new, pairs, course):
+    """The places run when the computer's cars are stepped once, in CCE's order."""
+    ram = load(course)
+    s = side(new, ram, pairs.get)
+    drive.cut_ground(ram, s.cpu.low)
+    s.cpu.wr(s.cpu.rd(TASK_LIST, 4) + 0x12, 1, 4)
+    s.cpu.stand_in(RUN_ON_SLAVE, lambda: s.cpu.on_slave(s.cpu.r[4]))
+    s.cpu.stand_in(WAIT_SLAVE, lambda: None)
+    s.cpu.master(s.at(AI_CARS_STEP))
+    return s.cpu.ran
 
 
 def refusals(new, labels, pairs):
     """(cases, what is wrong) where the cars mustn't be stepped early, each condition by itself; and that they are
     without."""
     ram, rng = load('t7'), random.Random(1)
-    c = side(new, ram, pairs.get).cpu
+    s = side(new, ram, pairs.get)
+    c = s.cpu
     task = c.rd(TASK_LIST, 4)
     c.wr(task + 0x12, 1, 4)
     cases = [('one player', MODE, 1, 1, True), ('nothing', MODE, 1, 0, True)]
@@ -293,8 +336,8 @@ def refusals(new, labels, pairs):
         for entry in ('ai_early_frame_end', 'ai_early_course_wait'):
             c.high[:], c.low[:] = high, low
             for flag in (*NO.values(), MODE):
-                c.wr(flag, 1, 0)
-            c.wr(a, n, v)
+                s.wr(flag, 1, 0)
+            s.wr(a, n, v)
             c.wr(SLAVE_ROUTINE, 4, labels['draw_sector_list_slave'])
             waits, c.log = [], []
 

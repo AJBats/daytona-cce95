@@ -31,7 +31,7 @@ CCE     := $(ER)/Daytona USA - Circuit Edition (Japan)/Daytona USA - Circuit Edi
 # The programs are built side by side, each into a folder of its own; a recipe's steps still go in order.
 MAKEFLAGS += -j4
 
-.PHONY: all extract disc check main race menu name backup result2p ending tuning sound test driving-test clean-disc attract-vis release-patch release release-zip stickviz moved moved-others probe-cce
+.PHONY: all extract disc check main race menu name backup result2p ending tuning sound test test-long driving-test clean-disc attract-vis release-patch release release-zip stickviz moved moved-others probe-cce
 
 all: disc
 
@@ -295,8 +295,14 @@ attract-vis:
 	$(PY) tools/attract_vis.py build/attract/course_vis.npz
 	$(MAKE) disc
 
-test:
-	$(PY) tools/test_cdimage.py "$(CCE)"
+# Every test that needs no emulator, side by side, with the time each took (tools/test_all.py): under 10 minutes. No build
+# waits for it. Needs make disc once, for its files.
+test: $(RACE)
+	$(PY) tools/test_all.py $(RACE) --files $(FILES) --cce "$(CCE)"
+
+# The ones that play a disc in Mednafen for as long as it takes, one after the other: make test-long CUE=<disc .cue>
+test-long:
+	$(PY) tools/test_all.py --long "$(or $(CUE),$(DISC_OUT)/cce.cue)"
 
 # The driving is exactly what it was before src/race's cleanups: proven, and driven
 # (docs/driving_proof.md). Needs make disc once, for the files it checks beside the race program.

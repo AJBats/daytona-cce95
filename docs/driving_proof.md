@@ -2,7 +2,8 @@
 
 `make driving-test` checks that the race program in `src/race` drives exactly as it did before its code was
 moved and its code caves cleaned up. It takes about two minutes and ends in PASS or FAIL. Run it after every
-change to `src/race` that isn't meant to change how the game plays.
+change to `src/race` that isn't meant to change how the game plays. `make test` runs it with its deliberate mistakes, beside
+the other tests that need no emulator, and prints how long each took.
 
     make disc                                             (once: it makes the data files that are checked)
     make driving-test
@@ -84,8 +85,10 @@ ghost fix (GitHub 15) rewrites five files of the driving itself, longer and shor
 
 1. The race is built a second time from the same source, but with these five files as they were (commit 873e2f5, each
    held to its SHA-1). That **held build** is what the proof above proves, whole.
-2. The real program is compared with the held build, byte by byte. The five files' own bytes have to be the ones in
-   `rewritten_bytes.txt`, which has labels where addresses go. Everything else has to be the held build's. Only a word that
+2. The real program is compared with the held build, file by file and byte by byte. The five files' own bytes have to be the
+   ones in `rewritten_bytes.txt`, which has labels where addresses go, and is written for a file that starts on a multiple of 4
+   and for one that starts 2 past it. Everything else has to be the held build's, and nothing but filler may stand between two
+   files. Only a word that
    says where something is may differ (an address the linker put there, a branch, a constant loaded from further on), and
    it has to lead to the same place.
 
@@ -111,8 +114,37 @@ Three things are meant to differ, and the test names them each time (DIFFERENCES
 So one more change in the five files fails in the comparison, and one in any other file fails in the proof. That the
 five files do the right thing is not proven. The drives have one car on one CPU, and there the fix changes nothing; what it is
 for, two cars at once, was tested in races (OPEN_ISSUES.md). After a change to one of them that was looked at,
-`rewritten.py --write` writes the bytes down anew. The program has to have its files in race.s's order: a build with its parts
-shuffled fails the comparison.
+`rewritten.py --write` writes the bytes down anew. The files may stand in any order: no file's code runs on into the next, and
+the comparison fails if one does.
+
+### A longer program, and variables that moved
+
+The program may grow, and its variables may be anywhere (`tools/proof/variables.py`). `variables_before.json` has each label
+of `src/race/ram.s` with its address in the before. The held build is linked with all variables far away from everything
+else, at 4A051608, where no other word of the program points. So the proof sees which constants are addresses of variables,
+and reads each as the before's address of the same label. An old address that is still in the source as a number wouldn't move
+with the variables: that fails, also in a build where they haven't moved. The comparison then holds the real program to the
+held build by the same labels. The drives and the computer's cars run the real program with its variables where it has them,
+filled from the race's memory, and hold each write to the place its label moved to.
+
+`tools/move_prog.py race --most 4` makes a program with everything moved, `build/race_moved/race.bin`. It has to pass whole.
+
+### A branch that changes the race on purpose
+
+A branch that changes what the computer's cars do, or how the course is drawn, can't be held to the before there. It lists
+those files, new ones too, in `tools/proof/changed.txt`:
+
+    python tools/proof/changed.py --add race-source "the computer's cars drive as in the arcade" src/race/ai src/race/race.s build
+    python tools/proof/changed.py --list                  (what else differs from that commit)
+
+`build` stands for the assembly made from C files. The proof takes the listed files as they were at that commit, and leaves
+the new ones out, so everything around them is still proven and compared. **Of the listed files it says nothing**, and the
+test names them each time. A listed file that changes again fails the test until `--add` is run for it once more: that is the
+moment to look at it. So list a file only when its change can't be written so that the proof holds, and not a file of the
+player's driving: the drives still run the program as it is, and any write that differs fails.
+
+When the computer's cars go through a listed file, their part of the test holds the program to itself: stepped in CCE's order
+and stepped early, it has to come to the same.
 
 The proof rests on these, which it doesn't prove:
 
@@ -203,12 +235,19 @@ A label from `tools/race_syms.py` that is gone fails too.
   filler, say), and then the drives have to agree that it doesn't.
 - Ten flipped bits in code and data the drives never reach have to be caught by the proof alone.
 - Every bit of the rewritten files' bytes is flipped, and random bits of the rest of the program: the comparison with the held
-  build has to notice each. Sixteen mistakes are put in the source, one at a time. Twelve are in the rewritten files, six of
-  them a label moved or added with the bytes unchanged: the comparison itself has to notice those twelve. Four are outside: a
-  moved label at a file's end is the comparison's to notice, the others are the proof's. That takes some minutes.
+  build has to notice each. Nineteen mistakes are put in the source, one at a time. Twelve are in the rewritten files, six of
+  them a label moved or added with the bytes unchanged: the comparison itself has to notice those twelve. Seven are outside: a
+  moved label at a file's end and code between two files are the comparison's to notice, the others are the proof's, among them
+  a variable written as a number and one mixed up with its neighbor.
+- The program made so much longer that its variables move has to pass, and with one variable's address left where it
+  was it has to fail.
 - One height changed in each course's ground has to be caught, and a moment of the drives' that is missing or there twice.
 - Mistakes in `ai_early.s` have to be caught: seven in its instructions, and each flag's address changed for another flag's.
 - A race of another course, or without its computer's cars, has to be refused.
+
+The mistakes in the before itself (the caves and the random bits) have nothing to do with today's program. Once they are all
+caught the result is kept in `build/proof/kept.json`, until the test's own code or the drives' memory changes; `--all`
+makes them again.
 
 On 2026-12-22 every one of the 65,424 bits of the patches' code was flipped, one at a time. 64,194 were caught. The
 other 1,230 change nothing the program does, and no drive changed with them:

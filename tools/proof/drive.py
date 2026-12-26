@@ -4,7 +4,7 @@ Each run starts from a race on the emulated Saturn: work RAM out of a save state
 the build's own program put in. The player's car is set up anew by the game's own code for one of its cars,
 controllers and gearboxes; then the game's car tick (06037E28) runs tick after tick on buttons drawn at
 random. Every write to memory of every tick has to be the same one, in the same order, but for the stack and
-for addresses in the program, which have to be the same place.
+for addresses in the program and its variables, which have to be the same place: a build may have those anywhere.
 """
 import gzip
 import os
@@ -27,6 +27,7 @@ SPIN, FLIP = 0xB0, 0xB4
 KEYS_GAS, KEYS_BRAKE, ON_GAS_TRIGGER, ON_BRAKE_TRIGGER = 0x18, 0x1A, 0x80, 0x08
 EXTRA_BEFORE, EXTRA = 0x002FE7C0, 0x002FD740     # the save's extra part, where the before has it and where we do
 GAS, BRAKE, RIGHT, LEFT, UP, DOWN = 0x0100, 0x0200, 0x8000, 0x4000, 0x0080, 0x0008
+RACE_END = 0x06057800                            # race.ld: the race program and its variables end before it
 RAM = race.shared('ram')
 # A course: the folder of the bot's race on it, its ground; and which of that race's states are taken
 COURSES = {'desert': ('opt2_desert', 'CS4_COL.BIN'), 'dino': ('opt2_dino', 'CS1_COL.BIN'),
@@ -89,9 +90,15 @@ def wrong():
     return faults(moments)
 
 
+def ours(a):
+    """Whether an address is in the before's program or its variables, which another build may have elsewhere: behind its
+    program, or some of them anywhere else that is free."""
+    return race.BASE <= a < race.VARIABLES_END
+
+
 class Side:
-    """One build in its own copy of the memory. where: an address in the before's program -> this one's. kept: the
-    (place, bytes) of what its rewritten files keep for themselves, writes to which aren't compared."""
+    """One build in its own copy of the memory. where: an address in the before's program or variables -> this one's.
+    kept: the (place, bytes) of what its rewritten files keep for themselves, writes to which aren't compared."""
 
     def __init__(self, program, ram, where, kept=()):
         self.kept = kept
@@ -99,19 +106,50 @@ class Side:
         self.where = where
         for mem in (high, low):             # pointers into the program, wherever the race keeps them
             for i, v in enumerate(struct.unpack('>262144I', mem)):
-                if race.BASE <= v & ~0x20000000 < race.END:
+                if ours(v & ~0x20000000):
                     q = where(v & ~0x20000000)
                     if q is not None:
                         struct.pack_into('>I', mem, 4 * i, q | v & 0x20000000)
-        high[race.BASE & 0xFFFFF:(race.BASE & 0xFFFFF) + len(program)] = program
+        self.lay_out(program, high)
         self.cpu = CPU(high, low)
+
+    def lay_out(self, program, high):
+        """Puts the build's program in, and the variables where it has them; what else it has there starts at 0."""
+        first, end = race.END & 0xFFFFF, race.VARIABLES_END & 0xFFFFF
+        values, places = high[first:end], [self.where(a) for a in range(race.END, race.VARIABLES_END)]
+        behind = race.BASE + len(program)
+        if any(a is not None and not behind <= a < 0x06100000 for a in places):
+            raise ValueError(f'a variable is at {min(a for a in places if a is not None):08X}, not behind the program')
+        high[behind & 0xFFFFF:end] = bytes(max(end - (behind & 0xFFFFF), 0))
+        high[race.BASE & 0xFFFFF:behind & 0xFFFFF] = program
+        last = max((a for a in places if a is not None and a < RACE_END), default=0) + 1 & 0xFFFFF
+        if last > end:
+            high[end:last] = bytes(last - end)
+        for a, v in zip(places, values):
+            if a is not None:
+                high[a & 0xFFFFF] = v
+
+    def at(self, a):
+        """Where this build has a place of the before's."""
+        if not ours(a):
+            return a
+        to = self.where(a)
+        if to is None:
+            raise Stuck(f'the program has no {a:08X} of the before\'s')
+        return to
+
+    def rd(self, a, n):
+        return self.cpu.rd(self.at(a), n)
+
+    def wr(self, a, n, v):
+        self.cpu.wr(self.at(a), n, v)
 
     def call(self, at, r4):
         c = self.cpu
         c.r[15] = STACK
         c.log = []
         try:
-            c.call(self.where(at), r4)
+            c.call(self.at(at), self.at(r4))
         except Stuck as e:
             c.log.append(str(e))
         return [w for w in c.log if type(w) is str or not STACK - 0x800 <= w[0] < STACK
@@ -130,12 +168,14 @@ def cut_ground(ram, low):
 
 def same(w, v, where):
     """Whether a write of the before's is the other's, wherever that has what the addresses mean."""
-    if w == v:
-        return True
-    if type(w) is str or type(v) is str or w[1] != v[1]:
+    if type(w) is str or type(v) is str:
+        return w == v
+    if w[1] != v[1]:
         return False
-    a = where(w[0]) if race.BASE <= w[0] < race.END else w[0]
-    x = where(w[2] & ~0x20000000) if race.BASE <= w[2] & ~0x20000000 < race.END else None
+    a = where(w[0] & ~0x20000000) if ours(w[0] & ~0x20000000) else w[0]
+    if a is not None and a != w[0]:
+        a |= w[0] & 0x20000000
+    x = where(w[2] & ~0x20000000) if ours(w[2] & ~0x20000000) else None
     return a == v[0] and (w[2] == v[2] or x is not None and x | w[2] & 0x20000000 == v[2])
 
 
@@ -177,7 +217,7 @@ def scenario(job):
 
     def each(at, n, v):
         for s in sides:
-            s.cpu.wr(at, n, v)
+            s.wr(at, n, s.at(v) if n == 4 else v)
 
     pads = a.rd(CAR + PADS, 4)
     held, pushed = a.rd(pads + 4, 4), a.rd(pads, 4)
