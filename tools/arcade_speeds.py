@@ -3,7 +3,8 @@
     python tools/arcade_speeds.py [ARCADE_DIR] [LINES_DIR]
 
 The arcade's three courses lie at the same coordinates as CCE's versions of them. Each has eight paths with a speed at
-each point; a point of CCE's path gets the mean of the nearest points of the eight (Seaside's bends are wider in CCE, up to 70 m
+each point; a point of CCE's path gets the mean of the nearest points of the eight, and each of the eight a share of it,
+by how long a lap of it takes. The lines differ by up to 6%, which is what strings the arcade's field out (Seaside's bends are wider in CCE, up to 70 m
 off, so the search keeps to the same share of the lap). National Park and Desert City aren't in the arcade: they get the speeds of the bot's
 laps, which the grid's cars then take 0.7 to 1 of. LINES_DIR (build/ai_scripts/laps) has those as x, z, km/h, a row a point.
 ARCADE_DIR has the ROM's chips put together (docs/arcade_ai.md). The build reads the .h only."""
@@ -71,12 +72,17 @@ def across(course, near):
     return out
 
 
+def lap_time(path):
+    """Hours, times 1000, for a lap of a path at its speeds"""
+    return sum(apart(path[i - 1], p[0], p[1]) / p[2] for i, p in enumerate(path))
+
+
 def main():
     arcade = Rom(sys.argv[1] if len(sys.argv) > 1 else os.path.join(ROOT, 'external_resources', 'daytona_arcade'))
     lines = sys.argv[2] if len(sys.argv) > 2 else os.path.join(ROOT, 'build', 'ai_scripts', 'laps')
     f = arcade.f32
     counts = [128, 300, 342, 135, 227]      # points of CCE's paths: DAT_06050160's first word a course
-    speeds, laps, lines_of = {}, {}, {}
+    speeds, laps, lines_of, shares = {}, {}, {}, {}
     for c in range(5):
         with open(os.path.join(lines, LINES[c] + '.csv')) as file:
             lap = [(int(r['x']) / 65536, int(r['z']) / 65536, float(r['kmh'])) for r in csv.DictReader(file)]
@@ -93,7 +99,10 @@ def main():
         near = [along(p, points) for p in paths]
         far = max(min(apart(p[i], x, z) for p in near) for i, (x, _, z) in enumerate(points))
         assert far < 70, f'the paths do not lie on each other: {far:.0f} m'
-        speeds[c] = [sum(p[i][2] for p in near) / 8 for i in range(len(points))]
+        times = [lap_time(p) for p in paths]
+        fastest = 8 / sum(min(times) / t for t in times)        # its speed to the mean one's
+        shares[c] = [min(65535, round(65536 * min(times) / t)) for t in times]
+        speeds[c] = [sum(p[i][2] for p in near) / 8 * fastest for i in range(len(points))]
         lines_of[c] = across(c, near)
     for c in (3, 4):
         lap = laps[c]
@@ -127,6 +136,9 @@ def main():
     out[-1:] = ['/* Four of the arcade\'s racing lines, at every second point of the path: metres from its middle, 1/8 */',
                 'static const s8 racing_lines[] = {', *flat, '};',
                 'static const u16 lines_start[3] = {' + ', '.join(map(str, line_starts)) + '};',
+                '/* How fast each of the eight is, to the fastest, 1/65536 */',
+                'static const u16 path_shares[3][8] = {',
+                *['    {' + ', '.join(map(str, shares[c])) + '},' for c in range(3)], '};',
                 '/* Which of the eight each car of the grid has */', 'static const u8 grid_path[] = {',
                 rows([arcade.u32(GRID + 48 * i + 32) for i in range(1, GRID_CARS)]), '};', '']
     open(os.path.join(ROOT, 'src', 'race', 'ai', 'arcade_speeds.h'), 'w', newline='\n').write('\n'.join(out))

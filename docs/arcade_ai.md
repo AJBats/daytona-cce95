@@ -29,8 +29,9 @@ lane, and 896 is the middle.
 | 0x13EB0 | **Going round a car.** Two lanes to its side, for a car within 20 m ahead and two lanes, until it is 6 m away |
 | 0x112A8 | **Back to its line.** A lane chosen near the player holds for 224 ticks (0x146 of the car), about 4 seconds. Then the car goes back to its own racing line, one of 8 a course |
 | 0x140F0 | **Changing lanes.** It speeds up and slows down sideways, at most 0.19 m a tick |
-| 0x1140C | **Speed.** The path's speed at that point x the car's own in the grid / 334 km/h, and catch-up: about 1 km/h more for each segment the car is behind the player, less when ahead, inside limits by difficulty (from 63 down to 2 or 0), and up to 8 more or less by its place next to the player's |
-| 0x15D64 | **Spins ahead.** On the three easier difficulties, once a car's lap count passes 4 on the beginner course and 2 on the others, a class 0 car 8 to 88 m ahead of the player spins, at most one every 320 ticks. Seaside has two laps, so there it never happens |
+| 0x1140C | **Speed.** The path's speed at that point x the car's own in the grid / 334 km/h, and catch-up: about 1 km/h more for each segment the car is behind the player, less when ahead, inside limits, and up to 8 more or less by its place next to the player's |
+| 0x95A0, 0x8298 | **The catch-up's limits.** The arcade counts the cars in the player's view, up to 256 m ahead, and divides by 4 (Dinosaur: 2). 0 gives 63 segments either way, then 32, then 16 ahead and 8 behind, 8 and 2, 2 and 0, and from 5 on none. So a pack in view comes apart. The difficulty setting only picks the time limits |
+| 0x15D64 | **Spins ahead.** With fewer than 12 cars in view (Dinosaur: 6), once a car's lap count passes 4 on the beginner course and 2 on the others, a class 0 car 8 to 88 m ahead of the player spins, at most one every 320 ticks. Seaside has two laps, so there it never happens |
 | 0x15BE0 | **Off the road.** A car on grass at more than 100, 200 or 300 km/h by its class spins, and goes on 50 km/h slower than the player. One that meets ground of another kind, taken here for the walls, at more than 240 (class 0) or 310 km/h flips |
 | 0x15508 | **Contacts.** Two cars that touch at a difference of 100 km/h (85 after the first lap) both spin; at 158 they flip. With the player 120 and 160 (155) |
 | 0x15200, 0x15954 | **The shove.** A car that was hit slides on for 24 ticks, x0.75 a tick, and leaves its lane for 16 |
@@ -50,9 +51,11 @@ grid's speeds, classes and paths, and four of the eight racing lines (the others
 What differs from the arcade:
 
 - **National Park and Desert City** aren't in the arcade. Their speeds are our test driver's laps, and their lines lie 1 m apart.
+- **The racing lines' speeds:** each of the eight has its own, and the outer ones are longer. A lap of the slowest takes 6% longer than the fastest's on Three Seven. Ours has one speed a point and each line's share of it (`path_shares`).
 - **Seaside's road** isn't quite where CCE's is, so its lines are taken from the middle of the eight.
 - **A lane near the player is clamped** to the width CCE's path gives: the narrowest of the next six points counts. The arcade clamps to its 8 lanes everywhere.
-- **The difficulties:** CCE's three have the arcade's 0, 1 and 2 for the catch-up. The slow cars spin on all three.
+- **The difficulties:** the arcade has one speed for its cars. Ours are the arcade's on normal; easy and hard scale every car's speed as CCE's levels do (0.90, 0.92 and 0.96 on Three Seven).
+- **The view** is counted from the player's place and the path's direction, without the arcade's test for what a hill or a bend hides.
 - **Contacts between two computer's cars** count within 52 m of the player, CCE's own limit.
 - **Walls** are CCE's: a car that was hit and has a wheel in one. What the arcade's ground flag for it is hasn't been settled.
 - **The player's car** drives as in CCE. How the arcade's differs hasn't been compared.
@@ -84,3 +87,16 @@ About 2.5 minutes each, in Mednafen, one race each, before the two changes to th
 | Desert City, normal | 1 | 0 | 2.4 |
 
 The arcade program itself hasn't been run to count its own.
+
+
+## The field over a race, against the arcade
+
+Measured on the arcade itself: `tools/arcade_race.lua` drives its Three Seven in MAME and logs every car (2026-12-25). Metres, normal, our test driver in both; `cars together` is the most cars within 100 m of one of them.
+
+| | first to middle, 15 s | 60 s | 120 s | cars together, 60 to 140 s |
+|---|---|---|---|---|
+| arcade, three races | 320 | 344 to 416 | 488 to 632 | 8 to 16 |
+| ours | 288 | 372 | 468 | 8 to 12 |
+| ours before (71f3787) | 240 | 84 | 60 | 25 to 29 |
+
+Two things did it: the limits by cars in view, where ours went by the level, and a speed for each racing line, where ours had the mean of the eight. CCE's own cars have no catch-up: one speed a course and level, so its field only drifts apart.
