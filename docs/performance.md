@@ -642,3 +642,37 @@ tenth), and a few cheap commands from other paths.
 On the Saturn (2026-11-19, the beta 2 release build): the user's smoke
 test found nothing wrong, and spins on National Park's grass flickered
 once, briefly. Merged into main for beta 2.
+
+## Late lists in the pack (2026-12-26)
+
+tools/vdp1_race.py races in the pack in calibrated Mednafen (Options >
+DIFFICULTY 3, held behind place 12) and keeps every list, and which ones
+VDP1 was still drawing when the next was copied over them. Three Seven,
+1,200 ticks from GO, before (2869c4d): 58 late, no CPU tick late. The late
+pictures lack the player's car's back and wheels: it is near the end of the
+list. The heaviest tenth of the lists: the course 73% of a frame (strips
+included), untextured (shadows) 7, the computer's cars 6, the player's 6.
+
+- The copy waits (src/race/draw/list_copy.s). It ran at VBlank-IN, 38 lines
+  before the frame changes, and needs about half of them. It now waits for
+  VDP1 until the last line that leaves it its time (a line for each 1,640
+  bytes, and 4). wait_frame waits for VBlank-OUT anyway, so the master loses
+  nothing. Not on the link cable. VDP1 gets about 96.5% of a frame, from
+  92.7%. The same lists, byte for byte: 58 late -> 22.
+- Turned quads chosen again from races (tools/turn_choice.py --races): 22 of
+  Three Seven's textures change, most of them back to unturned. The other
+  courses' choices would change by 3 textures at most and stay. Offline,
+  lists over 96.5%: 24 -> 5 of the race chosen from, 3 -> 0 of 1,000 of
+  another race (chosen without it: the same).
+- Both, raced: 58 -> 6 late, no tick late, the player's drive the same.
+  Twelve lists drawn from both discs: the same but for texels in the turned
+  quads (0.03-0.6% of the pixels by more than 40 of 255).
+
+The other courses with the wait alone, 900 ticks each: none late. The
+player was in thinner traffic there and slower than in Three Seven's pack.
+
+On the Saturn: not run yet. Mednafen's VDP1 may be fast for it: plain CCE
+flashes on the Saturn where Mednafen shows no late frame. Were the Saturn's
+VDP1 10% slower, by the same lists 302 would be late before and 142 after.
+Mednafen lets VDP1 draw on while it erases in VBlank; whether the Saturn
+does isn't tested. If not, the wait gains nothing and loses nothing.

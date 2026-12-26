@@ -15,6 +15,14 @@ usage: turn_choice.py <cce extracted dir> --heavy <run>
   summed over the lap's frames (where none of its frames goes over 85%, by
   the time it saves over all of them). The frames near VDP1's budget are
   the ones that matter; most frames have time to spare.
+usage: turn_choice.py <cce extracted dir> --races <race> [race ...] [--check <race> ...]
+  The same from races in the pack (tools/vdp1_race.py run, on any disc with
+  tools/turned_quads.json as it is), a texture at a time: the one whose
+  change takes the most off the time over 82% of a frame, until none takes
+  2% of a frame off a race. A turned quad starts from whichever edge the
+  race's line direction rule picks (docs/performance.md). Textures with
+  strips stay as they are: the strips are cut from them. --check: races
+  the choice is only judged on.
 
 Both runs' races start on the same frame and the game's state doesn't
 depend on what VDP1 draws, so frame for frame the logs hold the same
@@ -136,8 +144,96 @@ def heavy(cce, run):
     print(path)
 
 
+def past(p):
+    """How far a corner lies past the race's view box."""
+    return max(abs(p[0]) - 176, abs(p[1]) - 135, 0)
+
+
+def race_gains(args):
+    """A race's heavy frames: their VDP1 times, and by texture the time turning it the other way saves in each."""
+    import numpy as np
+    import vdp1_race as vr
+    import vdp1x_eval as ev
+    cce, name = args
+    race, own, raw, lists = vr.load(name, [os.path.join(ROOT, 'build', 'cce_files', 'DAYTONA'),
+                                           os.path.join(cce, 'DAYTONA')])
+    c = NAMES.index(race['course'])
+    now = {tuple(k) for k in json.load(open(os.path.join(ROOT, 'tools', 'turned_quads.json')))['courses'][str(c)]}
+    strips = {(x['srca'], x['size']) for x in json.load(open(ev.CHOICES))['courses'].get(str(c), [])}
+    recs, can = turnable(cce, c)
+    can = set(can)
+    first = 0x10100 + max(r[1] for r in recs) * 8 + 32
+    end = 0x10100 + os.path.getsize(os.path.join(cce, 'DAYTONA', f'COURSE{c}.TEX'))
+    unturn = lambda size: ((size & 0xFF) // 8 << 8) | (size >> 8) * 8
+    coster, gain, memo = ev.Coster(), {}, {}
+    totals = np.array([r[:, 1].sum() for r in lists], float)
+    frames = np.flatnonzero(totals > 0.8 * F)
+    for n, i in enumerate(frames):
+        words = vr.commands(raw[i * vr.TABLE:(i + 1) * vr.TABLE])[lists[i][:, 0] // 4].astype(int)
+        for cycles, w in zip(lists[i][:, 1], words):
+            at, size = int(w[4]) * 8, int(w[5])
+            if w[0] & 15 != 2 or cycles < 200 or not first <= at < end or (w[4], size) in strips:
+                continue
+            key = ((at - first) // 8, unturn(size))
+            if key not in now:
+                key = (key[0], size)
+            width, height = (size >> 8) * 8, size & 0xFF
+            if key not in can or not width or height % 8:
+                continue
+            quad = w[[0, 2, 5, 6, 7, 8, 9, 10, 11, 12, 13]].tobytes()
+            if quad not in memo:
+                xy = [(int(x) + 0x8000 & 0xFFFF) - 0x8000 for x in w[6:14]]
+                pts = list(zip(xy[::2], xy[1::2]))
+                pts = pts[1:] + pts[:1]
+                flips = (w[0] >> 4) & 3
+                flips = ((flips & 1) << 1) | (flips >> 1)
+                if past(pts[0]) + past(pts[3]) > past(pts[1]) + past(pts[2]):
+                    pts, flips = [pts[1], pts[0], pts[3], pts[2]], flips ^ 1
+                memo[quad] = coster.cost(int(w[0] & ~0x30) | int(flips) << 4, int(w[2]), ((height // 8) << 8) | width, pts)
+            gain.setdefault(key, np.zeros(len(frames)))[n] += int(cycles) - memo[quad]
+    return c, name, totals[frames], gain, now, len(lists)
+
+
+def races(cce, names, checks):
+    """turned_quads.json's choices made again from races in the pack (see the usage)."""
+    import numpy as np
+    from concurrent.futures import ProcessPoolExecutor
+    with ProcessPoolExecutor(3) as pool:
+        got = list(pool.map(race_gains, [(cce, n) for n in names + checks]))
+    path = os.path.join(ROOT, 'tools', 'turned_quads.json')
+    current = json.load(open(path))
+    for c in sorted({g[0] for g in got}):
+        train = [g for g in got if g[0] == c and g[1] in names]
+        now, changed = got[[g[0] for g in got].index(c)][4], []
+        cur = [g[2].copy() for g in train]
+        over = lambda x: np.maximum(x - 0.82 * F, 0).sum()
+        left = {k for g in train for k in g[3]}
+        while left:
+            saves = lambda k: sum(over(t) - over(t - g[3][k]) for t, g in zip(cur, train) if k in g[3])
+            best = max(left, key=saves)
+            if saves(best) <= 0.02 * F * len(train):
+                break
+            changed.append(best)
+            left.discard(best)
+            cur = [t - g[3][best] if best in g[3] else t for t, g in zip(cur, train)]
+        current['courses'][str(c)] = [list(k) for k in sorted(now ^ set(changed))]
+        print(f'course {c}: {len(changed)} textures change, {len(now ^ set(changed))} turned (were {len(now)})')
+        for _, name, t, gain, _, n in (g for g in got if g[0] == c):
+            new = t - sum((gain[k] for k in changed if k in gain), np.zeros(len(t)))
+            print(f'  {name}{"" if name in names else " (not chosen from)"}: of {n} lists, over ' + ', '.join(
+                f'{x}%: {(t > x / 100 * F).sum()} -> {(new > x / 100 * F).sum()}' for x in (85, 90, 92.7, 96.5))
+                + f'; most {100 * t.max() / F:.1f}% -> {100 * new.max() / F:.1f}%')
+    json.dump(current, open(path, 'w'), indent=1)
+    print(path)
+
+
 def main():
     cce = sys.argv[1]
+    if sys.argv[2] == '--races':
+        names = sys.argv[3:]
+        at = names.index('--check') if '--check' in names else len(names)
+        races(cce, names[:at], names[at + 1:])
+        return
     if sys.argv[2] == '--all':
         out = {'courses': {str(c): [list(t) for t in turnable(cce, c)[1]] for c in range(5)}}
         json.dump(out, open(sys.argv[3], 'w'))
