@@ -48,6 +48,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(__file__))
 import liveries  # noqa: E402
+import jobs  # noqa: E402
 import rebake  # noqa: E402
 
 BODY = (0x1E24, 142, 0x24CC, 132)       # POLYGON.BIN: vertices, count, faces, count
@@ -239,44 +240,52 @@ def check_bodies():
                  f'tools/liveries.py paints {sorted(liveries.NINETY_FIVE)} and the Hornet')
 
 
+# 1P: the body, and the damaged body in damage states 1-3
+# 2P: DUSA's low-detail car, model 11, in every slot, each livery painted
+# onto it from the body (tools/rebake.py)
+# each padded to the size of the Hornet's file of its kind
+KINDS = ((0, 'PLCAR01'), (20, 'PLCAR21'))
+
+
+def car_files(job):
+    """One paint's (MDL, TEX, report) of each of KINDS, and its name, on a process of its own: car 0 is the Gallop."""
+    src, cce, car = job
+    sources = liveries.Sources(src, cce)
+    poly = open(os.path.join(src, 'POLYGON.BIN'), 'rb').read()
+    paint = liveries.NINETY_FIVE[car](sources) if car else liveries.gallop(sources.texpl)
+    out = []
+    for base, sized_as in KINDS:
+        orig = open(os.path.join(cce, 'DAYTONA', sized_as + '.MDL'), 'rb').read()
+        count = max(struct.unpack_from('>H', orig, 0)[0], ENTRIES)
+        tex_size = os.path.getsize(os.path.join(cce, 'DAYTONA', sized_as + '.TEX'))
+        if base == 0:
+            out.append(build(poly, paint, (BODY, DAMAGED), (1, 1, 1, 0, 0, 0), 'all', count, len(orig), tex_size, True,
+                             None))
+        else:
+            out.append(rebake.build_2p(poly, paint, count, len(orig), tex_size))
+    return paint.name, out
+
+
 def main():
     if sys.argv[1:] == ['--check']:
         return check_bodies()
     src, cce, dst = sys.argv[1], sys.argv[2], sys.argv[3]
-    poly = open(os.path.join(src, 'POLYGON.BIN'), 'rb').read()
-    texpl = open(os.path.join(src, 'TEX_PL.BIN'), 'rb').read()
     os.makedirs(os.path.join(dst, 'DAYTONA'), exist_ok=True)
     names = []
-    paints = [(9, liveries.gallop(texpl))]
-    sources = liveries.Sources(src, cce)
-    paints += [(30 + car, f(sources)) for car, f in liveries.NINETY_FIVE.items()]
-    # 1P: the body, and the damaged body in damage states 1-3
-    # 2P: DUSA's low-detail car, model 11, in every slot, each livery painted
-    # onto it from the body (tools/rebake.py)
-    # each padded to the size of the Hornet's file of its kind; every
-    # paint gives the same MDL, so only the Gallop's is written
-    for base, sized_as in ((0, 'PLCAR01'), (20, 'PLCAR21')):
-        orig = open(os.path.join(cce, 'DAYTONA', sized_as + '.MDL'), 'rb').read()
-        count = max(struct.unpack_from('>H', orig, 0)[0], ENTRIES)
-        tex_size = os.path.getsize(os.path.join(cce, 'DAYTONA', sized_as + '.TEX'))
-        gallop_mdl = None
-        for number, paint in paints:
-            name = f'PLCAR{base + number:02d}'
-            if base == 0:
-                mdl, tex, report = build(poly, paint, (BODY, DAMAGED), (1, 1, 1, 0, 0, 0), 'all',
-                                         count, len(orig), tex_size, True, None)
-            else:
-                mdl, tex, report = rebake.build_2p(poly, paint, count, len(orig), tex_size)
-            files = [('TEX', tex)]
-            if gallop_mdl is None:
-                gallop_mdl = mdl
-                files.append(('MDL', mdl))
-            elif mdl != gallop_mdl:
+    cars = [0, *liveries.NINETY_FIVE]
+    made = jobs.run(car_files, [(src, cce, car) for car in cars])
+    # every paint gives the same MDL, so only the Gallop's is written
+    for kind, (base, _) in enumerate(KINDS):
+        gallop_mdl = made[0][1][kind][0]
+        for car, (paint, kinds) in zip(cars, made):
+            name = f'PLCAR{base + (30 + car if car else 9):02d}'
+            mdl, tex, report = kinds[kind]
+            if mdl != gallop_mdl:
                 sys.exit(f"{name}: its MDL differs from the Gallop's")
-            for ext, data in files:
+            for ext, data in [('TEX', tex)] + ([] if car else [('MDL', mdl)]):
                 open(os.path.join(dst, 'DAYTONA', f'{name}.{ext}'), 'wb').write(data)
                 names.append(f'DAYTONA/{name}.{ext}')
-            print(f'{name} ({paint.name}): {report}')
+            print(f'{name} ({paint}): {report}')
     listing = os.path.join(dst, 'PATCHED.txt')
     have = open(listing).read().split() if os.path.exists(listing) else []
     have += [n for n in names if n not in have]
@@ -284,4 +293,5 @@ def main():
 
 
 if __name__ == '__main__':
-    main()
+    import car_convert                  # by its own name, for the processes that draw
+    car_convert.main()

@@ -126,11 +126,12 @@ def glass_tone(p, outward):
     return np.full_like(y, GLASS_DARK)
 
 
-def render(poly, tex, size=(W, H), rows=CAR_ROWS, mid=CAR_X, width=None):
-    """The car with textures tex (texture id -> (colours, pixels)) at SS
+def render(poly, texes, size=(W, H), rows=CAR_ROWS, mid=CAR_X, width=None):
+    """The car with textures (texture id -> (colours, pixels)), of each of texes, at SS
     times a picture of size (w, h), nose up, the car over rows (or shorter,
     centred on them, to be at most width wide) and centred on column mid
-    (car select's by default): (colour, coverage). Shaded
+    (car select's by default): ([colour for each of texes], coverage). The texes
+    are one car's liveries: the same pixels, other colours. Shaded
     smooth, as CCE's pictures are: normals interpolated across each face
     from its corners (corner_normals), lit from the front left and above
     with a highlight."""
@@ -142,7 +143,7 @@ def render(poly, tex, size=(W, H), rows=CAR_ROWS, mid=CAR_X, width=None):
         faces.append((np.array(f[:3], float), f[3], f[4], f[5:9]))
     normals = corner_normals(verts, faces)
     sw, sh = size[0] * SS, size[1] * SS
-    img = np.zeros((sh, sw, 3))
+    imgs = [np.zeros((sh, sw, 3)) for _ in texes]
     depth_buf = np.full((sh, sw), np.inf)
     cover = np.zeros((sh, sw))
     dist, lean = CAMERA
@@ -169,6 +170,7 @@ def render(poly, tex, size=(W, H), rows=CAR_ROWS, mid=CAR_X, width=None):
         x, y, d = view(p)
         return ox + scale * x, oy + scale * y, d
 
+    across, down = np.arange(sw) + 0.5, np.arange(sh)[:, None] + 0.5     # the pixels' middles
     n = 16                                  # each face split n x n
     uu, vv = np.meshgrid(np.linspace(0, 1, n + 1), np.linspace(0, 1, n + 1))
     def bilinear(a, b, c, d):
@@ -176,10 +178,10 @@ def render(poly, tex, size=(W, H), rows=CAR_ROWS, mid=CAR_X, width=None):
                 + c * (uu * vv)[..., None] + d * ((1 - uu) * vv)[..., None])
 
     for i, (normal, attr, tid, idx) in enumerate(faces):
-        col, px = tex[tid]
         glass = tid == cc.WINDOW_TEX
-        if glass:
-            col, px = col[:40], px[:40]
+        rows_used = 40 if glass else None
+        cols, px = [tex[tid][0][:rows_used] for tex in texes], texes[0][tid][1][:rows_used]
+        assert all(np.array_equal(tex[tid][1][:rows_used], px) for tex in texes)
         th, tw = px.shape
         p = bilinear(*(verts[k] for k in idx))
         nrm = bilinear(*normals[i])
@@ -188,45 +190,53 @@ def render(poly, tex, size=(W, H), rows=CAR_ROWS, mid=CAR_X, width=None):
         for j in range(n):
             for k in range(n):
                 for tri in (((j, k), (j, k + 1), (j + 1, k + 1)), ((j, k), (j + 1, k + 1), (j + 1, k))):
-                    xs, ys, zs = (np.array([q[t] for t in tri]) for q in (sx, sy, sz))
-                    us, vs = (np.array([q[t] for t in tri]) for q in (uu, vv))
-                    ns = np.array([nrm[t] for t in tri])
-                    x0, x1 = max(0, math.floor(xs.min())), min(sw - 1, math.ceil(xs.max()))
-                    y0, y1 = max(0, math.floor(ys.min())), min(sh - 1, math.ceil(ys.max()))
-                    det = (xs[1] - xs[0]) * (ys[2] - ys[0]) - (xs[2] - xs[0]) * (ys[1] - ys[0])
+                    (xa, xb, xc), (ya, yb, yc) = ([q[t] for t in tri] for q in (sx, sy))
+                    x0, x1 = max(0, math.floor(min(xa, xb, xc))), min(sw - 1, math.ceil(max(xa, xb, xc)))
+                    y0, y1 = max(0, math.floor(min(ya, yb, yc))), min(sh - 1, math.ceil(max(ya, yb, yc)))
+                    det = (xb - xa) * (yc - ya) - (xc - xa) * (yb - ya)
                     if x1 < x0 or y1 < y0 or abs(det) < 1e-9:
                         continue
-                    gx, gy = np.meshgrid(np.arange(x0, x1 + 1) + 0.5, np.arange(y0, y1 + 1) + 0.5)
-                    l1 = ((gx - xs[0]) * (ys[2] - ys[0]) - (xs[2] - xs[0]) * (gy - ys[0])) / det
-                    l2 = ((xs[1] - xs[0]) * (gy - ys[0]) - (gx - xs[0]) * (ys[1] - ys[0])) / det
+                    gx, gy = across[x0:x1 + 1], down[y0:y1 + 1]
+                    l1 = ((gx - xa) * (yc - ya) - (xc - xa) * (gy - ya)) / det
+                    l2 = ((xb - xa) * (gy - ya) - (gx - xa) * (yb - ya)) / det
                     l0 = 1 - l1 - l2
-                    m = (l0 >= -1e-6) & (l1 >= -1e-6) & (l2 >= -1e-6)
-                    z = l0 * zs[0] + l1 * zs[1] + l2 * zs[2]
-                    u = l0 * us[0] + l1 * us[1] + l2 * us[2]
-                    v = l0 * vs[0] + l1 * vs[1] + l2 * vs[2]
+                    # only the pixels inside, from here on
+                    py, pxl = np.nonzero((l0 >= -1e-6) & (l1 >= -1e-6) & (l2 >= -1e-6))
+                    if not len(py):
+                        continue
+                    l0, l1, l2 = l0[py, pxl], l1[py, pxl], l2[py, pxl]
+                    py, pxl = py + y0, pxl + x0
+                    za, zb, zc = (sz[t] for t in tri)
+                    z = l0 * za + l1 * zb + l2 * zc
+                    (ua, ub, uc), (va, vb, vc) = ([q[t] for t in tri] for q in (uu, vv))
+                    u = l0 * ua + l1 * ub + l2 * uc
+                    v = l0 * va + l1 * vb + l2 * vc
                     if attr & 0x80:             # DUSA's flips: 0x80 horizontal, 0x40 vertical
                         u = 1 - u
                     if attr & 0x40:
                         v = 1 - v
                     tx = np.clip((u * tw).astype(int), 0, tw - 1)
                     ty = np.clip((v * th).astype(int), 0, th - 1)
+                    m = z < depth_buf[py, pxl]
                     if attr & 0x10:             # transparent: colour 0 not drawn
                         m &= px[ty, tx] != 0
-                    window = depth_buf[y0:y1 + 1, x0:x1 + 1]
-                    m &= z < window
-                    window[m] = z[m]
-                    nn = l0[..., None] * ns[0] + l1[..., None] * ns[1] + l2[..., None] * ns[2]
+                    if not m.any():
+                        continue
+                    if not m.all():
+                        l0, l1, l2, z, tx, ty, py, pxl = (q[m] for q in (l0, l1, l2, z, tx, ty, py, pxl))
+                    depth_buf[py, pxl] = z
+                    na, nb, nc = (nrm[t] for t in tri)
+                    nn = l0[:, None] * na + l1[:, None] * nb + l2[:, None] * nc
                     nn /= np.linalg.norm(nn, axis=-1, keepdims=True) + 1e-9
                     diffuse, specular = shade(nn, light, half, eye)
+                    cover[py, pxl] = 1
                     if glass:
-                        ts = np.array([tone[t] for t in tri])
-                        base = (l0 * ts[0] + l1 * ts[1] + l2 * ts[2])[..., None] * np.array(GLASS_TINT)
-                        colour = base + GLASS_SHINE * specular[..., None]
-                    else:
-                        colour = col[ty, tx] * diffuse[..., None] + specular[..., None]
-                    img[y0:y1 + 1, x0:x1 + 1][m] = colour[m]
-                    cover[y0:y1 + 1, x0:x1 + 1][m] = 1
-    return img, cover
+                        ta, tb, tc = (tone[t] for t in tri)
+                        base = (l0 * ta + l1 * tb + l2 * tc)[:, None] * np.array(GLASS_TINT)
+                        colour = base + GLASS_SHINE * specular[:, None]
+                    for img, col in zip(imgs, cols):
+                        img[py, pxl] = colour if glass else col[ty, tx] * diffuse[:, None] + specular[:, None]
+    return imgs, cover
 
 
 def finish(img, cover, pal):
@@ -363,15 +373,22 @@ def nearest(colours, pal):
     return usable[np.argmin(((colours[:, None] - pal[usable][None]) ** 2).sum(-1), 1)]
 
 
-def picture(poly, at_tex, mt_tex, pal, own=True):
-    """A car's picture in both liveries (Picture): in colours of its own, or
-    (own=False) in CCE's."""
-    at, car, halo = finish(*render(poly, at_tex), pal)
-    mt, _, _ = finish(*render(poly, mt_tex), pal)
-    if not own:
-        idx, remap = quantize(at, mt, car, halo, pal)
-        chars, cells = pack(idx, pal, pal[remap])
-        return Picture(chars, cells, idx, mt_remap=remap)
+def drawn(poly, texes, pal):
+    """A car in both liveries for the pictures below: its colours in each, the car's pixels, the halo."""
+    (at, mt), cover = render(poly, texes)
+    at, car, halo = finish(at, cover, pal)
+    return at, finish(mt, cover, pal)[0], car, halo
+
+
+def picture_in_cce(at, mt, car, halo, pal):
+    """Its picture (Picture) in CCE's colours."""
+    idx, remap = quantize(at, mt, car, halo, pal)
+    chars, cells = pack(idx, pal, pal[remap])
+    return Picture(chars, cells, idx, mt_remap=remap)
+
+
+def picture(at, mt, car, halo, pal):
+    """Its picture (Picture) in colours of its own."""
     c = own_colours(at, mt, car)
     at_pal, mt_pal = pal.copy(), pal.copy()
     at_pal[OWN[:len(c)]], mt_pal[OWN[:len(c)]] = c[:, :3], c[:, 3:]
@@ -435,18 +452,20 @@ def body(dusa):
 
 
 def draw(job):
-    """One car's picture, on a process of its own."""
-    dusa, cce, car, own = job
+    """One car's picture, on a process of its own, and for DUSA's car the one in CCE's colours."""
+    dusa, cce, car = job
     arc = open(os.path.join(cce, 'DAYTONA', 'ARC.DAT'), 'rb').read()
     pal = np.array([rgb(struct.unpack_from('>H', arc, PALETTE + 2 * i)[0]) for i in range(256)])
-    return picture(body(dusa), *car_textures(dusa, cce, car), pal, own)
+    seen = drawn(body(dusa), car_textures(dusa, cce, car), pal)
+    return picture(*seen, pal), None if car else picture_in_cce(*seen, pal)
 
 
 def main():
     dusa, cce, dst = sys.argv[1], sys.argv[2], sys.argv[3]
     cars = [0, *liveries.NINETY_FIVE]
-    shared, *own = jobs.run(draw, [(dusa, cce, 0, False)] + [(dusa, cce, car, True) for car in cars])
-    pics95 = pictures_file({car - 1 if car else GALLOP_RECORD: p for car, p in zip(cars, own)})
+    pictures = jobs.run(draw, [(dusa, cce, car) for car in cars])
+    shared = pictures[0][1]
+    pics95 = pictures_file({car - 1 if car else GALLOP_RECORD: p for car, (p, _) in zip(cars, pictures)})
     os.makedirs(dst, exist_ok=True)
     for name, data in (('PICS95.BIN', pics95), ('gallop.chars', shared.chars), ('gallop.map', shared.cells),
                        ('gallop.remap', bytes(shared.mt_remap.astype(np.uint8)))):

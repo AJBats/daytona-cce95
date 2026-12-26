@@ -64,13 +64,12 @@ def background(data, at, bg):
     return pal[idx]
 
 
-def view(poly, tex):
+def view(poly, texes):
     """The car nose left, as long as CCE's are here or as tall as CAR_WIDTH:
-    (colour, coverage) at the picture's size."""
-    img, cover = ca.render(poly, tex, size=(H, W), rows=CAR_COLS, mid=H - CAR_MID, width=CAR_WIDTH)
-    img, cover = np.rot90(img), np.rot90(cover)
+    ([colour for each of texes], coverage) at the picture's size."""
+    imgs, cover = ca.render(poly, texes, size=(H, W), rows=CAR_COLS, mid=H - CAR_MID, width=CAR_WIDTH)
     s = ca.SS
-    return img.reshape(H, s, W, s, 3).mean(axis=(1, 3)), cover.reshape(H, s, W, s).mean(axis=(1, 3))
+    return [np.rot90(img).reshape(H, s, W, s, 3).mean(axis=(1, 3)) for img in imgs], np.rot90(cover).reshape(H, s, W, s).mean(axis=(1, 3))
 
 
 def shadow(cover):
@@ -96,8 +95,7 @@ def record(idx, at_pal, mt_pal, colours=True):
 class Car:
     """A car's renders in both liveries, and its pictures over a marble."""
     def __init__(self, poly, at_tex, mt_tex):
-        self.at, self.cover = view(poly, at_tex)
-        self.mt, _ = view(poly, mt_tex)
+        (self.at, self.mt), self.cover = view(poly, (at_tex, mt_tex))
         self.dark = shadow(self.cover)
         self.shown = (self.cover > 0.02) | (self.dark > 0.03)
 
