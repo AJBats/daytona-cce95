@@ -6,8 +6,7 @@ usage: hoods.py <dusa extracted dir> <cce extracted dir> <out dir>
   Writes HOOD<n><A|M><1|2>P.BIN for car n (a '95 car's number from 1, or
   9 for DUSA's car), automatic or manual, one or two players, under
   <out dir>/DAYTONA, and lists them in PATCHED.txt. The pictures take a
-  few minutes; they are kept in build/hoods and rendered again only when
-  what they are made from changes.
+  few minutes, so make disc runs this through tools/cached.py.
 
 CCE's in-car view lays a picture of the car's hood over the bottom of the
 3D view, and with one player the dashboard under it: VDP2 cells, a file a
@@ -44,8 +43,9 @@ import cv2
 import numpy as np
 
 sys.path.insert(0, os.path.dirname(__file__))
+import car_art as cp  # noqa: E402
 import car_convert as cc  # noqa: E402
-import car_pictures as cp  # noqa: E402
+import jobs  # noqa: E402
 import liveries  # noqa: E402
 
 # CCE's hood files, by car from 0 (the secret car's last)
@@ -464,9 +464,6 @@ CARS = (2, 3, 4, 5, 6, 7, 8, DUSA_CAR)
 # whose dashboard a car's pictures keep: its own file's, DUSA's car the
 # Hornet's (the secret car's dashboard is another, but below the screen)
 DASH = {DUSA_CAR: 'HORNET'}
-CACHE = 'build/hoods'
-# what the pictures are made from, for the cache's key
-SOURCES = ('hoods.py', 'liveries.py', 'car_pictures.py', 'car_convert.py', 'dusa_lzss.py')
 
 
 def car_files(job):
@@ -489,43 +486,14 @@ def car_files(job):
 def build(dusa, cce, cars):
     """{file name: data} for each car digit in cars, both gearboxes, each
     on a process of its own."""
-    import multiprocessing
     cowl = cowl_line(cce)
-    jobs = [(dusa, cce, car, manual, cowl) for car in cars for manual in (0, 1)]
-    with multiprocessing.Pool(min(len(jobs), os.cpu_count() or 1)) as pool:
-        return dict(f for files in pool.map(car_files, jobs) for f in files)
-
-
-def key(dusa, cce):
-    """A hash of everything the pictures are made from."""
-    import hashlib
-    h = hashlib.sha1(repr(CARS).encode())
-    here = os.path.dirname(os.path.abspath(__file__))
-    for name in SOURCES:
-        h.update(open(os.path.join(here, name), 'rb').read())
-    for path in sorted([os.path.join(dusa, 'POLYGON.BIN'), os.path.join(dusa, 'TEX_PL.BIN')]
-                       + [os.path.join(cce, 'DAYTONA', n) for n in os.listdir(os.path.join(cce, 'DAYTONA'))
-                          if n.startswith('PLCAR') or os.path.splitext(n)[0] in CCE_FILES]):
-        h.update(open(path, 'rb').read())
-    return h.hexdigest()
+    work = [(dusa, cce, car, manual, cowl) for car in cars for manual in (0, 1)]
+    return dict(f for files in jobs.run(car_files, work) for f in files)
 
 
 def main():
     dusa, cce, dst = sys.argv[1], sys.argv[2], sys.argv[3]
-    stamp = os.path.join(CACHE, 'key.txt')
-    k = key(dusa, cce)
-    if os.path.exists(stamp) and open(stamp).read() == k:
-        out = {n: open(os.path.join(CACHE, n), 'rb').read() for n in sorted(os.listdir(CACHE)) if n != 'key.txt'}
-        how = 'unchanged, from ' + CACHE
-    else:
-        out = build(dusa, cce, CARS)
-        os.makedirs(CACHE, exist_ok=True)
-        for n in os.listdir(CACHE):
-            os.remove(os.path.join(CACHE, n))
-        for name, data in out.items():
-            open(os.path.join(CACHE, name), 'wb').write(data)
-        open(stamp, 'w').write(k)
-        how = 'rendered'
+    out = build(dusa, cce, CARS)
     os.makedirs(os.path.join(dst, 'DAYTONA'), exist_ok=True)
     for name, data in out.items():
         open(os.path.join(dst, 'DAYTONA', name), 'wb').write(data)
@@ -533,8 +501,9 @@ def main():
     have = open(listing).read().split() if os.path.exists(listing) else []
     have += [f'DAYTONA/{n}' for n in out if f'DAYTONA/{n}' not in have]
     open(listing, 'w').write(''.join(n + '\n' for n in sorted(have)))
-    print(f'hoods: {len(out)} files for cars {list(CARS)}, {how}')
+    print(f'hoods: {len(out)} files for cars {list(CARS)}')
 
 
 if __name__ == '__main__':
-    main()
+    import hoods                        # by its own name, for the processes that draw
+    hoods.main()

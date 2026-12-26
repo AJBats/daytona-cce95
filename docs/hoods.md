@@ -115,8 +115,8 @@ folds mirrored; both sides crumpled take two other sets.
 
 32 files of 20-75 KB. DAYTONA then holds 251 files, of the 432 the game's
 directory table takes. Rendering them all takes a few minutes on a
-process a car and gearbox; tools/hoods.py keeps them in build/hoods with a
-hash of what they are made from and renders again only when that changes.
+process a car and gearbox; tools/cached.py keeps them for every worktree and
+renders again only when what they are made from changes.
 
 Checked in Mednafen from a fresh boot (2026-11-01):
 - 1P: the Phoenix in both gearboxes, the Hornet in both (DUSA's car), the

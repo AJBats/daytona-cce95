@@ -5,14 +5,20 @@ usage: cached.py TOOL.py [ARGS...]
 
 The step runs in this process with an audit hook on every file it opens in
 the repository (not .venv): a file it reads before writing it is an input,
-hashed as it is first opened; a file it writes is an output. The step's
-record, in build/cache/<tool>-<hash of its arguments>.json, holds those
-hashes, the hashes of the repository's Python modules it ran (the tool and
-what it imports), the names it listed in a PATCHED.txt, its printout, and
-its outputs' hashes, their contents in build/cache/blobs. Next time, if the
-modules and every input hash the same, the outputs are written back, the
-names listed again (as the steps list them, merged and sorted) and the
-printout repeated; otherwise the step runs again and its record is replaced.
+hashed as it is first opened; a file it writes is an output. (What a step does
+in other processes goes through tools/jobs.py, which opens their files here
+too.) The step's record holds those hashes, the hashes of the repository's
+Python modules it ran (the tool and what it imports), the versions of the
+packages it drew with, the names it listed in a PATCHED.txt, its printout, and
+its outputs' hashes. Next time, if all it depends on is the same, the outputs
+are written back, the names listed again (as the steps list them, merged and
+sorted) and the printout repeated; otherwise the step runs again.
+
+Every checkout uses the same store, build/steps in the main one: records in
+<tool>-<hash of its arguments>/, one for each state of the inputs seen, and
+the outputs' contents in blobs/. So a new worktree starts with what the others
+have made, and going back to an earlier state finds its files again. A record
+used is touched; tools/housekeep.py clears the ones long unused.
 
 The step's last argument is its output folder (build/cce_files, or a test
 disc's): paths in it are kept as <out>/..., and the record's key names it
@@ -20,10 +26,12 @@ disc's): paths in it are kept as <out>/..., and the record's key names it
 one of the programs (make disc MENU=...) has records of its own, because the steps
 find it through the environment.
 
-For the art steps, which take minutes and whose inputs (DUSA's and CCE's
-files, the liveries, the tools themselves) rarely change.
+A step that also puts code in its files, or looks addresses up, runs again after
+every change to the programs: keep slow art in a step of its own (tools/car_art.py).
 """
+import functools
 import hashlib
+import importlib.metadata
 import io
 import json
 import os
@@ -32,10 +40,44 @@ import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 VENV = os.path.join(ROOT, '.venv') + os.sep
-CACHE = os.path.join(ROOT, 'build', 'cache')
+PACKAGES = {'numpy': 'numpy', 'PIL': 'pillow', 'cv2': 'opencv-python'}
+
+
+def main_checkout():
+    """The checkout this one is a worktree of, or itself."""
+    link = os.path.join(ROOT, '.git')
+    if os.path.isfile(link):
+        with open(link) as f:
+            git = f.read().partition('gitdir:')[2].strip().replace('/', os.sep)
+        main, _, rest = git.rpartition(os.sep + '.git' + os.sep + 'worktrees' + os.sep)
+        if rest and os.path.isdir(main):
+            return main
+    return ROOT
+
+
+CACHE = os.path.join(main_checkout(), 'build', 'steps')
 BLOBS = os.path.join(CACHE, 'blobs')
 LISTING = 'PATCHED.txt'
 WRITES = os.O_WRONLY | os.O_RDWR | os.O_APPEND | os.O_CREAT | os.O_TRUNC
+
+
+def put(path, data):
+    """Writes a file of the store whole: another build may be reading it."""
+    tmp = f'{path}.{os.getpid()}'
+    with open(tmp, 'wb') as f:
+        f.write(data)
+    try:
+        os.replace(tmp, path)
+    except PermissionError:             # another build has it open: as good as ours
+        os.remove(tmp)
+
+
+@functools.cache
+def version(package):
+    try:
+        return importlib.metadata.version(package)
+    except importlib.metadata.PackageNotFoundError:
+        return None
 
 
 def file_hash(path):
@@ -89,11 +131,16 @@ def listed(folder, names):
     open(path, 'w').write(''.join(n + '\n' for n in sorted(have)))
 
 
-def up_to_date(record):
+def up_to_date(record, seen):
+    """seen: the hashes of this checkout's files, as far as they were needed."""
+    if any(version(p) != v for p, v in record['packages'].items()):
+        return False
     for group in ('modules', 'inputs'):
         for name, digest in record[group].items():
-            path = full(name)
-            if (file_hash(path) if os.path.isfile(path) else None) != digest:
+            if name not in seen:
+                path = full(name)
+                seen[name] = file_hash(path) if os.path.isfile(path) else None
+            if seen[name] != digest:
                 return False
     return all(os.path.isfile(os.path.join(BLOBS, d)) for d in record['outputs'].values())
 
@@ -161,8 +208,8 @@ def run(tool, args):
         digest = file_hash(path)
         blob = os.path.join(BLOBS, digest)
         if not os.path.exists(blob):
-            with open(path, 'rb') as f, open(blob, 'wb') as g:
-                g.write(f.read())
+            with open(path, 'rb') as f:
+                put(blob, f.read())
         saved[rel(path)] = digest
     names = {}
     for folder in listings:
@@ -170,7 +217,8 @@ def run(tool, args):
         mine = [os.path.relpath(p, folder).replace(os.sep, '/') for p in outputs
                 if p.startswith(folder + os.sep)]
         names[rel(folder)] = sorted(n for n in mine if n in have)
-    return {'modules': modules, 'inputs': {rel(p): d for p, d in sorted(inputs.items())},
+    packages = {p: version(p) for m, p in PACKAGES.items() if m in sys.modules}
+    return {'modules': modules, 'packages': packages, 'inputs': {rel(p): d for p, d in sorted(inputs.items())},
             'outputs': saved, 'listed': names, 'printout': tee.kept.getvalue()}
 
 
@@ -181,19 +229,22 @@ def main():
               if os.environ.get(v) and rel(os.environ[v]) != f'build/{name}/{name}.bin']
     key = hashlib.sha1(json.dumps([rel(tool)] + [rel(a) if os.path.exists(a) or a == args[-1] else a
                                                  for a in args] + others).encode()).hexdigest()[:16]
-    record_path = os.path.join(CACHE, f'{os.path.splitext(os.path.basename(tool))[0]}-{key}.json')
-    if os.path.exists(record_path):
-        with open(record_path) as f:
+    folder = os.path.join(CACHE, f'{os.path.splitext(os.path.basename(tool))[0]}-{key}')
+    os.makedirs(folder, exist_ok=True)
+    seen = {}
+    records = sorted((e for e in os.scandir(folder) if e.name.endswith('.json')), key=lambda e: -e.stat().st_mtime)
+    for e in records:
+        with open(e.path, encoding='utf-8') as f:
             record = json.load(f)
-        if up_to_date(record):
+        if up_to_date(record, seen):
             write_back(record)
+            for path in [e.path] + [os.path.join(BLOBS, d) for d in record['outputs'].values()]:
+                os.utime(path)          # in use: tools/housekeep.py goes by it
             print(f'({rel(tool)}: nothing it reads has changed, its {len(record["outputs"])} files '
-                  'written back from build/cache)')
+                  'written back from the main checkout\'s build/steps)')
             return
-    record = run(tool, args)
-    os.makedirs(CACHE, exist_ok=True)
-    with open(record_path, 'w') as f:
-        json.dump(record, f, indent=1)
+    data = json.dumps(run(tool, args), indent=1).encode()
+    put(os.path.join(folder, hashlib.sha1(data).hexdigest()[:16] + '.json'), data)
 
 
 if __name__ == '__main__':

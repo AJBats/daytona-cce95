@@ -6,12 +6,14 @@
 
 Nothing is ever removed unless the main folder has a file build/housekeep.on: without it every run is a dry run.
 
-Two things can go, and nothing else:
+Three things can go, and nothing else:
   - build/scratch/NAME, a test's output: after SCRATCH_DAYS in which nothing in it was written. When all the scratch
     folders together are over SCRATCH_GB, the ones idle longest go first, those written in the last BUSY_HOURS never.
   - build/disc_NAME and the build/cce_files_NAME it was made from, once tools/mkdisc.py recorded that it made them
     (record() below, build/made_discs in the main folder): DISC_DAYS after it was built. A disc that was copied,
     changed or given other files stays, and build/disc and build/cce_files always do.
+  - what tools/cached.py keeps in the main folder's build/steps, which any build can make again: a record unused for
+    STEP_DAYS, the ones unused longest when all of it is over STEPS_GB, and the contents no record left names.
 
 What stays all the same: a folder with a file called KEEP in it, one that a running program names or has open, and
 one that holds a git checkout. Links are taken away without touching what they lead to: a disc's audio tracks are
@@ -37,6 +39,8 @@ SCRATCH_DAYS = 3
 SCRATCH_GB = 5
 BUSY_HOURS = 2
 DISC_DAYS = 2
+STEP_DAYS = 14
+STEPS_GB = 1
 DUE_S = 3600
 HOUR = 3600
 DAY = 24 * HOUR
@@ -163,6 +167,41 @@ def as_made(made):
     return None
 
 
+# --- what tools/cached.py keeps -------------------------------------------------------------------
+
+def step_files(main_tree, now):
+    """[(path, bytes, why)] of the files under build/steps that can go: tools/cached.py touches a record and its
+    contents at every use. Nothing written or used in the last BUSY_HOURS goes: a build may be about to name it."""
+    top = os.path.join(main_tree, 'build', 'steps')
+    blobs, records = {}, []
+    if not os.path.isdir(top):
+        return []
+    for folder in (e for e in os.scandir(top) if e.is_dir() and not is_link(os.lstat(e.path))):
+        for e in os.scandir(folder.path):
+            st = os.lstat(e.path)
+            if folder.name == 'blobs':
+                blobs[e.name] = (e.path, st.st_size, st.st_mtime)
+            elif e.name.endswith('.json'):
+                with open(e.path, encoding='utf-8') as f:
+                    records.append((st.st_mtime, e.path, st.st_size, set(json.load(f)['outputs'].values())))
+    records.sort(reverse=True)          # used last first
+    go, kept, total = [], set(), 0
+    for used, path, size, names in records:
+        new = size + sum(blobs[n][1] for n in names - kept if n in blobs)
+        idle = now - used
+        if idle > STEP_DAYS * DAY:
+            go.append((path, size, f'a build step\'s record, unused for {idle / DAY:.1f} days'))
+        elif total + new > STEPS_GB * GB and idle > BUSY_HOURS * HOUR:
+            go.append((path, size, f'the kept build steps are over {STEPS_GB} GB and it was unused longest'))
+        else:
+            total += new
+            kept |= names
+    for name, (path, size, used) in blobs.items():
+        if name not in kept and now - used > BUSY_HOURS * HOUR:
+            go.append((path, size, 'no build step names it any more'))
+    return go
+
+
 # --- a run ----------------------------------------------------------------------------------------
 
 def plan(trees, now):
@@ -229,6 +268,13 @@ def sweep(trees, dry, now=None, commands=None):
             stay.append((path, size, 'a program has a file in it open'))
         else:
             gone.append((path, size, reason))
+    for path, size, reason in step_files(trees[0], now):
+        if not dry:
+            try:
+                os.remove(path)
+            except OSError:
+                continue                # open in a build, or gone already
+        gone.append((path, size, reason))
     if gone and not dry:
         with open(os.path.join(trees[0], 'build', 'housekeep.log'), 'a', encoding='utf-8') as f:
             for path, size, reason in gone:

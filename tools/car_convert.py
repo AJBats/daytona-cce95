@@ -7,6 +7,7 @@ chosen in car select (car_choice in docs/race_source.md); every car's own PLCARn
 as CCE shipped it for when CCE's is.
 
 usage: car_convert.py <dusa extracted dir> <cce extracted dir> <out dir>
+       car_convert.py --check     that the race's table of bodies agrees with the liveries (make check)
   Reads DUSA's POLYGON.BIN and TEX_PL.BIN and the paints of
   tools/liveries.py; writes the files under <out dir>/DAYTONA and lists
   them in its PATCHED.txt. Each is laid out in and padded to the size of
@@ -239,8 +240,9 @@ def check_bodies():
 
 
 def main():
+    if sys.argv[1:] == ['--check']:
+        return check_bodies()
     src, cce, dst = sys.argv[1], sys.argv[2], sys.argv[3]
-    check_bodies()
     poly = open(os.path.join(src, 'POLYGON.BIN'), 'rb').read()
     texpl = open(os.path.join(src, 'TEX_PL.BIN'), 'rb').read()
     os.makedirs(os.path.join(dst, 'DAYTONA'), exist_ok=True)

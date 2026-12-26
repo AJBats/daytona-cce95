@@ -1,5 +1,6 @@
 """Tests tools/housekeep.py, tools/disk_cap.py's limits, tools/logcap.py and tools/bot_med.py's homes on a throwaway
 repository with a worktree, in a temporary folder. usage: test_housekeep.py"""
+import json
 import os
 import subprocess
 import sys
@@ -148,6 +149,33 @@ class Case(unittest.TestCase):
         self.file(self.main, 'build', 'disc', 'track01.bin')
         hk.record(os.path.join(self.main, 'build', 'disc'), os.path.join(self.main, 'build', 'cce_files'))
         self.assertFalse(os.path.exists(os.path.join(self.main, 'build', 'made_discs')))
+
+    def step(self, name, days, *blobs):
+        steps = os.path.join(self.main, 'build', 'steps')
+        for b in blobs:
+            self.file(steps, 'blobs', b, size=400, days=days)
+        path = self.file(steps, 'tool-1', name + '.json', days=days)
+        with open(path, 'w') as f:
+            json.dump({'outputs': {'<out>/' + b: b for b in blobs}}, f)
+        self.age(path, days)
+        return [os.path.join(steps, 'blobs', b) for b in blobs] + [path]
+
+    def test_build_steps_go_when_unused(self):
+        old, new = self.step('old', 15, 'a', 'both'), self.step('new', 1, 'b', 'both')
+        self.sweep(dry=True)
+        self.assertTrue(all(map(os.path.exists, old + new)))
+        self.sweep()
+        self.assertEqual([os.path.exists(p) for p in old], [False, True, False])
+        self.assertTrue(all(map(os.path.exists, new)))
+
+    def test_build_steps_over_their_size_go_oldest_first(self):
+        old, new = self.step('old', 2, 'a'), self.step('new', 1, 'b')
+        was, hk.STEPS_GB = hk.STEPS_GB, 700 / hk.GB
+        try:
+            self.sweep()
+        finally:
+            hk.STEPS_GB = was
+        self.assertEqual([os.path.exists(p) for p in old + new], [False, False, True, True])
 
     def test_a_removal_cut_short_is_finished(self):
         left = self.scratch('old', 0) + hk.GOING
