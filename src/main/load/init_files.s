@@ -1,5 +1,6 @@
 /* init_files: CCE's 060191A8-0601925B
- * Sets the file library up for eight open files, empties the queue, prints LOAD INIT. */
+ * Sets the file library up for eight open files, empties the queue, prints LOAD INIT.
+ * The list of the disc's files is ours: 432 of them at DISC_DIRECTORY (src/shared.s), where CCE had 256 at 002FE800. */
     .global init_files
 init_files:
     mov.l r14, @-r15
@@ -42,12 +43,12 @@ init_files:
     mov #0x1, r3
     mov r2, r1
     mov.l r3, @r2
-    mov r1, r0
-    shll8 r3
+    mov #0x6C, r3  /* 432 entries */
+    shll2 r3
     mov #0x24, r2
     mov.l r3, @(4, r1)
     mov.l .L_pool_06019248, r3
-    mov.l r3, @(8, r0)
+    mov.l r3, @(8, r1)
     mov.l .L_watch_cd_drive_0601924C, r3
     jsr @r3
     mov.l r2, @r13

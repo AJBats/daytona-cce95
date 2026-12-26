@@ -97,6 +97,11 @@ ifdef REPLAY
 FILES := build/cce_files_replay
 DISC_OUT := build/disc_replay
 endif
+# make disc FULL=1 builds a disc with as many files as the game can find, in build/disc_full, for tools/files_test.py.
+ifdef FULL
+FILES := build/cce_files_full
+DISC_OUT := build/disc_full
+endif
 # The race program (DAYTONA/RACE.BIN) is built from src/race (docs/race_source.md).
 # make disc RACE=<race.bin> takes another build of it (tools/check_moves.py's, with its
 # .elf beside it), in build/disc_race.
@@ -189,6 +194,7 @@ disc: extract build/attract/dusa_cars.npz $(MAIN) $(RACE) $(MENU) $(NAME_BIN) $(
 	$(PY) tools/cave_check.py check extracted/cce $(FILES)
 	$(if $(TRACE),$(PY) tools/cpu_trace_build.py $(FILES))
 	$(if $(REPLAY),$(PY) tools/replay_build.py $(FILES))
+	$(if $(FULL),$(PY) tools/files_test.py fill $(FILES))
 	$(PY) tools/mkdisc.py "$(CCE_CUE)" $(FILES) $(DISC_OUT) --from "$(DUSA_CUE)" $(DUSA_TRACKS)
 
 # A disc with everything in our programs moved, in build/disc_moved (tools/move_prog.py): if the source

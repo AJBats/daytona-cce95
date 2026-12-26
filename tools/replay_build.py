@@ -31,7 +31,8 @@ AT, END = 0x06019000, 0x0601B000        # sectors are loaded whole, so both ends
 RACES = [('t7', 1), ('t7', 0), ('dino', 1), ('dino', 0)]        # course, 1 without the speedups
 TICKS = {'t7': 1300, 'dino': 1500}
 # Programs and files a race doesn't load. The main program (0) holds one address in the race program, the attract's file name.
-NOT_RACED = ('0', 'BKUP.BIN', 'CRASH.BIN', 'DEMOTTL.BIN', 'ENDING.BIN', 'NAME.BIN', 'NAMED.BIN', 'RESULT2P.BIN', 'SLCT.BIN')
+NOT_RACED = ('0', 'BKUP.BIN', 'CRASH.BIN', 'DEMOTTL.BIN', 'ENDING.BIN', 'NAME.BIN', 'NAMED.BIN', 'OPT.DAT', 'RESULT2P.BIN',
+             'SLCT.BIN')
 COURSES = ['t7', 'dino', 'sea', 'np', 'desert']
 
 
@@ -88,22 +89,16 @@ def add(files, name, data):
     open(listing, 'w').write(''.join(n + '\n' for n in sorted(have)))
 
 
-def make_room(files):
-    """The game's table of the disc's directory holds 256 files (DISC_DIRECTORY, at the end of work RAM low), and
-    our disc has 252. The replays' files take the places of cars nobody drives here."""
-    listing = os.path.join(files, 'PATCHED.txt')
-    have = open(listing).read().split()
-    keep = [n for n in have if not re.match(r'DAYTONA/PLCAR5[5-8]\.', n)]
-    assert len(keep) < len(have), 'PLCAR55 to PLCAR58 are not among the files'
-    open(listing, 'w').write(''.join(n + '\n' for n in keep))
-
-
 def second_race(files, before):
     """The other race program as RACB.BIN, with its own files where they differ."""
     there = os.path.join(before, 'files')
     race = open(os.path.join(there, 'DAYTONA', 'RACE.BIN'), 'rb').read()
     read = lambda d, n: open(os.path.join(d, n), 'rb').read()
-    ours, own = {}, []
+    for was, name in ((0x002FE7C0, 'SHARED_STEERING'), (0x002FE7C2, 'SHARED_EDIT_LAYOUTS')):
+        was = struct.pack('>I', was)            # where that program knew the save's extra part
+        assert race.count(was) == 1, name
+        race = race.replace(was, struct.pack('>I', shared_syms.names()[name]))
+    own = []
     for n in open(os.path.join(there, 'PATCHED.txt')).read().split():
         if n.startswith('DAYTONA/') and n != 'DAYTONA/RACE.BIN' and n[8:] not in NOT_RACED \
                 and read(there, n) != read(files, n):
@@ -132,7 +127,6 @@ def main():
     a = ap.parse_args()
     os.makedirs(WORK, exist_ok=True)
     found = hooks(a.files)              # before the doors go into the main program's constants, at boot
-    make_room(a.files)
     second_race(a.files, a.before)
     defs = [('REPLAY', 1), ('REPLAY_AT', AT), ('LOAD_FILE', main_syms.at('load_file'))]
     doors, rows, now, before = cpu_trace_build.build(

@@ -49,19 +49,6 @@ tools/replay_build.py takes it from build/race_old: race.elf, and the disc's fil
 commit 873e2f5 built by its own tools/build_race.py into build/race_old/race.bin, then `make disc RACE=build/race_old/race.bin`,
 the files of build/cce_files_race copied to build/race_old/files, and build/ground's six uncut files over its CS*_COL.BIN.
 
-## The disc is nearly full of files
-
-The limit is ours, not the disc's or the console's. The file library copies the folder DAYTONA into a table in RAM
-(DISC_DIRECTORY, 002FE800 to the end of work RAM low): 256 entries of 24 bytes, set in src/main/load/init_files.s. It holds 254:
-the folder's own two, 112 of the cars (PLCAR 56, HOOD 32, EMCAR 8, two .BIN for each of the eight cars), 73 of the courses
-(CS, COURSE, OTLINE, START), 21 of MES, and 46 programs, menu pages, sounds and others. A file past 256 isn't found, and the game goes back to the console's menu. This disc leaves out the cars PLCAR55
-to PLCAR58, which nobody drives in it.
-
-Read in the source, not tried: the library takes the count from init_files (gfs_directory_record) and has no 256 of its own.
-The 4.1 KB before the table (002FD732 to 002FE7BF) are free, so a table from 002FD780 would hold 432. In its way are the
-save's 64 bytes at 002FE7C0 (SHARED_STEERING, SHARED_EDIT_LAYOUTS), which move, and the start's clearing of 002FC000 to
-002FE7FF, which has to end before the table.
-
 ## In Mednafen, 2026-12-25
 
 Two runs, with the CPUs at the Saturn's calibrated speed (1350 1380) and faster (700 700). Every race ended the same in both runs
@@ -95,5 +82,6 @@ One run of tools/replay_hw.py, 0108878, nobody at the console. Every race ended 
 
 The means of work are within 2% of Mednafen's at 1350 1380. Late on Three Seven with the speedups: ticks 31, 82 and 87.
 
-The results screen rolled up the picture, a different way in every shot, though each was readable. Whether the races rolled too
-isn't known: no picture of one was kept. src/crash.c sets the screen up the same way.
+The results screen rolled up the picture, a different way in every shot, though each was readable. It wrote 0 to TVMD before
+each page, which is the 320-dot width while the clock is the 352-dot one's; now it writes the mode once, in the VBlank, and hides a
+page with BGON while it draws.

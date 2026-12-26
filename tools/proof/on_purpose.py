@@ -38,6 +38,9 @@ CHANGES = (
     # same ones; CCE's test of a piece still has the last word, and is in the proof.
     ('ground_find', 0x2C, '{bra ground_find_in_list}', '{bra ground_find_near}',
      'the piece of ground under a point is looked for in cut squares (src/race/course/ground_find_near.s)'),
+    # The save's extra part made room for a longer list of the disc's files (src/shared.s, DISC_DIRECTORY).
+    ('steering_choice_steer_model', 0x3C, '002f e7c0', '002f d740', 'the STEERING choice is kept in another place'),
+    ('edit_keys_edit_fill', 0x1E4, '002f e7c2', '002f d742', 'the EDIT layouts are kept in another place'),
 )
 
 
