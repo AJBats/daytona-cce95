@@ -33,7 +33,7 @@ lane, and 896 is the middle.
 | 0x95A0, 0x8298 | **The catch-up's limits.** The arcade counts the cars in the player's view, up to 256 m ahead, and divides by 4 (Dinosaur: 2). 0 gives 63 segments either way, then 32, then 16 ahead and 8 behind, 8 and 2, 2 and 0, and from 5 on none. So a pack in view comes apart. The difficulty setting only picks the time limits |
 | 0x15D64 | **Spins ahead.** With fewer than 12 cars in view (Dinosaur: 6), once a car's lap count passes 4 on the beginner course and 2 on the others, a class 0 car 8 to 88 m ahead of the player spins, at most one every 320 ticks. Seaside has two laps, so there it never happens |
 | 0x15BE0 | **Off the road.** A car on grass at more than 100, 200 or 300 km/h by its class spins, and goes on 50 km/h slower than the player. One that meets ground of another kind, taken here for the walls, at more than 240 (class 0) or 310 km/h flips |
-| 0x15508 | **Contacts.** Two cars that touch at a difference of 100 km/h (85 after the first lap) both spin; at 158 they flip. With the player 120 and 160 (155) |
+| 0x15508 | **Contacts.** Two cars that touch at a difference of 100 km/h (85 after the first lap) both spin; at 158 they flip. With the player 120 and 160 (155), counted along the way the player goes, and only when the player's own front hits (0x281 of a car is 3 for its front, 1 its rear, 0 and 2 its sides): a car that runs into the player only pushes. Nor does a car that is spinning already count, nor any for 224 ticks after the player's last spin or flip (0x501124) |
 | 0x15200, 0x15954 | **The shove.** A car that was hit slides on for 24 ticks, x0.75 a tick, and leaves its lane for 16 |
 
 Tables: the grid is at 0x0281E3D4, 48 bytes a car: path +32, speed +40 (km/h), class +44. Only four cars of Three Seven's 39
@@ -71,6 +71,19 @@ don't do this when machines are linked either, so there the cars stay exactly CC
 Everything comes from the race's own state, so a replay should go as the race did. That hasn't been checked yet.
 
 It takes some 0.75 ms of the master CPU in a tick of 33.3 ms on Three Seven Speedway with its 39 cars, in Mednafen slowed to the Saturn.
+
+## Hits staged on both, December 26, 2026
+
+In MAME, a car put behind the player 130 and 200 km/h faster pushed the player forward and nothing spun, each time; the
+player driven into a car that much slower spun both. Ours, a car put 6 m behind the player or 7 m ahead, on Three Seven's straights:
+
+| | touched | the player spun or flipped |
+|---|---|---|
+| from behind, 130 to 200 km/h faster | 9 | 0 |
+| the player into a car 130 km/h slower | 3 | 2 spins |
+| 160 and 200 km/h slower | 4 | 3 flips |
+
+The two that touched and didn't crash caught the car's side. Before that day's fix the speed alone decided, so a fast car from behind flipped the player.
 
 ## Races of the test driver, December 25, 2026
 

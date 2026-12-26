@@ -86,6 +86,7 @@ typedef struct {
 #define PLAYER_SPIN_OUT PLAYER[0xB0 / 4]
 #define PLAYER_FLIP PLAYER[0xB4 / 4]
 #define PLAYER_SPINS 0x30000000
+#define PLAYER_FLIPS 0x800
 #define PLAYER_EVENTS PLAYER[0x30 / 4]
 #define PLAYER_IMPACT_SIDES PLAYER[0x128 / 4]
 
@@ -112,6 +113,8 @@ extern struct {
     u8 in_view;                 /* how many cars the player had in view last tick */
     s8 found;                   /* 1 once the player's point has been looked for */
     s8 ahead;                   /* how many cars were ahead of the player last tick */
+    u8 pad[0x100 - 16];
+    u8 crash_wait;              /* in the second car's record: ticks before a contact may crash the player again */
 } ARCADE_AI asm("ARCADE_AI");
 
 /* A car near the player, or the player, in the order they run */
@@ -342,6 +345,10 @@ void arcade_ai(void)
     cos = cosine(ARCADE_AI.yaw);
     if (ARCADE_AI.spin_wait)
         ARCADE_AI.spin_wait--;
+    if (PLAYER_SPIN_OUT || PLAYER_FLIP)
+        ARCADE_AI.crash_wait = TICKS(224);
+    else if (ARCADE_AI.crash_wait)
+        ARCADE_AI.crash_wait--;
     for (step = 0, k = ARCADE_AI.in_view; step < 5 && k >= view_step[course]; step++)
         k -= view_step[course];
 
@@ -469,29 +476,42 @@ void arcade_shoved(const Contact *c)
     c->car->shove_z = clamp((c->z >> 4) * 21 >> 4, -SHOVE_MOST, SHOVE_MOST);
 }
 
-/* The same for one with the player's car, and whether the two spin or flip: the arcade's 0x15508. CCE spins the
- * player alone at 150 km/h and flips at 300. */
+/* The same for one with the player's car, and whether the two spin or flip: the arcade's 0x15508. There only the
+ * player's own front starts a crash (0x1560C), not a car that hits it from behind or the side, nor one that is
+ * spinning already, nor any for 224 ticks after the last crash (0x501124). CCE spins the player alone at 150 km/h
+ * and flips at 300. */
+#define FRONT FIXED(3)          /* a car's length less its width, by car_radius: farther ahead than aside by this is the front */
 void arcade_player_contact(Contact *) asm("arcade_player_contact");
 void arcade_player_contact(Contact *c)
 {
     Car *car = c->car;
-    s32 turn = PLAYER_TRAVEL - car->yaw, closing, mine = PLAYER_KMH << 16;
+    s32 turn, closing, sin, cos, x, z, front, side;
 
     if (!ARCADE_AI.found)
         return;
     arcade_shoved(c);
-    /* the difference of their velocities */
-    closing = distance(mine - multiply(car->speed, cosine(turn)), multiply(car->speed, sine(turn))) >> 16;
-    if (closing < 120 || PLAYER_SPIN_OUT || PLAYER_FLIP || car->spin || car->flip)
+    c->what = 0;
+
+    /* how fast the player runs up to it, and where it was a tick ago, before they touched */
+    turn = PLAYER_TRAVEL - car->yaw;
+    closing = (PLAYER_KMH << 16) - multiply(car->speed, cosine(turn));
+    sin = sine(PLAYER_TRAVEL);
+    cos = cosine(PLAYER_TRAVEL);
+    x = car->x - PLAYER_X;
+    z = car->z - PLAYER_Z;
+    front = multiply(z, cos) - multiply(x, sin) + multiply(closing, FIXED(1 / 108.0));
+    side = multiply(x, cos) + multiply(z, sin);
+    closing = absolute(closing) >> 16;
+    PLAYER_EVENTS &= ~(PLAYER_SPINS | PLAYER_FLIPS);
+    if (closing < 120 || front - absolute(side) < FRONT || ARCADE_AI.crash_wait || PLAYER_SPIN_OUT || PLAYER_FLIP || car->spin || car->flip)
         return;
-    PLAYER_EVENTS &= ~PLAYER_SPINS;
     if (closing >= (ARCADE_AI.lap <= 0 ? 160 : 155)) {
         c->what = FLIP;
-        PLAYER_EVENTS |= 0x800;
+        PLAYER_EVENTS |= PLAYER_FLIPS;
         PLAYER_IMPACT_SIDES = 0x3C0;
     } else {
-        s32 side = car->across > ARCADE_AI.across;
-        c->what = SPIN | side;
-        PLAYER_EVENTS |= side ? 0x28000000 : 0x18000000;
+        s32 left = car->across > ARCADE_AI.across;
+        c->what = SPIN | left;
+        PLAYER_EVENTS |= left ? 0x28000000 : 0x18000000;
     }
 }
