@@ -169,7 +169,8 @@ def run(a):
     out = os.path.join(OUT, a.name)
     m = Mednafen(a.cue, 'trace_' + a.name)
     try:
-        race_state(m, a.course, os.path.join(ROOT, 'build', 'scratch', 'cpu_med', 'states_' + a.name))
+        race_state(m, a.course, os.path.join(ROOT, 'build', 'scratch', 'cpu_med', 'states_' + a.name), a.skill)
+        print('  difficulty', m.word(0x002FC39A, '>B'), flush=True)
         driver = Driver(m, race, os.path.join(ROOT, 'build', 'bot_lines', a.course + '.csv'))
         for _ in range(900):
             if m.word(race['RACE_STATE'], '>B') == 1:
@@ -221,6 +222,7 @@ def run(a):
     late = [i for i, n in enumerate(fields) if n > 2]
     print(f'{a.name}: {len(late)} of {a.ticks} ticks late, in the emulator\'s count of fields: {late}')
     if a.bare:
+        print('the longest tick, in fields:', max(fields))
         print('place, cars in view there:', [notes[i][2:] for i in late])
         return
     json.dump({'name': a.name, 'course': a.course, 'stages': stages, 'fields': fields, 'notes': notes,
@@ -344,6 +346,7 @@ def main():
     r.add_argument('name')
     r.add_argument('--course', default='t7')
     r.add_argument('--ticks', type=int, default=1200)
+    r.add_argument('--skill', type=int, help='Options > DIFFICULTY before the race loads: 0 to 2, 3 the arcade\'s cars')
     r.add_argument('--level', type=int, help='0 easy, 1 normal, 2 hard; the menu\'s without it')
     r.add_argument('--place', type=int, help='stay in the pack: no gas while the player is in a better place than this')
     r.add_argument('--bare', action='store_true')
