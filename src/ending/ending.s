@@ -7,6 +7,7 @@
     .include "src/ending/ending/ending_frame.s"
     .include "src/ending/ending/put_piece.s"
     .include "src/ending/ending/clear_words.s"
+    .include "src/ending/ending/skip_credits.s"
     .include "src/ending/screen/setup_screen.s"
     .include "src/ending/fade/fade_step.s"
     .include "src/ending/fade/start_fade_in.s"
