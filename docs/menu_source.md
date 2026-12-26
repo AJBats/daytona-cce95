@@ -29,6 +29,7 @@ camera, race and draw hold what the menu shares with the race. asm holds what ha
 
 | Change | What it does |
 |---|---|
+| arcade_skill | Options > DIFFICULTY has a fourth value, ARCADE: the arcade's computer cars (docs/arcade_ai.md) |
 | attract_menu | Options > Sound > ATTRACT: ORIGINAL or CCE |
 | attract_save_slct | keeps the attract choice in the save |
 | bgm_menu | the BGM list with the '95 songs |

@@ -32,6 +32,13 @@ race_records_setup:
     mov.l .L_pool_0602B310, r1
     sts macl, r0
     mov.b @r1, r2
+    /* == Ultimate: arcade_ai == */
+    mov #3, r3  /* DIFFICULTY : ARCADE has normal's time */
+    cmp/eq r3, r2
+    bf .L_arcade_skill_time
+    mov #1, r2
+.L_arcade_skill_time:
+    /* CCE's again */
     exts.b r0, r0
     mov r2, r1
     shll2 r2

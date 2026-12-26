@@ -3,9 +3,13 @@
 
     .balign 4
     /* == Ultimate: arcade_ai == */
-    /* Before a tick of the computer's cars: arcade_ai in one player's race against them, once the
-     * player drives and while nothing else does. */
+    /* Before a tick of the computer's cars: arcade_ai in one player's race against them at DIFFICULTY : ARCADE (3), once
+     * the player drives and while nothing else does. */
 arcade_ai_tick:
+    mov.l .L_pool_arcade_ai_skill, r0
+    mov.b @r0, r0
+    cmp/eq #3, r0
+    bf .L_arcade_ai_none
     mov.l .L_pool_arcade_ai_mode, r0
     mov #2, r1
     mov.b @r0, r0
@@ -119,6 +123,8 @@ ___ashiftrt_r4_8:
     rts
     shar r4
     .balign 4
+.L_pool_arcade_ai_skill:
+    .4byte SHARED_SKILL
 .L_pool_arcade_ai_mode:
     .4byte SHARED_MODE
 .L_pool_arcade_ai_attract:

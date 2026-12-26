@@ -786,6 +786,30 @@ DAT_06030F18:
     bra .L_06030DBC
     nop
 .L_060312B2:
+    /* == Ultimate: arcade_skill == */
+    /* DIFFICULTY's fourth value, ARCADE, isn't behind the other three but at the table's end, so CCE's code has just
+     * lit the word that is there, the next row's name. */
+    mov #0x40, r1
+    mov.b @(3, r13), r0
+    cmp/eq #3, r0
+    bf/s .L_arcade_skill_light
+    shll r1  /* not chosen */
+    mov r7, r1
+    mov.b @r12, r0
+    cmp/eq #0xD, r0
+    bf .L_arcade_skill_light
+    mov #0x70, r0
+    shll r0
+    mov.w r7, @(r0, r5)
+    mov r14, r1
+.L_arcade_skill_light:
+    mov #0x43, r0
+    shll2 r0
+    shll r0
+    mov.w r1, @(r0, r5)
+    add #0xC, r0
+    mov.w r1, @(r0, r5)
+    /* CCE's again */
     add #0x38, r15
     mov.l .L_pool_060312CC, r3
     mov.l .L_draw_option_rows_060312C8, r4
