@@ -6,7 +6,8 @@
  *   0000  the vectors
  *   0416  errors and the results of the tests, for the main CPU
  *   0480  switches from the main CPU: 0483 mono, 0488 direction, distance and height
- *   04E0  bit 7: commands wait. 04E1 parts of the main loop off, 04E2 MIDI channel
+ *   04E0  bit 7: commands wait. 04E1 parts of the main loop off, 04E2 MIDI channel, 04E3 not 0: the sound file
+ *         is all in, ours
  *   0500  the sound map in use: 32 places of 8 bytes, address and size of a tone bank, song bank, effect or mixer
  *   0700  eight places for commands, 16 bytes each
  *   0780  what each sequence does, and its error. 0790 the output's level, 07A0 how far command 85's sounds are
