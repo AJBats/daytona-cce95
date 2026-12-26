@@ -140,9 +140,9 @@ static const u8 spacing[5] = {24, 25, 45, 44, 31};
 /* Segments to the player that count for the catch-up, ahead of the player and behind (0x230DE8). The more cars
  * the player has in view, the less of it there is, so that a pack comes apart: the arcade's 0x8298, 0x95A0. */
 static const s8 limits[6][2] = {{-63, 63}, {-32, 32}, {-16, 8}, {-8, 2}, {-2, 0}, {0, 0}};
-/* Cars in view to a step of the limits: the arcade's 4 or 2 (0x8410), and for the two courses it hasn't got,
- * that of its own course with as many cars */
-static const u8 view_step[5] = {4, 2, 4, 2, 2};
+/* Cars in view to a step of the limits: the arcade's 4 on Three Seven and Dinosaur Canyon (0x8410). On Sea-Side it
+ * has 2; 4 is kept there for the race it gives. The arcade hasn't got the last two. */
+static const u8 view_step[5] = {4, 4, 4, 2, 2};
 #define VIEW FIXED(256)         /* how far ahead a car counts as in view */
 /* km/h to add by place: the car just ahead of the player, the player, the six behind (0x230DB6) */
 static const s8 by_place[8] = {8, 0, 8, 2, -8, -8, -8, -6};
