@@ -46,7 +46,7 @@ link_buckets_slave:
 .L_pool_notes:
     .4byte BUCKET_NOTES
 .L_pool_notes_split:
-    .4byte BUCKET_NOTES + 768  /* the master links the depths before it, the slave those from it on: about as much work */
+    .4byte BUCKET_NOTES + 896  /* the master links the depths before it, the slave those from it on: about as much work */
 .L_pool_master_first:
     .4byte COMMANDS_LINK + 0x1BC * 8  /* the link of the command its half begins with */
 .L_pool_060478B0:

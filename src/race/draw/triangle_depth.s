@@ -88,3 +88,4 @@ triangle_depth:
     .2byte .L_06045DAA - .L_base_06045DFC
     .2byte .L_06045DB8 - .L_base_06045DFC
     .2byte .L_06045DCC - .L_base_06045DFC
+    .balign 4

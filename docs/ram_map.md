@@ -105,13 +105,13 @@ and that no two things share a place without saying when.
 | 06028000 | 06035F53 | 56 KB | the backup check | The program that is loaded, with its variables (OVERLAY). |
 | 06028000 | 0603D61B | 86 KB | the name entry | The program that is loaded, with its variables (OVERLAY). |
 | 06028000 | 06052F03 | 172 KB | the menu | The program that is loaded, with its variables (OVERLAY). |
-| 06028000 | 06056A57 | 187 KB | the race | The program that is loaded, with its variables (OVERLAY). |
+| 06028000 | 06057767 | 190 KB | the race | The program that is loaded, with its variables (OVERLAY). |
 | 06028000 | 060920AF | 424 KB | the two-player result | The program that is loaded, with its variables (OVERLAY). |
 | 0602FE08 | 060FFBFF | 831 KB | the staff roll | **Free:** behind the program. |
 | 06035F54 | 0609FFFF | 424 KB | the backup check | **Free:** the room it can grow in. |
 | 0603D61C | 060577FF | 104 KB | the name entry | **Free:** the room it can grow in. |
 | 06052F04 | 0609FFFF | 308 KB | the menu | **Free:** the room the menu can grow in. |
-| 06056A58 | 060577FF | 3.4 KB | the race | **Free:** the room the race can grow in, code and variables together. |
+| 06057768 | 060577FF | 152 | the race | **Free:** the room the race can grow in, code and variables together. |
 | 06057800 | 060578BF | 192 | the race | What the drawing needs, the master CPU's: the lens, the light, the clipping, where the next commands go (RENDER_MASTER). |
 | 06057800 | 06057CBF | 1.2 KB | the name entry | What the drawing needs, as in the race: this program draws its letters in 3D (RENDER_MASTER, RENDER_SLAVE, the cut corners between). |
 | 060578C0 | 060578FF | 64 | the race | **Free:** behind it. |
@@ -129,8 +129,11 @@ and that no two things share a place without saying when.
 | 0605C000 | 0605FFFF | 16 KB | the race | The slave CPU's (POINTS_SLAVE). |
 | 06060000 | 06064FFF | 20 KB | the race | The drawing order: 2560 depths of 8 bytes, the first command of the master's list and of the slave's (BUCKETS). The second view's from 06062800. |
 | 06060000 | 06064FFF | 20 KB | the name entry | The drawing order (BUCKETS). |
-| 06065000 | 06068FFF | 16 KB | the race | Whether a depth has anything, a byte for each CPU (BUCKET_FLAGS). |
+| 06065000 | 0606500B | 12 | the race | **Free:** between the drawing order and its notes. |
 | 06065000 | 06068FFF | 16 KB | the name entry | Whether a depth has anything (BUCKET_FLAGS). Not seen used here. |
+| 0606500C | 0606500F | 4 | the race | Never 0: it stops the search for noted depths (src/race/draw/bucket_scan.s). |
+| 06065010 | 06065A0F | 2.5 KB | the race | A note for each of the 2560 depths, 1 if it has a command, from either CPU (BUCKET_NOTES). |
+| 06065A10 | 06068FFF | 13 KB | the race | **Free:** the rest of what CCE kept for flags of the depths (BUCKET_FLAGS). |
 | 06069000 | 0609FFFF | 220 KB | the name entry | **Free:** behind it. |
 | 06069000 | 060E8EE7 | 512 KB | the race | The models (MODELS), file after file: the course's, its objects', the men of the pit crew, each player's car, the computer's cars. The course's own come to 060E8EE7 on course 2; the other courses end between 060A17C4 and 060C1EA4. |
 | 060920B0 | 0609AFFF | 36 KB | the two-player result | **Free:** the room it can grow in. The file fills it with zeros. |
@@ -301,13 +304,15 @@ Nothing in the source uses these, and the recording saw nothing use them. A plac
 | 06035F54 | 0609FFFF | 424 KB | the backup check | the room it can grow in. |
 | 0603D61C | 060577FF | 104 KB | the name entry | the room it can grow in. |
 | 06052F04 | 0609FFFF | 308 KB | the menu | the room the menu can grow in. |
-| 06056A58 | 060577FF | 3.4 KB | the race | the room the race can grow in, code and variables together. |
+| 06057768 | 060577FF | 152 | the race | the room the race can grow in, code and variables together. |
 | 060578C0 | 060578FF | 64 | the race | behind it. |
 | 06057A30 | 06057BFF | 464 | the race | behind them. |
 | 06057CC0 | 06057CFF | 64 | the race | behind it. |
 | 06057CC0 | 06057CFF | 64 | the name entry | behind it. |
 | 06057E30 | 06057FFF | 464 | the race | behind them. |
 | 06057E30 | 06057FFF | 464 | the name entry | behind them. |
+| 06065000 | 0606500B | 12 | the race | between the drawing order and its notes. |
+| 06065A10 | 06068FFF | 13 KB | the race | the rest of what CCE kept for flags of the depths (BUCKET_FLAGS). |
 | 06069000 | 0609FFFF | 220 KB | the name entry | behind it. |
 | 060920B0 | 0609AFFF | 36 KB | the two-player result | the room it can grow in. The file fills it with zeros. |
 | 0609B310 | 060FFBFF | 402 KB | the two-player result | behind the program. |
@@ -344,7 +349,7 @@ Empty stretches in a program's own file. The code behind them can move up if the
 
 | From | To | Bytes | Program | Behind | |
 |---|---|---|---|---|---|
-| 06050398 | 06051607 | 4.6 KB | the race | program_end | Free: room for code. The variables behind it stay where they are until it is full (src/race/race.ld). |
+| 06052318 | 06052317 | 0 | the race | program_end | Free: room for code. The variables behind it stay where they are until it is full (src/race/race.ld). |
 | 0603DAD8 | 0604DC2F | 64 KB | the menu | records_window_bottom | Nothing leads here. The recording saw it cleared when the menu starts and never read. |
 | 0603CE70 | 0603D64C | 2.0 KB | the menu | course_ticks_unused | The same. |
 | 060317E8 | 060353AB | 15 KB | the backup check | colour_cycles_1 | Colour cycles that only unused functions fill. |

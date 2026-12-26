@@ -42,7 +42,7 @@ link_commands_two_player_slave:
 .L_pool_notes_two_player:
     .4byte BUCKET_NOTES
 .L_pool_notes_split_two_player:
-    .4byte BUCKET_NOTES + 544  /* nearer than with one player: each view shows less of the course */
+    .4byte BUCKET_NOTES + 576  /* nearer than with one player: each view shows less of the course */
 .L_pool_first_view_master:
     .4byte COMMANDS_LINK + 0x1BC * 8  /* the link the first view's near part begins with */
 .L_pool_second_view_master:
