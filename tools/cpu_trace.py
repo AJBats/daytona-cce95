@@ -1,6 +1,6 @@
 """Every stage of every race tick on both CPUs, timed over whole laps on a trace disc (make disc TRACE=1).
 
-usage: cpu_trace.py run CUE NAME [--course t7] [--ticks 1200] [--shots]
+usage: cpu_trace.py run CUE NAME [--course t7] [--ticks 1200] [--level 1] [--place 15] [--shots]
          races on the pad in Mednafen (tools/cpu_med.py) from GO on, reads the CPUs' rings as it goes:
          build/cpu_trace/NAME.json with the stamps in NAME.bin (1 MB a lap), and the report of `show`
          --bare: the same race with nothing stamped, on any disc: only the late ticks, to see that the trace costs none
@@ -175,10 +175,13 @@ def run(a):
             if m.word(race['RACE_STATE'], '>B') == 1:
                 break
             m.frames(4)
+        if a.level is not None:
+            m.send(f'poke {race["AI_LEVEL"]:08X} {a.level:02X}', 'ok poke')
         if not a.bare:
             m.send(f'poke {places["trace_on"]:08X} 00 00 00 01', 'ok poke')
         lanes = [Lane(stages, RINGS), Lane(stages, RINGS + RING)]
         notes, fields = [], []
+        arcade = race.get('ARCADE_AI')          # its last 4 bytes: spin_wait, in_view, found, ahead
         count = symbols(os.path.join(a.elfs, 'main', 'main.elf'))['frame_count']
         ticks_run = m.word(count)
 
@@ -192,7 +195,13 @@ def run(a):
         collect()
         for tick in range(a.ticks):
             x, z, kmh = driver.step()
-            notes.append([driver.at, kmh])
+            if arcade:
+                view, _, ahead = m.read(arcade + 13, 3)
+                if a.place and ahead + 1 < a.place:
+                    driver.hold(driver.held - {'B'})
+                notes.append([driver.at, kmh, ahead + 1, view])
+            else:
+                notes.append([driver.at, kmh])
             m.frames(2)
             n = 2
             while m.word(count) == ticks_run and n < 20:
@@ -203,7 +212,7 @@ def run(a):
             if tick % 20 == 19:
                 collect()
             if tick % 200 == 0:
-                print(f'  tick {tick}: {kmh} km/h, point {driver.at} of {len(driver.line)}', flush=True)
+                print(f'  tick {tick}: {kmh} km/h, point {driver.at} of {len(driver.line)}; place, cars in view {notes[-1][2:]}', flush=True)
                 if a.shots:
                     m.shot(f'{out}_{tick}.png')
         collect()
@@ -212,6 +221,7 @@ def run(a):
     late = [i for i, n in enumerate(fields) if n > 2]
     print(f'{a.name}: {len(late)} of {a.ticks} ticks late, in the emulator\'s count of fields: {late}')
     if a.bare:
+        print('place, cars in view there:', [notes[i][2:] for i in late])
         return
     json.dump({'name': a.name, 'course': a.course, 'stages': stages, 'fields': fields, 'notes': notes,
                'stamps': [len(lane.raw) for lane in lanes]}, open(out + '.json', 'w'))
@@ -283,6 +293,15 @@ def report(d, worst):
         v = [r[key] for r in rows]
         print(f'  {what:20} {sum(v) / n:6.2f}  {percentile(v, .5):6.2f} {percentile(v, .9):6.2f} {percentile(v, .99):6.2f} '
               f'{max(v):6.2f}')
+    if rows[0]['note'] and len(rows[0]['note']) > 3:
+        print('  by the cars the player has in view: ticks, late, ms of master work, done after, slave work, idle')
+        for lo in range(0, 40, 4):
+            some = [i for i, r in enumerate(rows) if lo <= r['note'][3] < lo + 4]
+            if some:
+                of = lambda f: sum(f(i) for i in some) / len(some)
+                print(f"    {lo:2} to {lo + 3:2}: {len(some):5} {sum(rows[i]['ms'] > 2.5 * FIELD for i in some):4} "
+                      f"{of(lambda i: parts['m'][i][0]):6.2f} {of(lambda i: rows[i]['done']):6.2f} "
+                      f"{of(lambda i: parts['s'][i][0]):6.2f} {of(lambda i: rows[i]['idle']):6.2f}")
     for i, r in enumerate(rows):
         if r in late[:20]:
             print(f"    late: tick {i}: master done after {r['done']:.1f}, {r['m'].get('wait_slave', 0):.1f} of it "
@@ -302,7 +321,7 @@ def report(d, worst):
     for i in top[:worst]:
         r = rows[i]
         print(f"    tick {i}: {r['ms']:.1f} ms; master {parts['m'][i][0]:.1f} work; slave {parts['s'][i][0]:.1f} work, "
-              f"{parts['s'][i][1]:.1f} idle; point, km/h {r['note']}")
+              f"{parts['s'][i][1]:.1f} idle; point, km/h, place, cars in view {r['note']}")
 
 
 def compare(a, b):
@@ -325,6 +344,8 @@ def main():
     r.add_argument('name')
     r.add_argument('--course', default='t7')
     r.add_argument('--ticks', type=int, default=1200)
+    r.add_argument('--level', type=int, help='0 easy, 1 normal, 2 hard; the menu\'s without it')
+    r.add_argument('--place', type=int, help='stay in the pack: no gas while the player is in a better place than this')
     r.add_argument('--bare', action='store_true')
     r.add_argument('--shots', action='store_true')
     r.add_argument('--elfs', default=os.path.join(ROOT, 'build'))
