@@ -169,7 +169,7 @@ def run(a):
     out = os.path.join(OUT, a.name)
     m = Mednafen(a.cue, 'trace_' + a.name)
     try:
-        race_state(m, a.course, os.path.join(ROOT, 'build', 'cpu_med', 'states_' + a.name))
+        race_state(m, a.course, os.path.join(ROOT, 'build', 'scratch', 'cpu_med', 'states_' + a.name))
         driver = Driver(m, race, os.path.join(ROOT, 'build', 'bot_lines', a.course + '.csv'))
         for _ in range(900):
             if m.word(race['RACE_STATE'], '>B') == 1:

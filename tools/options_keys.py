@@ -13,7 +13,7 @@ their TYPE with up and down (002FD72B + 3 x player + device, the device as
 the page counts it: 0 pad, 1 Arcade Racer or Mission Stick, 2 3D pad), and
 A, B, C or Start on the first pad leaves.
 
-STEERING: left and right step it (002FE7C0 + player, src/main/load/ext_pack.s), on
+STEERING: left and right step it (002FD740 + player, src/main/load/ext_pack.s), on
 the pad, the 3D pad or the Arcade Racer, whose wheel sets left and right
 when turned. Its value blinks between arrows, as DUSA's TYPE on its own Key
 Configuration (8 frames on, 8 off); their dark edge is as thick as the
@@ -30,7 +30,7 @@ it: its label pulses and the arrows blink by it, bracketing its key and job
 left and right, and the paddles are buttons like the rest. The jobs are the
 labels' own: NOT USED, ACCEL, BRAKE, SHIFT UP, SHIFT DOWN, GEAR 1-4, UP VIEW,
 DOWN VIEW, VIEW 1-4. A layout is kept per player and device in the save
-(002FE7C2 + 5 x (3 x player + device), docs/backup.md): a job code a button,
+(002FD742 + 5 x (3 x player + device), docs/backup.md): a job code a button,
 4 bits, 0 meaning TYPE E's job. While a player edits, the page sees none of
 their buttons, so A, B and C don't leave; on EDIT, Start edits instead of
 leaving.
@@ -464,7 +464,7 @@ kl_left_a:
 kl_right_a:
     .long  0x8000
 choice_at_a:
-    .long  0x002FE7C0
+    .long  0x002FD740
 types_at_a:
     .long  0x002FD72B
 
@@ -1035,9 +1035,9 @@ labels_at:
 types_at:
     .long  0x002FD72B
 choice_at:
-    .long  0x002FE7C0
+    .long  0x002FD740
 layouts_at:
-    .long  0x002FE7C2
+    .long  0x002FD742
 sound_at:
     .long  MAIN_play_sound
 text_at:

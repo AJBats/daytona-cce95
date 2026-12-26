@@ -43,3 +43,14 @@ The test tools that drive an emulator (tools/race_ml.py, drag.py, bot_run.py, hu
 build/, so the disc has to be that build's. tools/soundlab.py still has numbers.
 
 `make disc PROBE=1` adds main/vdp1_late.s, a test that stands at the program's end.
+
+## The files the game can find
+
+The file library copies the folder DAYTONA into a table (DISC_DIRECTORY, 002FD780 to the end of work RAM low): 432 entries of 24
+bytes, 254 of them used on 2026-12-25, the folder's own two among them. CCE's held 256, from 002FE800. A file past the table isn't
+found, and the game goes back to the console's menu, so tools/mkdisc.py refuses such a disc. The save's extra part (docs/backup.md)
+moved from 002FE7C0 to 002FD740 for it; the save itself is as it was. init_files fills the table, then init_all clears what is
+before it. `make disc FULL=1` fills the table to the last entry with empty files, ahead of our own, and
+`tools/files_test.py walk build/disc_full/cce.cue` goes through every program with that disc. On
+2026-12-25 it did: the attract, the menu's pages, a race on each course, one with two players, the name entry, both results and the
+staff roll, with 432 files. The link cable's page came up; a linked race and the XBAND modem were not played.

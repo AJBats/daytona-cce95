@@ -17,6 +17,7 @@ import time
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, 'tools'))
+import logcap  # noqa: E402
 import medguard  # noqa: E402
 from vdp1_lap import CALIBRATED  # noqa: E402
 
@@ -34,7 +35,7 @@ def symbols(elf):
 
 class Mednafen:
     def __init__(self, cue, name, life=3600):
-        self.dir = os.path.join(ROOT, 'build', 'cpu_med', name)
+        self.dir = os.path.join(ROOT, 'build', 'scratch', 'cpu_med', name)
         home = os.path.join(self.dir, 'home')
         self.ipc = os.path.join(self.dir, 'ipc')
         os.makedirs(self.ipc, exist_ok=True)
@@ -46,13 +47,15 @@ class Mednafen:
             os.makedirs(os.path.join(home, 'firmware'))
             for n in ['mednafen.cfg'] + ['firmware/' + f for f in os.listdir(os.path.join(src, 'firmware'))]:
                 open(os.path.join(home, n), 'wb').write(open(os.path.join(src, n), 'rb').read())
-        env = dict(os.environ, MEDNAFEN_HOME=home, MEDNAFEN_ALLOWMULTI='1')
+        # its log in this run's ipc folder: by itself it keeps one beside the .exe, for all
+        env = dict(os.environ, MEDNAFEN_HOME=home, MEDNAFEN_ALLOWMULTI='1', MEDNAFEN_NOSTDREDIR='1')
         self.err = open(os.path.join(self.ipc, 'stderr.txt'), 'w')
         self.proc = subprocess.Popen(
             [EXE, '--sound', '0', '-cd.image_memcache', '1', '-video.frameskip', '0'] + CALIBRATED
             + ['-ss.sh2.cost.slow', SLOW[0], '-ss.sh2.cost.slow_slave', SLOW[1], '--automation', self.ipc,
                os.path.abspath(cue)], stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=self.err, env=env)
         medguard.guard(self.proc, name, life)
+        logcap.watch(self.proc, self.err.name)
         self.seq = int.from_bytes(os.urandom(3), 'big')
         time.sleep(4)
 

@@ -45,10 +45,14 @@ CHANGED = {
                            '5013826cde9be2476fb84448418beb1935a90e0a'),
     'gfs/unused_gfs_amount_in.s': ('two constants that stood behind load_attract_half are here now',
                                    'b3bdb0486229459c84043bae865baadc96b7383e'),
+    'load/init_files.s': ('the list of the disc\'s files holds 432, not 256; it runs at the start only',
+                          'f5552ef2ebcafbc5103a8c5d983099733cad2bfb'),
     'load/load_attract_half.s': ('what was left of CCE\'s constants behind it is gone, and an address got a label; it is '
                                  'the attract\'s load', 'ddf2cd2df8d8df104e8c905f975160d6da9f000d'),
     'timer/timer_start.s': ('timer_read.s, whose first instruction is timer_start\'s last, joined to it',
                             '60cc19bb10f9de78f96f8be0863f683b7d8c80c4'),
+    'main/check_soft_reset.s': ('the constant behind it that says how much init_all clears at the start',
+                                'db64c649bf6dabd852208101520c717459c2ac78'),
     'main/print_exception.s': ('CCE\'s own again; the crash screen takes its place',
                                '8d5665aaf49ae318d31c7c3bb71e8c2c56ff7ea8'),
 }

@@ -58,9 +58,9 @@ LOW = [
     (0x00220000, 0x0025E7FF, ENDING, "The staff roll's maps (ROLL_MAP), 128 cells a row: credit_pieces go into them, then two layers show them row by row.", 'while it rolls'),
     (0x0025E800, 0x002FBFFF, ENDING, 'FREE: behind the file.'),
     (0x002FC000, 0x002FD731, ALL, 'The settings, results and records that the programs hand to each other: src/shared.s has each by name. Nothing uses 002FC08B, 002FC209 to 002FC20B, 002FC222 to 002FC22E and 002FC239 to 002FC23B, 20 bytes between them.'),
-    (0x002FD732, 0x002FE7BF, ALL, 'FREE: in the middle of the shared block. The main program clears it at the start, so it stays 0.'),
-    (0x002FE7C0, 0x002FE7FF, ALL, "The save's extra part, 64 bytes that go with the records file: the steering models and the EDIT layouts (SHARED_STEERING, SHARED_EDIT_LAYOUTS), to 002FE7DF. The other 32 are saved too and have no use yet."),
-    (0x002FE800, 0x002FFFFF, ALL, "The disc's directory for the file library, 256 entries of 24 bytes (DISC_DIRECTORY)."),
+    (0x002FD732, 0x002FD73F, ALL, 'FREE: in the middle of the shared block. The main program clears it at the start, so it stays 0.'),
+    (0x002FD740, 0x002FD77F, ALL, "The save's extra part, 64 bytes that go with the records file: the steering models and the EDIT layouts (SHARED_STEERING, SHARED_EDIT_LAYOUTS), to 002FD75F. The other 32 are saved too and have no use yet."),
+    (0x002FD780, 0x002FFFFF, ALL, "The disc's directory for the file library, 432 entries of 24 bytes (DISC_DIRECTORY)."),
 ]
 
 HIGH = [

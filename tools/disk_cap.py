@@ -3,8 +3,9 @@ saturn-daytona-cce-re, C:\\Users\\albat\\Projects\\daytona (Alan's rule, 2026-12
 never deletes.
 
     disk_cap.py               what each folder really uses, and the largest folders under build/
-    disk_cap.py --check       before something that writes a lot (make disc and hw.py record run it):
-                              a warning from WARN_GB, and exit 1 from STOP_GB
+    disk_cap.py --check       before something that writes a lot (make disc, hw.py record and every emulator started
+                              by tools/bot_med.py run it): a warning from WARN_GB, and exit 1 from STOP_GB, or in a
+                              worktree that itself uses WORKTREE_STOP_GB
     disk_cap.py --main-only   --check, and exit 1 in a worktree: the disc builder is compiled in the main
                               folder alone (make release), its target folders being gigabytes each
 
@@ -24,7 +25,8 @@ from concurrent.futures import ThreadPoolExecutor
 LIMIT_GB = 50
 WARN_GB = 40
 STOP_GB = 45
-WORKTREE_GB = 1         # what one worktree may use of its own
+WORKTREE_GB = 1         # what one worktree should use of its own
+WORKTREE_STOP_GB = 3    # and where nothing more is written in it
 CACHE_S = 600
 GB = 1e9
 REPARSE = 0x400         # FILE_ATTRIBUTE_REPARSE_POINT: junctions and symlinks
@@ -139,20 +141,38 @@ def largest(state, n):
         print(f'  {size / GB:6.2f} GB  {folder}')
 
 
+def own_use(state, tree):
+    """What a worktree uses of its own, in GB; 0 for the main folder (None)."""
+    return next((v for k, v in state['trees'].items() if norm(k) == norm(tree)), 0) / GB if tree else 0
+
+
+def room():
+    """--check for a tool that is about to write: False when there is no room left."""
+    trees = worktrees()
+    return not check(trees, os.path.join(trees[0], 'build', 'disk_cap.json'))
+
+
 def check(trees, cache):
     """0, or 1 when there is no room left to write."""
+    here = next((t for t in trees[1:] if norm(REPO) == norm(t) or inside(REPO, t)), None)
+    full = lambda s: s['total'] >= STOP_GB * GB or own_use(s, here) >= WORKTREE_STOP_GB
     state = kept(cache)
-    if not state or state['total'] >= WARN_GB * GB:
+    if not state or full(state):
         state = fresh(trees, cache)
     used = state['total'] / GB
     for tree in trees[1:]:
-        own = next((v for k, v in state['trees'].items() if norm(k) == norm(tree)), 0) / GB
+        own = own_use(state, tree)
         if own > WORKTREE_GB:
             print(f'disk_cap: the worktree {tree} uses {own:.2f} GB of its own, over its {WORKTREE_GB} GB.')
     if used >= STOP_GB:
         print(f'disk_cap: STOPPED. Daytona uses {used:.1f} GB and nothing more is written from {STOP_GB} GB '
               f'(the limit is {LIMIT_GB}).\nThe largest folders under build/; deleting any is Alan\'s call:')
         largest(state, 8)
+        return 1
+    if own_use(state, here) >= WORKTREE_STOP_GB:
+        print(f'disk_cap: STOPPED. A worktree writes nothing more from {WORKTREE_STOP_GB} GB of its own. Its largest folders:')
+        mine = {k: v for k, v in state['build'].items() if inside(k, here)}
+        largest({'build': mine}, 8)
         return 1
     if used >= WARN_GB:
         print(f'disk_cap: Daytona uses {used:.1f} GB; builds and recordings stop at {STOP_GB} GB.')

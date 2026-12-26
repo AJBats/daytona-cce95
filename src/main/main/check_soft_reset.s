@@ -26,7 +26,7 @@ check_soft_reset:
 .L_wpool_0600540E:
     .2byte 0x7FFF
 .L_wpool_06005410:
-    .2byte 0x0A00
+    .2byte (SHARED_END - SHARED) / 4
 .L_wpool_06005412:
     .2byte 0x0F00
     .balign 4

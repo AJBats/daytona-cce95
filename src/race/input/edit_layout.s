@@ -6,7 +6,7 @@
  * E's layout with the player's own jobs for some buttons.
  *
  * A layout is kept per player and device (as the page counts them: 0 pad,
- * 1 Arcade Racer or Mission Stick, 2 3D pad) at 002FE7C2 + 5 x (3 x player +
+ * 1 Arcade Racer or Mission Stick, 2 3D pad) at 002FD742 + 5 x (3 x player +
  * device), in the save (src/main/load/ext_pack.s, docs/backup.md): a job code each
  * for A, B, C, X, Y, Z, L, R, up and down (the Arcade Racer's paddles), 4
  * bits, high nibble first, 0 for TYPE E's job. The codes: 1 NOT USED, 2

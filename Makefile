@@ -91,6 +91,17 @@ ifdef TRACE
 FILES := build/cce_files_trace
 DISC_OUT := build/disc_trace
 endif
+# make disc REPLAY=1 builds a disc that races by itself from boot and shows how long both CPUs took (docs/replay.md),
+# in build/disc_replay: src/replay, tools/replay_build.py.
+ifdef REPLAY
+FILES := build/cce_files_replay
+DISC_OUT := build/disc_replay
+endif
+# make disc FULL=1 builds a disc with as many files as the game can find, in build/disc_full, for tools/files_test.py.
+ifdef FULL
+FILES := build/cce_files_full
+DISC_OUT := build/disc_full
+endif
 # The race program (DAYTONA/RACE.BIN) is built from src/race (docs/race_source.md).
 # make disc RACE=<race.bin> takes another build of it (tools/check_moves.py's, with its
 # .elf beside it), in build/disc_race.
@@ -153,8 +164,10 @@ endif
 # The car and its pictures take minutes and
 # their inputs rarely change: tools/cached.py writes back what they made last
 # time while nothing they read has changed.
-# First, tools/disk_cap.py stops the build when Daytona is near its 50 GB on this PC.
+# First, tools/housekeep.py clears old named discs and test output, and tools/disk_cap.py stops the build when
+# Daytona is near its 50 GB on this PC (docs/disk.md).
 disc: extract build/attract/dusa_cars.npz $(MAIN) $(RACE) $(MENU) $(NAME_BIN) $(BACKUP_BIN) $(RESULT2P_BIN) $(ENDING_BIN) $(TUNING) $(SOUND)
+	$(PY) tools/housekeep.py --if-due
 	$(PY) tools/disk_cap.py --check
 	$(PY) tools/apply_patches.py extracted/cce $(FILES) --base DAYTONA/0=$(MAIN) --base DAYTONA/RACE.BIN=$(RACE) --base DAYTONA/SLCT.BIN=$(MENU) --base DAYTONA/NAME.BIN=$(NAME_BIN) --base DAYTONA/BKUP.BIN=$(BACKUP_BIN) --base DAYTONA/RESULT2P.BIN=$(RESULT2P_BIN) --base DAYTONA/ENDING.BIN=$(ENDING_BIN) --base DAYTONA/CMVDATA.BIN=$(TUNING) --base DAYTONA/SDDRVS.TSK=$(SOUND) $(PATCHES)
 	$(PY) tools/race_syms.py $(FILES)
@@ -180,6 +193,8 @@ disc: extract build/attract/dusa_cars.npz $(MAIN) $(RACE) $(MENU) $(NAME_BIN) $(
 	$(PY) tools/save_name.py $(FILES)
 	$(PY) tools/cave_check.py check extracted/cce $(FILES)
 	$(if $(TRACE),$(PY) tools/cpu_trace_build.py $(FILES))
+	$(if $(REPLAY),$(PY) tools/replay_build.py $(FILES))
+	$(if $(FULL),$(PY) tools/files_test.py fill $(FILES))
 	$(PY) tools/mkdisc.py "$(CCE_CUE)" $(FILES) $(DISC_OUT) --from "$(DUSA_CUE)" $(DUSA_TRACKS)
 
 # A disc with everything in our programs moved, in build/disc_moved (tools/move_prog.py): if the source

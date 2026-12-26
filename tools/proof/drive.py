@@ -25,7 +25,7 @@ ANALOG = 0x060540F8                              # what the analog controllers' 
 MODE, PADS, TYPE, KIND, GEARBOX = 0x5C, 0x15C, 0x16A, 0x168, 0x174
 SPIN, FLIP = 0xB0, 0xB4
 KEYS_GAS, KEYS_BRAKE, ON_GAS_TRIGGER, ON_BRAKE_TRIGGER = 0x18, 0x1A, 0x80, 0x08
-STEERING = 0x002FE7C0                            # the STEERING choice: the controller's own, or one of two
+EXTRA_BEFORE, EXTRA = 0x002FE7C0, 0x002FD740     # the save's extra part, where the before has it and where we do
 GAS, BRAKE, RIGHT, LEFT, UP, DOWN = 0x0100, 0x0200, 0x8000, 0x4000, 0x0080, 0x0008
 RAM = os.path.join(race.ROOT, 'build', 'proof', 'ram')
 COURSES = {'desert': 'opt2_desert', 'dino': 'opt2_dino', 'np': 'opt2_np', 'sea': 'opt2_sea'}
@@ -54,9 +54,11 @@ def rams():
 
 
 class Side:
-    """One build in its own copy of the memory. where: an address in the before's program -> this one's."""
+    """One build in its own copy of the memory. where: an address in the before's program -> this one's. kept: the
+    (place, bytes) of what its rewritten files keep for themselves, writes to which aren't compared."""
 
-    def __init__(self, program, ram, where):
+    def __init__(self, program, ram, where, kept=()):
+        self.kept = kept
         high, low = bytearray(ram[:0x100000]), bytearray(ram[0x100000:])
         self.where = where
         for mem in (high, low):             # pointers into the program, wherever the race keeps them
@@ -76,7 +78,8 @@ class Side:
             c.call(self.where(at), r4)
         except Stuck as e:
             c.log.append(str(e))
-        return [w for w in c.log if type(w) is str or not STACK - 0x800 <= w[0] < STACK]
+        return [w for w in c.log if type(w) is str or not STACK - 0x800 <= w[0] < STACK
+                and not any(lo <= w[0] < lo + n for lo, n in self.kept)]
 
 
 def cut_ground(ram, low):
@@ -114,14 +117,14 @@ def buttons(rng, ticks):
 
 def scenario(job):
     """(before's program, other's, the pairs of addresses, ram's name, car, controller, gearbox, seed, ticks,
-    whether the other searches the cut ground)
+    whether the other searches the cut ground, what each side's rewritten files keep for themselves)
     -> (name, ticks run, what differs first or None, writes compared, the before's places run, the bytes
     of its program it read)"""
-    old, new, pairs, ram_name, car, controller, gearbox, seed, ticks, cut = job
+    old, new, pairs, ram_name, car, controller, gearbox, seed, ticks, cut, kept = job
     name = f'{ram_name} car {car} controller {controller} {"MT" if gearbox else "AT"}'
     ram = gzip.decompress(open(os.path.join(RAM, ram_name + '.gz'), 'rb').read())
     where = pairs.get
-    sides = [Side(old, ram, lambda a: a), Side(new, ram, where)]
+    sides = [Side(old, ram, lambda a: a, kept[0]), Side(new, ram, where, kept[1])]
     if cut:     # new searches the cut squares; a before with a bit flipped has CCE's search
         cut_ground(ram, sides[1].cpu.low)
     rng = random.Random(seed)
@@ -151,7 +154,11 @@ def scenario(job):
     each(CAR + TYPE, 2, controller)
     each(CAR + GEARBOX, 2, gearbox)
     each(CAR + 0x1C9, 1, rng.randrange(3))
-    each(STEERING, 1, rng.randrange(3))
+    for k in range(0, 64, 4):
+        each(EXTRA + k, 4, a.rd(EXTRA_BEFORE + k, 4))
+    steering = rng.randrange(3)                 # the STEERING choice: the controller's own, or one of two
+    for extra in (EXTRA_BEFORE, EXTRA):
+        each(extra, 1, steering)
     if controller == 2 and rng.random() < 0.7:
         each(pads + KEYS_GAS, 2, ON_GAS_TRIGGER)
         each(pads + KEYS_BRAKE, 2, ON_BRAKE_TRIGGER)

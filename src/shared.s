@@ -88,9 +88,12 @@
     .set SHARED_LAYOUTS_BY_PAD, SHARED + 0x172B  /* b, 3 a player: the layout for each kind of pad */
     .set SHARED_MENU_PLAYER, SHARED + 0x1731  /* b: link_player's answer: which player this console is, for what the menu draws */
 
-/* The save's extra part (docs/backup.md, src/main/load/ext_pack.s). */
-    .set SHARED_STEERING, SHARED + 0x27C0  /* b a player: the steering model */
-    .set SHARED_EDIT_LAYOUTS, SHARED + 0x27C2  /* 5 bytes x 3 kinds of pad x 2 players: the EDIT layout's buttons */
+/* The save's extra part, 64 bytes (docs/backup.md, src/main/load/ext_pack.s). */
+    .set SHARED_STEERING, SHARED + 0x1740  /* b a player: the steering model */
+    .set SHARED_EDIT_LAYOUTS, SHARED + 0x1742  /* 5 bytes x 3 kinds of pad x 2 players: the EDIT layout's buttons */
 
-/* The disc's directory for the file library: 256 entries of 24 bytes, up to the end of work RAM low. */
-    .set DISC_DIRECTORY, 0x002FE800
+/* The end of what init_all clears: the file library has filled the list below by then. */
+    .set SHARED_END, SHARED + 0x1780
+
+/* The disc's directory for the file library (init_files): 432 entries of 24 bytes, up to the end of work RAM low. */
+    .set DISC_DIRECTORY, 0x002FD780
