@@ -93,7 +93,8 @@ CCE's own sound driver and decided by DUSA's rules on CCE's car fields.
   slots 24-29 (6FFE 7 -> 5). Slots 19-23 are reserved from the sequencer
   while a 1P race file is loaded (bank 0 tagged 'DUSA' at B1C0), as 24-31
   always are. After the player-1 engine, the driver calls the code in tone
-  bank 0 when it carries that tag.
+  bank 0 when it carries that tag, and only once the whole file is in
+  (04E3, set by command 8 and cleared by command 10).
   (Until 2026-11-19 every sound file reserved 19-31, the menus' SELECT.SND
   too, so the menu music had 19 voices instead of CCE's 24. During its
   fullest chords none were free when the confirm sound keyed its four
