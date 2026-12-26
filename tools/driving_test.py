@@ -7,21 +7,25 @@ The before is commit 69686d8's race program, SHA-1 c3647619..., built from git. 
 by default; its .elf and .o beside it) is held to it in four ways:
 1. Proof: from every place the rest of the game enters the race program, both do the same reads, writes and
    branches, for any input, wherever each keeps its code (tools/proof/prove.py). Changes made on purpose
-   outside the driving are taken back for it first (tools/proof/on_purpose.py).
+   outside the driving are taken back for it first (tools/proof/on_purpose.py). Files that change the driving on
+   purpose are the old ones for it (tools/proof/rewritten.py), and the program as it is is held to that build byte
+   for byte, but for those files, whose own bytes are written down.
 2. Patches: all 59 changes to CCE's race program are in what was proven.
 3. Data: the files the driving reads (car tuning, the ground of each course) in DIR (build/cce_files by default)
    are the before's, and so is the source of what the race calls in the main program (tools/proof/main_before.py).
 4. Driving: both drive the car on a race's memory, every car, controller and gearbox, and every write to
-   memory is the same (tools/proof/drive.py). It shares no code with the proof.
+   memory is the same (tools/proof/drive.py), but for what the rewritten files keep for themselves. It shares no
+   code with the proof.
 
 --break checks the test itself: two caves really cleaned up have to pass, the same with a mistake in it has to
 fail, and so has the program with a bit flipped, N times (400 by default), in the changes' code. So has any bit
-flipped where the program is changed on purpose.
+flipped where the program is changed on purpose, and mistakes in the source, in the rewritten files and beside them.
 
 Exits with 1 if anything differs or couldn't be checked.
 """
 import argparse
 import bisect
+import copy
 import hashlib
 import multiprocessing
 import os
@@ -31,7 +35,7 @@ import time
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, 'tools'))
-from proof import breaks, cleanup, drive, main_before, on_purpose, race  # noqa: E402
+from proof import breaks, cleanup, drive, main_before, on_purpose, race, rewritten  # noqa: E402
 
 # What the driving reads besides the race program, at the before
 DATA = {
@@ -148,16 +152,17 @@ def check_main(path):
     return not bad
 
 
-def drives(old, new, p, jobs):
+def drives(old, new, p, jobs, where, kept):
     pairs = dict(p.map)
     pairs.update((a, min(b)) for a, b in p.pointers.items())
     pairs.update(p.pairs)
+    pairs = {a: where(b) for a, b in pairs.items()}      # from the build that was proven to the program as it is
     rams = drive.rams()
     if not rams:
         return say(False, f'driving: no memory to start from in {drive.RAM}: driving_test.py --states DIR')
     t = time.time()
     setups = [(car, pad, gears) for car in range(11) for pad in range(3) for gears in range(2)]
-    todo = [(old, new, pairs, rams[(i + i // len(rams)) % len(rams)], *s, i, TICKS) for i, s in enumerate(setups)]
+    todo = [(old, new, pairs, rams[(i + i // len(rams)) % len(rams)], *s, i, TICKS, kept) for i, s in enumerate(setups)]
     ran, read, writes, ticks, bad = set(), set(), 0, 0, []
     with multiprocessing.Pool(jobs) as pool:
         for name, n, why, w, places, bytes_ in pool.imap_unordered(drive.scenario, todo):
@@ -196,9 +201,82 @@ def check_on_purpose(new, labels):
                else f'break: UNNOTICED where the program is changed on purpose: {", ".join(through[:10])}')
 
 
-def check_breaks(count, jobs, new, labels):
+def check_rewritten(was, now):
+    """The program as it is, held to the build that is proven (tools/proof/rewritten.py)."""
+    c = rewritten.Compared(was, now)
+    say(not c.bad, f'rewritten: {len(rewritten.FILES)} files do something else on purpose, and have the bytes written '
+                   f'down for them; the rest is the build that is proven, with {c.moved:,} addresses and branches moved'
+        if not c.bad else f'rewritten: {len(c.bad)} places are neither the build that is proven nor what is written down')
+    print(f'      {rewritten.WHY}')
+    for name, what in rewritten.DIFFERENCES:
+        print(f'      meant to differ, {name}: {what}')
+    for b in c.bad[:10]:
+        print('      ' + b)
+    return c
+
+
+def flipped(now, at, bit):
+    data = bytearray(now.data)
+    data[at - race.BASE] ^= 1 << bit
+    broken = copy.copy(now)
+    broken.data = bytes(data)
+    return broken
+
+
+def through(job):
+    """The flipped bits of a list that the comparison with the proven build doesn't notice."""
+    was, now, flips = job
+    return [f'{a:08X} bit {b}' for a, b in flips if not rewritten.Compared(was, flipped(now, a, b)).bad]
+
+
+def slipped(job):
+    """The source with a mistake in it, checked as the driving test does: (what, what notices it or None)"""
+    n, (what, path, text, by) = job
+    out = os.path.join(rewritten.OUT, f'slip{n}')
+    over = os.path.join(out, 'over')
+    source = open(os.path.join(ROOT, path)).read()
+    if source.count(text) != 1:
+        return what, None
+    os.makedirs(os.path.dirname(os.path.join(over, path)), exist_ok=True)
+    with open(os.path.join(over, path), 'w', newline='\n') as f:
+        f.write(source.replace(text, by))
+    obj = rewritten.assemble(os.path.join(out, 'now.o'), [over])
+    now = rewritten.Build(main_before.relink(os.path.join(out, 'now.bin'), os.path.join(out, 'now_linked.bin')), obj)
+    was = rewritten.held([over], out)
+    held, _, bad = on_purpose.take_back(was.data, was.labels)
+    p = race.prove(held, was.labels)
+    failures = bad or [f'{a}: {b}' for a, b in p.failures]
+    if failures:
+        return what, 'the proof: ' + failures[0]
+    was.code = p.b_seen
+    bad = rewritten.Compared(was, now).bad
+    return what, 'the comparison: ' + bad[0] if bad else None
+
+
+def check_rewritten_breaks(count, jobs, was, now):
+    t = time.time()
+    inside = [(a, b) for lo, hi in rewritten.Compared(was, now).file_ranges() for a in range(lo, hi) for b in range(8)]
+    own = {a for a, _ in inside}
+    rng = random.Random(count)
+    rest = [a for a in range(race.BASE, now.end) if a not in own and not now.text_end <= a < now.tables]
+    outside = [(rng.choice(rest), rng.randrange(8)) for _ in range(count)]
+    ok = True
+    with multiprocessing.Pool(jobs) as pool:
+        for flips, what in ((inside, 'bits of the rewritten files\' bytes, every one,'),
+                            (outside, 'random bits of the rest of the program')):
+            missed = sum(pool.map(through, [(was, now, flips[i::4 * jobs]) for i in range(4 * jobs)]), [])
+            ok &= say(not missed, f'break: {len(flips):,} {what} are held' if not missed else
+                      f'break: UNNOTICED: {", ".join(missed[:10])}')
+        for what, why in pool.imap(slipped, enumerate(rewritten.SLIPS)):
+            ok &= say(bool(why), f'break: {what} is caught by {why}' if why else f'break: {what} went UNNOTICED')
+    print(f'      ({time.time() - t:.0f} s)')
+    return ok
+
+
+def check_breaks(count, jobs, new, labels, was, now):
     t = time.time()
     ok = check_on_purpose(new, labels)
+    ok &= check_rewritten_breaks(count, jobs, was, now)
     with multiprocessing.Pool(jobs) as pool:
         for slip, why in pool.imap(try_cleanup, [None, *cleanup.SLIPS]):
             if slip is None:
@@ -242,7 +320,7 @@ def harmless(flip):
     where = {x: x for x in range(race.BASE, race.END)}
     rams = drive.rams()
     for i, (car, pad, gears) in enumerate(((0, 0, 0), (4, 2, 1), (8, 1, 0))):
-        why = drive.scenario((old, bytes(new), where, rams[(a // 2 + i) % len(rams)], car, pad, gears, i, 40))[2]
+        why = drive.scenario((old, bytes(new), where, rams[(a // 2 + i) % len(rams)], car, pad, gears, i, 40, ((), ())))[2]
         if why:
             return a, bit, why
     return a, bit, None
@@ -268,26 +346,30 @@ def main():
     print(f'{a.race}: {len(new):,} bytes, SHA-1 {hashlib.sha1(new).hexdigest()}')
     # the same with the main program where it was for the before
     linked = main_before.relink(a.race, os.path.join(ROOT, 'build', 'proof', 'race.bin'))
-    new = open(linked, 'rb').read()
-    labels = race.race_syms.elf_labels(os.path.splitext(linked)[0] + '.elf')
+    now = rewritten.Build(linked, os.path.splitext(a.race)[0] + '.o')
+    was = rewritten.held()
+    labels = was.labels
     old, _ = race.before()
-    held, whys, bad = on_purpose.take_back(new, labels)
+    held, whys, bad = on_purpose.take_back(was.data, labels)
     fits = say(not bad, f'on purpose: {len(whys)} places are not the before\'s, by tools/proof/on_purpose.py; the proof '
                         f'takes them back first' if not bad else 'on purpose: ' + '; '.join(bad))
     for why in whys:
         print('      ' + why)
     p, ok = check_proof(held, labels)
     ok &= fits
+    was.code = p.b_seen
+    c = check_rewritten(was, now)
+    ok &= not c.bad
     ok &= check_data(a.files)
     ok &= check_main(a.race)
-    if p.failures:
-        ok = say(False, 'patches and driving: not checked, the proof says where to look')
+    if p.failures or c.bad:
+        ok = say(False, 'patches and driving: not checked, the lines above say where to look')
     else:
         ok &= check_patches(p)
-        ok &= drives(old, new, p, a.jobs)
+        ok &= drives(old, now.data, p, a.jobs, c.where, (rewritten.KEPT_BEFORE, rewritten.kept(now.labels)))
     if a.breaks is not None:
-        ok &= check_breaks(a.breaks, a.jobs, new, labels)
-    print('PASS: the driving is the before\'s' if ok else 'FAIL')
+        ok &= check_breaks(a.breaks, a.jobs, was.data, labels, was, now)
+    print('PASS: the driving is the before\'s, but for the rewritten files' if ok else 'FAIL')
     sys.exit(not ok)
 
 

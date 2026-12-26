@@ -52,9 +52,11 @@ def rams():
 
 
 class Side:
-    """One build in its own copy of the memory. where: an address in the before's program -> this one's."""
+    """One build in its own copy of the memory. where: an address in the before's program -> this one's. kept: the
+    (place, bytes) of what its rewritten files keep for themselves, writes to which aren't compared."""
 
-    def __init__(self, program, ram, where):
+    def __init__(self, program, ram, where, kept=()):
+        self.kept = kept
         high, low = bytearray(ram[:0x100000]), bytearray(ram[0x100000:])
         self.where = where
         for mem in (high, low):             # pointers into the program, wherever the race keeps them
@@ -74,7 +76,8 @@ class Side:
             c.call(self.where(at), r4)
         except Stuck as e:
             c.log.append(str(e))
-        return [w for w in c.log if type(w) is str or not STACK - 0x800 <= w[0] < STACK]
+        return [w for w in c.log if type(w) is str or not STACK - 0x800 <= w[0] < STACK
+                and not any(lo <= w[0] < lo + n for lo, n in self.kept)]
 
 
 def same(w, v, where):
@@ -101,14 +104,15 @@ def buttons(rng, ticks):
 
 
 def scenario(job):
-    """(before's program, other's, the pairs of addresses, ram's name, car, controller, gearbox, seed, ticks)
+    """(before's program, other's, the pairs of addresses, ram's name, car, controller, gearbox, seed, ticks,
+    what each side's rewritten files keep for themselves)
     -> (name, ticks run, what differs first or None, writes compared, the before's places run, the bytes
     of its program it read)"""
-    old, new, pairs, ram_name, car, controller, gearbox, seed, ticks = job
+    old, new, pairs, ram_name, car, controller, gearbox, seed, ticks, kept = job
     name = f'{ram_name} car {car} controller {controller} {"MT" if gearbox else "AT"}'
     ram = gzip.decompress(open(os.path.join(RAM, ram_name + '.gz'), 'rb').read())
     where = pairs.get
-    sides = [Side(old, ram, lambda a: a), Side(new, ram, where)]
+    sides = [Side(old, ram, lambda a: a, kept[0]), Side(new, ram, where, kept[1])]
     rng = random.Random(seed)
     writes, before_pad = 0, 0
     a = sides[0].cpu
