@@ -6,7 +6,8 @@ The arcade's three courses lie at the same coordinates as CCE's versions of them
 each point; a point of CCE's path gets the mean of the nearest points of the eight, and each of the eight a share of it,
 by how long a lap of it takes. The lines differ by up to 6%, which is what strings the arcade's field out (Seaside's bends are wider in CCE, up to 70 m
 off, so the search keeps to the same share of the lap). National Park and Desert City aren't in the arcade: they get the speeds of the bot's
-laps, which the grid's cars then take 0.7 to 1 of. LINES_DIR (build/ai_scripts/laps) has those as x, z, km/h, a row a point.
+laps, scaled so that the leader laps about as CCE's does on normal, and each car's share of that is what it has in CCE, but no
+less than SLOWEST. LINES_DIR (build/ai_scripts/laps) has those as x, z, km/h, a row a point.
 ARCADE_DIR has the ROM's chips put together (docs/arcade_ai.md). The build reads the .h only."""
 import csv
 import math
@@ -23,6 +24,11 @@ FULL = 1.44965 / KMH            # the grid speed that takes the path's as it is
 GRID, GRID_CARS = 0x0281E3D4, 40
 ARCADES = {0: 0, 1: 2, 2: 1}    # CCE's course: the arcade's
 LINES_KEPT = (0, 1, 2, 5)
+SCALES = {3: 1.14, 4: 1.105}    # what the bot's speeds are multiplied by
+# CCE's cars on normal, km/h, by their number: how fast each of the two courses' 19 runs on a free road
+CCE_CARS = {3: [198, 185, 225, 194, 216, 204, 224, 211, 233, 229, 242, 237, 250, 246, 269, 255, 271, 263, 273],
+            4: [70, 77, 84, 91, 98, 105, 112, 119, 130, 141, 151, 162, 203, 200, 197, 204, 211, 215, 215]}
+SLOWEST = 0.65
 LINES = ['t7', 'dino', 'sea', 'np', 'desert']
 
 
@@ -107,7 +113,7 @@ def main():
     for c in (3, 4):
         lap = laps[c]
         # over five points: the arcade's speeds change slowly along a lap
-        speeds[c] = [sum(lap[(i + k) % len(lap)] for k in range(-2, 3)) / 5 for i in range(len(lap))]
+        speeds[c] = [SCALES[c] * sum(lap[(i + k) % len(lap)] for k in range(-2, 3)) / 5 for i in range(len(lap))]
     for c in range(5):
         print(f'{LINES[c]}: {min(speeds[c]):.0f} to {max(speeds[c]):.0f}, mean {sum(speeds[c]) / counts[c]:.0f} km/h; the bot {sum(laps[c]) / counts[c]:.0f}')
     # CCE's first car is the arcade's second: the arcade's first is a player's
@@ -127,6 +133,8 @@ def main():
         out += [f'    /* {LINES[c]} */', rows([min(255, round(v / 2)) for v in speeds[c]])]
     out += ['};', 'static const u16 path_start[5] = {' + ', '.join(map(str, starts)) + '};',
             '/* What each car of the grid takes of it, in 256ths */', 'static const u8 grid_speeds[] = {', rows(grid), '};',
+           '/* The same for National Park and Desert City */', 'static const u8 other_speeds[2][19] = {',
+           *['    {' + ', '.join(str(min(255, round(256 * max(SLOWEST, v / max(CCE_CARS[c]))))) for v in CCE_CARS[c]) + '},' for c in (3, 4)], '};',
            '/* Its class: 0 the slow ones */', 'static const u8 grid_class[] = {', rows(classes), '};', '']
     line_starts, at, flat = [], 0, []
     for c in range(3):

@@ -242,7 +242,10 @@ static s32 lane(Car *car)
 /* The arcade's: 0 its four slow cars, 1 or 2 the others */
 static s32 class_of(Car *car)
 {
-    return grid_class[car - AI_CARS_FIRST];
+    s32 number = car - AI_CARS_FIRST;
+    if (COURSE >= 3)            /* there the grid's slow cars are its last ones */
+        return number < 4 ? 0 : number < 12 ? 1 : 2;
+    return grid_class[number];
 }
 
 static s32 kmh(Car *car)
@@ -471,7 +474,8 @@ void arcade_ai(void)
             add = clamp(add + by_place[place], -63, 63);
         /* 2 km/h x 1/256 x 64; the path's speed is the arcade's, or for the two courses it hasn't got, the bot's */
         share = course < 3 ? path_shares[course][grid_path[order[k]]] >> 1 : 32768;
-        own = (u32)(path_speeds[path_start[course] + car->point] * grid_speeds[order[k]]) * share >> 16;
+        own = course < 3 ? grid_speeds[order[k]] : other_speeds[course - 3][order[k]];
+        own = (u32)(path_speeds[path_start[course] + car->point] * own) * share >> 16;
         if (course < 2)
             arcade_speed(car, &aims[order[k]], own, add);
         else {

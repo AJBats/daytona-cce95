@@ -52,7 +52,7 @@ grid's speeds, classes and paths, and four of the eight racing lines (the others
 
 What differs from the arcade:
 
-- **National Park and Desert City** aren't in the arcade. Their speeds are our test driver's laps, and their lines lie 1 m apart.
+- **National Park and Desert City** aren't in the arcade. Their speeds are our test driver's laps, scaled so that the leader laps about as CCE's does on normal, and each car takes the share of them it has in CCE, but no less than 0.65. Their lines lie 1 m apart.
 - **The racing lines' speeds:** each of the eight has its own, and the outer ones are longer. A lap of the slowest takes 6% longer than the fastest's on Three Seven. Ours has one speed a point and each line's share of it (`path_shares`).
 - **The start:** on Three Seven and Dinosaur Canyon each car stands where the arcade's is when the player gets to the start line, measured in the arcade's
   program in MAME; on Three Seven with the catch-up it has by then. CCE's front car started 95 m farther ahead there. Sea-Side keeps CCE's start: its front car is
