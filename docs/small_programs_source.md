@@ -14,7 +14,7 @@ CCE's four files is used. tools/disasm_prog.py made the first versions and docs/
 - **They were the same, byte for byte, as CCE's files with our patches in when they became source** (the SHA-1s above).
   Since then what our changes had left of CCE's code behind them is gone from NAME.BIN and BKUP.BIN, and hurry_logos is in
   src/backup instead of the main program.
-- **ENDING.BIN has no change of ours.** Its credits are 42 pieces of a map, laid out by credit_pieces.
+- **ENDING.BIN has one change of ours,** skip_credits. Its credits are 42 pieces of a map, laid out by credit_pieces.
 - **Variables that stand right after a program** (src/backup, src/ending, src/result2p) go with its end: `program_ram`, or
   `program_end` in src/result2p.
 - **They find the main program by label** (`main_<label>`), as the race and the menu do. Our tools find things in them by
@@ -38,6 +38,7 @@ CCE's four files is used. tools/disasm_prog.py made the first versions and docs/
 | save_ext_name, save_ext_bkup | the records file's extra bytes | save/pack_unlocks.s in both, and the unpacking |
 | logo_skip, logo_skip_bkup | any button hurries the logos | src/backup: check/hurry_logos.s, called by check/check_frame.s |
 | original_music | '95 music by default in a new save | the options' defaults in both |
+| skip_credits | START, A or C fades the staff roll out and goes on to the name entry | src/ending: ending/skip_credits.s, called by ending/ending_frame.s |
 | name_pictures | our pictures of the cars on DUSA's body | src/name/name/load_car_picture.s |
 | result2p_pictures | the same, in the two-player result | src/result2p/result/result_setup.s |
 
