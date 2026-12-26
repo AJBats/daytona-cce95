@@ -239,6 +239,7 @@ def check_rivals(old, new, labels, pairs, jobs):
 # Mistakes in ai_early.s: (what, a label before it, the instruction, the wrong one)
 RIVAL_SLIPS = (('the cars left not noted', 'ai_early_frame_end', '10d2', '0009'),
                ('every second car the master\'s', 'ai_early_cars', 'c803', 'c801'),
+               ('ai_early_start_slave an instruction late', 'ai_early_start_slave', 'c7', '0009'),
                ('the autopilot not asked about', '.L_ai_early_autopilot', None, None),
                ('the second player\'s race let in', 'ai_early_may', '4001', '4009'))
 
@@ -249,7 +250,7 @@ def check_rival_breaks(old, new, labels, pairs, jobs):
     for what, label, right, wrong in RIVAL_SLIPS:
         broken, at = bytearray(new), labels[label] - race.BASE
         if right:
-            at = next(k for k in range(at, at + 0x100, 2) if new[k:k + 2].hex() == right)
+            at = next(k for k in range(at, at + 0x100, 2) if new[k:k + 2].hex().startswith(right))
             broken[at:at + 2] = bytes.fromhex(wrong)
         else:                   # its flag is another's
             broken[at:at + 4] = new[labels['.L_ai_early_paused'] - race.BASE:][:4]

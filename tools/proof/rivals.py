@@ -2,8 +2,8 @@
 
 Each run starts from a race with computer's cars on the emulated Saturn, like drive.py's. A tick is the player's
 car on random buttons in both programs, then the computer's cars. The before steps them as CCE does. The other goes
-through ai_early_frame_end, as if the slave were still drawing for some of the master's cars, then ai_early_task_step for the
-rest. The slave's cars run before or after the master's, at random: one CPU after the other, never at the same moment.
+through ai_early_frame_end, as if the slave were still drawing for some of the master's cars (every fifth tick
+it is done already), then ai_early_task_step for the rest. The slave's cars run before or after the master's, at random: one CPU after the other, never at the same moment.
 
 What makes the order free is that no car's step touches another computer's car: that is looked at by itself. And
 where ai_early_may has to say no, nothing may be stepped early.
@@ -154,18 +154,20 @@ def order(job):
                 if c is a:
                     c.master(AI_CARS_STEP)
                 else:
-                    left = [rng.choice((0, 1, 2, 3, 5, 99))]        # cars until the slave has drawn
+                    done = tick % 5 == 4            # the slave has drawn already: the task does it all
+                    left = [rng.choice((0, 1, 2, 3, 5, 99))]        # cars until it has
 
                     def purge():
                         left[0] -= 1
                         if left[0] <= 0:
                             slave_draws(False)
-                    slave_draws(True)
+                    slave_draws(not done)
                     c.on_purge = purge
                     c.master(labels['ai_early_frame_end'])
                     c.on_purge = None
-                    if not c.rd(labels['.L_ai_early_begun'], 4):
-                        return f'{course} {seed}', tick, cars, 'nothing was stepped early'
+                    if bool(c.rd(labels['.L_ai_early_begun'], 4)) == done:
+                        return f'{course} {seed}', tick, cars, 'stepped early with nothing to wait for' if done else \
+                            'nothing was stepped early'
                     c.master(labels['ai_early_task_step'])
                 for at in late:
                     c.on_slave(at)
@@ -242,7 +244,11 @@ def refusals(new, labels, pairs, addresses=None):
                 waits.append(1)
                 c.high[SLAVE_ROUTINE & 0xFFFFF:(SLAVE_ROUTINE & 0xFFFFF) + 4] = bytes(4)
             c.stand_in(WAIT_SLAVE, wait)
-            c.master(labels[entry])
+            try:
+                c.master(labels[entry])
+            except Stuck as e:
+                bad.append(f'{name}: {entry}: {e}')
+                continue
             begun = c.rd(labels['.L_ai_early_begun'], 4)
             wrote = [w for w in c.log if not drive.STACK - 0x800 <= w[0] < drive.STACK]
             c.log = None

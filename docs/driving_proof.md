@@ -107,7 +107,8 @@ They don't cover Three Seven Speedway, two players, contact with other cars beyo
 or the start and the goal. The proof does.
 
 `tools/proof/rivals.py` does it for the computer's cars, on a race of each course with 19 to 39 of them. The before steps
-them in CCE's order, the program by `ai_early.s`, with the slave done drawing after none, some or all of the master's cars.
+them in CCE's order, the program by `ai_early.s`, with the slave done drawing before any car is stepped, or after none, some or all of the
+master's cars.
 After each tick all of work RAM has to be the same, but for the stacks, the program and the word that holds the slave's
 job. It also checks that
 
@@ -154,7 +155,7 @@ A label from `tools/race_syms.py` that is gone fails too.
 - Random bits are flipped in the patches' code. Each has to be caught, or make no difference (a bit in a
   filler, say), and then the drives have to agree that it doesn't.
 - Ten flipped bits in code and data the drives never reach have to be caught by the proof alone.
-- Four mistakes in `ai_early.s` have to be caught, and a piece of ground wound the other way.
+- Five mistakes in `ai_early.s` have to be caught, and a piece of ground wound the other way.
 
 On 2026-12-22 every one of the 65,424 bits of the patches' code was flipped, one at a time. 64,194 were caught. The
 other 1,230 change nothing the program does, and no drive changed with them:
