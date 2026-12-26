@@ -9,7 +9,7 @@ clear_race_memory:
     dt r2
     bf/s .L_06029A4E
     mov.b r0, @-r1
-    rts
+    bra clear_far_memory
     nop
     .balign 4
 .L_pool_06029A58:

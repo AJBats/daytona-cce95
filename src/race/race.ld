@@ -31,6 +31,14 @@ SECTIONS
     /* The drawing library's contexts are at 06057800 */
     ASSERT(. <= 0x06057800, "the race program and its variables run into 06057800: too much new code")
 
+    /* More variables (src/race/ram.s), in the 16 KB between the drawing order and the models that CCE kept for a mark a
+     * depth and never used (BUCKET_FLAGS). The first 4 KB of them are still free. */
+    . = 0x06066000;
+    .far (NOLOAD) : {
+        *(.far)
+    }
+    ASSERT(. <= 0x06069000, "the race's far variables run into the models")
+
     /DISCARD/ : {
         *(.comment)
         *(.note*)

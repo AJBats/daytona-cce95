@@ -19,6 +19,7 @@
     .include "src/race/draw/draw_setup.s"
     .include "src/race/race/clear_race_memory.s"
     .include "src/race/race/clear_more_memory.s"
+    .include "src/race/race/clear_far_memory.s"
     .include "src/race/draw/vdp1x_block.s"
     .include "src/race/race/endurance_entry.s"
     .include "src/race/draw/window_reflection.s"
