@@ -13,11 +13,11 @@ import os
 import struct
 import subprocess
 import sys
-import threading
 import time
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, 'tools'))
+import logcap  # noqa: E402
 import medguard  # noqa: E402
 from vdp1_lap import CALIBRATED  # noqa: E402
 
@@ -25,7 +25,6 @@ EXE = os.environ.get('CPU_MED_EXE', os.path.join(ROOT, 'build', 'mednafen_sat2.e
 SLOW = os.environ.get('CPU_MED_SLOW', '1350,1380').split(',')
 NM = os.path.join(ROOT, 'tools', 'sh-gcc', 'bin', 'sh2eb-elf-nm')
 CLOCK = 28636360
-LOG_MOST = 50_000_000
 COURSES = ['t7', 'dino', 'sea', 'np', 'desert']
 
 
@@ -56,19 +55,9 @@ class Mednafen:
             + ['-ss.sh2.cost.slow', SLOW[0], '-ss.sh2.cost.slow_slave', SLOW[1], '--automation', self.ipc,
                os.path.abspath(cue)], stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=self.err, env=env)
         medguard.guard(self.proc, name, life)
-        threading.Thread(target=self.cap_log, daemon=True).start()
+        logcap.watch(self.proc, self.err.name)
         self.seq = int.from_bytes(os.urandom(3), 'big')
         time.sleep(4)
-
-    def cap_log(self):
-        """Ends the emulator once its log is past LOG_MOST: a crashed game writes hundreds of MB a minute."""
-        with open(self.err.name, 'rb') as f:        # by a handle: the folder shows an open file's old size
-            while self.proc.poll() is None:
-                if f.seek(0, 2) > LOG_MOST:
-                    print(f'stopped: {self.err.name} is past {LOG_MOST // 1000000} MB', flush=True)
-                    self.proc.kill()
-                    return
-                time.sleep(1)
 
     def send(self, cmd, key, timeout=600):
         """cmd, and its answer: the acknowledgement that has key in it."""
