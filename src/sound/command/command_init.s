@@ -1,7 +1,10 @@
 /* command_init: CCE's 2696-271D
- * Command 10: up to five parts of the driver off, by the bytes after it. */
+ * Command 10: up to five parts of the driver off, by the bytes after it. The main CPU gives it before it loads
+ * a sound file, and waits for it (load_sounds in src/main), so from here on tone bank 0's code isn't called. */
     .global command_init
 command_init:
+    /* == Ultimate: tyre sounds == */
+    clr.b 0x4e3.w
     move.w sr, -(a7)
     move.w #0x2700, sr
     move.b (a0)+, d0
