@@ -255,27 +255,26 @@ def through(job):
 
 
 def slipped(job):
-    """The source with a mistake in it, checked as the driving test does: (what, what notices it or None)"""
-    n, (what, path, text, by) = job
+    """The source with a mistake in it, checked as the driving test does: (what, what has to notice it, {what noticed:
+    how})"""
+    n, (what, by_what, path, text, by) = job
     out = os.path.join(rewritten.OUT, f'slip{n}')
     over = os.path.join(out, 'over')
     source = open(os.path.join(ROOT, path)).read()
-    if source.count(text) != 1:
-        return what, None
+    wrong, count = text.subn(by, source) if hasattr(text, 'subn') else (source.replace(text, by), source.count(text))
+    if count != 1:
+        return what, by_what, {'nothing': f'the text to change is {count} times in {path}'}
     os.makedirs(os.path.dirname(os.path.join(over, path)), exist_ok=True)
     with open(os.path.join(over, path), 'w', newline='\n') as f:
-        f.write(source.replace(text, by))
+        f.write(wrong)
     obj = rewritten.assemble(os.path.join(out, 'now.o'), [over])
     now = rewritten.Build(main_before.relink(os.path.join(out, 'now.bin'), os.path.join(out, 'now_linked.bin')), obj)
     was = rewritten.held([over], out)
     held, _, bad = on_purpose.take_back(was.data, was.labels)
     p = race.prove(held, was.labels)
-    failures = bad or [f'{a}: {b}' for a, b in p.failures]
-    if failures:
-        return what, 'the proof: ' + failures[0]
     was.code = p.b_seen
-    bad = rewritten.Compared(was, now).bad
-    return what, 'the comparison: ' + bad[0] if bad else None
+    found = {'proof': bad or [f'{a}: {b}' for a, b in p.failures], 'comparison': rewritten.Compared(was, now).bad}
+    return what, by_what, {k: v[0] for k, v in found.items() if v}
 
 
 def check_rewritten_breaks(count, jobs, was, now):
@@ -292,8 +291,9 @@ def check_rewritten_breaks(count, jobs, was, now):
             missed = sum(pool.map(through, [(was, now, flips[i::4 * jobs]) for i in range(4 * jobs)]), [])
             ok &= say(not missed, f'break: {len(flips):,} {what} are held' if not missed else
                       f'break: UNNOTICED: {", ".join(missed[:10])}')
-        for what, why in pool.imap(slipped, enumerate(rewritten.SLIPS)):
-            ok &= say(bool(why), f'break: {what} is caught by {why}' if why else f'break: {what} went UNNOTICED')
+        for what, by_what, found in pool.imap(slipped, enumerate(rewritten.SLIPS)):
+            ok &= say(by_what in found, f'break: {what} is caught by the {by_what}: {found[by_what]}' if by_what in found
+                      else f'break: {what} went UNNOTICED by the {by_what}; {found or "nothing noticed"}')
     print(f'      ({time.time() - t:.0f} s)')
     return ok
 

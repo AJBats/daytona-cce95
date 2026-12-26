@@ -1,7 +1,54 @@
-# The bytes of the files in rewritten.py, as they are in the program. {label}: its address.
+# The files in rewritten.py as they are in the program: how far into each its labels are (at, hex), and its
+# bytes. {label}: an address, the place written down for the label, or the held build's outside the files.
 # rewritten.py --write makes this; a change in it needs the look that the file's change needs.
 
 src/race/car/car_setup.s:
+  at 000 car_setup
+  at 026 .L_06034F62
+  at 0F8 .L_CAR_KEYS_06035034
+  at 0FA .L_wpool_06035036
+  at 0FC .L_CAR_CORNERS_06035038
+  at 0FE .L_wpool_0603503A
+  at 100 .L_CARS_0603503C
+  at 104 .L_pool_06035040
+  at 108 .L_pool_06035044
+  at 10C .L_pool_06035048
+  at 110 .L_pool_0603504C
+  at 114 .L_pool_06035050
+  at 118 .L_pool_06035054
+  at 11C .L_pool_06035058
+  at 120 .L_pool_0603505C
+  at 124 .L_pool_06035060
+  at 128 .L_pool_06035064
+  at 12C .L_COURSE_06035068
+  at 130 .L_pool_0603506C
+  at 134 .L_TWO_CARS_06035070
+  at 138 .L_06035074
+  at 16A .L_060350A6
+  at 1F2 .L_0603512E
+  at 1F8 .L_06035134
+  at 22A .L_06035158
+  at 246 .L_06035174
+  at 24C .L_0603517A
+  at 268 .L_wpool_06035196
+  at 26A .L_CAR_TYPE_06035198
+  at 26C .L_CAR_MANUAL_0603519A
+  at 26E .L_CAR_HANDLING_0603519C
+  at 270 .L_wpool_0603519E
+  at 272 .L_CAR_CAMERA_YAW_060351A0
+  at 274 .L_wpool_060351A2
+  at 276 .L_wpool_060351A4
+  at 278 .L_CAR_CONTROLLER_060351A6
+  at 27C .L_PLAYER_CONFIG_060351A8
+  at 280 .L_pool_060351AC
+  at 284 .L_pool_060351B0
+  at 288 .L_TWO_CARS_060351B4
+  at 28C .L_ghost_input_step_060351B8
+  at 290 .L_recording_step_060351BC
+  at 294 .L_pool_car_setup_state_at
+  at 298 .L_MIRRORED_060351C0
+  at 29C .L_edit_keys_edit_fill_060351C4
+  at 2A0 .L_place_corners_060351C8
     2fe6 2fd6 2fc6 ed00 9677 6c43 9375 65d3 2fb6 6ecc d23a e400 4f22 4f12 2e3f 0e1a 6eef 3e2c 34ec 7502 24d0 3562
     7401 24d0 8ff9 7401 d233 64c3 e012 63cc 0ec4 4408 905c 4308 4308 4300 332c 0e36 01ee 63c3 343c 4408 d32c 644e
     334c 2132 02ee d32b 334c 1231 02ee d32a 334c 1232 02ee d329 334c 1233 02ee 61c3 d52c d327 334c 1234 02ee d326
@@ -21,16 +68,52 @@ src/race/car/car_setup.s:
     {recording_step} {PLAYER_INPUT_STATE} {MIRRORED} {edit_keys_edit_fill} {place_corners}
 
 src/race/input/steer_hold.s:
+  at 000 steer_hold_steer_hold
+  at 01C .L_pool_steer_hold_state_at
+  at 020 .L_pool_steer_hold_steer
+  at 024 PLAYER_INPUT_STATE
     e312 330c 6330 d205 4308 4300 323c 6322 641d 2242 213b dc02 4c2b 0009 {PLAYER_INPUT_STATE} {throttle_throttle}
     0000 0000 0000 0000 0000 0000 0000 0000
 
 src/race/input/throttle.s:
+  at 000 throttle_throttle
+  at 024 throttle_store
+  at 028 throttle_release
+  at 04E throttle_count
+  at 058 throttle_fast
+  at 06A throttle_done
+  at 074 .L_wpool_throttle_flag_field
+  at 076 .L_wpool_throttle_raw_field
+  at 078 .L_wpool_throttle_full
+  at 07A .L_wpool_throttle_jump_at
+  at 07C .L_wpool_throttle_slow_above
+  at 07E .L_wpool_throttle_k24
+  at 084 .L_pool_throttle_state_at
     e501 e218 32dc 6221 2218 890d 9232 0256 7204 042e 9830 3487 8904 7407 932d 3347 8900 6483 000b 0246 9325 043e
     9226 3247 8912 e612 360c 6660 d712 4608 4600 367c 7604 6760 7701 e203 3723 8b00 e700 2670 2778 890a a009 74ff
     9211 224f 061a 4629 3468 e66f 3463 8900 e438 0346 e700 9201 000b 0276 0084 0088 00b8 00a0 00b0 0aab 0009 0009
     {PLAYER_INPUT_STATE}
 
 src/race/input/grid_pedals.s:
+  at 000 grid_pedals grid_pedals_grid_throttle
+  at 016 grid_pedals_t_common
+  at 022 grid_pedals_grid_athrottle
+  at 034 grid_pedals_grid_brake
+  at 046 grid_pedals_b_common
+  at 052 grid_pedals_grid_abrake
+  at 062 FUN_060375F6
+  at 068 grid_pedals_step
+  at 082 grid_pedals_s_phase
+  at 094 grid_pedals_s_rest
+  at 0A4 grid_pedals_s_down
+  at 0AC grid_pedals_s_up
+  at 0B4 grid_pedals_s_upped
+  at 0BA grid_pedals_s_store
+  at 0BE .L_wpool_grid_pedals_t_top
+  at 0C0 .L_wpool_grid_pedals_b_top
+  at 0C2 .L_wpool_grid_pedals_raw_throttle
+  at 0C4 .L_wpool_grid_pedals_raw_brake
+  at 0CA .L_pool_grid_pedals_state_at
     51d1 6111 e218 32dc 6221 e438 2218 8d02 e500 9454 e501 9354 e605 e803 e9ff a023 ea01 52d3 6220 622c 4201 4215
     0529 e438 aff1 342c e21a 32dc 6221 e438 2218 8d02 e500 943d e501 933d e606 e803 e901 a00b ea03 52d4 6220 622c
     4201 e438 4215 8ff2 0529 7220 afef 342c e212 320c 6220 d716 4208 4200 327c 362c 6760 77ff 4711 8900 e702 2670
@@ -38,6 +121,19 @@ src/race/input/grid_pedals.s:
     8b00 3b9c 3b47 8b00 6b43 000b 03b6 00bc 00ba 0088 0098 0009 0009 {PLAYER_INPUT_STATE}
 
 src/race/car/ground_pitch.s:
+  at 000 ground_pitch_pitch
+  at 06C ground_pitch_wheels
+  at 06E ground_pitch_atan
+  at 076 .L_wpool_ground_pitch_forward
+  at 078 .L_wpool_ground_pitch_grid_at
+  at 07C .L_pool_ground_pitch_reach
+  at 080 .L_pool_ground_pitch_long_base
+  at 084 .L_pool_ground_pitch_short_base
+  at 088 .L_pool_ground_pitch_sin
+  at 08C .L_pool_ground_pitch_cos
+  at 090 .L_pool_ground_pitch_mul
+  at 094 .L_pool_ground_pitch_ground
+  at 098 .L_pool_ground_pitch_atan2
     4f22 2f46 85e7 9436 340c 2f46 d01e 400b 0009 d41a d11e 410b 6503 55e2 350c 64f2 2f52 d01a 400b 0009 d414 d119
     410b 6503 64e2 340c 65f6 7fec 66f3 e000 8168 901b 07ee d114 410b 0009 85f8 51f3 7f14 64f6 2008 890b 52e1 3210
     8908 5283 5393 323c 4221 3218 6423 d506 a001 0009 d505 4f26 d009 402b 0009 4000 012c 0009 000c 0000 000d 6666

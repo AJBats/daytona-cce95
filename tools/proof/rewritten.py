@@ -4,7 +4,11 @@ The proof can't hold them to the before. So the race is built a second time from
 files as they were (OLD_COMMIT): the held build, and that is what is proven, whole. Then the real program is held to
 the held build, byte for byte, in all but these files:
 
-- each file's own bytes are written down in rewritten_bytes.txt, with labels where an address goes;
+- each file's own bytes are written down in rewritten_bytes.txt, with labels where an address goes, and so is how far
+  into the file every label in it is. A pointer or a branch into the file has to lead to that place, whatever the build
+  says its label is at;
+- a label outside these files that they point to counts by its place in the held build, not by its name, and the old file
+  has to point to it too, as that is what the proof held to the before;
 - everything else has to be the held build's, moved by as much as the files before it grew. A word may differ only
   where the linker or the assembler put an address or a branch, and then both have to lead to the same place.
 
@@ -32,7 +36,8 @@ DIFFERENCES = (
     ('restart', 'a restart from the pause menu starts with clean pedal and steering history; the before carried the last '
                 'race\'s over. CCE\'s original starts clean too: that was tested on its disc'),
     ('two players', 'the slow release of the gas and the grid\'s pedals count per player, where both cars shared one count: '
-                    'either car\'s pedal can be a step off the before\'s'),
+                    'either car\'s pedal can be a step off the before\'s. And each car has its own ground record, where the '
+                    'two CPUs, a car each, wrote to one: its pitch can differ from the before\'s'),
     ('ghost', 'the ghost\'s car drives as it was recorded; before, it and the player\'s car changed each other\'s'),
 )
 # (file, SHA-1 of its old text, its first label, the first label behind it), in the program's order
@@ -49,19 +54,38 @@ FILES = (
 KEPT_BEFORE = ((0x0603C5B8, 16), (0x06032AA8, 2), (0x06037650, 4), (0x0603C3A0, 20))
 KEPT_NOW = (('PLAYER_INPUT_STATE', 16),)
 
-# Mistakes in the source that --break puts in, one at a time: (what, file, text, the text with the mistake)
+# Mistakes in the source that --break puts in, one at a time: (what, what has to notice it by itself, file, text, the
+# text with the mistake)
+GRID, HOLD, BEHIND = 'src/race/input/grid_pedals.s', 'src/race/input/steer_hold.s', 'src/race/ai/car_from_autopilot.s'
+TRIGGER, STATE = '  /* the analog trigger */\n    mov.l @(KEYS_%s_TRIGGER_PTR, r13), r2\n', 'PLAYER_INPUT_STATE:\n    .4byte 0, 0'
+LATE = '    mov.l @(KEYS_%s_TRIGGER_PTR, r13), r2\n%s:\n'
 SLIPS = (
-    ('ground_pitch with its record 4 bytes too short', 'src/race/car/ground_pitch.s', 'add #-20, r15', 'add #-16, r15'),
-    ('throttle counting in the brake\'s place', 'src/race/input/throttle.s', 'add #4, r6', 'add #6, r6'),
-    ('steer_hold without the player in its place', 'src/race/input/steer_hold.s', '    add r3, r2  /*', '    nop  /*'),
-    ('grid_pedals with another count for the brake', 'src/race/input/grid_pedals.s', 'mov #6, r6', 'mov #5, r6'),
-    ('car_setup clearing half of it', 'src/race/car/car_setup.s', '    mov.l r13, @(4, r2)\n    mov.l .L_MIRRORED',
-     '    nop\n    mov.l .L_MIRRORED'),
-    ('PLAYER_INPUT_STATE a player short', 'src/race/input/steer_hold.s',
-     '    .4byte 0, 0  /* player 2 or the ghost */\n', ''),
-    ('brake_button, beside them, a step too quick', 'src/race/input/brake_button.s', 'add #27, r4', 'add #28, r4'),
-    ('car_from_autopilot, behind them, copying from the wrong player', 'src/race/ai/car_from_autopilot.s', '    neg r13, r13\n',
-     '    nop\n'),
+    ('ground_pitch with its record 4 bytes too short', 'comparison', 'src/race/car/ground_pitch.s', 'add #-20, r15',
+     'add #-16, r15'),
+    ('throttle counting in the brake\'s place', 'comparison', 'src/race/input/throttle.s', 'add #4, r6', 'add #6, r6'),
+    ('steer_hold without the player in its place', 'comparison', HOLD, '    add r3, r2  /*', '    nop  /*'),
+    ('grid_pedals with another count for the brake', 'comparison', GRID, 'mov #6, r6', 'mov #5, r6'),
+    ('car_setup clearing half of it', 'comparison', 'src/race/car/car_setup.s',
+     '    mov.l r13, @(4, r2)\n    mov.l .L_MIRRORED', '    nop\n    mov.l .L_MIRRORED'),
+    ('PLAYER_INPUT_STATE a player short', 'comparison', HOLD, '    .4byte 0, 0  /* player 2 or the ghost */\n', ''),
+    # the same bytes, a label moved
+    ('grid_pedals_grid_athrottle an instruction late', 'comparison', GRID,
+     'grid_pedals_grid_athrottle:' + TRIGGER % 'GAS', LATE % ('GAS', 'grid_pedals_grid_athrottle')),
+    ('grid_pedals_grid_abrake an instruction late', 'comparison', GRID,
+     'grid_pedals_grid_abrake:' + TRIGGER % 'BRAKE', LATE % ('BRAKE', 'grid_pedals_grid_abrake')),
+    ('grid_pedals_grid_brake an instruction late', 'comparison', GRID,
+     re.compile(r'(grid_pedals_grid_brake:).*\n(    mov #KEYS_BRAKE, r2.*\n)'), r'\2\1\n'),
+    ('PLAYER_INPUT_STATE 8 bytes late', 'comparison', HOLD, STATE, '    .4byte 0, 0\nPLAYER_INPUT_STATE:'),
+    ('PLAYER_INPUT_STATE 4 bytes early', 'comparison', HOLD, re.compile(r'(    \.4byte throttle_throttle.*\n)((?:.*\n)*?)'
+     r'PLAYER_INPUT_STATE:\n'), r'PLAYER_INPUT_STATE:\n\1\2'),
+    ('a new label in throttle', 'comparison', 'src/race/input/throttle.s', 'throttle_release:', 'throttle_release:\nthrottle_new:'),
+    # outside the files
+    ('brake_button, beside them, a step too quick', 'proof', 'src/race/input/brake_button.s', 'add #27, r4', 'add #28, r4'),
+    ('car_from_autopilot, behind them, copying from the wrong player', 'proof', BEHIND, '    neg r13, r13\n', '    nop\n'),
+    ('the label car_from_autopilot an instruction late', 'comparison', BEHIND, 'car_from_autopilot:\n    mov.l r14, @-r15\n',
+     '    mov.l r14, @-r15\ncar_from_autopilot:\n'),
+    ('the label place_corners, which car_setup calls, an instruction late', 'proof', 'src/race/car/place_corners.s',
+     'place_corners:\n    mov.l r14, @-r15\n', '    mov.l r14, @-r15\nplace_corners:\n'),
 )
 
 BYTES = os.path.join(ROOT, 'tools', 'proof', 'rewritten_bytes.txt')
@@ -131,23 +155,28 @@ def held(overlays=(), out=OUT):
 
 
 def written_down():
-    """{file: its bytes as text}"""
-    out, name = {}, None
+    """({file: its bytes as text}, {file: {label: how far into the file it is}})"""
+    out, places, name = {}, {}, None
     for line in open(BYTES):
         line = line.split('#')[0].strip()
         if line.endswith(':'):
             name = line[:-1]
-            out[name] = ''
+            out[name], places[name] = '', {}
+        elif line.startswith('at '):
+            _, far, *labels = line.split()
+            for label in labels:
+                if label in places[name]:
+                    raise SystemExit(f'rewritten: {label} is written down twice')
+                places[name][label] = int(far, 16)
         elif line:
             out[name] += ' ' + line
-    return out
+    return out, places
 
 
-def spelled(text, labels):
-    """The bytes of a text with {label} or {label+n} where an address goes."""
-    def address(m):
-        return (labels[m[1]] + int(m[2] or 0)).to_bytes(4, 'big').hex()
-    return bytes.fromhex(''.join(re.sub(r'\{([\w.]+)(\+\d+)?\}', address, text).split()))
+def spelled(text, address):
+    """The bytes of a text with {label} or {label+n} where an address goes. address: (label, n) -> it."""
+    return bytes.fromhex(''.join(re.sub(r'\{([\w.]+)(\+\d+)?\}', lambda m: address(m[1], int(m[2] or 0)).to_bytes(4, 'big').hex(),
+                                        text).split()))
 
 
 class Compared:
@@ -155,6 +184,9 @@ class Compared:
 
     def __init__(self, was, now):
         self.was, self.now, self.bad = was, now, []
+        self.texts, places = written_down()
+        # where the files' labels have to be in the real program: by what is written down, not by the program itself
+        self.places = {n: now.labels.get(first, 0) + far for path, _, first, _ in FILES for n, far in places[path].items()}
         try:
             self.parts = self.lay_out()
         except KeyError as e:
@@ -166,6 +198,7 @@ class Compared:
         for lo, hi, at, name in self.parts:
             if name is None:
                 self.same_bytes(lo, hi, at)
+        self.own_labels(places)
         self.own_bytes()
 
     def lay_out(self):
@@ -198,7 +231,7 @@ class Compared:
         lo, hi, at, name = self.parts[i]
         if name is None:
             return at + a - lo if a < hi else None
-        to = {self.now.labels[n] for n in self.was.at.get(a, ()) if n in self.now.labels}
+        to = {self.places[n] for n in self.was.at.get(a, ()) if n in self.places}
         return to.pop() if len(to) == 1 else None
 
     def same_bytes(self, lo, hi, at):
@@ -230,15 +263,37 @@ class Compared:
             elif out and not fits:
                 self.bad.append(f'{a:08X}, now {a + d:08X}: {v.hex()} leads elsewhere now')
 
+    def own_labels(self, places):
+        """Every label in the files is where it is written down to be, and there is no other."""
+        for path, _, first, behind in FILES:
+            lo, hi, want = self.now.labels[first], self.now.labels[behind], places[path]
+            have = {n for a in range(lo, hi) for n in self.now.at.get(a, ())}
+            for n in sorted(have - want.keys()):
+                self.bad.append(f'{path}: the label {n}, {self.now.labels[n] - lo:X} into it, isn\'t written down')
+            for n, far in want.items():
+                a = self.now.labels.get(n)
+                if a != lo + far:
+                    self.bad.append(f'{path}: the label {n} should be {far:X} into it, and is '
+                                    + ('gone' if a is None else f'at {a:08X}, {a - lo:+X}'))
+
     def own_bytes(self):
-        texts = written_down()
-        for _, _, at, name in self.parts:
+        for (lo, hi, at, name) in self.parts:
             if name is None:
                 continue
+            old = {self.was.long(a) for a in self.was.addresses if lo <= a < hi}
+
+            def address(label, n):
+                if label in self.places:
+                    return self.places[label] + n
+                a = self.was.labels[label] + n
+                if a not in old:
+                    self.bad.append(f'{name}: it points to {label}, and the file it was before didn\'t')
+                return self.where(a) or 0
+
             end = self.now.labels[next(behind for path, *_, behind in FILES if path == name)]
             have = self.now.read(at, end - at)
             try:
-                want = spelled(texts[name], self.now.labels)
+                want = spelled(self.texts[name], address)
             except KeyError as e:
                 self.bad.append(f'{name}: {e.args[0]} is gone')
                 continue
@@ -273,7 +328,8 @@ def kept(labels):
 
 def describe(build):
     """rewritten_bytes.txt for a build."""
-    out = ['# The bytes of the files in rewritten.py, as they are in the program. {label}: its address.',
+    out = ['# The files in rewritten.py as they are in the program: how far into each its labels are (at, hex), and its',
+           '# bytes. {label}: an address, the place written down for the label, or the held build\'s outside the files.',
            '# rewritten.py --write makes this; a change in it needs the look that the file\'s change needs.']
     for path, _, first, behind in FILES:
         lo, hi, words = build.labels[first], build.labels[behind], []
@@ -289,6 +345,11 @@ def describe(build):
                 words.append(build.read(a, 2).hex())
                 a += 2
         out += ['', path + ':']
+        defined = re.findall(r'^([A-Za-z_.][\w.]*):', open(os.path.join(ROOT, path)).read(), re.M)
+        outside = [n for n in defined if not lo <= build.labels[n] < hi]
+        if outside:
+            raise SystemExit(f'{path}: {", ".join(outside)} at or past its end: nothing would hold it')
+        out += [f'  at {a - lo:03X} ' + ' '.join(sorted(build.at[a])) for a in range(lo, hi) if build.at.get(a)]
         line = ''
         for w in words:
             if len(line) + len(w) > 110:
