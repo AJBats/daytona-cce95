@@ -1,46 +1,51 @@
 # Files of src/race that a branch changes on purpose, where the change can't be held to the before (docs/driving_proof.md,
 # "A branch that changes the race on purpose"). tools/proof/changed.py --add writes the lines. None on race-source.
 at fd93a780d49f
-e8df53be83af0aacbfd1a695f9ea74838b16f180 build/race/arcade_ai.s faster drawing and sorting, room for variables (cpu-push), or the arcade's computer cars
-c4be8c05d133dd44e7c115029c2ee575b22ec853 src/race/ai/ai_car_far_step.s faster drawing and sorting, room for variables (cpu-push), or the arcade's computer cars
-a1bc760d28874a5f88c182d37a93936736c5a6a9 src/race/ai/ai_cars_contact.s faster drawing and sorting, room for variables (cpu-push), or the arcade's computer cars
-99f19a80ec105cf68ff12b279f13f0585c747dd5 src/race/ai/ai_cars_master.s faster drawing and sorting, room for variables (cpu-push), or the arcade's computer cars
-e34e359573758bb0c4c1b681c22844bc1b9bf319 src/race/ai/ai_cars_slave.s faster drawing and sorting, room for variables (cpu-push), or the arcade's computer cars
-8ba903d678408d6060f1bca53d223a5bdcb3a0ba src/race/ai/ai_cars_step.s faster drawing and sorting, room for variables (cpu-push), or the arcade's computer cars
-685594017591c72a11bedc8e77143b609f1f0e60 src/race/ai/ai_early.s faster drawing and sorting, room for variables (cpu-push), or the arcade's computer cars
-631148eab8ea79684a810f200f82bc26df995b95 src/race/ai/ai_on_ground.s faster drawing and sorting, room for variables (cpu-push), or the arcade's computer cars
-2f0d7d873398b27f846218b6e5a50bd391cf6d27 src/race/ai/ai_speed_step.s faster drawing and sorting, room for variables (cpu-push), or the arcade's computer cars
-61b8f5710191f25910b325c53dc17eeac0c87902 src/race/ai/arcade_ai.c faster drawing and sorting, room for variables (cpu-push), or the arcade's computer cars
-5c48a76d16a2728bf1c625d30e0490cadb82e15e src/race/ai/arcade_ai_calls.s faster drawing and sorting, room for variables (cpu-push), or the arcade's computer cars
-d931e2c7e052477513cdd3d3c72ddb038686dc1f src/race/ai/arcade_speeds.h faster drawing and sorting, room for variables (cpu-push), or the arcade's computer cars
-9075ac90cbc81d5d2a0f432ea9562b4f221be1b7 src/race/car/car_contact_slower.s faster drawing and sorting, room for variables (cpu-push), or the arcade's computer cars
-81bd358f3cd24db67ece0778f05fa9078c3f985f src/race/car/grid_revs.s faster drawing and sorting, room for variables (cpu-push), or the arcade's computer cars
-7d49f1460f36783ea830003f6dc8fbf17cd53cf0 src/race/car/note_contact_side.s faster drawing and sorting, room for variables (cpu-push), or the arcade's computer cars
-9b4cec7689982fc48441eb14405c4b470b8bfb31 src/race/car/one_player_cars_step.s faster drawing and sorting, room for variables (cpu-push), or the arcade's computer cars
-42168bc796d4f09e75ba2ee1eb4ec7a17276e7a6 src/race/draw/bucket_add.s faster drawing and sorting, room for variables (cpu-push), or the arcade's computer cars
-05438a4a6d2e583df6c0e0f1de5f5898edf5e1a0 src/race/draw/bucket_add_inline.s faster drawing and sorting, room for variables (cpu-push), or the arcade's computer cars
-ca0af098587c7645f6d1e047a2e9f08a5db11e86 src/race/draw/bucket_scan.s faster drawing and sorting, room for variables (cpu-push), or the arcade's computer cars
-52b986760d1ca7529b89edc9024e4ebc92da9320 src/race/draw/clear_buckets.s faster drawing and sorting, room for variables (cpu-push), or the arcade's computer cars
-131255e95faa5c7116475a87d3a11f42fd30357d src/race/draw/draw_model.s faster drawing and sorting, room for variables (cpu-push), or the arcade's computer cars
-c9520e54668e80dd18712e8a6f5cae85ef29ca53 src/race/draw/draw_model_clipped.s faster drawing and sorting, room for variables (cpu-push), or the arcade's computer cars
-87836c44f27dad2e5becb79cbb251c2b99d454b7 src/race/draw/facing_test_mirror.s faster drawing and sorting, room for variables (cpu-push), or the arcade's computer cars
-9343733dfbeae4fcfe4b3abec6b0ed42c3ea93c7 src/race/draw/first_in_buckets.s faster drawing and sorting, room for variables (cpu-push), or the arcade's computer cars
-882396f27d9a72fd5775ebdd61c16b82f8f6c875 src/race/draw/first_in_buckets_two_player.s faster drawing and sorting, room for variables (cpu-push), or the arcade's computer cars
-77e8f00eaed9d056d7ed825310baec64589ac9e6 src/race/draw/link_buckets.s faster drawing and sorting, room for variables (cpu-push), or the arcade's computer cars
-9689c5a058dc0a73acb1518e2dee47b8ce667ce4 src/race/draw/link_buckets_slave.s faster drawing and sorting, room for variables (cpu-push), or the arcade's computer cars
-0f1fa2f3a3e15877666097efe03b1f8ce8ad6c53 src/race/draw/link_buckets_two_player.s faster drawing and sorting, room for variables (cpu-push), or the arcade's computer cars
-930e2b91dd3be7db82da45642366029163fe7fb4 src/race/draw/link_commands.s faster drawing and sorting, room for variables (cpu-push), or the arcade's computer cars
-f8ffd260d89f9b912d379ff7bb30b76f41d59dca src/race/draw/link_commands_two_player.s faster drawing and sorting, room for variables (cpu-push), or the arcade's computer cars
-675f74fe41ab08a5fb74b1e365d1ff934d81bdf9 src/race/draw/link_commands_two_player_slave.s faster drawing and sorting, room for variables (cpu-push), or the arcade's computer cars
-0ce6ffc8d99efb7c1851de3eeaad1e5897894a4e src/race/draw/link_last_command.s faster drawing and sorting, room for variables (cpu-push), or the arcade's computer cars
-9e10d2903783ae2a7159c49917fe1ee989eeaedc src/race/draw/quad_inline.s faster drawing and sorting, room for variables (cpu-push), or the arcade's computer cars
-8c5953e03daa3be09da216a6ed25ba91155f9ee1 src/race/draw/render_context_slave.s faster drawing and sorting, room for variables (cpu-push), or the arcade's computer cars
-6f9bbd47f7d8cfebacef8d90f907e4225a0fc6e8 src/race/draw/transform_points_clipped.s faster drawing and sorting, room for variables (cpu-push), or the arcade's computer cars
-3b68c91f0582819f40fd9cff862caa65915e8b86 src/race/draw/triangle_depth.s faster drawing and sorting, room for variables (cpu-push), or the arcade's computer cars
-043929dea40a59f861e536c9eab9e6b9e8f60e20 src/race/names.s faster drawing and sorting, room for variables (cpu-push), or the arcade's computer cars
-3c923babd14fc9b95d014022c1fe367670c92ea1 src/race/race.ld faster drawing and sorting, room for variables (cpu-push), or the arcade's computer cars
-b601a20414d3ebbb00262c215f14bcfdfe7902fd src/race/race.s faster drawing and sorting, room for variables (cpu-push), or the arcade's computer cars
-98f90df4d0303075dd9b1761bbf1ff7d57120cbd src/race/race/clear_far_memory.s faster drawing and sorting, room for variables (cpu-push), or the arcade's computer cars
-f136c7bc274be3b5b71af7624f2ac0e6881f75bd src/race/race/clear_more_memory.s faster drawing and sorting, room for variables (cpu-push), or the arcade's computer cars
-3be47ed464647c97fdb071131fbdff9e95d15055 src/race/race/clear_race_memory.s faster drawing and sorting, room for variables (cpu-push), or the arcade's computer cars
-408691eb5fe69339ef7948f5edb38fd0837469c3 src/race/ram.s faster drawing and sorting, room for variables (cpu-push), or the arcade's computer cars
+ca6b9a9e1d76820f824a0324ac4a14e57aee5fa8 build/race/arcade_ai.s faster drawing and sorting, room for variables, the arcade's computer cars, contacts, or the VDP1 list's copy (test disc)
+c4be8c05d133dd44e7c115029c2ee575b22ec853 src/race/ai/ai_car_far_step.s faster drawing and sorting, room for variables, the arcade's computer cars, contacts, or the VDP1 list's copy (test disc)
+a1bc760d28874a5f88c182d37a93936736c5a6a9 src/race/ai/ai_cars_contact.s faster drawing and sorting, room for variables, the arcade's computer cars, contacts, or the VDP1 list's copy (test disc)
+99f19a80ec105cf68ff12b279f13f0585c747dd5 src/race/ai/ai_cars_master.s faster drawing and sorting, room for variables, the arcade's computer cars, contacts, or the VDP1 list's copy (test disc)
+9bc95bfecfb76b378956b9b41a08233b5fb6ba51 src/race/ai/ai_cars_setup.s faster drawing and sorting, room for variables, the arcade's computer cars, contacts, or the VDP1 list's copy (test disc)
+e34e359573758bb0c4c1b681c22844bc1b9bf319 src/race/ai/ai_cars_slave.s faster drawing and sorting, room for variables, the arcade's computer cars, contacts, or the VDP1 list's copy (test disc)
+8ba903d678408d6060f1bca53d223a5bdcb3a0ba src/race/ai/ai_cars_step.s faster drawing and sorting, room for variables, the arcade's computer cars, contacts, or the VDP1 list's copy (test disc)
+685594017591c72a11bedc8e77143b609f1f0e60 src/race/ai/ai_early.s faster drawing and sorting, room for variables, the arcade's computer cars, contacts, or the VDP1 list's copy (test disc)
+631148eab8ea79684a810f200f82bc26df995b95 src/race/ai/ai_on_ground.s faster drawing and sorting, room for variables, the arcade's computer cars, contacts, or the VDP1 list's copy (test disc)
+2f0d7d873398b27f846218b6e5a50bd391cf6d27 src/race/ai/ai_speed_step.s faster drawing and sorting, room for variables, the arcade's computer cars, contacts, or the VDP1 list's copy (test disc)
+db0f597f47f169650e4c4ef2fb32915adcab1add src/race/ai/arcade_ai.c faster drawing and sorting, room for variables, the arcade's computer cars, contacts, or the VDP1 list's copy (test disc)
+5987024622f87020a27fe10e9edf04b7dc96eb76 src/race/ai/arcade_ai_calls.s faster drawing and sorting, room for variables, the arcade's computer cars, contacts, or the VDP1 list's copy (test disc)
+d931e2c7e052477513cdd3d3c72ddb038686dc1f src/race/ai/arcade_speeds.h faster drawing and sorting, room for variables, the arcade's computer cars, contacts, or the VDP1 list's copy (test disc)
+4d00fd13698a89a1ac77f2b572b8afd9f73f8be0 src/race/car/ai_car_contacts.s faster drawing and sorting, room for variables, the arcade's computer cars, contacts, or the VDP1 list's copy (test disc)
+9075ac90cbc81d5d2a0f432ea9562b4f221be1b7 src/race/car/car_contact_slower.s faster drawing and sorting, room for variables, the arcade's computer cars, contacts, or the VDP1 list's copy (test disc)
+81bd358f3cd24db67ece0778f05fa9078c3f985f src/race/car/grid_revs.s faster drawing and sorting, room for variables, the arcade's computer cars, contacts, or the VDP1 list's copy (test disc)
+7d49f1460f36783ea830003f6dc8fbf17cd53cf0 src/race/car/note_contact_side.s faster drawing and sorting, room for variables, the arcade's computer cars, contacts, or the VDP1 list's copy (test disc)
+2c8dd5adf31ffcf8a140462d75d3529c4e823baa src/race/car/one_player_cars_step.s faster drawing and sorting, room for variables, the arcade's computer cars, contacts, or the VDP1 list's copy (test disc)
+42168bc796d4f09e75ba2ee1eb4ec7a17276e7a6 src/race/draw/bucket_add.s faster drawing and sorting, room for variables, the arcade's computer cars, contacts, or the VDP1 list's copy (test disc)
+05438a4a6d2e583df6c0e0f1de5f5898edf5e1a0 src/race/draw/bucket_add_inline.s faster drawing and sorting, room for variables, the arcade's computer cars, contacts, or the VDP1 list's copy (test disc)
+ca0af098587c7645f6d1e047a2e9f08a5db11e86 src/race/draw/bucket_scan.s faster drawing and sorting, room for variables, the arcade's computer cars, contacts, or the VDP1 list's copy (test disc)
+52b986760d1ca7529b89edc9024e4ebc92da9320 src/race/draw/clear_buckets.s faster drawing and sorting, room for variables, the arcade's computer cars, contacts, or the VDP1 list's copy (test disc)
+131255e95faa5c7116475a87d3a11f42fd30357d src/race/draw/draw_model.s faster drawing and sorting, room for variables, the arcade's computer cars, contacts, or the VDP1 list's copy (test disc)
+c9520e54668e80dd18712e8a6f5cae85ef29ca53 src/race/draw/draw_model_clipped.s faster drawing and sorting, room for variables, the arcade's computer cars, contacts, or the VDP1 list's copy (test disc)
+87836c44f27dad2e5becb79cbb251c2b99d454b7 src/race/draw/facing_test_mirror.s faster drawing and sorting, room for variables, the arcade's computer cars, contacts, or the VDP1 list's copy (test disc)
+9343733dfbeae4fcfe4b3abec6b0ed42c3ea93c7 src/race/draw/first_in_buckets.s faster drawing and sorting, room for variables, the arcade's computer cars, contacts, or the VDP1 list's copy (test disc)
+882396f27d9a72fd5775ebdd61c16b82f8f6c875 src/race/draw/first_in_buckets_two_player.s faster drawing and sorting, room for variables, the arcade's computer cars, contacts, or the VDP1 list's copy (test disc)
+77e8f00eaed9d056d7ed825310baec64589ac9e6 src/race/draw/link_buckets.s faster drawing and sorting, room for variables, the arcade's computer cars, contacts, or the VDP1 list's copy (test disc)
+9689c5a058dc0a73acb1518e2dee47b8ce667ce4 src/race/draw/link_buckets_slave.s faster drawing and sorting, room for variables, the arcade's computer cars, contacts, or the VDP1 list's copy (test disc)
+0f1fa2f3a3e15877666097efe03b1f8ce8ad6c53 src/race/draw/link_buckets_two_player.s faster drawing and sorting, room for variables, the arcade's computer cars, contacts, or the VDP1 list's copy (test disc)
+930e2b91dd3be7db82da45642366029163fe7fb4 src/race/draw/link_commands.s faster drawing and sorting, room for variables, the arcade's computer cars, contacts, or the VDP1 list's copy (test disc)
+f8ffd260d89f9b912d379ff7bb30b76f41d59dca src/race/draw/link_commands_two_player.s faster drawing and sorting, room for variables, the arcade's computer cars, contacts, or the VDP1 list's copy (test disc)
+675f74fe41ab08a5fb74b1e365d1ff934d81bdf9 src/race/draw/link_commands_two_player_slave.s faster drawing and sorting, room for variables, the arcade's computer cars, contacts, or the VDP1 list's copy (test disc)
+0ce6ffc8d99efb7c1851de3eeaad1e5897894a4e src/race/draw/link_last_command.s faster drawing and sorting, room for variables, the arcade's computer cars, contacts, or the VDP1 list's copy (test disc)
+f4c15e8f62e52e907c3dae2aa3631c5bc84cc021 src/race/draw/list_copy.s faster drawing and sorting, room for variables, the arcade's computer cars, contacts, or the VDP1 list's copy (test disc)
+9e10d2903783ae2a7159c49917fe1ee989eeaedc src/race/draw/quad_inline.s faster drawing and sorting, room for variables, the arcade's computer cars, contacts, or the VDP1 list's copy (test disc)
+8c5953e03daa3be09da216a6ed25ba91155f9ee1 src/race/draw/render_context_slave.s faster drawing and sorting, room for variables, the arcade's computer cars, contacts, or the VDP1 list's copy (test disc)
+6f9bbd47f7d8cfebacef8d90f907e4225a0fc6e8 src/race/draw/transform_points_clipped.s faster drawing and sorting, room for variables, the arcade's computer cars, contacts, or the VDP1 list's copy (test disc)
+3b68c91f0582819f40fd9cff862caa65915e8b86 src/race/draw/triangle_depth.s faster drawing and sorting, room for variables, the arcade's computer cars, contacts, or the VDP1 list's copy (test disc)
+bf132c0366cc547b8b693936a552a68bcefbef5f src/race/math/double_multiply_special.s CAR_SLIDE_KIND of Max and the secret car, two bytes, which on_purpose.py and the drives check
+043929dea40a59f861e536c9eab9e6b9e8f60e20 src/race/names.s faster drawing and sorting, room for variables, the arcade's computer cars, contacts, or the VDP1 list's copy (test disc)
+3c923babd14fc9b95d014022c1fe367670c92ea1 src/race/race.ld faster drawing and sorting, room for variables, the arcade's computer cars, contacts, or the VDP1 list's copy (test disc)
+b601a20414d3ebbb00262c215f14bcfdfe7902fd src/race/race.s faster drawing and sorting, room for variables, the arcade's computer cars, contacts, or the VDP1 list's copy (test disc)
+98f90df4d0303075dd9b1761bbf1ff7d57120cbd src/race/race/clear_far_memory.s faster drawing and sorting, room for variables, the arcade's computer cars, contacts, or the VDP1 list's copy (test disc)
+f136c7bc274be3b5b71af7624f2ac0e6881f75bd src/race/race/clear_more_memory.s faster drawing and sorting, room for variables, the arcade's computer cars, contacts, or the VDP1 list's copy (test disc)
+3be47ed464647c97fdb071131fbdff9e95d15055 src/race/race/clear_race_memory.s faster drawing and sorting, room for variables, the arcade's computer cars, contacts, or the VDP1 list's copy (test disc)
+2b757efe3c11834508e981c8a70323f771c1d3d4 src/race/race/race_records_setup.s faster drawing and sorting, room for variables, the arcade's computer cars, contacts, or the VDP1 list's copy (test disc)
+408691eb5fe69339ef7948f5edb38fd0837469c3 src/race/ram.s faster drawing and sorting, room for variables, the arcade's computer cars, contacts, or the VDP1 list's copy (test disc)
