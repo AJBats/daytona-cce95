@@ -35,6 +35,9 @@ def symbols(elf):
 
 class Mednafen:
     def __init__(self, cue, name, life=3600):
+        if not os.path.exists(EXE):
+            raise SystemExit(f'the calibrated Mednafen isn\'t there: {EXE}. CPU_MED_EXE can name it; docs/cpu_trace.md '
+                             'says how it is built')
         self.dir = os.path.join(ROOT, 'build', 'scratch', 'cpu_med', name)
         home = os.path.join(self.dir, 'home')
         self.ipc = os.path.join(self.dir, 'ipc')
