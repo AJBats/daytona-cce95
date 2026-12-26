@@ -6,15 +6,19 @@
 
 Nothing is ever removed unless the main folder has a file build/housekeep.on: without it every run is a dry run.
 
-Two things can go, and nothing else:
+Three things can go, and nothing else:
   - build/scratch/NAME, a test's output: after SCRATCH_DAYS in which nothing in it was written. When all the scratch
     folders together are over SCRATCH_GB, the ones idle longest go first, those written in the last BUSY_HOURS never.
   - build/disc_NAME and the build/cce_files_NAME it was made from, once tools/mkdisc.py recorded that it made them
     (record() below, build/made_discs in the main folder): DISC_DAYS after it was built. A disc that was copied,
     changed or given other files stays, and build/disc and build/cce_files always do.
+  - what tools/cached.py keeps in the main folder's build/steps, which any build can make again: a record unused for
+    STEP_DAYS, the ones unused longest when all of it is over STEPS_GB, and the contents no record left names.
 
 What stays all the same: a folder with a file called KEEP in it, one that a running program names or has open, and
-one that holds a git checkout. Links are taken away without touching what they lead to: a disc's audio tracks are
+one that holds a git checkout. Other checkouts are in use meanwhile: a file that goes between being listed and being
+looked at is passed over, a folder that can't be read stays, and with --if-due nothing that goes wrong here stops the
+build. Links are taken away without touching what they lead to: a disc's audio tracks are
 hard links to the rips, a checkout's folders junctions. Each removal is written to build/housekeep.log in the main
 folder.
 """
@@ -37,6 +41,8 @@ SCRATCH_DAYS = 3
 SCRATCH_GB = 5
 BUSY_HOURS = 2
 DISC_DAYS = 2
+STEP_DAYS = 14
+STEPS_GB = 1
 DUE_S = 3600
 HOUR = 3600
 DAY = 24 * HOUR
@@ -48,15 +54,38 @@ def is_link(st):
     return bool(getattr(st, 'st_file_attributes', 0) & REPARSE) or stat.S_ISLNK(st.st_mode)
 
 
+def listed(folder, went=None):
+    """[(entry, its lstat)] of a folder, without what was gone by the time it was looked at (went() is called then)."""
+    out = []
+    try:
+        for e in os.scandir(folder):
+            try:
+                out.append((e, os.lstat(e.path)))
+            except FileNotFoundError:
+                if went:
+                    went()
+    except (FileNotFoundError, NotADirectoryError):
+        if went:
+            went()
+    return out
+
+
 def look(top):
     """(bytes only this folder holds, time of the last write, why it must stay or None) of a folder."""
+    try:
+        return look_into(top)
+    except OSError as e:
+        return 0, time.time(), f'it can\'t be read ({e.strerror})'
+
+
+def look_into(top):
     size, last, why = 0, os.lstat(top).st_mtime, None
+    went = []                           # what goes while we look: a program is at work in there
     if os.path.exists(os.path.join(top, 'KEEP')):
         why = 'it holds a file called KEEP'
     stack = [top]
     while stack:
-        for e in os.scandir(stack.pop()):
-            st = os.lstat(e.path)
+        for e, st in listed(stack.pop(), lambda: went.append(1)):
             if e.name == '.git':
                 why = why or 'it holds a git checkout'
             if is_link(st):
@@ -66,7 +95,7 @@ def look(top):
                 stack.append(e.path)
             elif st.st_nlink == 1:
                 size += st.st_size
-    return size, last, why
+    return size, time.time() if went else last, why
 
 
 def running():
@@ -146,21 +175,64 @@ def made_discs(main_tree):
     folder = os.path.join(main_tree, 'build', 'made_discs')
     for name in sorted(os.listdir(folder)) if os.path.isdir(folder) else ():
         if name.endswith('.json'):
-            with open(os.path.join(folder, name), encoding='utf-8') as f:
-                yield os.path.join(folder, name), json.load(f)
+            try:
+                with open(os.path.join(folder, name), encoding='utf-8') as f:
+                    made = json.load(f)
+            except (OSError, ValueError):
+                continue                # another build's run took it away, or is writing it
+            yield os.path.join(folder, name), made
 
 
 def as_made(made):
     """Why a recorded disc isn't the one that was recorded, or None."""
     try:
         st = os.stat(os.path.join(made['disc'], 'track01.bin'))
+        names = os.listdir(made['disc'])
     except OSError:
         return 'its data track is gone'
     if (st.st_size, st.st_mtime) != (made['size'], made['mtime']):
         return 'its data track was changed'
-    if not all(DISC_FILES.match(n) for n in os.listdir(made['disc'])):
+    if not all(DISC_FILES.match(n) for n in names):
         return 'it holds files that no disc build makes'
     return None
+
+
+# --- what tools/cached.py keeps -------------------------------------------------------------------
+
+def step_files(main_tree, now):
+    """[(path, bytes, why)] of the files under build/steps that can go: tools/cached.py touches a record and its
+    contents at every use. Nothing written or used in the last BUSY_HOURS goes: a build may be about to name it."""
+    top = os.path.join(main_tree, 'build', 'steps')
+    blobs, records = {}, []
+    for folder in (e for e, st in listed(top) if stat.S_ISDIR(st.st_mode) and not is_link(st)):
+        for e, st in listed(folder.path):
+            if folder.name == 'blobs':
+                blobs[e.name] = (e.path, st.st_size, st.st_mtime)
+            elif e.name.endswith('.json'):
+                try:
+                    with open(e.path, encoding='utf-8') as f:
+                        names = set(json.load(f)['outputs'].values())
+                except FileNotFoundError:
+                    continue
+                except (OSError, ValueError, KeyError):
+                    return []           # what it names isn't known, so nothing goes this time
+                records.append((st.st_mtime, e.path, st.st_size, names))
+    records.sort(reverse=True)          # used last first
+    go, kept, total = [], set(), 0
+    for used, path, size, names in records:
+        new = size + sum(blobs[n][1] for n in names - kept if n in blobs)
+        idle = now - used
+        if idle > STEP_DAYS * DAY:
+            go.append((path, size, f'a build step\'s record, unused for {idle / DAY:.1f} days'))
+        elif total + new > STEPS_GB * GB and idle > BUSY_HOURS * HOUR:
+            go.append((path, size, f'the kept build steps are over {STEPS_GB} GB and it was unused longest'))
+        else:
+            total += new
+            kept |= names
+    for name, (path, size, used) in blobs.items():
+        if name not in kept and now - used > BUSY_HOURS * HOUR:
+            go.append((path, size, 'no build step names it any more'))
+    return go
 
 
 # --- a run ----------------------------------------------------------------------------------------
@@ -170,8 +242,7 @@ def plan(trees, now):
     go, stay, scratch = [], [], []
     for tree in trees:
         top = os.path.join(tree, 'build', 'scratch')
-        for e in os.scandir(top) if os.path.isdir(top) else ():
-            st = os.lstat(e.path)
+        for e, st in listed(top):
             if is_link(st) or not stat.S_ISDIR(st.st_mode) or e.name.endswith(GOING):
                 continue
             size, last, why = look(e.path)
@@ -229,6 +300,13 @@ def sweep(trees, dry, now=None, commands=None):
             stay.append((path, size, 'a program has a file in it open'))
         else:
             gone.append((path, size, reason))
+    for path, size, reason in step_files(trees[0], now):
+        if not dry:
+            try:
+                os.remove(path)
+            except OSError:
+                continue                # open in a build, or gone already
+        gone.append((path, size, reason))
     if gone and not dry:
         with open(os.path.join(trees[0], 'build', 'housekeep.log'), 'a', encoding='utf-8') as f:
             for path, size, reason in gone:
@@ -240,15 +318,18 @@ def finish(trees):
     """Finishes removals that were cut short, and takes away the records of discs that are gone."""
     for tree in trees:
         for top in (os.path.join(tree, 'build'), os.path.join(tree, 'build', 'scratch')):
-            for e in list(os.scandir(top)) if os.path.isdir(top) else ():
-                if e.name.endswith(GOING) and not is_link(os.lstat(e.path)):
+            for e, st in listed(top):
+                if e.name.endswith(GOING) and not is_link(st):
                     try:
                         clear(e.path)
                     except OSError:
                         pass            # the next run tries again
     for path, made in list(made_discs(trees[0])):
         if not os.path.isdir(made['disc']):
-            os.remove(path)
+            try:
+                os.remove(path)
+            except OSError:
+                pass                    # another build's run did
 
 
 def due(main_tree):
@@ -265,6 +346,15 @@ def due(main_tree):
 
 
 def main():
+    try:
+        clean()
+    except Exception as e:
+        if '--if-due' not in sys.argv:
+            raise
+        print(f'housekeep: cleared nothing more, the build goes on: {type(e).__name__}: {e}')
+
+
+def clean():
     p = argparse.ArgumentParser(description='Clears what builds and tests leave behind')
     p.add_argument('--dry-run', action='store_true')
     p.add_argument('--if-due', action='store_true')

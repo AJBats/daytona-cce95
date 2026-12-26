@@ -42,7 +42,7 @@ every move, and when it first shows, car select draws it with 0602FAE6
 
 ## DUSA's car (2026-10-27)
 
-tools/car_pictures.py renders DUSA's car from its in-game model and
+tools/car_art.py renders DUSA's car from its in-game model and
 textures, top-down and nose up as CCE's pictures are, in the automatic
 and the manual livery. CCE's cars span rows 15-203 of the 216 with the
 halo offset 2 pixels down and right, so it fades out inside the picture;
@@ -173,7 +173,7 @@ in manual came out as CCE's white #99). Each is 32 x 12 cells of
 left, with the screen's blue marble and the car's shadow drawn in, over
 one palette (CRAM 0x600, from NAMED.BIN +0x3F5EC).
 
-tools/name_pictures.py renders ours from car select's renderer: DUSA's
+tools/name_art.py renders ours from car select's renderer: DUSA's
 car (the Hornet on DUSA's body and the secret car) and the seven '95 cars,
 each in both liveries, turned a quarter left, as long as CCE's cars here
 or 80 pixels across (DUSA's body is wider for its length), its shadow

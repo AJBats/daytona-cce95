@@ -1,7 +1,7 @@
 # Code caves and free memory
 
 None of the game's programs has code caves any more: all seven are built from source (src/), and our code has files of its
-own there. tools/cave_check.py checks patches to those programs, so it has nothing left to check; the build still runs it, in case there
+own there. tools/cave_check.py checks patches to those programs, so it has nothing left to check; `make check` still runs it, in case there
 is one again. This page is how it was with patches, kept for what it says about free memory.
 
 A code cave is space in one of CCE's programs that a patch takes for its
@@ -65,8 +65,9 @@ The sound driver has no caves either: it's source of ours too (docs/sound_driver
 
 ## The check: tools/cave_check.py
 
-`make disc` runs `cave_check.py check extracted/cce build/cce_files` before
-it makes the disc, and stops on a finding. For each SH-2 program a patch
+`make check` runs `cave_check.py check extracted/cce build/cce_files` on the
+files of the last `make disc`, and `make release` runs it on both discs before
+it packs them; `make disc` itself doesn't wait for it. For each SH-2 program a patch
 changes (DAYTONA/0, RACE.BIN, SLCT.BIN, NAME.BIN, BKUP.BIN, RESULT2P.BIN),
 it compares the shipped bytes with CCE's.
 

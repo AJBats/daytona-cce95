@@ -14,6 +14,7 @@ emulator's log, 8.6 GB.
 | A test's output: pictures, memory dumps, recordings, its emulator's home | `build/scratch/NAME` | 3 days after its last write; sooner, oldest first, if all of them together pass 5 GB |
 | The current disc | `build/disc` | until the next build writes over it |
 | A second disc, to compare | `make disc DISC_OUT=build/disc_NAME FILES=build/cce_files_NAME` | 2 days; build it again from its commit |
+| What slow build steps made, for every worktree | the main folder's `build/steps` (`tools/cached.py`) | 14 days after its last use; sooner, unused longest first, if all of it passes 1 GB |
 | A result worth keeping | the numbers in `docs/`, a small file elsewhere under `build/` | for good |
 
 A file called `KEEP` in a scratch folder or a disc's folder holds it. Nothing outside these places is ever cleared.
