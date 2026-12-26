@@ -128,9 +128,9 @@ class Mednafen:
             self.proc.kill()
 
 
-def race_state(m, course, folder):
+def race_state(m, course, folder, skill=None):
     """A state of an Arcade race on course as it goes to the grid, made from boot once and kept in folder. The first
-    car, the automatic gearbox."""
+    car, the automatic gearbox. skill: Options > DIFFICULTY, 0 to 2 or 3 for the arcade's cars; the save's without it."""
     os.makedirs(folder, exist_ok=True)
     state = os.path.join(folder, course + '.mcs')
     if os.path.exists(state):
@@ -148,6 +148,8 @@ def race_state(m, course, folder):
         m.tap('C', 400)
         m.shot(menu[:-4] + '.png')
         m.save(menu)
+    if skill is not None:
+        m.send(f'poke 002FC39A {skill:02X}', 'ok poke')     # SHARED_SKILL
     for _ in range(COURSES.index(course)):
         m.tap('DOWN', 30)
     m.tap('C', 60)
