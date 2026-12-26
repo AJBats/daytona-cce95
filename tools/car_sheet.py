@@ -20,7 +20,7 @@ from PIL import Image, ImageDraw, ImageFont
 
 sys.path.insert(0, os.path.dirname(__file__))
 import car_convert as cc  # noqa: E402
-import car_pictures as cp  # noqa: E402
+import car_art as cp  # noqa: E402
 
 CCE_CARS = ('Hornet', 'Gallop', 'Max', 'Phoenix', 'Oriole', 'Magic', 'Wolf', 'Balance', 'Daytona (secret)')
 PX = 40                                 # pixels per world unit

@@ -2,6 +2,8 @@
 file replacement with EDC/ECC regeneration."""
 import struct
 
+import numpy as np
+
 SECTOR = 2352
 USER = 2048
 HDR = 16
@@ -57,6 +59,27 @@ def fix_sector(sec):
     _ecc_pq(sec, 86, 24, 2, 86, 0x81C)
     _ecc_pq(sec, 52, 43, 86, 88, 0x8C8)
     return sec
+
+
+def fix_sectors(secs):
+    """fix_sector for many sectors at once: secs is (sectors, SECTOR) bytes, changed in place."""
+    ecc_f, ecc_b = np.array(ECC_F, np.uint8), np.array(ECC_B, np.uint8)
+    table, e = np.array(EDC_T, np.uint32), np.zeros(len(secs), np.uint32)
+    for column in secs[:, :0x810].T.copy():
+        e = e >> 8 ^ table[(e ^ column) & 0xFF]
+    secs[:, 0x810:0x814] = e.astype('<u4').view(np.uint8).reshape(-1, 4)
+    secs[:, 0x814:0x81C] = 0
+    for majors, minors, mult, inc, at in ((86, 24, 2, 86, 0x81C), (52, 43, 86, 88, 0x8C8)):
+        major = np.arange(majors)
+        first = (major >> 1) * mult + (major & 1)
+        a = np.zeros((len(secs), majors), np.uint8)
+        b = a.copy()
+        for minor in range(minors):
+            data = secs[:, 0xC + (first + minor * inc) % (majors * minors)]
+            a, b = ecc_f[a ^ data], b ^ data
+        a = ecc_b[ecc_f[a] ^ b]
+        secs[:, at:at + majors] = a
+        secs[:, at + majors:at + 2 * majors] = a ^ b
 
 # ---------------------------------------------------------------- ISO9660
 
@@ -260,9 +283,11 @@ class Image:
             self.dirty.add(lba)
 
     def save(self, path):
-        for lba in self.dirty:
-            sec = bytearray(self.raw[lba * SECTOR:(lba + 1) * SECTOR])
-            fix_sector(sec)
-            self.raw[lba * SECTOR:(lba + 1) * SECTOR] = sec
+        if self.dirty:
+            lbas = np.array(sorted(self.dirty))
+            raw = np.frombuffer(self.raw, np.uint8).reshape(-1, SECTOR)
+            secs = raw[lbas]
+            fix_sectors(secs)
+            raw[lbas] = secs
         with open(path, 'wb') as f:
             f.write(self.raw)
