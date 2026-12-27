@@ -77,7 +77,7 @@ and race_records_setup takes normal's time; a win counts as one on normal, since
 and XBAND each console works out every car by itself and nothing corrects a difference, and the arcade's own cars
 don't do this when machines are linked either, so there the cars stay exactly CCE's. The attract and the ending are CCE's too.
 
-Everything comes from the race's own state, so a replay should go as the race did. That hasn't been checked yet.
+Everything comes from the race's own state, so a replay goes as the race did. Checked on Three Seven on December 26, 2026, in Mednafen: a whole race of the test driver's, then the records' REPLAY?, had the player's car in the same place in all 4,356 ticks and the same six spins and flips, and every car ended the race where it had.
 
 It takes some 0.75 ms of the master CPU in a tick of 33.3 ms on Three Seven Speedway with its 39 cars, in Mednafen slowed to the Saturn.
 
