@@ -515,7 +515,7 @@ def check_longer(was, now, p, text, pool):
     far = longer.labels['race_ram'] - now.labels['race_ram']
     why = c.bad or ([] if far > 0 else ['its variables didn\'t move'])
     if not why:
-        path = share('longer', race.before()[0], longer.data, moved(p, c.where, longer.labels),
+        path = share('longer', on_purpose.driving_put_in(race.before()[0]), longer.data, moved(p, c.where, longer.labels),
                      (rewritten.KEPT_BEFORE, rewritten.kept(longer.labels)))
         why = [f'{x[0]}: {x[2]}' for x in pool.map(one_drive, [(path, i, drive.rams()[2 * i], s) for i, s in enumerate(
             ((0, 0, 0), (4, 2, 1), (8, 1, 0)))], 1) if x[2]]
