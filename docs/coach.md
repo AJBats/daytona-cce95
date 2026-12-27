@@ -1,44 +1,49 @@
 # The race coach and announcer: DUSA's
 
-Ultimate has the voices of the first Daytona USA on the Saturn (DUSA), and he speaks when he did there. CCE's coach has
-fewer lines and fewer moments: a slide, a car near after an overtaking, a spin-out or a flip over, and the laps.
+Ultimate has the voices of the first Daytona USA on the Saturn (DUSA). He speaks when he did there, and of walls, touches from
+behind and the wrong way when the arcade's coach does (docs/arcade_coach.md). CCE's own coach has fewer lines and fewer
+moments (a slide, a car near after an overtaking, a spin-out or a flip over, the laps); none of them is played any more.
 
 - `tools/coach_convert.py` puts 34 of DUSA's recordings and 25 songs in CCE's nine race sound files, in place of CCE's. The
   files keep their sizes. `tools/engine_convert.py` calls it.
 - `src/race/sound/coach.c` decides what he says and when. `tools/build_race.py` compiles it to `build/race/coach.s`.
-- In two-player, and at the laps and checkpoints of National Park and Desert City, CCE's own moments stay, with DUSA's
-  voices.
+- **National Park and Desert City** aren't in DUSA. Their places and checkpoints are ours, in the manner of its three courses.
+- **Two players on one console:** one coach, who follows both cars and speaks of what comes first. There is no clock, so the lap
+  calls come at the line, brought by the first of the two.
+- **Two consoles linked:** each has the coach of its own player. Read in the code only, not played.
+- **Time attack:** the lap calls at the line, and the lines about the driving.
 
 ## The songs of sequence bank 1
 
 The numbers are CCE's where it has the line. Songs 0-17 and 24 play on control 6, 18-21 on 5 and 22-23 on 7. A line for control 6
 or 7 is left out while either still speaks (`src/main/sound/play_sound.s`).
 
-| song | line | when |
-|---|---|---|
-| 0 | Hey! You're off the track | Dinosaur Canyon, over the edge at sectors 117-118 |
-| 1 | Seven laps to go. Hang in there | Three Seven, checkpoint 1 |
-| 2 | Five laps to go | Three Seven, checkpoint 3 |
-| 3 | Guard that rear bumper | a car close behind is 40 km/h faster or more |
-| 4 | Are you all right? | a flip is over |
-| 5 | Turn around, you're going the wrong way | the wrong way sign starts, and every 3.2 s |
-| 6 | Try to go easy on the car | after hitting a wall |
-| 7 | Nice recovery | a spin-out is over, above 180 km/h |
-| 8 | Great driving | Three Seven, checkpoint 5; Seaside, sectors 63 and 110 at 240 km/h or more |
-| 9 | Careful, you'll melt the tires | sliding at 200 km/h or more at one of the course's corners |
-| 10 | Check your position | 10 s left on the clock |
-| 11 | Look out behind you | a car close behind is faster, by less than 40 km/h |
-| 12 | You're looking good | a sector a course, on every other lap, if nothing is wrong; Seaside, checkpoint 8 |
-| 13 | You can take him | two cars close ahead, and the player no slower than the second |
-| 14 | Great! Your time has been extended | Three Seven, checkpoints 2, 4, 6; Dinosaur Canyon, 1 and 3 |
-| 15 | Terrific! Another time extension | Dinosaur Canyon, checkpoint 6 |
-| 16 | And they're underway | a second after GO |
-| 17 | The white flag is out. This is the final lap | the checkpoint that starts the last lap |
-| 18-21 | One, Two, Three, Go! | the start |
-| 22, 23 | Time extension | each checkpoint, 22 in the first half of the race and 23 in the second |
-| 24 | Better keep an eye on your time | 6 s left on the clock |
+| song | line | when | whose moment |
+|---|---|---|---|
+| 0 | Hey! You're off the track | Dinosaur Canyon, over the edge at sectors 117-118 | DUSA |
+| 1 | Seven laps to go. Hang in there | seven laps left: Three Seven, National Park, Desert City | DUSA, arcade |
+| 2 | Five laps to go | five laps left: the same courses | DUSA, arcade |
+| 3 | Guard that rear bumper | a car touches the player's rear: Three Seven, National Park, Desert City; again after 1.6 s | arcade |
+| 4 | Are you all right? | a flip is over | DUSA, arcade |
+| 5 | Turn around, you're going the wrong way | the wrong way sign starts, and every 2.6 s | arcade |
+| 6 | Try to go easy on the car | any touch of a wall; again after 2.1 s | arcade |
+| 7 | Nice recovery | a spin-out is over, above 180 km/h | DUSA |
+| 8 | Great driving | Three Seven, checkpoint 5; at 240 km/h or more at Seaside, sectors 63 and 110, National Park 28 and Desert City 119, there on every other lap | DUSA; ours |
+| 9 | Careful, you'll melt the tires | sliding at 200 km/h or more at one of the course's corners (`PLACES`) | DUSA; ours |
+| 10 | Check your position | 10 s left on the clock | DUSA, arcade |
+| 11 | Look out behind you | a car touches the player's rear: Dinosaur Canyon, Seaside; again after 1.6 s | arcade |
+| 12 | You're looking good | a sector a course, on every other lap, if nothing is wrong; Seaside, checkpoint 8 | DUSA; ours |
+| 13 | You can take him | two cars close ahead, and the player no slower than the second; in two-player the other player's car is enough | DUSA |
+| 14 | Great! Your time has been extended | Three Seven, checkpoints 2, 4, 6; Dinosaur Canyon, 1 and 3; National Park and Desert City, the lap's first checkpoint on laps 1, 3, 5 | DUSA; ours |
+| 15 | Terrific! Another time extension | Dinosaur Canyon, checkpoint 6; National Park and Desert City, the same on laps 2, 4, 6 | DUSA; ours |
+| 16 | And they're underway | a second after GO | DUSA |
+| 17 | The white flag is out. This is the final lap | the checkpoint that starts the last lap | DUSA, arcade |
+| 18-21 | One, Two, Three, Go! | the start | DUSA |
+| 22, 23 | Time extension | each checkpoint, 22 in the first half of the race and 23 in the second | DUSA |
+| 24 | Better keep an eye on your time | 6 s left on the clock | arcade |
 
-The checkpoints are counted over the last 8, 4 and 2 laps of the three courses, so a longer race ends as a short one does.
+The checkpoints are counted over the last 8, 4 and 2 laps of DUSA's three courses, so a longer race ends as a short one does.
+In the last 4 seconds of the clock he says nothing about the driving, as in the arcade.
 What he adds comes a second after the announcer's "Time extension".
 
 ## How he sounds
@@ -72,8 +77,10 @@ After a line he keeps quiet about the driving for 60 of DUSA's ticks.
 ## Where it differs from DUSA, on purpose
 
 - **"Look out behind you" and "Guard that rear bumper".** By its code DUSA never says them: it asks for two marks of
-  nearness at once, and a car only ever gets one (0600D50C). Here they come when a car behind is near,
-  at most every 30 seconds.
+  nearness at once, and a car only ever gets one (0600D50C). The arcade says them when a car touches the player's rear, and so
+  does he here. The contacts are worked out behind coach_step and cleared before the next one, so `coach_touch` keeps them.
+- **"Try to go easy on the car".** DUSA wants a hard hit. The arcade says it at any touch of a wall, and so does he here.
+- **A wall, a touch and the wrong way break his quiet spell,** as the arcade has none. He still doesn't talk over himself.
 - **Seaside's silence.** There DUSA keeps the 60 seconds of quiet after "Time extension" to the end. Here it is 5 seconds, as
   on the other two courses.
 - **A flip, a wall or a spin-out isn't passed over.** DUSA drops what happens while he keeps quiet, and speaks of the cars
@@ -84,8 +91,24 @@ After a line he keeps quiet about the driving for 60 of DUSA's ticks.
 - **Not in the game:** the line of DUSA's secret mode.
 - **"Two laps to go"** is CCE's; DUSA has no such recording.
 
+## Counted in races
+
+Whole races, counted by a hook on the game's own request for a line. The arcade's are of its program in MAME, ours of the disc in
+Mednafen at ARCADE, driven by a script in both, so the driving differs and only the size of the numbers compares.
+
+| | the arcade | here |
+|---|---|---|
+| Three Seven, few mistakes: easy on the car / guard that bumper | 6 / 5 | 4 / 5 |
+| Three Seven, clumsy | 5 / 1 | 7 / 4 |
+| Dinosaur Canyon: easy on the car / look out behind you | 1 / 5 | 7 / 1 |
+| Seaside | 2 / 3 | 8 / 4 |
+| You can take him, Three Seven | 3 to 4 | 2 to 15 |
+
+"You can take him" is DUSA's rule, which has him say it anywhere. The arcade has a few places for it, on the beginner course only.
+
 ## What it costs
 
-1,152 bytes of the race program, none of the variables' room (COACH is the end of the unused SLAVE_MODEL_JOBS). coach_step
-takes 0.06% of a 30 Hz frame on average and 0.3% at worst (the timer at phi/128: 4.6 and 24 of about 7,480; Mednafen, Three
-Seven's first three laps and Desert City). Not measured on a Saturn.
+1,718 bytes of the race program, which has 4,576 left, and none of the variables' room (COACH is the end of the unused
+SLAVE_MODEL_JOBS). By the CPU's timer in Mednafen (phi/128, about 7,480 a 30 Hz frame), coach_step takes in split-screen on Three
+Seven 8.8 a frame for both cars together, 0.12% or 0.04 ms, and 12 at worst for one car. That race kept its 30 steps a second
+throughout. With one player it was 4.6 and 24 at worst, before the arcade's moments came in. Not measured on a Saturn.

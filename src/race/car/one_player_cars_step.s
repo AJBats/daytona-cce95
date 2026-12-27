@@ -60,6 +60,9 @@ one_player_cars_step:
     jsr @r2
     add r14, r4
 .L_060397D4:
+    mov.l .L_coach_touch, r2
+    jsr @r2
+    nop
     mov.l .L_AI_CAR_COUNT_06039858, r2
     mov #0x2, r1
     mov.b @r2, r3
@@ -129,6 +132,8 @@ one_player_cars_step:
 .L_wpool_06039842:
     .2byte 0x0098
     .balign 4
+.L_coach_touch:
+    .4byte coach_touch
 .L_pool_arcade_player_contacts:
     .4byte arcade_player_contacts
 .L_cache_clear_06039844:

@@ -379,6 +379,9 @@ two_player_cars_step:
     mov.l .L_pool_06039764, r2
     mov.l r12, @r2
 .L_06039748:
+    mov.l .L_coach_touch_two_player, r2
+    jsr @r2
+    nop
     add #0x4, r15
     lds.l @r15+, pr
     mov.l @r15+, r8
@@ -396,6 +399,8 @@ two_player_cars_step:
     .balign 4
 .L_pool_06039760:
     .4byte 0x000A0000
+.L_coach_touch_two_player:
+    .4byte coach_touch
 .L_pool_06039764:
     .4byte CARS_APART_WAS
 .L_how_far_to_side_06039768:

@@ -1118,11 +1118,11 @@ MASTER_MATRICES:  /* the master CPU's stack of matrices, 48 bytes each */
 SLAVE_MATRICES:  /* the slave CPU's */
     .space 0x3C0
     .global SLAVE_MODEL_JOBS
-SLAVE_MODEL_JOBS:  /* only unused_draw_model_on_slave had it */
-    .space 0x30
+SLAVE_MODEL_JOBS:  /* only unused_draw_model_on_slave had it: the first 0x20 of its 0x40 bytes */
+    .space 0x20
     .global COACH
-COACH:  /* ours, in the last of its 0x40 bytes: what the coach has to remember (sound/coach.c) */
-    .space 0x10
+COACH:  /* ours, in the last 0x20 of them: what the coach has to remember (sound/coach.c) */
+    .space 0x20
     .global VDP1_LIST_ENDS
 VDP1_LIST_ENDS:  /* two pointers: the end of this frame's list and of the last one's */
     .space 0x4

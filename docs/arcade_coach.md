@@ -2,7 +2,8 @@
 
 Notes from Sega's arcade game (Daytona USA, Revision A, 1994; docs/arcade_ai.md says how to read its ROM). It has about 30
 lines that neither DUSA nor CCE has. They aren't in Ultimate (Alan, 2026-12-27: "don't worry about the arcade exclusive
-lines"); only the moment of "Better keep an eye on your time" was taken from here (docs/coach.md).
+lines"). From here come the moments of "Better keep an eye on your time", of the wall, of the touch from behind and of the wrong
+way (docs/coach.md).
 
 ## How it works
 
@@ -46,10 +47,10 @@ while the countdown is 0, otherwise it is lost.
 | 05, 06, 07, 08 | Seven, five, two laps to go; the final lap | checkpoints, by how many are left (0x13B9C; tables at 0x280538C) |
 | 25 | Check your position | 10 s left (0x4104) |
 | 20 | Better keep an eye on your time | 6 s left (0x4108) |
-| 11 | Turn around, you're heading the wrong way | 0xBC20 |
-| 14 | Try to go easy on the car | a wall (0x16B84) |
-| 0F, 2B | Are you all right?; You're all over the track! Let's see some control! | a crash, by its kind (0x162BC) |
-| 17, 15 | Guard that rear bumper (beginner); Look out behind you | some contacts with a car (0x14E00) |
+| 11 | Turn around, you're heading the wrong way | 0xBC20; again after 151 ticks |
+| 14 | Try to go easy on the car | any touch of a wall for 2 ticks (0x16B84); again after 121 |
+| 0F, 2B | Are you all right?; You're all over the track! Let's see some control! | after a flip, one or the other (0x162BC) |
+| 17, 15 | Guard that rear bumper (beginner); Look out behind you | a car touches the player's rear (0x14E00); again after 91 ticks |
 | 24 | A new winner! | the finish, with a time that beats the record (0x4290) |
 
 ## Recorded, but nothing in the program was found to ask for them
@@ -57,6 +58,20 @@ while the countdown is 0, otherwise it is lost.
 And we're underway here at Daytona. Nice recovery. There's somebody coming up behind you. Someone is drafting you! Careful,
 he's gonna slingshot past you! Way to maneuver that car! You're burning up the tires! You're almost a lap off the pace.
 You've just been lapped. You're almost out of time! Turn around!
+
+## Counted in races
+
+The program in MAME, the player driven by a script, 225 s each; every line that was accepted.
+
+| race | walls, flips | lines | the most frequent |
+|---|---|---|---|
+| Three Seven | 9, 0 | 31 | easy on the car 6, guard that bumper 5, take him 4 |
+| the same, slower | 8, 0 | 35 | guard that bumper 8, easy on the car 6, wrong way 5, take him 3 |
+| the same, clumsy | 16, 2 | 25 | easy on the car 5, wrong way 3, all right? 2, guard that bumper 1 |
+| Dinosaur Canyon | 4, 2 | 18 | look out behind you 5, stay low 3, easy on the car 1 |
+| the same, clumsy | 12, 2 | 17 | easy on the car 6, look out behind you 2 |
+| Seaside | 7, 0 | 10 | look out behind you 3, easy on the car 2 |
+| the same, clumsy | 14, 0 | 17 | easy on the car 8, look out behind you 3 |
 
 ## If they are ever wanted
 

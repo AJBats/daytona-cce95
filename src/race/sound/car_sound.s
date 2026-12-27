@@ -131,25 +131,11 @@ car_sound:
     cmp/eq #0x25, r0
     bf .L_06039B82
     mov #0x24, r6
-    /* Bank 1 is the coach. With one player he speaks for himself (coach.c), but for songs 9 and 12, a slide and a corner
-     * taken well, on the courses DUSA doesn't have. */
+    /* Bank 1 is the coach, who speaks for himself (coach.c) */
 .L_06039B82:
     extu.b r5, r0
     tst r0, r0
-    bt .L_car_sound_play
-    mov.l .L_TWO_PLAYER_car_sound, r3
-    mov.b @r3, r0
-    tst r0, r0
-    bf .L_car_sound_play
-    mov.l .L_COURSE_car_sound, r3
-    mov.b @r3, r0
-    mov #0x3, r3
-    cmp/ge r3, r0
     bf .L_06039B8C
-    mov r6, r0
-    tst #0x8, r0
-    bt .L_06039B8C
-.L_car_sound_play:
     mov #0x12, r0
     mov.l .L_pool_06039BDC, r3
     mov.b @(r0, r14), r4
@@ -158,8 +144,3 @@ car_sound:
 .L_06039B8C:
     rts
     mov.l @r15+, r14
-    .balign 4
-.L_TWO_PLAYER_car_sound:
-    .4byte TWO_PLAYER
-.L_COURSE_car_sound:
-    .4byte COURSE

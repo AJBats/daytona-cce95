@@ -318,7 +318,7 @@ race_time_step:
 .L_0602B928:
     mov.l .L_coach_step, r3
     jsr @r3
-    nop
+    extu.b r10, r4
     mov.l .L_pool_0602B9C0, r4
     mov.l .L_pool_0602B9A4, r3
     mov.b @r3, r0

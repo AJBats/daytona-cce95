@@ -1,14 +1,16 @@
 /* Ultimate, coach: ours, not in CCE.
- * The coach speaks when DUSA's did, with DUSA's recordings (tools/coach_convert.py). docs/coach.md has each line,
- * what brings it, and DUSA's addresses.
+ * The coach speaks when DUSA's did, with DUSA's recordings (tools/coach_convert.py), and of walls and touches from
+ * behind when the arcade's did. docs/coach.md has each line, what brings it, and the addresses in both games.
  *
  * coach_start  the race's first tick; "And they're underway" follows a second later
- * coach_step   each tick of a race with one player, after coach_start: what he says about the driving
+ * coach_step   each tick of a race and for each player, after coach_start: what he says about the driving
+ * coach_touch  after a tick's contacts between cars, which come behind coach_step: it keeps them for the next
+ * coach_lap    the lap calls where no checkpoint gives time: two players and time attack
  * coach_time   at each checkpoint that gives time: the announcer, and what the coach adds a second later
  * coach_says   any line, and how long he then keeps quiet about the driving. While he still speaks it waits
  *
- * National Park and Desert City aren't in DUSA: there CCE's own moments stay for the laps, the extra time, a slide
- * and a corner taken well. So do all of CCE's with two players on one console.
+ * National Park and Desert City aren't in DUSA: their places and checkpoints are ours. With two players on a console he
+ * follows both cars and speaks of what comes first; with two consoles each has the coach of its own player.
  *
  * tools/build_race.py compiles this into build/race/coach.s, which race.s includes. */
 
@@ -38,7 +40,7 @@ typedef struct {
     u8 pad0c[0x24 - 0x0C];
     s32 speed;                  /* +0x24, metres a tick, 16.16 */
     u8 pad28[0x30 - 0x28];
-    s32 events;                 /* +0x30 */
+    s32 events;                 /* +0x30, what the tick did: see TOUCH_CAR */
     s32 kmh;                    /* +0x34 */
     u8 pad38[0x68 - 0x38];
     s32 rear_slip;              /* +0x68 */
@@ -52,6 +54,7 @@ typedef struct {
     s16 scrape_ticks;           /* +0x190 */
     u8 pad192[0x1A4 - 0x192];
     u16 sector;                 /* +0x1A4 */
+    u8 pad1a6[0x1D8 - 0x1A6];
 } Car;
 
 /* A computer's car */
@@ -67,43 +70,59 @@ typedef struct {
     u8 section;                 /* 0 at the finish line */
     u8 pad02[6];
     u16 lap;                    /* the laps done; at the line coach_time comes before it counts */
+    u8 pad0a[0x84 - 0x0A];
 } Record;
 
-/* 16 bytes of ram.s */
-extern struct {
-    s16 quiet;                  /* ticks before he speaks of the driving again */
-    s16 wrong_way;              /* ticks the wrong way */
-    u8 adds;                    /* ticks to what he adds to "Go!" or "Time extension" */
-    s8 count;                   /* the checkpoints of the last laps so far */
-    u8 last_lap;                /* 1 once the last lap was called */
-    u8 wall;                    /* ticks to what he says of a wall hit */
-    u8 ahead, behind;           /* looks before "You can take him", before a warning of a car behind */
-    u8 next;                    /* the line that waits for the one he says, plus 1 */
+/* What he remembers of a player */
+typedef struct {
+    u8 wrong_way;               /* ticks the wrong way since he said so */
+    u8 ahead;                   /* looks before "You can take him" */
     u8 was;                     /* the last tick's trouble */
-    u8 tick;
     u8 mishap;                  /* the line about one that is over, until he may speak */
-    u8 under_way;               /* 1 once "And they're underway" was said */
+    u8 touched;                 /* 1: a car touched the rear in the last tick */
+    u8 pad05;
+} Follow;
+
+/* 32 bytes of ram.s */
+extern struct {
+    Follow of[2];
+    s16 quiet;                  /* ticks before he speaks of the driving again */
+    u8 adds;                    /* ticks to what he adds to "Go!" or "Time extension" */
+    s8 count;                   /* the checkpoints so far: of the last laps, or on our two courses of this lap */
+    u8 add;                     /* the song he adds, or 0 */
+    u8 last_lap;                /* the last lap call's song in coach_lap; in coach_time 1 once the last lap was called */
+    u8 hold;                    /* ticks before he speaks of what just happened again */
+    u8 next;                    /* the line that waits for the one he says, plus 1 */
+    u8 tick;
 } COACH asm("COACH");
-/* Looks, one every 4 ticks, between two warnings of a car behind: 30 seconds. Without it a slow lap is all warnings */
-#define BEHIND_AGAIN 225
 enum { FLIP = 1, SPIN = 2, WALL = 4 };
+/* Car.events: the corners that touched something in the tick, and whether that was a car or a wall */
+enum { TOUCH_SIDES = 0x3C0, TOUCH_REAR = 0x300, TOUCH_CAR = 0x08000000 };
+
+/* The arcade counts 57.5 ticks a second */
+#define ARCADE_TICKS(n) ((n) * 60 / 115)
 
 extern s8 TWO_PLAYER asm("TWO_PLAYER"), COURSE asm("COURSE");
-extern s8 WRONG_WAY_SIGN asm("WRONG_WAY_SIGN"), STEERING_ALLOWED asm("STEERING_ALLOWED"), RIVALS_ON asm("RIVALS_ON");
+extern s8 SHARED_MODE asm("SHARED_MODE");               /* 3, 4 two consoles linked */
+extern s8 SHARED_LINK_PLAYER asm("SHARED_LINK_PLAYER"); /* which of the two this one is */
+extern s8 WRONG_WAY_SIGN[2][3] asm("WRONG_WAY_SIGN");
+extern s8 STEERING_ALLOWED[2] asm("STEERING_ALLOWED"), RIVALS_ON asm("RIVALS_ON");
 extern s8 AI_CAR_COUNT asm("AI_CAR_COUNT");
-extern Car *CAMERA_CAR asm("CAMERA_CAR");
+extern Car CARS[2] asm("CARS");
 extern AiCar *AI_CARS_FIRST asm("AI_CARS_FIRST");
-extern Record PLAYER_RECORDS asm("PLAYER_RECORDS");
+extern Record PLAYER_RECORDS[2] asm("PLAYER_RECORDS");
 extern u16 RACE_CLOCK asm("RACE_CLOCK");
 extern u16 RACE_LAPS asm("RACE_LAPS");               /* the race's laps less 1 */
 extern s32 main_coach_speaking(void) asm("main_coach_speaking");
 extern void main_play_sound(s32 control, s32 bank, s32 song) asm("main_play_sound");
 void coach_start(void) asm("coach_start");
-void coach_step(void) asm("coach_step");
+void coach_step(s32 player) asm("coach_step");
+void coach_touch(void) asm("coach_touch");
+void coach_lap(s32 song) asm("coach_lap");
 void coach_time(Record *) asm("coach_time");
 void coach_says(s32 song, s32 quiet) asm("coach_says");
 
-/* DUSA's places on its three courses, in this game's sectors, and what may be said there */
+/* The places, in this game's sectors, and what may be said there: DUSA's on its three courses, ours on the other two */
 typedef struct {
     u8 course, sector, song;
 } Place;
@@ -113,9 +132,12 @@ static const Place PLACES[] = {
     {1, 95, MELT_THE_TYRES}, {1, 115, MELT_THE_TYRES}, {1, 117, OFF_THE_TRACK}, {1, 118, OFF_THE_TRACK},
     {2, 63, GREAT_DRIVING}, {2, 82, MELT_THE_TYRES}, {2, 110, GREAT_DRIVING}, {2, 207, LOOKING_GOOD},
     {2, 239, MELT_THE_TYRES},
+    {3, 28, GREAT_DRIVING}, {3, 56, LOOKING_GOOD}, {3, 62, MELT_THE_TYRES}, {3, 91, MELT_THE_TYRES},
+    {4, 25, MELT_THE_TYRES}, {4, 31, MELT_THE_TYRES}, {4, 86, MELT_THE_TYRES}, {4, 93, MELT_THE_TYRES},
+    {4, 105, LOOKING_GOOD}, {4, 119, GREAT_DRIVING},
 };
 
-/* What he adds at each checkpoint of the last 8, 4 and 2 laps, by course and count from 1; 0 nothing.
+/* What he adds at each checkpoint of the last 8, 4 and 2 laps of DUSA's courses, by course and count from 1; 0 nothing.
  * The constants are an even number of bytes, as tools/driving_test.py reads them */
 static const u8 LAST_LAPS[4] = {8, 4, 2};
 static const u8 ADDS[3][8] = {
@@ -127,52 +149,72 @@ static const u8 ADDS[3][8] = {
 void coach_says(s32 song, s32 quiet)
 {
     COACH.quiet = quiet;
-    if (!TWO_PLAYER && main_coach_speaking())
+    COACH.hold = 4;                 /* until the sound driver says that he speaks */
+    if (main_coach_speaking())
         COACH.next = song + 1;
     else
         main_play_sound(0, 1, song);
 }
 
-/* What there is to say of the cars around, or 0. DUSA looks 5 metres ahead of the car */
-static s32 cars_around(const Car *me)
+/* 1 if that place is within 40 metres ahead, by the way the player moves. DUSA looks 5 metres ahead of the car */
+static s32 is_ahead(const Car *me, s32 x, s32 z)
 {
-    const AiCar *car = AI_CARS_FIRST, *behind = 0;
-    s32 n, ahead = 0;
+    s32 dx = x - me->x, dz = z - me->z;
 
-    for (n = AI_CAR_COUNT; n > 0; n--, car++) {
-        s32 dx = car->x - me->x, dz = car->z - me->z;
-        s32 far = (dx < 0 ? -dx : dx) + (dz < 0 ? -dz : dz);
-        if (far >= METRES(40))
-            continue;
-        /* ahead or behind, by the way the player moves */
-        dx = MIDDLE(dx) * MIDDLE(me->move_x) + MIDDLE(dz) * MIDDLE(me->move_z);
-        if (dx > 0) {
-            if (++ahead == 2) {
-                if (COACH.ahead)
-                    COACH.ahead--;
-                else if (me->kmh >= car->kmh) {
-                    COACH.ahead = TICKS(10) / 4;
-                    return TAKE_HIM;
-                }
-                return 0;
-            }
-        } else if (dx < 0 && far < METRES(30))
-            behind = car;
+    return (dx < 0 ? -dx : dx) + (dz < 0 ? -dz : dz) < METRES(40)
+        && MIDDLE(dx) * MIDDLE(me->move_x) + MIDDLE(dz) * MIDDLE(me->move_z) > 0;
+}
+
+/* 1 with two cars close ahead and the player no slower than the second. The other player's car is enough by itself */
+static s32 can_take_him(const Car *me, s32 player)
+{
+    const AiCar *car = AI_CARS_FIRST;
+    s32 n, kmh, ahead = 0;
+
+    if (TWO_PLAYER && is_ahead(me, CARS[!player].x, CARS[!player].z)) {
+        kmh = CARS[!player].kmh;
+        goto look;
     }
-    if (COACH.behind)
-        COACH.behind--;
-    else if (behind) {
-        n = behind->kmh - me->kmh;
-        if (n >= 0) {
-            COACH.behind = BEHIND_AGAIN;
-            return n < 40 ? LOOK_OUT_BEHIND : GUARD_THE_BUMPER;
+    for (n = RIVALS_ON ? AI_CAR_COUNT : 0; n > 0; n--, car++) {
+        if (is_ahead(me, car->x, car->z) && ++ahead == 2) {
+            kmh = car->kmh;
+            goto look;
         }
+    }
+    return 0;
+look:
+    if (COACH.of[player].ahead)
+        COACH.of[player].ahead--;
+    else if (me->kmh >= kmh) {
+        COACH.of[player].ahead = TICKS(10) / 4;
+        return 1;
     }
     return 0;
 }
 
+void coach_touch(void)
+{
+    s32 n;
+
+    for (n = 0; n <= TWO_PLAYER; n++)
+        if (CARS[n].events & TOUCH_CAR && CARS[n].events & TOUCH_REAR && !CARS[n].flip)
+            COACH.of[n].touched = 1;
+}
+
+/* The arcade's: what there is to say of a wall or a car that touched the player's, or 0. Any touch of a wall counts,
+ * and a car's on the player's rear. (The arcade wants a wall for two of its ticks, about one of ours) */
+static s32 touched(const Car *me, Follow *of)
+{
+    s32 car = of->touched;
+
+    of->touched = 0;
+    if (car)
+        return COURSE == 1 || COURSE == 2 ? LOOK_OUT_BEHIND : GUARD_THE_BUMPER;
+    return me->events & TOUCH_SIDES && !(me->events & TOUCH_CAR) ? EASY_ON_THE_CAR : 0;
+}
+
 /* What there is to say of the place on the course and how the car goes there, or -1 */
-static s32 place(const Car *me)
+static s32 place(const Car *me, s32 player)
 {
     const Place *p;
 
@@ -180,8 +222,8 @@ static s32 place(const Car *me)
         if (p->sector != me->sector || p->course != COURSE)
             continue;
         if (p->song == MELT_THE_TYRES ? me->kmh >= 200 && me->rear_slip >= 0x1800
-            : p->song == GREAT_DRIVING ? me->kmh >= 240
-            : p->song == LOOKING_GOOD ? !COACH.was && !me->scrape_ticks && PLAYER_RECORDS.lap & 1
+            : p->song == GREAT_DRIVING ? me->kmh >= 240 && (COURSE < 3 || !(PLAYER_RECORDS[player].lap & 1))
+            : p->song == LOOKING_GOOD ? !COACH.of[player].was && !me->scrape_ticks && PLAYER_RECORDS[player].lap & 1
             : me->y > METRES(10))
             return p->song;
     }
@@ -190,38 +232,55 @@ static s32 place(const Car *me)
 
 void coach_start(void)
 {
-    COACH.wrong_way = 0;
-    COACH.mishap = COACH.next = COACH.count = COACH.under_way = COACH.last_lap = COACH.wall = COACH.behind = COACH.was = 0;
-    COACH.ahead = TICKS(80) / 4;
+    s32 n;
+
+    for (n = 0; n < 2; n++) {
+        COACH.of[n].wrong_way = COACH.of[n].was = COACH.of[n].mishap = COACH.of[n].touched = 0;
+        COACH.of[n].ahead = TICKS(80) / 4;
+    }
+    COACH.add = UNDER_WAY;
+    COACH.next = COACH.count = COACH.last_lap = COACH.hold = COACH.tick = 0;
     COACH.quiet = TICKS(80);
     COACH.adds = TICKS(20);
-    if (TWO_PLAYER)
-        coach_says(UNDER_WAY, 0);
 }
 
-void coach_step(void)
+/* Once a tick: the line that waits, and what follows "Go!" and "Time extension". 1 if he said something */
+static s32 follow_up(void)
 {
-    const Car *me = CAMERA_CAR;
-    s32 trouble = 0, over, song;
+    s32 song;
 
-    if (TWO_PLAYER)
-        return;
-
+    if (COACH.quiet)
+        COACH.quiet--;
+    if (COACH.hold)
+        COACH.hold--;
+    COACH.tick++;
     if (COACH.next && !main_coach_speaking()) {
         main_play_sound(0, 1, COACH.next - 1);
         COACH.next = 0;
+        COACH.hold = 4;
     }
     if (COACH.adds && !COACH.next && --COACH.adds == 0) {
-        if (!COACH.count && !COACH.last_lap)            /* before the first checkpoint that counts */
-            song = COACH.under_way++ ? 0 : UNDER_WAY;
-        else
-            song = COURSE < 3 && (u8)(COACH.count - 1) < 8 ? ADDS[COURSE][COACH.count - 1] : 0;
+        song = COACH.add;
+        COACH.add = 0;
         if (song) {
             coach_says(song, TICKS(40));
-            return;
+            return 1;
         }
         COACH.quiet = TICKS(100);
     }
+    return 0;
+}
+
+void coach_step(s32 player)
+{
+    const Car *me = &CARS[player];
+    Follow *of = &COACH.of[player];
+    s32 linked = SHARED_MODE >= 3, trouble = 0, over, hard, song;
+
+    if (linked && player != SHARED_LINK_PLAYER)
+        return;
+    if ((linked || !player) && follow_up())
+        return;
 
     if (me->flip)
         trouble |= FLIP;
@@ -229,55 +288,72 @@ void coach_step(void)
         trouble |= SPIN;
     if (me->impact_ticks)
         trouble |= WALL;
-    over = COACH.was & ~trouble;
-    if (COACH.wall) {
-        if (--COACH.wall == 0)
-            COACH.mishap = EASY_ON_THE_CAR;
-    } else if (trouble & ~COACH.was & WALL)
-        COACH.wall = TICKS(5);
-    COACH.was = trouble;
+    over = of->was & ~trouble;
+    hard = trouble & ~of->was & WALL;
+    of->was = trouble;
     if (over & SPIN && me->speed > 0x1AAAA)             /* 180 km/h */
-        COACH.mishap = NICE_RECOVERY;
+        of->mishap = NICE_RECOVERY;
     if (over & FLIP)
-        COACH.mishap = ARE_YOU_ALL_RIGHT;
+        of->mishap = ARE_YOU_ALL_RIGHT;
 
-    /* wrong_way_step says it at once; here again, as often as DUSA */
-    if (!WRONG_WAY_SIGN)
-        COACH.wrong_way = 0;
-    else if (++COACH.wrong_way == TICKS(64)) {
-        COACH.wrong_way = 0;
+    /* As often as the arcade. With one player wrong_way_step says it the first time */
+    if (!WRONG_WAY_SIGN[player][0])
+        of->wrong_way = 0;
+    else if (++of->wrong_way == (TWO_PLAYER ? 1 : ARCADE_TICKS(151))) {
         coach_says(WRONG_WAY, TICKS(40));
         return;
-    }
+    } else if (of->wrong_way > ARCADE_TICKS(151))
+        of->wrong_way = 0;
 
-    if (COACH.quiet) {
-        COACH.quiet--;
+    song = touched(me, of);
+    /* the arcade's coach is silent for the last 4 seconds of the clock */
+    if (!STEERING_ALLOWED[player] || me->events & 8 || (u16)(RACE_CLOCK - 1) < 3)
+        return;
+    if (song && !COACH.hold && !main_coach_speaking()) {
+        coach_says(song, TICKS(60));
+        COACH.hold = song == EASY_ON_THE_CAR ? ARCADE_TICKS(121) : ARCADE_TICKS(91);
         return;
     }
-    if (!STEERING_ALLOWED || me->events & 8)
+    if (hard)
+        of->mishap = EASY_ON_THE_CAR;
+    song = of->mishap;
+    if (song && !COACH.hold && !main_coach_speaking()) {
+        of->mishap = 0;
+        coach_says(song, TICKS(60));
         return;
-    song = COACH.mishap;
-    COACH.mishap = 0;
-    if (!song && RIVALS_ON && !(++COACH.tick & 3))
-        song = cars_around(me);
-    if (!song)
-        song = place(me);
+    }
+    if (COACH.quiet)
+        return;
+    song = !(COACH.tick & 3) && can_take_him(me, player) ? TAKE_HIM : place(me, player);
     if (song >= 0)
         coach_says(song, TICKS(60));
+}
+
+/* The first of two players brings the call */
+void coach_lap(s32 song)
+{
+    if (song > COACH.last_lap) {
+        COACH.last_lap = song;
+        coach_says(song, TICKS(60));
+    }
 }
 
 void coach_time(Record *record)
 {
     s32 done, left;
 
-    if (TWO_PLAYER || COURSE >= 3) {                /* CCE's */
-        if (record->section)
-            coach_says(!(RACE_CLOCK & 1) && record->lap ? TERRIFIC : TIME_EXTENDED, TICKS(60));
-        return;
-    }
     done = record->lap + !record->section;
     left = RACE_LAPS + 1 - done;
-    COACH.count = left > LAST_LAPS[COURSE] ? -1 : COACH.count + 1;
+    COACH.add = 0;
+    if (COURSE < 3) {
+        COACH.count = left > LAST_LAPS[COURSE] ? -1 : COACH.count + 1;
+        if ((u8)(COACH.count - 1) < 8)
+            COACH.add = ADDS[COURSE][COACH.count - 1];
+    } else if (!record->section) {
+        COACH.count = 0;
+        COACH.add = left == 7 ? SEVEN_LAPS : left == 5 ? FIVE_LAPS : 0;
+    } else if (++COACH.count == 1)
+        COACH.add = record->lap & 1 ? TERRIFIC : TIME_EXTENDED;
     if (left == 1 && !COACH.last_lap) {
         COACH.last_lap = 1;
         COACH.adds = TICKS(80);
