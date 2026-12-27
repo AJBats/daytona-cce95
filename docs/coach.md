@@ -3,8 +3,8 @@
 Ultimate has the voices of the first Daytona USA on the Saturn (DUSA), and he speaks when he did there. CCE's coach has
 fewer lines and fewer moments: a slide, a car near after an overtaking, a spin-out or a flip over, and the laps.
 
-- `tools/coach_convert.py` puts 34 of DUSA's recordings and 25 songs in CCE's nine race sound files, in place of CCE's, at the
-  loudness of CCE's voices. The files keep their sizes. `tools/engine_convert.py` calls it.
+- `tools/coach_convert.py` puts 34 of DUSA's recordings and 25 songs in CCE's nine race sound files, in place of CCE's. The
+  files keep their sizes. `tools/engine_convert.py` calls it.
 - `src/race/sound/coach.c` decides what he says and when. `tools/build_race.py` compiles it to `build/race/coach.s`.
 - In two-player, and at the laps and checkpoints of National Park and Desert City, CCE's own moments stay, with DUSA's
   voices.
@@ -40,6 +40,23 @@ or 7 is left out while either still speaks (`src/main/sound/play_sound.s`).
 
 The checkpoints are counted over the last 8, 4 and 2 laps of the three courses, so a longer race ends as a short one does.
 What he adds comes a second after the announcer's "Time extension".
+
+## How he sounds
+
+As in DUSA, by recordings of all 25 lines from both games in Mednafen and the sound chip's slots while they play. The samples
+are DUSA's byte for byte.
+
+| | DUSA | here |
+|---|---|---|
+| speed: coach, announcer | FNS 303, 589 at octave -3 (7,144 and 8,684 Hz) | 302, 589 |
+| the coach's effect | none but a faint reverb | none |
+| the coach's side | right, 4.6 dB over the left | right, 6 dB (a slot's pan has steps of 3 dB) |
+| a step of a line's sequence | 1.134 ms | the same |
+| the repeats, under the line | 2.6, 4.1 and 11.6 dB | 3, 4.5 and 12 dB |
+| over engine and music at the start | -2.7 dB, coach and announcer | -0.8 and -1.3 dB |
+
+CCE sends its own coach through input 6 of its DSP program, a radio: it boosts and clips him eleven times over and plays that
+louder than the clean voice. DUSA's coach must not go there. A program change in a song undoes its pan, so the pan comes after it.
 
 ## DUSA's code
 

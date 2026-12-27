@@ -7,9 +7,11 @@ of its sound group 11, which say when each part of a line starts and which are r
 Every number means what it did in CCE where DUSA has the line; the rest took the numbers that were silent
 there. docs/coach.md lists them.
 
-Both games count about the same time: a DUSA step is 1 ms to within what can be heard, a tick of a CCE
-song 1/960 s. Each voice is as loud as CCE's own was: the level of its record is CCE's, moved by how much
-louder DUSA's recordings are.
+A step of a DUSA sequence is 1.134 ms, a tick of a CCE song 1/960 s. The announcer is as loud as CCE's own
+was: the level of his record is CCE's, moved by how much louder DUSA's recordings are. The coach stands to him
+as in DUSA. CCE sends its coach through a distorting radio effect (input 6 of its DSP program); DUSA's is
+clean, so his record has no effect send. Speed, side and levels are DUSA's as its sound chip has them while
+it speaks (docs/coach.md).
 """
 import math
 import struct
@@ -30,11 +32,20 @@ BANK2_SIZE = {'DAY3': 0x38A9C, 'DAY4': 0x38A9C}
 SONGS_AT, SONGS_SIZE = 0x7F800, 0x800
 SONG_COUNT = 25                 # play_sound has a control for each of 25 (bank_1_song_controls)
 
-# CCE's records the levels are held to: (voice, its recordings are 8-bit, 6 or 12 kHz)
-CCE_COACH, CCE_PA = (1, 2, 5, 6, 7, 9, 10, 11, 13, 14, 15), (16, 18, 19, 20, 21)
+# CCE's records the announcer's level is held to: (voice, its recordings are 8-bit, 12 kHz)
+CCE_PA = (16, 18, 19, 20, 21)
 
-# Our song: DUSA's sequence as (ms from the start, key, echo) by its notes; 0 is the line, the others softer
-LOUD, ECHO_1, ECHO_2, ECHO_3 = 127, 123, 119, 115    # a channel's level: 0.75 dB a step. DUSA's 7F, 50, 40, 30
+# The slots' pitch while DUSA speaks: octave -3 and this FNS, for the announcer's keys and the coach's
+DUSA_FNS = (589, 303)
+STEP_MS = 1.134                 # a step of a DUSA sequence
+
+# The coach's direct send: level 7, 6 dB softer on one side. DUSA's two sends of him add up to 4.6 dB
+COACH_SEND, COACH_PAN = 7 << 5, 64 + 4 * 2
+# and his TL over the announcer's
+COACH_UNDER = 14
+
+# Our song: DUSA's sequence as (steps from the start, key, echo) by its notes; 0 is the line, the others softer
+LOUD, ECHO_1, ECHO_2, ECHO_3 = 127, 123, 121, 111    # a channel's level: 0.75 dB a step. DUSA's 7F, 50, 40, 30
 SONGS = {
     0: ('Hey! You\'re off the track', [(0, 0x14), (384, 0x15)]),
     1: ('Seven laps to go. Hang in there', [(0, 0x0B), (1024, 0x0C)]),
@@ -71,9 +82,10 @@ def dusa_line(gamed, key):
     tone, pitch = struct.unpack_from('>HB', gamed, PROGRAM_3 - GAMED_BASE + 4 + 8 * key)
     start, length = struct.unpack_from('>II', gamed, TONES - GAMED_BASE + 16 * tone)
     assert start >> 24 == 0x80 and not length >> 31, f'key {key:02X}: not a one-shot 8-bit tone'
-    octave = (pitch >> 4) - (16 if pitch & 0x80 else 0)
+    coach = key >= FIRST_COACH_KEY
+    assert pitch == (0xD4 if coach else 0xD8), f'key {key:02X}: another pitch than the others'
     at = (start & 0x7FFFF) - GAMED_BASE
-    return gamed[at:at + length], -(12 * octave + (pitch & 15))
+    return gamed[at:at + length], 36 - 12 * math.log2(1 + DUSA_FNS[coach] / 1024)
 
 
 def loudness(data, wide=False):
@@ -102,20 +114,20 @@ def cce_level(snd, base, voices):
 def song(notes, lines):
     """A song as the driver reads it: a channel for each level, note, wait, end."""
     levels = sorted({n[2] if len(n) > 2 else LOUD for n in notes}, reverse=True)
+    # one program for the announcer, one for the coach
+    program = 0 if notes[0][1] < FIRST_COACH_KEY else 1
     out = bytearray()
     for ch, level in enumerate(levels):
         out += bytes([0xB0 | ch, 0x20, 2, 0])                       # tone bank 2
-    for ch, level in enumerate(levels):
-        out += bytes([0xB0 | ch, 7, level, 0, 0xB0 | ch, 10, 64, 0])
-    # one program for the announcer, one for the coach
-    program = 0 if notes[0][1] < FIRST_COACH_KEY else 1
     for ch in range(len(levels)):
         out += bytes([0xC0 | ch, program, 0])
+    for ch, level in enumerate(levels):                             # a program change would undo the pan
+        out += bytes([0xB0 | ch, 7, level, 0, 0xB0 | ch, 10, COACH_PAN if program else 64, 0])
     out[-1] = 2                     # the slots get the settings first
     timed = []
     for n in notes:
         data, down = lines[n[1]]
-        ticks = lambda ms: round(ms * 0.96)
+        ticks = lambda steps: round(steps * STEP_MS * 0.96)
         gate = round(len(data) / (44100 * 2 ** (-down / 12)) * 960) + 24
         timed.append((ticks(n[0]), n[1], levels.index(n[2] if len(n) > 2 else LOUD), gate))
     timed.sort()
@@ -153,12 +165,14 @@ def convert(name, snd, gamed):
     # two keys may name one recording, but every one we take has a song
     assert used == set(lines), f'keys without a song: {sorted(set(lines) - used)}'
 
-    voices = []
-    for keys, cce in (([k for k in lines if k < FIRST_COACH_KEY], CCE_PA),
-                      ([k for k in lines if k >= FIRST_COACH_KEY], CCE_COACH)):
-        record, level = cce_level(snd, base, cce)
-        ours = float(np.mean([loudness(lines[k][0]) for k in keys]))
-        voices.append((keys, record, min(max(round((ours - level) / 0.375), 0), 255)))
+    announcer, coach = [k for k in lines if k < FIRST_COACH_KEY], [k for k in lines if k >= FIRST_COACH_KEY]
+    record, level = cce_level(snd, base, CCE_PA)
+    ours = float(np.mean([loudness(lines[k][0]) for k in announcer]))
+    level = min(max(round((ours - level) / 0.375), 0), 255)
+    clean = bytearray(record)
+    clean[0x17] = 0                                                 # no effect send
+    clean[0x18] = COACH_SEND
+    voices = [(announcer, record, level), (coach, clean, level + COACH_UNDER)]
 
     first = struct.unpack_from('>H', snd, base)[0]                  # the mixer and the other tables, as CCE has them
     tables = bytes(snd[base + first:base + struct.unpack_from('>H', snd, base + 8)[0]])
@@ -177,8 +191,8 @@ def convert(name, snd, gamed):
             r[0:2] = bytes([NOTE + k] * 2)
             struct.pack_into('>4H', r, 2, 0x0010 | sa >> 16, sa & 0xFFFF, 0, len(data) - 1)
             r[0x0F] = level
-            r[0x19] = NOTE + k + down
-            r[0x1A] = 0
+            r[0x19] = NOTE + k + round(down)
+            r[0x1A] = round((round(down) - down) * 256) & 0xFF      # the key's fine tuning, 256ths of a semitone
             bank += r
             samples += data + bytes(2)
     bank += samples
