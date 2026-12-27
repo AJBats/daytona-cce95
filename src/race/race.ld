@@ -36,6 +36,7 @@ SECTIONS
     . = 0x06066000;
     .far (NOLOAD) : {
         *(.far)
+        *(.bss.far)  /* C code's: FAR */
     }
     ASSERT(. <= 0x06069000, "the race's far variables run into the models")
 

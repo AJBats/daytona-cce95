@@ -54,6 +54,8 @@ kHz that DUSA's full-rate sample doesn't have.
 
 src/sound/engine/engine_pitch_and_level.s makes the driver interpolate between the 256-rpm
 steps.
+
+DUSA's coach and announcer go into the same files: tools/coach_convert.py.
 """
 import os
 import struct
@@ -63,6 +65,7 @@ import numpy as np
 
 sys.path.insert(0, os.path.dirname(__file__))
 import build_sound  # noqa: E402
+import coach_convert  # noqa: E402
 import m68k_as  # noqa: E402
 
 GAMED_BASE = 0x3000
@@ -369,6 +372,7 @@ def main():
                 tl = lambda k, i: tables[BLOCK * k + 7 + i]
                 assert all(tl(4, i) == 0xFF for i in range(SWITCH_STEP, STEPS)), 'layer 4 past the switch'
                 assert all(tl(3, i) == 0xFF for i in range(SWITCH_STEP + 1)), 'layer 3 before the switch'
+            voices = coach_convert.convert(name, snd, gamed)
             out = os.path.join(dst, name)
             os.makedirs(os.path.dirname(out), exist_ok=True)
             open(out, 'wb').write(snd)
@@ -379,7 +383,7 @@ def main():
     open(listing, 'w').write(''.join(n + '\n' for n in sorted(have)))
     print(f'engine: {len(layers)} DUSA layers; 1P tyres: slip, brake (half rate), peel-out x2, woosh; '
           f'{reports[FILES]}; woosh in tone bank 1: {", ".join(reports["woosh"])}; 2P: {reports[FILES_2P]}; '
-          f'{len(FILES)} + {len(FILES_2P)} sound files')
+          f'{len(FILES)} + {len(FILES_2P)} sound files; coach: {voices}')
 
 
 if __name__ == '__main__':

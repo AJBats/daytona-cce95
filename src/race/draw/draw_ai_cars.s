@@ -86,8 +86,6 @@ car_job_cars_body:
     .4byte CARS
 .L_ai_car_pass_sound_0603E4E8:
     .4byte ai_car_pass_sound
-.L_ai_car_near_sound_0603E4EC:
-    .4byte ai_car_near_sound
 .L_attract_slave_draw_0603E4F0:
     /* == Ultimate: attract == */
     /* The slave draws its share of the cars (0603E60C, a job the master starts */

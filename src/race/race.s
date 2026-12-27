@@ -693,6 +693,7 @@
     .include "src/race/ai/ai_early.s"
     .include "src/race/ai/arcade_ai_calls.s"
     .include "build/race/arcade_ai.s"
+    .include "build/race/coach.s"
 
 /* The tables stand right behind the code. The race's variables stay at 06051608, as CCE's did, as long as code and
  * tables leave room (src/race/race.ld). */

@@ -19,6 +19,9 @@
  *
  * tools/build_race.py compiles this into build/race/arcade_ai.s, which race.s includes. */
 
+/* Among the variables that stand apart (src/race/race.ld): the race program has no room to spare. Nothing clears them. */
+#define FAR __attribute__((section(".bss.far")))
+
 typedef signed char s8;
 typedef unsigned char u8;
 typedef short s16;
@@ -180,10 +183,10 @@ static s32 __attribute__((noinline)) distance(s32 x, s32 z)
 #define GAINS_MOST 307          /* CCE's quickest car: above what arcade_speed asks at any speed */
 
 /* What each car's path speed is multiplied by: its own speed and its line's share, set when the race begins */
-static u32 own_share[39];
+static FAR u32 own_share[39];
 
 /* The cars in the order they lie along the lap, whichever lap they are on: touch_far keeps it */
-static u8 along_lap[39];
+static FAR u8 along_lap[39];
 
 /* Finds the player's point and how far across the path the car is */
 static void follow_player(s32 points)
@@ -370,7 +373,7 @@ static const struct { u8 ahead; s8 catch_up; } start_three_seven[39] = {
 static const u8 start_dinosaur[19] = {4, 4, 8, 8, 12, 12, 16, 16, 20, 20, 24, 24, 28, 28, 36, 36, 44, 44, 52};
 
 /* The catch-up each car is going to, km/h: arcade_speed */
-static s8 aims[39];
+static FAR s8 aims[39];
 
 /* Gives a car its place at the start, before ai_car_place_on_path. */
 void arcade_grid(Car *) asm("arcade_grid");

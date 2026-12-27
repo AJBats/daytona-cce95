@@ -181,6 +181,9 @@ own (`sh2run.py`) that shares nothing with the proof. There are 66 drives: 11 ca
 3D pad with stick and triggers), automatic and manual, with random steering, gas, brakes, shifts, spins and flips.
 Nearly every instruction of the handling patches runs in them.
 
+The coach says nothing in either program there: they start no line of his, so what he says of the driving isn't compared
+(docs/coach.md).
+
 They don't cover Three Seven Speedway, two players, contact with other cars beyond what the saved moments hold,
 or the start and the goal. The proof does.
 

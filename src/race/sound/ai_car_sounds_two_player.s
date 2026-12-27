@@ -56,32 +56,6 @@ ai_car_sounds_two_player:
     bsr ai_car_pass_sound
     mov r14, r4
 .L_0603DD72:
-    mov.w .L_wpool_0603DE42, r0
-    mov.b @(r0, r14), r0
-    extu.b r0, r0
-    cmp/eq #0x2, r0
-    bf .L_0603DDA6
-    mov.w .L_wpool_0603DE44, r0
-    mov.b @(r0, r14), r0
-    extu.b r0, r0
-    cmp/eq #0x3, r0
-    bf .L_0603DDA6
-    mov.l .L_pool_0603DE4C, r3
-    mov.l .L_pool_0603DE50, r0
-    mov.b @r3, r2
-    mov.l @r0, r1
-    mov.w .L_wpool_0603DE46, r0
-    mov.b @(r0, r1), r1
-    cmp/eq r1, r2
-    bt .L_0603DDA6
-    mov.l @r13, r5
-    bsr ai_car_near_sound
-    mov r14, r4
-    mov.l @r13, r2
-    mov.w .L_wpool_0603DE46, r0
-    mov.l .L_pool_0603DE4C, r1
-    mov.b @(r0, r2), r3
-    mov.b r3, @r1
 .L_0603DDA6:
     lds.l @r15+, pr
     mov.l @r15+, r13

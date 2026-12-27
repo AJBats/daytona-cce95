@@ -12,6 +12,7 @@ tools/race_syms.py looks addresses up.
 import argparse
 import hashlib
 import os
+import re
 import subprocess
 import sys
 
@@ -22,7 +23,8 @@ import tuning_syms  # noqa: E402
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 TOOLS = os.path.join(ROOT, 'tools', 'sh-gcc', 'bin', 'sh2eb-elf-')
 # C files of src/race, compiled to assembly that race.s includes, so that it still assembles as one
-C_FILES = {'src/race/ai/arcade_ai.c': 'build/race/arcade_ai.s'}
+C_FILES = {'src/race/ai/arcade_ai.c': 'build/race/arcade_ai.s',
+           'src/race/sound/coach.c': 'build/race/coach.s'}
 
 
 def compile_c(tools=TOOLS):
@@ -32,6 +34,11 @@ def compile_c(tools=TOOLS):
         subprocess.run([tools + 'gcc', '-m2', '-mb', '-Os', '-Wall', '-Werror', '-fomit-frame-pointer', '-ffreestanding',
                         '-fno-asynchronous-unwind-tables', '-fno-ident', '-S', os.path.join(ROOT, source), '-o', out],
                        env=dict(os.environ, PATH=os.path.dirname(tools) + os.pathsep + os.environ['PATH']), check=True)
+        # GCC numbers its labels from .L1 in every file, and race.s takes them all in
+        with open(out) as f:
+            text = f.read()
+        with open(out, 'w') as f:
+            f.write(re.sub(r'\.L(?=\d)', '.L_%s_' % os.path.basename(out)[:-2], text))
 
 
 def main():
