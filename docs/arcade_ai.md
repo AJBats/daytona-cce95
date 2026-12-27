@@ -36,7 +36,8 @@ lane, and 896 is the middle.
 | 0x15D64 | **Spins ahead.** With fewer than 12 cars in view (Sea-Side: 6), once a car's lap count passes 4 on the beginner course and 2 on the others, a class 0 car 8 to 88 m ahead of the player spins, at most one every 320 ticks. Seaside has two laps, so there it never happens |
 | 0x15BE0 | **Off the road.** A car on grass at more than 100, 200 or 300 km/h by its class spins, and goes on 50 km/h slower than the player. One that meets ground of another kind, taken here for the walls, at more than 240 (class 0) or 310 km/h flips |
 | 0x15508 | **Contacts.** Two cars that touch at a difference of 100 km/h (85 after the first lap) both spin; at 158 they flip. With the player 120 and 160 (155), counted along the way the player goes, and only when the player's own front hits (0x281 of a car is 3 for its front, 1 its rear, 0 and 2 its sides): a car that runs into the player only pushes. Nor does a car that is spinning already count, nor any for 224 ticks after the player's last spin or flip (0x501124) |
-| 0x15200, 0x15954 | **The shove.** A car that was hit slides on for 24 ticks, x0.75 a tick, and leaves its lane for 16 |
+| 0x1442C, 0x1454C, 0x12878 | **Which cars touch.** Only the player, the 8 cars ahead of it on the course and the 5 behind, on whatever lap they are, however far off. Every other pair drives through each other. At most 1000 units of tests a tick, 150 or 300 a pair, the nearest to the player first |
+| 0x15200, 0x15954 | **The shove.** End to end, the front car takes 0.8 of the difference in speed from the one behind it, 0.55 if it is spinning; side to side about 1 km/h. A car that was hit slides on for 24 ticks, x0.75 a tick, and leaves its lane for 16 |
 
 Tables: the grid is at 0x0281E3D4, 48 bytes a car: path +32, speed +40 (km/h), class +44. Only four cars of Three Seven's 39
 are class 0; CCE's own grid byte isn't the class. The path data is at
@@ -48,12 +49,13 @@ All of the table above, once a tick on the master CPU before CCE's code moves th
 rest: it follows its path, steers, moves the car across and works out the contact.
 
 `tools/arcade_speeds.py` writes `src/race/ai/arcade_speeds.h` from the ROM: the speed at each point of CCE's paths, the
-grid's speeds, classes and paths, and four of the eight racing lines (the others run close to one of them).
+grid's speeds, classes and paths, and the eight racing lines (where two are the same line at another speed, once).
 
 What differs from the arcade:
 
 - **National Park and Desert City** aren't in the arcade. Their speeds are our test driver's laps, scaled so that the leader laps about as CCE's does on normal, and each car takes the share of them it has in CCE, but no less than 0.65. Their lines lie 1 m apart.
-- **The racing lines' speeds:** each of the eight has its own, and the outer ones are longer. A lap of the slowest takes 6% longer than the fastest's on Three Seven. Ours has one speed a point and each line's share of it (`path_shares`).
+- **The racing lines' speeds:** each of the eight has its own, and the outer ones are longer. A lap of the slowest takes 6% longer than the fastest's on Three Seven. Ours has one speed a point and each line's share of it (`path_shares`). On Three Seven the share also has
+  the 0.4 to 0.55% by which the arcade's cars took longer for a lap than ours at the same speeds: neither game's drive just the length of their path (`DRIVEN`). It isn't measured for the other two courses.
 - **The start:** on Three Seven and Dinosaur Canyon each car stands where the arcade's is when the player gets to the start line, measured in the arcade's
   program in MAME; on Three Seven with the catch-up it has by then. CCE's front car started 95 m farther ahead there. Sea-Side keeps CCE's start: its front car is
   some 795 m ahead, the arcade's 736.
@@ -63,7 +65,8 @@ What differs from the arcade:
 - **A lane near the player is clamped** to the width CCE's path gives: the narrowest of the next six points counts. The arcade clamps to its 8 lanes everywhere.
 - **The difficulty:** the arcade's is a setting in its test menu (backup byte 0x1D00020, copied to 0x5FE59C) that changes the time limits only, not its cars. Ours has normal's time limit.
 - **The view** is counted from the player's place and the path's direction, without the arcade's test for what a hill or a bend hides.
-- **Contacts between two computer's cars** count within 52 m of the player, CCE's own limit.
+- **Contacts between two computer's cars** near the player (detail 3 and up, some 52 m) are CCE's, by their shapes. The other pairs of the arcade's 13 cars
+  are `touch_far`'s, on the arcade's three courses: by their places along and across the path, with no test of shapes, no limit to the tests, and nothing for cars side by side.
 - **Walls** are CCE's: a car that was hit and has a wheel in one. What the arcade's ground flag for it is hasn't been settled.
 - **The player's car** drives as in CCE. How the arcade's differs hasn't been compared.
 
@@ -77,9 +80,9 @@ and race_records_setup takes normal's time; a win counts as one on normal, since
 and XBAND each console works out every car by itself and nothing corrects a difference, and the arcade's own cars
 don't do this when machines are linked either, so there the cars stay exactly CCE's. The attract and the ending are CCE's too.
 
-Everything comes from the race's own state, so a replay goes as the race did. Checked on Three Seven on December 26, 2026, in Mednafen: a whole race of the test driver's, then the records' REPLAY?, had the player's car in the same place in all 4,356 ticks and the same six spins and flips, and every car ended the race where it had.
+Everything comes from the race's own state, so a replay goes as the race did. Checked on Three Seven on December 26, 2026, in Mednafen: a whole race of the test driver's, then the records' REPLAY?, had the player's car in the same place in all 4,353 ticks, and every car ended the race where it had.
 
-It takes some 0.75 ms of the master CPU in a tick of 33.3 ms on Three Seven Speedway with its 39 cars, in Mednafen slowed to the Saturn.
+It takes some 1.21 ms of the master CPU in a tick of 33.3 ms on Three Seven Speedway with its 39 cars, 0.62 on Dinosaur Canyon, in Mednafen slowed to the Saturn; none of 4,200 ticks came late on either.
 
 ## Hits staged on both, December 26, 2026
 
@@ -125,6 +128,23 @@ About 2.5 minutes each, in Mednafen, one race each, at what is now ARCADE, befor
 
 The arcade program itself hasn't been run to count its own.
 
+
+## Bumps and the winner's time, December 26, 2026
+
+The player held at the same speeds in both games, Three Seven, the first computer's car's time on the race's clock:
+
+| km/h, straights / last turn | arcade | ours |
+|---|---|---|
+| 326 / 290 | 2:22.7 | 2:23.5 |
+| 328 / 280 | 2:23.2 | 2:22.8 |
+| 322 / 290 | 2:24.1 | 2:23.5 |
+| 324 / 285 | 2:22.4 | 2:23.5 |
+| 324 / 295 | 2:24.6 | 2:23.4 |
+| 320 / 280 | 2:24.4 | 2:24.1 |
+
+Before (8022517) ours came in from 2:21.3. Two causes: the driven length above, and bumps. The arcade's first eight lose some 50 m a race by them; ours lost 2 m.
+Losses of over 10 km/h at once, a car-minute: Dinosaur Canyon 0.32 in the arcade and 0.95 in ours, Sea-Side 0.32 and 0.48. With four racing lines
+for the arcade's eight Dinosaur Canyon had 1.9 and pile-ups: two of the lines it merged lie 6 m apart.
 
 ## The field over a race, against the arcade
 

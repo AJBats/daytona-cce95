@@ -182,6 +182,9 @@ static s32 __attribute__((noinline)) distance(s32 x, s32 z)
 /* What each car's path speed is multiplied by: its own speed and its line's share, set when the race begins */
 static u32 own_share[39];
 
+/* The cars in the order they lie along the lap, whichever lap they are on: touch_far keeps it */
+static u8 along_lap[39];
+
 /* Finds the player's point and how far across the path the car is */
 static void follow_player(s32 points)
 {
@@ -203,6 +206,8 @@ static void follow_player(s32 points)
         ARCADE_AI.lap = last->lap - (d > points / 2) + (d < -points / 2);
         for (k = 0; COURSE < 2 && k < AI_CAR_COUNT; k++)
             AI_CARS_FIRST[k].gains = GAINS_MOST;
+        for (k = 0; k < AI_CAR_COUNT; k++)
+            along_lap[k] = k;
         for (k = 0; k < AI_CAR_COUNT; k++)
             own_share[k] = COURSE < 3 ? grid_speeds[k] * (path_shares[COURSE][grid_path[k]] >> 1) : other_speeds[COURSE - 3][k] * 32768;
         ARCADE_AI.found = 1;
@@ -328,8 +333,7 @@ static void change_lane(Car *car, s32 to)
 /* The car's own racing line at its point, metres from the path's middle, 1/8 */
 static s32 racing_line(Car *car, s32 course)
 {
-    static const u8 kept[8] = {0, 1, 2, 1, 0, 3, 2, 3};
-    return racing_lines[(lines_start[course] + (car->point >> 1)) * 4 + kept[grid_path[car - AI_CARS_FIRST]]];
+    return racing_lines[lines_start[course] + (car->point >> 1) * lines_kept[course] + line_of[course][grid_path[car - AI_CARS_FIRST]]];
 }
 
 /* A tick of a car's move across the path to its lane or, when it has none, its racing line: the arcade's 0x140F0,
@@ -431,6 +435,93 @@ static void arcade_speed(Car *car, s8 *held, s32 path, s32 aim)
     car->wanted = (u32)(speed + 512) >> 10;     /* ai_speed_step goes there at once: it may gain and brake more than that */
 }
 
+s32 arcade_contact(Car *a, Car *b) asm("arcade_contact");
+#define SPIN 0x8000
+
+static s32 place_across(Car *car, s32 course)
+{
+    return (car->detail >> 8) > 1 ? car->across : racing_line(car, course) << 13;
+}
+
+/* In the arcade the 8 cars ahead of the player on the course and the 5 behind run into each other however far off they
+ * are and whatever lap they are on, and no others do (0x1442C, 0x1454C, 0x15200). Its leaders lose some 50 m a race that
+ * way, some of it on cars they lap. CCE looks only at pairs of cars near the player (detail 3 and up), by their shapes.
+ * This takes the other pairs of those 13 by their places along and across the path. A car whose nose is in the next one's
+ * tail hands it 0.8 of the speed it has over it, 0.55 when that one is spinning, and arcade_contact says whether they
+ * crash. The two are pushed apart, and slide on as the arcade's do (0x15044, 0x15954), here all at once. Cars that are
+ * farther into each other than they are wide touch with their sides: those pass. */
+#define TOUCH_AHEAD 8
+#define TOUCH_BEHIND 5
+#define CAR_LENGTH FIXED(4.876)
+#define CAR_WIDTH FIXED(1.706)
+static const u16 reaches[3] = {CAR_LENGTH * 2 / 24, CAR_LENGTH * 2 / 25, CAR_LENGTH * 2 / 45};    /* in points of the path: spacing */
+#define SLIDE FIXED(4 * 0.00434)        /* metres each slides for a km/h between them */
+static void push_along(Car *car, s32 metres)
+{
+    car->x -= multiply(metres, sine(car->yaw));
+    car->z += multiply(metres, cosine(car->yaw));
+}
+
+static void touch_far(s32 count, s32 points, s32 course)
+{
+    s32 at[39], k, i, reach = reaches[course], here = ARCADE_AI.point << 16, from = 0, pairs;
+
+    for (k = 0; k < count; k++) {
+        s32 number = along_lap[k], mine = (AI_CARS_FIRST[number].point << 16) + AI_CARS_FIRST[number].along;
+        for (i = k; i > 0 && at[i - 1] > mine; i--) {
+            at[i] = at[i - 1];
+            along_lap[i] = along_lap[i - 1];
+        }
+        at[i] = mine;
+        along_lap[i] = number;
+        from += mine < here;
+    }
+    /* from the fifth car behind: each with the ones ahead of it, up to the eighth */
+    k = from - TOUCH_BEHIND;
+    if (k < 0)
+        k += count;
+    for (pairs = TOUCH_AHEAD + TOUCH_BEHIND - 1; pairs; pairs--, k = k + 1 == count ? 0 : k + 1) {
+        Car *rear = AI_CARS_FIRST + along_lap[k], *front;
+        s32 limit = at[k] + reach, closing, overlap, tries, what;
+
+        for (i = k, tries = pairs; tries; tries--) {
+            if (++i == count) {
+                i = 0;
+                limit -= points << 16;
+            }
+            if (at[i] >= limit)
+                break;
+            front = AI_CARS_FIRST + along_lap[i];
+            overlap = (limit - at[i]) * spacing[course] >> 1;       /* metres */
+            if (overlap > CAR_WIDTH || (rear->detail >= 3 << 8 && front->detail >= 3 << 8) || rear->waiting || front->waiting
+                || absolute(place_across(rear, course) - place_across(front, course)) >= CAR_WIDTH)
+                continue;
+            closing = rear->speed - front->speed;
+            overlap >>= 1;
+            if (closing > 0)
+                overlap += multiply(closing, SLIDE);
+            push_along(rear, -overlap);
+            push_along(front, overlap);
+            if (closing <= 0)
+                break;
+            what = arcade_contact(rear, front);
+            closing = multiply(closing, front->spin ? FIXED(0.55) : FIXED(0.8));
+            rear->speed -= closing;
+            front->speed += closing;
+            if (what && !(rear->spin | rear->flip | front->spin | front->flip)) {
+                if (what & SPIN) {
+                    arcade_start_spin(rear, what & 1);
+                    arcade_start_spin(front, ~what & 1);
+                } else {
+                    arcade_start_flip(rear);
+                    arcade_start_flip(front);
+                }
+            }
+            break;
+        }
+    }
+}
+
 /* A tick, before CCE's code moves the cars. r0-r7 are its to use. */
 void arcade_ai(void) asm("arcade_ai");
 void arcade_ai(void)
@@ -443,6 +534,8 @@ void arcade_ai(void)
     u8 *order = AI_CARS_ORDER + AI_CARS_DONE;
 
     follow_player(points);
+    if (course < 3)
+        touch_far(count, points, course);
     sin = sine(ARCADE_AI.yaw);
     cos = cosine(ARCADE_AI.yaw);
     if (ARCADE_AI.spin_wait)
@@ -554,8 +647,6 @@ void arcade_ai(void)
 /* Two computer's cars touch: 0, or what it does to the first of them, as ai_take_contact takes it. The
  * second goes the other way. The arcade's 0x15508. */
 #define FLIP 0x80000000
-#define SPIN 0x8000
-s32 arcade_contact(Car *a, Car *b) asm("arcade_contact");
 s32 arcade_contact(Car *a, Car *b)
 {
     s32 closing = absolute(a->speed - b->speed) >> 16, first_lap = ARCADE_AI.lap <= 0;

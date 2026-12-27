@@ -23,12 +23,16 @@ KMH = 0.00434028                # the arcade's metres a tick for 1 km/h
 FULL = 1.44965 / KMH            # the grid speed that takes the path's as it is
 GRID, GRID_CARS = 0x0281E3D4, 40
 ARCADES = {0: 0, 1: 2, 2: 1}    # CCE's course: the arcade's
-LINES_KEPT = (0, 1, 2, 5)
+# Of each course's eight lines, the ones that differ: the others are the same line at another speed
+LINES_KEPT = {0: (0, 1, 2, 5, 7), 1: (0, 1, 2, 3, 4, 5, 6, 7), 2: (0, 1, 2, 4, 5, 6)}
 SCALES = {3: 1.14, 4: 1.105}    # what the bot's speeds are multiplied by
 # CCE's cars on normal, km/h, by their number: how fast each of the two courses' 19 runs on a free road
 CCE_CARS = {3: [198, 185, 225, 194, 216, 204, 224, 211, 233, 229, 242, 237, 250, 246, 269, 255, 271, 263, 273],
             4: [70, 77, 84, 91, 98, 105, 112, 119, 130, 141, 151, 162, 203, 200, 197, 204, 211, 215, 215]}
 SLOWEST = 0.65
+# How much longer the arcade's cars take for a lap than ours do at the paper speeds, for each of the eight lines: neither
+# game's cars drive just the length of their path (the arcade's 0.6 to 0.7% more, ours 0.6% less). From whole races of both.
+DRIVEN = {0: (0.9957, 0.9953, 0.9964, 0.9954, 0.9963, 0.9954, 0.9962, 0.9945)}
 LINES = ['t7', 'dino', 'sea', 'np', 'desert']
 
 
@@ -65,8 +69,7 @@ def along(path, points):
 
 
 def across(course, near):
-    """Four of the arcade's eight lines (LINES_KEPT; the others run close to one of them), at every second point: metres from
-    the middle of CCE's path, 1/8. Seaside's road isn't where CCE's is, so there from the middle of the eight."""
+    """The arcade's lines (LINES_KEPT), at every second point: metres from the middle of CCE's path, 1/8. Seaside's road isn't where CCE's is, so there from the middle of the eight."""
     d, first, _ = cce_path(course)
     out = []
     for i in range(0, len(near[0]), 2):
@@ -74,7 +77,7 @@ def across(course, near):
         yaw *= math.pi / 32768
         at = [(p[i][0] - x / 65536) * math.cos(yaw) + (p[i][1] - z / 65536) * math.sin(yaw) for p in near]
         middle = (min(at) + max(at)) / 2 if course == 2 else 0
-        out.append([max(-128, min(127, round(8 * (at[k] - middle)))) for k in LINES_KEPT])
+        out.append([max(-128, min(127, round(8 * (at[k] - middle)))) for k in range(8)])
     return out
 
 
@@ -88,7 +91,7 @@ def main():
     lines = sys.argv[2] if len(sys.argv) > 2 else os.path.join(ROOT, 'build', 'ai_scripts', 'laps')
     f = arcade.f32
     counts = [128, 300, 342, 135, 227]      # points of CCE's paths: DAT_06050160's first word a course
-    speeds, laps, lines_of, shares = {}, {}, {}, {}
+    speeds, laps, lines_of, kept, shares = {}, {}, {}, {}, {}
     for c in range(5):
         with open(os.path.join(lines, LINES[c] + '.csv')) as file:
             lap = [(int(r['x']) / 65536, int(r['z']) / 65536, float(r['kmh'])) for r in csv.DictReader(file)]
@@ -107,9 +110,11 @@ def main():
         assert far < 70, f'the paths do not lie on each other: {far:.0f} m'
         times = [lap_time(p) for p in paths]
         fastest = 8 / sum(min(times) / t for t in times)        # its speed to the mean one's
-        shares[c] = [min(65535, round(65536 * min(times) / t)) for t in times]
+        shares[c] = [min(65535, round(65536 * min(times) / t * d)) for t, d in zip(times, DRIVEN.get(c, (1,) * 8))]
         speeds[c] = [sum(p[i][2] for p in near) / 8 * fastest for i in range(len(points))]
         lines_of[c] = across(c, near)
+        kept[c] = [next(i for i, k in enumerate(LINES_KEPT[c]) if all(p[k] == p[line] for p in lines_of[c])) for line in range(8)]
+        lines_of[c] = [[p[k] for k in LINES_KEPT[c]] for p in lines_of[c]]
     for c in (3, 4):
         lap = laps[c]
         # over five points: the arcade's speeds change slowly along a lap
@@ -139,8 +144,8 @@ def main():
     line_starts, at, flat = [], 0, []
     for c in range(3):
         line_starts.append(at)
-        at += len(lines_of[c])
-        flat += [f'    /* {LINES[c]} */', rows([v for four in lines_of[c] for v in four])]
+        at += len(lines_of[c]) * len(LINES_KEPT[c])
+        flat += [f'    /* {LINES[c]} */', rows([v for point in lines_of[c] for v in point])]
     # What a car can gain in a tick, the arcade's 0x11A68: speed wanted / its top speed x the engine's pull at the speed
     # it has, less the drag, +320. A tick of ours takes a car as far as 230.4 / 108 of the arcade's do.
     gain = f(0x286F6B8) / 2 * 230.4 * 230.4 / 108
@@ -149,9 +154,12 @@ def main():
     out[-1:] = ['/* The engine at each 4 km/h: its pull, km/h a tick for each km/h the car wants, 1/2^22, and the drag, km/h a tick, 1/4096 */',
                 'static const u16 engine_pull[88] = {', rows([round(v) for v in pull]), '};',
                 'static const s16 engine_drag[88] = {', rows([round(v) for v in drag]), '};', '']
-    out[-1:] = ['/* Four of the arcade\'s racing lines, at every second point of the path: metres from its middle, 1/8 */',
+    out[-1:] = ['/* The arcade\'s racing lines, at every second point of the path: metres from its middle, 1/8 */',
                 'static const s8 racing_lines[] = {', *flat, '};',
                 'static const u16 lines_start[3] = {' + ', '.join(map(str, line_starts)) + '};',
+                '/* How many of them each course has, and which one each of the eight is */',
+                'static const u8 lines_kept[3] = {' + ', '.join(str(len(LINES_KEPT[c])) for c in range(3)) + '};',
+                'static const u8 line_of[3][8] = {', *['    {' + ', '.join(map(str, kept[c])) + '},' for c in range(3)], '};',
                 '/* How fast each of the eight is, to the fastest, 1/65536 */',
                 'static const u16 path_shares[3][8] = {',
                 *['    {' + ', '.join(map(str, shares[c])) + '},' for c in range(3)], '};',
