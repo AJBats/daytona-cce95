@@ -32,7 +32,7 @@ lane, and 896 is the middle.
 | 0x1140C | **Speed.** The path's speed at that point x the car's own in the grid / 334 km/h, and catch-up: about 1 km/h more for each segment the car is behind the player, less when ahead, inside limits, and up to 8 more or less by its place next to the player's |
 | 0x113C8 | **When the catch-up counts.** It moves toward its aim by 0.16 km/h a tick. Only in a tick in which it's already there does the car look for a new aim, and in that tick the speed it wants has no catch-up at all. A car far behind or ahead, whose aim stays at the limit, runs at its path's speed: in our recorded races that's nearly half of the samples of cars more than 63 segments behind |
 | 0x11A68 | **The engine.** What 0x1140C gives is only the speed a car wants. It gains the engine's pull at the speed it has, x the speed it wants / its top speed, less the drag; at 300 km/h that's 11 km/h a second. It brakes by at most 1.4 km/h a tick. So one tick without the catch-up costs a chasing car several ticks to gain back |
-| 0x95A0, 0x8298 | **The catch-up's limits.** The arcade counts the cars in the player's view, up to 256 m ahead, and divides by 4 (Sea-Side: 2, where ours has 4). 0 gives 63 segments either way, then 32, then 16 ahead and 8 behind, 8 and 2, 2 and 0, and from 5 on none. So a pack in view comes apart. The difficulty setting only picks the time limits |
+| 0x95A0, 0x8298 | **The catch-up's limits.** The arcade counts the cars in the player's view, up to 256 m ahead, and divides by 4 (Sea-Side: 2). 0 gives 63 segments either way, then 32, then 16 ahead and 8 behind, 8 and 2, 2 and 0, and from 5 on none. So a pack in view comes apart. The difficulty setting only picks the time limits |
 | 0x15D64 | **Spins ahead.** With fewer than 12 cars in view (Sea-Side: 6), once a car's lap count passes 4 on the beginner course and 2 on the others, a class 0 car 8 to 88 m ahead of the player spins, at most one every 320 ticks. Seaside has two laps, so there it never happens |
 | 0x15BE0 | **Off the road.** A car on grass at more than 100, 200 or 300 km/h by its class spins, and goes on 50 km/h slower than the player. One that meets ground of another kind, taken here for the walls, at more than 240 (class 0) or 310 km/h flips |
 | 0x15508 | **Contacts.** Two cars that touch at a difference of 100 km/h (85 after the first lap) both spin; at 158 they flip. With the player 120 and 160 (155), counted along the way the player goes, and only when the player's own front hits (0x281 of a car is 3 for its front, 1 its rear, 0 and 2 its sides): a car that runs into the player only pushes. Nor does a car that is spinning already count, nor any for 224 ticks after the player's last spin or flip (0x501124) |
@@ -54,19 +54,22 @@ grid's speeds, classes and paths, and the eight racing lines (where two are the 
 What differs from the arcade:
 
 - **National Park and Desert City** aren't in the arcade. Their speeds are our test driver's laps, scaled so that the leader laps about as CCE's does on normal, and each car takes the share of them it has in CCE, but no less than 0.65. Their lines lie 1 m apart.
-- **The racing lines' speeds:** each of the eight has its own, and the outer ones are longer. A lap of the slowest takes 6% longer than the fastest's on Three Seven. Ours has one speed a point and each line's share of it (`path_shares`). On Three Seven the share also has
+- **The racing lines' speeds** (`line_speeds`): each of the eight has its own along the lap, as in the arcade, kept at every second point of our path with the
+  mean between. The outer lines are longer, so each has a share (`path_shares`) that makes a lap of it take as long as in the arcade. On Three Seven the share also has
   the 0.4 to 0.55% by which the arcade's cars took longer for a lap than ours at the same speeds: neither game's drive just the length of their path (`DRIVEN`). It isn't measured for the other two courses.
 - **The start:** on Three Seven and Dinosaur Canyon each car stands where the arcade's is when the player gets to the start line, measured in the arcade's
-  program in MAME; on Three Seven with the catch-up it has by then. CCE's front car started 95 m farther ahead there. Sea-Side keeps CCE's start: its front car is
-  some 795 m ahead, the arcade's 736.
-- **The catch-up's gaps and the engine** (`arcade_speed`) are the arcade's on Three Seven and Dinosaur Canyon, two of its ticks in one of ours. On Sea-Side the
-  catch-up always counts and the cars gain speed as CCE's do, for the race that gives; so too on the two courses the arcade hasn't got.
+  program in MAME; on Three Seven with the catch-up it has by then. CCE's front car started 95 m farther ahead there. Sea-Side has the arcade's places too, from its own measurement.
+- **The catch-up's gaps and the engine** (`arcade_speed`) are the arcade's on its three courses, two of its ticks in one of ours. On National Park and Desert City the
+  catch-up always counts and the cars gain speed as CCE's do, but for a car that spins or flips.
 - **Seaside's road** isn't quite where CCE's is, so its lines are taken from the middle of the eight.
 - **A lane near the player is clamped** to the width CCE's path gives: the narrowest of the next six points counts. The arcade clamps to its 8 lanes everywhere.
 - **The difficulty:** the arcade's is a setting in its test menu (backup byte 0x1D00020, copied to 0x5FE59C) that changes the time limits only, not its cars. Ours has normal's time limit.
-- **The view** is counted from the player's place and the path's direction, without the arcade's test for what a hill or a bend hides.
+- **The view** is counted from the player's place and the way the car points, without the arcade's test for cells of the course hidden from there (0x17688; its table has any only on Sea-Side).
 - **Contacts between two computer's cars** near the player (detail 3 and up, some 52 m) are CCE's, by their shapes. The other pairs of the arcade's 13 cars
-  are `touch_far`'s, on the arcade's three courses: by their places along and across the path, with no test of shapes, no limit to the tests, and nothing for cars side by side.
+  are `touch_far`'s, on the arcade's three courses: by their places along and across the path, with no test of shapes and no limit to the tests. Cars that are farther into each other along
+  the course than across it are side by side and pass: the arcade changes only about 1 km/h there (0x14F14, 0x1535C).
+- **Spins and flips** last as long as CCE's flips and turn the car round once, as CCE's spins do, but in about the arcade's time, and the car slides on at the arcade's loss of speed (`SLIDE_LOSS`, `SPIN_LOSS`):
+  CCE's braked it down to a standstill.
 - **Walls** are CCE's: a car that was hit and has a wheel in one. What the arcade's ground flag for it is hasn't been settled.
 - **The player's car** drives as in CCE. How the arcade's differs hasn't been compared.
 
@@ -80,9 +83,9 @@ and race_records_setup takes normal's time; a win counts as one on normal, since
 and XBAND each console works out every car by itself and nothing corrects a difference, and the arcade's own cars
 don't do this when machines are linked either, so there the cars stay exactly CCE's. The attract and the ending are CCE's too.
 
-Everything comes from the race's own state, so a replay goes as the race did. Checked on Three Seven on December 26, 2026, in Mednafen: a whole race of the test driver's, then the records' REPLAY?, had the player's car in the same place in all 4,353 ticks, and every car ended the race where it had.
+Everything comes from the race's own state, so a replay goes as the race did. Checked on Three Seven on December 27, 2026, in Mednafen: a whole race of the test driver's, then the records' REPLAY?, had the player's car in the same place in all 4,455 ticks, and every car ended the race where it had.
 
-It takes some 1.21 ms of the master CPU in a tick of 33.3 ms on Three Seven Speedway with its 39 cars, 0.62 on Dinosaur Canyon, in Mednafen slowed to the Saturn; none of 4,200 ticks came late on either.
+It takes some 1.52 ms of the master CPU in a tick of 33.3 ms on Three Seven Speedway with its 39 cars, 0.78 on Dinosaur Canyon, 1.07 on Sea-Side, in Mednafen slowed to the Saturn; none of 4,200 ticks came late on the first two, none of 3,600 on Sea-Side.
 
 ## Hits staged on both, December 26, 2026
 
@@ -129,22 +132,24 @@ About 2.5 minutes each, in Mednafen, one race each, at what is now ARCADE, befor
 The arcade program itself hasn't been run to count its own.
 
 
-## Bumps and the winner's time, December 26, 2026
+## Bumps and the winner's time, December 27, 2026
 
-The player held at the same speeds in both games, Three Seven, the first computer's car's time on the race's clock:
+Three Seven, the player held at a speed on the straights and in the last turn, the first computer's car's time on the race's clock.
+The cars chase a quicker player harder, so races are compared by the player's own time. At the same speeds ours loses less time in traffic and comes in sooner:
 
-| km/h, straights / last turn | arcade | ours |
+| the player's time | the first computer's car, arcade | ours |
 |---|---|---|
-| 326 / 290 | 2:22.7 | 2:23.5 |
-| 328 / 280 | 2:23.2 | 2:22.8 |
-| 322 / 290 | 2:24.1 | 2:23.5 |
-| 324 / 285 | 2:22.4 | 2:23.5 |
-| 324 / 295 | 2:24.6 | 2:23.4 |
-| 320 / 280 | 2:24.4 | 2:24.1 |
+| 2:19.7 to 2:21.2 | no race | 2:21.9 to 2:23.2, five races |
+| 2:21.7 to 2:23.3 | 2:22.7, 2:22.9, 2:22.4, 2:23.2, 2:24.1 | 2:22.9, 2:23.5, 2:22.9, 2:23.4 |
+| 2:25.4 to 2:27.6 | 2:24.6, 2:25.4, 2:24.4, 2:24.3, 2:25.1 | 2:23.7 |
 
-Before (8022517) ours came in from 2:21.3. Two causes: the driven length above, and bumps. The arcade's first eight lose some 50 m a race by them; ours lost 2 m.
-Losses of over 10 km/h at once, a car-minute: Dinosaur Canyon 0.32 in the arcade and 0.95 in ours, Sea-Side 0.32 and 0.48. With four racing lines
-for the arcade's eight Dinosaur Canyon had 1.9 and pile-ups: two of the lines it merged lie 6 m apart.
+Losses of over 10 km/h at once, a car-minute:
+
+| | arcade | ours |
+|---|---|---|
+| Three Seven Speedway | 1.10 to 1.83 | 0.81 to 2.44, on average 1.52 in ten races |
+| Dinosaur Canyon | 0.55 to 0.88 | 0.42 |
+| Sea-Side Street Galaxy | 0.29 to 0.41 | 0.44 |
 
 ## The field over a race, against the arcade
 

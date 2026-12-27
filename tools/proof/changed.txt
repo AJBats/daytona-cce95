@@ -1,7 +1,7 @@
 # Files of src/race that a branch changes on purpose, where the change can't be held to the before (docs/driving_proof.md,
 # "A branch that changes the race on purpose"). tools/proof/changed.py --add writes the lines. None on race-source.
 at fd93a780d49f
-e9c189d86cc0db084bf019fd78134622e1ae6de3 build/race/arcade_ai.s the arcade's computer cars
+90c438c28bdd98974ef0abcaba042a831b4dceff build/race/arcade_ai.s the arcade's computer cars
 b245de93ae75da4b4df653d0893e54759619764c build/race/coach.s DUSA's coach: sound/coach.c speaks, not CCE's moments
 c4be8c05d133dd44e7c115029c2ee575b22ec853 src/race/ai/ai_car_far_step.s faster drawing and sorting, room for variables, the arcade's computer cars, contacts, or the VDP1 list's copy (test disc)
 a1bc760d28874a5f88c182d37a93936736c5a6a9 src/race/ai/ai_cars_contact.s faster drawing and sorting, room for variables, the arcade's computer cars, contacts, or the VDP1 list's copy (test disc)
@@ -13,9 +13,9 @@ e34e359573758bb0c4c1b681c22844bc1b9bf319 src/race/ai/ai_cars_slave.s faster draw
 685594017591c72a11bedc8e77143b609f1f0e60 src/race/ai/ai_early.s faster drawing and sorting, room for variables, the arcade's computer cars, contacts, or the VDP1 list's copy (test disc)
 631148eab8ea79684a810f200f82bc26df995b95 src/race/ai/ai_on_ground.s faster drawing and sorting, room for variables, the arcade's computer cars, contacts, or the VDP1 list's copy (test disc)
 2f0d7d873398b27f846218b6e5a50bd391cf6d27 src/race/ai/ai_speed_step.s faster drawing and sorting, room for variables, the arcade's computer cars, contacts, or the VDP1 list's copy (test disc)
-cb47683897d992199a0a7e454cf8b0dac3c6ae1d src/race/ai/arcade_ai.c the arcade's computer cars
+b1522b008c68fd6e6e4488e05260ffe36b874061 src/race/ai/arcade_ai.c the arcade's computer cars
 02c0421255824a04d8ccae917010f20fec4676e8 src/race/ai/arcade_ai_calls.s faster drawing and sorting, room for variables, the arcade's computer cars, contacts, or the VDP1 list's copy (test disc)
-d9460b1b21a79cdca1d00eaca967ea6b607baeec src/race/ai/arcade_speeds.h the arcade's computer cars
+60e996c80163ea9893c8f32579baabb010d9af86 src/race/ai/arcade_speeds.h the arcade's computer cars
 4d00fd13698a89a1ac77f2b572b8afd9f73f8be0 src/race/car/ai_car_contacts.s faster drawing and sorting, room for variables, the arcade's computer cars, contacts, or the VDP1 list's copy (test disc)
 9075ac90cbc81d5d2a0f432ea9562b4f221be1b7 src/race/car/car_contact_slower.s faster drawing and sorting, room for variables, the arcade's computer cars, contacts, or the VDP1 list's copy (test disc)
 81bd358f3cd24db67ece0778f05fa9078c3f985f src/race/car/grid_revs.s faster drawing and sorting, room for variables, the arcade's computer cars, contacts, or the VDP1 list's copy (test disc)
@@ -52,8 +52,8 @@ aa3fed42ac4498b7c90600523561ceb93d8d334b src/race/race.s faster drawing and sort
 3be47ed464647c97fdb071131fbdff9e95d15055 src/race/race/clear_race_memory.s faster drawing and sorting, room for variables, the arcade's computer cars, contacts, or the VDP1 list's copy (test disc)
 93fbbf8c094a968da1dd509a084b3530c7902732 src/race/race/lap_done.s DUSA's coach: sound/coach.c speaks, not CCE's moments
 2b757efe3c11834508e981c8a70323f771c1d3d4 src/race/race/race_records_setup.s faster drawing and sorting, room for variables, the arcade's computer cars, contacts, or the VDP1 list's copy (test disc)
-5d331d7f4b06f2ca57d73491e0f54d2755547a58 src/race/ram.s faster drawing and sorting, room for variables, the arcade's computer cars, contacts, DUSA's coach, or the VDP1 list's copy (test disc)
 7e2436fb163fc9961fcd2eddf2b4c61d167ae929 src/race/race/race_time_step.s DUSA's coach: sound/coach.c speaks, not CCE's moments
+5d331d7f4b06f2ca57d73491e0f54d2755547a58 src/race/ram.s faster drawing and sorting, room for variables, the arcade's computer cars, contacts, DUSA's coach, or the VDP1 list's copy (test disc)
 555861c8dfe9716da4066b7325cb3558bbf778ff src/race/sound/ai_car_near_sound.s DUSA's coach: sound/coach.c speaks, not CCE's moments
 1ce483b8bc9313750fe52dd9d11900a5ed86acfb src/race/sound/ai_car_sounds.s DUSA's coach: sound/coach.c speaks, not CCE's moments
 644dc813ff39eef903e575c697aa275d03e436da src/race/sound/ai_car_sounds_two_player.s DUSA's coach: sound/coach.c speaks, not CCE's moments

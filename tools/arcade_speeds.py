@@ -86,12 +86,16 @@ def lap_time(path):
     return sum(apart(path[i - 1], p[0], p[1]) / p[2] for i, p in enumerate(path))
 
 
+SHARE = 16384
+SLOWEST_POINT = 72      # km/h: the lines' speeds are kept from it on, so that each fits a byte
+
+
 def main():
     arcade = Rom(sys.argv[1] if len(sys.argv) > 1 else os.path.join(ROOT, 'external_resources', 'daytona_arcade'))
     lines = sys.argv[2] if len(sys.argv) > 2 else os.path.join(ROOT, 'build', 'ai_scripts', 'laps')
     f = arcade.f32
     counts = [128, 300, 342, 135, 227]      # points of CCE's paths: DAT_06050160's first word a course
-    speeds, laps, lines_of, kept, shares = {}, {}, {}, {}, {}
+    speeds, laps, lines_of, line_speeds, kept, shares = {}, {}, {}, {}, {}, {}
     for c in range(5):
         with open(os.path.join(lines, LINES[c] + '.csv')) as file:
             lap = [(int(r['x']) / 65536, int(r['z']) / 65536, float(r['kmh'])) for r in csv.DictReader(file)]
@@ -109,12 +113,20 @@ def main():
         far = max(min(apart(p[i], x, z) for p in near) for i, (x, _, z) in enumerate(points))
         assert far < 70, f'the paths do not lie on each other: {far:.0f} m'
         times = [lap_time(p) for p in paths]
-        fastest = 8 / sum(min(times) / t for t in times)        # its speed to the mean one's
-        shares[c] = [min(65535, round(65536 * min(times) / t * d)) for t, d in zip(times, DRIVEN.get(c, (1,) * 8))]
-        speeds[c] = [sum(p[i][2] for p in near) / 8 * fastest for i in range(len(points))]
+        # the eight's speeds at every second point, and what makes a lap at them take as long as the arcade's lap
+        own = [[p[i][2] for i in range(0, len(points), 2)] for p in near]
+        mean = [sum(p[i][2] for p in near) / 8 for i in range(len(points))]
+        lap = sum(1 / v for v in mean) / (8 / sum(min(times) / t for t in times))        # the fastest's
+        shares[c] = [lap / (min(times) / t * d) for t, d in zip(times, DRIVEN.get(c, (1,) * 8))]
+        shares[c] = [round(SHARE * sum(2 / (a + b) + 1 / a for a, b in zip(v, v[1:] + v[:1])) / t) for v, t in zip(own, shares[c])]
+        line_speeds[c] = [[round(v[i]) - SLOWEST_POINT for v in own] for i in range(len(own[0]))]
+        assert all(0 <= v < 256 for p in line_speeds[c] for v in p)
+        speeds[c] = mean
         lines_of[c] = across(c, near)
         kept[c] = [next(i for i, k in enumerate(LINES_KEPT[c]) if all(p[k] == p[line] for p in lines_of[c])) for line in range(8)]
+        assert all(p[LINES_KEPT[c][k]] == p[line] for p in line_speeds[c] for line, k in enumerate(kept[c])), 'one line, two speeds'
         lines_of[c] = [[p[k] for k in LINES_KEPT[c]] for p in lines_of[c]]
+        line_speeds[c] = [[p[k] for k in LINES_KEPT[c]] for p in line_speeds[c]]
     for c in (3, 4):
         lap = laps[c]
         # over five points: the arcade's speeds change slowly along a lap
@@ -129,23 +141,24 @@ def main():
         return '\n'.join('    ' + ' '.join(f'{v},' for v in values[i:i + 20]) for i in range(0, len(values), 20))
 
     out = ['/* Written by tools/arcade_speeds.py */',
-           '/* The speed at each point of each course\'s path, 2 km/h a unit, the courses one after another */',
+           '/* The speed at each point of National Park\'s path and Desert City\'s, 2 km/h a unit */',
            'static const u8 path_speeds[] = {']
     starts, at = [], 0
-    for c in range(5):
+    for c in (3, 4):
         starts.append(at)
         at += counts[c]
         out += [f'    /* {LINES[c]} */', rows([min(255, round(v / 2)) for v in speeds[c]])]
-    out += ['};', 'static const u16 path_start[5] = {' + ', '.join(map(str, starts)) + '};',
+    out += ['};', 'static const u16 path_start[2] = {' + ', '.join(map(str, starts)) + '};',
             '/* What each car of the grid takes of it, in 256ths */', 'static const u8 grid_speeds[] = {', rows(grid), '};',
            '/* The same for National Park and Desert City */', 'static const u8 other_speeds[2][19] = {',
            *['    {' + ', '.join(str(min(255, round(256 * max(SLOWEST, v / max(CCE_CARS[c]))))) for v in CCE_CARS[c]) + '},' for c in (3, 4)], '};',
            '/* Its class: 0 the slow ones */', 'static const u8 grid_class[] = {', rows(classes), '};', '']
-    line_starts, at, flat = [], 0, []
+    line_starts, at, flat, flat_speeds = [], 0, [], []
     for c in range(3):
         line_starts.append(at)
         at += len(lines_of[c]) * len(LINES_KEPT[c])
         flat += [f'    /* {LINES[c]} */', rows([v for point in lines_of[c] for v in point])]
+        flat_speeds += [f'    /* {LINES[c]} */', rows([v for point in line_speeds[c] for v in point])]
     # What a car can gain in a tick, the arcade's 0x11A68: speed wanted / its top speed x the engine's pull at the speed
     # it has, less the drag, +320. A tick of ours takes a car as far as 230.4 / 108 of the arcade's do.
     gain = f(0x286F6B8) / 2 * 230.4 * 230.4 / 108
@@ -156,11 +169,13 @@ def main():
                 'static const s16 engine_drag[88] = {', rows([round(v) for v in drag]), '};', '']
     out[-1:] = ['/* The arcade\'s racing lines, at every second point of the path: metres from its middle, 1/8 */',
                 'static const s8 racing_lines[] = {', *flat, '};',
+                f'/* and their speeds there, km/h over {SLOWEST_POINT} */', f'#define SLOWEST_POINT {SLOWEST_POINT}',
+                'static const u8 line_speeds[] = {', *flat_speeds, '};',
                 'static const u16 lines_start[3] = {' + ', '.join(map(str, line_starts)) + '};',
                 '/* How many of them each course has, and which one each of the eight is */',
                 'static const u8 lines_kept[3] = {' + ', '.join(str(len(LINES_KEPT[c])) for c in range(3)) + '};',
                 'static const u8 line_of[3][8] = {', *['    {' + ', '.join(map(str, kept[c])) + '},' for c in range(3)], '};',
-                '/* How fast each of the eight is, to the fastest, 1/65536 */',
+                f'/* What a car on each of the eight drives of its speeds, 1/{SHARE}: with it a lap takes as long as the arcade\'s */',
                 'static const u16 path_shares[3][8] = {',
                 *['    {' + ', '.join(map(str, shares[c])) + '},' for c in range(3)], '};',
                 '/* Which of the eight each car of the grid has */', 'static const u8 grid_path[] = {',

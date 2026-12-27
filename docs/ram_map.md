@@ -105,13 +105,13 @@ and that no two things share a place without saying when.
 | 06028000 | 06035F53 | 56 KB | the backup check | The program that is loaded, with its variables (OVERLAY). |
 | 06028000 | 0603D61B | 86 KB | the name entry | The program that is loaded, with its variables (OVERLAY). |
 | 06028000 | 06052F03 | 172 KB | the menu | The program that is loaded, with its variables (OVERLAY). |
-| 06028000 | 06055BCF | 183 KB | the race | The program that is loaded, with its variables (OVERLAY). |
+| 06028000 | 0605643F | 185 KB | the race | The program that is loaded, with its variables (OVERLAY). |
 | 06028000 | 060920AF | 424 KB | the two-player result | The program that is loaded, with its variables (OVERLAY). |
 | 0602FE08 | 060FFBFF | 831 KB | the staff roll | **Free:** behind the program. |
 | 06035F54 | 0609FFFF | 424 KB | the backup check | **Free:** the room it can grow in. |
 | 0603D61C | 060577FF | 104 KB | the name entry | **Free:** the room it can grow in. |
 | 06052F04 | 0609FFFF | 308 KB | the menu | **Free:** the room the menu can grow in. |
-| 06055BD0 | 060577FF | 7.0 KB | the race | **Free:** the room the race can grow in, code and variables together. |
+| 06056440 | 060577FF | 4.9 KB | the race | **Free:** the room the race can grow in, code and variables together. |
 | 06057800 | 060578BF | 192 | the race | What the drawing needs, the master CPU's: the lens, the light, the clipping, where the next commands go (RENDER_MASTER). |
 | 06057800 | 06057CBF | 1.2 KB | the name entry | What the drawing needs, as in the race: this program draws its letters in 3D (RENDER_MASTER, RENDER_SLAVE, the cut corners between). |
 | 060578C0 | 060578FF | 64 | the race | **Free:** behind it. |
@@ -306,7 +306,7 @@ Nothing in the source uses these, and the recording saw nothing use them. A plac
 | 06035F54 | 0609FFFF | 424 KB | the backup check | the room it can grow in. |
 | 0603D61C | 060577FF | 104 KB | the name entry | the room it can grow in. |
 | 06052F04 | 0609FFFF | 308 KB | the menu | the room the menu can grow in. |
-| 06055BD0 | 060577FF | 7.0 KB | the race | the room the race can grow in, code and variables together. |
+| 06056440 | 060577FF | 4.9 KB | the race | the room the race can grow in, code and variables together. |
 | 060578C0 | 060578FF | 64 | the race | behind it. |
 | 06057A30 | 06057BFF | 464 | the race | behind them. |
 | 06057CC0 | 06057CFF | 64 | the race | behind it. |
