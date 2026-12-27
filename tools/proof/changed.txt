@@ -1,7 +1,7 @@
 # Files of src/race that a branch changes on purpose, where the change can't be held to the before (docs/driving_proof.md,
 # "A branch that changes the race on purpose"). tools/proof/changed.py --add writes the lines. None on race-source.
 at 3f51b8484d35
-857bf271fb80b9286852d5e2590351326b26df3a build/race/coach.s DUSA's coach: sound/coach.c speaks, not CCE's moments
+f68117641d285e3798edb13d0a529c1157e49c48 build/race/coach.s DUSA's coach: sound/coach.c speaks, not CCE's moments
 66459c06fc25948abbbef46b58632883bf30baf6 src/race/draw/draw_ai_cars.s DUSA's coach: sound/coach.c speaks, not CCE's moments
 1dc189ed64fef0e853a7eb9107a8c7ede173761f src/race/race.s DUSA's coach: sound/coach.c speaks, not CCE's moments
 93fbbf8c094a968da1dd509a084b3530c7902732 src/race/race/lap_done.s DUSA's coach: sound/coach.c speaks, not CCE's moments
