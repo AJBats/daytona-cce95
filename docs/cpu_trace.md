@@ -111,7 +111,12 @@ Arcade AI (8022517) at ARCADE, traced, without and with that:
 | Three Seven, 2,599 ticks, from place 10 | 1, 0 | 18.06, 12.25 | 23.80, 22.95 | 31.07, 27.26 |
 | Three Seven, 4,599 ticks, from place 5 | 10, 0 | 17.74, 11.77 | 23.78, 22.57 | 31.61, 28.03 |
 
-All in Mednafen. Whether the Saturn repeats the interrupt that way, and so lost the same time, hasn't been measured.
+All in Mednafen. The Saturn very likely lost the same time: in the replay disc's races (docs/replay.md), run with the interrupts on,
+its slave's work was within 1% of Mednafen's, 20.02 ms against 19.82, where without that loss it would have been about a third
+less. The Saturn hasn't run it with them off.
+
+The cars do the same: tools/same_race.py --slow 100 100 --end, 2,000 ticks of Three Seven and 1,500 of Desert City at ARCADE, 1,000
+of Three Seven at NORMAL.
 
 ## The slow place on Dinosaur Canyon, before the cut ground
 
