@@ -1,7 +1,7 @@
 """Do the cars do the same in two builds? Both race the same course with the same pad, and tick by tick everything the
 race keeps in memory is compared, and the computer's cars' records.
 
-usage: same_race.py BEFORE.cue BEFORE.elf AFTER.cue AFTER.elf [--course t7] [--ticks N] [--slow MASTER SLAVE] [--skill 0-3] [--early]
+usage: same_race.py BEFORE.cue BEFORE.elf AFTER.cue AFTER.elf [--course t7] [--ticks N] [--slow MASTER SLAVE] [--skill 0-3] [--early] [--end]
   The .elf is the disc's race program, for its labels; a pointer into the program counts as the same when it leads to
   the same label. A bot drives (tools/cpu_med.py). It decides from the memory that is compared, so the pads are the
   same until something differs.
@@ -13,6 +13,9 @@ usage: same_race.py BEFORE.cue BEFORE.elf AFTER.cue AFTER.elf [--course t7] [--t
   further into this one. So a value may differ if one build has what the other shows a tick before or after, or if
   both have the same before and after: 'read a moment apart'. With the early steps that can be in most ticks. But a
   number that differs in RUN ticks on end counts as different: then one build is behind.
+  --end reads it as the master comes to the race program for the next tick instead, and says how often the slave still had
+  work then. With the CPUs fast (--slow 100 100) it has none, and then nothing is read in the middle of a step: the one to
+  use when the builds differ in how fast the slave is.
 """
 import argparse
 import bisect
@@ -27,6 +30,8 @@ import cpu_med  # noqa: E402
 from cpu_med import Driver, Mednafen, race_state, symbols  # noqa: E402
 
 AI_CAR = 0x100
+RACE_PROGRAM = 0x06028000        # its start, which the main loop calls once a tick
+SLAVE_ROUTINE = 0x06005100       # what the slave is to run, 0 once it is done (src/memory.s)
 RUN = 100
 # The course drawing's own notes. Who draws which sectors goes by the time the last ones took, so they differ from
 # build to build, and the memory is read while it draws.
@@ -68,15 +73,22 @@ def run(a, side, cue, elf, out):
         drive = Driver(m, race, os.path.join(ROOT, 'build', 'bot_lines', a.course + '.csv'))
         stopped_at = race.get('.L_ai_early_car') if a.early else None     # the car and how many are left; only read
         last, fields, late, early, cars, stopped = None, 0, [], 0, None, None
+        busy = 0
+        if a.end:
+            m.send(f'breakpoint {RACE_PROGRAM:08X}', 'ok breakpoint')
         while len(out) < a.ticks:
-            m.frames(1)
-            fields += 1
+            if a.end:
+                m.send('run', 'break pc=')
+            else:
+                m.frames(1)
+                fields += 1
             t = m.word(ticks_at)
             if t == last:
                 continue
             if last is not None and fields > 2:
                 late.append(len(out))
             fields, last = 0, t
+            busy += a.end and m.word(SLAVE_ROUTINE) != 0
             ram = {first: m.read(first, end - first) for first, end in parts}
             first = struct.unpack_from('>I', ram[start], race['AI_CARS_FIRST'] - start)[0]
             if cars is None and first >> 24 == 6:
@@ -86,7 +98,9 @@ def run(a, side, cue, elf, out):
                 was, stopped = stopped, m.read(stopped_at, 8)
                 early += was is not None and stopped != was
             drive.step()
-        print(f'{side}: {len(out)} ticks, longer than two fields: {late}' + (f'; early cars in at least {early}' if stopped_at else ''), flush=True)
+        if a.end:
+            m.send('breakpoint_clear', 'ok breakpoint_clear')    # it can't quit while stopped
+        print(f'{side}: {len(out)} ticks, ' + (f'the slave still busy after {busy}' if a.end else f'longer than two fields: {late}') + (f'; early cars in at least {early}' if stopped_at else ''), flush=True)
     finally:
         m.quit()
 
@@ -112,6 +126,7 @@ def main():
     ap.add_argument('--slow', nargs=2, default=('1000', '1000'))
     ap.add_argument('--skill', type=int, help='DIFFICULTY: 0 to 2, or 3 for the arcade\'s cars; the save\'s without it')
     ap.add_argument('--early', action='store_true')
+    ap.add_argument('--end', action='store_true')
     a = ap.parse_args()
     a.name = '_'.join((a.course,) + tuple(a.slow)) + ('' if a.skill is None else f'_skill{a.skill}')
     cpu_med.SLOW = tuple(a.slow)
