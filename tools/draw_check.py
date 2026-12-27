@@ -31,8 +31,8 @@ COMMANDS, BUCKETS, POINTS, CONTEXT = 0x1B000, 0x60000, 0x58000, 0x57800
 def capture(a):
     os.makedirs(KEPT, exist_ok=True)
     race = symbols(os.path.join(ROOT, 'build', 'race', 'race.elf'))
-    json.dump({k: race[k] for k in ('race_ram', 'race_ram_end', 'race_far_ram', 'race_far_ram_end', 'LOOSE_THINGS', 'TWO_CARS',
-                                    'bucket_add') if k in race}, open(os.path.join(KEPT, 'disc.json'), 'w'))
+    json.dump({k: race[k] for k in ('race_ram', 'race_ram_end', 'race_far_ram', 'race_far_ram_end', 'race_model_ram',
+                                    'race_model_ram_end', 'LOOSE_THINGS', 'TWO_CARS', 'COURSE_MODELS', 'PLAYER_CAR_MODELS', 'bucket_add') if k in race}, open(os.path.join(KEPT, 'disc.json'), 'w'))
     for course in a.courses:
         m = Mednafen(a.cue, 'draw_check_' + course)
         try:
@@ -61,9 +61,12 @@ class Side:
     def __init__(self, elf, program, ram, disc):
         self.sym = symbols(elf)
         high = bytearray(ram[:0x100000])
-        apart = ('race_ram', 'LOOSE_THINGS', 'TWO_CARS')  # the stretches a build may have in different places
+        # the stretches a build may have in different places
+        apart = ('race_ram', 'LOOSE_THINGS', 'TWO_CARS', 'COURSE_MODELS', 'PLAYER_CAR_MODELS')
         ends = [disc['TWO_CARS' if 'race_far_ram' in disc else 'LOOSE_THINGS'],
-                disc.get('race_far_ram_end', disc['TWO_CARS']), disc['race_ram_end']]
+                disc.get('race_far_ram_end', disc['TWO_CARS']),
+                disc['PLAYER_CAR_MODELS' if 'race_model_ram' in disc else 'COURSE_MODELS'],
+                disc.get('race_model_ram_end', disc['PLAYER_CAR_MODELS']), disc['race_ram_end']]
         variables = {k: bytes(high[disc[k] & 0xFFFFF:end & 0xFFFFF]) for k, end in zip(apart, ends)}
         code = open(program, 'rb').read()
         high[BASE:BASE + len(code)] = code

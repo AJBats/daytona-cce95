@@ -44,13 +44,13 @@ LEFTOVER = {'PAD_WAS+7', 'PAD_WAS+13'}
 
 def places(race):
     """Where a build has the race's variables: from, to."""
-    return [(race[n] & ~3, race[n + '_end']) for n in ('race_ram', 'race_far_ram') if n in race]
+    return [(race[n] & ~3, race[n + '_end']) for n in ('race_ram', 'race_far_ram', 'race_model_ram') if n in race]
 
 
 def variables(race):
     """A build's variables in order, but for the names of the stretches: [(address, name)]."""
     return sorted((v, k) for k, v in race.items() if any(first <= v < end for first, end in places(race))
-                  and not k.startswith(('.', 'race_ram', 'race_far_ram')))
+                  and not k.startswith(('.', 'race_ram', 'race_far_ram', 'race_model_ram')))
 
 
 def in_order(ram, race, names):

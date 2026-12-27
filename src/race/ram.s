@@ -698,139 +698,10 @@ START_LIGHTS:  /* the start lights, 56 bytes a player */
     .balign 4
     .global race_far_ram_end
 race_far_ram_end:
-    .section .bss
-    .global TWO_CARS
-TWO_CARS:  /* 1: in one-player, a second car runs and is drawn. car_from_autopilot moves it from a recording: the ghost */
-    .space 0x1
-    .global PLAYER_CONFIG
-PLAYER_CONFIG:  /* 6 bytes a player: key type, car, handling, gearbox, mirrored, controller id */
-    .space 0x1
-    .global PLAYER_CONFIG_CAR
-PLAYER_CONFIG_CAR:  /* PLAYER_CONFIG + 1: the car */
-    .space 0x2
-    .global PLAYER_CONFIG_GEARBOX
-PLAYER_CONFIG_GEARBOX:  /* PLAYER_CONFIG + 3: the gearbox */
-    .space 0x2
-    .global PLAYER_CONFIG_PAD
-PLAYER_CONFIG_PAD:  /* PLAYER_CONFIG + 5: the controller's id */
-    .space 0x1
-    .global PLAYER_CONFIG_2
-PLAYER_CONFIG_2:  /* player 2's */
-    .space 0x9
-    .global RECORDING
-RECORDING:  /* pointer to the next byte of the recording at 00200000; 0 when it is full */
-    .space 0x4
-    .global GHOST_RECORDING
-GHOST_RECORDING:  /* pointer to the ghost's recording */
-    .space 0x4
-    .global GHOST_NEXT
-GHOST_NEXT:  /* pointer to its next byte */
-    .space 0x4
-    .global PAD_WAS
-PAD_WAS:  /* a player's pad as last recorded, 12 bytes each */
-    .space 0x18
-    .global GHOST_PAD_WAS
-GHOST_PAD_WAS:  /* the ghost's, 12 bytes */
-    .space 0xC
-    .global PAD_COPIES
-PAD_COPIES:  /* 12 bytes a player: the pad the race reads */
-    .space 0xA
-    .global PAD_COPIES_LAST
-PAD_COPIES_LAST:  /* PAD_COPIES + A */
-    .space 0x2
-    .global PAD_COPIES_2
-PAD_COPIES_2:  /* player 2's; the ghost's in time attack */
-    .space 0xC
-    .global MASTER_MATRICES
-MASTER_MATRICES:  /* the master CPU's stack of matrices, 48 bytes each */
-    .space 0x400
-    .global SLAVE_MATRICES
-SLAVE_MATRICES:  /* the slave CPU's */
-    .space 0x3C0
-    .global SLAVE_MODEL_JOBS
-SLAVE_MODEL_JOBS:  /* only unused_draw_model_on_slave had it */
-    .space 0x30
-    .global COACH
-COACH:  /* ours, in the last of its 0x40 bytes: what the coach has to remember (sound/coach.c) */
-    .space 0x10
-    .global VDP1_LIST_ENDS
-VDP1_LIST_ENDS:  /* two pointers: the end of this frame's list and of the last one's */
-    .space 0x4
-    .global VDP1_NEXT
-VDP1_NEXT:  /* pointer to where the next VDP1 command goes */
-    .space 0x4
-    .global VDP1_IS_SPLIT
-VDP1_IS_SPLIT:  /* 1: the list is for two views */
-    .space 0x4
-    .global MODEL_SPACE
-MODEL_SPACE:  /* where the next model file is unpacked, from 06069000 */
-    .space 0x4
-    .global TEXTURE_SPACE
-TEXTURE_SPACE:  /* where the next texture file is unpacked, from 25C10100 */
-    .space 0x4
-    .global COURSE
-COURSE:  /* 0 Three Seven, 1 Dinosaur Canyon, 2 Seaside Galaxy, 3 and 4 CCE's */
-    .space 0x1
-    .global COURSE_OBJECTS_LOADED
-COURSE_OBJECTS_LOADED:  /* race_load sets it to 1; everything about the moving things asks for it */
-    .space 0x1
-    .global CARS_PLAYED
-CARS_PLAYED:  /* how many players' cars there are, 1 or 2 */
-    .space 0x1
-    .global IS_REPLAY
-IS_REPLAY:
-    .space 0x1
-    .global AUTOPILOT_ON
-AUTOPILOT_ON:  /* 1 in the attract and the ending: no pad is read or recorded */
-    .space 0x1
-    .global VIEW_MIRRORED
-VIEW_MIRRORED:  /* not 0: draw_view flips the picture left to right; from the save byte 002FD728 at load */
-    .space 0x1
-    .global RACE_STATE
-RACE_STATE:  /* a byte per player: 0 rolling start, 1 racing, 3 goal, 6 results, 8 ending */
-    .space 0x1
-    .global PAUSE_LEFT
-PAUSE_LEFT:  /* only pause_step writes it: 0 when the race is left */
-    .space 0x1
-    .global BACKGROUND_CHOICE
-BACKGROUND_CHOICE:  /* the far background: 0 the course's, 1 to 5 by a button held while loading */
-    .space 0x1
-    .global RACE_PHASE
-RACE_PHASE:  /* race_frame's: 1 or 2 load, 3 start, 4 race, 5 to 8 leaving */
-    .space 0x1
-    .global TWO_PLAYER
-TWO_PLAYER:  /* 1 in two-player */
-    .space 0x1
-    .global LINK_CHECKED
-LINK_CHECKED:  /* 1: race_frame looks whether the link still stands */
-    .space 0x1
-    .global LINK_MESSAGE_LOADED
-LINK_MESSAGE_LOADED:  /* 1: XBERR.BIN is at 002BB000 */
-    .space 0x1
-    .global LAPS_COUNT
-LAPS_COUNT:  /* always 1: race_frame ends the race at the last lap */
-    .space 0x1
-    .global START_IS_SHOWN
-START_IS_SHOWN:  /* always 1: race_start goes through the start */
-    .space 0x2
-    .global SECTOR_MASK
-SECTOR_MASK:  /* the course's highest sector; sectors are counted round with it */
-    .space 0x2
-    .global SECTOR_MAX
-SECTOR_MAX:  /* how many entries the sector map has, less 1 */
-    .space 0x2
-    .global SECTOR_MAP
-SECTOR_MAP:  /* pointer to the course's blocks */
-    .space 0x4
-    .global COURSE_ORIGIN
-COURSE_ORIGIN:  /* two words: what block_at adds to a place's x and z */
-    .space 0x4
-    .global LINK_GEARBOXES
-LINK_GEARBOXES:  /* linked race: a byte per console, bits 0 and 1 of what it sent; the gearbox and the handling */
-    .space 0x2
-    .global LINK_PAD_TYPES
-LINK_PAD_TYPES:  /* linked race: a byte per console: the key type */
-    .space 0x2
+/* The course's models stand behind them, on their own: only clear_more_memory clears them, as in CCE. Nothing else
+ * reaches them from a label outside, or what stands outside from one of theirs. */
+    .global race_model_ram
+race_model_ram:
     .global COURSE_MODELS
 COURSE_MODELS:  /* where each model of the loaded course lies, by its number in the CSn files (docs/ram_map.md) */
     .space 0x2A4
@@ -1194,6 +1065,142 @@ COURSE_MODEL_70C:
     .global COURSE_MODEL_70D
 COURSE_MODEL_70D:
     .space 0x4
+    .balign 4
+    .global race_model_ram_end
+race_model_ram_end:
+    .section .bss
+    .global TWO_CARS
+TWO_CARS:  /* 1: in one-player, a second car runs and is drawn. car_from_autopilot moves it from a recording: the ghost */
+    .space 0x1
+    .global PLAYER_CONFIG
+PLAYER_CONFIG:  /* 6 bytes a player: key type, car, handling, gearbox, mirrored, controller id */
+    .space 0x1
+    .global PLAYER_CONFIG_CAR
+PLAYER_CONFIG_CAR:  /* PLAYER_CONFIG + 1: the car */
+    .space 0x2
+    .global PLAYER_CONFIG_GEARBOX
+PLAYER_CONFIG_GEARBOX:  /* PLAYER_CONFIG + 3: the gearbox */
+    .space 0x2
+    .global PLAYER_CONFIG_PAD
+PLAYER_CONFIG_PAD:  /* PLAYER_CONFIG + 5: the controller's id */
+    .space 0x1
+    .global PLAYER_CONFIG_2
+PLAYER_CONFIG_2:  /* player 2's */
+    .space 0x9
+    .global RECORDING
+RECORDING:  /* pointer to the next byte of the recording at 00200000; 0 when it is full */
+    .space 0x4
+    .global GHOST_RECORDING
+GHOST_RECORDING:  /* pointer to the ghost's recording */
+    .space 0x4
+    .global GHOST_NEXT
+GHOST_NEXT:  /* pointer to its next byte */
+    .space 0x4
+    .global PAD_WAS
+PAD_WAS:  /* a player's pad as last recorded, 12 bytes each */
+    .space 0x18
+    .global GHOST_PAD_WAS
+GHOST_PAD_WAS:  /* the ghost's, 12 bytes */
+    .space 0xC
+    .global PAD_COPIES
+PAD_COPIES:  /* 12 bytes a player: the pad the race reads */
+    .space 0xA
+    .global PAD_COPIES_LAST
+PAD_COPIES_LAST:  /* PAD_COPIES + A */
+    .space 0x2
+    .global PAD_COPIES_2
+PAD_COPIES_2:  /* player 2's; the ghost's in time attack */
+    .space 0xC
+    .global MASTER_MATRICES
+MASTER_MATRICES:  /* the master CPU's stack of matrices, 48 bytes each */
+    .space 0x400
+    .global SLAVE_MATRICES
+SLAVE_MATRICES:  /* the slave CPU's */
+    .space 0x3C0
+    .global SLAVE_MODEL_JOBS
+SLAVE_MODEL_JOBS:  /* only unused_draw_model_on_slave had it */
+    .space 0x30
+    .global COACH
+COACH:  /* ours, in the last of its 0x40 bytes: what the coach has to remember (sound/coach.c) */
+    .space 0x10
+    .global VDP1_LIST_ENDS
+VDP1_LIST_ENDS:  /* two pointers: the end of this frame's list and of the last one's */
+    .space 0x4
+    .global VDP1_NEXT
+VDP1_NEXT:  /* pointer to where the next VDP1 command goes */
+    .space 0x4
+    .global VDP1_IS_SPLIT
+VDP1_IS_SPLIT:  /* 1: the list is for two views */
+    .space 0x4
+    .global MODEL_SPACE
+MODEL_SPACE:  /* where the next model file is unpacked, from 06069000 */
+    .space 0x4
+    .global TEXTURE_SPACE
+TEXTURE_SPACE:  /* where the next texture file is unpacked, from 25C10100 */
+    .space 0x4
+    .global COURSE
+COURSE:  /* 0 Three Seven, 1 Dinosaur Canyon, 2 Seaside Galaxy, 3 and 4 CCE's */
+    .space 0x1
+    .global COURSE_OBJECTS_LOADED
+COURSE_OBJECTS_LOADED:  /* race_load sets it to 1; everything about the moving things asks for it */
+    .space 0x1
+    .global CARS_PLAYED
+CARS_PLAYED:  /* how many players' cars there are, 1 or 2 */
+    .space 0x1
+    .global IS_REPLAY
+IS_REPLAY:
+    .space 0x1
+    .global AUTOPILOT_ON
+AUTOPILOT_ON:  /* 1 in the attract and the ending: no pad is read or recorded */
+    .space 0x1
+    .global VIEW_MIRRORED
+VIEW_MIRRORED:  /* not 0: draw_view flips the picture left to right; from the save byte 002FD728 at load */
+    .space 0x1
+    .global RACE_STATE
+RACE_STATE:  /* a byte per player: 0 rolling start, 1 racing, 3 goal, 6 results, 8 ending */
+    .space 0x1
+    .global PAUSE_LEFT
+PAUSE_LEFT:  /* only pause_step writes it: 0 when the race is left */
+    .space 0x1
+    .global BACKGROUND_CHOICE
+BACKGROUND_CHOICE:  /* the far background: 0 the course's, 1 to 5 by a button held while loading */
+    .space 0x1
+    .global RACE_PHASE
+RACE_PHASE:  /* race_frame's: 1 or 2 load, 3 start, 4 race, 5 to 8 leaving */
+    .space 0x1
+    .global TWO_PLAYER
+TWO_PLAYER:  /* 1 in two-player */
+    .space 0x1
+    .global LINK_CHECKED
+LINK_CHECKED:  /* 1: race_frame looks whether the link still stands */
+    .space 0x1
+    .global LINK_MESSAGE_LOADED
+LINK_MESSAGE_LOADED:  /* 1: XBERR.BIN is at 002BB000 */
+    .space 0x1
+    .global LAPS_COUNT
+LAPS_COUNT:  /* always 1: race_frame ends the race at the last lap */
+    .space 0x1
+    .global START_IS_SHOWN
+START_IS_SHOWN:  /* always 1: race_start goes through the start */
+    .space 0x2
+    .global SECTOR_MASK
+SECTOR_MASK:  /* the course's highest sector; sectors are counted round with it */
+    .space 0x2
+    .global SECTOR_MAX
+SECTOR_MAX:  /* how many entries the sector map has, less 1 */
+    .space 0x2
+    .global SECTOR_MAP
+SECTOR_MAP:  /* pointer to the course's blocks */
+    .space 0x4
+    .global COURSE_ORIGIN
+COURSE_ORIGIN:  /* two words: what block_at adds to a place's x and z */
+    .space 0x4
+    .global LINK_GEARBOXES
+LINK_GEARBOXES:  /* linked race: a byte per console, bits 0 and 1 of what it sent; the gearbox and the handling */
+    .space 0x2
+    .global LINK_PAD_TYPES
+LINK_PAD_TYPES:  /* linked race: a byte per console: the key type */
+    .space 0x2
     .global PLAYER_CAR_MODELS
 PLAYER_CAR_MODELS:  /* 8 pointers to models a player: body, wheels and more */
     .space 0x40
