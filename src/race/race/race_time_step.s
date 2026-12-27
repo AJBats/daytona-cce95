@@ -271,24 +271,9 @@ race_time_step:
     mov.l .L_pool_0602B9B0, r0
     mov.b r13, @r2
     mov.b r3, @r0
-    mov.b @(1, r14), r0
-    tst r0, r0
-    bt .L_0602B8E8
-    mov.w @r12, r3
-    tst r11, r3
-    bf .L_0602B8D4
-    mov.w @(8, r14), r0
-    tst r0, r0
-    bf .L_0602B8D8
-.L_0602B8D4:
-    bra .L_0602B8DA
-    mov #0xE, r4
-.L_0602B8D8:
-    mov #0xF, r4
-.L_0602B8DA:
-    mov.l .L_play_voice_0602B9B4, r3
+    mov.l .L_coach_time, r3
     jsr @r3
-    nop
+    mov r14, r4
     bra .L_0602B8E8
     nop
 .L_0602B8E4:
@@ -325,12 +310,15 @@ race_time_step:
     mov.b @r2, r3
     tst r3, r3
     bf .L_0602B928
-    mov.l .L_play_voice_0602B9B4, r3
+    mov.l .L_coach_start, r3
     jsr @r3
-    mov #0x10, r4
+    nop
     mov.l .L_pool_0602B9BC, r2
     mov.b r11, @r2
 .L_0602B928:
+    mov.l .L_coach_step, r3
+    jsr @r3
+    nop
     mov.l .L_pool_0602B9C0, r4
     mov.l .L_pool_0602B9A4, r3
     mov.b @r3, r0
@@ -370,7 +358,8 @@ race_time_step:
     mov.w @r12, r0
     cmp/eq #0xA, r0
     bf .L_0602B978
-    mov.l .L_play_voice_0602B9B4, r2
+    mov.l .L_coach_says, r2
+    mov #0x3C, r5
     jsr @r2
     mov #0xA, r4
 .L_0602B978:
@@ -407,8 +396,14 @@ race_time_step:
     .4byte SECTION_SOUND
 .L_pool_0602B9B0:
     .4byte SECTION_SIGN_TICKS
-.L_play_voice_0602B9B4:
-    .4byte play_voice
+.L_coach_start:
+    .4byte coach_start
+.L_coach_step:
+    .4byte coach_step
+.L_coach_time:
+    .4byte coach_time
+.L_coach_says:
+    .4byte coach_says
 .L_pool_0602B9B8:
     .4byte main_play_sound
 .L_pool_0602B9BC:

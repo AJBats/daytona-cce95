@@ -25,6 +25,7 @@ ANALOG = 0x060540F8                              # what the analog controllers' 
 MODE, PADS, TYPE, KIND, GEARBOX = 0x5C, 0x15C, 0x16A, 0x168, 0x174
 SPIN, FLIP = 0xB0, 0xB4
 KEYS_GAS, KEYS_BRAKE, ON_GAS_TRIGGER, ON_BRAKE_TRIGGER = 0x18, 0x1A, 0x80, 0x08
+COACH_SPEAKS = 0x25A0078C                        # SOUND_CONTROL_6: the coach says nothing while it is set
 EXTRA_BEFORE, EXTRA = 0x002FE7C0, 0x002FD740     # the save's extra part, where the before has it and where we do
 GAS, BRAKE, RIGHT, LEFT, UP, DOWN = 0x0100, 0x0200, 0x8000, 0x4000, 0x0080, 0x0008
 RACE_END = 0x06057800                            # race.ld: the race program and its variables end before it
@@ -238,6 +239,9 @@ def scenario(job):
     if controller == 2 and rng.random() < 0.7:
         each(pads + KEYS_GAS, 2, ON_GAS_TRIGGER)
         each(pads + KEYS_BRAKE, 2, ON_BRAKE_TRIGGER)
+    # What the coach says of a slide, a spin-out or a flip is not the driving, and differs on purpose (docs/coach.md):
+    # he is taken to be speaking all the time, so that neither side starts a line
+    each(COACH_SPEAKS, 1, 1)
     each(CAR + MODE, 4, 0)
     bad = compare('setup', *(s.call(CAR_SETUP, CAR) for s in sides))
     each(CAR + MODE, 4, 1)

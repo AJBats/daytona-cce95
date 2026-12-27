@@ -365,19 +365,24 @@ lap_done:
     sub r0, r3
     mov r3, r0
     cmp/eq #0x4, r0
-    bf/s .L_0602BD6A
-    mov.w @r12, r0
-    mov #0x2, r5
-.L_0602BD6A:
-    extu.w r0, r3
-    mov.w @(8, r14), r0
-    extu.w r0, r0
-    sub r0, r3
-    mov r3, r0
-    cmp/eq #0x1, r0
     bf .L_0602BD7A
-    mov #0x3, r5
+    mov #0x2, r5
 .L_0602BD7A:
+    /* On DUSA's courses the coach called the lap with the time it gave (coach_time) */
+    mov.l .L_TWO_PLAYER_lap_voice, r3
+    mov.b @r3, r0
+    tst r0, r0
+    bf .L_lap_voice
+    mov.l .L_COURSE_lap_voice, r3
+    mov.b @r3, r0
+    mov #0x3, r3
+    cmp/ge r3, r0
+    bt .L_lap_voice
+    mov.l .L_SHARED_MODE_lap_voice, r3
+    mov.b @r3, r0
+    tst r0, r0
+    bt .L_0602BDA0
+.L_lap_voice:
     extu.b r5, r4
     tst r4, r4
     bf .L_0602BD9A
@@ -431,3 +436,9 @@ lap_done:
     .4byte RACE_LAPS
 .L_play_voice_0602BDD8:
     .4byte play_voice
+.L_TWO_PLAYER_lap_voice:
+    .4byte TWO_PLAYER
+.L_COURSE_lap_voice:
+    .4byte COURSE
+.L_SHARED_MODE_lap_voice:
+    .4byte SHARED_MODE

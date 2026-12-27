@@ -1,2 +1,14 @@
 # Files of src/race that a branch changes on purpose, where the change can't be held to the before (docs/driving_proof.md,
 # "A branch that changes the race on purpose"). tools/proof/changed.py --add writes the lines. None on race-source.
+at 3f51b8484d35
+857bf271fb80b9286852d5e2590351326b26df3a build/race/coach.s DUSA's coach: sound/coach.c speaks, not CCE's moments
+66459c06fc25948abbbef46b58632883bf30baf6 src/race/draw/draw_ai_cars.s DUSA's coach: sound/coach.c speaks, not CCE's moments
+1dc189ed64fef0e853a7eb9107a8c7ede173761f src/race/race.s DUSA's coach: sound/coach.c speaks, not CCE's moments
+93fbbf8c094a968da1dd509a084b3530c7902732 src/race/race/lap_done.s DUSA's coach: sound/coach.c speaks, not CCE's moments
+80fde6f53cfe1b2a2de3efcf7e33af2465258ff1 src/race/race/race_time_step.s DUSA's coach: sound/coach.c speaks, not CCE's moments
+e57bb47eb4d2c3fb4f9233c197d21a535e4a8e2b src/race/ram.s DUSA's coach: sound/coach.c speaks, not CCE's moments
+555861c8dfe9716da4066b7325cb3558bbf778ff src/race/sound/ai_car_near_sound.s DUSA's coach: sound/coach.c speaks, not CCE's moments
+1ce483b8bc9313750fe52dd9d11900a5ed86acfb src/race/sound/ai_car_sounds.s DUSA's coach: sound/coach.c speaks, not CCE's moments
+644dc813ff39eef903e575c697aa275d03e436da src/race/sound/ai_car_sounds_two_player.s DUSA's coach: sound/coach.c speaks, not CCE's moments
+050ae9f14fe9153e86ec387d534644418f1dc415 src/race/sound/car_sound.s DUSA's coach: sound/coach.c speaks, not CCE's moments
+bd5b5f48fbe7e00ba90f390ba677e95fe7902c3c src/race/sound/coach.c DUSA's coach: sound/coach.c speaks, not CCE's moments
