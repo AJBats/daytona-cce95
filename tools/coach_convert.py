@@ -1,8 +1,9 @@
 """DUSA's coach and announcer in CCE's race sound files, called by engine_convert.py.
 
 CCE keeps both voices in tone bank 2 and their lines, songs 0-22, in sequence bank 1. Here the bank holds
-DUSA's 33 recordings instead (GAMED.BIN's program 3, tones 25-60) and the songs are DUSA's sequences 20-3A
-of its sound group 11, which say when each part of a line starts and which are repeated softer as an echo.
+34 of DUSA's recordings instead (GAMED.BIN's program 3, tones 25-60) and the songs are DUSA's sequences 20-3A
+of its sound group 11, which say when each part of a line starts and which are repeated softer as an echo
+(song 24's is ours: DUSA's code never asks for the line).
 Every number means what it did in CCE where DUSA has the line; the rest took the numbers that were silent
 there. docs/coach.md lists them.
 
@@ -20,15 +21,14 @@ BANK0_AT = 0xB000               # where a sound file is loaded in sound RAM
 PROGRAM_3 = 0x37F4              # GAMED.BIN: a key's tone, pitch and level, 8 bytes each from +4
 TONES = 0x322C
 KEYS = 0x23
-UNUSED_KEYS = {0x1A: "Better keep an eye on your time, which no code of DUSA's asks for",
-               0x21: 'a line for its secret mode only'}
+UNUSED_KEYS = {0x21: 'a line for its secret mode only'}
 FIRST_COACH_KEY = 0x0B          # below it the announcer
 NOTE = 0x20                     # key 0's note in our bank
 
 BANK2 = {'DAY3': 0x3CF66, 'DAY4': 0x3D000}      # by the file's name; 3CE00 in DAYTONA.SND and DAYT2P
 BANK2_SIZE = {'DAY3': 0x38A9C, 'DAY4': 0x38A9C}
 SONGS_AT, SONGS_SIZE = 0x7F800, 0x800
-SONG_COUNT = 24                 # play_sound has a control for each of 24 (bank_1_song_controls)
+SONG_COUNT = 25                 # play_sound has a control for each of 25 (bank_1_song_controls)
 
 # CCE's records the levels are held to: (voice, its recordings are 8-bit, 6 or 12 kHz)
 CCE_COACH, CCE_PA = (1, 2, 5, 6, 7, 9, 10, 11, 13, 14, 15), (16, 18, 19, 20, 21)
@@ -62,6 +62,7 @@ SONGS = {
     21: ('Go!', [(0, 0x08), (256, 0x08, ECHO_1), (512, 0x08, ECHO_2), (768, 0x08, ECHO_3)]),
     22: ('Time extension', [(0, 0x09), (128, 0x09, ECHO_2)]),
     23: ('Time extension, the other take', [(0, 0x0A), (128, 0x0A, ECHO_2)]),
+    24: ('Better keep an eye on your time', [(0, 0x1A)]),
 }
 
 

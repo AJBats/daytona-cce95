@@ -3,7 +3,7 @@
  * what brings it, and DUSA's addresses.
  *
  * coach_start  the race's first tick; "And they're underway" follows a second later
- * coach_step   each tick of a race with one player: what he says about the driving
+ * coach_step   each tick of a race with one player, after coach_start: what he says about the driving
  * coach_time   at each checkpoint that gives time: the announcer, and what the coach adds a second later
  * coach_says   any line, and how long he then keeps quiet about the driving. While he still speaks it waits
  *
@@ -88,7 +88,7 @@ extern struct {
 #define BEHIND_AGAIN 225
 enum { FLIP = 1, SPIN = 2, WALL = 4 };
 
-extern s8 TWO_PLAYER asm("TWO_PLAYER"), COURSE asm("COURSE"), FIRST_VOICE_DONE asm("FIRST_VOICE_DONE");
+extern s8 TWO_PLAYER asm("TWO_PLAYER"), COURSE asm("COURSE");
 extern s8 WRONG_WAY_SIGN asm("WRONG_WAY_SIGN"), STEERING_ALLOWED asm("STEERING_ALLOWED"), RIVALS_ON asm("RIVALS_ON");
 extern s8 AI_CAR_COUNT asm("AI_CAR_COUNT");
 extern Car *CAMERA_CAR asm("CAMERA_CAR");
@@ -205,8 +205,6 @@ void coach_step(void)
     s32 trouble = 0, over, song;
 
     if (TWO_PLAYER)
-        return;
-    if (!FIRST_VOICE_DONE)
         return;
 
     if (COACH.next && !main_coach_speaking()) {

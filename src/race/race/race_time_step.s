@@ -355,13 +355,18 @@ race_time_step:
     bt .L_0602B96C
     mov.w r13, @r12
 .L_0602B96C:
+    /* "Check your position" at 10 seconds, as CCE and DUSA; "Better keep an eye on your time" at 6, as the arcade */
     mov.w @r12, r0
     cmp/eq #0xA, r0
-    bf .L_0602B978
-    mov.l .L_coach_says, r2
-    mov #0x3C, r5
-    jsr @r2
+    bt/s .L_time_voice
     mov #0xA, r4
+    cmp/eq #0x6, r0
+    bf .L_0602B978
+    mov #0x18, r4
+.L_time_voice:
+    mov.l .L_coach_says, r2
+    jsr @r2
+    mov #0x3C, r5
 .L_0602B978:
     mov.l .L_draw_clock_0602B9C8, r3
     jsr @r3

@@ -38,8 +38,9 @@ ALIGNED = 'the same data, with its alignment said'
 CHANGED = {
     'asm/DAT_06008D88.s': (ALIGNED, '62d84de802c5ec7b2f3340a97d5320e3f6ed7465'),
     'asm/DAT_06008EDC.s': (ALIGNED, '3679a70d7e2458c7038c449cfea3ac1ff654bc7b'),
-    'asm/DAT_06010AB8.s': ('the same data, with DAT_06011AC4.s and DAT_0601315C.s, which stood behind it, joined to it',
-                           '09d6cacc3af8121a5e4283ba5b56027c8d07513f'),
+    'asm/DAT_06010AB8.s': ('the same data, with DAT_06011AC4.s and DAT_0601315C.s, which stood behind it, joined to it, and '
+                           'the control of the coach\'s song 24, in the place of a byte of filler',
+                           'b2fb7d55842ad4c583e7732c43defdac1d922636'),
     'asm/DAT_06013D20.s': (ALIGNED, '08cc7bfb59dc736997fdeff9e44bad956b97c97f'),
     'asm/DAT_06019788.s': ('the same data, with DAT_06019794.s, which stood behind it, joined to it',
                            '5013826cde9be2476fb84448418beb1935a90e0a'),

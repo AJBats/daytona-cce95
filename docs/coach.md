@@ -3,7 +3,7 @@
 Ultimate has the voices of the first Daytona USA on the Saturn (DUSA), and he speaks when he did there. CCE's coach has
 fewer lines and fewer moments: a slide, a car near after an overtaking, a spin-out or a flip over, and the laps.
 
-- `tools/coach_convert.py` puts DUSA's 33 recordings and 24 songs in CCE's nine race sound files, in place of CCE's, at the
+- `tools/coach_convert.py` puts 34 of DUSA's recordings and 25 songs in CCE's nine race sound files, in place of CCE's, at the
   loudness of CCE's voices. The files keep their sizes. `tools/engine_convert.py` calls it.
 - `src/race/sound/coach.c` decides what he says and when. `tools/build_race.py` compiles it to `build/race/coach.s`.
 - In two-player, and at the laps and checkpoints of National Park and Desert City, CCE's own moments stay, with DUSA's
@@ -11,7 +11,7 @@ fewer lines and fewer moments: a slide, a car near after an overtaking, a spin-o
 
 ## The songs of sequence bank 1
 
-The numbers are CCE's where it has the line. Songs 0-17 play on control 6, 18-21 on 5 and 22-23 on 7. A line for control 6
+The numbers are CCE's where it has the line. Songs 0-17 and 24 play on control 6, 18-21 on 5 and 22-23 on 7. A line for control 6
 or 7 is left out while either still speaks (`src/main/sound/play_sound.s`).
 
 | song | line | when |
@@ -36,6 +36,7 @@ or 7 is left out while either still speaks (`src/main/sound/play_sound.s`).
 | 17 | The white flag is out. This is the final lap | the checkpoint that starts the last lap |
 | 18-21 | One, Two, Three, Go! | the start |
 | 22, 23 | Time extension | each checkpoint, 22 in the first half of the race and 23 in the second |
+| 24 | Better keep an eye on your time | 6 s left on the clock |
 
 The checkpoints are counted over the last 8, 4 and 2 laps of the three courses, so a longer race ends as a short one does.
 What he adds comes a second after the announcer's "Time extension".
@@ -59,8 +60,9 @@ After a line he keeps quiet about the driving for 60 of DUSA's ticks.
 - **A flip, a wall or a spin-out isn't passed over.** DUSA drops what happens while he keeps quiet, and speaks of the cars
   around first. Here the line about a mishap waits until he may speak, and comes before the others.
 - **He finishes his sentence.** A lap call or "Check your position" waits for the line he is on instead of being lost.
-- **Not in the game:** "Better keep an eye on your time", which nothing in DUSA was found to play, and the line of its secret
-  mode.
+- **"Better keep an eye on your time"** is on DUSA's disc, but nothing in its code was found to play it. The arcade says it
+  when its clock is at 6 seconds (0x4108; at 10 it says "Check your position"), so here it comes then.
+- **Not in the game:** the line of DUSA's secret mode.
 - **"Two laps to go"** is CCE's; DUSA has no such recording.
 
 ## What it costs
