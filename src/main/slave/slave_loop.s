@@ -3,8 +3,9 @@
  *
  * Ultimate: with its interrupts off. The slave gets VDP2's blanks as levels, for as long as they last, and its handler for
  * them is the BIOS's, which only returns: with them on it took the same interrupt after every instruction or two, and
- * work that ran into a vertical blank lost 2 to 3 ms there. Nothing on the slave waits for an interrupt: a job's
- * start is a flag it reads (TIER's neighbor, FTCSR). */
+ * work that ran into a vertical blank lost 2 to 3 ms there. No job waits for an interrupt: its start is
+ * a flag the slave reads (TIER's neighbor, FTCSR). The link cable's bytes do come by one, and link_start_serial, which is
+ * a job, lets those alone through (level 15; SR's mask goes to 14 and stays there). */
     .global slave_loop
 slave_loop:
     stc sr, r0
