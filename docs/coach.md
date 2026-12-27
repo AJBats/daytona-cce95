@@ -49,14 +49,16 @@ are DUSA's byte for byte.
 | | DUSA | here |
 |---|---|---|
 | speed: coach, announcer | FNS 303, 589 at octave -3 (7,144 and 8,684 Hz) | 302, 589 |
-| the coach's effect | none but a faint reverb | none |
+| the coach's effect | a faint reverb: 42 dB under him, gone in about 0.4 s | the same, within 2 dB |
 | the coach's side | right, 4.6 dB over the left | right, 6 dB (a slot's pan has steps of 3 dB) |
 | a step of a line's sequence | 1.134 ms | the same |
 | the repeats, under the line | 2.6, 4.1 and 11.6 dB | 3, 4.5 and 12 dB |
 | over engine and music at the start | -2.7 dB, coach and announcer | -0.8 and -1.3 dB |
 
 CCE sends its own coach through input 6 of its DSP program, a radio: it boosts and clips him eleven times over and plays that
-louder than the clean voice. DUSA's coach must not go there. A program change in a song undoes its pan, so the pan comes after it.
+louder than the clean voice. `tools/coach_reverb.py` puts DUSA's reverb in that radio's place, in the effect program's free steps
+and 8 KB of its ring buffer that the tunnel echo doesn't use, so it takes no sound memory. No other sound is sent there.
+Its two delay lines are a sixth shorter than DUSA's, which wouldn't fit, with the filter set for the same decay. A program change in a song undoes its pan, so the pan comes after it.
 
 ## DUSA's code
 

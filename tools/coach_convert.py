@@ -10,13 +10,15 @@ there. docs/coach.md lists them.
 A step of a DUSA sequence is 1.134 ms, a tick of a CCE song 1/960 s. The announcer is as loud as CCE's own
 was: the level of his record is CCE's, moved by how much louder DUSA's recordings are. The coach stands to him
 as in DUSA. CCE sends its coach through a distorting radio effect (input 6 of its DSP program); DUSA's is
-clean, so his record has no effect send. Speed, side and levels are DUSA's as its sound chip has them while
-it speaks (docs/coach.md).
+clean but for a faint reverb, which coach_reverb.py puts in the radio's place. Speed, side and levels are
+DUSA's as its sound chip has them while it speaks (docs/coach.md).
 """
 import math
 import struct
 
 import numpy as np
+
+import coach_reverb
 
 GAMED_BASE = 0x3000
 BANK0_AT = 0xB000               # where a sound file is loaded in sound RAM
@@ -170,7 +172,7 @@ def convert(name, snd, gamed):
     ours = float(np.mean([loudness(lines[k][0]) for k in announcer]))
     level = min(max(round((ours - level) / 0.375), 0), 255)
     clean = bytearray(record)
-    clean[0x17] = 0                                                 # no effect send
+    clean[0x17] = coach_reverb.SEND
     clean[0x18] = COACH_SEND
     voices = [(announcer, record, level), (coach, clean, level + COACH_UNDER)]
 
@@ -198,6 +200,7 @@ def convert(name, snd, gamed):
     bank += samples
     assert len(bank) <= size, f'{name}: the voices need {len(bank) - size} more bytes'
     snd[base:base + size] = bank + bytes(size - len(bank))
+    coach_reverb.convert(snd, base + size)
 
     songs = [song(SONGS[i][1], lines) for i in range(SONG_COUNT)]
     head, body = 2 + 4 * SONG_COUNT, bytearray()
