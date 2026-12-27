@@ -195,7 +195,7 @@ cce_attract_tick:
     bt .L_06031F1C
     jsr @r10
     nop
-    mov.l .L_pool_06031FE8, r3
+    mov.l .L_pool_attract_fade_cd_out, r3
     jsr @r3
     nop
     mov #0x3, r14
@@ -208,3 +208,6 @@ cce_attract_tick:
     mov.l @r15+, r13
     rts
     mov.l @r15+, r14
+    .balign 4
+.L_pool_attract_fade_cd_out:
+    .4byte main_fade_cd_out

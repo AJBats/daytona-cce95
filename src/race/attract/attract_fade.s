@@ -21,6 +21,11 @@ attract_attract_fade:
     mov.w @(12, r2), r0  /* target */
     cmp/ge r0, r3
     bt attract_to_fade  /* not fading in (a fade out, or none) */
+    mova .L_pool_attract_count, r0
+    mov.b @r0, r0
+    mov #6, r2  /* ticks in the dark before the cut, however soon the song plays: */
+    cmp/hs r2, r0  /* the first picture is then drawn whole, and on screen under the dark */
+    bf attract_wait
     mov.l .L_pool_attract_cd_at, r3
     mov.w @r3, r0  /* CR1: status in the high byte */
     shlr8 r0

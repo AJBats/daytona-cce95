@@ -159,6 +159,8 @@ menu; Start just before the cut.
 
 Differences from DUSA:
 - DUSA's green frame is black here.
+- The demos cut straight to the whole scene, without DUSA's seven frames
+  of bare sky and ground ("Camera work" below).
 - Start fades out (the user's choice) where DUSA holds and cuts.
 - After the timeout come CCE's logos rather than DUSA's credits. The user
   is happy with that loop (2026-10-25): no credits.
@@ -188,7 +190,12 @@ Gallop.
 DUSA's opening tilt is a side effect of its pipeline: its sky and ground
 (VDP2) follow the new camera at once, its 3D (VDP1) two ticks later. So
 the first three frames show sky and ground alone with the horizon low,
-the next four the same level, then the scene.
+the next four the same level, then the scene. CCE95 leaves that out (Alan,
+2026-12-27: it read as a glitch, an empty scene): the first keyframe is
+held through the dark with the 3D and its course blocks drawn, so the
+cut's first frame has the road and the cars in it. attract_fade.s keeps
+at least six ticks of dark before the cut, for that picture to be drawn
+and on screen however soon the song plays.
 
 CCE95: the attract's tick (060285AC) runs src/attract.c from work RAM
 (002E2780, loaded with DEMOTTL.BIN, where CCE kept its title's map). It
@@ -198,9 +205,8 @@ DUSA's keyframes, built at build time from DUSA's APROG.BIN, with CCE's
 atan2 (06047E0C). It keeps DUSA's keyframe logic in 20 Hz ticks and
 interpolates for CCE's 30 Hz. DUSA's car n is CCE's player car for 0 and
 the n-th AI car (060FD400 + 0x100 (n - 1)) otherwise: CCE's AI cars keep
-position at +0 and pitch/yaw/roll at +0xC, as the player car does. The
-opening: sprites off from the cut, the camera tilted up 45 degrees for
-four frames, level for four, then the 3D. CCE's attract runs a demo on
+position at +0 and pitch/yaw/roll at +0xC, as the player car does.
+CCE's attract runs a demo on
 each of its five courses in turn (0601335C holds the demo's number, 1-5,
 and the course byte 06054920 is one less), then starts again on Three
 Seven; DEMOTTL.BIN is loaded again for each, so the scene code starts
@@ -222,7 +228,7 @@ look-at), each game recorded every tick:
   off, so DUSA's camera reads the cars after they move.
 - CCE95 against the model, from the cars its camera read (sampled with a
   breakpoint at the tick's entry, 002E2780): within 0.003 units and 0.11
-  degrees on all 270 ticks, apart from the opening's deliberate tilt.
+  degrees on all 270 ticks, apart from the opening's tilt (gone since).
   Samples at frame ends aren't enough: CCE's 30 Hz loop drifts against
   the 60 Hz frame, so a frame-end sample sometimes holds the cars of the
   next tick. Watchpoints show that the camera and the car draw read the
@@ -353,8 +359,7 @@ and before they're drawn), from a fresh boot through the whole demo:
 | 2 | 574 | 0.0001 units, 0.005 deg | 0.006 units | 0.34 deg |
 | 3 | 531 | 0.0001 units, 0.005 deg | 0.011 units | 0.68 deg |
 
-Every car is drawn exactly where DUSA draws it (the opening's tilt
-apart, which is deliberate). The demo still cuts to the title 2764
+Every car is drawn exactly where DUSA draws it. The demo still cuts to the title 2764
 frames after the cut, as before.
 
 The clock is the VBlank count (2026-10-25, the user's first real Saturn

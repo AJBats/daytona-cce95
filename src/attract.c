@@ -50,9 +50,6 @@ typedef struct {
 #define P1 ((unsigned char *)RACE_VAR_CARS)
 #define AI0 ((unsigned char *)0x060FD400)           /* the AI cars, 0x100 apart */
 #define atan2_cce ((int (*)(int x, int y))RACE_ATAN2)
-#define PRISA (*(volatile unsigned short *)0x25F800F0)   /* sprite priority: 0 hides VDP1 */
-#define RACE_PRISA 0x0604
-#define TILT_UP 0x2000                                  /* 45 degrees */
 #define AI_COUNT (*(volatile unsigned char *)RACE_VAR_AI_CAR_COUNT)    /* CCE's AI cars, listed through +0x84 */
 #define VBL_VECTOR (*(void *volatile *)0x06000100)          /* VBlank-IN */
 #define DEMO_VBL ((void *)RACE_DEMO_VBL)   /* patches/attract.s: counts frames, then the handler before */
@@ -84,7 +81,6 @@ typedef struct {
 static const course_t *dusa;    /* DUSA's demo on this course, or 0: CCE's own */
 static int frames = -1;     /* frames since the cut, by VBlank; -1 before it */
 static int vb_last = 0;     /* the frame count at the last tick */
-static int opened = 0;      /* the opening's 3D is on */
 static int ticks = 0;       /* DUSA ticks run */
 static int dtime = 0;       /* DUSA's camera time */
 static int kf = 0;          /* current keyframe */
@@ -319,16 +315,16 @@ static void cars_lod(void)
     }
 }
 
-/* The course blocks for this frame count, for patches/course_list.s to draw
+/* The course blocks for frame now, for patches/course_list.s to draw
  * in place of CCE's choice by the camera's sector, which drops blocks still
  * on screen as a crane's sector changes: CCE's choice at each camera of
  * DUSA's demo and the blocks on screen it draws elsewhere in the shot
  * (tools/attract_vis.py, tools/build_attract.py, which keeps when each comes
  * and goes). */
-static void course_blocks(void)
+static void course_blocks(int now)
 {
     int n, b, changed = 0;
-    while (blk_p && (blk_p[0] << 8 | blk_p[1]) <= frames) {
+    while (blk_p && (blk_p[0] << 8 | blk_p[1]) <= now) {
         for (n = blk_p[2], blk_p += 3; n > 0; n--, blk_p += 2) {
             b = blk_p[0] << 8 | blk_p[1];
             blk_on[b >> 3] ^= 1 << (b & 7);
@@ -387,7 +383,10 @@ static void camera(void)
     cam_t *c = CAM;
     if (!ATTRACT)
         return;
-    if (frames < 0) {               /* hold the first keyframe until the cut */
+    if (frames < 0) {
+        /* Hold the first keyframe until the cut, drawn whole behind the dark, so that the cut's first frame has
+         * the road and the cars in it. DUSA's own cut shows seven frames of bare sky and ground first, its 3D
+         * coming two ticks behind its background. */
         dusa = COURSE < N_DUSA_COURSES ? &courses[COURSE] : 0;
         AI_HOLD = dusa != 0;        /* the cars are placed here, not driven by CCE's AI */
         if (dusa && !ncars) {
@@ -403,8 +402,7 @@ static void camera(void)
                 place(kfs[kf].tgt, kfs[kf].tcar, g);
                 look(c, e, g);
                 cars_lod();
-                c->pitch = TILT_UP;     /* the cut's first frame (below) */
-                PRISA = 0;
+                course_blocks(0);
             }
             return;
         }
@@ -421,7 +419,7 @@ static void camera(void)
     }
     if (!dusa)                      /* CCE's own demo, on the clock all the same */
         return;
-    course_blocks();
+    course_blocks(frames);
     while (ticks <= frames / 3)     /* DUSA ticks begun by this frame */
         dusa_tick();
     cars_place(frac(frames % 3, 3));
@@ -439,17 +437,6 @@ static void camera(void)
         g[i] = lerp(p0[i], p1[i], f);
     look(c, e, g);
     cars_lod();
-    /* DUSA's opening: before its first 3D frame shows, its sky and ground
-     * alone, three frames tilted up (the horizon low), then four level.
-     * Here four and four: from the cut (the tick before frame 0), sprites
-     * hidden and tilted up, frame 0 still up, 2 and 4 level, 3D from 6. */
-    if (scene == 0 && frames < 6) {
-        if (frames < 2)
-            c->pitch = TILT_UP;
-    } else if (!opened) {
-        PRISA = RACE_PRISA;
-        opened = 1;
-    }
 }
 
 /* The attract's tick (called through 060285AC in place of 06031DFA): CCE's
