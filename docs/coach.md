@@ -62,3 +62,9 @@ After a line he keeps quiet about the driving for 60 of DUSA's ticks.
 - **Not in the game:** "Better keep an eye on your time", which nothing in DUSA was found to play, and the line of its secret
   mode.
 - **"Two laps to go"** is CCE's; DUSA has no such recording.
+
+## What it costs
+
+1,152 bytes of the race program, none of the variables' room (COACH is the end of the unused SLAVE_MODEL_JOBS). coach_step
+takes 0.06% of a 30 Hz frame on average and 0.3% at worst (the timer at phi/128: 4.6 and 24 of about 7,480; Mednafen, Three
+Seven's first three laps and Desert City). Not measured on a Saturn.
