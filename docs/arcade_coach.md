@@ -27,7 +27,7 @@ while the countdown is 0, otherwise it is lost.
 | 21 | Coming down to the finish line | beginner course, last lap, segment 140 |
 | 22 | You're in the final stretch | the other two, last lap, near the end |
 | 23 | Try to make a hole through there | two cars ahead within 2 segments |
-| 2F | You can take him | the next car within 1 segment |
+| 2F | You can take him | the next car within 1 segment. Beginner course: segment 110 with 2, 5, 6 laps left, 100 with 3, 40 with 4. Seaside: without a condition, once, at the checkpoint of the second to last lap at segment 730 (table at 0x28057BC, line 57) |
 | 30 | Watch that red line on the tach | 180 km/h and 7,800 rpm or more |
 | 26 | You're running a good race | 260 km/h or more |
 | 28 | What's your speed in the turns? | 260 km/h or more |

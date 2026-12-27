@@ -2,7 +2,7 @@
 # "A branch that changes the race on purpose"). tools/proof/changed.py --add writes the lines. None on race-source.
 at fd93a780d49f
 90c438c28bdd98974ef0abcaba042a831b4dceff build/race/arcade_ai.s the arcade's computer cars
-3bf7f3d302d90fb9af78bbdbc8d648f9d539eba0 build/race/coach.s DUSA's coach: sound/coach.c speaks, not CCE's moments
+99b6fe8654b92eec994789cb76131a21173afa04 build/race/coach.s DUSA's coach: sound/coach.c speaks, not CCE's moments
 c4be8c05d133dd44e7c115029c2ee575b22ec853 src/race/ai/ai_car_far_step.s faster drawing and sorting, room for variables, the arcade's computer cars, contacts, or the VDP1 list's copy (test disc)
 a1bc760d28874a5f88c182d37a93936736c5a6a9 src/race/ai/ai_cars_contact.s faster drawing and sorting, room for variables, the arcade's computer cars, contacts, or the VDP1 list's copy (test disc)
 99f19a80ec105cf68ff12b279f13f0585c747dd5 src/race/ai/ai_cars_master.s faster drawing and sorting, room for variables, the arcade's computer cars, contacts, or the VDP1 list's copy (test disc)
@@ -60,4 +60,4 @@ ce08fe605e27f2796335afd9e8a3a6590696f181 src/race/race/lap_done.s DUSA's coach: 
 1ce483b8bc9313750fe52dd9d11900a5ed86acfb src/race/sound/ai_car_sounds.s DUSA's coach: sound/coach.c speaks, not CCE's moments
 644dc813ff39eef903e575c697aa275d03e436da src/race/sound/ai_car_sounds_two_player.s DUSA's coach: sound/coach.c speaks, not CCE's moments
 a0b812f41586e5b150a280eace5009fef94958e2 src/race/sound/car_sound.s DUSA's coach: sound/coach.c speaks, not CCE's moments
-afed59b2a7b6f8745655f9783b2e108f213db0e1 src/race/sound/coach.c DUSA's coach: sound/coach.c speaks, not CCE's moments
+f285e4393599d3a231989fd3fda4104defcd8fab src/race/sound/coach.c DUSA's coach: sound/coach.c speaks, not CCE's moments

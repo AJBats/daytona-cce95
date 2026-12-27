@@ -33,7 +33,7 @@ or 7 is left out while either still speaks (`src/main/sound/play_sound.s`).
 | 10 | Check your position | 10 s left on the clock | DUSA, arcade |
 | 11 | Look out behind you | a car touches the player's rear: Dinosaur Canyon, Seaside; again after 1.6 s | arcade |
 | 12 | You're looking good | a sector a course, on every other lap, if nothing is wrong; Seaside, checkpoint 8 | DUSA; ours |
-| 13 | You can take him | two cars close ahead, and the player no slower than the second; in two-player the other player's car is enough | DUSA |
+| 13 | You can take him | a car within some 16 m ahead as the player comes to one sector: Three Seven 28, 67 or 73 by the laps left, on five laps of eight; Seaside 185, on the second to last lap; National Park 72 and Desert City 51, on every other lap | arcade; ours |
 | 14 | Great! Your time has been extended | Three Seven, checkpoints 2, 4, 6; Dinosaur Canyon, 1 and 3; National Park and Desert City, the lap's first checkpoint on laps 1, 3, 5 | DUSA; ours |
 | 15 | Terrific! Another time extension | Dinosaur Canyon, checkpoint 6; National Park and Desert City, the same on laps 2, 4, 6 | DUSA; ours |
 | 16 | And they're underway | a second after GO | DUSA |
@@ -80,6 +80,9 @@ After a line he keeps quiet about the driving for 60 of DUSA's ticks.
   nearness at once, and a car only ever gets one (0600D50C). The arcade says them when a car touches the player's rear, and so
   does he here. The contacts are worked out behind coach_step and cleared before the next one, so `coach_touch` keeps them.
 - **"Try to go easy on the car".** DUSA wants a hard hit. The arcade says it at any touch of a wall, and so does he here.
+- **"You can take him".** DUSA looks for two cars ahead all along the lap, and so he said it up to 17 times in a race of Three Seven.
+  Here it is the arcade's: one place on some of the laps, none on Dinosaur Canyon. The arcade says it at Seaside even with no car
+  near; here there has to be one.
 - **A wall, a touch and the wrong way break his quiet spell,** as the arcade has none. He still doesn't talk over himself.
 - **Seaside's silence.** There DUSA keeps the 60 seconds of quiet after "Time extension" to the end. Here it is 5 seconds, as
   on the other two courses.
@@ -98,17 +101,15 @@ Mednafen at ARCADE, driven by a script in both, so the driving differs and only 
 
 | | the arcade | here |
 |---|---|---|
-| Three Seven, few mistakes: easy on the car / guard that bumper | 6 / 5 | 4 / 5 |
+| Three Seven, few mistakes: easy on the car / guard that bumper | 6 / 5 | 7 / 4 |
 | Three Seven, clumsy | 5 / 1 | 7 / 4 |
 | Dinosaur Canyon: easy on the car / look out behind you | 1 / 5 | 7 / 1 |
 | Seaside | 2 / 3 | 8 / 4 |
-| You can take him, Three Seven | 3 to 4 | 2 to 15 |
-
-"You can take him" is DUSA's rule, which has him say it anywhere. The arcade has a few places for it, on the beginner course only.
+| You can take him, Three Seven | 3 to 4, clumsy 0 | 2, clumsy 2 |
 
 ## What it costs
 
-1,718 bytes of the race program, which has 4,576 left, and none of the variables' room (COACH is the end of the unused
+1,836 bytes of the race program, which has 4,448 left, and none of the variables' room (COACH is the end of the unused
 SLAVE_MODEL_JOBS). By the CPU's timer in Mednafen (phi/128, about 7,480 a 30 Hz frame), coach_step takes in split-screen on Three
 Seven 8.8 a frame for both cars together, 0.12% or 0.04 ms, and 12 at worst for one car. That race kept its 30 steps a second
 throughout. With one player it was 4.6 and 24 at worst, before the arcade's moments came in. Not measured on a Saturn.

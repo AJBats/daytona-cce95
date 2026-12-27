@@ -76,7 +76,7 @@ typedef struct {
 /* What he remembers of a player */
 typedef struct {
     u8 wrong_way;               /* ticks the wrong way since he said so */
-    u8 ahead;                   /* looks before "You can take him" */
+    u8 sector;                  /* the last tick's, its low byte */
     u8 was;                     /* the last tick's trouble */
     u8 mishap;                  /* the line about one that is over, until he may speak */
     u8 touched;                 /* 1: a car touched the rear in the last tick */
@@ -93,7 +93,7 @@ extern struct {
     u8 last_lap;                /* the last lap call's song in coach_lap; in coach_time 1 once the last lap was called */
     u8 hold;                    /* ticks before he speaks of what just happened again */
     u8 next;                    /* the line that waits for the one he says, plus 1 */
-    u8 tick;
+    u8 pad1f;
 } COACH asm("COACH");
 enum { FLIP = 1, SPIN = 2, WALL = 4 };
 /* Car.events: the corners that touched something in the tick, and whether that was a car or a wall */
@@ -137,6 +137,12 @@ static const Place PLACES[] = {
     {4, 105, LOOKING_GOOD}, {4, 119, GREAT_DRIVING},
 };
 
+/* Where he looks for a car to pass, once as the player comes there. On Three Seven the arcade's places by the laps left, the
+ * last for any more; on the others one sector: the arcade's at Seaside, ours on National Park and Desert City, none on
+ * Dinosaur Canyon */
+static const u8 TAKE_HIM_BY_LAPS_LEFT[16] = {0, 0, 73, 67, 28, 73, 73, 0, 28, 73, 0, 73, 67, 28, 73, 73};
+static const u8 TAKE_HIM_AT[6] = {0, 0, 185, 72, 51};
+
 /* What he adds at each checkpoint of the last 8, 4 and 2 laps of DUSA's courses, by course and count from 1; 0 nothing.
  * The constants are an even number of bytes, as tools/driving_test.py reads them */
 static const u8 LAST_LAPS[4] = {8, 4, 2};
@@ -156,39 +162,33 @@ void coach_says(s32 song, s32 quiet)
         main_play_sound(0, 1, song);
 }
 
-/* 1 if that place is within 40 metres ahead, by the way the player moves. DUSA looks 5 metres ahead of the car */
+/* 1 if that place is close ahead, by the way the player moves. The arcade asks for 16 metres along the course; the sum of
+ * both ways is up to 22 for that */
 static s32 is_ahead(const Car *me, s32 x, s32 z)
 {
     s32 dx = x - me->x, dz = z - me->z;
 
-    return (dx < 0 ? -dx : dx) + (dz < 0 ? -dz : dz) < METRES(40)
+    return (dx < 0 ? -dx : dx) + (dz < 0 ? -dz : dz) < METRES(22)
         && MIDDLE(dx) * MIDDLE(me->move_x) + MIDDLE(dz) * MIDDLE(me->move_z) > 0;
 }
 
-/* 1 with two cars close ahead and the player no slower than the second. The other player's car is enough by itself */
+/* 1 at the one place of this lap where he looks for it, with a car close ahead. The player has just come to the sector */
 static s32 can_take_him(const Car *me, s32 player)
 {
     const AiCar *car = AI_CARS_FIRST;
-    s32 n, kmh, ahead = 0;
+    s32 n, lap = PLAYER_RECORDS[player].lap, left = RACE_LAPS - lap;
 
-    if (TWO_PLAYER && is_ahead(me, CARS[!player].x, CARS[!player].z)) {
-        kmh = CARS[!player].kmh;
-        goto look;
-    }
-    for (n = RIVALS_ON ? AI_CAR_COUNT : 0; n > 0; n--, car++) {
-        if (is_ahead(me, car->x, car->z) && ++ahead == 2) {
-            kmh = car->kmh;
-            goto look;
-        }
-    }
-    return 0;
-look:
-    if (COACH.of[player].ahead)
-        COACH.of[player].ahead--;
-    else if (me->kmh >= kmh) {
-        COACH.of[player].ahead = TICKS(10) / 4;
+    if (!COURSE)
+        n = TAKE_HIM_BY_LAPS_LEFT[left < 0 ? 0 : left > 15 ? 15 : left];
+    else
+        n = (COURSE == 2 ? left == 1 : !(lap & 1)) ? TAKE_HIM_AT[COURSE] : 0;
+    if (!n || me->sector != n)
+        return 0;
+    if (TWO_PLAYER && is_ahead(me, CARS[!player].x, CARS[!player].z))
         return 1;
-    }
+    for (n = RIVALS_ON ? AI_CAR_COUNT : 0; n > 0; n--, car++)
+        if (is_ahead(me, car->x, car->z))
+            return 1;
     return 0;
 }
 
@@ -236,10 +236,10 @@ void coach_start(void)
 
     for (n = 0; n < 2; n++) {
         COACH.of[n].wrong_way = COACH.of[n].was = COACH.of[n].mishap = COACH.of[n].touched = 0;
-        COACH.of[n].ahead = TICKS(80) / 4;
+        COACH.of[n].sector = 0;
     }
     COACH.add = UNDER_WAY;
-    COACH.next = COACH.count = COACH.last_lap = COACH.hold = COACH.tick = 0;
+    COACH.next = COACH.count = COACH.last_lap = COACH.hold = 0;
     COACH.quiet = TICKS(80);
     COACH.adds = TICKS(20);
 }
@@ -253,7 +253,6 @@ static s32 follow_up(void)
         COACH.quiet--;
     if (COACH.hold)
         COACH.hold--;
-    COACH.tick++;
     if (COACH.next && !main_coach_speaking()) {
         main_play_sound(0, 1, COACH.next - 1);
         COACH.next = 0;
@@ -275,13 +274,15 @@ void coach_step(s32 player)
 {
     const Car *me = &CARS[player];
     Follow *of = &COACH.of[player];
-    s32 linked = SHARED_MODE >= 3, trouble = 0, over, hard, song;
+    s32 linked = SHARED_MODE >= 3, trouble = 0, over, hard, song, came;
 
     if (linked && player != SHARED_LINK_PLAYER)
         return;
     if ((linked || !player) && follow_up())
         return;
 
+    came = of->sector != (u8)me->sector;
+    of->sector = me->sector;
     if (me->flip)
         trouble |= FLIP;
     if (me->spin_out)
@@ -322,9 +323,13 @@ void coach_step(s32 player)
         coach_says(song, TICKS(60));
         return;
     }
+    if (came && !COACH.hold && can_take_him(me, player) && !main_coach_speaking()) {
+        coach_says(TAKE_HIM, TICKS(60));
+        return;
+    }
     if (COACH.quiet)
         return;
-    song = !(COACH.tick & 3) && can_take_him(me, player) ? TAKE_HIM : place(me, player);
+    song = place(me, player);
     if (song >= 0)
         coach_says(song, TICKS(60));
 }
