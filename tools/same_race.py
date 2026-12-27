@@ -1,7 +1,7 @@
 """Do the cars do the same in two builds? Both race the same course with the same pad, and tick by tick everything the
 race keeps in memory is compared, and the computer's cars' records.
 
-usage: same_race.py BEFORE.cue BEFORE.elf AFTER.cue AFTER.elf [--course t7] [--ticks N] [--slow MASTER SLAVE] [--early]
+usage: same_race.py BEFORE.cue BEFORE.elf AFTER.cue AFTER.elf [--course t7] [--ticks N] [--slow MASTER SLAVE] [--skill 0-3] [--early]
   The .elf is the disc's race program, for its labels; a pointer into the program counts as the same when it leads to
   the same label. A bot drives (tools/cpu_med.py). It decides from the memory that is compared, so the pads are the
   same until something differs.
@@ -62,7 +62,8 @@ def run(a, side, cue, elf, out):
     ticks_at = race['main_frame_count']
     m = Mednafen(cue, f'same_{side}_{a.name}')
     try:
-        race_state(m, a.course, os.path.join(ROOT, 'build', 'scratch', 'cpu_med', 'states_' + os.path.basename(os.path.dirname(cue))))
+        race_state(m, a.course, os.path.join(ROOT, 'build', 'scratch', 'cpu_med', 'states_' + os.path.basename(os.path.dirname(cue)) +
+                                       ('' if a.skill is None else f'_skill{a.skill}')), a.skill)
         start, parts = race['race_ram'] & ~3, places(race)
         drive = Driver(m, race, os.path.join(ROOT, 'build', 'bot_lines', a.course + '.csv'))
         stopped_at = race.get('.L_ai_early_car') if a.early else None     # the car and how many are left; only read
@@ -109,9 +110,10 @@ def main():
     ap.add_argument('--course', default='t7')
     ap.add_argument('--ticks', type=int, default=1300)
     ap.add_argument('--slow', nargs=2, default=('1000', '1000'))
+    ap.add_argument('--skill', type=int, help='DIFFICULTY: 0 to 2, or 3 for the arcade\'s cars; the save\'s without it')
     ap.add_argument('--early', action='store_true')
     a = ap.parse_args()
-    a.name = '_'.join((a.course,) + tuple(a.slow))
+    a.name = '_'.join((a.course,) + tuple(a.slow)) + ('' if a.skill is None else f'_skill{a.skill}')
     cpu_med.SLOW = tuple(a.slow)
     outs = [], []
     jobs = [threading.Thread(target=run, args=(a, *j)) for j in
