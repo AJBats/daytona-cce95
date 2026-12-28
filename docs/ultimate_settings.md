@@ -2,13 +2,14 @@
 
 A page of our own settings, opened from the main Options page as SOUND and KEY CONFIG are
 (Alan, 2026-12-28: "Ultimate settings >", a page like the button settings, with the attract mode, mph or
-kph, and the coach, and room for more).
+kph, and the coach, and room for more; and Daytona USA's drone liveries as an option).
 
 | Row | Values | Kept in | Read by |
 |---|---|---|---|
 | ATTRACT MODE | ORIGINAL, CCE, RANDOM | SHARED_ATTRACT; SHARED_ATTRACT_RANDOM is 1 for RANDOM | the attract (docs/attract.md) |
 | SPEED | KPH, MPH | SHARED_SPEED_UNIT | the race's speedometer |
 | COACH | ORIGINAL, CCE | SHARED_COACH | the race's coach |
+| DRONES | CCE, ORIGINAL | SHARED_DRONES | the race as it loads the drones: their paint |
 
 The first value of each is what a save from before the page has: all these bytes read 0 there.
 

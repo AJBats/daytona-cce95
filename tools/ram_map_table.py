@@ -39,7 +39,7 @@ LOW = [
     (0x00220000, 0x002488D7, MENU, 'TITLED.BIN: the title, the six modes, the letters (the TITLED_ names), and from 00242300 src/menu_title.c.', 'at the title'),
     (0x00220000, 0x00233F63, MENU, 'STARTn.BIN: the picture of the course before its race (the STARTn_ names).', 'as a race is about to load'),
     (0x002488D8, 0x0024FFFF, MENU, 'FREE: between the title and the page of a mode.'),
-    (0x00250000, 0x002F408B, MENU, "The chosen page's file (MODE_FILE): ARC.DAT to 002D972F, TA.DAT to 002DDB2F, TWO_P.DAT to 002D9AEF, OPT.DAT to 002B2E0F, REC.DAT to 0027EBB3, XBANDISE.DAT to 002E327F, LINK.DAT to the end. The ARC_, TA_, TWO_P_, OPT_, REC_, XBAND_ and LINK_ names go down to each picture."),
+    (0x00250000, 0x002F408B, MENU, "The chosen page's file (MODE_FILE): ARC.DAT to 002D972F, TA.DAT to 002DDB2F, TWO_P.DAT to 002D9AEF, OPT.DAT to 002B6133, REC.DAT to 0027EBB3, XBANDISE.DAT to 002E327F, LINK.DAT to the end. The ARC_, TA_, TWO_P_, OPT_, REC_, XBAND_ and LINK_ names go down to each picture."),
     (0x002F408C, 0x002FBFFF, MENU, "FREE: behind the longest page. What the race left there is still in it."),
     # name
     (0x00220000, 0x00278B8F, NAME, 'NAMED.BIN: the name entry and the records after a race (the NAMED_ names).'),
@@ -59,7 +59,7 @@ LOW = [
     (0x0025E800, 0x002FBFFF, ENDING, 'FREE: behind the file.'),
     (0x002FC000, 0x002FD731, ALL, 'The settings, results and records that the programs hand to each other: src/shared.s has each by name. Nothing uses 002FC08B, 002FC209 to 002FC20B, 002FC222 to 002FC22E and 002FC239 to 002FC23B, 20 bytes between them.'),
     (0x002FD732, 0x002FD73F, ALL, 'FREE: in the middle of the shared block. The main program clears it at the start, so it stays 0.'),
-    (0x002FD740, 0x002FD77F, ALL, "The save's extra part, 64 bytes that go with the records file: the steering models and the EDIT layouts (SHARED_STEERING, SHARED_EDIT_LAYOUTS), to 002FD75F. The other 32 are saved too and have no use yet."),
+    (0x002FD740, 0x002FD77F, ALL, "The save's extra part, 64 bytes that go with the records file: the steering models and the EDIT layouts (SHARED_STEERING, SHARED_EDIT_LAYOUTS), to 002FD75F, and Options > ULTIMATE SETTINGS' coach, drones, speed unit and random attract (SHARED_COACH, SHARED_DRONES, SHARED_SPEED_UNIT, SHARED_ATTRACT_RANDOM), to 002FD763. The other 28 are saved too and have no use yet."),
     (0x002FD780, 0x002FFFFF, ALL, "The disc's directory for the file library, 432 entries of 24 bytes (DISC_DIRECTORY)."),
 ]
 

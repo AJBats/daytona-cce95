@@ -47,6 +47,7 @@ ROWS = [
     ('ATTRACT MODE', 'SHARED_ATTRACT', ['ORIGINAL', 'CCE', 'RANDOM'], 'SHARED_ATTRACT_RANDOM'),
     ('SPEED', 'SHARED_SPEED_UNIT', ['KPH', 'MPH'], None),
     ('COACH', 'SHARED_COACH', ['ORIGINAL', 'CCE'], None),
+    ('DRONES', 'SHARED_DRONES', ['CCE', 'ORIGINAL'], None),
 ]
 FIRST_LINE, LINE_STEP = 13, 4       # the rows' lines, in cells
 COLON_X, VALUE_X, VALUE_GAP = 17, 20, 1     # columns from the page's own, 20
