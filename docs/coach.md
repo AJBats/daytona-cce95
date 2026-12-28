@@ -119,11 +119,11 @@ Mednafen at ARCADE, driven by a script in both, so the driving differs and only 
 | Three Seven, clumsy | 5 / 1 | 7 / 4 |
 | Dinosaur Canyon: easy on the car / look out behind you | 1 / 5 | 7 / 1 |
 | Seaside | 2 / 3 | 8 / 4 |
-| You can take him, Three Seven | 3 to 4, clumsy 0 | 2, clumsy 2 |
+| You can take him, Three Seven | 3 to 4, clumsy 0 | 2 to 4, clumsy 2 |
 
 ## What it costs
 
-1,836 bytes of the race program, which has 4,448 left, and none of the variables' room (COACH is the end of the unused
+About 2 KB of the race program, which has 2.9 KB left (December 28), and none of the variables' room (COACH is the end of the unused
 SLAVE_MODEL_JOBS). By the CPU's timer in Mednafen (phi/128, about 7,480 a 30 Hz frame), coach_step takes in split-screen on Three
 Seven 8.8 a frame for both cars together, 0.12% or 0.04 ms, and 12 at worst for one car. That race kept its 30 steps a second
 throughout. With one player it was 4.6 and 24 at worst, before the arcade's moments came in. Not measured on a Saturn.
