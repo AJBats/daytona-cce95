@@ -133,6 +133,12 @@ The code is src/menu/select/ open_course_song, draw_course_song,
 course_song_step and close_course_song. The names' pictures follow the cars' in
 PICS95.BIN (tools/song_pictures.py).
 
+Checked 2026-12-28 in Mednafen, on the default disc: arcade, time attack and
+two-player, forward and back; the pick there after a restart and its track
+played by the race; two linked consoles with a song each, in step into the
+car select. Not checked: the modem, a MUSIC=original disc, and the Saturn,
+where the drive's seek and the save take their own time.
+
 ## The sound test
 
 Options > Sound's BGM TEST plays every track the game plays: 34 entries,
