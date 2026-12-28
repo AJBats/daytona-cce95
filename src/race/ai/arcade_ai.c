@@ -135,6 +135,10 @@ extern struct {
     s32 heading;                /* the player's before this tick's contacts */
     s32 speed;                  /* and speed, metres a tick */
     s32 change;                 /* what the hardest of them does to it */
+    u8 pad2[0x200 - 0x100 - 16];
+    s32 hardest;                /* in the third car's: how hard that one is, -1 for none this tick */
+    s32 slide_x, slide_z;       /* what the next tick of a hit slides the player by, metres */
+    u8 slide_ticks;             /* and how many are left */
 } ARCADE_AI asm("ARCADE_AI");
 
 /* A car near the player, or the player, in the order they run */
@@ -832,63 +836,81 @@ void arcade_shoved(const Contact *c)
 
 #define FRONT FIXED(3)          /* a car's length less its width, by car_radius: farther ahead than aside by this is the front */
 
-/* Contacts never turn the player's car, as in the arcade (0x158CC only moves it), and change its speed once a
- * tick at most (0x5014EC), however many cars touch it: the hardest one counts. CCE turned it to the other car's
- * heading at once, and added half of each car's lead in speed.
- * lead: how much faster it goes than the other car along its own way, km/h. A contact takes at most half of that
- * from it, or gives it half when the other is faster; one side to side, at most SIDE_MOST, and nose to tail END_MOST: a
- * car hit from behind by a much faster one gathers speed over a few ticks, not in one. */
-#define SIDE_MOST FIXED(2 / 108.0)
-#define END_MOST FIXED(30 / 108.0)
-static s32 arcade_part(s32 change, s32 most)    /* change, as far as it goes from 0 to most */
+/* What a contact does to the player's car and the other: the arcade's 0x15200. End to end the two trade 0.8 of the
+ * difference in speed at once, 0.55 if the player spins, and slide apart, 0.75 a tick of the move before, by 4 times
+ * what they moved against each other in the tick they touched. Side to side each gets 1 km/h a tick closer to the other's
+ * speed, and only when they meet at 30 km/h or more.
+ * What sends the player's car flying is not a hit's strength but what CCE makes of it, and that is left out: no contact turns
+ * the car, as in the arcade (0x158CC only moves it), and only one counts in a tick (0x5014EC), here the hardest. A
+ * difference of more than 160 km/h, where the arcade flips a car, counts as 160. That limit is ours. */
+#define HIT_MOST FIXED(160)
+#define SIDE_CHANGE FIXED(57.5 / 30)
+#define SLIDE_FIRST FIXED(0.8 / 108)    /* metres for a km/h: then 0.576 a tick, the arcade's 0.75 in ours */
+static void arcade_hit(Contact *c, s32 closing, s32 end)
 {
-    s32 back = most < 0;
-
-    if (back)
-        change = -change, most = -most;
-    change = clamp(change, 0, most);
-    return back ? -change : change;
-}
-
-static void arcade_soften(s32 lead, s32 side)
-{
-    s32 *p = PLAYER, change = p[SPEED] - ARCADE_AI.speed;
+    s32 *p = PLAYER, speed = ARCADE_AI.speed * 108, change = 0, x = 0, z = 0;
+    Car *car = c->car;
 
     p[SPEED] = ARCADE_AI.speed;
     p[HEADING] = ARCADE_AI.heading;
-    lead = -multiply(lead, FIXED(0.5 / 108.0));
-    side = side ? SIDE_MOST : END_MOST;
-    change = arcade_part(change, clamp(lead, -side, side));
-    if (absolute(change) > absolute(ARCADE_AI.change))
-        ARCADE_AI.change = change;
+    if (end) {
+        change = multiply(clamp(car->speed - speed, -HIT_MOST, HIT_MOST), PLAYER_SPIN_OUT ? FIXED(0.55) : FIXED(0.8));
+        x = multiply(speed, sine(PLAYER_TRAVEL)) - multiply(car->speed, sine(car->yaw));
+        z = multiply(car->speed, cosine(car->yaw)) - multiply(speed, cosine(PLAYER_TRAVEL));
+        while (distance(x, z) > HIT_MOST)
+            x -= x >> 3, z -= z >> 3;
+        x = multiply(x, SLIDE_FIRST);
+        z = multiply(z, SLIDE_FIRST);
+        car->shove_x = -x >> 4;
+        car->shove_z = -z >> 4;
+    } else if (absolute(closing) >= FIXED(30))
+        change = car->speed < speed ? -SIDE_CHANGE : SIDE_CHANGE;
+    c->speed = car->speed - change;
+    if (absolute(change) > ARCADE_AI.hardest) {
+        ARCADE_AI.hardest = absolute(change);
+        ARCADE_AI.change = multiply(change, FIXED(1 / 108.0));
+        ARCADE_AI.slide_x = x;
+        ARCADE_AI.slide_z = z;
+        ARCADE_AI.slide_ticks = TICKS(24);
+    }
 }
 
 /* one_player_cars_step's call of ai_car_contacts: every contact of the player's car in a tick */
-#define PUSH_MOST FIXED(0.25)   /* under that many metres a tick, each way, from all the cars together */
+#define PUSH_MOST FIXED(0.5)    /* metres a tick the cars it overlaps push it out by, all together: half of the overlap of two */
 extern void ai_car_contacts(void *) asm("ai_car_contacts");
 void arcade_player_contacts(void) asm("arcade_player_contacts");
 void arcade_player_contacts(void)
 {
-    s32 *p = PLAYER, x = p[0], z = p[2], push_x, push_z;
+    s32 *p = PLAYER, x, z, push_x, push_z;
 
-    ARCADE_AI.heading = p[HEADING];
-    ARCADE_AI.speed = p[SPEED];
-    ARCADE_AI.change = 0;
     if (ARCADE_AI.found && !ARCADE_AI.stepped) {        /* paused */
         Car *car = AI_CARS_FIRST;
         s32 k;
 
         for (k = AI_CAR_COUNT; k; k--, car++)
             unlean(car);
+    } else if (ARCADE_AI.found && ARCADE_AI.slide_ticks) {
+        ARCADE_AI.slide_ticks--;
+        p[0] += ARCADE_AI.slide_x;
+        p[2] += ARCADE_AI.slide_z;
+        ARCADE_AI.slide_x = multiply(ARCADE_AI.slide_x, FIXED(0.576));
+        ARCADE_AI.slide_z = multiply(ARCADE_AI.slide_z, FIXED(0.576));
     }
+    x = p[0];
+    z = p[2];
+    ARCADE_AI.heading = p[HEADING];
+    ARCADE_AI.speed = p[SPEED];
+    ARCADE_AI.change = 0;
+    if (ARCADE_AI.found)
+        ARCADE_AI.hardest = -1;
     ai_car_contacts(p);
     if (!ARCADE_AI.found)
         return;
     p[SPEED] += ARCADE_AI.change;
     push_x = p[0] - x;
     push_z = p[2] - z;
-    while ((absolute(push_x) | absolute(push_z)) & -PUSH_MOST)
-        push_x >>= 1, push_z >>= 1;
+    while (distance(push_x, push_z) > PUSH_MOST)
+        push_x -= push_x >> 3, push_z -= push_z >> 3;
     p[0] = x + push_x;
     p[2] = z + push_z;
 }
@@ -918,7 +940,7 @@ void arcade_player_contact(Contact *c)
     z = car->z - PLAYER_Z;
     front = multiply(z, cos) - multiply(x, sin) + multiply(closing, FIXED(1 / 108.0));
     side = multiply(x, cos) + multiply(z, sin);
-    arcade_soften(closing, absolute(front) - absolute(side) < FRONT);
+    arcade_hit(c, closing, absolute(front) - absolute(side) >= FRONT);
     closing = absolute(closing) >> 16;
     PLAYER_EVENTS &= ~(PLAYER_SPINS | PLAYER_FLIPS);
     if (closing < 120 || front - absolute(side) < FRONT || ARCADE_AI.crash_wait || PLAYER_SPIN_OUT || PLAYER_FLIP || car->spin || car->flip)

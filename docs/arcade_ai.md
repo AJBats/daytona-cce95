@@ -106,18 +106,38 @@ The two that touched and didn't crash caught the car's side. Before that day's f
 
 CCE's contact code was run on its own over 24,000 random placings of one to four cars around the player's, and
 followed by a second of the game's own driving after 480 staged pile-ups on four courses. What it does to the
-player's car, and what an Arcade race does instead (`arcade_player_contacts`, `arcade_soften`):
+player's car, and what an Arcade race does instead (`arcade_player_contacts`, `arcade_hit`):
 
 | CCE | the worst found, in one tick | in an Arcade race |
 |---|---|---|
 | A faster car that touches the player's side turns the player's car to its own heading at once, and with it the way it slides. Several can in one tick, and the last one counts | 124 degrees | A contact never turns the player's car. The arcade's (0x158CC) only moves it |
-| Each car that is faster adds half of its lead in speed, or its side's | 125 km/h with one car, 166 with four | Only the hardest contact of a tick counts, as in the arcade (0x5014EC). At most half the lead counted along the way the player goes, and 30 km/h nose to tail or 2 side to side a tick. The arcade changes about 1 km/h a tick at the side |
-| Each car's push is added to the others' | 1.1 m | Under 0.25 m each way, from all of them together |
+| Each car that is faster adds half of its lead in speed, or its side's | 125 km/h with one car, 166 with four | Only one contact of a tick counts, as in the arcade (0x5014EC), here the hardest, and at the arcade's strength: below |
+| Each car's push is added to the others' | 1.1 m | At most 0.5 m from all of them together: half of two cars' overlap, as in the arcade |
 | Height isn't looked at: a car on the other level of Desert City's crossing, 23.5 m away, hits the player | | Not touched when more than 3 m above or below |
 
 No push went toward the car that was hit, and nothing overflowed or wrapped. Easy, normal, hard and linked races of CCE's own
-cars keep CCE's contacts, faults included. The nose to tail limit of 30 km/h is ours: the arcade passes on 0.8 of the
-difference at once, straight ahead.
+cars keep CCE's contacts, faults included.
+
+### As strong as the arcade's, December 28, 2026
+
+Until then a hit was held to half the difference in speed, 30 km/h a tick, 0.25 m of push and no slide, all weaker than the
+arcade. Alan wanted the freak results gone, not softer hits. Now a hit does what 0x15200 does: nose to tail
+the two trade 0.8 of the difference at once (0.55 if the player spins) and slide apart by 0.75 a tick of the move before, 4
+times the first in all; side to side 1 km/h an arcade tick, when they meet at 30 km/h or more. What the player's car
+gains or loses, km/h, one car straight in line:
+
+| | arcade | AI 12, first tick | AI 12, 10 ticks | now, first tick |
+|---|---|---|---|---|
+| Hit from behind by one 30 faster | 24 | 15 | 14 | 23 |
+| 60 faster | 48 | 30 | 29 | 48 |
+| 100 faster | 80 | 30 | 39 | 80 |
+| Running into one 30 slower | -24 | -4 | -16 | -24 |
+| 60 slower | -48 | -8 | -30 | -48 |
+| 100 slower | -80 | -13 | -42 | -80 |
+
+A difference of more than 160 km/h counts as 160, so at most 128 km/h changes hands: that limit is ours. It is met by a player who has
+nearly stopped, after a wall say, and is run into at full speed. In 6,000 random placings of 1 and 4 cars, 240 pile-ups of a second each and 63 hits staged in
+the running game no contact turned the player's car, and none of the pile-ups added up to more than the hardest hit in it.
 
 ### How a hit car is drawn, December 27, 2026
 
