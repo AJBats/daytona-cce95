@@ -21,7 +21,7 @@ Builds are not what fills the disk: one built again into the same folder takes n
 ## What stays
 
 - What `make` writes and builds from (`PRODUCTS` in the tool), `build/disc` and `build/bot` among it, and Mednafen's homes
-  in `build/mednafen_*` with their saves.
+  in `build/mednafen_*` with their saves. In the main folder `build/proof` too (`docs/driving_proof.md`).
 - Scripts, sources, logs and tables outside `build/scratch`, up to 1 MB each. Past 20 MB in one folder, only the scripts.
 - Files and folders whose name starts with `alan` or `user`: put their states and recordings under such a name.
 - What the real Saturn showed, until its question is answered (below): the pictures and recordings `tools/hw.py` saves,

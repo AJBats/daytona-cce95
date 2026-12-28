@@ -19,7 +19,8 @@ What goes, in every checkout's build/ and wherever in it a tool or a test put it
     STEP_DAYS, the ones unused longest when all of it is over STEPS_GB, and the contents no record left names.
 
 What stays:
-  - PRODUCTS: what make writes and builds from, each checkout's build/disc among it, and Mednafen's homes with their saves.
+  - PRODUCTS: what make writes and builds from, each checkout's build/disc among it, and Mednafen's homes with their saves. The main
+    folder's build/proof too, the only copy of the memory the driving test starts from (MAIN_ONLY).
   - Notes (scripts, sources, logs, tables) of up to NOTE_MB each. Where a folder's notes are over NOTES_MB together only
     the scripts stay. Programs (.exe) stay too.
   - A folder with a file KEEP in it, first line `until 2027-01-31: why`. It holds HOLD_DAYS at most from when it was written,
@@ -67,6 +68,7 @@ SINCE = time.mktime((2026, 12, 25, 19, 0, 0, 0, 0, -1))
 GOING = '.housekeep-del'
 PRODUCTS = set('art attract backup bot bot_lines cache cce_files crash disc ending ground hoods main made_discs menu menu_title '
                'name race release result2p scratch sound steps stickviz tuning vdp1x video'.split())
+MAIN_ONLY = {'proof'}         # the main checkout's stays, a worktree's is its test's output
 SCRIPTS = set('.py .sh .ps1 .bat .c .h .ld .md .patch .diff .mbox .bundle .exe .dll'.split())
 WRITTEN = set('.py .sh .ps1 .bat .md .patch .diff .mbox .bundle'.split())      # small, and perhaps in no commit
 NOTES = SCRIPTS | set('.s .inc .txt .log .csv .json .jsonl .html .sha1'.split())
@@ -320,12 +322,13 @@ def step_files(main_tree, now):
 def unit_paths(tree):
     """The folders of a checkout that are cleared as one."""
     build = os.path.join(tree, 'build')
+    stay = PRODUCTS | MAIN_ONLY if os.path.isdir(os.path.join(tree, '.git')) else PRODUCTS    # a worktree's is a file
     out = []
     for top in (build, os.path.join(build, 'scratch')):
         for e, st in listed(top):
             if is_link(st) or not stat.S_ISDIR(st.st_mode) or e.name.endswith(GOING):
                 continue
-            if top == build and (e.name in PRODUCTS or e.name.startswith('mednafen_')):
+            if top == build and (e.name in stay or e.name.startswith('mednafen_')):
                 continue
             out.append(e.path)
     return out

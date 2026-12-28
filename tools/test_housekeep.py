@@ -132,6 +132,11 @@ class Case(unittest.TestCase):
         self.sweep()
         self.assertTrue(all(self.left(p) == ['dump.bin'] for p in tops))
 
+    def test_the_main_folders_proof_stays(self):
+        main, other = self.unit('proof', 99), self.unit('proof', 99, tree=self.tree)
+        self.sweep()
+        self.assertEqual((self.left(main), self.left(other)), (['dump.bin'], []))
+
     def test_what_was_there_before_stays(self):
         old, new = self.unit('old', 90), self.unit('new', 90, 'made.bin', 'moved_in.bin')
         was = lambda st: hk.SINCE - 1 if st.st_ino in before else hk.SINCE + 1
