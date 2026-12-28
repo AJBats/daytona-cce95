@@ -24,8 +24,9 @@ it was). Only the files listed in <patchdir>/PATCHED.txt are used.
 --from takes audio tracks from another disc's cue (DUSA's music,
 docs/music.md): <slot>=<track> puts that disc's track in our track <slot>,
 in place of CCE's track there, or after the last one (the slots past CCE's
-come in order, no gaps). They are hard-linked like CCE's, with their own
-INDEX lines. CCE's root directory has a record per audio track (CDDA2 to
+come in order, no gaps). <slot>=cce<track> puts CCE's own track there, one
+whose place another disc's track took. They are hard-linked like CCE's, with
+their own INDEX lines. CCE's root directory has a record per audio track (CDDA2 to
 CDDA31: the track's INDEX 01 and its length from there, 2048 bytes a
 sector); they follow their tracks to wherever the new layout puts them,
 and the volume ends where track 31 does. CCE plays its music by track
@@ -36,7 +37,8 @@ block checks a disc's security ring by reading sectors from FAD 0x49124
 (LBA 299,150) on, at one of 13 places 1470 sectors apart (its firmware,
 1.05 and 1.06), and drive emulators (MiSTer's, the Fenrir) answer with ring
 data only past the image's end: beta 2's 78-minute disc booted as a music
-CD on a MiSTer and failed on the Fenrir. RING_CAP leaves a margin.
+CD on a MiSTer and failed on the Fenrir. RING_CAP leaves a margin: a disc
+stays under 66 minutes, for drive emulators and burned discs alike.
 
 The disc boots in every region (region_free), and its header names it
 TITLE (emulators' game lists show it); the product number stays CCE's.
@@ -68,7 +70,7 @@ BLOCK_HEAD = bytes.fromhex('a00e0009')   # bra over the string; nop
 TITLE = 'DAYTONA USA ULTIMATE'           # the header's game name, 0x60-0xCF
 DIRECTORY_HOLDS = (0x00300000 - shared_syms.names()['DISC_DIRECTORY']) // 24   # entries, src/main/load/init_files.s
 RING_LBA = 299150                        # where the CD block reads the security ring from
-RING_CAP = 298000                        # the most a disc may run, with a margin before RING_LBA
+RING_CAP = 66 * 60 * 75                  # the most a disc may run, with a margin before RING_LBA
 
 
 def region_free(img):
@@ -129,7 +131,7 @@ def main():
         other_cue = args[i + 1]
         for word in args[i + 2:]:
             slot, t = word.split('=')
-            takes[int(slot)] = int(t)
+            takes[int(slot)] = ('cce', int(t[3:])) if t.startswith('cce') else ('other', int(t))
         args = args[:i]
     cue, patchdir, outdir = args[:3]
     srcdir = os.path.dirname(os.path.abspath(cue))
@@ -206,12 +208,14 @@ def main():
         other = cue_tracks(other_cue)
         otherdir = os.path.dirname(os.path.abspath(other_cue))
         for slot in sorted(takes):
-            name, kind, block = other[takes[slot]]
+            disc, t = takes[slot]
+            tracks, folder, sheet = (cce_tracks, srcdir, cue) if disc == 'cce' else (other, otherdir, other_cue)
+            name, kind, block = tracks[t]
             if kind != 'AUDIO':
-                sys.exit(f'error: track {takes[slot]} of {other_cue} is not audio')
+                sys.exit(f'error: track {t} of {sheet} is not audio')
             if slot < 2 or slot > max(audio) + 1:
                 sys.exit(f'error: track slot {slot}: the slots past the last track come in order')
-            audio[slot] = (os.path.join(otherdir, name), block)
+            audio[slot] = (os.path.join(folder, name), block)
     sectors = {n: os.path.getsize(path) // SECTOR for n, (path, _) in audio.items()}
 
     # CCE's CDDA records follow their tracks; the volume ends with track 31
@@ -264,7 +268,9 @@ def main():
           + (f'; moved {", ".join(moved)}' if moved else '')
           + (f', data track +{shift} sectors' if shift else '')
           + (f'; tracks from {os.path.basename(other_cue)}: '
-             + ', '.join(f'{t} as {s}' for s, t in sorted(takes.items())) if takes else '')
+             + ', '.join(f'{t} as {s}' for s, (disc, t) in sorted(takes.items()) if disc == 'other')
+             + ''.join(f'; CCE track {t} as {s}' for s, (disc, t) in sorted(takes.items()) if disc == 'cce')
+             if takes else '')
           + f'; the disc runs {mmss(total)}, {mmss(RING_CAP - total)} short of {mmss(RING_CAP)}')
     housekeep.record(outdir, patchdir)
 

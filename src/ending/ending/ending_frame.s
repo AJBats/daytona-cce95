@@ -2,7 +2,8 @@
  * The staff roll, a frame at a time: at the first call (r4 not 0) it sets the screen up and lays
  * the credits out at 00220000, 128 cells to the row, from the 42 pieces of credit_pieces. Then it
  * moves both layers up a line a frame. Returns 1 when 18B0h lines have gone by, or when a button
- * has skipped the rest (skip_credits). */
+ * has skipped the rest (skip_credits). The song is CCE's own, Crash & Burrn: track 35 on our disc,
+ * where 22, its place on CCE's, holds Pounding Pavement '95. */
     .global ending_frame
 ending_frame:
     mov.l r14, @-r15
@@ -79,7 +80,7 @@ ending_frame:
     mov.l r9, @r10
     mov.l .L_pool_06028150, r2
     jsr @r2
-    mov #0x16, r4
+    mov #35, r4
     mov.l .L_start_fade_in_06028154, r3
     jsr @r3
     nop
