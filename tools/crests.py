@@ -256,12 +256,20 @@ def digit(ch, w, h, s):
     half = s / 2
     if ch in '0':
         return ring(0, h)
-    if ch in '3689':
+    if ch == '1':
+        return poly((h, w), [(w - s, 0), (w, 0), (w, h), (w - s, h), (w - s, s * 1.5), (0, s * 1.5), (0, s * 0.8)])
+    if ch == '7':
+        return poly((h, w), [(0, 0), (w, 0), (w, s * 1.35), (w * 0.62, h), (w * 0.62 - s * 1.12, h), (w - s * 1.1, s), (0, s)],
+                    [(0, 0), (s * 0.7, 0), (s * 0.7, s * 1.5), (0, s * 1.5)])
+    if ch in '23689':
         m = ring(0, t + half) | ring(t - half, h)
         gap = np.zeros((h, w), bool)
         hook = s * 0.55
         if ch in '35':
             gap |= poly((h, w), [(0, s + hook), (s + 1, s + hook), (s + 1, h - s - hook), (0, h - s - hook)])
+        if ch == '2':
+            gap |= poly((h, w), [(0, s + hook), (s + 1, s + hook), (s + 1, t - half), (0, t - half)],
+                        [(w - s - 1, t + half), (w + 1, t + half), (w + 1, h - s), (w - s - 1, h - s)])
         if ch == '6':
             gap |= poly((h, w), [(w - s - 1, s + hook), (w, s + hook), (w, t - half), (w - s - 1, t - half)])
         if ch == '9':
@@ -278,7 +286,7 @@ def number_map(text, w, h, s, gap):
     """(fill, dark left edge) masks of a number, w a figure wide."""
     parts = []
     for ch in text:
-        parts += [digit(ch, w, h, s), np.zeros((h, gap), bool)]
+        parts += [digit(ch, round(s * 1.6) if ch == '1' else w, h, s), np.zeros((h, gap), bool)]
     m = np.concatenate(parts[:-1], 1)
     left = m & ~np.pad(m, ((0, 0), (1, 0)))[:, :-1]
     return m, left
