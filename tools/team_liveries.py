@@ -608,7 +608,7 @@ PLUGS = ('#ffd800', '#c07800', '#ffffff', '#e01020', '#000000'), ('#ff8010', '#a
 OIL = ('#ffd800', '#c07800', '#e01020', '#ffffff', '#000000'), ('#ff8010', '#a83800', '#1848c8', '#ffffff', '#000000')
 
 # the Balance's trunk and the Oriole's, two designs of each: (map, its colours on the automatic and the manual car)
-BALANCE_TRUNK = ((tools, TOOLS), (tires, TIRES))[0]
+BALANCE_TRUNK = ((tools, TOOLS), (tires, TIRES))[1]
 ORIOLE_TRUNK = ((plugs, PLUGS), (oil, OIL))[0]
 
 

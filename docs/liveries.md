@@ -15,10 +15,10 @@ the user found the first ones "not iconic like the 95 hornet":
 | Gallop #27 | white top, blue sides, red 27 | red top, white sides, blue 27 | Stirrup Syrup, an old tin's oval label |
 | Max #2 | yellow top, teal sides, red 2 | teal top, pink sides, yellow 2 | Kerplow Gum, a comic-book bang |
 | Phoenix #8 | black top, red sides, yellow 8 | magenta top, orange sides, white 8 | Cinder Salsa, on a burning chili pepper |
-| Oriole #16 | yellow top, black sides, red 16 | orange top, blue sides, white 16 | Warble, the trunk a portable radio |
+| Oriole #16 | yellow top, black sides, red 16 | orange top, blue sides, white 16 | Voltak Plugs, a bolt through the name, or Kranzo Motor Oil (`ORIOLE_TRUNK`) |
 | Magic #33 | green top, black sides, red 33 | blue top, black sides, red 33 | Hocus Cola, script over a flag |
 | Wolf #41 | red top, purple sides, white 41 | silver top, purple sides, yellow 41 | Howler Coffee, script over a flag |
-| Balance #99 | white top, orange sides, red 99 | blue top, white sides, orange 99 | Wobble Jelly, toppling letters |
+| Balance #99 | white top, orange sides, red 99 | blue top, white sides, orange 99 | Grivex Tires, block letters under a checkered edge, or Boltaro Tools (`BALANCE_TRUNK`) |
 
 The Wolf keeps CCE's 41, the number DUSA's Hornet carries: changing it
 would mean changing CCE's own car too, which is kept as CCE shipped it.
