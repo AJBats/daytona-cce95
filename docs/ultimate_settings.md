@@ -49,3 +49,11 @@ CCE's HUD has an mph sign beside its Km/h one, which nothing used.
 - MPH in a one-player and a two-player race.
 - RANDOM through seven demos on all five courses: CCE, CCE, ORIGINAL four times, CCE, with each one's own song.
 - make test (the driving test's 66 drives the same) and make check.
+
+With the coach's and the drones' branches merged in, the same day:
+
+- A fresh save starts on the first value of every row.
+- DRONES at ORIGINAL on the page: the next race has 95's paint.
+- COACH to CCE, an arcade race, back to ORIGINAL, another, to CCE again, a time attack: each loaded the chosen sound file.
+- A linked race on Three Seven with another coach and other drones on each console, 400 ticks: each loaded its own, and the
+  players' and the computer's cars were in the same places on both.

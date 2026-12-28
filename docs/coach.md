@@ -10,7 +10,7 @@ setting away, with his own lines and moments (below). DUSA's is the default.
 - **National Park and Desert City** aren't in DUSA. Their places and checkpoints are ours, in the manner of its three courses.
 - **Two players on one console:** one coach, who follows both cars and speaks of what comes first. There is no clock, so the lap
   calls come at the line, brought by the first of the two.
-- **Two consoles linked:** each has the coach of its own player. Read in the code only, not played.
+- **Two consoles linked:** each has the coach of its own player, and may have another than the other console.
 - **Time attack:** the lap calls at the line, and the lines about the driving.
 
 ## CCE's coach
