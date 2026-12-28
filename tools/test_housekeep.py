@@ -152,12 +152,14 @@ class Case(unittest.TestCase):
         self.assertEqual(self.left(scratch), ['Alan/spot.mcs'])
         self.assertEqual(self.left(own), ['dump.bin'])
 
-    def test_a_finished_scratch_folder_goes_whole(self):
-        old, new = self.unit('scratch/old', 73, 'go.py', 'a.bin'), self.unit('scratch/new', 71, 'go.py', 'a.bin')
+    def test_a_finished_scratch_folder_goes_but_its_scripts(self):
+        old, new = self.unit('scratch/old', 73, 'run.log', 'a.bin'), self.unit('scratch/new', 71, 'run.log', 'a.bin')
+        wrote = self.unit('scratch/wrote', 73, 'x/go.py', 'x/race.c', 'run.log', 'a.bin')
         gone, _ = self.sweep()
         self.assertFalse(os.path.exists(old))
-        self.assertEqual(self.left(new), ['go.py'])
-        self.assertEqual({os.path.basename(g[0]) for g in gone}, {'old', 'new'})
+        self.assertEqual(self.left(new), ['run.log'])
+        self.assertEqual(self.left(wrote), ['x/go.py'], 'a script may be the only copy')
+        self.assertEqual({os.path.basename(g[0]) for g in gone}, {'old', 'new', 'wrote'})
 
     def test_keep(self):
         day = lambda n: time.strftime('%Y-%m-%d', time.localtime(time.time() + n * DAY))

@@ -12,7 +12,7 @@ What goes, in every checkout's build/ and wherever in it a tool or a test put it
   - Raw output: every file but the notes below. It goes IDLE_HOURS after the last write anywhere in its folder,
     build/NAME or build/scratch/NAME, a loose file straight under build/ after its own. TIGHT_HOURS when Daytona is
     over TIGHT_GB or the checkout over TIGHT_TREE_GB.
-  - All of build/scratch/NAME, notes too, SCRATCH_DAYS after its last write.
+  - All of build/scratch/NAME but the scripts someone wrote (WRITTEN), SCRATCH_DAYS after its last write.
   - What tools/cached.py keeps in the main folder's build/steps, which any build can make again: a record unused for
     STEP_DAYS, the ones unused longest when all of it is over STEPS_GB, and the contents no record left names.
 
@@ -63,6 +63,7 @@ GOING = '.housekeep-del'
 PRODUCTS = set('art attract backup bot bot_lines cache cce_files crash disc ending ground hoods main made_discs menu menu_title '
                'name race release result2p scratch sound steps stickviz tuning vdp1x video'.split())
 SCRIPTS = set('.py .sh .ps1 .bat .c .h .ld .md .patch .diff .mbox .bundle .exe .dll'.split())
+WRITTEN = set('.py .sh .ps1 .bat .md .patch .diff .mbox .bundle'.split())      # small, and perhaps in no commit
 NOTES = SCRIPTS | set('.s .inc .txt .log .csv .json .jsonl .html .sha1'.split())
 THEIRS = re.compile(r'(alan|user)', re.I)
 
@@ -159,9 +160,9 @@ class Unit:
         kinds = NOTES if sum(st.st_size for _, st in notes) <= NOTES_MB * 1e6 else SCRIPTS
         return [(p, st) for p, st in self.files if not is_note(p, st, kinds) and may_go(st)]
 
-    def whole(self):
-        """Whether nothing in it is older than SINCE or someone's own, so that all of it may go."""
-        return not self.theirs and all(may_go(st) for _, st in self.files)
+    def unwritten(self):
+        """[(path, stat)] of its files but the scripts, made since SINCE."""
+        return [(p, st) for p, st in self.files if not is_note(p, st, WRITTEN) and may_go(st)]
 
 
 def is_note(path, st, kinds):
@@ -352,10 +353,10 @@ def sweep(trees, dry, now=None, commands=None, state=None):
             idle = (now - u.last) / HOUR
             if u.old or not u.files or idle <= hours:
                 continue
-            raw = u.raw()
             scratch = norm(os.path.dirname(u.path)) == norm(os.path.join(tree, 'build', 'scratch'))
-            whole = scratch and idle > SCRATCH_DAYS * 24 and u.whole()
-            files = u.files if whole else raw
+            finished = scratch and idle > SCRATCH_DAYS * 24
+            files = u.unwritten() if finished else u.raw()
+            whole = finished and len(files) == len(u.files) and not u.theirs
             if not files:
                 continue
             why = u.why or (None if commands else 'the running programs can\'t be listed') or \
@@ -363,7 +364,7 @@ def sweep(trees, dry, now=None, commands=None, state=None):
             if why:
                 stay.append((u.path, own_size(files), why))
                 continue
-            reason = f'{"a finished test" if whole else "raw output"}, idle for {idle:.0f} hours'
+            reason = f'{"a finished test" if finished else "raw output"}, idle for {idle:.0f} hours'
             if whole and not dry:
                 if not remove(u.path):
                     stay.append((u.path, own_size(files), 'a program has a file in it open'))

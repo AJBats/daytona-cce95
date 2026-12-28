@@ -14,7 +14,7 @@ Builds are not what fills the disk: one built again into the same folder takes n
 | What | When |
 |---|---|
 | Raw output: all but scripts, sources, logs and tables | 12 hours after the last write in its folder (`build/NAME`, `build/scratch/NAME`); 3 hours while Daytona is over 40 GB or the worktree over 2 GB |
-| All of `build/scratch/NAME`, its scripts too | 3 days after its last write |
+| All of `build/scratch/NAME` but its scripts and `.md` files | 3 days after its last write |
 | A second disc, `build/disc_NAME`, and its `build/cce_files_NAME` | as raw output: build it again from its commit |
 | What slow build steps made, the main folder's `build/steps` (`tools/cached.py`) | 14 days after its last use; sooner, unused longest first, if all of it passes 1 GB |
 
