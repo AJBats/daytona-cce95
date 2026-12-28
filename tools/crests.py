@@ -532,9 +532,9 @@ def scheme_of(c):
     return lv.Scheme(ramp3(c.sides), ramp3(c.top), GREYS, tuple(c.net))
 
 
-def tables_of(c, src, base):
+def tables_of(c, src, base, scheme=None):
     """DUSA's tables 2-7 in the livery's colours, the window net fading into the dark as the Hornet's does."""
-    tables = lv.structural_tables(src.texpl, scheme_of(c))
+    tables = lv.structural_tables(src.texpl, scheme or scheme_of(c))
     t = lv.cc.TEXTURES[lv.NET_TEX][3]
     hornet = lv.dusa_table(src.texpl, t, True)
     others = [np.unique(base[k]) for k in lv.cc.TEXTURES if k != lv.NET_TEX and lv.table_of(k) == t]
