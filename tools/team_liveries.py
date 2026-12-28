@@ -171,6 +171,43 @@ def sides_of(word, stripes, line=BLACK, box=(1.64, 2.335, -0.115, 0.095), bold=0
     return out
 
 
+# the cars whose rear quarters wear CCE's emblem: a race draws the panel about 50 pixels long, too few for their
+# long names. () gives every car its name there.
+EMBLEM_SIDES = (2, 4, 8)
+UNIT = 400                                      # an emblem's pixels to a unit of the car
+EMBLEM_AT = (1.5, 0.15)                         # its top left corner: z toward the tail, height
+
+
+def emblem_sides(art, stripes, keep=3, clear=1.60):
+    """Both rear quarters: stripes as in sides_of, then art, a picture of roles (-1: none), at its place on the car."""
+    out = []
+    for flip in (False, True):
+        cv = pl.side_ground(flip)
+        plain = cv.copy()
+        stripes(cv, np.arange(136)[::-1] if flip else np.arange(136))
+        place = quarter_places(flip)[FINE // 2::FINE, FINE // 2::FINE]
+        cv[keep:] = np.where(np.nan_to_num(place[keep:, :, 0]) > clear, plain[keep:], cv[keep:])
+        x = np.nan_to_num((place[..., 0] - EMBLEM_AT[0]) * UNIT, nan=-1).astype(int)
+        y = np.nan_to_num((EMBLEM_AT[1] - place[..., 1]) * UNIT, nan=-1).astype(int)
+        ok = (x >= 0) & (x < art.shape[1]) & (y >= 0) & (y < art.shape[0])
+        roles = np.full(cv.shape, -1)
+        roles[ok] = art[y[ok], x[ok]]
+        cv[roles >= 0] = roles[roles >= 0]
+        out.append(cv)
+    return out
+
+
+def on_side(points):
+    """A polygon of an emblem's picture, from its points on the car (z, height)."""
+    return poly((120, 380), [((z - EMBLEM_AT[0]) * UNIT, (EMBLEM_AT[1] - y) * UNIT) for z, y in points])
+
+
+def swollen(m, by):
+    """m grown by so many units of the car."""
+    k = 2 * int(round(by * UNIT)) + 1
+    return cv2.dilate(m.astype(np.uint8), cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (k, k))) > 0
+
+
 def tail_of(word, w, h, share, bars, fill=SIDE_WORD):
     cv = pl.tail_ground()
     for k, role in enumerate(bars):
@@ -241,7 +278,20 @@ def phoenix(src, base):
             for q, a in enumerate(along):
                 if a > 12 + 7 * k:
                     cv[2 + 2 * k:4 + 2 * k, q] = role
-    sides = sides_of(level(word), trail, box=(1.60, 2.36, -0.125, 0.10), bold=0.02, keep=2)
+    if 4 in EMBLEM_SIDES:                   # the fireball flying forward, its point to the tail
+        art = np.full((120, 380), -1)
+
+        def ball(k):
+            t = np.linspace(np.pi * 0.42, np.pi * 1.58, 30)
+            r, z, y = 0.108 * k, 1.90, -0.012
+            return on_side([*((z + r * np.cos(a), y + r * np.sin(a)) for a in t), (z + 0.44 * k, y + 0.03 * k)])
+        art[swollen(ball(1.0), 0.030)] = BLACK
+        art[swollen(ball(1.0), 0.012)] = C5
+        for k, role in ((0.94, C1), (0.76, C3), (0.50, C5)):
+            art[ball(k)] = role
+        sides = emblem_sides(art, trail, 2)
+    else:
+        sides = sides_of(level(word), trail, box=(1.60, 2.36, -0.125, 0.10), bold=0.02, keep=2)
     return hood, *_with(np.zeros((40, 80), int), numbers(base, '8', *ONE)), sides, tail_of(level(word), 72, 12, 0.5, (C4, C3, C2))
 
 
@@ -276,7 +326,18 @@ def gallop(src, base):
 
     def bars(cv, along):
         cv[2:4], cv[5:7] = STRIPE, STRIPE
-    sides = sides_of(word, bars)
+    if 2 in EMBLEM_SIDES:                   # the horseshoe on its side, open to the front as the car runs
+        z, y = np.meshgrid(EMBLEM_AT[0] + (np.arange(380) + 0.5) / UNIT, EMBLEM_AT[1] - (np.arange(120) + 0.5) / UNIT)
+        z, y = z - 2.12, y + 0.012
+
+        def shoe_side(r, front):
+            return np.where(z > 0, np.hypot(z / 1.15, y) <= r, (np.abs(y) <= r) & (z > front))
+        shoe = shoe_side(0.114, -0.22) & ~shoe_side(0.044, -0.40)
+        art = np.where(swollen(shoe, 0.018), NUM_LINE, -1)
+        art[shoe] = STRIPE
+        sides = emblem_sides(art, bars)
+    else:
+        sides = sides_of(word, bars)
     return hood, *_with(np.zeros((40, 80), int), numbers(base, '27', *TWO)), sides, tail_of(word, 46, 13, 0.45, (WHITE, WHITE))
 
 
@@ -336,7 +397,14 @@ def balance(src, base):
             for r in range(8):
                 if a > 10 and abs(t - 5.5) <= (r + 1) * 0.65:
                     cv[2 + r, q] = STRIPE if t < 6 else C2
-    sides = sides_of(word, pennants, line=C4)
+    if 8 in EMBLEM_SIDES:
+        tri = on_side([(1.98, 0.105), (2.17, -0.125), (1.79, -0.125)])
+        art = np.where(swollen(tri, 0.020), BLACK, -1)
+        art[tri] = STRIPE
+        art[on_side([(1.98, 0.105), (2.17, -0.125), (2.00, -0.125)])] = C2
+        sides = emblem_sides(art, pennants, 0, 1.3)
+    else:
+        sides = sides_of(word, pennants, line=C4)
     tail = tail_of(word, 52, 14, 0.42, (C1,), WHITE)
     for cx in (13, 83):
         put(tail, poly(tail.shape, [(cx, 10), (cx + 6, 21), (cx - 6, 21)]), 0, 0, C1)
