@@ -1,6 +1,6 @@
 /* load_sounds: CCE's 0600765C-06007849
  * Loads the sound file for r4 and tells the driver: 0 and 1 DAYTONA, 2 SELECT, 3 and 4 DAY3, 5 and
- * 6 DAY4, 7 GOAL; 1, 4 and 6 are the two-player files, one or the other by a flag. */
+ * 6 DAY4, 7 GOAL, 8 LETTERS (ours, the name entry's); 1, 4 and 6 are the two-player files, one or the other by a flag. */
     .global load_sounds
 
 /* Ultimate, both coaches: load_file for a sound file. The race's nine, DAY..., are on the disc twice, with DUSA's coach
@@ -126,6 +126,8 @@ load_sounds:
     bt .L_06007742
     cmp/eq #0x7, r0
     bt .L_060077A0
+    cmp/eq #0x8, r0
+    bt load_letters
     bra .L_060077A8
     nop
 .L_060076FA:
@@ -231,6 +233,12 @@ load_sounds:
 .L_060077A4:
     jsr @r14
     nop
+    bra .L_060077A8
+    nop
+load_letters:
+    mov.l .L_letters_snd_name, r4
+    jsr @r14
+    mov r13, r5
 .L_060077A8:
     mov.w .L_wpool_0600789A, r5
     mov r12, r4

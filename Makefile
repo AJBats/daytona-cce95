@@ -188,6 +188,7 @@ disc: extract build/attract/dusa_cars.npz build/attract/course_vis.npz $(MAIN) $
 		+ tools/cached.py tools/car_art.py extracted/dusa extracted/cce $(ART) \
 		+ tools/car_pictures.py $(ART) extracted/cce $(FILES) \
 		+ tools/cached.py tools/engine_convert.py extracted/dusa extracted/cce $(FILES) \
+		+ tools/letters_convert.py extracted/dusa extracted/cce $(FILES) \
 		+ tools/cached.py tools/col_convert.py extracted/dusa extracted/cce $(FILES) \
 		+ tools/cached.py tools/ground_split.py $(FILES) \
 		+ tools/build_attract.py extracted/dusa build/attract $(FILES) \

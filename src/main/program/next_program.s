@@ -263,7 +263,7 @@ next_program:
     mov r11, r5
 .L_06019436:
     jsr @r8
-    mov #0x2, r4
+    mov #0x8, r4
     mov.l .L_pool_060194BC, r5
     mov.l .L_named_bin_name_060194C0, r4
     jsr @r14
