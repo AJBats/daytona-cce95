@@ -34,9 +34,10 @@ typedef unsigned int u32;
 /* A computer's car, 256 bytes. The fields from +0xE0 on are ours: CCE uses nothing past +0xC3. */
 typedef struct {
     s32 x, y, z;                /* +0x00, metres, 16.16 */
-    u8 pad0c[0x0E - 0x0C];
+    s16 pitch;                  /* +0x0C */
     s16 yaw;                    /* +0x0E */
-    u8 pad10[0x48 - 0x10];
+    s16 roll;                   /* +0x10 */
+    u8 pad12[0x48 - 0x12];
     s32 speed;                  /* +0x48, km/h, 16.16 */
     s32 across;                 /* +0x4C, metres from the path's middle, 16.16 */
     u8 pad50[0x60 - 0x50];
@@ -62,7 +63,13 @@ typedef struct {
     u8 change_ticks;            /* +0xC2, its ticks left */
     u8 padc3;
     u8 slowed;                  /* +0xC4, ours: ticks a spin still takes speed from it */
-    u8 padc5[0xE0 - 0xC5];
+    u8 hit;                     /* +0xC5, ours: 1 once a contact has changed its yaw in this tick, 2 while its yaw is lean_cars' */
+    s16 lean, lean_to;          /* +0xC6, ours: how far a hit has turned it from the way it drives, and how far it is to go */
+    s16 way;                    /* +0xCA, ours: the way it drives, its yaw before the tick's contacts */
+    s16 kept;                   /* +0xCC, ours: its yaw after them, while its yaw is lean_cars' */
+    s16 kept_pitch, kept_roll;  /* +0xCE, ours: the same for those */
+    s16 tilt_yaw;               /* +0xD2, ours: its yaw before its step, which ai_on_ground measures the ground under its wheels at */
+    u8 padd4[0xE0 - 0xD4];
     s16 catch_up;               /* +0xE0, km/h to add to the speed it wants, 8.8 */
     u8 avoiding;                /* +0xE2, the car it is going round: its number + 1, 255 the player, 0 none */
     u8 on_grass;                /* +0xE3, a wheel is: ai_on_ground says so, near the player only */
@@ -124,6 +131,7 @@ extern struct {
     s8 ahead;                   /* how many cars were ahead of the player last tick */
     u8 pad[0x100 - 16];
     u8 crash_wait;              /* in the second car's record: ticks before a contact may crash the player again */
+    u8 stepped;                 /* the cars have moved since lean_cars */
     s32 heading;                /* the player's before this tick's contacts */
     s32 speed;                  /* and speed, metres a tick */
     s32 change;                 /* what the hardest of them does to it */
@@ -513,8 +521,20 @@ static s32 place_across(Car *car, s32 course)
 #define CAR_WIDTH FIXED(1.706)
 static const u16 reaches[3] = {CAR_LENGTH * 2 / 24, CAR_LENGTH * 2 / 25, CAR_LENGTH * 2 / 45};    /* in points of the path: spacing */
 #define SLIDE FIXED(4 * 0.00434)        /* metres each slides for a km/h between them */
+#define LEANS 2                 /* car->hit: see lean_cars */
+static inline void unlean(Car *car)
+{
+    if (car->hit == LEANS) {
+        car->yaw = car->kept;
+        car->pitch = car->kept_pitch;
+        car->roll = car->kept_roll;
+        car->hit = 0;
+    }
+}
+
 static void push_along(Car *car, s32 metres)
 {
+    unlean(car);
     car->x -= multiply(metres, sine(car->yaw));
     car->z += multiply(metres, cosine(car->yaw));
 }
@@ -581,6 +601,71 @@ static void touch_far(s32 count, s32 points, s32 course)
     }
 }
 
+/* A hit car as it is drawn. A contact gives a computer's car the other's heading at once, up to 90 degrees off when
+ * the player slides into it, and its next step gives it its own back: it was seen to snap round and back, over and over
+ * while the two touched. In the arcade a hit turns it toward the other's heading by 0x40 a tick, 8 degrees in 24 ticks, and it
+ * straightens up as it goes back to its lane (0x15954). So it is drawn that way: lean_cars, after the contacts, puts that
+ * in its yaw, and unlean takes it out before anything else reads it. The contacts and its driving are as they were. */
+#define LEAN_STEP 123
+#define LEAN_MOST 1472
+#define TURN_MOST 819           /* 4.5 degrees a tick: a path turns less. More is the car aiming at it anew after a shove */
+static void lean_to(Car *car, s32 heading)      /* a contact with a car of that heading, before it changes the car's yaw */
+{
+    s32 lean;
+
+    if (!car->hit) {
+        if (!car->lean && !car->shoved)
+            car->way = car->yaw;
+        car->hit = 1;
+        car->kept = car->yaw;
+    }
+    lean = (s16)(heading - car->kept);
+    car->lean_to = clamp(lean, -LEAN_MOST, LEAN_MOST);
+}
+
+/* The last of one_player_cars_step */
+void lean_cars(void) asm("arcade_lean_cars");
+void lean_cars(void)
+{
+    Car *car = AI_CARS_FIRST;
+    s32 k;
+
+    if (!ARCADE_AI.found)
+        return;
+    for (k = AI_CAR_COUNT; k; k--, car++) {
+        s32 lean = car->lean, way, turn, pitch, roll, sin, cos;
+
+        if (!lean && !car->shoved)
+            continue;
+        if (ARCADE_AI.stepped) {
+            way = car->hit ? car->kept : car->yaw;
+            turn = (s16)(way - car->way);
+            car->way = way;
+            if (car->spin || car->flip || car->shoved <= 4)
+                car->lean_to = 0;
+            else
+                lean -= turn - clamp(turn, -TURN_MOST, TURN_MOST);
+            turn = car->lean_to - lean;
+            lean += clamp(turn, -LEAN_STEP, LEAN_STEP);
+            car->lean = lean = clamp(lean, -LEAN_MOST, LEAN_MOST);
+        }
+        car->kept = car->yaw;
+        car->yaw = car->way + lean;
+        car->hit = LEANS;
+        /* a step near the player measures the ground before it turns the car: on banking, as it stood after a contact */
+        car->kept_pitch = pitch = car->pitch;
+        car->kept_roll = roll = car->roll;
+        if ((car->detail >> 8) >= 4 && !car->spin && !car->flip) {
+            turn = (s16)(car->yaw - car->tilt_yaw);
+            sin = sine(turn);
+            cos = cosine(turn);
+            car->pitch = multiply(pitch, cos) + multiply(roll, sin);
+            car->roll = multiply(roll, cos) - multiply(pitch, sin);
+        }
+    }
+    ARCADE_AI.stepped = 0;
+}
+
 /* A tick, before CCE's code moves the cars. r0-r7 are its to use. */
 void arcade_ai(void) asm("arcade_ai");
 void arcade_ai(void)
@@ -621,6 +706,9 @@ void arcade_ai(void)
         s32 number = order[k];
         Car *car = AI_CARS_FIRST + number;
         s32 way = car->point - point, place, add, x, z;
+
+        unlean(car);
+        car->tilt_yaw = car->yaw;
 
         /* its speed, by how far ahead of or behind the player it is: the arcade's 0x1140C */
         add = (((lap - car->lap) * points - way) * gap) >> 4;
@@ -687,6 +775,7 @@ void arcade_ai(void)
         n->car = car;
         n->ahead = way;
     }
+    ARCADE_AI.stepped = 1;
     ARCADE_AI.ahead = ahead;
     ARCADE_AI.in_view = in_view;
 
@@ -735,6 +824,7 @@ void arcade_shoved(const Contact *c)
 {
     if (!ARCADE_AI.found)
         return;
+    lean_to(c->car, c->new_yaw);
     c->car->shoved = TICKS(24);
     c->car->shove_x = clamp((c->x >> 4) * 21 >> 4, -SHOVE_MOST, SHOVE_MOST);
     c->car->shove_z = clamp((c->z >> 4) * 21 >> 4, -SHOVE_MOST, SHOVE_MOST);
@@ -784,6 +874,13 @@ void arcade_player_contacts(void)
     ARCADE_AI.heading = p[HEADING];
     ARCADE_AI.speed = p[SPEED];
     ARCADE_AI.change = 0;
+    if (ARCADE_AI.found && !ARCADE_AI.stepped) {        /* paused */
+        Car *car = AI_CARS_FIRST;
+        s32 k;
+
+        for (k = AI_CAR_COUNT; k; k--, car++)
+            unlean(car);
+    }
     ai_car_contacts(p);
     if (!ARCADE_AI.found)
         return;
@@ -809,6 +906,7 @@ void arcade_player_contact(Contact *c)
     if (!ARCADE_AI.found)
         return;
     arcade_shoved(c);
+    lean_to(car, ARCADE_AI.heading);
     c->what = 0;
 
     /* how fast the player runs up to it, and where it was a tick ago, before they touched */

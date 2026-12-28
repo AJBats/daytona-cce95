@@ -117,6 +117,17 @@ No push went toward the car that was hit, and nothing overflowed or wrapped. Eas
 cars keep CCE's contacts, faults included. The nose to tail limit of 30 km/h is ours: the arcade passes on 0.8 of the
 difference at once, straight ahead.
 
+### How a hit car is drawn, December 27, 2026
+
+On a contact at the side CCE gives the computer's car the player's heading, and the car's next step gives it its own back.
+With the player sliding sideways through Three Seven's turn 3 the drone snapped round by up to 90 degrees and back, tick
+after tick, and on the banking it also tipped by up to 27 degrees, its pitch and roll being measured at the wrong heading. The
+arcade turns a hit car by 0x40 a tick for 24 ticks, about 8 degrees, and lets it straighten up (0x15954).
+
+An Arcade race now draws it that way (`lean_cars`, `unlean`). Only the drawing changes: the yaw, pitch and roll CCE left are put
+back before the next step or contact reads them. Over 26 staged hits in Mednafen, the turns of more than 10 degrees in a
+tick went from 70 to 0. Easy, normal, hard and linked races are drawn as before.
+
 ## Races of the test driver, December 25, 2026
 
 About 2.5 minutes each, in Mednafen, one race each, at what is now ARCADE, before the two changes to the CPUs' work:

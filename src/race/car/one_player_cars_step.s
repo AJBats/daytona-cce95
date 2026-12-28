@@ -281,6 +281,10 @@ one_player_cars_step:
     bra .L_060397F4
     nop
 .L_0603993E:
+    /* == Ultimate: arcade_ai == */
+    mov.l .L_pool_arcade_lean_cars, r3
+    jsr @r3
+    nop
     add #0x8, r15
     lds.l @r15+, pr
     mov.l @r15+, r8
@@ -291,3 +295,6 @@ one_player_cars_step:
     mov.l @r15+, r13
     rts
     mov.l @r15+, r14
+    .balign 4
+.L_pool_arcade_lean_cars:
+    .4byte arcade_lean_cars
