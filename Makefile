@@ -26,6 +26,8 @@ DUSA_TRACKS := 19=13 21=19 22=9 32=3 33=2 34=17
 ifeq ($(MUSIC),95)
 DUSA_TRACKS += 23=6 24=7 25=8 26=10 27=11 28=12 29=14 30=15 31=16
 endif
+# CCE's own staff roll song, Crash & Burrn, whose place (22) Pounding Pavement '95 took: after them all.
+CCE_TRACKS := 35=cce22
 CCE     := $(ER)/Daytona USA - Circuit Edition (Japan)/Daytona USA - Circuit Edition (Japan) (Track 01).bin
 
 # The programs are built side by side, each into a folder of its own; a recipe's steps still go in order.
@@ -201,7 +203,7 @@ disc: extract build/attract/dusa_cars.npz build/attract/course_vis.npz $(MAIN) $
 		$(if $(TRACE),+ tools/cpu_trace_build.py $(FILES)) \
 		$(if $(REPLAY),+ tools/replay_build.py $(FILES)) \
 		$(if $(FULL),+ tools/files_test.py fill $(FILES)) \
-		+ tools/mkdisc.py "$(CCE_CUE)" $(FILES) $(DISC_OUT) --from "$(DUSA_CUE)" $(DUSA_TRACKS)
+		+ tools/mkdisc.py "$(CCE_CUE)" $(FILES) $(DISC_OUT) --from "$(DUSA_CUE)" $(DUSA_TRACKS) $(CCE_TRACKS)
 
 # What can be checked once the disc is there, without an emulator: CCE's live code reaches no bytes
 # we changed (a literal pool under new code, or a cave something still calls or points at), and the
