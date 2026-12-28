@@ -48,6 +48,9 @@ hud_setup:
     mov.l .L_pool_0602D690, r5
     mov #0x2, r7
     mov.l .L_pool_0602D694, r4
+    /* == Ultimate: speed_unit == */
+    bsr speed_unit_sign
+    nop
     bsr put_tiles
     mov #0x3, r6
     bsr draw_speed

@@ -157,7 +157,7 @@ Checks to run on the release candidate before beta 2 goes out. Tick each one off
 
 What the user wants in beta 3 (the user, 2026-12-01). None of it started yet. Each bullet points at the fuller entry where one exists; a wish taken on here keeps its **[wishlist]** tag where it lives.
 
-- **MPH / KPH switch** for the speedometer. New; no entry yet.
+- **MPH / KPH switch** for the speedometer. In 2026-12-28, Options > ULTIMATE SETTINGS > SPEED (docs/ultimate_settings.md); not yet played by Alan.
 - **DUSA's '95 HUD during races,** as an option beside CCE's. New; no entry yet.
 - **The community XBAND patch** (the Sega Saturn Shiro NetLink patch, eaudunord v45). See Wishlist, "Online play", and Two-player, "XBAND's race is the same code".
 - **The builder's CONFIGURE takes a western CCE disc** as an optional input, for its music choices (Funk Fair, Race to the Bass). The player picks and chooses which songs go on the disc, so the room left decides (the user, 2026-12-01). See Wishlist, "Custom music, chosen in the disc builder".

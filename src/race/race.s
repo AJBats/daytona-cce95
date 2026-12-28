@@ -95,6 +95,7 @@
     .include "src/race/hud/hud_setup_two_player.s"
     .include "src/race/hud/draw_lap_number.s"
     .include "src/race/hud/draw_clock.s"
+    .include "src/race/hud/speed_unit.s"
     .include "src/race/hud/draw_speed.s"
     .include "src/race/hud/draw_speed_two_player.s"
     .include "src/race/hud/draw_gear.s"

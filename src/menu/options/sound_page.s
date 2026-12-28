@@ -101,7 +101,7 @@ sound_page:
     mov.l @r15+, r13
     jmp @r2
     mov.l @r15+, r14
-    /* == Ultimate: attract_menu == */
+    /* == Ultimate: bgm_menu == */
 .L_0603182E:
     mov.l .L_pool_06031834, r0  /* was the input's first steps, done there */
     jmp @r0

@@ -135,6 +135,9 @@ hud_setup_two_player:
     add #-0x2, r0
     mov.w @r2, r3
     mov.w r3, @(r0, r9)
+    /* == Ultimate: speed_unit == */
+    bsr speed_unit_sign
+    nop
     bsr put_tiles
     add r9, r5
     mov r11, r5

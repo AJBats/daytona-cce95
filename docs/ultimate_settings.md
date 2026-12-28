@@ -1,0 +1,39 @@
+# Options > ULTIMATE SETTINGS
+
+A page of our own settings, opened from the main Options page as SOUND and KEY CONFIG are
+(Alan, 2026-12-28: "Ultimate settings >", a page like the button settings, with the attract mode, mph or
+kph, and the coach, and room for more).
+
+| Row | Values | Kept in | Read by |
+|---|---|---|---|
+| ATTRACT MODE | ORIGINAL, CCE, RANDOM | SHARED_ATTRACT; SHARED_ATTRACT_RANDOM is 1 for RANDOM | the attract (docs/attract.md) |
+| SPEED | KPH, MPH | SHARED_SPEED_UNIT | the race's speedometer |
+| COACH | ORIGINAL, CCE | SHARED_COACH | the race's coach |
+
+The first value of each is what a save from before the page has: all these bytes read 0 there.
+
+## Adding a row
+
+1. Take a byte of the save's extra part that is still free (docs/backup.md) and name it in
+   src/shared.s, with 0 as today's behavior.
+2. Add a line to ROWS in tools/options_ultimate.py: the label, that name, the values from 0 on, and None.
+3. Read the byte where the setting matters.
+
+The page counts, draws and steps the rows from that table, and leaving Options saves them. Every letter but
+B, F, J, Q, V, W, Y and Z has its place in LETTERS; a new one is cut from another of the main page's
+words. Nine settings fit at LINE_STEP 4 with EXIT below them, more at 3.
+
+## How it is made
+
+- src/menu/options/ultimate_page.s is the page: options_step's row 15h (EXIT is 16h now). It has no words or
+  settings of its own.
+- tools/options_ultimate.py puts its table, words and heading at 002B3000, behind the other two tools'
+  blocks in OPT.DAT, which Options loads whole.
+- The words' characters go to VRAM 25E11660 on, right behind the main page's, when Options opens and when
+  the Sound page, which writes over them, is left (load_ultimate_chars).
+- To make room for the row, the main page's others stand a line higher.
+
+## The speedometer
+
+src/race/hud/speed_unit.s turns the km/h that draw_speed gets into mph, to the nearest, and picks the sign.
+CCE's HUD has an mph sign beside its Km/h one, which nothing used.

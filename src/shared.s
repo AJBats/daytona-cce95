@@ -91,6 +91,10 @@
 /* The save's extra part, 64 bytes (docs/backup.md, src/main/load/ext_pack.s). */
     .set SHARED_STEERING, SHARED + 0x1740  /* b a player: the steering model */
     .set SHARED_EDIT_LAYOUTS, SHARED + 0x1742  /* 5 bytes x 3 kinds of pad x 2 players: the EDIT layout's buttons */
+    .set SHARED_COACH, SHARED + 0x1760  /* b: 0 DUSA's coach, 1 CCE's */
+    .set SHARED_DRONES, SHARED + 0x1761  /* b: 0 CCE's drone liveries, 1 DUSA's */
+    .set SHARED_SPEED_UNIT, SHARED + 0x1762  /* b: 0 km/h, 1 mph */
+    .set SHARED_ATTRACT_RANDOM, SHARED + 0x1763  /* b: 1 when next_program picks SHARED_ATTRACT anew for each demo */
 
 /* The end of what init_all clears: the file library has filled the list below by then. */
     .set SHARED_END, SHARED + 0x1780

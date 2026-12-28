@@ -155,7 +155,7 @@ endif
 # and DUSA's title, camera work and cars in the attract (tools/build_attract.py,
 # tools/title_convert.py), with CCE's own attract as a choice in Options and
 # the BGM list with DUSA's '95 songs (tools/options_sound.py), the KEY CONFIG page's
-# STEERING row (tools/options_keys.py), DUSA's title on the main menu's press-start
+# STEERING row (tools/options_keys.py), the ULTIMATE SETTINGS page (tools/options_ultimate.py), DUSA's title on the main menu's press-start
 # page too (tools/menu_title.py), ULTIMATE in place of CIRCUIT EDITION under
 # the main menu's logo (tools/menu_subtitle.py), the name entry's pictures of the cars
 # on DUSA's body (tools/name_art.py, tools/name_pictures.py) and their hoods in the in-car
@@ -191,6 +191,7 @@ disc: extract build/attract/dusa_cars.npz build/attract/course_vis.npz $(MAIN) $
 		+ tools/title_convert.py extracted/dusa extracted/cce $(FILES) build/attract/attract.bin build/attract/cars.blk \
 		+ tools/options_sound.py extracted/cce $(FILES) $(MUSIC) \
 		+ tools/options_keys.py extracted/cce $(FILES) \
+		+ tools/options_ultimate.py extracted/cce $(FILES) \
 		+ tools/menu_title.py extracted/dusa extracted/cce $(FILES) \
 		+ tools/cached.py tools/menu_subtitle.py extracted/cce $(FILES) \
 		+ tools/cached.py tools/name_art.py extracted/dusa extracted/cce $(ART) \

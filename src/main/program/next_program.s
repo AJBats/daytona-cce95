@@ -241,6 +241,9 @@ next_program:
     bf .L_0601941A
     mov.b r12, @r4
 .L_0601941A:
+    /* == Ultimate: attract_random == */
+    bsr pick_attract
+    nop
     bra .L_06019430
     nop
 .L_0601941E:

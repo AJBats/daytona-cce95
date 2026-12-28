@@ -700,6 +700,7 @@
     .include "src/main/asm/DAT_06013D20.s"
     .include "src/main/load/init_files.s"
     .include "src/main/program/reset_program_flags.s"
+    .include "src/main/program/pick_attract.s"
     .include "src/main/program/next_program.s"
     .include "src/main/program/program_flags_to_attract.s"
     .include "src/main/program/unused_do_nothing.s"

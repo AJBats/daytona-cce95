@@ -46,10 +46,16 @@ f4c15e8f62e52e907c3dae2aa3631c5bc84cc021 src/race/draw/list_copy.s faster drawin
 8c5953e03daa3be09da216a6ed25ba91155f9ee1 src/race/draw/render_context_slave.s faster drawing and sorting, room for variables, the arcade's computer cars, contacts, or the VDP1 list's copy (test disc)
 6f9bbd47f7d8cfebacef8d90f907e4225a0fc6e8 src/race/draw/transform_points_clipped.s faster drawing and sorting, room for variables, the arcade's computer cars, contacts, or the VDP1 list's copy (test disc)
 3b68c91f0582819f40fd9cff862caa65915e8b86 src/race/draw/triangle_depth.s faster drawing and sorting, room for variables, the arcade's computer cars, contacts, or the VDP1 list's copy (test disc)
+21a29a2be3884bc6dd9db02718cb492a5d035f01 src/race/hud/draw_speed.s Options > ULTIMATE SETTINGS > SPEED: km/h or mph
+0b17c55fbfde8ceca37aed8da8ba0435ba9b41ca src/race/hud/draw_speed_two_player.s Options > ULTIMATE SETTINGS > SPEED: km/h or mph
+c5ac6bbe3e418d260b7030e21caa91d847c87a0d src/race/hud/hud_setup.s Options > ULTIMATE SETTINGS > SPEED: km/h or mph
+31647043152326702d0dfed377696badadeaed2c src/race/hud/hud_setup_two_player.s Options > ULTIMATE SETTINGS > SPEED: km/h or mph
+6f1695e085f55d12b2c0d9c54621b1ab3ae9032e src/race/hud/speed_unit.s Options > ULTIMATE SETTINGS > SPEED: km/h or mph
 bf132c0366cc547b8b693936a552a68bcefbef5f src/race/math/double_multiply_special.s CAR_SLIDE_KIND of Max and the secret car, two bytes, which on_purpose.py and the drives check
+113a3446c2d995e93f355c7d9b7bc9f2dc56dc7f src/race/memory.s Options > ULTIMATE SETTINGS > SPEED: km/h or mph
 043929dea40a59f861e536c9eab9e6b9e8f60e20 src/race/names.s faster drawing and sorting, room for variables, the arcade's computer cars, contacts, or the VDP1 list's copy (test disc)
 ddd0150a3c2e3287f39dd2e29de391a86e893683 src/race/race.ld faster drawing and sorting, room for variables, the arcade's computer cars, contacts, or the VDP1 list's copy (test disc)
-aa3fed42ac4498b7c90600523561ceb93d8d334b src/race/race.s faster drawing and sorting, room for variables, the arcade's computer cars, contacts, DUSA's coach, or the VDP1 list's copy (test disc)
+f18dfb960efdcf011a7078bd7844d5a00c816f17 src/race/race.s Options > ULTIMATE SETTINGS > SPEED: km/h or mph
 774c185731abbf5b0c08c9510e5b021877dde767 src/race/race/clear_far_memory.s faster drawing and sorting, room for variables, the arcade's computer cars, contacts, or the VDP1 list's copy (test disc)
 69d356ce88f4e0358901e175576896743646b552 src/race/race/clear_more_memory.s faster drawing and sorting, room for variables, the arcade's computer cars, contacts, or the VDP1 list's copy (test disc)
 3be47ed464647c97fdb071131fbdff9e95d15055 src/race/race/clear_race_memory.s faster drawing and sorting, room for variables, the arcade's computer cars, contacts, or the VDP1 list's copy (test disc)

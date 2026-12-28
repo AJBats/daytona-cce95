@@ -30,7 +30,6 @@ camera, race and draw hold what the menu shares with the race. asm holds what ha
 | Change | What it does |
 |---|---|
 | arcade_skill | Options > DIFFICULTY has a fourth value, ARCADE: the arcade's computer cars (docs/arcade_ai.md) |
-| attract_menu | Options > Sound > ATTRACT: ORIGINAL or CCE |
 | attract_save_slct | keeps the attract choice in the save |
 | bgm_menu | the BGM list with the '95 songs |
 | car_pictures | car select shows a car on DUSA's body, in the livery of the gearbox under the cursor |
@@ -38,6 +37,7 @@ camera, race and draw hold what the menu shares with the race. asm holds what ha
 | original_music | '95 music by default in a new save (src/name and src/backup have it too) |
 | save_ext_slct | the records file's extra bytes |
 | start_latch | Start confirms one step per press |
+| ultimate_settings | Options > ULTIMATE SETTINGS: attract mode, speedometer, coach (docs/ultimate_settings.md) |
 | steering_menu | Options > Key config: STEERING, and EDIT for TYPE E |
 
 `grep -rl "Ultimate: car_pictures" src/menu` lists a change's files; its notes are at the top of the first.
