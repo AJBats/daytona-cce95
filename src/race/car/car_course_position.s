@@ -159,7 +159,8 @@ car_course_position:
 .L_06038B98:
     mov #0x0, r6
     mov r6, r5
-    bsr car_sound
+    mov.l .L_car_sound_far, r3  /* too far for a bsr */
+    jsr @r3
     mov r14, r4
     mov.l @(CAR_EVENTS, r14), r0
     or #0x4, r0
@@ -181,3 +182,6 @@ car_course_position:
     mov.l @r15+, r13
     rts
     mov.l @r15+, r14
+    .balign 4
+.L_car_sound_far:
+    .4byte car_sound
