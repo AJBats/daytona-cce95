@@ -6,7 +6,7 @@ The arcade's three courses lie at the same coordinates as CCE's versions of them
 each point; a point of CCE's path gets the mean of the nearest points of the eight, and each of the eight a share of it,
 by how long a lap of it takes. The lines differ by up to 6%, which is what strings the arcade's field out (Seaside's bends are wider in CCE, up to 70 m
 off, so the search keeps to the same share of the lap). National Park and Desert City aren't in the arcade: they get the speeds of the bot's
-laps, scaled so that the leader laps about as CCE's does on normal, and each car's share of that is what it has in CCE, but no
+laps, braking into the corners where the bot hit the wall (new_speeds), scaled so that the leader laps about as CCE's does on normal, and each car's share of that is what it has in CCE, but no
 less than SLOWEST. LINES_DIR (build/ai_scripts/laps) has those as x, z, km/h, a row a point.
 ARCADE_DIR has the ROM's chips put together (docs/arcade_ai.md). The build reads the .h only."""
 import csv
@@ -25,7 +25,18 @@ GRID, GRID_CARS = 0x0281E3D4, 40
 ARCADES = {0: 0, 1: 2, 2: 1}    # CCE's course: the arcade's
 # Of each course's eight lines, the ones that differ: the others are the same line at another speed
 LINES_KEPT = {0: (0, 1, 2, 5, 7), 1: (0, 1, 2, 3, 4, 5, 6, 7), 2: (0, 1, 2, 4, 5, 6)}
-SCALES = {3: 1.14, 4: 1.105}    # what the bot's speeds are multiplied by
+SCALES = {3: 1.197, 4: 1.022}   # what the bot's speeds are multiplied by
+# Where the bot runs into the wall on its way out of a corner, points of the path: it goes in at full speed and comes out
+# at 110 km/h. And a point where it only scrapes one.
+WALLS = {3: (103,), 4: (50, 68, 102, 128, 157, 174)}
+SCRAPES = {3: (66,), 4: ()}
+# How fast the arcade's cars take a corner by its radius over 60 m of road, metres and km/h: Sea-Side's and Dinosaur Canyon's
+CORNERS = ((36, 135), (48, 150), (58, 175), (65, 195), (80, 225), (100, 240), (140, 270), (200, 300))
+CORNER_SCALES = {3: 1.05, 4: 1}
+HAIRPIN = 56                    # metres: below it the whole corner has that speed, above it only the part by the wall
+# What the bot's car gains on a free road at a speed, km/h a metre
+GAINS = ((110, 0.5), (150, 0.5), (170, 0.4), (190, 0.3), (210, 0.22), (230, 0.2), (250, 0.16), (270, 0.12), (290, 0.1), (320, 0.06))
+BRAKING = 2.6                   # km/h a tick; ai_speed_step brakes by 2.94 at most
 # CCE's cars on normal, km/h, by their number: how fast each of the two courses' 19 runs on a free road
 CCE_CARS = {3: [198, 185, 225, 194, 216, 204, 224, 211, 233, 229, 242, 237, 250, 246, 269, 255, 271, 263, 273],
             4: [70, 77, 84, 91, 98, 105, 112, 119, 130, 141, 151, 162, 203, 200, 197, 204, 211, 215, 215]}
@@ -86,6 +97,59 @@ def lap_time(path):
     return sum(apart(path[i - 1], p[0], p[1]) / p[2] for i, p in enumerate(path))
 
 
+def between(table, x):
+    """The value at x of a table of (x, value), straight lines between"""
+    if x <= table[0][0]:
+        return table[0][1]
+    for (a, va), (b, vb) in zip(table, table[1:]):
+        if x < b:
+            return va + (vb - va) * (x - a) / (b - a)
+    return table[-1][1]
+
+
+def radii(points, span=60):
+    """How tight the path is at each point: metres of radius, over span metres of road"""
+    count = len(points)
+    steps = [(b[0] - a[0], b[2] - a[2]) for a, b in zip(points, points[1:] + points[:1])]
+    at, headings = [0], [math.atan2(*steps[0])]
+    for i in range(3 * count):
+        at.append(at[-1] + math.hypot(*steps[i % count]))
+        turn = math.atan2(*steps[(i + 1) % count]) - headings[-1]
+        headings.append(headings[-1] + (turn + math.pi) % (2 * math.pi) - math.pi)
+    middles = [(a + b) / 2 for a, b in zip(at, at[1:])]
+    heading = list(zip(middles, headings))
+    return [span / max(abs(between(heading, at[count + i] + span / 2) - between(heading, at[count + i] - span / 2)), 0.006)
+            for i in range(count)]
+
+
+def new_speeds(course, lap):
+    """The speeds for a course the arcade hasn't got: the bot's lap, but where it ran into a wall the cars brake into the
+    corner, are slowest in the middle of it and speed up from there, as fast as the bot's car can"""
+    points, count, scale = points_of(course, len(lap)), len(lap), SCALES[course]
+    steps = [math.hypot(b[0] - a[0], b[2] - a[2]) for a, b in zip(points, points[1:] + points[:1])]
+    tight, speed = radii(points), [v * scale for v in lap]
+    for i in SCRAPES[course]:
+        speed[i] = (speed[i - 1] + speed[i + 1]) / 2
+    for wall in WALLS[course]:
+        corner = range(wall - 9, wall + 1) if min(tight[wall - 8:wall + 1]) < HAIRPIN else range(wall - 4, wall + 3)
+        most = {i: CORNER_SCALES[course] * between(CORNERS, tight[i]) for i in corner if tight[i] < 120}
+        # from the wall on the bot is still getting its speed back, until it next brakes
+        speed[wall - 1] = max(speed[wall - 2:wall])
+        i = wall
+        while i == wall or lap[i % count] >= lap[(i - 1) % count] - 3:
+            speed[i % count] = 999
+            i += 1
+        for i, v in most.items():
+            speed[i] = min(speed[i], v)
+    for i in range(2 * count):
+        a, b = i % count, (i + 1) % count
+        speed[b] = min(speed[b], speed[a] + scale * between(GAINS, speed[a] / scale) * steps[a])
+    for i in reversed(range(2 * count)):
+        a, b = i % count, (i + 1) % count
+        speed[a] = min(speed[a], speed[b] + BRAKING * 108 / speed[b] * steps[a])
+    return speed
+
+
 SHARE = 16384
 SLOWEST_POINT = 72      # km/h: the lines' speeds are kept from it on, so that each fits a byte
 
@@ -128,9 +192,10 @@ def main():
         lines_of[c] = [[p[k] for k in LINES_KEPT[c]] for p in lines_of[c]]
         line_speeds[c] = [[p[k] for k in LINES_KEPT[c]] for p in line_speeds[c]]
     for c in (3, 4):
-        lap = laps[c]
-        # over five points: the arcade's speeds change slowly along a lap
-        speeds[c] = [SCALES[c] * sum(lap[(i + k) % len(lap)] for k in range(-2, 3)) / 5 for i in range(len(lap))]
+        speeds[c] = new_speeds(c, laps[c])
+        lap = list(zip(speeds[c], points_of(c, counts[c])))
+        took = sum(2 * math.hypot(q[0] - p[0], q[2] - p[2]) / (v + w) for (v, p), (w, q) in zip(lap, lap[1:] + lap[:1])) * 3.6
+        print(f'{LINES[c]}: a lap at its speeds takes {took:.2f} s')
     for c in range(5):
         print(f'{LINES[c]}: {min(speeds[c]):.0f} to {max(speeds[c]):.0f}, mean {sum(speeds[c]) / counts[c]:.0f} km/h; the bot {sum(laps[c]) / counts[c]:.0f}')
     # CCE's first car is the arcade's second: the arcade's first is a player's

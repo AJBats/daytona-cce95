@@ -1,7 +1,7 @@
 # Files of src/race that a branch changes on purpose, where the change can't be held to the before (docs/driving_proof.md,
 # "A branch that changes the race on purpose"). tools/proof/changed.py --add writes the lines. None on race-source.
 at fd93a780d49f
-12fa75ed49f1751f4ac93c1f2e66355e1bb8287a build/race/arcade_ai.s the arcade's computer cars
+a96b8c7eb941aa281aedf17d8b5015e7cca8f22c build/race/arcade_ai.s the arcade's computer cars
 99b6fe8654b92eec994789cb76131a21173afa04 build/race/coach.s DUSA's coach: sound/coach.c speaks, not CCE's moments
 c4be8c05d133dd44e7c115029c2ee575b22ec853 src/race/ai/ai_car_far_step.s faster drawing and sorting, room for variables, the arcade's computer cars, contacts, or the VDP1 list's copy (test disc)
 a1bc760d28874a5f88c182d37a93936736c5a6a9 src/race/ai/ai_cars_contact.s faster drawing and sorting, room for variables, the arcade's computer cars, contacts, or the VDP1 list's copy (test disc)
@@ -15,7 +15,7 @@ e34e359573758bb0c4c1b681c22844bc1b9bf319 src/race/ai/ai_cars_slave.s faster draw
 2f0d7d873398b27f846218b6e5a50bd391cf6d27 src/race/ai/ai_speed_step.s faster drawing and sorting, room for variables, the arcade's computer cars, contacts, or the VDP1 list's copy (test disc)
 8c0fa7a1eeaff70c0761d28c00842a55f89930b0 src/race/ai/arcade_ai.c the arcade's computer cars
 02c0421255824a04d8ccae917010f20fec4676e8 src/race/ai/arcade_ai_calls.s faster drawing and sorting, room for variables, the arcade's computer cars, contacts, or the VDP1 list's copy (test disc)
-60e996c80163ea9893c8f32579baabb010d9af86 src/race/ai/arcade_speeds.h the arcade's computer cars
+c019e99b98ea9ea6b2e37f328cd29a82f3f447f8 src/race/ai/arcade_speeds.h the arcade's computer cars
 b973893ec79fbb7ebf2965c84799a4431522cdbe src/race/attract/attract_fade.s the attract's cut to the picture waits for six ticks in the dark
 4d00fd13698a89a1ac77f2b572b8afd9f73f8be0 src/race/car/ai_car_contacts.s faster drawing and sorting, room for variables, the arcade's computer cars, contacts, or the VDP1 list's copy (test disc)
 9075ac90cbc81d5d2a0f432ea9562b4f221be1b7 src/race/car/car_contact_slower.s faster drawing and sorting, room for variables, the arcade's computer cars, contacts, or the VDP1 list's copy (test disc)

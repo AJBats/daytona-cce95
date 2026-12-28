@@ -54,6 +54,8 @@ grid's speeds, classes and paths, and the eight racing lines (where two are the 
 What differs from the arcade:
 
 - **National Park and Desert City** aren't in the arcade. Their speeds are our test driver's laps, scaled so that the leader laps about as CCE's does on normal, and each car takes the share of them it has in CCE, but no less than 0.65. Their lines lie 1 m apart.
+  The test driver goes into six corners at full speed, meets the wall on the way out and gets its speed back from 110 km/h, so there the cars brake before the
+  corner instead, are slowest in the middle of it, at the arcade's speed for its radius, and speed up from there (`new_speeds` in the tool).
 - **The racing lines' speeds** (`line_speeds`): each of the eight has its own along the lap, as in the arcade, kept at every second point of our path with the
   mean between. The outer lines are longer, so each has a share (`path_shares`) that makes a lap of it take as long as in the arcade. On Three Seven the share also has
   the 0.4 to 0.55% by which the arcade's cars took longer for a lap than ours at the same speeds: neither game's drive just the length of their path (`DRIVEN`). It isn't measured for the other two courses.
@@ -127,6 +129,34 @@ arcade turns a hit car by 0x40 a tick for 24 ticks, about 8 degrees, and lets it
 An Arcade race now draws it that way (`lean_cars`, `unlean`). Only the drawing changes: the yaw, pitch and roll CCE left are put
 back before the next step or contact reads them. Over 26 staged hits in Mednafen, the turns of more than 10 degrees in a
 tick went from 70 to 0. Easy, normal, hard and linked races are drawn as before.
+
+## Corners of National Park and Desert City, December 27, 2026
+
+The mean speed of the 19 cars in a whole race, km/h, by point of the path. Until that day the speeds were the test driver's as they were, wall and all.
+
+| | 60 m before | in the middle | 100 m after |
+|---|---|---|---|
+| National Park's last hairpin (points 92, 99, 106) before | 318 | 321 | 197 |
+| now | 280 | 166 | 199 |
+| Desert City's hairpin at 97 (points 93, 98, 105) before | 213 | 222 | 141 |
+| now | 166 | 114 | 143 |
+
+Before, the cars were slowest after the corner: 175 km/h at National Park's point 108, where they now do 209. With the player moved along the path to finish
+at 3:36.06, the first car took 3:37.5 on National Park before and 3:38.0 now; on Desert City 3:36.7 and 3:35.5, the player at 3:36.0.
+
+## Dinosaur Canyon's leader against the arcade's, December 27, 2026
+
+On the race's clock, whole races. Ours had the player moved along the path to a schedule, the arcade's was pushed to a speed.
+
+| | the player | the first computer's car |
+|---|---|---|
+| arcade | 3:07.3 | 3:08.2 |
+| | 3:10.8 | 3:08.8 |
+| | 3:15.0 | 3:12.9 |
+| ours | 3:08.7 | 3:10.9 |
+| | 3:09.7 | 3:10.4 |
+| | 3:11.3 | 3:09.7 |
+| | 3:13.7 | 3:12.0 |
 
 ## Races of the test driver, December 25, 2026
 
