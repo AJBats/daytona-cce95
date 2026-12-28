@@ -48,7 +48,6 @@ import re
 import sys
 
 from cdimage import DirectoryFull, Image, SECTOR, USER
-import housekeep
 import shared_syms
 
 # The Saturn BIOS boots a disc only where it lists the console's area: the
@@ -272,7 +271,6 @@ def main():
              + ''.join(f'; CCE track {t} as {s}' for s, (disc, t) in sorted(takes.items()) if disc == 'cce')
              if takes else '')
           + f'; the disc runs {mmss(total)}, {mmss(RING_CAP - total)} short of {mmss(RING_CAP)}')
-    housekeep.record(outdir, patchdir)
 
 
 if __name__ == '__main__':
