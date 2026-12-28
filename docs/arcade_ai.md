@@ -53,7 +53,8 @@ grid's speeds, classes and paths, and the eight racing lines (where two are the 
 
 What differs from the arcade:
 
-- **National Park and Desert City** aren't in the arcade. Their speeds are our test driver's laps, scaled so that the leader laps about as CCE's does on normal, and each car takes the share of them it has in CCE, but no less than 0.65. Their lines lie 1 m apart.
+- **National Park and Desert City** aren't in the arcade. Their speeds are our test driver's laps, scaled (`SCALES`, `TOP`), and the field is the arcade's of Dinosaur Canyon, which has 19 cars too: each
+  car's share of the path's speed, its class, the engine, the catch-up and the cars in view. Their lines lie 1 m apart, and cars far from the player pass through each other there (`touch_far` is the arcade's courses').
   The test driver goes into six corners at full speed, meets the wall on the way out and gets its speed back from 110 km/h, so there the cars brake before the
   corner instead, are slowest in the middle of it, at the arcade's speed for its radius, and speed up from there (`new_speeds` in the tool).
 - **The racing lines' speeds** (`line_speeds`): each of the eight has its own along the lap, as in the arcade, kept at every second point of our path with the
@@ -61,8 +62,7 @@ What differs from the arcade:
   the 0.4 to 0.55% by which the arcade's cars took longer for a lap than ours at the same speeds: neither game's drive just the length of their path (`DRIVEN`). It isn't measured for the other two courses.
 - **The start:** on Three Seven and Dinosaur Canyon each car stands where the arcade's is when the player gets to the start line, measured in the arcade's
   program in MAME; on Three Seven with the catch-up it has by then. CCE's front car started 95 m farther ahead there. Sea-Side has the arcade's places too, from its own measurement.
-- **The catch-up's gaps and the engine** (`arcade_speed`) are the arcade's on its three courses, two of its ticks in one of ours. On National Park and Desert City the
-  catch-up always counts and the cars gain speed as CCE's do, but for a car that spins or flips.
+- **The catch-up's gaps and the engine** (`arcade_speed`) are the arcade's, two of its ticks in one of ours.
 - **Seaside's road** isn't quite where CCE's is, so its lines are taken from the middle of the eight.
 - **A lane near the player is clamped** to the width CCE's path gives: the narrowest of the next six points counts. The arcade clamps to its 8 lanes everywhere.
 - **The difficulty:** the arcade's is a setting in its test menu (backup byte 0x1D00020, copied to 0x5FE59C) that changes the time limits only, not its cars. Ours has normal's time limit.
