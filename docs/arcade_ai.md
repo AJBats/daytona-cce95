@@ -144,6 +144,25 @@ The mean speed of the 19 cars in a whole race, km/h, by point of the path. Until
 Before, the cars were slowest after the corner: 175 km/h at National Park's point 108, where they now do 209. With the player moved along the path to finish
 at 3:36.06, the first car took 3:37.5 on National Park before and 3:38.0 now; on Desert City 3:36.7 and 3:35.5, the player at 3:36.0.
 
+## How fast the player passes the computer's cars, December 28, 2026
+
+Whole races, the player moved along the path to a schedule. The speed over a car at the moment the player goes by it, km/h, from 10 s after the start, cars that crashed
+left out; and how often a car goes by the player. National Park and Desert City have Dinosaur Canyon's field since that day; before, their cars had CCE's spread of speeds.
+
+| | the player | the first computer's car | passed at, median | the player is passed |
+|---|---|---|---|---|
+| Three Seven, ARCADE | 2:23.0 | 2:23.0 | 24 | 0 |
+| Dinosaur Canyon, ARCADE | 3:10.0 | 3:08.5 | 33 | 2 |
+| Sea-Side, ARCADE | 3:26 and 3:34 | | 24 and 17 | 0 and 4 |
+| National Park, ARCADE | 3:36.1 | 3:36.0 | 13 | 7 |
+| | 3:39.0 | 3:38.9 | 11 | 2 |
+| National Park, hard | 3:36.1 | 3:34.0 | 59 | 12 |
+| Desert City, ARCADE | 3:28.0 | 3:28.5 | 11 | 0 |
+| | 3:32.0 | 3:31.2 | 16 | 9 |
+| Desert City, hard | 3:28.0 | 3:28.6 | 70 | 6 |
+
+Hard's first car on Desert City came in at 3:18 to 3:20 in two other races: CCE's cars lose time only when the player is in their way.
+
 ## Dinosaur Canyon's leader against the arcade's, December 27, 2026
 
 On the race's clock, whole races. Ours had the player moved along the path to a schedule, the arcade's was pushed to a speed.
