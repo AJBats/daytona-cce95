@@ -2230,3 +2230,13 @@ Left over:
   shift 2 frames earlier ours passes it too (86048). Marginal and tied to
   where the ticks fall; not known whether ours fires more often in
   general (other upshifts in these passes go both ways).
+
+## The slot machine (2026-12-28)
+
+By DUSA's code, in src/race/course/course_objects_step.s.
+
+- **Three Seven's slot machine** (DUSA 06017814). X stops the next reel, from
+  anywhere on the lap; a fourth press starts them again. The reels turn in
+  2.4, 1.2 and 0.8 s and stop at the nearest half picture, eight places a
+  turn. Of the 512 ways they can stop, one is 777, 7 seconds, and one is
+  three BARs, 5 seconds; once a race. CCE's was for a stretch of the course only.

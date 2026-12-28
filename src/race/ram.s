@@ -610,8 +610,8 @@ COURSE_TICKS:  /* ticks since the race began: everything that turns or blinks go
 COURSE_OBJECT_TICKS:  /* course_objects_step's own count of the ticks it ran */
     .space 0x4
     .global SLOT_MACHINE
-SLOT_MACHINE:  /* Three Seven's: three reels, reels stopped, 1 the 777 has been paid, 1 the stop has sounded */
-    .space 0x6
+SLOT_MACHINE:  /* Three Seven's: three reels, reels stopped, 1 the 777 has been paid, 1 the stop has sounded, the reels' 256ths */
+    .space 0xA
     .global COURSE_0_WHEEL_SECTOR
 COURSE_0_WHEEL_SECTOR:  /* the sector of Three Seven's turning wheel */
     .space 0x1

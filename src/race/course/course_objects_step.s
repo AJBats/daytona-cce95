@@ -68,67 +68,86 @@ course_objects_step:
     mov.w @(r0, r3), r0
     mov.w r0, @(4, r2)
 .L_060417F2:
+    /* The slot machine by DUSA's rule (its 06017814): X stops the next reel */
+    /* anywhere on the lap while the race runs, a fourth press starts them */
+    /* again. The reels turn in 2.4, 1.2 and 0.8 s and stop at the nearest */
+    /* half picture, eight places a turn: three 7s add 7 seconds, three BARs */
+    /* 5, once a race. */
     mov.l .L_PAD_COPIES_06041888, r4
-    mov.l .L_CARS_0604188C, r5
     mov.l .L_pool_06041890, r14
+    mov.l .L_RACE_STATE_slot, r0
+    mov.b @r0, r0
+    cmp/eq #0x1, r0
+    bf slot_turn
     mov.l .L_pool_06041894, r2
     mov.b @r2, r6
     extu.b r6, r6
     tst r6, r6
-    bt .L_06041832
-.L_06041802:
+    bt slot_turn
+slot_press:
     mov.w @(2, r4), r0
-    extu.w r0, r0
     tst #0x40, r0
-    bt .L_06041828
-    mov #0x21, r1
-    mov.l .L_pool_06041898, r3
-    mov.w .L_wpool_0604185A, r0
-    mov.w @(r0, r5), r2
-    add r3, r2
-    extu.w r2, r2
-    cmp/ge r1, r2
-    bt .L_06041828
+    bt slot_not_pressed
     mov.b @(3, r14), r0
     add #0x1, r0
     and #0x3, r0
     mov.b r0, @(3, r14)
     mov.b @(4, r14), r0
-    bra .L_06041832
+    bra slot_turn
     mov.b r0, @(5, r14)
-.L_06041828:
-    mov.w .L_wpool_0604185C, r2
+slot_not_pressed:
     dt r6
-    add r2, r5
-    bf/s .L_06041802
+    bf/s slot_press
     add #0xC, r4
-.L_06041832:
+slot_turn:
     mov #0xF, r10
-    mov.b @r14, r4
     mov.b @(3, r14), r0
-    cmp/eq #0x0, r0
-    bt/s .L_0604184E
-    and r10, r4
-    cmp/eq #0x1, r0
-    bt .L_0604189C
-    cmp/eq #0x2, r0
-    bt .L_060418B4
-    cmp/eq #0x3, r0
-    bt .L_060418F2
-    bra .L_0604195A
+    mov r0, r7  /* reels stopped */
+    mov r14, r5
+    mov.l .L_pool_slot_speeds, r6
+    mov #0x0, r4
+slot_reel:
+    mov.b @r5, r1
+    extu.b r1, r1
+    shll8 r1
+    mov.b @(6, r5), r0  /* the reel's 256ths */
+    extu.b r0, r0
+    add r0, r1
+    mov.w @r6+, r2
+    cmp/gt r4, r7
+    bt/s slot_reel_stops
+    sub r2, r1
+    bra slot_reel_set
     nop
-.L_0604184E:
-    mov.b @r14, r3
-    add #-0x4, r3
-    mov.b r3, @r14
-    bra .L_060418A6
+slot_reel_stops:
+    add r2, r1
+    mov.w .L_wpool_slot_half, r2
+    add r2, r1
+    mov.w .L_wpool_slot_stops, r2
+    and r2, r1
+slot_reel_set:
+    mov r1, r0
+    mov.b r0, @(6, r5)
+    shlr8 r1
+    mov.b r1, @r5
+    add #0x1, r4
+    mov #0x3, r0
+    cmp/ge r0, r4
+    bf/s slot_reel
+    add #0x1, r5
+    mov r7, r0
+    cmp/eq #0x2, r0
+    bt slot_two
+    cmp/eq #0x3, r0
+    bt slot_three
+    bra .L_0604195A
     nop
 .L_wpool_06041858:
     .2byte 0x0168
-.L_wpool_0604185A:
-    .2byte 0x0192
-.L_wpool_0604185C:
-    .2byte 0x01D8
+.L_wpool_slot_half:
+    .2byte 0x0FFF
+.L_wpool_slot_stops:
+    .2byte 0xE000
 .L_wpool_0604185E:
     .2byte 0xFFFF
     .balign 4
@@ -154,45 +173,20 @@ course_objects_step:
     .4byte COURSE_0_BLINK_PICTURES
 .L_PAD_COPIES_06041888:
     .4byte PAD_COPIES
-.L_CARS_0604188C:
-    .4byte CARS
 .L_pool_06041890:
     .4byte SLOT_MACHINE
 .L_pool_06041894:
     .4byte CARS_PLAYED
-.L_pool_06041898:
-    .4byte 0x0000FF84
-.L_0604189C:
-    tst r4, r4
-    bt .L_060418A6
-    mov.b @r14, r3
-    add #-0x4, r3
-    mov.b r3, @r14
-.L_060418A6:
-    mov.b @(1, r14), r0
-    add #-0x8, r0
-    mov.b r0, @(1, r14)
-    mov.b @(2, r14), r0
-    add #-0x10, r0
-    bra .L_0604195A
-    mov.b r0, @(2, r14)
-.L_060418B4:
-    tst r4, r4
-    bt .L_060418BE
-    mov.b @r14, r3
-    add #-0x4, r3
-    mov.b r3, @r14
-.L_060418BE:
-    mov.b @(1, r14), r0
-    tst r10, r0
-    bt .L_060418CA
-    mov.b @(1, r14), r0
-    add #-0x8, r0
-    mov.b r0, @(1, r14)
-.L_060418CA:
-    mov.b @(2, r14), r0
-    add #-0x10, r0
-    mov.b r0, @(2, r14)
+.L_RACE_STATE_slot:
+    .4byte RACE_STATE
+.L_pool_slot_speeds:
+    .4byte slot_speeds
+slot_speeds:  /* 256ths of 1/256 turn a tick: DUSA's 1, 2 and 3 of 48 at 20 a second */
+    .2byte 0x038E
+    .2byte 0x071C
+    .2byte 0x0AAB
+    .balign 4
+slot_two:
     mov.b @(5, r14), r0
     tst r0, r0
     bf .L_0604195A
@@ -210,20 +204,7 @@ course_objects_step:
     mov r5, r4
     bra .L_0604195A
     nop
-.L_060418F2:
-    tst r4, r4
-    bt .L_060418FC
-    mov.b @r14, r3
-    add #-0x4, r3
-    mov.b r3, @r14
-.L_060418FC:
-    mov.b @(1, r14), r0
-    tst r10, r0
-    bt .L_06041908
-    mov.b @(1, r14), r0
-    add #-0x8, r0
-    mov.b r0, @(1, r14)
-.L_06041908:
+slot_three:
     mov.b @(4, r14), r0
     tst r0, r0
     bf .L_0604195A

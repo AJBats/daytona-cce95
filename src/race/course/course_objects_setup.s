@@ -64,7 +64,7 @@ course_objects_setup:
     mov.l .L_pool_06041610, r4
     jsr @r14
     mov.b r0, @r3
-    mov #0x6, r6
+    mov #0x9, r6
     mov.l .L_pool_06041618, r4
     mov.l .L_pool_06041614, r2
     mov.b r0, @r2
