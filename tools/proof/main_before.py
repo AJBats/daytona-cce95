@@ -44,7 +44,7 @@ CHANGED = {
                            '34852f63ee66f3d1c45ae617f425a5aa3515435d'),
     'asm/DAT_06013D20.s': (ALIGNED, '08cc7bfb59dc736997fdeff9e44bad956b97c97f'),
     'asm/DAT_06019788.s': ('the same data, with DAT_06019794.s, which stood behind it, joined to it; and the '
-                           'map of sound set 8, the name entry\'s', 'eda3aacc9072e426be50b2104b6297b04f45cbcb'),
+                           'map of sound set 8, the name entry\'s', '721e270aa633d0e3855b8fd056f0e251939915b9'),
     'gfs/unused_gfs_amount_in.s': ('two constants that stood behind load_attract_half are here now',
                                    'b3bdb0486229459c84043bae865baadc96b7383e'),
     'load/init_files.s': ('the list of the disc\'s files holds 432, not 256; it runs at the start only',
