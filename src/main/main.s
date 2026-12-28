@@ -4,6 +4,7 @@
     .include "src/main/names.s"
     .text
     .include "src/main/main/main.s"
+    .include "src/main/main/pal_step.s"
     .include "src/main/main/init_all.s"
     .include "src/main/main/init_after_reset.s"
     .include "src/main/main/check_soft_reset.s"

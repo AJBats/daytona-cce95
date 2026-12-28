@@ -396,6 +396,7 @@
     .include "src/race/ai/ai_cars_master.s"
     .include "src/race/ai/ai_cars_slave.s"
     .include "src/race/ai/ai_split.s"
+    .include "src/race/race/undrawn_step.s"
     .include "src/race/attract/hold_ai_cars.s"
     .include "src/race/draw/draw_ai_cars.s"
     .include "src/race/draw/car_job.s"

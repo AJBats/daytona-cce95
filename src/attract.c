@@ -62,6 +62,7 @@ typedef struct {
 #define MUSIC_FADE (*(volatile unsigned char *)MAIN_cd_fade_state)    /* the kernel's CD audio fade: 0 none */
 #define cd_volume ((void (*)(int level))MAIN_set_cd_volume)          /* CD audio volume, level 0 (silent) to 7 */
 #define START 0x0800
+#define TVSTAT (*(volatile unsigned short *)0x25F80004)     /* bit 0: PAL */
 #define DEMO_END 2762           /* frames from the cut to the tick that starts the title at 30 Hz */
 #define SEASIDE_SHORT 180       /* DUSA's demo is 920 ticks, 60 fewer on Seaside Galaxy (06008984) */
 #define JUMP (12 << 16)         /* a car's move in one tick past any driving (4 units at 300 km/h) */
@@ -79,7 +80,7 @@ typedef struct {
 
 /* state lives in .data (the blob is reloaded with the attract) */
 static const course_t *dusa;    /* DUSA's demo on this course, or 0: CCE's own */
-static int frames = -1;     /* frames since the cut, by VBlank; -1 before it */
+static int frames = -1;     /* 60ths of a second since the cut, by VBlank; -1 before it */
 static int vb_last = 0;     /* the frame count at the last tick */
 static int ticks = 0;       /* DUSA ticks run */
 static int dtime = 0;       /* DUSA's camera time */
@@ -376,6 +377,13 @@ static void dusa_tick(void)
     ticks++;
 }
 
+/* The time since the cut in 60ths of a second, as the scenes and the song have it: a VBlank is a 50th on a PAL Saturn. */
+static int clock60(void)
+{
+    int n = VBL_COUNT;
+    return TVSTAT & 1 ? n + n / 5 : n;
+}
+
 static void camera(void)
 {
     const kf_t *k0, *k1;
@@ -413,7 +421,7 @@ static void camera(void)
         VBL_VECTOR = DEMO_VBL;
         frames = vb_last = 0;
     } else {
-        i = VBL_COUNT;
+        i = clock60();
         frames = i != vb_last ? i : frames + 2;     /* 30 Hz if something took the vector */
         vb_last = i;
     }
@@ -461,7 +469,7 @@ int attract_entry(void)
         cd_volume(0);
     }
     if (ATTRACT && frames >= 0 && CCE_TICK < 1406
-        && (start_pending || VBL_COUNT >= DEMO_END - (COURSE == 2 ? SEASIDE_SHORT : 0)))
+        && (start_pending || clock60() >= DEMO_END - (COURSE == 2 ? SEASIDE_SHORT : 0)))
         CCE_TICK = 1406;
     answer = ((int (*)(void))RACE_CCE_DEMO)();
     camera();

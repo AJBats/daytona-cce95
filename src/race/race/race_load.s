@@ -54,7 +54,7 @@ race_load:
 .L_ai_early_frame_end_at:
     .4byte ai_early_frame_end  /* the computer's cars while the slave draws, then waits for it: src/race/ai/ai_early.s */
 .L_link_commands_call_06028E24:
-    .4byte link_commands_call
+    .4byte undrawn_step_link_commands  /* link_commands_call, but for the extra steps at 50 Hz */
 .L_RESTART_ASKED_06028E28:
     .4byte RESTART_ASKED
 .L_clear_race_memory_06028E2C:

@@ -1,0 +1,109 @@
+/* pal_step: ours, not in CCE
+ * Full speed on a 50 Hz Saturn: the race's sixth step for every five pictures.
+ *
+ * The game takes one step a picture and shows a picture every two VBlanks: 30 a second at 60 Hz, 25 at 50 Hz. Its
+ * speeds, timers, recorded races and handling all count in steps, so they stay as they are, and at 50 Hz every fifth
+ * pass of the main loop takes a step more, before its own, that isn't drawn: 30 steps a second again.
+ *
+ * The program that runs says each time that it can take one (extra_step_allowed: src/race/ai/ai_split.s, for a race
+ * that has begun) and looks at extra_step for what to leave out (src/race/race/undrawn_step.s). Over the link cable
+ * both consoles have to take the same steps, so there are none.
+ *
+ * r0 = the program's answer if its extra step ended it, else 0. Called before the program's own step. */
+    .global pal_step
+pal_step:
+    mov.l .L_pal_step_allowed, r1
+    mov.b @r1, r0
+    mov #0x0, r2
+    mov.b r2, @r1
+    tst r0, r0
+    bt .L_pal_step_none
+    mov.l .L_pal_step_link_mode_on, r1
+    mov.b @r1, r0
+    tst r0, r0
+    bf .L_pal_step_none
+    mov.l .L_pal_step_tvstat, r1
+    mov.w @r1, r0
+    tst #0x1, r0  /* PAL */
+    bt .L_pal_step_none
+    mov.l .L_pal_step_pictures, r1
+    mov.b @r1, r0
+    add #0x1, r0
+    cmp/eq #0x5, r0
+    bt .L_pal_step_take
+    mov.b r0, @r1
+.L_pal_step_none:
+    rts
+    mov #0x0, r0
+.L_pal_step_take:
+    mov.b r2, @r1
+    sts.l pr, @-r15
+    mov.l .L_pal_step_extra, r1
+    mov #0x1, r0
+    mov.b r0, @r1
+    mov.l .L_pal_step_program, r5
+    mov.l .L_pal_step_call_r5, r3
+    jsr @r3
+    mov #0x0, r4
+    mov.l r0, @-r15
+    mov.l .L_pal_step_tasks_run, r3
+    jsr @r3
+    nop
+    mov.l .L_pal_step_fade_step, r3
+    jsr @r3
+    nop
+    mov.l .L_pal_step_cd_fade_step, r3
+    jsr @r3
+    nop
+    /* A button is newly pressed for one step only. */
+    mov.l .L_pal_step_pads, r1
+    mov #0x4, r3
+    mov #0x0, r0
+.L_pal_step_pad:
+    mov.w r0, @(2, r1)
+    mov.w r0, @(4, r1)
+    dt r3
+    bf/s .L_pal_step_pad
+    add #0xC, r1
+    mov.l .L_pal_step_extra, r1
+    mov.b r0, @r1
+    mov.l @r15+, r0
+    lds.l @r15+, pr
+    rts
+    extu.b r0, r0
+    .balign 4
+.L_pal_step_allowed:
+    .4byte extra_step_allowed
+.L_pal_step_link_mode_on:
+    .4byte link_mode_on
+.L_pal_step_tvstat:
+    .4byte VDP2_TVSTAT
+.L_pal_step_pictures:
+    .4byte pal_pictures
+.L_pal_step_extra:
+    .4byte extra_step
+.L_pal_step_program:
+    .4byte 0x06028000
+.L_pal_step_call_r5:
+    .4byte call_r5
+.L_pal_step_tasks_run:
+    .4byte tasks_run
+.L_pal_step_fade_step:
+    .4byte fade_step
+.L_pal_step_cd_fade_step:
+    .4byte cd_fade_step
+.L_pal_step_pads:
+    .4byte pads
+    /* 1: the program can take an extra step. It says so in each of its steps. */
+    .global extra_step_allowed
+extra_step_allowed:
+    .byte 0x00
+    /* 1 while the extra step runs. */
+    .global extra_step
+extra_step:
+    .byte 0x00
+    /* Pictures since the last extra step. */
+    .global pal_pictures
+pal_pictures:
+    .byte 0x00
+    .balign 4
