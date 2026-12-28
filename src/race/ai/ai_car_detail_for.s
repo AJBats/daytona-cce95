@@ -80,3 +80,6 @@ ai_car_detail_for:
     .4byte quick_distance
 .L_ai_car_detail_0603E148:
     .4byte ai_car_detail
+    /* == Ultimate: arcade_ai == */
+.L_pool_arcade_unlean_two:
+    .4byte arcade_unlean_cars
