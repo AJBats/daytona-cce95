@@ -28,6 +28,10 @@ ai_split_extra_step:
     mov.l .L_ai_split_allowed_at, r1
     mov #1, r0
     mov.b r0, @r1
+    sts.l pr, @-r15
+    bsr tween_note
+    nop
+    lds.l @r15+, pr
 ai_split_no_extra_step:
     mov.l .L_pool_ai_split_frc_at, r0
     jmp @r0

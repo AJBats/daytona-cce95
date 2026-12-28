@@ -172,5 +172,6 @@ hud_step:
     mov.l @r15+, r11
     mov.l @r15+, r12
     mov.l @r15+, r13
-    bra far_background_step
+    mov.l .L_far_background_step, r0
+    jmp @r0
     mov.l @r15+, r14

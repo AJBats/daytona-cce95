@@ -9,6 +9,9 @@
  * that has begun) and looks at extra_step for what to leave out (src/race/race/undrawn_step.s). Over the link cable
  * both consoles have to take the same steps, so there are none.
  *
+ * tween says where the picture of this pass stands between the last two steps, for the race to draw it there
+ * (src/race/race/tween.s): the pictures are 1.2 steps apart, the steps 1, 1, 1, 1 and 2.
+ *
  * r0 = the program's answer if its extra step ended it, else 0. Called before the program's own step. */
     .global pal_step
 pal_step:
@@ -16,6 +19,8 @@ pal_step:
     mov.b @r1, r0
     mov #0x0, r2
     mov.b r2, @r1
+    mov.l .L_pal_step_tween, r3
+    mov.b r2, @r3
     tst r0, r0
     bt .L_pal_step_none
     mov.l .L_pal_step_link_mode_on, r1
@@ -32,11 +37,15 @@ pal_step:
     cmp/eq #0x5, r0
     bt .L_pal_step_take
     mov.b r0, @r1
+    add #0x1, r0
+    mov.b r0, @r3
 .L_pal_step_none:
     rts
     mov #0x0, r0
 .L_pal_step_take:
     mov.b r2, @r1
+    mov #0x1, r0
+    mov.b r0, @r3
     sts.l pr, @-r15
     mov.l .L_pal_step_extra, r1
     mov #0x1, r0
@@ -82,6 +91,8 @@ pal_step:
     .4byte pal_pictures
 .L_pal_step_extra:
     .4byte extra_step
+.L_pal_step_tween:
+    .4byte tween
 .L_pal_step_program:
     .4byte 0x06028000
 .L_pal_step_call_r5:
@@ -101,6 +112,10 @@ extra_step_allowed:
     /* 1 while the extra step runs. */
     .global extra_step
 extra_step:
+    .byte 0x00
+    /* 0: a picture shows the last step. 1 to 5: it shows the one before it, and 0 to 4 fifths of the way to the last. */
+    .global tween
+tween:
     .byte 0x00
     /* Pictures since the last extra step. */
     .global pal_pictures

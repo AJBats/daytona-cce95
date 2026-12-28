@@ -41,6 +41,8 @@ wrong_way_step:
     .4byte SHARED_LINK_PLAYER
 .L_draw_radar_0602D2B4:
     .4byte draw_radar
+.L_far_background_step:
+    .4byte undrawn_step_far_background  /* far_background_step, but for the extra steps at 50 Hz */
 .L_draw_map_cars_0602D2B8:
     .4byte draw_map_cars
 .L_pool_0602D2BC:

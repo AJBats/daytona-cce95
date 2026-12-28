@@ -56,9 +56,15 @@ CHANGED = {
                             '60cc19bb10f9de78f96f8be0863f683b7d8c80c4'),
     'main/check_soft_reset.s': ('the constant behind it that says how much init_all clears at the start',
                                 'db64c649bf6dabd852208101520c717459c2ac78'),
+    'main/pal_step.s': ('new: the race\'s extra step on a 50 Hz Saturn. The race only names its three bytes',
+                        'd091361de337b477752913c40d283ea93d0fa195'),
     'main/print_exception.s': ('CCE\'s own again; the crash screen takes its place',
                                '8d5665aaf49ae318d31c7c3bb71e8c2c56ff7ea8'),
 }
+
+# The main program's labels that are new since, and where the before's gets them: bytes that nothing uses, 0 in every memory
+# the drives start from. 0 is what they are at 60 Hz, where the race takes a step a picture (src/main/main/pal_step.s)
+NEW = {'extra_step_allowed': 0x0601A000, 'extra_step': 0x0601A001, 'tween': 0x0601A002}
 
 
 def sources(src=SRC):
@@ -134,7 +140,7 @@ def relink(race, out, apart=None):
     os.makedirs(os.path.dirname(out), exist_ok=True)
     stem = os.path.splitext(out)[0]
     with open(stem + '_main.ld', 'w') as f:
-        f.write(''.join(f'main_{n} = 0x{a:08X};\n' for n, a in (record['labels'] | record['renamed']['labels']).items()))
+        f.write(''.join(f'main_{n} = 0x{a:08X};\n' for n, a in (record['labels'] | record['renamed']['labels'] | NEW).items()))
     script = os.path.join(ROOT, 'src', 'race', 'race.ld')
     if apart:
         script = stem + '_apart.ld'

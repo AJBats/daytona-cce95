@@ -1561,6 +1561,18 @@ OBJECT_MODEL_30:
     .global OBJECT_MODEL_31
 OBJECT_MODEL_31:
     .space 0x4
+    .global TWEEN_SEEN
+TWEEN_SEEN:  /* ours, src/race/race/tween.s: the camera and the players' cars before the last step, 20 bytes each */
+    .space 0x3C
+    .global TWEEN_OWN
+TWEEN_OWN:  /* their own places while the view is drawn; right behind TWEEN_SEEN */
+    .space 0x3C
+    .global TWEEN_CAMERA_AWAY
+TWEEN_CAMERA_AWAY:  /* 1: the camera isn't in its own place */
+    .space 0x4
+    .global TWEEN_AI_SEEN
+TWEEN_AI_SEEN:  /* the angles of the computer's cars before their last step, 8 bytes each */
+    .space 0x144
     .global race_ram_end
 race_ram_end:
     .text
