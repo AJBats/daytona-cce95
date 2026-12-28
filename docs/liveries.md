@@ -43,6 +43,10 @@ Wolf in version 1's colours and the Magic in version 2's, and:
   (`on_quarter`). The wheel arch cuts them on a slant and they narrow to the
   tail, so letters drawn square in the texture bent at the crease ("really
   breaks up"); each texel now takes what lies at its own place on the car.
+  A race draws the panel about 50 pixels long, unfiltered: strokes under two
+  texels vanish, and the long names stay a smudge. So the Phoenix, Gallop
+  and Balance wear their emblem there (`EMBLEM_SIDES`; `()` gives them
+  their names).
 - **The pictures** (car select, name entry, the hood in view 1) show the car
   bigger than a race does, so they draw the same art four times finer, its
   diagonal steps cut and its checkers blended (`smooth`).
