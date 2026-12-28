@@ -6,13 +6,18 @@
  * Before a step the camera's and the cars' places and angles are noted. While the view is drawn they stand between those
  * and the new ones, and then they get their own back, so nothing that drives, times or records sees the difference. The
  * sky goes with the camera, which keeps its place between until the commands are linked. A computer's car stands
- * there only as it is drawn, by the CPU that draws it. One-player races, the replay and CCE's attract.
+ * there only as it is drawn, by the CPU that draws it. That is for one-player races, the replay and CCE's attract.
+ *
+ * With two players the views are drawn before the step, so the last step is the one before it, and its notes are
+ * TWEEN_BEFORE. The cars drive as soon as both views are drawn, so there the cameras get their own places back too, and the
+ * sky is moved with the ones they had.
  *
  * What moves TWEEN_FAR or more in a step, a cut to another camera or a car put somewhere else, is drawn where it is. */
 
     .set TWEEN_FAR, 0x80000  /* metres, 16.16 */
     .set TWEEN_TURN, 0x1000  /* the same for an angle: 22.5 degrees */
     .set TWEEN_RECORD, 0x14  /* a note: three longs of place, three words of angles */
+    .set TWEEN_RECORDS, 0x4  /* the cameras and the players' cars: .L_tween_records */
 
     .balign 4
 tween_note:  /* before each step: the cameras and the players' cars. Uses r0-r7 */
@@ -21,9 +26,18 @@ tween_note:  /* before each step: the cameras and the players' cars. Uses r0-r7 
     tst r0, r0
     bt .L_tween_note_out
     mov.l .L_tween_seen, r6
+    mov r6, r5
+    mov.l .L_tween_before, r7
+    mov #TWEEN_RECORDS * TWEEN_RECORD / 4, r4
+.L_tween_note_keep:
+    mov.l @r5+, r0
+    mov.l r0, @r7
+    dt r4
+    bf/s .L_tween_note_keep
+    add #0x4, r7
     mova .L_tween_records, r0
     mov r0, r7
-    mov #0x3, r4
+    mov #TWEEN_RECORDS, r4
 .L_tween_note_next:
     mov.l @r7+, r5
     mov.l @(0, r5), r0
@@ -134,27 +148,91 @@ tween_draw_ai_car:  /* draw_ai_car, r4 and r5 its own; r4 is as it leaves it */
 
 tween_view:  /* draw_view with the camera and the players' cars between two steps */
     sts.l pr, @-r15
+    bsr tween_all_in
+    mov #0x0, r4
+    mov.l .L_tween_draw_view, r0
+    jsr @r0
+    nop
+    bsr tween_cars_out
+    nop
+    mov.l .L_tween_camera_away, r1
+    mov #0x1, r0
+    lds.l @r15+, pr
+    rts
+    mov.b r0, @r1
+
+tween_view_two_player_start:  /* before the slave starts on its view; keeps r4 and r5 */
+    sts.l pr, @-r15
+    mov.l r4, @-r15
+    mov.l r5, @-r15
+    bsr tween_all_in
+    mov #TWEEN_RECORDS * TWEEN_RECORD, r4
+    mov.l @r15+, r5
+    mov.l @r15+, r4
+    lds.l @r15+, pr
+    rts
+    nop
+
+tween_view_two_player:  /* the master's view, then the slave done: all have their own places back */
+    sts.l pr, @-r15
+    mov.l .L_tween_draw_view_two_player, r0
+    jsr @r0
+    nop
+    mov.l .L_tween_wait_slave, r0
+    jsr @r0
+    nop
+    bsr tween_cars_out
+    nop
+    bsr tween_cameras_swap
+    nop
+    lds.l @r15+, pr
+    rts
+    nop
+
+tween_far_background:  /* far_background_step with two players: the sky with the views that were drawn */
+    sts.l pr, @-r15
+    bsr tween_cameras_swap
+    nop
+    mov.l .L_tween_far_background_step, r0
+    jsr @r0
+    nop
+    lds.l @r15+, pr
+    bra tween_cameras_swap
+    nop
+
+tween_all_in:  /* all four in. r4 = the notes: 0 TWEEN_SEEN, TWEEN_RECORDS * TWEEN_RECORD TWEEN_BEFORE */
+    sts.l pr, @-r15
     mov.l r14, @-r15
     mov.l r13, @-r15
     mov.l r12, @-r15
+    mov.l r11, @-r15
     mova .L_tween_records, r0
     mov r0, r12
     mov.l .L_tween_seen, r13
-    mov #0x3, r14
-.L_tween_view_in:
+    add r4, r13
+    mov.l .L_tween_own, r11
+    mov #TWEEN_RECORDS, r14
+.L_tween_all_in_next:
     mov.l @r12+, r5
     mov r13, r6
     mov r13, r7
     add #0xC, r7
-    mov r13, r4
     bsr tween_in
-    add #0x3 * TWEEN_RECORD, r4
+    mov r11, r4
+    add #TWEEN_RECORD, r11
     dt r14
-    bf/s .L_tween_view_in
+    bf/s .L_tween_all_in_next
     add #TWEEN_RECORD, r13
-    mov.l .L_tween_draw_view, r0
-    jsr @r0
+    mov.l @r15+, r11
+    mov.l @r15+, r12
+    mov.l @r15+, r13
+    mov.l @r15+, r14
+    lds.l @r15+, pr
+    rts
     nop
+
+tween_cars_out:  /* the players' cars */
+    sts.l pr, @-r15
     mov.l .L_tween_cars, r5
     mov.l .L_tween_own, r4
     bsr tween_out
@@ -163,27 +241,45 @@ tween_view:  /* draw_view with the camera and the players' cars between two step
     mov.l .L_tween_own, r4
     bsr tween_out
     add #2 * TWEEN_RECORD, r4
-    mov.l .L_tween_camera_away, r1
-    mov #0x1, r0
-    mov.b r0, @r1
-    mov.l @r15+, r12
-    mov.l @r15+, r13
-    mov.l @r15+, r14
     lds.l @r15+, pr
     rts
     nop
 
-tween_camera_back:  /* before the commands are linked, the slave done: the camera's own place */
+tween_cameras_swap:  /* both cameras: their places against the ones in TWEEN_OWN */
+    sts.l pr, @-r15
+    mov.l .L_tween_cameras, r5
+    mov.l .L_tween_own, r4
+    bsr tween_swap
+    nop
+    mov.l .L_tween_camera_2, r5
+    mov.l .L_tween_own, r4
+    lds.l @r15+, pr
+    add #3 * TWEEN_RECORD, r4
+tween_swap:  /* r5 = a record, r4 = where the other places are */
+    mov #0x4, r3
+.L_tween_swap_next:
+    mov.l @r5, r0
+    mov.l @r4, r1
+    mov.l r1, @r5
+    mov.l r0, @r4
+    add #0x4, r5
+    dt r3
+    bf/s .L_tween_swap_next
+    add #0x4, r4
+    mov.w @r5, r0
+    mov.w @r4, r1
+    mov.w r1, @r5
+    rts
+    mov.w r0, @r4
+
+tween_camera_back:  /* before the commands are linked, the slave done: the cameras' own places */
     mov.l .L_tween_camera_away, r1
     mov.b @r1, r0
     tst r0, r0
     bt .L_tween_camera_out
     mov #0x0, r0
+    bra tween_cameras_swap
     mov.b r0, @r1
-    mov.l .L_tween_cameras, r5
-    mov.l .L_tween_own, r4
-    bra tween_out
-    nop
 .L_tween_camera_out:
     rts
     nop
@@ -202,6 +298,16 @@ tween_camera_back:  /* before the commands are linked, the slave done: the camer
     .4byte CARS
 .L_tween_car_2:
     .4byte CAR_2
+.L_tween_camera_2:
+    .4byte CAMERA_2
+.L_tween_before:
+    .4byte TWEEN_BEFORE
+.L_tween_draw_view_two_player:
+    .4byte draw_view_two_player
+.L_tween_wait_slave:
+    .4byte main_wait_slave
+.L_tween_far_background_step:
+    .4byte far_background_step
 .L_tween_camera_away:
     .4byte TWEEN_CAMERA_AWAY
 .L_tween_draw_view:

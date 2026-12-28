@@ -92,10 +92,10 @@ BETA NOTES
   too long for the MiSTer, the Fenrir and burned discs. Beta 2.1's runs
   under 63 minutes, shorter than beta 1's. Nobody has tried 2.1 on a
   MiSTer, a Fenrir or a burned disc yet.
-- It boots on a PAL Saturn, but the game is made for 60 Hz: at 50 Hz it
-  runs about 17% slower, with black bars at the top and bottom. A PAL
-  Saturn with a 50/60 Hz switch set to 60 Hz, or a Japanese or US Saturn,
-  runs it at full speed.
+- On a PAL Saturn at 50 Hz, races run at full speed, at 25 pictures a
+  second for the 30 at 60 Hz. The menus, the staff roll and races over a
+  link cable still run about 17% slower, and there are black bars at the
+  top and bottom.
 - The Yaba Sanshiro emulator plays no engine sound. Mednafen and real
   hardware do.
 

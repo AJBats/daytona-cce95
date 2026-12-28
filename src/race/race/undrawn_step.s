@@ -22,6 +22,15 @@ undrawn_step_view_two_player_start:  /* draw_view_two_player_start; r4, r5 its o
     mov.b @r0, r0
     tst r0, r0
     bf undrawn_step_out
+    mov.l .L_undrawn_step_tween, r0
+    mov.b @r0, r0
+    tst r0, r0
+    bt .L_undrawn_step_two_player_start
+    sts.l pr, @-r15
+    bsr tween_view_two_player_start
+    nop
+    lds.l @r15+, pr
+.L_undrawn_step_two_player_start:
     mov.l .L_undrawn_step_draw_view_two_player_start, r0
     jmp @r0
     nop
@@ -30,8 +39,15 @@ undrawn_step_view_two_player:  /* draw_view_two_player; r4, r5 its own */
     mov.b @r0, r0
     tst r0, r0
     bf undrawn_step_out
+    mov.l .L_undrawn_step_tween, r0
+    mov.b @r0, r0
+    tst r0, r0
+    bf .L_undrawn_step_two_player_between
     mov.l .L_undrawn_step_draw_view_two_player, r0
     jmp @r0
+    nop
+.L_undrawn_step_two_player_between:
+    bra tween_view_two_player
     nop
 undrawn_step_link_commands:  /* link_commands_call */
     mov.l .L_undrawn_step_extra, r0
@@ -50,6 +66,17 @@ undrawn_step_far_background:  /* far_background_step: it moves the sky at once *
     mov.b @r0, r0
     tst r0, r0
     bf undrawn_step_out
+    mov.l .L_undrawn_step_tween, r0
+    mov.b @r0, r0
+    tst r0, r0
+    bt .L_undrawn_step_far_background
+    mov.l .L_undrawn_step_mode, r0
+    mov.b @r0, r0
+    cmp/eq #0x2, r0
+    bf .L_undrawn_step_far_background
+    bra tween_far_background
+    nop
+.L_undrawn_step_far_background:
     mov.l .L_undrawn_step_far_background_step, r0
     jmp @r0
     nop
@@ -59,6 +86,8 @@ undrawn_step_out:
     .balign 4
 .L_undrawn_step_extra:
     .4byte main_extra_step
+.L_undrawn_step_mode:
+    .4byte SHARED_MODE
 .L_undrawn_step_tween:
     .4byte main_tween
 .L_undrawn_step_far_background_step:
