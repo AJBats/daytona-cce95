@@ -1,30 +1,52 @@
 # Disk space
 
-Everything Daytona, all worktrees included, stays under 50 GB on Alan's PC (`C:\Users\albat\Projects\daytona`).
+Everything Daytona, all worktrees included, stays under 50 GB on Alan's PC (`C:\Users\albat\Projects\daytona`). What a
+build or a test can make again clears itself, so nobody has to be asked, and nobody has to remember.
 
-What grew it from 28 to 43 GB between 22 and 25 December 2026 was not the builds: one built again into the same folder
-takes no more room, and a disc of its own is 35 MB, its audio tracks being hard links to the rips. It was the output of
-single tests, 11 GB in three days, each in a new folder under `build/` that nothing ever cleared, and once a crashed
-emulator's log, 8.6 GB.
+Builds are not what fills the disk: one built again into the same folder takes no more room, and a disc of its own is
+35 MB, its audio tracks being hard links to the rips. Tests are: memory dumps, pictures, recordings, states. From 25 to
+28 December 2026 they left 10.4 GB, and 9 GB of it had not been written to for over 12 hours.
 
-## Where things go
+## What goes by itself
 
-| What | Where | How long it stays |
-|---|---|---|
-| A test's output: pictures, memory dumps, recordings, its emulator's home | `build/scratch/NAME` | 3 days after its last write; sooner, oldest first, if all of them together pass 5 GB |
-| The current disc | `build/disc` | until the next build writes over it |
-| A second disc, to compare | `make disc DISC_OUT=build/disc_NAME FILES=build/cce_files_NAME` | 2 days; build it again from its commit |
-| What slow build steps made, for every worktree | the main folder's `build/steps` (`tools/cached.py`) | 14 days after its last use; sooner, unused longest first, if all of it passes 1 GB |
-| A result worth keeping | the numbers in `docs/`, a small file elsewhere under `build/` | for good |
+`tools/housekeep.py` looks at the whole `build/` folder of every checkout, wherever in it a tool put something.
 
-A file called `KEEP` in a scratch folder or a disc's folder holds it. Nothing outside these places is ever cleared.
+| What | When |
+|---|---|
+| Raw output: all but scripts, sources, logs and tables | 12 hours after the last write in its folder (`build/NAME`, `build/scratch/NAME`); 3 hours while Daytona is over 40 GB or the worktree over 2 GB |
+| All of `build/scratch/NAME`, its scripts too | 3 days after its last write |
+| A second disc, `build/disc_NAME`, and its `build/cce_files_NAME` | as raw output: build it again from its commit |
+| What slow build steps made, the main folder's `build/steps` (`tools/cached.py`) | 14 days after its last use; sooner, unused longest first, if all of it passes 1 GB |
+
+## What stays
+
+- What `make` writes and builds from (`PRODUCTS` in the tool), `build/disc` and `build/bot` among it, and Mednafen's homes
+  in `build/mednafen_*` with their saves.
+- Scripts, sources, logs and tables outside `build/scratch`, up to 1 MB each. Past 20 MB in one folder, only the scripts.
+- Files and folders whose name starts with `alan` or `user`: put their states and recordings under such a name.
+- What was there before the cleanup was switched on, 25 December 2026, 19:00.
+- A folder a running program names, and a file that is open.
+
+## To keep something
+
+Put a file `KEEP` in its folder (`build/NAME` or `build/scratch/NAME`), first line `until 2027-01-31: why`. It holds
+14 days at most from when it was written; without a date, 7. One that says `until 2027-01-31: Alan's, why` holds to its
+date: a disc or a state Alan is still to look at gets one. A result is better kept as numbers in `docs/`.
+
+## When a test is finished
+
+    .venv/Scripts/python.exe tools/housekeep.py done build/scratch/NAME
+
+clears its raw output at once. That is the last step of every test.
 
 ## The tools
 
-- `tools/housekeep.py` clears by the rules above. `make disc` runs it, at most once an hour; `--dry-run` says what would
-  go. It removes nothing unless the main folder has a file `build/housekeep.on`. Its tests: `tools/test_housekeep.py`.
+- `tools/housekeep.py` runs in the background, at most once an hour, whenever a disc is built or an emulator started by
+  `tools/bot_med.py`. One checkout with this version clears for all of them. `--dry-run` says what would go,
+  `build/housekeep.log` in the main folder what went. It removes nothing unless the main folder has a file
+  `build/housekeep.on`. Its tests: `tools/test_housekeep.py`.
 - `tools/disk_cap.py` counts what is really used, a file with several names once. `make disc`, `hw.py record` and every
-  emulator started by `tools/bot_med.py` check it first: they stop at 45 GB in all, or in a worktree that uses 3 GB of
-  its own.
+  emulator started by `tools/bot_med.py` check it first. At 45 GB in all, or 3 GB in one worktree, it clears first,
+  counts again, and stops only if that made no room.
 - `tools/logcap.py` stops an emulator whose log passes 50 MB.
 - An emulator's home made by `tools/bot_med.py` has links to the BIOS files, not copies.

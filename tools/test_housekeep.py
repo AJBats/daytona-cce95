@@ -2,6 +2,7 @@
 repository with a worktree, in a temporary folder. usage: test_housekeep.py"""
 import json
 import os
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -19,23 +20,27 @@ DAY = 86400
 
 
 class Case(unittest.TestCase):
-    def setUp(self):
-        self.tmp = tempfile.TemporaryDirectory(ignore_cleanup_errors=True)
-        self.home = os.path.join(os.path.realpath(self.tmp.name), 'daytona')
-        self.main, self.tree = (os.path.join(self.home, n) for n in ('Main', 'Main-x'))
-        os.makedirs(self.main)
-        git = lambda *a: subprocess.run(['git', '-C', self.main, '-c', 'user.name=t', '-c', 'user.email=t', *a], check=True,
+    @classmethod
+    def setUpClass(cls):
+        cls.tmp = tempfile.TemporaryDirectory(ignore_cleanup_errors=True)
+        cls.addClassCleanup(cls.tmp.cleanup)
+        cls.home = os.path.join(os.path.realpath(cls.tmp.name), 'daytona')
+        cls.main, cls.tree = (os.path.join(cls.home, n) for n in ('Main', 'Main-x'))
+        os.makedirs(cls.main)
+        git = lambda *a: subprocess.run(['git', '-C', cls.main, '-c', 'user.name=t', '-c', 'user.email=t', *a], check=True,
                                         capture_output=True)
         git('init', '-q')
         git('commit', '-q', '--allow-empty', '-m', 'x')
-        git('worktree', 'add', '-q', self.tree)
-        self.was = disk_cap.REPO
-        disk_cap.REPO = self.main
-        self.trees = disk_cap.worktrees()
+        git('worktree', 'add', '-q', cls.tree)
+        was = disk_cap.REPO
+        cls.addClassCleanup(lambda: setattr(disk_cap, 'REPO', was))
+        disk_cap.REPO = cls.main
+        cls.trees = disk_cap.worktrees()
 
     def tearDown(self):
-        disk_cap.REPO = self.was
-        self.tmp.cleanup()
+        for tree in (self.main, self.tree):
+            if os.path.exists(os.path.join(tree, 'build')):
+                shutil.rmtree(os.path.join(tree, 'build'))
 
     def file(self, *path, size=1000, days=0.0):
         p = os.path.join(*path)
@@ -64,92 +69,202 @@ class Case(unittest.TestCase):
         os.link(rip, os.path.join(d, 'track02.bin'))
         self.file(d, 'cce.cue', days=days)
         self.file(f, 'DAYTONA', '0', days=days)
-        for p in (os.path.join(f, 'DAYTONA'), f, d):
+        self.file(f, 'PATCHED.txt', days=days)
+        for p in (rip, os.path.join(f, 'DAYTONA'), f, d):
             self.age(p, days)
-        real, hk.time.time = hk.time.time, lambda: real() - days * DAY
-        try:
-            hk.record(d, f)
-        finally:
-            hk.time.time = real
         return d, f, rip
 
-    def sweep(self, dry=False, commands=''):
-        return hk.sweep(self.trees, dry, commands=commands)
+    def unit(self, name, hours, *files, tree=None):
+        """A folder straight under build/, last written these hours ago."""
+        top = os.path.join(tree or self.main, 'build', name)
+        for f in files or ('dump.bin',):
+            self.file(top, *f.split('/'), days=hours / 24)
+        for d, _, _ in os.walk(top):
+            self.age(d, hours / 24)
+        return top
 
-    def test_scratch_goes_by_age(self):
-        old, new = self.scratch('old', 4), self.scratch('new', 1, self.tree)
+    def sweep(self, dry=False, commands='x', state=None):
+        return hk.sweep(self.trees, dry, commands=commands, state=state)
+
+    def left(self, top):
+        return sorted(os.path.relpath(os.path.join(d, f), top).replace(os.sep, '/') for d, _, fs in os.walk(top) for f in fs)
+
+    def test_raw_output_goes_wherever_it_is(self):
+        files = ('go.py', 'run/a.bin', 'run/b.png', 'run/state.mcs', 'notes.md', 'run/table.csv')
+        a, b = self.unit('odd name', 13, *files), self.unit('proof', 13, *files, tree=self.tree)
+        c, new = self.unit('scratch/t', 13, *files), self.unit('new', 11, *files)
         self.sweep(dry=True)
-        self.assertTrue(os.path.exists(old))
-        gone, _ = self.sweep()
-        self.assertEqual([g[0] for g in gone], [old])
-        self.assertFalse(os.path.exists(old))
-        self.assertTrue(os.path.exists(new))
+        self.assertEqual(self.left(a), sorted(files))
+        self.sweep()
+        for p in (a, b, c):
+            self.assertEqual(self.left(p), ['go.py', 'notes.md', 'run/table.csv'])
+        self.assertEqual(self.left(new), sorted(files))
         with open(os.path.join(self.main, 'build', 'housekeep.log'), encoding='utf-8') as f:
-            self.assertIn(old, f.read())
+            self.assertIn(a, f.read())
 
-    def test_scratch_over_its_size_goes_oldest_first(self):
-        a, b, c = self.scratch('a', 2, size=400), self.scratch('b', 1, size=400), self.scratch('c', 0, size=900)
-        was, hk.SCRATCH_GB = hk.SCRATCH_GB, 1300 / hk.GB
-        try:
+    def test_one_late_write_holds_the_whole_folder(self):
+        top = self.unit('a', 30, 'x/old.bin', 'y/old.bin')
+        self.file(top, 'y', 'new.log', days=0)
+        self.sweep()
+        self.assertEqual(self.left(top), ['x/old.bin', 'y/new.log', 'y/old.bin'])
+
+    def test_large_notes_go_and_scripts_stay(self):
+        top = self.unit('a', 13, 'go.py', 'small.log', 'big.log')
+        self.file(top, 'big.log', size=1_100_000, days=1)
+        many = self.unit('b', 13, 'go.py', *(f't{i}.csv' for i in range(30)))
+        for i in range(30):
+            self.file(many, f't{i}.csv', size=900_000, days=1)
+        for p in (top, many):
+            self.age(p, 1)
+        self.sweep()
+        self.assertEqual(self.left(top), ['go.py', 'small.log'])
+        self.assertEqual(self.left(many), ['go.py'])
+
+    def test_loose_files_go(self):
+        old, new = self.file(self.main, 'build', 'shot.png', days=1), self.file(self.main, 'build', 'new.png')
+        note = self.file(self.main, 'build', 'run.sh', days=9)
+        own = self.file(self.main, 'build', 'housekeep.on', days=9)
+        self.sweep()
+        self.assertEqual([os.path.exists(p) for p in (old, new, note, own)], [False, True, True, True])
+
+    def test_products_and_saves_stay(self):
+        tops = [self.unit(n, 900) for n in ('disc', 'cce_files', 'bot', 'release', 'race', 'mednafen_wheel')]
+        self.sweep()
+        self.assertTrue(all(self.left(p) == ['dump.bin'] for p in tops))
+
+    def test_what_was_there_before_stays(self):
+        old, new = self.unit('old', 90), self.unit('new', 90, 'made.bin', 'moved_in.bin')
+        was = lambda st: hk.SINCE - 1 if st.st_ino in before else hk.SINCE + 1
+        before = {os.stat(p).st_ino for p in (old, os.path.join(new, 'moved_in.bin'))}
+        with mock.patch.object(hk, 'born', was):
             self.sweep()
-        finally:
-            hk.SCRATCH_GB = was
-        self.assertEqual([os.path.exists(p) for p in (a, b, c)], [False, True, True])
+        self.assertEqual(self.left(old), ['dump.bin'])
+        self.assertEqual(self.left(new), ['moved_in.bin'])
+
+    def test_a_file_made_now_is_new(self):
+        self.assertLess(abs(hk.born(os.stat(self.file(self.main, 'x', days=99))) - time.time()), 60)
+
+    def test_what_is_someones_own_stays(self):
+        top = self.unit('a', 200, 'alan_states/spot.mcs', 'user_save.mcs', 'x.mcs')
+        scratch, own = self.unit('scratch/b', 200, 'Alan/spot.mcs', 'x.mcs'), self.unit('alans', 200)
+        self.sweep()
+        self.assertEqual(self.left(top), ['alan_states/spot.mcs', 'user_save.mcs'])
+        self.assertEqual(self.left(scratch), ['Alan/spot.mcs'])
+        self.assertEqual(self.left(own), ['dump.bin'])
+
+    def test_a_finished_scratch_folder_goes_whole(self):
+        old, new = self.unit('scratch/old', 73, 'go.py', 'a.bin'), self.unit('scratch/new', 71, 'go.py', 'a.bin')
+        gone, _ = self.sweep()
+        self.assertFalse(os.path.exists(old))
+        self.assertEqual(self.left(new), ['go.py'])
+        self.assertEqual({os.path.basename(g[0]) for g in gone}, {'old', 'new'})
+
+    def test_keep(self):
+        day = lambda n: time.strftime('%Y-%m-%d', time.localtime(time.time() + n * DAY))
+        cases = {'plain': ('', 1, True), 'plain_old': ('', 8, False), 'dated': (f'until {day(2)}: for a look', 1, True),
+                 'past': (f'until {day(-2)}: for a look', 5, False), 'far': (f'until {day(300)}: x', 15, False),
+                 'his': (f"until {day(300)}: Alan's laps", 99, True), 'nonsense': ('until 2026-99-99: x', 1, True)}
+        for name, (line, written, _) in cases.items():
+            top = self.unit(name, 100)
+            with open(os.path.join(top, 'KEEP'), 'w') as f:
+                f.write(line)
+            self.age(os.path.join(top, 'KEEP'), written)
+            self.age(top, 4)
+        _, stay = self.sweep()
+        for name, (_, _, holds) in cases.items():
+            top = os.path.join(self.main, 'build', name)
+            self.assertEqual(os.path.exists(os.path.join(top, 'dump.bin')), holds, name)
+            self.assertEqual(top in {s[0] for s in stay}, holds, name)
+
+    def test_tight_limits(self):
+        a, b = self.unit('a', 4), self.unit('b', 4, tree=self.tree)
+        roomy = {'total': 0, 'trees': {self.tree: 0}}
+        self.sweep(state=roomy)
+        self.assertEqual([self.left(a), self.left(b)], [['dump.bin']] * 2)
+        self.sweep(state={'total': 0, 'trees': {self.tree: 2.5 * hk.GB}})
+        self.assertEqual([self.left(a), self.left(b)], [['dump.bin'], []])
+        self.sweep(state={'total': 41 * hk.GB, 'trees': {}})
+        self.assertEqual(self.left(a), [])
 
     def test_what_stays(self):
-        kept, checkout, used, opened = (self.scratch(n, 9) for n in ('kept', 'checkout', 'used', 'opened'))
-        self.file(kept, 'KEEP', days=9)
+        checkout, used, opened = (self.scratch(n, 9) for n in ('checkout', 'used', 'opened'))
         self.file(checkout, 'sub', '.git', days=9)
+        for p in (os.path.join(checkout, 'sub'), checkout):
+            self.age(p, 9)
         with open(os.path.join(opened, 'run', 'dump.bin'), 'rb'):
             _, stay = self.sweep(commands=hk.spelt('python x.py ' + used + '\\run\\cce.cue'))
-        self.assertEqual({s[0] for s in stay}, {kept, checkout, used, opened})
-        for p in (kept, checkout, used, opened):
+        self.assertEqual({s[0] for s in stay}, {checkout, used, opened})
+        for p in (checkout, used, opened):
             self.assertTrue(os.path.exists(os.path.join(p, 'run', 'dump.bin')), p)
 
     def test_nothing_goes_when_programs_cannot_be_listed(self):
-        old, was = self.scratch('old', 9), hk.running
-        hk.running = lambda: None
-        try:
+        old, file = self.scratch('old', 9), self.file(self.main, 'build', 'a.png', days=9)
+        with mock.patch.object(hk, 'running', lambda: None):
             hk.sweep(self.trees, False)
-        finally:
-            hk.running = was
-        self.assertTrue(os.path.exists(old))
+        self.assertTrue(os.path.exists(old) and os.path.exists(file))
 
     def test_links_are_not_followed(self):
-        old, outside = self.scratch('old', 9), self.file(self.home, 'outside', 'rip.bin')
-        subprocess.run(['cmd', '/c', 'mklink', '/J', os.path.join(old, 'j'), os.path.dirname(outside)], check=True,
-                       capture_output=True)
-        os.link(outside, os.path.join(old, 'run', 'rip.bin'))
-        for p in (os.path.join(old, 'run'), old, outside):
-            self.age(p, 9)
+        outside = self.file(self.home, 'outside', 'rip.bin')
+        for old, days in ((self.scratch('old', 9), 9), (self.unit('odd', 13), 13 / 24)):
+            subprocess.run(['cmd', '/c', 'mklink', '/J', os.path.join(old, 'j'), os.path.dirname(outside)], check=True,
+                           capture_output=True)
+            os.link(outside, os.path.join(old, 'rip.bin'))
+            self.age(outside, 9)
+            self.age(old, days)
         self.sweep()
-        self.assertFalse(os.path.exists(old))
+        self.assertFalse(os.path.exists(os.path.join(self.main, 'build', 'odd', 'rip.bin')))
+        self.assertFalse(os.path.exists(os.path.join(self.main, 'build', 'scratch', 'old')))
         self.assertEqual(os.path.getsize(outside), 1000)
 
     def test_discs(self):
-        old, files, rip = self.disc('old', 3)
-        new, _, _ = self.disc('new', 1, self.tree)
-        changed, _, _ = self.disc('changed', 3)
-        self.file(changed, 'track01.bin', size=5, days=3)
-        states, _, _ = self.disc('states', 3)
-        self.file(states, 'race.mcs', days=3)
+        old, files, rip = self.disc('old', 0.6)
+        new, new_files, _ = self.disc('new', 0.3, self.tree)
+        self.age(rip, 9)
         plain = os.path.dirname(self.file(self.main, 'build', 'disc', 'track01.bin', days=30))
-        by_hand = os.path.dirname(self.file(self.main, 'build', 'disc_copy', 'track01.bin', days=30))
         self.sweep()
-        self.assertEqual([os.path.exists(p) for p in (old, files, new, changed, states, plain, by_hand)],
-                         [False, False, True, True, True, True, True])
+        self.assertEqual([os.path.exists(p) for p in (old, files, new, new_files, plain)], [False, False, True, True, True])
         self.assertEqual(os.path.getsize(rip), 1000)
 
-    def test_files_changed_after_their_disc_stay(self):
-        old, files, _ = self.disc('old', 3)
-        self.file(files, 'NEW.BIN', days=1)
-        self.sweep()
-        self.assertEqual([os.path.exists(old), os.path.exists(files)], [False, True])
+    def test_done(self):
+        now, sub = self.unit('scratch/now', 0, 'go.py', 'a.bin'), self.unit('t', 0, 'one/a.bin', 'two/a.bin')
+        kept, disc = self.unit('kept', 0, 'a.bin', 'KEEP'), self.unit('disc', 0)
+        with mock.patch.object(hk, 'running', lambda: 'x'):
+            hk.done([now, os.path.join(sub, 'one'), kept, disc, os.path.join(self.main, 'build', 'scratch'), self.home],
+                    self.trees, False)
+        self.assertEqual([self.left(p) for p in (now, sub, kept, disc)],
+                         [['go.py'], ['two/a.bin'], ['KEEP', 'a.bin'], ['dump.bin']])
 
-    def test_the_default_disc_is_not_recorded(self):
-        self.file(self.main, 'build', 'disc', 'track01.bin')
-        hk.record(os.path.join(self.main, 'build', 'disc'), os.path.join(self.main, 'build', 'cce_files'))
-        self.assertFalse(os.path.exists(os.path.join(self.main, 'build', 'made_discs')))
+    def test_whose_folder_a_program_means(self):
+        d = 'C:\\p\\daytona\\DaytonaDecompV2'
+        named = lambda line: hk.named(d + '-ai\\build\\proof', d + '-ai', hk.spelt('x\0' + line + '\0'))
+        self.assertTrue(named('python tools/x.py build/proof/a'), 'from any checkout')
+        self.assertTrue(named(d + '-ai\\.venv\\python.exe x.py build/proof'))
+        self.assertTrue(named(d + '\\tools\\mednafen.exe --automation build/proof/ipc'), 'the main checkout\'s emulator')
+        self.assertFalse(named(d + '-mp\\.venv\\python.exe x.py build/proof'), 'another worktree\'s')
+        self.assertFalse(named(d + '-ai\\.venv\\python.exe x.py build/proof2'))
+
+    def test_a_check_clears_before_it_refuses(self):
+        top = self.unit('a', 13)
+        self.file(top, 'dump.bin', size=5_000_000, days=1)
+        self.age(top, 1)
+        self.file(self.main, 'build', 'housekeep.on')
+        cache = os.path.join(self.main, 'build', 'disk_cap.json')
+        with mock.patch.object(disk_cap, 'STOP_GB', 4_500_000 / disk_cap.GB), mock.patch.object(hk, 'running', lambda: 'x'):
+            self.assertEqual(disk_cap.check(self.trees, cache), 0)
+            self.file(self.main, 'build', 'b', 'dump.bin', size=5_000_000)
+            os.remove(cache)            # else the count just made still holds
+            self.assertEqual(disk_cap.check(self.trees, cache), 1)
+
+    def test_a_check_starts_a_run_once_an_hour(self):
+        self.file(self.main, 'build', 'x', 'y')
+        cache = os.path.join(self.main, 'build', 'disk_cap.json')
+        with mock.patch.object(hk.subprocess, 'Popen') as started:
+            hk.start_if_due(self.trees)
+            self.assertEqual(started.call_count, 0, 'not switched on')
+            self.file(self.main, 'build', 'housekeep.on')
+            for _ in range(3):
+                hk.start_if_due(self.trees)
+            self.assertEqual(started.call_count, 1)
 
     def step(self, name, days, *blobs):
         steps = os.path.join(self.main, 'build', 'steps')

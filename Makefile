@@ -171,7 +171,7 @@ endif
 # (car_pictures.py, name_pictures.py) are apart from it, and quick.
 # tools/steps.py runs them all in one process, for starting Python 27 times took longer than most.
 # No test runs here, so none holds a disc up: they are in make check.
-# First, tools/housekeep.py clears old named discs and test output, and tools/disk_cap.py stops the build when
+# First, tools/housekeep.py has what old tests left cleared in the background, and tools/disk_cap.py stops the build when
 # Daytona is near its 50 GB on this PC (docs/disk.md).
 disc: extract build/attract/dusa_cars.npz build/attract/course_vis.npz $(MAIN) $(RACE) $(MENU) $(NAME_BIN) $(BACKUP_BIN) $(RESULT2P_BIN) $(ENDING_BIN) $(TUNING) $(SOUND)
 	@$(PY) tools/steps.py tools/housekeep.py --if-due \

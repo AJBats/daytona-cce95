@@ -1,6 +1,6 @@
 """Keeps everything Daytona under 50 GB on this PC: the folder that holds this repo, its worktrees and
-saturn-daytona-cce-re, C:\\Users\\albat\\Projects\\daytona (Alan's rule, 2026-12-22). It only counts; it
-never deletes.
+saturn-daytona-cce-re, C:\\Users\\albat\\Projects\\daytona (Alan's rule, 2026-12-22). It counts, and has
+tools/housekeep.py clear what tests left behind: every hour, and before anything is refused.
 
     disk_cap.py               what each folder really uses, and the largest folders under build/
     disk_cap.py --check       before something that writes a lot (make disc, hw.py record and every emulator started
@@ -196,8 +196,18 @@ def check(trees, cache):
             state = old
             if time.time() - os.path.getmtime(cache) >= CACHE_S:
                 count_behind(cache)
+    import housekeep                    # it imports this module
     if not state or full(state):
         state = fresh(trees, cache)
+        if full(state) and housekeep.switched_on(trees[0]):
+            print('disk_cap: no room; clearing what tests left behind first')
+            try:
+                housekeep.sweep(trees, False, state=state)
+            except Exception as e:      # then what is there decides
+                print(f'disk_cap: the clearing stopped: {type(e).__name__}: {e}')
+            state = fresh(trees, cache)
+    else:
+        housekeep.start_if_due(trees)
     used = state['total'] / GB
     for tree in trees[1:]:
         own = own_use(state, tree)
