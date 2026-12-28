@@ -58,6 +58,7 @@ import sys
 import time
 
 sys.path.insert(0, os.path.dirname(__file__))
+import emulators  # noqa: E402
 import record_replay  # noqa: E402
 
 PROJ = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
@@ -305,16 +306,16 @@ def record(game, state, script, frames, out, mix):
     print(f'{os.path.basename(out)}: off {" ".join(off) or "nothing"}; {os.path.getsize(out)} bytes')
 
 
-def start(game, env, extra=()):
+def start(game, env, extra=(), played=False):
     """A Mednafen of our own on a new IPC dir, ready for commands."""
     ipc = os.path.join(BUILD, time.strftime(f'soundlab_ipc_{game}_%H%M%S_{os.getpid()}'))
     os.makedirs(ipc)
     # no frameskip: automation (input playback, mem_sample, the frame count)
     # only runs on drawn frames, so a skipped frame under load would shift
     # the replay's inputs against the game and drop a trace sample
-    proc = subprocess.Popen([EXE, '--sound', '1', '-video.frameskip', '0', *extra,
-                             '--automation', ipc, CUES[game]],
-                            env=env, cwd=PROJ, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    proc = emulators.start([EXE, '--sound', '1', '-video.frameskip', '0', *extra,
+                            '--automation', ipc, CUES[game]], 'soundlab', played,
+                           env=env, cwd=PROJ, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     ack = os.path.join(ipc, 'mednafen_ack.txt')
     deadline = time.time() + 60
     while not (os.path.exists(ack) and 'ready' in open(ack).read()):
@@ -326,7 +327,7 @@ def start(game, env, extra=()):
 
 def play(game, state, mix, saved):
     """A second, audible emulator for A/B listening: the state, the lab, running."""
-    _, ipc = start(game, dict(os.environ, MEDNAFEN_ALLOWMULTI='1'))
+    _, ipc = start(game, dict(os.environ, MEDNAFEN_ALLOWMULTI='1'), played=True)
     m = Mednafen(ipc)
     m.send(f'load_state {os.path.abspath(state)}', 'ok load_state')
     parts, off = install(m, game, mix)

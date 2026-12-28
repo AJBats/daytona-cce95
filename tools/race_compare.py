@@ -49,6 +49,7 @@ os.environ.setdefault('BOT_HOME', os.path.join(ROOT, 'build', 'race_compare_home
 os.environ.setdefault('BOT_MDFN_ARGS', '-nothrottle 1')
 sys.path.insert(0, os.path.join(ROOT, 'tools'))
 import bot_med  # noqa: E402
+import emulators  # noqa: E402
 import main_syms  # noqa: E402
 import race_ml  # noqa: E402
 from bot_med import Mednafen  # noqa: E402
@@ -215,7 +216,8 @@ def drive(link, course, n):
 
 def race(discs, moves, out, scene, course, buttons=None):
     """An Arcade race on the course, from boot, on the buttons, or on the driver's on A for 1500 ticks."""
-    links = [Link(cue, os.path.join(out, f'med_{d}')) for d, cue in zip('AB', discs)]
+    with emulators.together(2, 'race_compare'):
+        links = [Link(cue, os.path.join(out, f'med_{d}')) for d, cue in zip('AB', discs)]
 
     def both(fn):
         return race_ml.parallel(lambda i: fn(links[i], 'AB'[i]), [0, 1])
@@ -362,7 +364,8 @@ def shifted(k, clock, before, first, n, want, shot):
 def attract(discs, moves, out, cce, demos):
     scene = 'attract_cce' if cce else 'attract_dusa'
     here = [lambda a: a, lambda a: int(moves.follow(np.array([a], np.uint32))[0])]
-    meds = [Stops(cue, out, d, here[i](DEMO_TICK)) for i, (d, cue) in enumerate(zip('AB', discs))]
+    with emulators.together(2, 'race_compare'):
+        meds = [Stops(cue, out, d, here[i](DEMO_TICK)) for i, (d, cue) in enumerate(zip('AB', discs))]
 
     def run(i):
         k, d = meds[i], 'AB'[i]
@@ -450,9 +453,10 @@ def two(discs, moves, out, frames=1500):
     """Two players, frame by frame: the fast link has one pad, and so has Mednafen's `input`, so both
     pads' buttons are played back from a script (input_playback)."""
     meds = []
-    for d, cue in zip('AB', discs):         # a home each: B mustn't boot with A's saves
-        bot_med.HOME = os.path.join(os.path.abspath(out), f'home2_{d}_{os.getpid()}')
-        meds.append(Mednafen(cue, os.path.join(out, f'med2_{d}')))
+    with emulators.together(2, 'race_compare'):
+        for d, cue in zip('AB', discs):     # a home each: B mustn't boot with A's saves
+            bot_med.HOME = os.path.join(os.path.abspath(out), f'home2_{d}_{os.getpid()}')
+            meds.append(Mednafen(cue, os.path.join(out, f'med2_{d}')))
 
     def run(i):
         m, d = meds[i], 'AB'[i]
