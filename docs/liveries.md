@@ -214,7 +214,11 @@ picks the names. EMCAR01, the car of a race without computer's cars, stays CCE's
 
   VDP1's memory is tightest on Desert City in a linked race with the computer's cars: 2.1 KB free with CCE's paint, 1.1 KB with
   DUSA's (docs/ram_map.md). 19's pictures must not outgrow CCE's by more than that. drone_paint.py stops the build if one does (ROOM).
-  That is worked out from the files' sizes; a linked race with this paint hasn't been played.
+  Raced on two linked Mednafens (2026-12-28) with two of the biggest player's cars: 1,092 bytes free, none of the cars' textures
+  overwritten, no late lists.
+- **A linked race with another paint on each console** stays in step: the players' and the computer's cars are in the same places on
+  all 326 ticks compared on Desert City and all 700 on Three Seven. Compare it with a sample every frame: one a tick can
+  catch a console between the players' step and the computer's cars', which looks like a tick's lead.
 - **Speed.** The same drive with each paint, in Mednafen with the Saturn's timing (tools/cpu_med.py): Three Seven 400 ticks, Sea-Side
   and Desert City 250 each. VDP1's share of a frame, CCE's paint then DUSA's: 80.6 and 80.6%, 61.0 and 61.0%, 71.8 and 71.7%. No tick was
   late with either. One list was drawn late on Three Seven, the same one with both. The Saturn hasn't run it.
