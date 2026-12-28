@@ -38,3 +38,14 @@ words. Nine settings fit at LINE_STEP 4 with EXIT below them, more at 3.
 
 src/race/hud/speed_unit.s turns the km/h that draw_speed gets into mph, to the nearest, and picks the sign.
 CCE's HUD has an mph sign beside its Km/h one, which nothing used.
+
+## Checked
+
+2026-12-28, in Mednafen, each from a fresh boot; not yet on a Saturn:
+
+- Every row stepped, and the way into the Sound and Key Config pages and back, with nothing left on the screen.
+- RANDOM, MPH and the CCE coach come back after a power cycle.
+- A save of the build before this page, its attract on CCE, loads: CCE on the page, the other rows at their first value.
+- MPH in a one-player and a two-player race.
+- RANDOM through seven demos on all five courses: CCE, CCE, ORIGINAL four times, CCE, with each one's own song.
+- make test (the driving test's 66 drives the same) and make check.
