@@ -477,9 +477,9 @@ def start_if_due(trees):
     """Starts a run in a process of its own, that nobody waits for, if one is due. Never stops its caller."""
     try:
         if switched_on(trees[0]) and due(trees[0]):
+            # at normal priority: below it, a PC full of builds and tests never lets it run
             subprocess.Popen([sys.executable, os.path.abspath(__file__)], stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL,
-                             stderr=subprocess.DEVNULL, creationflags=getattr(subprocess, 'CREATE_NO_WINDOW', 0) |
-                             getattr(subprocess, 'BELOW_NORMAL_PRIORITY_CLASS', 0))
+                             stderr=subprocess.DEVNULL, creationflags=getattr(subprocess, 'CREATE_NO_WINDOW', 0))
     except OSError:
         pass
 

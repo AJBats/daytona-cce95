@@ -162,9 +162,10 @@ def count_behind(cache):
     """Counts again in a process of its own, that nobody waits for."""
     try:
         os.utime(cache)                 # the next --check needn't start another
+        # at normal priority: below it, a PC full of builds and tests never lets it run
         subprocess.Popen([sys.executable, os.path.abspath(__file__), '--count'], stdin=subprocess.DEVNULL,
                          stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
-                         creationflags=getattr(subprocess, 'CREATE_NO_WINDOW', 0) | getattr(subprocess, 'BELOW_NORMAL_PRIORITY_CLASS', 0))
+                         creationflags=getattr(subprocess, 'CREATE_NO_WINDOW', 0))
     except OSError:
         pass
 
