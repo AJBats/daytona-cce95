@@ -7,23 +7,50 @@ right in car select switches to CCE's own car. The style reference is
 DUSA's 39 rival liveries (tools/drone_sheet.py, build/cars/drones.png;
 docs/car_model.md, "DUSA's drones").
 
-All seven are done, in borrowed art (below), each the user's pick of
-three colourings (2026-10-29; `PICKS`):
+The seven were painted afresh on 2026-12-28 (tools/team_liveries.py), for
+the user found the first ones "not iconic like the 95 hornet":
 
-| car | automatic | manual |
-|---|---|---|
-| Gallop #27 | Derby: navy sides, white top, CCE's horseshoe in black with its red bars, white 27 | Rosette: red sides, white top, the horseshoe and lettering in navy |
-| Max #2 | Spearmint: teal, white top, red MAX | Citrus: yellow, teal top |
-| Phoenix #8 | Firebird: black, the fireball, red PHOENIX, yellow 8, red lower body | Ember: red sides, black top, a gold fireball and 8 |
-| Oriole #16 | Nightjar: black, yellow top, red 16 | Robin: orange, yellow top, black 16 |
-| Magic #33 | Emerald: green, white top, CCE's star, red 33 | Conjurer: black, green top, white 33 |
-| Wolf #41 | Timber: red, white top, white 41 | Midnight: black, red top |
-| Balance #99 | Scales: white, orange lower body, red 99 | Inkwell: black, white top, orange 99 |
+| car | automatic | manual | trunk |
+|---|---|---|---|
+| Gallop #27 | white top, blue sides, red 27 | red top, white sides, blue 27 | Stirrup Syrup, an old tin's oval label |
+| Max #2 | yellow top, teal sides, red 2 | teal top, pink sides, yellow 2 | Kerplow Gum, a comic-book bang |
+| Phoenix #8 | black top, red sides, yellow 8 | magenta top, orange sides, white 8 | Cinder Salsa, on a burning chili pepper |
+| Oriole #16 | yellow top, black sides, red 16 | orange top, blue sides, white 16 | Warble, the trunk a portable radio |
+| Magic #33 | green top, black sides, red 33 | blue top, black sides, red 33 | Hocus Cola, script over a flag |
+| Wolf #41 | red top, purple sides, white 41 | silver top, purple sides, yellow 41 | Howler Coffee, script over a flag |
+| Balance #99 | white top, orange sides, red 99 | blue top, white sides, orange 99 | Wobble Jelly, toppling letters |
 
 The Wolf keeps CCE's 41, the number DUSA's Hornet carries: changing it
 would mean changing CCE's own car too, which is kept as CCE shipped it.
 
-## Paint (tools/liveries.py)
+How the user settled the style, on the Wolf and the Magic: version 1
+(tools/crests.py) gave each car a mascot and an invented sponsor, as the
+Hornet has; its colours and trunks were liked, its mascots looked "AI art
+gen". Version 2 (tools/plain_liveries.py, CARS) was Sega's own art and
+nothing else. The cars are version 2's art with version 1's trunks, the
+Wolf in version 1's colours and the Magic in version 2's, and:
+
+- **Hood:** CCE's wordmark, taken from its trunk where nothing covers it,
+  and its emblem (horseshoe, fireball, stars, triangle), big, in flat
+  colours and hard pixels with a black or white line round them. The only
+  shading is a checkered step, as DUSA airbrushes.
+- **Number:** straight on the paint, no panel behind it; the Wolf's is
+  DUSA's own 41, the others are drawn after it (`crests.digit`).
+- **Trunk:** a made-up product of another trade. The user wanted the
+  script-and-flag kind on two cars only, so the other five are each sold
+  in their own way.
+- **Rear quarters:** the name is drawn to the panels' real shape
+  (`on_quarter`). The wheel arch cuts them on a slant and they narrow to the
+  tail, so letters drawn square in the texture bent at the crease ("really
+  breaks up"); each texel now takes what lies at its own place on the car.
+- **The pictures** (car select, name entry, the hood in view 1) show the car
+  bigger than a race does, so they draw the same art four times finer, its
+  diagonal steps cut and its checkers blended (`smooth`).
+
+The first set, in borrowed art (below), stays in tools/liveries.py for
+tools/livery_candidates.py. They were the user's picks of 2026-10-29.
+
+## Paint (tools/liveries.py, tools/team_liveries.py)
 
 A paint is the DUSA body's textures as 4bpp pixels plus 29 16-colour
 tables, the same layout for every car on DUSA's body, so they all share
@@ -48,7 +75,7 @@ liveries, at most 16 pairs a table, so both versions of a car draw the
 same shapes in different colours. The door is two groups because DUSA's
 own door (three textures on three tables) has 18 colour pairs.
 
-The Gallop's paint is DUSA's own. A '95 paint recolours DUSA's manual
+The Hornet's paint (DUSA's Gallop) is DUSA's own. A '95 paint recolours DUSA's manual
 tables 2-7 by role (reds to the body colour, yellows to the panel colour,
 table 3's greys to the lower body's, each keeping its brightness step; the
 tail lights keep theirs and the side window's net takes the scheme's) and
@@ -62,7 +89,7 @@ front to back on each side.
 `liveries.py <dusa dir> <cce dir> <png>` renders every paint in both
 versions.
 
-### Borrowed art (2026-10-28)
+### Borrowed art (2026-10-28, replaced 2026-12-28)
 
 The first liveries were drawn in code (polygon emblems, numbers built
 from rectangles after DUSA's 41, Windows fonts without smoothing), and
@@ -160,7 +187,7 @@ table of the directory holds 432 (docs/main_source.md); CCE's held 256.
 - **is_dusa** (060334FC) reads a byte a car (`bodies`, in car_choice.s's
   cave at 0603CC54): 0 CCE's car only, 1 DUSA's body or CCE's as chosen
   (the Hornet and the '95 cars), 3 DUSA's body always (the secret car).
-  car_convert.py checks the table against liveries.NINETY_FIVE.
+  car_convert.py checks the table against team_liveries.CARS.
 - **car_number** gives 9 for a car on DUSA's body, so the load takes
   PLCAR09.MDL (29 in 2P) and patches/livery.s copies the manual tables.
 - **tex_load** (0603C734) runs in the TEX load's place (literal at

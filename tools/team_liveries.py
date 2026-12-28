@@ -182,14 +182,23 @@ def _with(trunk, number):
 
 
 def magic(src, base):
-    hood, roof, trunk, door, _, tail = pl.magic_maps(src, base)
+    hood, roof, trunk, door, _, _ = pl.magic_maps(src, base)
+    word = pl.magic_word(src)
+    m = hard(word, 57, 14, 0.45)
+    m = m | np.pad(m, ((0, 0), (1, 0)))[:, :-1]     # its thin strokes at least two texels wide, or the race drops them
+    tail = pl.tail_ground()
+    for k, role in enumerate((C3, C2, C1)):
+        tail[1 + 2 * k:2 + 2 * k, 4:92] = role
+    put(tail, m, 20, 8, WHITE)
+    for x in (10, 86):
+        edged(tail, pl.star(tail.shape, x, 16, 6), 0, 0, C3, BLACK)
 
     def climbing(cv, along):                    # CCE's three stripes, climbing to the tail
         for k, role in enumerate((C3, C2, C1)):
             for q, a in enumerate(along):
                 y = 13 + 3 * k - round(min(a, 96) * 0.115)
                 cv[y:y + 2, q] = role
-    return hood, roof, trunk, door, sides_of(pl.magic_word(src), climbing, box=(1.63, 2.335, -0.14, 0.085), bold=0.09), tail
+    return hood, roof, trunk, door, sides_of(word, climbing, box=(1.63, 2.335, -0.14, 0.085), bold=0.09), tail
 
 
 FIRE = (C1, C2, C3, C4, C5)
@@ -220,7 +229,7 @@ def phoenix(src, base):
                 if a > 12 + 7 * k:
                     cv[2 + 2 * k:4 + 2 * k, q] = role
     sides = sides_of(word, trail)
-    return hood, *_with(np.zeros((40, 80), int), numbers(base, '8', *ONE)), sides, tail_of(word, 52, 13, 0.45, (C4, C3, C2))
+    return hood, *_with(np.zeros((40, 80), int), numbers(base, '8', *ONE)), sides, tail_of(word, 76, 14, 0.45, (C4, C3, C2))
 
 
 
@@ -369,8 +378,8 @@ def salsa():
     mid = 25.5 + 7.5 * np.sin(np.pi * (0.12 + 0.88 * t)) - 5 * t ** 3 * 1.6
     half = 6.6 * np.clip(1 - t ** 2.6, 0, 1) ** 0.7 * np.clip(0.55 + 3 * t, 0, 1)
     body = poly((40, 80), [*zip(x, mid - half), *zip(x[::-1], (mid + half)[::-1])])
-    flame = poly((40, 80), [(63, 30), (62, 22), (66, 25), (66, 16), (70, 21), (73, 12), (74, 20), (78, 18), (76, 27), (72, 32), (66, 33)])
-    core = poly((40, 80), [(65, 29), (66, 25), (69, 26), (72, 20), (73, 26), (71, 30), (67, 31)])
+    flame = poly((40, 80), [(63, 30), (62, 22), (66, 25), (67, 20), (70, 23), (73, 17), (75, 23), (78, 21), (76, 27), (72, 32), (66, 33)])
+    core = poly((40, 80), [(65, 29), (66, 25), (69, 26), (72, 23), (73, 27), (71, 30), (67, 31)])
     stem = poly((40, 80), [(12, 23), (8, 22), (4, 25), (2, 23), (5, 19), (10, 18), (14, 20), (15, 34), (11, 33)])
     edged(cv, flame, 0, 0, T3, BLACK)
     put(cv, core, 0, 0, T1)
@@ -424,7 +433,7 @@ def gum():
 
     edged(cv, bang(1.0), 0, 0, T0, BLACK)
     put(cv, bang(0.80), 0, 0, T1)
-    letters = row('KERPLOW', 'SHOWG.TTF', (20, 18, 17, 17, 17, 18, 20), (0, 0, 0, 0, 0, 0, 0), 2, 76)
+    letters = row('KERPLOW', 'ariblk.ttf', (18, 17, 16, 16, 16, 17, 18), (0,) * 7, 1, 76)
     for (m, x), dy in zip(letters, (2, 0, -1, -2, -1, 0, 2)):     # they swell toward the ends
         edged(cv, m, x, 15 - m.shape[0] // 2 + dy, lit(m, (T2, T3)), BLACK)
     word = lettered('GUM!', 'SHOWG.TTF', 12)

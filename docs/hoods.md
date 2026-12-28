@@ -51,7 +51,7 @@ players each half shows about the top 20 lines, the nose's edge.
 ## Ours
 
 tools/hoods.py renders DUSA's body in a car's '95 paint
-(tools/liveries.py) with the camera CCE's pictures were drawn with. That
+(tools/team_liveries.py) with the camera CCE's pictures were drawn with. That
 camera was fitted to them with CCE's own model in its own paint, flat
 colours, by the hood's outline and its markings (the Hornet's stripe, the
 Gallop's horseshoe, the Wolf's lettering): the eye 1.284 above the ground
@@ -80,7 +80,7 @@ The first pilot's hood looked crunchy (the user, 2026-11-01). Three
 causes, each fixed:
 - The '95 art's glows are dithered (4 x 4 ordered, for the car's 16
   colours per texture); resampled onto the hood the dither turned to grit.
-  The hoods draw the glows blended evenly (tools/liveries.py, smooth).
+  The hoods draw the glows blended evenly (tools/team_liveries.py, smooth).
 - The paint was picked from the nearest texel onto a field about as coarse
   as the art, which skipped and doubled texels along edges. The field is
   now twice as fine and the paint sampled bilinearly, with 4 x 4 rays a
