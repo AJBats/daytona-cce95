@@ -15,7 +15,7 @@ Beta 2 carried both versions of the three songs, 78 minutes, and that disc
 booted as a music CD on a MiSTer and failed on the Fenrir: the Saturn's CD
 block reads the security ring from LBA 299,150 (66:28) on, and drive
 emulators answer only past the image's end (tools/mkdisc.py). One version fits
-with room to spare: 62:37 with '95's, 61:51 with the originals. CCE's remixes
+with room to spare: 64:30 with '95's, 63:44 with the originals. CCE's remixes
 stay on the disc either way.
 
 ## Building one
