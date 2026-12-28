@@ -131,7 +131,11 @@ and R, so with it the songs are in Options only.
 
 The code is src/menu/select/ open_course_song, draw_course_song,
 course_song_step and close_course_song. The names' pictures follow the cars' in
-PICS95.BIN (tools/song_pictures.py).
+PICS95.BIN (tools/song_pictures.py). They are in the course names' lettering
+(tools/course_lettering.py): most letters are cut from CCE's own words on the
+select screens; K, R, Y, A, the apostrophe and the brackets, which none of them
+has, are drawn to match. A name too long for the 33 cells between L and R is
+narrowed to them: The Noisy Roars of Wilderness and the long remix names.
 
 Checked 2026-12-28 in Mednafen, on the default disc: arcade, time attack and
 two-player, forward and back; the pick there after a restart and its track

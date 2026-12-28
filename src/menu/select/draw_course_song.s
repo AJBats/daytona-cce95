@@ -21,7 +21,7 @@ draw_course_song:
     mov.l .L_map_nbg2_draw, r1
     mov.l r3, @-r15
     mov.l r1, @-r15
-    mov #0x2F, r4
+    mov #0x2D, r4
     mov #0x32, r5
     mov #0x57, r6
     mov.l .L_clear_box_draw, r2
@@ -32,12 +32,12 @@ draw_course_song:
     mov.w .L_dim_draw, r6
     mov.w .L_chars_l_draw, r7
     bsr draw_song_picture
-    mov #0x2F, r5
+    mov #0x2D, r5
     mov #0xE, r4
     mov.w .L_dim_draw, r6
     mov.w .L_chars_r_draw, r7
     bsr draw_song_picture
-    mov #0x52, r5
+    mov #0x51, r5
     mov.l .L_shared_course_draw, r1
     mov.b @r1, r0
     mov.l .L_shared_songs_draw, r1
@@ -50,14 +50,14 @@ draw_course_song:
     shll2 r0
     shll r0
     add r14, r0
-    mov.w @(10, r0), r0  /* the name's width: it goes in the middle of the 31 columns between the marks */
-    mov #0x1F, r5
+    mov.w @(10, r0), r0  /* the name's width: it goes in the middle of the 33 columns between the marks */
+    mov #0x21, r5
     sub r0, r5
     shlr r5
     mov.w .L_name_palette_draw, r6
     mov.w .L_chars_name_draw, r7
     bsr draw_song_picture
-    add #0x32, r5
+    add #0x30, r5
 .L_none_draw:
     lds.l @r15+, pr
     mov.l @r15+, r8
@@ -110,9 +110,9 @@ draw_song_picture:
 .L_chars_l_draw:
     .2byte 0x5000
 .L_chars_r_draw:
-    .2byte 0x5200
+    .2byte 0x5120
 .L_chars_name_draw:
-    .2byte 0x5400
+    .2byte 0x5240
     .balign 4
 .L_pics95_draw:
     .4byte PICS95
