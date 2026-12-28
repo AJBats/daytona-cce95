@@ -34,6 +34,7 @@ camera, race and draw hold what the menu shares with the race. asm holds what ha
 | attract_save_slct | keeps the attract choice in the save |
 | bgm_menu | the BGM list with the '95 songs |
 | car_pictures | car select shows a car on DUSA's body, in the livery of the gearbox under the cursor |
+| course_song | L and R pick the course's song on the course select (docs/music.md) |
 | menu_title | DUSA's title on the menu's press-start page |
 | original_music | '95 music by default in a new save (src/name and src/backup have it too) |
 | save_ext_slct | the records file's extra bytes |

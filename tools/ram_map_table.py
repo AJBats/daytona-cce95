@@ -123,8 +123,8 @@ HIGH = [
     (PROGRAM_END, 0x0609FFFF, BACKUP, 'FREE: the room it can grow in.'),
     (0x060A0000, 0x060A3FFF, MENUS, "The BIOS's backup library, unpacked (BACKUP_LIBRARY). The 16 KB are from Sega's manual."),
     (0x060A4000, 0x060AFFFF, MENU, 'FREE: between the library and the pictures.'),
-    (0x060B0000, 0x060D8C97, MENU, "PICS95.BIN (PICS95): the pictures of the cars on DAYTONA USA's bodies, and of src/menu_title.c."),
-    (0x060D8C98, 0x060FFBFF, MENU, 'FREE: behind them.'),
+    (0x060B0000, 0x060DF497, MENU, "PICS95.BIN (PICS95): the pictures of the cars on DAYTONA USA's bodies, and of src/menu_title.c, then the songs' names for the course select."),
+    (0x060DF498, 0x060FFBFF, MENU, 'FREE: behind them.'),
     (0x060A4000, 0x060FFBFF, ('name', 'backup'), 'FREE: behind the library.'),
     (PROGRAM_END, 0x0609AFFF, RESULT, 'FREE: the room it can grow in. The file fills it with zeros.'),
     (0x0609B000, 0x0609B30F, RESULT, 'Our code and tables for the pictures of the cars (OUR_PICTURES_CODE), at the end of the file. From 0609B300 the name of the picture file.'),
@@ -249,7 +249,7 @@ FILES = {'CS2_COL.BIN': (0x00220000, 0x002AA575), 'CS1_COL.BIN': (0x00220000, 0x
          'LINK.DAT': (0x00250000, 0x002F408B), 'XBANDISE.DAT': (0x00250000, 0x002F408B),
          'NAMED.BIN': (0x00220000, 0x00278B8F), 'LOGO2.DAT': (0x00220000, 0x00252433),
          'MES_BG.DAT': (0x00220000, 0x00221AE9), 'MES13.DAT': (0x00240000, 0x00252C93),
-         'END_DATA.BIN': (0x00220000, 0x0025C33B), 'PICS95.BIN': (0x060B0000, 0x060D8C97),
+         'END_DATA.BIN': (0x00220000, 0x0025C33B), 'PICS95.BIN': (0x060B0000, 0x060DF497),
          'DAYTONA.SND': (0x25A0B000, 0x25A7FE93)}
 
 # Room inside the programs' own files: a label, and what lies between it and the next one.

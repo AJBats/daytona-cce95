@@ -144,8 +144,8 @@ and that no two things share a place without saying when.
 | 060A0000 | 060A3FFF | 16 KB | the menu, the name entry, the backup check | The BIOS's backup library, unpacked (BACKUP_LIBRARY). The 16 KB are from Sega's manual. |
 | 060A4000 | 060AFFFF | 48 KB | the menu | **Free:** between the library and the pictures. |
 | 060A4000 | 060FFBFF | 367 KB | the name entry, the backup check | **Free:** behind the library. |
-| 060B0000 | 060D8C97 | 163 KB | the menu | PICS95.BIN (PICS95): the pictures of the cars on DAYTONA USA's bodies, and of src/menu_title.c. |
-| 060D8C98 | 060FFBFF | 156 KB | the menu | **Free:** behind them. |
+| 060B0000 | 060DF497 | 189 KB | the menu | PICS95.BIN (PICS95): the pictures of the cars on DAYTONA USA's bodies, and of src/menu_title.c, then the songs' names for the course select. |
+| 060DF498 | 060FFBFF | 130 KB | the menu | **Free:** behind them. |
 | 060E8EE8 | 060ED0FF | 17 KB | the race | **Free:** behind the models of the largest course. On the others there is far more. |
 | 060ED100 | 060FD273 | 64 KB | the race | Which parts of the course are seen from where, CSn_BLK.BIN (SECTOR_MAP_FILE). Course 2 has the most; the others end before 060F7BB3. *Up to the end of the course at hand.* |
 | 060FC000 | 060FD3FF | 5.0 KB | the race | The practice cars of our driving bot, 512 bytes each (src/bot). *In test builds only, on the short maps.* |
@@ -321,7 +321,7 @@ Nothing in the source uses these, and the recording saw nothing use them. A plac
 | 0609B310 | 060FFBFF | 402 KB | the two-player result | behind the program. |
 | 060A4000 | 060AFFFF | 48 KB | the menu | between the library and the pictures. |
 | 060A4000 | 060FFBFF | 367 KB | the name entry, the backup check | behind the library. |
-| 060D8C98 | 060FFBFF | 156 KB | the menu | behind them. |
+| 060DF498 | 060FFBFF | 130 KB | the menu | behind them. |
 | 060E8EE8 | 060ED0FF | 17 KB | the race | behind the models of the largest course. On the others there is far more. |
 | 060FD274 | 060FD3FF | 396 | the race | behind the largest map. *On course 2.* |
 | 060FFC10 | 060FFFFF | 1008 | all | behind it, to the end of work RAM. |
