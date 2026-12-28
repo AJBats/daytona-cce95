@@ -21,7 +21,7 @@ per-tick *multiplier* m becomes m^(2/3), and a *tick count* ×3/2.
 | 4 | Front wheel angle filter | 0602F0E8 / 0604D780 | DUSA: halve the gap each tick. CCE: same halving at 30 Hz when a flag is set, otherwise no filter | bad conversion / rewritten |
 | 5 | Auto-straighten | ? / 0604D780 | CCE has a state that forces throttle/brake to 0x38 and returns the wheel angle to centre by 0x71C/tick. DUSA also self-straightens on straights (visible on Three Seven); its code not found yet | ? |
 | 6 | Steer scaling | 0602EFF0 / 0604D580 | 0.64 similarity, not decoded | ? |
-| 7 | Engine torque × gearing | 0602F5B6 / 0604DB10 | same torque curve, gear ratios, rpm cap; the automatic's upshift rpm 7400 → 7144 (CMVDATA +0x1630; earlier listed as a rev limit) | ok / **upshifts fixed (patch 32)**: 1→2 at 106 km/h, 2→3 at 173 km/h, as DUSA |
+| 7 | Engine torque × gearing | 0602F5B6 / 0604DB10 | same torque curve, gear ratios, rpm cap; the automatic's upshift rpm 7400 → 7144 (CMVDATA +0x1630; earlier listed as a rev limit) | ok / **upshifts fixed (patch 32)**: 1→2 at 106 km/h, 2→3 at 173 km/h, as DUSA; **Max's and the Wolf's automatic curve has DUSA's top again** (below) |
 | 8 | Pedal curves | same | DUSA table is linear i·0x101, CCE multiplies by 0x101 | ok (identical) |
 | 9 | Brake force split | same | b²·180 front, b²·120 rear in both, *not* rescaled for 30 Hz | ? (needs a matched braking test) |
 | 10 | Slipstream drag | same; CCE detection 0604DD34 | drag ×0.45 → ×0.30 while the tow timer (+0xD6 DUSA, +0x180 CCE) runs. Both start it at 30 ticks when another car is within 30 units ahead; CCE's window is 5° either side of the heading (0604DE2C), DUSA's 10° (0602F4B4, row 30) | retuned → **fixed (patch 31)** |
@@ -91,6 +91,18 @@ CCE car init (06035388), index `+0x168` (from player config 060540B5):
 - 0604D1CC[car·2] → `+0x16C/+0x16E` gains (0x2E0–0x700); the same table for pad and analog
 - 0604D2A0[car·2] → `+0x14C/+0x150`
 - 0604D310[car·4] → `+0x1B2..+0x1B8` wheelspin thresholds (same for all cars)
+
+Torque curves: CCE retouched DUSA's six and added others. Max's and the Wolf's, `torque_curve_2` on
+the automatic, is DUSA's of its car 2 (0604633C), and CCE cut its top when it moved the automatic's upshift from 7400 rpm
+to 7144:
+
+| rpm from | 6912 | 7040 | 7168 | 7296 | 7424 | 7552 |
+|---|---|---|---|---|---|---|
+| DUSA, and ours since 2026-12-28 | 248 | 203 | 129 | 130 | 102 | 43 |
+| CCE | 229 | 143 | 86 | 57 | 43 | 0 |
+
+With DUSA's 7400 (patch 32) and CCE's curve both cars stopped at 246 km/h in 3rd on the flat, and got to 4th only downhill, if at all (GitHub #14).
+Below 6912 the two curves are within 8 of each other, and ours stays CCE's. No other car has this curve.
 
 The index is the config's car byte: 0 Hornet, 1 Gallop, 2 Max, 3 Phoenix,
 4 Oriole, 5 Magic, 6 Wolf, 7 Balance, 8 the secret car, 9 and 10 the
