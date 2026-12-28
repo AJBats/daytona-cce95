@@ -2,7 +2,7 @@
  * Entering the three initials, by entry_state: a letter flies in at the start, left and right turn
  * the ring (8, 9), a button takes the letter in front (0A) or takes the last one back, and at three
  * the ring turns to the end sign (0B, 0C). No initial entered stands as a full stop, and S, E, X
- * becomes M, A, X. Returns 1 when done. */
+ * becomes M, A, X. Each letter taken is spoken (say_letter). Returns 1 when done. */
     .global enter_initials
 enter_initials:
     mov.l r14, @-r15
@@ -407,8 +407,10 @@ enter_initials:
     mov.b r3, @r14
     mov.l .L_letter_taken_06028724, r3
     mov.l r2, @r3
-    bra .L_0602887E
+    bsr say_letter
     mov.b r1, @r13
+    bra .L_0602887E
+    nop
 .L_060286A6:
     mov.l .L_pool_06028718, r3
     mov.w .L_wpool_06028716, r2

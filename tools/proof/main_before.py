@@ -39,11 +39,11 @@ CHANGED = {
     'asm/DAT_06008D88.s': (ALIGNED, '62d84de802c5ec7b2f3340a97d5320e3f6ed7465'),
     'asm/DAT_06008EDC.s': (ALIGNED, '3679a70d7e2458c7038c449cfea3ac1ff654bc7b'),
     'asm/DAT_06010AB8.s': ('the same data, with DAT_06011AC4.s and DAT_0601315C.s, which stood behind it, joined to it, and '
-                           'the control of the coach\'s song 24, in the place of a byte of filler',
-                           'b2fb7d55842ad4c583e7732c43defdac1d922636'),
+                           'the control of the coach\'s song 24, in the place of a byte of filler; and the name of LETTERS.SND',
+                           '36036175fa06b08ac6eb0429f655ed36db3f1143'),
     'asm/DAT_06013D20.s': (ALIGNED, '08cc7bfb59dc736997fdeff9e44bad956b97c97f'),
-    'asm/DAT_06019788.s': ('the same data, with DAT_06019794.s, which stood behind it, joined to it',
-                           '5013826cde9be2476fb84448418beb1935a90e0a'),
+    'asm/DAT_06019788.s': ('the same data, with DAT_06019794.s, which stood behind it, joined to it; and the '
+                           'map of sound set 8, the name entry\'s', 'eda3aacc9072e426be50b2104b6297b04f45cbcb'),
     'gfs/unused_gfs_amount_in.s': ('two constants that stood behind load_attract_half are here now',
                                    'b3bdb0486229459c84043bae865baadc96b7383e'),
     'load/init_files.s': ('the list of the disc\'s files holds 432, not 256; it runs at the start only',
@@ -58,6 +58,14 @@ CHANGED = {
                                 'db64c649bf6dabd852208101520c717459c2ac78'),
     'main/print_exception.s': ('CCE\'s own again; the crash screen takes its place',
                                '8d5665aaf49ae318d31c7c3bb71e8c2c56ff7ea8'),
+    'program/next_program.s': ('the name entry loads sound set 8, not 2; the rest is the same',
+                               '51e28997e407bd1aaac61481893b7381e8f6c7f9'),
+    'sound/load_sounds.s': ('sound set 8, the name entry\'s, beside the others, which load as they did',
+                            'bf3ad13d7706af1a188223579c53ef2c43b351de'),
+    'sound/play_sound.s': ('sound set 8 has set 2\'s controls; the others are as they were',
+                           '827be9c1a73d985e343f9fa4969529dbe7246efe'),
+    'sound/send_sound_command.s': ('the address of LETTERS.SND\'s name beside GOAL.SND\'s; the code is the same',
+                                   'f9c2bf3a17c415aae3692ec85505b7ac8c8e60c5'),
 }
 
 

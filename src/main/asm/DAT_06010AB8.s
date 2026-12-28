@@ -264,6 +264,8 @@ font_bits:
 sddrvs_tsk_name:
     .asciz "SDDRVS.TSK"
     .byte 0xFF
+letters_snd_name:
+    .asciz "LETTERS.SND"
 daytona_snd_name:
     .asciz "DAYTONA.SND"
 dayt2pm_snd_name:

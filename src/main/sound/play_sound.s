@@ -25,6 +25,8 @@ play_sound:
     bt/s .L_0600798A
     mov r0, r5
     mov r5, r0
+    cmp/eq #0x8, r0  /* the name entry's, with set 2's controls */
+    bt .L_0600798A
     cmp/eq #0x7, r0
     bf .L_0600798E
 .L_0600798A:
