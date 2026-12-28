@@ -7,6 +7,15 @@ Builds are not what fills the disk: one built again into the same folder takes n
 35 MB, its audio tracks being hard links to the rips. Tests are: memory dumps, pictures, recordings, states. From 25 to
 28 December 2026 they left 10.4 GB, and 9 GB of it had not been written to for over 12 hours.
 
+## The main folder stays on main
+
+`DaytonaDecompV2` is where finished work comes together, and where Alan pushes to GitHub from. It stays on `main`, with
+nothing uncommitted in it. Work goes on in a worktree beside it (`git worktree add ../DaytonaDecompV2-NAME -b NAME main`)
+and is merged into `main` when it is finished. Only Alan pushes.
+
+`tools/mednafen` there shows as changed: every worktree's emulator is built from its branch `link`, which is newer than
+the commit `main` names. Don't commit that until `link` is on the emulator's GitHub, or a fresh clone can't fetch it.
+
 ## What goes by itself
 
 `tools/housekeep.py` looks at the whole `build/` folder of every checkout, wherever in it a tool put something.
