@@ -175,6 +175,26 @@ class Case(unittest.TestCase):
         with open(os.path.join(top, 'FROM_SATURN.txt')) as f:
             self.assertEqual(f.read(), 'shot.png\n')
 
+    def test_a_recording_goes_once_its_question_is_answered(self):
+        result = self.file(self.main, 'docs', 'x.md')
+        top = self.unit('scratch/a', 40, 'shot.png', 'run.mkv', 'photos_hw/1.png', 'photos_hw/go.py', 'dump.bin')
+        self.file(top, 'FROM_SATURN.txt')
+        with open(os.path.join(top, 'FROM_SATURN.txt'), 'w') as f:
+            f.write('shot.png\n')
+        kept, alans = self.unit('kept_hw', 40), self.unit('alan_hw', 40)
+        self.file(kept, 'KEEP')
+        with mock.patch.object(hk, 'running', lambda: 'x'), mock.patch('builtins.print') as said:
+            hk.answered([top], self.trees, os.path.join(self.main, 'docs', 'none.md'), False)
+            hk.answered([top], self.trees, os.path.join(top, 'dump.bin'), False)
+            self.assertEqual(len(self.left(top)), 6, 'no answer written')
+            hk.note_waiting(self.trees)
+            hk.tell_waiting(self.trees)
+            self.assertIn('kept_hw', str(said.mock_calls))
+            self.assertIn(os.path.basename(top), str(said.mock_calls))
+            hk.answered([top, kept, alans, os.path.join(self.main, 'build')], self.trees, result, False)
+        self.assertEqual(self.left(top), ['dump.bin', 'photos_hw/go.py'])
+        self.assertEqual((self.left(kept), self.left(alans)), (['KEEP', 'dump.bin'], ['dump.bin']))
+
     def test_keep(self):
         day = lambda n: time.strftime('%Y-%m-%d', time.localtime(time.time() + n * DAY))
         cases = {'plain': ('', 1, True), 'plain_old': ('', 8, False), 'dated': (f'until {day(2)}: for a look', 1, True),

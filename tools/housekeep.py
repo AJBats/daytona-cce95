@@ -5,6 +5,8 @@
     housekeep.py --if-due     starts a run in the background if the last was over an hour ago: make disc and
                               tools/disk_cap.py --check do, so every build and every emulator start does
     housekeep.py done DIR...  a test is finished: its raw output goes now, whatever its age
+    housekeep.py answered PATH... --result FILE
+                              what these recordings of the Saturn were made for is answered, and FILE says how: they go now
 
 Nothing is ever removed unless the main folder has a file build/housekeep.on: without it every run is a dry run.
 
@@ -23,8 +25,9 @@ What stays:
   - A folder with a file KEEP in it, first line `until 2027-01-31: why`. It holds HOLD_DAYS at most from when it was written,
     unless that line says it is Alan's; without a date UNDATED_DAYS.
   - Files and folders whose name starts with alan or user: theirs.
-  - What the real Saturn showed, for only the Saturn can show it again: files listed in a FROM_SATURN.txt beside them
+  - What the real Saturn showed, until `answered` says its question is: files listed in a FROM_SATURN.txt beside them
     (tools/hw.py lists what it saves), files and folders with the word hw or saturn in their name, and OBS's .mkv.
+    Every build and emulator start in a checkout names those it still has, for whoever made them.
   - What was there before SINCE, when Alan switched this on: a folder made before it with all it holds, and any file.
   - A folder that a running program names, or that holds a git checkout, and a file that is open.
 Other checkouts are in use meanwhile: a file that goes between being listed and being looked at is passed over, a folder
@@ -70,16 +73,37 @@ NOTES = SCRIPTS | set('.s .inc .txt .log .csv .json .jsonl .html .sha1'.split())
 THEIRS = re.compile(r'(alan|user)', re.I)
 SATURN = re.compile(r'(?<![a-z])(hw|saturn)(?![a-z])|\.mkv$', re.I)
 SATURN_LIST = 'FROM_SATURN.txt'
+WAITING = 'housekeep.saturn.json'         # in the main folder's build: a checkout's recordings with no answer yet
 
 
-def valued(folder):
-    """A test of a name in the folder: whether it is someone's own or from the real Saturn, and never goes by itself."""
+def saturn_in(folder):
+    """A test of a name in the folder: whether the real Saturn showed it."""
     try:
         with open(os.path.join(folder, SATURN_LIST), encoding='utf-8', errors='replace') as f:
             listed_there = {SATURN_LIST, *f.read().splitlines()}
     except FileNotFoundError:
         listed_there = ()
-    return lambda name: bool(THEIRS.match(name) or SATURN.search(name) or name in listed_there)
+    return lambda name: bool(SATURN.search(name) or name in listed_there)
+
+
+def valued(folder):
+    """A test of a name in the folder: whether it is someone's own or from the real Saturn, and never goes by itself."""
+    saturn = saturn_in(folder)
+    return lambda name: bool(THEIRS.match(name)) or saturn(name)
+
+
+def recordings(path, inside=False):
+    """[(path, stat)] of what the Saturn showed in a folder, or the file itself: all of it but notes when inside such a
+    folder. Nothing of someone's own."""
+    if THEIRS.match(os.path.basename(path)):
+        return []
+    inside = inside or saturn_in(os.path.dirname(path))(os.path.basename(path))
+    st = os.lstat(path)
+    if is_link(st):
+        return []
+    if not stat.S_ISDIR(st.st_mode):
+        return [(path, st)] if inside and not is_note(path, st, NOTES) else []
+    return [r for e, _ in listed(path) for r in recordings(e.path, inside)]
 
 
 def is_link(st):
@@ -406,6 +430,7 @@ def sweep(trees, dry, now=None, commands=None, state=None):
         gone.append((path, size, reason))
     if not dry:
         log(trees[0], gone)
+        note_waiting(trees)
     return gone, stay
 
 
@@ -456,6 +481,87 @@ def done(folders, trees, dry):
     return gone
 
 
+def answered(paths, trees, result, dry):
+    """What recordings of the Saturn were made for is answered: they go now. A KEEP or a program using them holds them."""
+    gone, commands = [], running()
+    if not os.path.isfile(result) or not os.path.getsize(result) or \
+            any(disk_cap.inside(os.path.abspath(result), os.path.join(t, 'build')) for t in trees):
+        print(f'housekeep: {result} holds no answer that lasts: write it in docs/ or OPEN_ISSUES.md first')
+        return gone
+    for path in map(os.path.abspath, paths):
+        tree = next((t for t in trees if disk_cap.inside(path, os.path.join(t, 'build'))), None)
+        rel = os.path.relpath(path, os.path.join(tree, 'build')).split(os.sep) if tree else ['.']
+        if rel in (['.'], ['scratch']) or rel[0] in PRODUCTS - {'scratch'} or rel[0].startswith('mednafen_') or \
+                any(THEIRS.match(r) for r in rel) or not os.path.exists(path):
+            print(f'housekeep: {path} is no recording in a test\'s folder under a checkout\'s build/, left alone')
+            continue
+        above = [os.path.join(tree, 'build', *rel[:n + 1]) for n in range(len(rel))]
+        why = next(filter(None, (held(a, time.time()) for a in above)), None) or \
+            (None if commands else 'the running programs can\'t be listed') or \
+            ('a running program names it' if any(named(a, tree, commands) for a in above if a != os.path.join(
+                tree, 'build', 'scratch')) else None)
+        if why:
+            print(f'housekeep: {path} stays: {why}')
+            continue
+        files = recordings(path, any(saturn_in(os.path.dirname(a))(os.path.basename(a)) for a in above[:-1]))
+        if not dry:
+            files = drop_files(files)
+            for folder in {os.path.dirname(p) for p, _ in files}:
+                unlist(folder)
+            if os.path.isdir(path):
+                prune(path)
+        gone.append((path, own_size(files), f'{len(files)} files, answered in {result}'))
+    if gone and not dry:
+        log(trees[0], gone)
+    return gone
+
+
+def unlist(folder):
+    """Takes the names of files that have gone out of its FROM_SATURN.txt."""
+    path = os.path.join(folder, SATURN_LIST)
+    if os.path.exists(path):
+        with open(path, encoding='utf-8') as f:
+            left = [n for n in f.read().splitlines() if os.path.exists(os.path.join(folder, n))]
+        if left:
+            with open(path, 'w', encoding='utf-8') as f:
+                f.write('\n'.join(left) + '\n')
+        else:
+            os.remove(path)
+
+
+def note_waiting(trees):
+    """Writes down, for each checkout, the recordings of the Saturn made since SINCE that have no answer yet."""
+    waiting = {}
+    for tree in trees:
+        for top in (os.path.join(tree, 'build'), os.path.join(tree, 'build', 'scratch')):
+            for e, _ in listed(top):
+                if top.endswith('build') and (e.name in PRODUCTS or e.name.startswith(('mednafen_', 'housekeep.'))):
+                    continue
+                try:
+                    found = [(p, st) for p, st in recordings(e.path) if born(st) >= SINCE]
+                except OSError:
+                    continue
+                if found:
+                    waiting.setdefault(norm(tree), []).append((e.path, own_size(found), max(st.st_mtime for _, st in found)))
+    path = os.path.join(trees[0], 'build', WAITING)
+    with open(f'{path}.{os.getpid()}', 'w', encoding='utf-8') as f:
+        json.dump(waiting, f)
+    os.replace(f'{path}.{os.getpid()}', path)
+
+
+def tell_waiting(trees):
+    """Says which recordings this checkout has with no answer yet, those of the last day aside."""
+    try:
+        with open(os.path.join(trees[0], 'build', WAITING), encoding='utf-8') as f:
+            mine = json.load(f).get(norm(disk_cap.REPO), [])
+    except (OSError, ValueError):
+        return
+    for path, size, last in mine:
+        if time.time() - last > DAY and os.path.exists(path):
+            print(f'housekeep: {path} has recordings of the Saturn ({size / 1e6:.0f} MB) with no answer yet. Is their question '
+                  f'answered? Write the result in docs/, then: tools/housekeep.py answered {path} --result docs/FILE.md')
+
+
 def due(main_tree):
     stamp = os.path.join(main_tree, 'build', 'housekeep.swept')
     try:
@@ -482,6 +588,7 @@ def start_if_due(trees):
                              stderr=subprocess.DEVNULL, creationflags=getattr(subprocess, 'CREATE_NO_WINDOW', 0))
     except OSError:
         pass
+    tell_waiting(trees)
 
 
 def main():
@@ -495,18 +602,23 @@ def main():
 
 def clean():
     p = argparse.ArgumentParser(description='Clears what builds and tests leave behind')
-    p.add_argument('what', nargs='*', metavar='done DIR', help='clear the raw output of these finished tests now')
+    p.add_argument('what', nargs='*', metavar='done|answered PATH',
+                   help='clear now: the raw output of these finished tests, or these answered recordings of the Saturn')
+    p.add_argument('--result', help='with answered: the file that says what the recordings showed')
     p.add_argument('--dry-run', action='store_true')
     p.add_argument('--if-due', action='store_true')
     args = p.parse_args()
-    if args.what and (args.what[0] != 'done' or len(args.what) < 2):
-        p.error('say done DIR')
+    if args.what and (args.what[0] not in ('done', 'answered') or len(args.what) < 2 or
+                      (args.what[0] == 'answered') != bool(args.result)):
+        p.error('say done DIR, or answered PATH --result FILE')
     trees = [t for t in disk_cap.worktrees() if os.path.isdir(t)]
     if args.if_due:
         return start_if_due(trees)
     on = switched_on(trees[0])
     dry = args.dry_run or not on
-    if args.what:
+    if args.result:
+        gone, stay = answered(args.what[1:], trees, args.result, dry), []
+    elif args.what:
         gone, stay = done(args.what[1:], trees, dry), []
     else:
         state = disk_cap.fresh(trees, os.path.join(trees[0], 'build', 'disk_cap.json'))

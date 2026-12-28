@@ -24,9 +24,9 @@ Builds are not what fills the disk: one built again into the same folder takes n
   in `build/mednafen_*` with their saves.
 - Scripts, sources, logs and tables outside `build/scratch`, up to 1 MB each. Past 20 MB in one folder, only the scripts.
 - Files and folders whose name starts with `alan` or `user`: put their states and recordings under such a name.
-- What the real Saturn showed, until Alan says otherwise, since only the Saturn can show it again: the pictures and
-  recordings `tools/hw.py` saves, which it lists in a `FROM_SATURN.txt` beside them, every `.mkv`, and any file or folder
-  with the word `hw` or `saturn` in its name. Give a copy or a cut of one such a name.
+- What the real Saturn showed, until its question is answered (below): the pictures and recordings `tools/hw.py` saves,
+  which it lists in a `FROM_SATURN.txt` beside them, every `.mkv`, and any file or folder with the word `hw` or `saturn`
+  in its name. Give a copy or a cut of one such a name.
 - What was there before the cleanup was switched on, 25 December 2026, 19:00.
 - A folder a running program names, and a file that is open.
 
@@ -41,6 +41,15 @@ date: a disc or a state Alan is still to look at gets one. A result is better ke
     .venv/Scripts/python.exe tools/housekeep.py done build/scratch/NAME
 
 clears its raw output at once. That is the last step of every test.
+
+## When a recording of the Saturn has answered its question
+
+A recording is kept only until it has answered what it was made for (Alan, 28 December 2026). Write the result in `docs/`
+or `OPEN_ISSUES.md`, then
+
+    .venv/Scripts/python.exe tools/housekeep.py answered build/scratch/NAME --result docs/FILE.md
+
+deletes it, whatever its age. It never goes by itself: until then every build and emulator start in its checkout names it.
 
 ## The tools
 
