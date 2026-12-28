@@ -122,6 +122,19 @@ def quarter_places(flip, dusa=DUSA):
     return out
 
 
+def level(word):
+    """word with every letter as tall as the tallest: a wordmark's arch leaves its middle letters too low to read in a race."""
+    n, labels, stats, _ = cv2.connectedComponentsWithStats(word.astype(np.uint8))
+    x, y, w, h = (stats[1:, k] for k in range(4))
+    top, tall = y.min(), (y + h).max() - y.min()
+    out = np.zeros(word.shape, bool)
+    for k in range(1, n):
+        a, b, c, d = stats[k, :4]
+        letter = (labels[b:b + d, a:a + c] == k).astype(np.uint8)
+        out[top:top + tall, a:a + c] |= cv2.resize(letter, (int(c), int(tall)), interpolation=cv2.INTER_NEAREST) > 0
+    return out
+
+
 def on_quarter(word, flip, z0, z1, y0, y1, bold, lean=0.0):
     """word (a big mask) as the canvas's texels, so that on the car it stands square between z0 and z1 and from
     y0 up to y1; bold: how much its strokes gain, as a share of its height."""
@@ -228,8 +241,8 @@ def phoenix(src, base):
             for q, a in enumerate(along):
                 if a > 12 + 7 * k:
                     cv[2 + 2 * k:4 + 2 * k, q] = role
-    sides = sides_of(word, trail)
-    return hood, *_with(np.zeros((40, 80), int), numbers(base, '8', *ONE)), sides, tail_of(word, 76, 14, 0.45, (C4, C3, C2))
+    sides = sides_of(level(word), trail, box=(1.60, 2.36, -0.125, 0.10), bold=0.02, keep=2)
+    return hood, *_with(np.zeros((40, 80), int), numbers(base, '8', *ONE)), sides, tail_of(level(word), 72, 12, 0.5, (C4, C3, C2))
 
 
 
