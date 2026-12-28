@@ -17,6 +17,7 @@ import time
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, 'tools'))
+import emulators  # noqa: E402
 import logcap  # noqa: E402
 import medguard  # noqa: E402
 from vdp1_lap import CALIBRATED  # noqa: E402
@@ -53,10 +54,10 @@ class Mednafen:
         # its log in this run's ipc folder: by itself it keeps one beside the .exe, for all
         env = dict(os.environ, MEDNAFEN_HOME=home, MEDNAFEN_ALLOWMULTI='1', MEDNAFEN_NOSTDREDIR='1')
         self.err = open(os.path.join(self.ipc, 'stderr.txt'), 'w')
-        self.proc = subprocess.Popen(
+        self.proc = emulators.start(
             [EXE, '--sound', '0', '-cd.image_memcache', '1', '-video.frameskip', '0'] + CALIBRATED
             + ['-ss.sh2.cost.slow', SLOW[0], '-ss.sh2.cost.slow_slave', SLOW[1], '--automation', self.ipc,
-               os.path.abspath(cue)], stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=self.err, env=env)
+               os.path.abspath(cue)], name, stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=self.err, env=env)
         medguard.guard(self.proc, name, life)
         logcap.watch(self.proc, self.err.name)
         self.seq = int.from_bytes(os.urandom(3), 'big')
