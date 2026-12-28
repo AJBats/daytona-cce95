@@ -161,6 +161,20 @@ class Case(unittest.TestCase):
         self.assertEqual(self.left(wrote), ['x/go.py'], 'a script may be the only copy')
         self.assertEqual({os.path.basename(g[0]) for g in gone}, {'old', 'new', 'wrote'})
 
+    def test_what_the_saturn_showed_stays(self):
+        import hw
+        top = self.unit('scratch/a', 200, 'shot.png', 'made.png', 'run.mkv', 'photos_hw/1.png', 'hw_menu.png', 'shw.png')
+        loose = [self.file(self.main, 'build', n, days=9) for n in ('hw_test_1.png', 'x.png', 'seen.png')]
+        for p in (os.path.join(top, 'shot.png'), os.path.join(top, 'shot.png'), loose[2]):
+            hw.from_saturn(p)
+        self.age(os.path.join(top, 'FROM_SATURN.txt'), 9)
+        self.age(top, 9)
+        self.sweep()
+        self.assertEqual(self.left(top), ['FROM_SATURN.txt', 'hw_menu.png', 'photos_hw/1.png', 'run.mkv', 'shot.png'])
+        self.assertEqual([os.path.exists(p) for p in loose], [True, False, True])
+        with open(os.path.join(top, 'FROM_SATURN.txt')) as f:
+            self.assertEqual(f.read(), 'shot.png\n')
+
     def test_keep(self):
         day = lambda n: time.strftime('%Y-%m-%d', time.localtime(time.time() + n * DAY))
         cases = {'plain': ('', 1, True), 'plain_old': ('', 8, False), 'dated': (f'until {day(2)}: for a look', 1, True),

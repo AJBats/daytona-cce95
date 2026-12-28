@@ -23,6 +23,8 @@ What stays:
   - A folder with a file KEEP in it, first line `until 2027-01-31: why`. It holds HOLD_DAYS at most from when it was written,
     unless that line says it is Alan's; without a date UNDATED_DAYS.
   - Files and folders whose name starts with alan or user: theirs.
+  - What the real Saturn showed, for only the Saturn can show it again: files listed in a FROM_SATURN.txt beside them
+    (tools/hw.py lists what it saves), files and folders with the word hw or saturn in their name, and OBS's .mkv.
   - What was there before SINCE, when Alan switched this on: a folder made before it with all it holds, and any file.
   - A folder that a running program names, or that holds a git checkout, and a file that is open.
 Other checkouts are in use meanwhile: a file that goes between being listed and being looked at is passed over, a folder
@@ -66,6 +68,18 @@ SCRIPTS = set('.py .sh .ps1 .bat .c .h .ld .md .patch .diff .mbox .bundle .exe .
 WRITTEN = set('.py .sh .ps1 .bat .md .patch .diff .mbox .bundle'.split())      # small, and perhaps in no commit
 NOTES = SCRIPTS | set('.s .inc .txt .log .csv .json .jsonl .html .sha1'.split())
 THEIRS = re.compile(r'(alan|user)', re.I)
+SATURN = re.compile(r'(?<![a-z])(hw|saturn)(?![a-z])|\.mkv$', re.I)
+SATURN_LIST = 'FROM_SATURN.txt'
+
+
+def valued(folder):
+    """A test of a name in the folder: whether it is someone's own or from the real Saturn, and never goes by itself."""
+    try:
+        with open(os.path.join(folder, SATURN_LIST), encoding='utf-8', errors='replace') as f:
+            listed_there = {SATURN_LIST, *f.read().splitlines()}
+    except FileNotFoundError:
+        listed_there = ()
+    return lambda name: bool(THEIRS.match(name) or SATURN.search(name) or name in listed_there)
 
 
 def is_link(st):
@@ -124,7 +138,7 @@ class Unit:
         self.files, self.last, self.why, self.old = [], 0, held(path, now), False
         try:
             top = os.lstat(path)
-            self.old = born(top) < SINCE or THEIRS.match(os.path.basename(path)) is not None
+            self.old = born(top) < SINCE or valued(os.path.dirname(path))(os.path.basename(path))
             self.last = top.st_mtime
             if not self.old:
                 self.look()
@@ -135,14 +149,16 @@ class Unit:
         went = []                       # what goes while we look: a program is at work in there
         stack = [self.path]
         while stack:
-            for e, st in listed(stack.pop(), lambda: went.append(1)):
+            folder = stack.pop()
+            stays = valued(folder)
+            for e, st in listed(folder, lambda: went.append(1)):
                 if e.name == '.git':
                     self.why = self.why or 'it holds a git checkout'
                 if is_link(st):
                     continue
                 if e.name != 'KEEP':
                     self.last = max(self.last, st.st_mtime)
-                if THEIRS.match(e.name):
+                if stays(e.name):
                     self.theirs = True
                     continue
                 if stat.S_ISDIR(st.st_mode):
@@ -295,10 +311,11 @@ def loose(tree, now, idle_hours):
     """[(path, stat)] of the raw files straight under a checkout's build/ and build/scratch/ that can go."""
     out = []
     for top in (os.path.join(tree, 'build'), os.path.join(tree, 'build', 'scratch')):
+        stays = valued(top)
         for e, st in listed(top):
             if (stat.S_ISREG(st.st_mode) and not is_link(st) and not is_note(e.path, st, NOTES) and st.st_nlink == 1 and
                     may_go(st) and now - st.st_mtime > idle_hours * HOUR and not e.name.startswith('housekeep.') and
-                    not THEIRS.match(e.name)):
+                    not stays(e.name)):
                 out.append((e.path, st))
     return out
 
@@ -424,7 +441,7 @@ def done(folders, trees, dry):
         now = time.time()
         u = Unit(tree, folder, now)
         parent = os.path.join(tree, 'build', *rel[:2 if rel[0] == 'scratch' else 1])
-        why = u.why or held(parent, now) or ('it is older than the rules, or someone\'s own' if u.old else None) or \
+        why = u.why or held(parent, now) or ('it is older than the rules, someone\'s own or the Saturn\'s' if u.old else None) or \
             (None if commands else 'the running programs can\'t be listed') or \
             ('a running program names it' if named(folder, tree, commands) else None)
         if why:
