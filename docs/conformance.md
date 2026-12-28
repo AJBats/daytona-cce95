@@ -718,6 +718,17 @@ tools/hotpatch.py: triggers added at 0604D39C and 0604D3A8. Cave state
 words (SKIP) are written once after a state loads (`once` line; handled by
 tools/record_replay.py) instead of never.
 
+**The order of the turns (2026-12-28).** DUSA turns the view by yaw, then
+roll, then pitch (Rx Rz Ry); CCE's draw_view by yaw, pitch, roll (Rz Rx Ry).
+On the flat it is the same, but with the car on a bank the same three angles
+gave another view: up to 4.5 deg off, the road leaning and the car pushed
+aside. camera_turn in src/race/camera/chase_camera.s works out CCE's angles
+for DUSA's view: roll = atan2(sin r, cos p cos r), pitch = asin(sin p cos r),
+yaw += atan2(-sin p sin r, cos p). Run on the built program over random cars
+the two agree within 0.13 deg, the step of the sine table. The smoothing
+still runs on DUSA's own pitch, kept beside. Split screen and replays have
+CCE's camera and are as they were.
+
 ## Car model size (research, not patched)
 
 Model-to-world scale was read from each game's matrix while it draws the
