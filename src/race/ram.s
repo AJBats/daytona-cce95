@@ -625,7 +625,7 @@ COURSE_PICTURE_TICKS:  /* course_picture_step's, 0 to 11 */
 COURSE_1_WHEEL_SECTORS:  /* a byte for each of Dinosaur Canyon's 14 turning things */
     .space 0xF
     .global STATUE
-STATUE:  /* Seaside Galaxy's thing that turns with a player's button: x y z, sector, state */
+STATUE:  /* Seaside Galaxy's statue: x y z, its angles about x and y, sector; at +14 its step, 1 on its head, 1 a player was near */
     .space 0x10
     .global STATUE_SECTOR
 STATUE_SECTOR:  /* STATUE + 10: its sector */

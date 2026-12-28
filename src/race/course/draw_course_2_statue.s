@@ -1,6 +1,7 @@
 /* draw_course_2_statue: CCE's 06043630-060436CF
- * Draws Seaside Galaxy's statue, which a player who stands by it can make jump and turn with the
- * buttons. The name is a guess. */
+ * Draws Seaside Galaxy's statue, which a player who stands by it can turn with X
+ * (course_objects_step), as in DUSA: turned about y, then x. On his head after a lap driven
+ * backwards. The name is a guess. */
     .global draw_course_2_statue
 draw_course_2_statue:
     mov.l r14, @-r15
@@ -23,25 +24,25 @@ draw_course_2_statue:
     jsr @r3
     shll8 r5
     bf .L_0604368E
+    mov.l .L_pool_060436B8, r0
+    mov.b @r0, r1
+    mov #0x15, r0
+    mov.b @(r0, r8), r0  /* 1: on his head */
+    or r1, r0
+    tst r0, r0
+    mov.l @(12, r8), r9  /* the angles, x and y */
+    bt statue_angles
+    mov.l .L_pool_statue_on_head, r9
+statue_angles:
     mov.w .L_wpool_060436A4, r0
     mov.l .L_matrix_rotate_y_060436B4, r3
     jsr @r3
-    nop
-    mov.l .L_pool_060436B8, r0
-    mov.b @r0, r0
-    tst r0, r0
-    bt/s .L_0604366C
-    mov #0x0, r9
-    mov.w .L_wpool_060436A6, r9
-.L_0604366C:
-    mov.w @(12, r8), r0
+    add r9, r0
+    swap.w r9, r0
+    exts.w r0, r0
     mov.l .L_matrix_rotate_x_060436BC, r3
     jsr @r3
-    add r9, r0
-    mov.w @(14, r8), r0
-    mov.l .L_matrix_rotate_y_060436B4, r3
-    jsr @r3
-    add r9, r0
+    nop
     mov.l .L_pool_060436C0, r5
     mov r5, r6
     mov.l .L_matrix_scale_060436C4, r3
@@ -66,8 +67,6 @@ draw_course_2_statue:
     .2byte 0x6683
 .L_wpool_060436A4:
     .2byte 0x38E3
-.L_wpool_060436A6:
-    .2byte 0x8000
     .balign 4
 .L_matrix_push_copy_060436A8:
     .4byte matrix_push_copy
@@ -81,6 +80,8 @@ draw_course_2_statue:
     .4byte WENT_BACK
 .L_matrix_rotate_x_060436BC:
     .4byte matrix_rotate_x
+.L_pool_statue_on_head:
+    .4byte 0x80008000
 .L_pool_060436C0:
     .4byte 0x00200000
 .L_matrix_scale_060436C4:
