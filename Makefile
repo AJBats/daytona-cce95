@@ -149,7 +149,7 @@ endif
 # test discs and the options that have one (patches/probe, patches/options), course quads turned for VDP1 (tools/turn_quads.py) and turned or cut
 # as the race draws them (tools/vdp1x.py, a block of SCREEN.BIN), the
 # two-player window reflection in another (tools/race_block.py), the player car
-# rebuilt from DUSA's (tools/car_convert.py), its
+# rebuilt from DUSA's (tools/car_convert.py), the computer's cars a second time in DUSA's paint (tools/drone_paint.py), its
 # car-select picture rendered from it (tools/car_art.py, tools/car_pictures.py),
 # DUSA's engine and tyre sounds in the 1P race sound files (tools/engine_convert.py),
 # DUSA's ground (or ground made DUSA's way) under every course (tools/col_convert.py), its
@@ -184,6 +184,7 @@ disc: extract build/attract/dusa_cars.npz build/attract/course_vis.npz $(MAIN) $
 		+ tools/crash.py $(FILES) \
 		$(if $(BOT),+ tools/bot_build.py $(FILES)) \
 		+ tools/cached.py tools/car_convert.py extracted/dusa extracted/cce $(FILES) \
+		+ tools/cached.py tools/drone_paint.py extracted/dusa extracted/cce $(FILES) \
 		+ tools/cached.py tools/car_art.py extracted/dusa extracted/cce $(ART) \
 		+ tools/car_pictures.py $(ART) extracted/cce $(FILES) \
 		+ tools/cached.py tools/engine_convert.py extracted/dusa extracted/cce $(FILES) \
