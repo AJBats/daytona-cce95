@@ -1,11 +1,11 @@
-# The race coach and announcer: DUSA's
+# The race coach and announcer: DUSA's or CCE's
 
 Ultimate has the voices of the first Daytona USA on the Saturn (DUSA). He speaks when he did there, and of walls, touches from
-behind and the wrong way when the arcade's coach does (docs/arcade_coach.md). CCE's own coach has fewer lines and fewer
-moments (a slide, a car near after an overtaking, a spin-out or a flip over, the laps); none of them is played any more.
+behind and the wrong way when the arcade's coach does (docs/arcade_coach.md). CCE's own coach is a
+setting away, with his own lines and moments (below). DUSA's is the default.
 
 - `tools/coach_convert.py` puts 34 of DUSA's recordings and 25 songs in CCE's nine race sound files, in place of CCE's. The
-  files keep their sizes. `tools/engine_convert.py` calls it.
+  files keep their sizes. `tools/engine_convert.py` calls it, and first writes each file with CCE's coach beside it, as .CCE.
 - `src/race/sound/coach.c` decides what he says and when. `tools/build_race.py` compiles it to `build/race/coach.s`.
 - **National Park and Desert City** aren't in DUSA. Their places and checkpoints are ours, in the manner of its three courses.
 - **Two players on one console:** one coach, who follows both cars and speaks of what comes first. There is no clock, so the lap
@@ -13,7 +13,21 @@ moments (a slide, a car near after an overtaking, a spin-out or a flip over, the
 - **Two consoles linked:** each has the coach of its own player. Read in the code only, not played.
 - **Time attack:** the lap calls at the line, and the lines about the driving.
 
+## CCE's coach
+
+`SHARED_COACH` (src/shared.s, in the save's extra part) is 0 for DUSA's coach and 1 for CCE's.
+
+- `src/main/sound/load_sounds.s` loads the race's sound file by it: DAYTONA.SND or DAYTONA.CCE, and so for the nine files. Both
+  have DUSA's engine and tyres; the .CCE ones keep CCE's voices, songs and radio effect. They take 4.3 MB, 28 seconds of disc.
+- With CCE's coach, `coach.c` leaves DUSA's moments out, and his own come as in CCE: "And they're underway" at once at GO, the time extensions
+  (coach_time), the laps (coach_lap), "Check your position" at 10 s (coach_says), "You can take him" (coach_near), and from the
+  cars' steps a slide, a corner taken well, a spin-out and a flip (car_sound). There he says each line from 16 on once a race
+  in split-screen, as in CCE.
+- The race reads the setting all along, but only the Options can change it, so a race keeps the coach it was loaded with.
+
 ## The songs of sequence bank 1
+
+This table is DUSA's coach.
 
 The numbers are CCE's where it has the line. Songs 0-17 and 24 play on control 6, 18-21 on 5 and 22-23 on 7. A line for control 6
 or 7 is left out while either still speaks (`src/main/sound/play_sound.s`).
@@ -105,11 +119,11 @@ Mednafen at ARCADE, driven by a script in both, so the driving differs and only 
 | Three Seven, clumsy | 5 / 1 | 7 / 4 |
 | Dinosaur Canyon: easy on the car / look out behind you | 1 / 5 | 7 / 1 |
 | Seaside | 2 / 3 | 8 / 4 |
-| You can take him, Three Seven | 3 to 4, clumsy 0 | 2, clumsy 2 |
+| You can take him, Three Seven | 3 to 4, clumsy 0 | 2 to 4, clumsy 2 |
 
 ## What it costs
 
-1,836 bytes of the race program, which has 4,448 left, and none of the variables' room (COACH is the end of the unused
+About 2 KB of the race program, which has 2.9 KB left (December 28), and none of the variables' room (COACH is the end of the unused
 SLAVE_MODEL_JOBS). By the CPU's timer in Mednafen (phi/128, about 7,480 a 30 Hz frame), coach_step takes in split-screen on Three
 Seven 8.8 a frame for both cars together, 0.12% or 0.04 ms, and 12 at worst for one car. That race kept its 30 steps a second
 throughout. With one player it was 4.6 and 24 at worst, before the arcade's moments came in. Not measured on a Saturn.

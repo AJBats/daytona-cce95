@@ -1,5 +1,6 @@
-/* Ultimate, coach: ours, not in CCE.
- * The coach speaks when DUSA's did, with DUSA's recordings (tools/coach_convert.py), and of walls and touches from
+/* Ultimate, coach: ours, but for CCE's own coach at the end.
+ * SHARED_COACH, a setting, says which coach the race has. DUSA's is all but the last part of this file.
+ * He speaks when DUSA's did, with DUSA's recordings (tools/coach_convert.py), and of walls and touches from
  * behind when the arcade's did. docs/coach.md has each line, what brings it, and the addresses in both games.
  *
  * coach_start  the race's first tick; "And they're underway" follows a second later
@@ -114,11 +115,15 @@ extern Record PLAYER_RECORDS[2] asm("PLAYER_RECORDS");
 extern u16 RACE_CLOCK asm("RACE_CLOCK");
 extern u16 RACE_LAPS asm("RACE_LAPS");               /* the race's laps less 1 */
 extern s32 main_coach_speaking(void) asm("main_coach_speaking");
+extern s8 SHARED_COACH asm("SHARED_COACH");             /* 0 DUSA's, 1 CCE's */
+extern u8 AI_PLACE_WAS asm("AI_PLACE_WAS");
+extern void play_voice(s32 voice) asm("play_voice");
 extern void main_play_sound(s32 control, s32 bank, s32 song) asm("main_play_sound");
 void coach_start(void) asm("coach_start");
 void coach_step(s32 player) asm("coach_step");
 void coach_touch(void) asm("coach_touch");
-void coach_lap(s32 song) asm("coach_lap");
+void coach_lap(s32 song, const Record *) asm("coach_lap");
+void coach_near(const u8 *, const Car *, s32) asm("coach_near");
 void coach_time(Record *) asm("coach_time");
 void coach_says(s32 song, s32 quiet) asm("coach_says");
 
@@ -152,8 +157,16 @@ static const u8 ADDS[3][8] = {
     {0, 0, 0, 0, 0, 0, 0, LOOKING_GOOD},
 };
 
+/* CCE's coach: his lines as CCE has them, by its own songs where they differ from DUSA's */
+enum { CCE_TWO_LAPS = 3, CHECK_POSITION = 10 };
+
 void coach_says(s32 song, s32 quiet)
 {
+    if (SHARED_COACH) {
+        if (song == CHECK_POSITION)
+            play_voice(song);
+        return;
+    }
     COACH.quiet = quiet;
     COACH.hold = 4;                 /* until the sound driver says that he speaks */
     if (main_coach_speaking())
@@ -234,6 +247,10 @@ void coach_start(void)
 {
     s32 n;
 
+    if (SHARED_COACH) {
+        play_voice(UNDER_WAY);
+        return;
+    }
     for (n = 0; n < 2; n++) {
         COACH.of[n].wrong_way = COACH.of[n].was = COACH.of[n].mishap = COACH.of[n].touched = 0;
         COACH.of[n].sector = 0;
@@ -276,7 +293,7 @@ void coach_step(s32 player)
     Follow *of = &COACH.of[player];
     s32 linked = SHARED_MODE >= 3, trouble = 0, over, hard, song, came;
 
-    if (linked && player != SHARED_LINK_PLAYER)
+    if (SHARED_COACH || (linked && player != SHARED_LINK_PLAYER))
         return;
     if ((linked || !player) && follow_up())
         return;
@@ -334,10 +351,20 @@ void coach_step(s32 player)
         coach_says(song, TICKS(60));
 }
 
-/* The first of two players brings the call */
-void coach_lap(s32 song)
+/* A lap is done: song is the call for it, or 0. DUSA's calls it here where no checkpoint gave time, and the first of two
+ * players brings the call */
+void coach_lap(s32 song, const Record *record)
 {
-    if (song > COACH.last_lap) {
+    if (SHARED_COACH) {
+        if (RACE_LAPS - record->lap == 1)
+            song = CCE_TWO_LAPS;
+        if (song)
+            play_voice(song);
+        else if (!SHARED_MODE && record->lap < RACE_LAPS)
+            play_voice(TIME_EXTENSION);
+        return;
+    }
+    if (SHARED_MODE && song > COACH.last_lap) {
         COACH.last_lap = song;
         coach_says(song, TICKS(60));
     }
@@ -347,6 +374,11 @@ void coach_time(Record *record)
 {
     s32 done, left;
 
+    if (SHARED_COACH) {
+        if (record->section)
+            play_voice(!(RACE_CLOCK & 1) && record->lap ? TERRIFIC : TIME_EXTENDED);
+        return;
+    }
     done = record->lap + !record->section;
     left = RACE_LAPS + 1 - done;
     COACH.add = 0;
@@ -367,4 +399,18 @@ void coach_time(Record *record)
     }
     COACH.adds = TICKS(20);
     coach_says((done + 1) * 2 <= RACE_LAPS + 1 ? TIME_EXTENSION : TIME_EXTENSION_2, TICKS(1200));
+}
+
+/* CCE's 0603DCDC-0603DD0C and 0603DEBC-0603DEFB: "You can take him", for a computer's car that comes near after an overtaking.
+ * Once a place: the player comes up to a slower car a lap ahead while in the first ten. n is the player's byte of the pairs */
+void coach_near(const u8 *car, const Car *me, s32 n)
+{
+    const u8 *player = (const u8 *)me;
+
+    if (!SHARED_COACH || car[0x9A + n] != 2 || car[0x98 + n] != 3 || AI_PLACE_WAS == player[0x1CA])
+        return;
+    AI_PLACE_WAS = player[0x1CA];
+    if (*(const u16 *)(player + 0x1BA) + 1 == (s8)car[0x95] && player[0x1CA] < 10 && !(me->events & 8)
+        && me->kmh >= ((const AiCar *)car)->kmh)
+        main_play_sound(0, 1, TAKE_HIM);
 }

@@ -131,11 +131,16 @@ car_sound:
     cmp/eq #0x25, r0
     bf .L_06039B82
     mov #0x24, r6
-    /* Bank 1 is the coach, who speaks for himself (coach.c) */
+    /* Bank 1 is the coach. DUSA's speaks for himself (coach.c), CCE's from here */
 .L_06039B82:
     extu.b r5, r0
     tst r0, r0
-    bf .L_06039B8C
+    bt .L_car_sound_play
+    mov.l .L_SHARED_COACH_car_sound, r3
+    mov.b @r3, r0
+    tst r0, r0
+    bt .L_06039B8C
+.L_car_sound_play:
     mov #0x12, r0
     mov.l .L_pool_06039BDC, r3
     mov.b @(r0, r14), r4
@@ -144,3 +149,6 @@ car_sound:
 .L_06039B8C:
     rts
     mov.l @r15+, r14
+    .balign 4
+.L_SHARED_COACH_car_sound:
+    .4byte SHARED_COACH

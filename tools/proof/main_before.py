@@ -51,6 +51,8 @@ CHANGED = {
                           'f5552ef2ebcafbc5103a8c5d983099733cad2bfb'),
     'load/load_attract_half.s': ('what was left of CCE\'s constants behind it is gone, and an address got a label; it is '
                                  'the attract\'s load', 'ddf2cd2df8d8df104e8c905f975160d6da9f000d'),
+    'sound/load_sounds.s': ('the race\'s sound file by the coach the player chose, DUSA\'s or CCE\'s; the rest is the same',
+                            '57c12ea722fd3085bcd054274bb7314769aec297'),
     'slave/slave_loop.s': ('the slave\'s interrupts are off: their handler only returned; the jobs it runs are the same',
                            'b229e41d6b5bf672841ff353b5f814e9e3db549f'),
     'timer/timer_start.s': ('timer_read.s, whose first instruction is timer_start\'s last, joined to it',
