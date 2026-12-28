@@ -17,6 +17,7 @@ sys.path.insert(0, os.path.dirname(__file__))
 import car_art as ca  # noqa: E402
 import jobs  # noqa: E402
 import liveries  # noqa: E402
+import team_liveries  # noqa: E402
 
 LOAD = 0x00220000                       # NAMED.BIN's place
 PICTURE_SECTORS = 16                    # each picture's sectors in NAME95.BIN
@@ -131,7 +132,7 @@ def draw(job):
 
 def main():
     dusa, cce, dst = sys.argv[1], sys.argv[2], sys.argv[3]
-    cars = [0, *liveries.NINETY_FIVE]
+    cars = [0, *team_liveries.CARS]
     places = [car - 1 if car else 0 for car in cars]
     assert sorted(places) == list(range(8))
     pics95 = bytearray(KINDS * 8 * PICTURE_SECTORS * 2048)

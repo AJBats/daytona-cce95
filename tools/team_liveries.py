@@ -10,16 +10,21 @@ import sys
 
 import cv2
 import numpy as np
+from PIL import Image, ImageDraw, ImageFont
 
 sys.path.insert(0, os.path.dirname(__file__))
+import car_convert as cc  # noqa: E402
+import car_sheet as cs  # noqa: E402
 import crests as cr  # noqa: E402
+import liveries as lv  # noqa: E402
 import plain_liveries as pl  # noqa: E402
 from crests import grown, grown8, poly, put  # noqa: E402
-from plain_liveries import (BLACK, C1, C2, C3, C4, C5, G0, G1, G2, G3, NUM, NUM_EDGE, NUM_LINE, SIDE_WORD,  # noqa: E402
+from plain_liveries import (BLACK, C1, C2, C3, C4, C5, G0, G1, G2, G3, NUM, NUM_EDGE, NUM_LINE, OWN, SIDE_WORD,  # noqa: E402
                             STRIPE, WHITE, WORD, WORD_LOW, Livery, edged, hard)
 
-Sponsor = collections.namedtuple('Sponsor', 'script banner banner_box')
-GOLD = ('#ffffa0', '#ffe020', '#d08800')
+
+
+DUSA = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'extracted', 'dusa')
 
 
 # ---------------------------------------------------------------- the numbers, straight on the paint
@@ -47,7 +52,7 @@ def numbers(base, text, roof, door):
     return top, (side, on)
 
 
-TWO, ONE = ((18, 34, 7, 7), (17, 28, 6.2, 6)), ((27, 36, 7.2, 6), (25, 29, 6, 6))
+TWO, BOWLS, ONE = ((18, 34, 7, 7), (17, 28, 6.2, 6)), ((18, 34, 6, 7), (17, 28, 5, 6)), ((27, 36, 7.2, 6), (25, 29, 6, 6))
 
 
 # ---------------------------------------------------------------- CCE's art
@@ -90,39 +95,101 @@ def shadowed(cv, m, x, y, role, line=BLACK):
     edged(cv, m, x, y, role, line)
 
 
-def sides_of(word, w, h, share, stripes, line=BLACK, top=5):
-    """Both rear quarters: stripes(along, flip) painted by the car, its name over them."""
+# the rear quarter's lettered panels: texture -> where it lies on its side's canvas
+QUARTERS = {False: {48: (64, 0), 49: (72, 12)}, True: {42: (0, 0), 43: (0, 12)}}
+FINE = 6
+
+
+@functools.cache
+def quarter_places(flip, dusa=DUSA):
+    """For every fine texel of a rear quarter's canvas, where on the car it is: (z toward the tail, height), nan off
+    the lettered panels. The panels are cut on a slant by the wheel arch and narrow to the tail, so lettering
+    drawn square on the canvas leans one way above the crease and the other below it."""
+    out = np.full((24 * FINE, 136 * FINE, 2), np.nan)
+    mesh = cs.dusa_mesh(dusa, False)
+    middle = (mesh.verts.max(0) + mesh.verts.min(0)) / 2
+    _, faces = cc.faces(open(os.path.join(dusa, 'POLYGON.BIN'), 'rb').read(), cc.BODY)
+    for (idx, _, px, _, hf, vf, _), (_, tid, _) in zip(mesh.quads, faces):
+        if tid not in QUARTERS[flip]:
+            continue
+        a, b, c, d = (mesh.verts - middle)[list(idx)]
+        h, w = px.shape
+        v, u = (np.mgrid[:h * FINE, :w * FINE] + 0.5) / np.array([h * FINE, w * FINE])[:, None, None]
+        u, v = (1 - u if hf else u)[..., None], (1 - v if vf else v)[..., None]
+        at = a * (1 - u) * (1 - v) + b * u * (1 - v) + c * u * v + d * (1 - u) * v
+        x, y = QUARTERS[flip][tid]
+        out[y * FINE:(y + h) * FINE, x * FINE:(x + w) * FINE] = at[..., [2, 1]]
+    return out
+
+
+def on_quarter(word, flip, z0, z1, y0, y1, bold, lean=0.0):
+    """word (a big mask) as the canvas's texels, so that on the car it stands square between z0 and z1 and from
+    y0 up to y1; bold: how much its strokes gain, as a share of its height."""
+    ys, xs = np.where(word)
+    m = word[ys.min():ys.max() + 1, xs.min():xs.max() + 1]
+    pad = max(1, int(m.shape[0] * bold))
+    m = np.pad(m, pad).astype(np.uint8)
+    m = cv2.dilate(m, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (pad + 1, pad + 1))) > 0
+    m = m[pad // 2:m.shape[0] - pad // 2, pad // 2:m.shape[1] - pad // 2]
+    place = quarter_places(flip)
+    t = (y1 - place[..., 1]) / (y1 - y0)
+    s = (place[..., 0] - z0) / (z1 - z0)
+    s = (1 - s if flip else s) + lean * (t - 0.5)
+    ok = np.nan_to_num((s >= 0) & (s < 1) & (t >= 0) & (t < 1))
+    full = np.zeros(ok.shape)
+    full[ok] = m[(t[ok] * m.shape[0]).astype(int), (s[ok] * m.shape[1]).astype(int)]
+    return full.reshape(24, FINE, 136, FINE).mean((1, 3)) > 0.5
+
+
+def sides_of(word, stripes, line=BLACK, box=(1.64, 2.335, -0.115, 0.095), bold=0.05, lean=0.0, keep=3):
+    """Both rear quarters: stripes(cv, along) painted by the car; its name clear of them, whose top keep rows go on over it."""
     out = []
     for flip in (False, True):
         cv = pl.side_ground(flip)
         plain = cv.copy()
         stripes(cv, np.arange(136)[::-1] if flip else np.arange(136))
-        m = hard(word, w, h, share)
-        x = (64 - w) // 2 + 4 if flip else 72 + (64 - w) // 2 - 4
-        clear = grown8(grown8(np.pad(m, 2)))
-        put(cv, clear, x - 2, top - 2, plain[top - 2:top - 2 + h + 4, x - 2:x + w + 2])
-        edged(cv, m, x, top, SIDE_WORD, line)
+        m = on_quarter(word, flip, *box, bold, lean)
+        xs = np.where(m.any(0))[0]
+        a, b = (0, xs.max() + 3) if flip else (xs.min() - 2, 136)
+        cv[keep:, a:b] = plain[keep:, a:b]
+        put(cv, grown8(m), 0, 0, line)
+        put(cv, m, 0, 0, SIDE_WORD)
         out.append(cv)
     return out
 
 
-def tail_of(word, w, h, share, bars, line=BLACK):
+def tail_of(word, w, h, share, bars, fill=SIDE_WORD):
     cv = pl.tail_ground()
     for k, role in enumerate(bars):
         cv[1 + 2 * k:2 + 2 * k + (len(bars) == 1), 6:90] = role
-    edged(cv, hard(word, w, h, share), (96 - w) // 2, 15 - h // 2, SIDE_WORD, line)
+    edged(cv, hard(word, w, h, share), (96 - w) // 2, 15 - h // 2, fill, BLACK)
     return cv
 
 
 # ---------------------------------------------------------------- the cars
 
 def wolf(src, base):
-    hood, _, trunk, _, sides, tail = pl.wolf_maps(src, base)
+    hood, _, trunk, _, _, tail = pl.wolf_maps(src, base)
+
+    def pins(cv, along):
+        cv[1] = cv[3:5] = STRIPE
+    sides = sides_of(pl.wolf_word(src), pins, box=(1.70, 2.30, -0.125, 0.10), keep=2)
     return hood, *_with(trunk, numbers(base, '41', None, None)), sides, tail
 
 
 def _with(trunk, number):
     return number[0], trunk, number[1]
+
+
+def magic(src, base):
+    hood, roof, trunk, door, _, tail = pl.magic_maps(src, base)
+
+    def climbing(cv, along):                    # CCE's three stripes, climbing to the tail
+        for k, role in enumerate((C3, C2, C1)):
+            for q, a in enumerate(along):
+                y = 13 + 3 * k - round(min(a, 96) * 0.115)
+                cv[y:y + 2, q] = role
+    return hood, roof, trunk, door, sides_of(pl.magic_word(src), climbing, box=(1.63, 2.335, -0.14, 0.085), bold=0.09), tail
 
 
 FIRE = (C1, C2, C3, C4, C5)
@@ -152,34 +219,390 @@ def phoenix(src, base):
             for q, a in enumerate(along):
                 if a > 12 + 7 * k:
                     cv[2 + 2 * k:4 + 2 * k, q] = role
-    sides = sides_of(word, 54, 16, 0.45, trail)
+    sides = sides_of(word, trail)
     return hood, *_with(np.zeros((40, 80), int), numbers(base, '8', *ONE)), sides, tail_of(word, 52, 13, 0.45, (C4, C3, C2))
 
 
 
-SALSA = Sponsor(('Cinder', 'FORTE.TTF', 21, 31, None), 'SALSA', (32, 29, 42))
+def ellipse(cx, cy, rx, ry, shape=(72, 72)):
+    y, x = np.mgrid[:shape[0], :shape[1]] + 0.5
+    return np.hypot((x - cx) / rx, (y - cy) / ry) <= 1
+
+
+def gallop(src, base):
+    """CCE's horseshoe, its two bars growing out of the name's Ls."""
+    word = trunk_word(src, 2)
+    hood = hood_ground(36, 30, 42)
+    y, x = np.mgrid[:72, :72] + 0.5
+    shoe = ellipse(36, 28, 22, 24) | ((np.abs(x - 36) <= 22 - np.maximum(y - 28, 0) * 0.10) & (y > 28) & (y < 60))
+    hole = ellipse(36, 30, 11.5, 14) | ((np.abs(x - 36) <= 11.5 - np.maximum(y - 30, 0) * 0.06) & (y > 30))
+    shoe &= ~hole
+    put(hood, grown(shoe), 0, 0, C3)
+    put(hood, shoe, 0, 0, C1)
+    for side in (-1, 1):
+        for k in range(3):                          # the nails
+            cx, cy = 36 + side * (16.6 - 0.8 * k), 28 + 8 * k
+            put(hood, ellipse(cx, cy, 2.2, 2.6), 0, 0, C2)
+    m = hard(word, 62, 18, 0.45)
+    ls = np.where(m[:3].any(0))[0]                  # the Ls stand above the other letters
+    x0, y0 = 36 - int(round((ls.min() + ls.max() + 1) / 2)), 46
+    x0 = int(np.clip(x0, 3, 72 - 62 - 3))
+    both = np.zeros((72, 72), bool)
+    put(both, m, x0, y0, True)
+    both[24:y0 + 1, x0 + ls] = True
+    edged(hood, both, 0, 0, WORD, NUM_LINE, 2)
+
+    def bars(cv, along):
+        cv[2:4], cv[5:7] = STRIPE, STRIPE
+    sides = sides_of(word, bars)
+    return hood, *_with(np.zeros((40, 80), int), numbers(base, '27', *TWO)), sides, tail_of(word, 46, 13, 0.45, (WHITE, WHITE))
+
+
+def maximum(src, base):
+    """MAX as big as the hood, over CCE's airbrushed fade from one colour to the next."""
+    word = trunk_word(src, 3)
+    y, x = np.mgrid[:72, :72]
+    hood = cr.stepped(np.clip((y - 6) / 58, 0, 1), (C1, C2, C3))
+    m = hard(word, 64, 40, 0.5)
+    shadowed(hood, m, 3, 16, WORD)
+    two_tone(hood, m, 3, 16, 25)
+
+    def fade(cv, along):                            # blocks breaking up toward the front
+        for q, a in enumerate(along):
+            for r in range(3):
+                if a > 56 or (a > 24 and ((a // 4) + r) % 2 == 0):
+                    cv[2 + 3 * r:5 + 3 * r, q] = (C1, C2, C3)[r]
+    sides = sides_of(word, fade)
+    return hood, *_with(np.zeros((40, 80), int), numbers(base, '2', *ONE)), sides, tail_of(word, 40, 13, 0.5, (C1, C2, C3))
+
+
+def oriole(src, base):
+    """CCE's brush lettering, as big as the hood."""
+    word = trunk_word(src, 5)
+    hood = hood_ground(36, 38, 44)
+    m = hard(word, 64, 44, 0.45)
+    shadowed(hood, m, 3, 12, WORD, C1)
+    for k, role in enumerate((C2, C3)):              # a brush stroke under it
+        put(hood, poly((72, 72), [(10 + 4 * k, 60 + 3 * k), (64 - 3 * k, 58 + 3 * k), (60 - 3 * k, 61 + 3 * k), (8 + 4 * k, 62 + 3 * k)]), 0, 0, role)
+
+    def feathers(cv, along):                        # barred like a wing
+        for q, a in enumerate(along):
+            if a > 6:
+                cv[1:3, q] = C2
+            for r in range(6):
+                if a > 14 and (a + r) % 9 < 6 - r * 0.5:
+                    cv[4 + r, q] = C3 if r > 2 else C2
+    sides = sides_of(word, feathers)
+    return hood, *_with(np.zeros((40, 80), int), numbers(base, '16', *BOWLS)), sides, tail_of(word, 36, 14, 0.45, (C2, C3))
+
+
+def balance(src, base):
+    """CCE's triangle, poised on the name."""
+    word = trunk_word(src, 8)
+    hood = hood_ground(36, 28, 40)
+    tri = poly((72, 72), [(36, 4), (57, 37), (15, 37)])
+    put(hood, grown8(grown8(tri)), 0, 0, WORD)
+    put(hood, tri, 0, 0, C1)
+    put(hood, poly((72, 72), [(36, 4), (57, 37), (38, 37)]), 0, 0, C2)       # its far face in shade
+    put(hood, poly((72, 72), [(36, 4), (36.8, 4), (24, 34), (18, 34)]), 0, 0, C3)
+    m = hard(word, 66, 26, 0.42)
+    edged(hood, m, 3, 41, WORD, WHITE)
+
+    def pennants(cv, along):
+        for q, a in enumerate(along):
+            t = a % 12
+            for r in range(8):
+                if a > 10 and abs(t - 5.5) <= (r + 1) * 0.65:
+                    cv[2 + r, q] = STRIPE if t < 6 else C2
+    sides = sides_of(word, pennants, line=C4)
+    tail = tail_of(word, 52, 14, 0.42, (C1,), WHITE)
+    for cx in (13, 83):
+        put(tail, poly(tail.shape, [(cx, 10), (cx + 6, 21), (cx - 6, 21)]), 0, 0, C1)
+    return hood, *_with(np.zeros((40, 80), int), numbers(base, '99', *BOWLS)), sides, tail
+
+
+# ---------------------------------------------------------------- the trunks: five products, each sold its own way
+
+T0, T1, T2, T3, T4, T5, T6, T7 = range(OWN, OWN + 8)
+
+
+def lettered(text, font, size, angle=0.0, wide=1.0):
+    """text in a Windows font without smoothing, turned by angle (degrees, to the left), cropped."""
+    k = 6
+    f = ImageFont.truetype(os.path.join(lv.FONTS, font), size * k)
+    img = Image.new('L', (int(f.getlength(text)) + 4 * size * k, 4 * size * k))
+    ImageDraw.Draw(img).text((2 * size * k, 2 * size * k), text, fill=255, font=f, anchor='lm')
+    img = img.resize((int(img.width * wide), img.height)).rotate(angle, expand=True, resample=Image.BICUBIC)
+    m = np.array(img.crop(img.getbbox())).astype(float) / 255
+    return cv2.resize(m, (max(1, round(m.shape[1] / k)), max(1, round(m.shape[0] / k))), interpolation=cv2.INTER_AREA) > 0.5
+
+
+def row(text, font, sizes, angles, gap, width):
+    """[(letter, x)] of text across the trunk, each letter of its own size and turn, narrowed to fit in width."""
+    for wide in np.arange(1, 0.4, -0.03):
+        letters = [lettered(ch, font, s, a, wide) for ch, s, a in zip(text, sizes, angles)]
+        total = sum(m.shape[1] for m in letters) + gap * (len(text) - 1)
+        if total <= width:
+            break
+    xs = (80 - total) // 2 + np.cumsum([0] + [m.shape[1] + gap for m in letters[:-1]])
+    return [(m, int(x)) for m, x in zip(letters, xs)]
+
+
+def lit(m, roles):
+    return cr.bands(m.shape, roles)
+
+
+def cola():
+    """Version 1's Hocus Cola: script over a slanted flag."""
+    return np.array([BLACK, G0, G1, G1, G2, G3, 0, 0, 0, 0, 0, T0, T1, T2, T3, T4])[cr.trunk_map(cr.MAGIC)]
+
+
+def trunk_ground():
+    return pl.ground(80, 40, 40, 20, 44)
+
+
+def salsa():
+    """Cinder on a chili pepper as long as the trunk, its tip alight."""
+    cv = trunk_ground()
+    t = np.linspace(0, 1, 40)
+    x = 9 + 60 * t
+    mid = 25.5 + 7.5 * np.sin(np.pi * (0.12 + 0.88 * t)) - 5 * t ** 3 * 1.6
+    half = 6.6 * np.clip(1 - t ** 2.6, 0, 1) ** 0.7 * np.clip(0.55 + 3 * t, 0, 1)
+    body = poly((40, 80), [*zip(x, mid - half), *zip(x[::-1], (mid + half)[::-1])])
+    flame = poly((40, 80), [(63, 30), (62, 22), (66, 25), (66, 16), (70, 21), (73, 12), (74, 20), (78, 18), (76, 27), (72, 32), (66, 33)])
+    core = poly((40, 80), [(65, 29), (66, 25), (69, 26), (72, 20), (73, 26), (71, 30), (67, 31)])
+    stem = poly((40, 80), [(12, 23), (8, 22), (4, 25), (2, 23), (5, 19), (10, 18), (14, 20), (15, 34), (11, 33)])
+    edged(cv, flame, 0, 0, T3, BLACK)
+    put(cv, core, 0, 0, T1)
+    edged(cv, body, 0, 0, T4, BLACK)
+    y = np.mgrid[:40, :80][0]
+    middle = np.interp(np.arange(80) + 0.5, x, mid)
+    put(cv, body & (y > middle + 1.5), 0, 0, T5)
+    put(cv, body & (np.abs(y - middle + 2.4) < 0.8) & (np.arange(80) % 23 > 3), 0, 0, T6)
+    edged(cv, stem, 0, 0, T7, BLACK)
+    m = lettered('Cinder', 'FORTE.TTF', 25)
+    edged(cv, m, (80 - m.shape[1]) // 2 - 3, 3, lit(m, (T0, T1, T2)), BLACK)
+    word = cr.small('SALSA')
+    edged(cv, word, 29, 30, WHITE, BLACK)
+    return cv
+
+
+def syrup():
+    """An old tin's label: an oval in a rope border, the name across it on a ribbon."""
+    cv = trunk_ground()
+    oval = [ellipse(40, 20, rx, ry, (40, 80)) for rx, ry in ((36, 19), (34.6, 17.8), (32.4, 15.8), (31.2, 14.8))]
+    y, x = np.mgrid[:40, :80]
+    put(cv, oval[0], 0, 0, BLACK)
+    put(cv, oval[1], 0, 0, np.where((x + y) % 4 < 2, T1, T2))
+    put(cv, oval[2], 0, 0, BLACK)
+    put(cv, oval[3], 0, 0, T0)
+    for cx in (28, 40, 52):                         # drops of it, over the name
+        drop = ellipse(cx, 9, 1.9, 2.1, (40, 80)) | poly((40, 80), [(cx - 1.6, 8.6), (cx, 4.4), (cx + 1.6, 8.6)])
+        put(cv, drop, 0, 0, T4)
+    for s in (-1, 1):                               # the ribbon's tails
+        edged(cv, poly((40, 80), [(40 + s * 30, 15), (40 + s * 39.5, 15), (40 + s * 36.5, 21), (40 + s * 39.5, 27), (40 + s * 30, 27)]), 0, 0, T5, BLACK)
+    band = np.zeros((40, 80), bool)
+    band[12:26, 5:75] = True
+    edged(cv, band, 0, 0, T3, BLACK)
+    m = lettered('STIRRUP', 'COOPBL.TTF', 16)
+    if m.shape[1] > 66:
+        m = hard(m, 66, m.shape[0])
+    put(cv, m, (80 - m.shape[1]) // 2, 19 - m.shape[0] // 2, WHITE)
+    word = cr.small('SYRUP')
+    put(cv, word, (80 - word.shape[1]) // 2, 28, T4)
+    return cv
+
+
+def gum():
+    """A comic-book bang with the name bursting out of it."""
+    cv = trunk_ground()
+    a = np.radians(np.arange(36) * 10 + 4)
+    jag = np.where(np.arange(36) % 2, 1.0, 0.70) * (0.90 + 0.10 * np.sin(np.arange(36) * 2.4))
+
+    def bang(k):
+        return poly((40, 80), list(zip(40 + 39 * k * jag * np.cos(a), 20 + 20 * k * jag * np.sin(a))))
+
+    edged(cv, bang(1.0), 0, 0, T0, BLACK)
+    put(cv, bang(0.80), 0, 0, T1)
+    letters = row('KERPLOW', 'SHOWG.TTF', (20, 18, 17, 17, 17, 18, 20), (0, 0, 0, 0, 0, 0, 0), 2, 76)
+    for (m, x), dy in zip(letters, (2, 0, -1, -2, -1, 0, 2)):     # they swell toward the ends
+        edged(cv, m, x, 15 - m.shape[0] // 2 + dy, lit(m, (T2, T3)), BLACK)
+    word = lettered('GUM!', 'SHOWG.TTF', 12)
+    edged(cv, word, 41 - word.shape[1] // 2, 27, WHITE, BLACK)
+    return cv
+
+
+def radio():
+    """The trunk is the radio: a speaker at each end, the name over its dial and keys."""
+    cv = np.full((40, 80), T1)
+    cv[:3], cv[36:] = T0, T2
+    cv[:, :2], cv[:, 78:] = T0, T2
+    for cx in (15, 64):
+        for r, role in ((13.5, BLACK), (12.4, T3), (10.8, BLACK), (9.6, T4)):
+            put(cv, cr.disc((40, 80), cx + 0.5, 20.5, r), 0, 0, role)
+        y, x = np.mgrid[:40, :80]
+        put(cv, cr.disc((40, 80), cx + 0.5, 20.5, 9.6) & ((x + y) % 2 == 0), 0, 0, BLACK)
+        put(cv, cr.disc((40, 80), cx + 0.5, 20.5, 4), 0, 0, BLACK)
+        put(cv, cr.disc((40, 80), cx + 0.5, 20.5, 2.8), 0, 0, T3)
+    m = word_wide('WARBLE', 46)
+    dial = np.zeros((40, 80), bool)
+    dial[20:28, 30:50] = True
+    edged(cv, dial, 0, 0, T5, BLACK)
+    cv[22:25, 32:48:3] = BLACK
+    cv[25, 32:48] = BLACK
+    cv[20:28, 43] = T6
+    for k in range(5):
+        cv[31:35, 30 + 4 * k:33 + 4 * k] = BLACK
+        cv[31:34, 30 + 4 * k:33 + 4 * k] = T6 if k == 0 else T3
+    edged(cv, m, 17, 6, T6, WHITE)
+    return cv
+
+
+def word_wide(text, w):
+    m = lettered(text, 'ariblk.ttf', 13)
+    return hard(m, w, 9)
+
+
+def jelly():
+    """The name in fat letters toppling over one another, each a flavour."""
+    cv = trunk_ground()
+    letters = row('WOBBLE', 'COOPBL.TTF', (24, 23, 24, 23, 25, 23), (12, -10, 9, -14, 8, -12), -1, 75)
+    for (m, x), dy, role in zip(letters, (-1, 3, -2, 2, -1, 3), (T0, T1, T2, T3, T4, T0)):
+        y = 15 - m.shape[0] // 2 + dy
+        edged(cv, m, x, y, role, BLACK)
+        shine = m & ~np.pad(m, ((1, 0), (1, 0)))[:-1, :-1]
+        shine[m.shape[0] // 2:] = False
+        put(cv, shine, x, y, WHITE)
+    text = cr.small('JELLY')
+    wide = np.repeat(np.pad(text, ((0, 0), (0, 0))), 2, 1)
+    edged(cv, wide, (80 - wide.shape[1]) // 2, 32, WHITE, BLACK)
+    return cv
+
+
+
+# the colours of each trunk's own roles, from T0
+COLA = ('#ffffa0', '#f8e830', '#e8c010', '#d08800', '#d00018')
+SALSA = ('#ffffa0', '#ffe020', '#e08800', '#ff7010', '#e81818', '#900008', '#ff9080', '#20a030')
+SYRUP = ('#fff4d0', '#ffd040', '#b06000', '#e01020', '#a04808', '#900010')
+GUM = ('#ffffff', '#ffe020', '#ff60b0', '#d00060')
+RADIO = ('#e8e8f0', '#a8a8b8', '#686878', '#d8d8e0', '#505058', '#ffe080', '#e01020')
+JELLY = ('#f02030', '#30c030', '#ffd000', '#a030e0', '#ff8010')
+
+
 FIREBALL = ['#c01010', '#f04010', '#ff8020', '#ffc040', '#fff080']
 GREEN_TOP, BLUE_TOP, BLACK_SIDES = ('#20b020', '#085808'), ('#2848e8', '#101870'), ('#202024', '#000000')
 PURPLE = pl.PURPLE
 
 CARS = {
+    2: ("Gallop '95", gallop, [
+        Livery(('#f4f4f4', '#8088a0'), ('#1828a0', '#040838'), ['#000000', '#f4f4f4', '#f4f4f4'], '#e01020',
+               ('#e01020', '#900010', '#ffffff'), ('#e01020', '#e01020'), '#ffffff', '#e01020',
+               sponsor=(syrup, SYRUP)),
+        Livery(('#e01020', '#700008'), ('#f4f4f4', '#808898'), ['#ffffff', '#e01020', '#000000'], '#1828a0',
+               ('#1828a0', '#081050', '#ffffff'), ('#1828a0', '#1828a0'), '#e01020', '#1828a0',
+               sponsor=(syrup, SYRUP))]),
+    3: ("Max '95", maximum, [
+        Livery(('#ffd800', '#c08000'), ('#009088', '#003838'), ['#ffd800', '#fff090', '#ffffff'], '#e01020',
+               ('#e01020', '#900010', '#000000'), ('#f01828', '#a00018'), '#ffffff',
+               sponsor=(gum, GUM)),
+        Livery(('#00a8a0', '#004848'), ('#f03090', '#700038'), ['#00a8a0', '#60d8c8', '#ffffff'], '#ffe020',
+               ('#ffe020', '#d08000', '#000000'), ('#f03090', '#a00858'), '#ffe020',
+               sponsor=(gum, GUM))]),
+    5: ("Oriole '95", oriole, [
+        Livery(('#ffd800', '#c07800'), ('#202024', '#000000'), ['#ffffff', '#ff8010', '#e01020'], '#ff8010',
+               ('#e01020', '#900010', '#000000'), ('#000000', '#000000'), '#ffd800',
+               sponsor=(radio, RADIO)),
+        Livery(('#ff8010', '#a83800'), ('#1848c8', '#081848'), ['#000000', '#ffd800', '#ffffff'], '#ffe020',
+               ('#ffffff', '#8890b0', '#000000'), ('#ffffff', '#ffffff'), '#ffffff',
+               sponsor=(radio, RADIO))]),
     4: ("Phoenix '95", phoenix, [
         Livery(('#202028', '#000000'), ('#f02010', '#700000'), FIREBALL, '#ffe020', ('#ffe020', '#e08000', '#000000'),
-               ('#f01028', '#f01028'), '#ffffff', sponsor=(SALSA, GOLD, '#d01010')),
+               ('#f01028', '#f01028'), '#ffffff', sponsor=(salsa, SALSA)),
         Livery(('#d01078', '#500030'), ('#ff8010', '#a03000'), FIREBALL, '#ffffff', ('#ffffff', '#a890b0', '#000000'),
-               ('#f01028', '#f01028'), '#ffffff', sponsor=(SALSA, GOLD, '#200860'))]),
-    6: ("Magic '95", pl.magic_maps, [
+               ('#f01028', '#f01028'), '#ffffff', sponsor=(salsa, SALSA))]),
+    6: ("Magic '95", magic, [
         Livery(GREEN_TOP, BLACK_SIDES, pl.STARS, '#e00018',
-               sponsor=(Sponsor(cr.MAGIC.script, cr.MAGIC.banner, cr.MAGIC.banner_box), GOLD, '#d00018')),
+               sponsor=(cola, COLA)),
         Livery(BLUE_TOP, BLACK_SIDES, pl.STARS, '#ff8820',
-               sponsor=(Sponsor(cr.MAGIC.script, cr.MAGIC.banner, cr.MAGIC.banner_box), GOLD, '#d00018'))]),
+               sponsor=(cola, COLA))]),
     7: ("Wolf '95", wolf, [
         Livery(('#f01818', '#780010'), PURPLE, pl.GLOW, '#ffe020', ('#ffffff', '#8890b0', '#000000'), ('#ffffff', '#90d8ff'),
                '#c8f0ff', '#ffd020', crest=(cr.WOLF, pl.WOLF_AT)),
         Livery(('#d8e0f0', '#7888b0'), PURPLE, pl.GLOW, '#ffffff', ('#ffe020', '#d08000', '#000000'), ('#f01818', '#980010'),
                '#ff3828', '#ffd020', crest=(cr.WOLF, pl.WOLF_MT))]),
+    8: ("Balance '95", balance, [
+        Livery(('#f4f4f4', '#9090a0'), ('#ff7010', '#902800'), ['#ff7010', '#c03800', '#ffc080', '#000000'], '#e01020',
+               ('#e01020', '#900010', '#000000'), ('#000000', '#000000'), '#ffffff',
+               sponsor=(jelly, JELLY)),
+        Livery(('#18a0e8', '#084880'), ('#f0f0f4', '#707088'), ['#ff7010', '#c03800', '#ffc080', '#ffffff'], '#ff7010',
+               ('#ff7010', '#b03800', '#ffffff'), ('#000000', '#000000'), '#000000', '#ff7010',
+               sponsor=(jelly, JELLY))]),
 }
 
 
 def paint(car, src):
+    """The paint of car (from 1), its automatic and manual liveries (liveries.Paint)."""
     return pl.paint(CARS[car], src)
+
+
+# ---------------------------------------------------------------- the art for the pictures, four times finer
+
+# the art's canvases: each texture's place in its own, (x, y)
+CANVASES = (
+    {25: (0, 0), 26: (24, 0), 27: (48, 0)}, {28: (0, 0)}, {29: (0, 0)}, {37: (0, 0), 38: (0, 12), 39: (0, 24)},
+    {46: (0, 0), 47: (40, 0), 48: (64, 0), 49: (72, 12)}, {42: (0, 0), 41: (72, 0), 40: (96, 0), 43: (0, 12)},
+    {30: (0, 0), 31: (0, 8)})
+
+
+def undithered(ids, colours):
+    """A picture of colour numbers with its checkered texels in the mean of the two colours: (ids, colours)."""
+    p = np.pad(ids, 1, mode='edge')
+    mid = p[1:-1, 1:-1]
+    beside = np.stack([p[:-2, 1:-1], p[2:, 1:-1], p[1:-1, :-2], p[1:-1, 2:]])
+    corners = np.stack([p[:-2, :-2], p[:-2, 2:], p[2:, :-2], p[2:, 2:]])
+    colours, out, made = list(colours), ids.copy(), {}
+    for y, x in np.argwhere((beside != mid).all(0) & ((corners == mid).sum(0) >= 2)):
+        values, n = np.unique(beside[:, y, x], return_counts=True)
+        if n.max() < 3:
+            continue
+        a, b = int(ids[y, x]), int(values[n.argmax()])
+        key = (min(a, b), max(a, b))
+        if key not in made:
+            made[key] = len(colours)
+            colours.append((colours[a] + colours[b]) / 2)
+        out[y, x] = made[key]
+        for v, u in ((y - 1, x), (y + 1, x), (y, x - 1), (y, x + 1)):
+            if 0 <= v < ids.shape[0] and 0 <= u < ids.shape[1] and ids[v, u] == b:
+                out[v, u] = made[key]
+    return out, np.array(colours)
+
+
+def doubled(m):
+    """A picture of colour numbers twice as big, its diagonal steps cut across (Scale2x)."""
+    p = np.pad(m, 1, mode='edge')
+    up, down, left, right = p[:-2, 1:-1], p[2:, 1:-1], p[1:-1, :-2], p[1:-1, 2:]
+    out = np.repeat(np.repeat(m, 2, 0), 2, 1)
+    edge = (up != down) & (left != right)
+    for (r, c), a, b in (((0, 0), up, left), ((0, 1), up, right), ((1, 0), down, left), ((1, 1), down, right)):
+        out[r::2, c::2] = np.where(edge & (a == b), a, m)
+    return out
+
+
+def smooth(paint, manual):
+    """A paint's art textures four times finer, for the pictures of the car, which show it bigger than a race does:
+    texture id -> colours. Its edges lose their steps and its airbrushing its checkers."""
+    out = {}
+    for canvas in CANVASES:
+        images = {tid: paint.rgb(tid, manual) for tid in canvas}
+        w = max(x + images[t].shape[1] for t, (x, y) in canvas.items())
+        h = max(y + images[t].shape[0] for t, (x, y) in canvas.items())
+        whole = np.zeros((h, w, 3))
+        for tid, (x, y) in canvas.items():
+            whole[y:y + images[tid].shape[0], x:x + images[tid].shape[1]] = images[tid]
+        colours, ids = np.unique(whole.reshape(-1, 3), axis=0, return_inverse=True)
+        ids, colours = undithered(ids.reshape(h, w), colours)
+        big = colours[doubled(doubled(ids))]
+        for tid, (x, y) in canvas.items():
+            hh, ww = images[tid].shape[:2]
+            out[tid] = big[4 * y:4 * (y + hh), 4 * x:4 * (x + ww)]
+    return out

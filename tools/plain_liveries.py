@@ -16,7 +16,7 @@ import liveries as lv  # noqa: E402
 from crests import grown, grown8, poly, put, rgb, stepped  # noqa: E402
 
 BLACK, G0, G1, G2, G3, WHITE, GREY, C1, C2, C3, C4, C5, \
-    NUM, NUM_EDGE, NUM_LINE, WORD, WORD_LOW, SIDE_WORD, STRIPE = range(19)
+    NUM, NUM_EDGE, NUM_LINE, WORD, WORD_LOW, SIDE_WORD, STRIPE, OWN = range(20)
 # G: the ground, light to dark; C: the car's own colours; the rest named by what they paint
 
 
@@ -237,7 +237,7 @@ def tail_ground():
 class Livery:
     """top, sides: (light, dark) of the ground there; own: the car's colours C1-C5; net; number: its fill, dark
     edge and outline; word: the hood lettering's light and low part; crest: the version 1 car and its livery
-    whose trunk this one wears; sponsor: or its trunk's own (Sponsor, lettering ramp, banner)."""
+    whose trunk this one wears; sponsor: or its trunk's own, (map(), the colours of its roles from OWN on)."""
     def __init__(self, top, sides, own, net, number=None, word=('#ffffff', '#c8c8d0'), side_word='#ffffff',
                  stripe='#ffffff', crest=None, sponsor=None):
         self.top, self.sides = [[rgb(v) for v in p] for p in (top, sides)]
@@ -250,10 +250,6 @@ class Livery:
         g = [a, a * 0.72 + b * 0.28, a * 0.4 + b * 0.6, b]
         own = self.own + [self.own[-1]] * (5 - len(self.own))
         return np.array([np.zeros(3), *g, rgb(white) * light, rgb('#c8c8d0') * light, *[v * light for v in own + self.named]])
-
-
-def hexed(v):
-    return '#%02x%02x%02x' % tuple(int(round(x * 255)) for x in v)
 
 
 def scheme_of(c):
@@ -276,9 +272,8 @@ def paint(car, src):
             v1, look = c.crest
             out[29] = look.top_roles(gold=look.script)[cr.trunk_map(v1)]
         if c.sponsor:
-            who, gold, banner = c.sponsor
-            look = cr.Colours(hexed(c.top[0]), hexed(c.top[1]), '#000000', gold, gold, banner, gold[:2], '#000000')
-            out[29] = look.top_roles()[cr.trunk_map(who)]
+            draw, extra = c.sponsor
+            out[29] = np.concatenate([top, [rgb(v) for v in extra]])[draw()]
         d = np.concatenate([lv.recoloured(src.texpl, base, t, scheme_of(c)) for t in (37, 38, 39)], 0)
         d[:] = d[:, :1]
         light = np.where(np.arange(40) < 12, 0.95, np.where(np.arange(40) < 24, 0.8, 0.66))[:, None, None]

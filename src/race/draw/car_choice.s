@@ -110,7 +110,7 @@ car_choice_number_done:
     .4byte car_choice_is_dusa
     /* Each car's body, by car from 0: 0 CCE's only, 1 DUSA's or CCE's as */
     /* chosen, 3 DUSA's always (the secret car). The 1s are the Hornet (DUSA's */
-    /* own Gallop) and the cars in tools/liveries.py's NINETY_FIVE, which */
+    /* own Gallop) and the cars in tools/team_liveries.py's CARS, which */
     /* tools/car_convert.py checks against this table. */
 .L_wpool_car_choice_bodies:  /* a byte a car, two a word */
     .2byte 0x0101  /* Hornet, Gallop */

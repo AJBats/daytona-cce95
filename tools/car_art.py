@@ -21,6 +21,7 @@ sys.path.insert(0, os.path.dirname(__file__))
 import car_convert as cc  # noqa: E402
 import jobs  # noqa: E402
 import liveries  # noqa: E402
+import team_liveries  # noqa: E402
 from dusa_lzss import decompress  # noqa: E402
 
 LOADED_AT = 0x250000
@@ -442,9 +443,8 @@ def car_textures(dusa, cce, car):
     sources = liveries.Sources(dusa, cce)
     if not car:
         return textures(sources.texpl, False), textures(sources.texpl, True)
-    paint = liveries.NINETY_FIVE[car](sources)
-    art = liveries.ninety_five_art(car, sources, ART_SCALE)
-    return paint_textures(paint, False, art[0]), paint_textures(paint, True, art[1])
+    paint = team_liveries.paint(car, sources)
+    return tuple(paint_textures(paint, manual, team_liveries.smooth(paint, manual)) for manual in (False, True))
 
 
 def body(dusa):
@@ -462,7 +462,7 @@ def draw(job):
 
 def main():
     dusa, cce, dst = sys.argv[1], sys.argv[2], sys.argv[3]
-    cars = [0, *liveries.NINETY_FIVE]
+    cars = [0, *team_liveries.CARS]
     pictures = jobs.run(draw, [(dusa, cce, car) for car in cars])
     shared = pictures[0][1]
     pics95 = pictures_file({car - 1 if car else GALLOP_RECORD: p for car, (p, _) in zip(cars, pictures)})
@@ -472,7 +472,7 @@ def main():
         with open(os.path.join(dst, name), 'wb') as f:
             f.write(data)
     print(f'car art: DUSA\'s car in both liveries, {len(shared.chars) // 64} chars (room for {MAX_CHARS}); '
-          f'PICS95.BIN {len(pics95)} bytes for cars {sorted(liveries.NINETY_FIVE)}')
+          f'PICS95.BIN {len(pics95)} bytes for cars {sorted(team_liveries.CARS)}')
 
 
 if __name__ == '__main__':
