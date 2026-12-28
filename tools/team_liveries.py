@@ -522,52 +522,79 @@ def gum():
     return cv
 
 
-def radio():
-    """The trunk is the radio: a speaker at each end, the name over its dial and keys."""
-    cv = np.full((40, 80), T1)
-    cv[:3], cv[36:] = T0, T2
-    cv[:, :2], cv[:, 78:] = T0, T2
-    for cx in (15, 64):
-        for r, role in ((13.5, BLACK), (12.4, T3), (10.8, BLACK), (9.6, T4)):
-            put(cv, cr.disc((40, 80), cx + 0.5, 20.5, r), 0, 0, role)
-        y, x = np.mgrid[:40, :80]
-        put(cv, cr.disc((40, 80), cx + 0.5, 20.5, 9.6) & ((x + y) % 2 == 0), 0, 0, BLACK)
-        put(cv, cr.disc((40, 80), cx + 0.5, 20.5, 4), 0, 0, BLACK)
-        put(cv, cr.disc((40, 80), cx + 0.5, 20.5, 2.8), 0, 0, T3)
-    m = word_wide('WARBLE', 46)
-    dial = np.zeros((40, 80), bool)
-    dial[20:28, 30:50] = True
-    edged(cv, dial, 0, 0, T5, BLACK)
-    cv[22:25, 32:48:3] = BLACK
-    cv[25, 32:48] = BLACK
-    cv[20:28, 43] = T6
-    for k in range(5):
-        cv[31:35, 30 + 4 * k:33 + 4 * k] = BLACK
-        cv[31:34, 30 + 4 * k:33 + 4 * k] = T6 if k == 0 else T3
-    edged(cv, m, 17, 6, T6, WHITE)
+def slanted(m, lean):
+    """m leaning to the right, its top row lean texels ahead of its foot."""
+    h, w = m.shape
+    out = np.zeros((h, w + lean), bool)
+    for y in range(h):
+        k = round(lean * (h - 1 - y) / (h - 1))
+        out[y, k:k + w] = m[y]
+    return out
+
+
+def fitted(text, font, w, h, share=0.5):
+    """text drawn big, then brought to w by h texels."""
+    return hard(lettered(text, font, 60), w, h, share)
+
+
+def small_on(cv, text, x, y, role, wide=1):
+    m = np.repeat(cr.small(text), wide, 1)
+    put(cv, m, x - m.shape[1] // 2, y, role)
+
+
+def tools():
+    """A tool maker's plate: the name leaning over a solid block, speed lines running into it."""
+    cv = np.full((40, 80), T0)
+    cv[:, :2] = cv[:, 78:] = T1
+    block = poly((40, 80), [(13, 3), (80, 3), (80, 27), (5, 27)])
+    put(cv, block, 0, 0, T2)
+    for y in (5, 11, 17, 23):                       # the lines the block leaves behind it
+        put(cv, poly((40, 80), [(0, y), (16 - y / 3.5, y), (15 - y / 3.5, y + 3), (0, y + 3)]), 0, 0, T2)
+    m = slanted(fitted('BOLTARO', 'impact.ttf', 61, 18, 0.56), 5)
+    put(cv, m, 13, 7, T4)                           # its shadow
+    put(cv, m, 12, 6, T3)
+    small_on(cv, 'TOOLS', 42, 30, T2, 2)
     return cv
 
 
-def word_wide(text, w):
-    m = lettered(text, 'ariblk.ttf', 13)
-    return hard(m, w, 9)
-
-
-def jelly():
-    """The name in fat letters toppling over one another, each a flavour."""
-    cv = trunk_ground()
-    letters = row('WOBBLE', 'COOPBL.TTF', (24, 23, 24, 23, 25, 23), (12, -10, 9, -14, 8, -12), -1, 75)
-    for (m, x), dy, role in zip(letters, (-1, 3, -2, 2, -1, 3), (T0, T1, T2, T3, T4, T0)):
-        y = 15 - m.shape[0] // 2 + dy
-        edged(cv, m, x, y, role, BLACK)
-        shine = m & ~np.pad(m, ((1, 0), (1, 0)))[:-1, :-1]
-        shine[m.shape[0] // 2:] = False
-        put(cv, shine, x, y, WHITE)
-    text = cr.small('JELLY')
-    wide = np.repeat(np.pad(text, ((0, 0), (0, 0))), 2, 1)
-    edged(cv, wide, (80 - wide.shape[1]) // 2, 32, WHITE, BLACK)
+def tires():
+    """A tire maker's: heavy letters standing on a tread, a checkered flag's edge above."""
+    cv = np.full((40, 80), T0)
+    y, x = np.mgrid[:40, :80]
+    cv[:6] = np.where((x[:6] // 4 + y[:6] // 3) % 2 == 0, T4, T3)
+    m = fitted('GRIVEX', 'ariblk.ttf', 72, 17)
+    edged(cv, m, 4, 9, T2, T4)
+    cv[28:] = T4
+    small_on(cv, 'TIRES', 40, 30, T3, 2)
     return cv
 
+
+def plugs():
+    """A spark plug maker's: a bolt splitting the trunk, the name across it."""
+    cv = np.full((40, 80), T0)
+    cv[:, :2] = cv[:, 78:] = T1
+    bolt = poly((40, 80), [(52, -2), (24, 20), (38, 20), (22, 42), (62, 15), (46, 15), (72, -2)])
+    edged(cv, bolt, 0, 0, T2, T4)
+    m = fitted('VOLTAK', 'impact.ttf', 70, 19)
+    edged(cv, m, 5, 7, T3, T4, 2)
+    small_on(cv, 'PLUGS', 58, 31, T4)
+    return cv
+
+
+def oil():
+    """An oil company's: a band from edge to edge between two rules, the name knocked out of it."""
+    cv = np.full((40, 80), T0)
+    put(cv, poly((40, 80), [(0, 6), (40, 2), (80, 6), (80, 28), (40, 32), (0, 28)]), 0, 0, T4)
+    put(cv, poly((40, 80), [(0, 8), (40, 4), (80, 8), (80, 26), (40, 30), (0, 26)]), 0, 0, T2)
+    m = fitted('KRANZO', 'ROCKEB.TTF', 72, 15)
+    out = np.zeros((40, 80), bool)                  # the letters as tall as the band, tallest in its middle
+    for q in range(72):
+        tall = 15 + round(4 * (1 - abs(q - 35.5) / 36))
+        rows = (np.arange(tall) + 0.5) * 15 / tall
+        out[17 - tall // 2:17 - tall // 2 + tall, 4 + q] = m[rows.astype(int), q]
+    edged(cv, out, 0, 0, T3, T4)
+    small_on(cv, 'MOTOR OIL', 40, 33, T4)
+    return cv
 
 
 # the colours of each trunk's own roles, from T0
@@ -575,8 +602,14 @@ COLA = ('#ffffa0', '#f8e830', '#e8c010', '#d08800', '#d00018')
 SALSA = ('#ffffa0', '#ffe020', '#e08800', '#ff7010', '#e81818', '#900008', '#ff9080', '#20a030')
 SYRUP = ('#fff4d0', '#ffd040', '#b06000', '#e01020', '#a04808', '#900010')
 GUM = ('#ffffff', '#ffe020', '#ff60b0', '#d00060')
-RADIO = ('#e8e8f0', '#a8a8b8', '#686878', '#d8d8e0', '#505058', '#ffe080', '#e01020')
-JELLY = ('#f02030', '#30c030', '#ffd000', '#a030e0', '#ff8010')
+TOOLS = ('#f4f4f4', '#9090a0', '#e01020', '#ffffff', '#000000'), ('#18a0e8', '#084880', '#ff7010', '#ffffff', '#000000')
+TIRES = ('#ff7010', '#902800', '#ffffff', '#ffffff', '#000000'), ('#18a0e8', '#084880', '#ffffff', '#ffffff', '#000000')
+PLUGS = ('#ffd800', '#c07800', '#ffffff', '#e01020', '#000000'), ('#ff8010', '#a83800', '#ffd800', '#ffffff', '#000000')
+OIL = ('#ffd800', '#c07800', '#e01020', '#ffffff', '#000000'), ('#ff8010', '#a83800', '#1848c8', '#ffffff', '#000000')
+
+# the Balance's trunk and the Oriole's, two designs of each: (map, its colours on the automatic and the manual car)
+BALANCE_TRUNK = ((tools, TOOLS), (tires, TIRES))[0]
+ORIOLE_TRUNK = ((plugs, PLUGS), (oil, OIL))[0]
 
 
 FIREBALL = ['#c01010', '#f04010', '#ff8020', '#ffc040', '#fff080']
@@ -601,10 +634,10 @@ CARS = {
     5: ("Oriole '95", oriole, [
         Livery(('#ffd800', '#c07800'), ('#202024', '#000000'), ['#ffffff', '#ff8010', '#e01020'], '#ff8010',
                ('#e01020', '#900010', '#000000'), ('#000000', '#000000'), '#ffd800',
-               sponsor=(radio, RADIO)),
+               sponsor=(ORIOLE_TRUNK[0], ORIOLE_TRUNK[1][0])),
         Livery(('#ff8010', '#a83800'), ('#1848c8', '#081848'), ['#000000', '#ffd800', '#ffffff'], '#ffe020',
                ('#ffffff', '#8890b0', '#000000'), ('#ffffff', '#ffffff'), '#ffffff',
-               sponsor=(radio, RADIO))]),
+               sponsor=(ORIOLE_TRUNK[0], ORIOLE_TRUNK[1][1]))]),
     4: ("Phoenix '95", phoenix, [
         Livery(('#202028', '#000000'), ('#f02010', '#700000'), FIREBALL, '#ffe020', ('#ffe020', '#e08000', '#000000'),
                ('#f01028', '#f01028'), '#ffffff', sponsor=(salsa, SALSA)),
@@ -623,10 +656,10 @@ CARS = {
     8: ("Balance '95", balance, [
         Livery(('#f4f4f4', '#9090a0'), ('#ff7010', '#902800'), ['#ff7010', '#c03800', '#ffc080', '#000000'], '#e01020',
                ('#e01020', '#900010', '#000000'), ('#000000', '#000000'), '#ffffff',
-               sponsor=(jelly, JELLY)),
+               sponsor=(BALANCE_TRUNK[0], BALANCE_TRUNK[1][0])),
         Livery(('#18a0e8', '#084880'), ('#f0f0f4', '#707088'), ['#ff7010', '#c03800', '#ffc080', '#ffffff'], '#ff7010',
                ('#ff7010', '#b03800', '#ffffff'), ('#000000', '#000000'), '#000000', '#ff7010',
-               sponsor=(jelly, JELLY))]),
+               sponsor=(BALANCE_TRUNK[0], BALANCE_TRUNK[1][1]))]),
 }
 
 
