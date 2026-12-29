@@ -133,9 +133,9 @@ and that no two things share a place without saying when.
 | 06065000 | 06068FFF | 16 KB | the name entry | Whether a depth has anything (BUCKET_FLAGS). Not seen used here. |
 | 0606500C | 0606500F | 4 | the race | Never 0: it stops the search for noted depths (src/race/draw/bucket_scan.s). |
 | 06065010 | 06065A0F | 2.5 KB | the race | A note for each of the 2560 depths, 1 if it has a command, from either CPU (BUCKET_NOTES). |
-| 06065A10 | 06065FFF | 1.5 KB | the race | **Free:** the rest of what CCE kept for flags of the depths (BUCKET_FLAGS), up to 06068FFF. |
-| 06066000 | 06066FF3 | 4.0 KB | the race | Variables that stand apart from the race's others (.far, src/race/ram.s): what a car can knock over, Seaside Galaxy's animals, the pit crew, the start lights, the computer's cars' windows (AI_GLASS_PICTURE). |
-| 06066FF4 | 06068FFF | 8.0 KB | the race | **Free:** room for more of them. |
+| 06065A10 | 06065FFF | 1.5 KB | the race | **Free:** some of what CCE kept for flags of the depths (BUCKET_FLAGS). |
+| 06066000 | 06068D17 | 11 KB | the race | Variables of the race that stand apart from its others (`.far` of src/race/race.ld): what a car can knock over, Seaside Galaxy's animals, the pit crew, the start lights, the computer's cars' windows (AI_GLASS_PICTURE), the arcade AI's and, from race_model_ram, the places of the course's models. |
+| 06068D18 | 06068FFF | 744 | the race | **Free:** behind them. |
 | 06069000 | 0609FFFF | 220 KB | the name entry | **Free:** behind it. |
 | 06069000 | 060EA8B7 | 518 KB | the race | The models (MODELS), file after file: the course's, its objects', the men of the pit crew, each player's car, the computer's cars. They come to 060EA8B7 on course 2 with DUSA's computer's cars (tools/drone_paint.py), 060E8EE7 with CCE's; the other courses end far before. |
 | 060920B0 | 0609AFFF | 36 KB | the two-player result | **Free:** the room it can grow in. The file fills it with zeros. |
@@ -314,8 +314,8 @@ Nothing in the source uses these, and the recording saw nothing use them. A plac
 | 06057E30 | 06057FFF | 464 | the race | behind them. |
 | 06057E30 | 06057FFF | 464 | the name entry | behind them. |
 | 06065000 | 0606500B | 12 | the race | between the drawing order and its notes. |
-| 06065A10 | 06065FFF | 1.5 KB | the race | the rest of what CCE kept for flags of the depths (BUCKET_FLAGS), up to 06068FFF. |
-| 06066FF4 | 06068FFF | 8.0 KB | the race | room for more of them. |
+| 06065A10 | 06065FFF | 1.5 KB | the race | some of what CCE kept for flags of the depths (BUCKET_FLAGS). |
+| 06068D18 | 06068FFF | 744 | the race | behind them. |
 | 06069000 | 0609FFFF | 220 KB | the name entry | behind it. |
 | 060920B0 | 0609AFFF | 36 KB | the two-player result | the room it can grow in. The file fills it with zeros. |
 | 0609B310 | 060FFBFF | 402 KB | the two-player result | behind the program. |
