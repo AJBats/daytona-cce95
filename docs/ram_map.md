@@ -75,7 +75,7 @@ and that no two things share a place without saying when.
 | 002FA388 | 002FBFFF | 7.1 KB | the race | **Free:** behind that. |
 | 002FC000 | 002FD731 | 5.8 KB | all | The settings, results and records that the programs hand to each other: src/shared.s has each by name. Nothing uses 002FC08B, 002FC209 to 002FC20B, 002FC222 to 002FC22E and 002FC239 to 002FC23B, 20 bytes between them. |
 | 002FD732 | 002FD73F | 14 | all | **Free:** in the middle of the shared block. The main program clears it at the start, so it stays 0. |
-| 002FD740 | 002FD77F | 64 | all | The save's extra part, 64 bytes that go with the records file: the steering models and the EDIT layouts (SHARED_STEERING, SHARED_EDIT_LAYOUTS), to 002FD75F, and Options > ULTIMATE SETTINGS' coach, drones, speed unit and random attract (SHARED_COACH, SHARED_DRONES, SHARED_SPEED_UNIT, SHARED_ATTRACT_RANDOM), to 002FD763. The other 28 are saved too and have no use yet. |
+| 002FD740 | 002FD77F | 64 | all | The save's extra part, 64 bytes that go with the records file: the steering models and the EDIT layouts (SHARED_STEERING, SHARED_EDIT_LAYOUTS), to 002FD75F, and Options > ULTIMATE SETTINGS' coach, speed unit, random attract and drones (SHARED_COACH, SHARED_SPEED_UNIT, SHARED_ATTRACT_RANDOM, SHARED_DRONES), to 002FD764. The other 27 are saved too and have no use yet. |
 | 002FD780 | 002FFFFF | 10 KB | all | The disc's directory for the file library, 432 entries of 24 bytes (DISC_DIRECTORY). |
 
 ## Work RAM high, 06000000 to 060FFFFF

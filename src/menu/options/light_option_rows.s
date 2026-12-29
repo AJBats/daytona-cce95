@@ -811,7 +811,7 @@ DAT_06030F18:
     add #0xC, r0
     mov.w r1, @(r0, r5)
     /* == Ultimate: ultimate_settings == */
-    /* ULTIMATE SETTINGS >, the table's last two entries. */
+    /* ULTIMATE SETTINGS and its prompt, the table's last two entries. */
     mov r7, r1
     mov.b @r12, r0
     cmp/eq #0x15, r0

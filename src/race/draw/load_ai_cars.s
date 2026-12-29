@@ -1,6 +1,6 @@
 /* load_ai_cars: CCE's 06040480-060405CB
- * Loads the course's computer's cars, r4 which set: their models and pictures. With SHARED_DRONES at 1, DUSA's
- * cars (tools/drone_paint.py), whose windows have a picture of their own; the single car of a race without computer's cars stays CCE's. */
+ * Loads the course's computer's cars, r4 which set: their models and pictures. With SHARED_DRONES at 0, DUSA's
+ * cars (tools/drone_paint.py), whose windows have a picture of their own, at 1 CCE's; the single car of a race without computer's cars stays CCE's. */
     .global load_ai_cars
 load_ai_cars:
     mov.l r14, @-r15
@@ -8,7 +8,7 @@ load_ai_cars:
     mov.l .L_SHARED_DRONES, r1
     mov.b @r1, r0
     cmp/eq #0x1, r0
-    bf/s .L_paint_known
+    bt/s .L_paint_known
     mov #0x0, r11
     mov.l .L_dusa_names_at, r11
     mov.l .L_pool_0604053C, r1

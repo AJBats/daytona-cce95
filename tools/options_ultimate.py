@@ -12,7 +12,7 @@ a new one there needs nothing else. The page counts, places, lights and steps th
 The Options screens' text is boxes of cells, 3 rows high, of 4-bit 8x8 characters, dark letters on a
 light plate. The page keeps the main Options page's characters in VRAM (0xA000 on), and the block's own
 go right behind them, copied when Options opens and when the Sound page, which overwrites them, is
-left. The words are put together from letters cut out of the main page's words. The heading's letters
+left. The words are put together from letters cut out of the main page's words, with the plate made anew round them. The heading's letters
 are the KEY CONFIG and SOUND headings' own U, I and E, and an L, T, M and A drawn here in their shapes.
 
 The block (big-endian; all addresses are where OPT.DAT is loaded, at 0x250000):
@@ -20,7 +20,7 @@ The block (big-endian; all addresses are where OPT.DAT is loaded, at 0x250000):
   +08  l  the heading's characters                    +0C  l  their bytes
   +10  l  the heading's cells, 5 rows                 +14  w  its width in cells   +16  w  its column
   +18  l  the rows, ROW bytes each                    +1C  w  how many, with EXIT, the last
-  +20     the cells of ULTIMATE SETTINGS >, the main page's row, 3 x LINK_W
+  +20     the cells of ULTIMATE SETTINGS, the main page's row, 3 x LINK_W
 A row: l the label's cells, b its width, b its line, b how many values (EXIT: 0), b 0, l the setting's
 byte, l the byte that is 1 for the last value (0: the row has none), l its values.
 A value: l its cells, b its column, b its width, w 0.
@@ -35,7 +35,7 @@ import numpy as np
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OPT_AT = 0x250000
 ULTIMATE_AT = 0x2B3000              # src/menu/memory.s: OPT_ULTIMATE
-LINK_AT, LINK_W = ULTIMATE_AT + 0x20, 26    # DAT_0603F5E8.s has the row's place and width
+LINK_AT, LINK_W = ULTIMATE_AT + 0x20, 23    # DAT_0603F5E8.s has the row's place and width
 MAIN_CHARS, MAIN_SIZE = 0x14B04, 0x1C164    # in the file: the main page's characters, their bytes
 FIRST_CELL = 0x7660 // 32           # the first character behind them
 LAST_CELL = 0xB00                   # VRAM 0x20000, where the background's begin
@@ -47,7 +47,7 @@ ROWS = [
     ('ATTRACT MODE', 'SHARED_ATTRACT', ['ORIGINAL', 'CCE', 'RANDOM'], 'SHARED_ATTRACT_RANDOM'),
     ('SPEED', 'SHARED_SPEED_UNIT', ['KPH', 'MPH'], None),
     ('COACH', 'SHARED_COACH', ['ORIGINAL', 'CCE'], None),
-    ('DRONES', 'SHARED_DRONES', ['CCE', 'ORIGINAL'], None),
+    ('DRONES', 'SHARED_DRONES', ['ORIGINAL', 'CCE'], None),
 ]
 FIRST_LINE, LINE_STEP = 13, 4       # the rows' lines, in cells
 COLON_X, VALUE_X, VALUE_GAP = 17, 20, 1     # columns from the page's own, 20
@@ -62,9 +62,11 @@ LETTERS = {'A': ('ARCADE', 2, 13), 'R': ('ARCADE', 13, 23), 'C': ('ARCADE', 23, 
            'G': ('GAME MODE', 2, 13), 'N': ('HANDLING', 23, 34), 'L': ('HANDLING', 44, 55),
            'S': ('SOUND', 2, 13), 'U': ('SOUND', 24, 35), 'K': ('KEY CONFIG', 2, 13),
            'H': ('HANDLING', 2, 13), 'M': ('GAME MODE', 53, 65), 'P': ('GHOST TYPE', 86, 97)}
+# letter: the column of its cut with a bit of the letter beside it
+STRAY = {'C': 0, 'S': 0, 'U': 10}
 PLATE = 15
-PLATE_LEFT, PLATE_RIGHT = ('ARCADE', 0, 2), ('ARCADE', 65, 70)
-SPACE = 7                           # columns of plate between two words
+EDGE_PIXEL = 9
+SPACE = 7                           # columns between two words
 COLON = ('GAME MODE', 128, 144)
 
 
@@ -86,28 +88,29 @@ def pad8(img):
     return np.pad(img, ((0, 0), (0, -img.shape[1] % 8)))
 
 
-def arrow(opt):
-    """>, as tall as the letters' lower case, on the plate."""
-    img = blank(opt, 13)
-    for k in range(6):                      # 2 columns a line, 3 pixels wide
-        for y in (4 + k, 15 - k):
-            img[y, 1 + (3 * k) // 2:5 + (3 * k) // 2] = 1
+def outline(img):
+    """The plate anew, for letters that stood beside others in CCE's words: PLATE as far as 2 pixels round
+    the ink, then CCE's soft edge, then nothing. Of what is cut out only the ink and its softened rim stay."""
+    ink = np.pad((img > 0) & (img < 8), 3)
+    near = lambda reach: np.logical_or.reduce([np.roll(ink, (y, x), (0, 1)) for y in range(-3, 4) for x in range(-3, 4)
+                                               if y * y + x * x <= reach])[3:-3, 3:-3]
+    out = np.where(near(9), EDGE_PIXEL, 0)
+    out = np.where(near(5), PLATE, out)
+    return np.where(near(2) & (img > 0), img, out).astype(np.uint8)
+
+
+def letter(opt, ch):
+    img = cut(opt, *LETTERS[ch])
+    if ch in STRAY:
+        img[:, STRAY[ch]] = 0
     return img
 
 
-def blank(opt, columns):
-    """The plate with no letter: ARCADE's column between the R and the C, its ink made plate."""
-    column = cut(opt, 'ARCADE', 23, 24)
-    lines = np.flatnonzero(column[:, 0] >= 14)
-    column[lines[0]:lines[-1] + 1] = PLATE
-    return np.repeat(column, columns, 1)
-
-
 def word(opt, text):
-    parts = [cut(opt, *PLATE_LEFT)]
-    for ch in text:
-        parts.append(blank(opt, SPACE) if ch == ' ' else arrow(opt) if ch == '>' else cut(opt, *LETTERS[ch]))
-    return pad8(np.concatenate(parts + [cut(opt, *PLATE_RIGHT)], 1))
+    gap = np.zeros((24, SPACE), np.uint8)
+    parts = [np.zeros((24, 3), np.uint8)]
+    parts += [gap if ch == ' ' else letter(opt, ch) for ch in text]
+    return pad8(outline(np.concatenate(parts + [np.zeros((24, 3), np.uint8)], 1)))
 
 
 # The heading. A letter is its coverage, 0 to 1, LETTER_H lines from HEAD_TOP, on CCE's plate.
@@ -241,8 +244,8 @@ def build(opt, cce):
             at[text] = put(cells.tobytes()), cells.shape[1]
         return at[text]
 
-    link = chars.cells(word(cce, 'ULTIMATE SETTINGS >'))
-    assert link.shape[1] == LINK_W, f'ULTIMATE SETTINGS > is {link.shape[1]} cells wide: LINK_W, and DAT_0603F5E8.s'
+    link = chars.cells(word(cce, 'ULTIMATE SETTINGS'))
+    assert link.shape[1] == LINK_W, f'ULTIMATE SETTINGS is {link.shape[1]} cells wide: LINK_W, and DAT_0603F5E8.s'
     assert put(link.tobytes()) == LINK_AT
     rows, line = [], FIRST_LINE
     for text, setting, values, last in ROWS:
@@ -279,7 +282,7 @@ def build(opt, cce):
 
 def sheet(cce, path):
     from PIL import Image
-    images = [word(cce, 'ULTIMATE SETTINGS >')]
+    images = [word(cce, 'ULTIMATE SETTINGS')]
     for text, _, values, _ in ROWS:
         images += [word(cce, t) for t in [text] + values]
     images.append(heading(cce))
