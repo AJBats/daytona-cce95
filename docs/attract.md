@@ -469,6 +469,33 @@ draw the wall (tried by CCE's own fixed count, 06051614 = 1 and
 06051610 = N, a debug switch at 060297AA). The user judged CCE's reach
 fine as it is (2026-10-26); more blocks cost frame rate on the Saturn.
 
+### Under the road (2026-12-29)
+
+Alan saw the blue sky under the track in DUSA's demos. CCE cuts the course's polygons 1.25 units from the
+camera (the literals at 06029F20 and, for the slave, 0602A100), where all else is cut at half a unit. DUSA's
+cameras skim the road, so the road nearest the camera was missing, and VDP2's sky or ground showed in the hole. Every
+picture of both games' demos was searched, with VDP2's screens off and a magenta back colour (screens_setup patched in
+memory), at the same frames before and after. The moments, in frames from the cut:
+
+- Three Seven 1928-1984, low beside the red car, bottom right (green there), and slivers at 1600, 2004, 2072 and 2700
+- Dinosaur Canyon 412-450 (a strip), 538-636 (the largest) and 2490-2512
+- Sea-Side 1570-1614, passing the car: about 20 pictures
+- Desert City, CCE's own demo: 2574-2576, a corner
+- Dinosaur Canyon 914-940 and 942-972: not the cut. CCE's course has no polygons between its cliff and the road's wall,
+  nor past the road's edge at the tunnel mouth, where DUSA's has rock. DUSA's own disc has no hole in any of these.
+
+A shot has its own near distance in its keyframe (tools/build_attract.py's NEARS; kf_t's jump, src/attract.c), and
+CCE's demo on Desert City has 1 unit from DEMOTTL.BIN (tools/title_convert.py). CCE's own Three Seven demo can't have
+it: VDP1 is out of time at 1870 already, and a closer cut opened a corner there. Both go into RACE.BIN's memory, which a race
+loads afresh: the file is the same byte for byte. One short distance for every shot is no good. The road's nearest
+polygons run far past the screen and cost VDP1 up to 17% of a frame each, and on Three Seven the red car, drawn last,
+lost its side. So a shot is cut no nearer than it has to be, and in the two tightest, Three Seven's and Sea-Side's
+beside the red car, the camera also looks a little further up, which takes the nearest road out of view (on Three Seven
+the eye is 0.15 units higher too). At Dinosaur Canyon's tunnel mouth the eye is 3.25 units nearer the car's line, on the
+crane before it up to 2 units along (all in SHOTS).
+
+The sea beside Dinosaur Canyon's cliff wall (814-880) and under Sea-Side's bridge is meant to be there: DUSA shows it too.
+
 ### Course blocks (patches/course_list.s, tools/attract_vis.py)
 
 CCE's choice of course blocks by the camera's sector suits a camera on the

@@ -199,6 +199,28 @@ def keyframes(aprog, scenes):
         k += 32
 
 
+# Where CCE's course would show the sky below the road, our eye and target for DUSA's, in units: a car's own or the
+# course's. (course, keyframe): (DUSA's eye and target, ours)
+SHOTS = {
+    # Three Seven, low beside the red car, and Sea-Side, past it: tilted up a little, and on Three Seven a hand higher,
+    # so that less of the nearest road is in view: it takes VDP1 so long that the car, drawn last, loses its side
+    (0, 20): (((1.4375, 0.7, 0.4), (-0.7, 0.625, 5.2)), ((1.4375, 0.85, 0.4), (-0.7, 1.1, 5.2))),
+    (0, 21): (((1.4375, 0.7, 0.4), (-0.7, 0.625, 5.2)), ((1.4375, 0.85, 0.4), (-0.7, 1.1, 5.2))),
+    (2, 13): (((1.5, 0.6, 2.8), (0, 0.6, 2.8)), ((1.5, 0.6, 2.8), (0, 0.9, 2.8))),
+    (2, 14): (((1.5, 0.6, -3.3), (0, 0.6, -3.3)), ((1.5, 0.6, -3.3), (0, 0.9, -3.3))),
+    # Dinosaur Canyon, the crane before the tunnel: between CCE's cliff and the road's wall is a gap; 2 units along
+    (1, 9): (((100, 103, 275), (0, 1, 0)), ((98, 103, 275), (0, 1, 0))),
+    # the tunnel mouth, beside the car: past the road's edge CCE's course ends; 3.25 units nearer the car's line
+    (1, 10): (((6, 2.8, 6), (0, 1, 0)), ((2.75, 2.8, 6), (0, 1, 0))),
+}
+
+# How near the camera the course is cut (src/attract.c), in units, where a race's 1.25 leaves a hole in the road:
+# no nearer than it takes, for VDP1's time. (course, keyframe): from it to the next. A shot's last picture is
+# drawn a tick into the next keyframe
+NEARS = {(0, 15): 1.0, (0, 20): 0.85, (0, 21): 0.85, (0, 22): 1.0, (0, 23): 1.0, (0, 24): 1.0, (0, 28): 1.0, (0, 34): 1.0,
+         (1, 2): 1.0, (1, 3): 1.0, (1, 4): 0.65, (1, 5): 0.65, (1, 25): 0.9, (1, 26): 0.9, (2, 13): 0.9, (2, 14): 0.9}
+
+
 def tables(aprog, n_scenes, cars_at):
     """dusa_attract.h: every course's keyframes in one table (jumps index it),
     the scenes' first keyframes, and per course its scenes and cars."""
@@ -208,13 +230,18 @@ def tables(aprog, n_scenes, cars_at):
         scenes = [u32(aprog, lst + 4 * i) for i in range(n)]
         first_kf, kfs = keyframes(aprog, scenes)
         base = len(kf_lines)
-        for rec in kfs:
+        for i, rec in enumerate(kfs):
             t, pcar, tcar = struct.unpack_from('>Hbb', rec, 0)
             jump = struct.unpack_from('>I', rec, 4)[0]
             pos = struct.unpack_from('>3i', rec, 8)
             tgt = struct.unpack_from('>3i', rec, 20)
+            if (c, i) in SHOTS:
+                was, now = ([[round(v * 65536) for v in p] for p in shot] for shot in SHOTS[c, i])
+                assert all(abs(x - y) < 700 for x, y in zip(pos + tgt, was[0] + was[1])), \
+                    f'course {c}, keyframe {i}: not the shot this was made for: {pos} {tgt}'
+                pos, tgt = now
             kf_lines.append('    {%d, %d, %d, %d, {%d, %d, %d}, {%d, %d, %d}},' % (
-                t if t != 0xFFFF else -1, pcar, tcar, base + (jump - first_kf) // 32 if t == 0xFFFF else 0,
+                t if t != 0xFFFF else -1, pcar, tcar, base + (jump - first_kf) // 32 if t == 0xFFFF else int(NEARS.get((c, i), 0) * 65536),
                 *pos, *tgt))
         course_lines.append('    {%d, %d, (const unsigned char *)0x%08X},' % (len(scene_lines), n, cars_at[c]))
         scene_lines += ['    {%d},' % (base + (u32(aprog, s + 8) - first_kf) // 32) for s in scenes]
