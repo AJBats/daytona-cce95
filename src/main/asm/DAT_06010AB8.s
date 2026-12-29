@@ -1006,6 +1006,9 @@ smpc_console_info:
     /* pick_attract's: first the minute and the second of the console's clock, by the same answer. */
 attract_seed:
     .byte 0x00, 0x00
+    /* pick_attract's last pick in bit 0, and how often in a row it came in the bits above. */
+attract_run:
+    .byte 0x00, 0x00, 0x00, 0x00
     /* 1 once the SMPC has given the time and the console's settings. */
     .global console_time_read
 console_time_read:

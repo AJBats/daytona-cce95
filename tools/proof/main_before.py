@@ -40,8 +40,8 @@ CHANGED = {
     'asm/DAT_06008EDC.s': (ALIGNED, '3679a70d7e2458c7038c449cfea3ac1ff654bc7b'),
     'asm/DAT_06010AB8.s': ('the same data, with DAT_06011AC4.s and DAT_0601315C.s, which stood behind it, joined to it, and '
                            'the control of the coach\'s song 24, in the place of a byte of filler; a label on '
-                           'the last two bytes of smpc_console_info, which nothing used; and the name of LETTERS.SND',
-                           '34852f63ee66f3d1c45ae617f425a5aa3515435d'),
+                           'the last two bytes of smpc_console_info, which nothing used; pick_attract\'s last pick; and the name of LETTERS.SND',
+                           '5c84a48e0ed4735677865333bf66fbec78ec8536'),
     'asm/DAT_06013D20.s': (ALIGNED, '08cc7bfb59dc736997fdeff9e44bad956b97c97f'),
     'asm/DAT_06019788.s': ('the same data, with DAT_06019794.s, which stood behind it, joined to it; and the '
                            'map of sound set 8, the name entry\'s', '721e270aa633d0e3855b8fd056f0e251939915b9'),
@@ -66,7 +66,7 @@ CHANGED = {
     'program/next_program.s': ('the attract\'s next demo calls pick_attract, before the race program is loaded, and the name '
                                'entry loads sound set 8, not 2', '673625252254f099e138bd3b2737bfe0aa845fce'),
     'program/pick_attract.s': ('new: the attract\'s choice at ATTRACT MODE : RANDOM; no race calls it',
-        'd228f5750ec1cf1c9969e32cb440559ae54d197f'),
+        'a227940707f43e814421f448718e5eb9a25fd3ff'),
     'sound/play_sound.s': ('sound set 8 has set 2\'s controls; the others are as they were',
                            '827be9c1a73d985e343f9fa4969529dbe7246efe'),
     'sound/send_sound_command.s': ('the address of LETTERS.SND\'s name beside GOAL.SND\'s; the code is the same',
