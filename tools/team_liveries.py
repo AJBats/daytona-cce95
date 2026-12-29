@@ -503,22 +503,20 @@ def syrup():
     return cv
 
 
-def gum():
+def kerplow():
     """A comic-book bang with the name bursting out of it."""
     cv = trunk_ground()
     a = np.radians(np.arange(36) * 10 + 4)
     jag = np.where(np.arange(36) % 2, 1.0, 0.70) * (0.90 + 0.10 * np.sin(np.arange(36) * 2.4))
 
     def bang(k):
-        return poly((40, 80), list(zip(40 + 39 * k * jag * np.cos(a), 20 + 20 * k * jag * np.sin(a))))
+        return poly((40, 80), list(zip(40 + 39 * k * jag * np.cos(a), 16 + 17 * k * jag * np.sin(a))))
 
     edged(cv, bang(1.0), 0, 0, T0, BLACK)
     put(cv, bang(0.80), 0, 0, T1)
-    letters = row('KERPLOW', 'ariblk.ttf', (18, 17, 16, 16, 16, 17, 18), (0,) * 7, 1, 76)
+    letters = row('KERPLOW', 'ariblk.ttf', (22, 21, 20, 20, 20, 21, 22), (0,) * 7, 1, 76)
     for (m, x), dy in zip(letters, (2, 0, -1, -2, -1, 0, 2)):     # they swell toward the ends
-        edged(cv, m, x, 15 - m.shape[0] // 2 + dy, lit(m, (T2, T3)), BLACK)
-    word = lettered('GUM!', 'SHOWG.TTF', 12)
-    edged(cv, word, 41 - word.shape[1] // 2, 27, WHITE, BLACK)
+        edged(cv, m, x, 16 - m.shape[0] // 2 + dy, lit(m, (T2, T3)), BLACK)
     return cv
 
 
@@ -546,26 +544,19 @@ def tools():
     """A tool maker's plate: the name leaning over a solid block, speed lines running into it."""
     cv = np.full((40, 80), T0)
     cv[:, :2] = cv[:, 78:] = T1
-    block = poly((40, 80), [(13, 3), (80, 3), (80, 27), (5, 27)])
-    put(cv, block, 0, 0, T2)
-    for y in (5, 11, 17, 23):                       # the lines the block leaves behind it
-        put(cv, poly((40, 80), [(0, y), (16 - y / 3.5, y), (15 - y / 3.5, y + 3), (0, y + 3)]), 0, 0, T2)
-    m = slanted(fitted('BOLTARO', 'impact.ttf', 61, 18, 0.56), 5)
-    put(cv, m, 13, 7, T4)                           # its shadow
-    put(cv, m, 12, 6, T3)
-    small_on(cv, 'TOOLS', 42, 30, T2, 2)
-    return cv
-
-
-def tires():
-    """A tire maker's: heavy letters standing on a tread, a checkered flag's edge above."""
-    cv = np.full((40, 80), T0)
-    y, x = np.mgrid[:40, :80]
-    cv[:6] = np.where((x[:6] // 4 + y[:6] // 3) % 2 == 0, T4, T3)
-    m = fitted('GRIVEX', 'ariblk.ttf', 72, 17)
-    edged(cv, m, 4, 9, T2, T4)
-    cv[28:] = T4
-    small_on(cv, 'TIRES', 40, 30, T3, 2)
+    put(cv, poly((40, 80), [(8, 1), (80, 1), (80, 21), (3, 21)]), 0, 0, T2)
+    for y in (3, 9, 15):                            # the lines the block leaves behind it
+        cv[y:y + 3, :8] = T2
+    marks = [lettered(ch, 'ariblk.ttf', 18).shape[1] for ch in 'BOLTARO']
+    share = (66 - 2 * 6) / sum(marks)               # two texels of the block between the letters
+    x, word = 0, np.zeros((16, 72), bool)
+    for ch, wide in zip('BOLTARO', marks):
+        m = fitted(ch, 'ariblk.ttf', int(wide * share), 16, 0.42)
+        word[:, x:x + m.shape[1]] = m
+        x += m.shape[1] + 2
+    put(cv, slanted(word[:, :x - 2], 3), 9, 3, T3)
+    m = fitted('TOOLS', 'ariblk.ttf', 44, 8)
+    put(cv, m, 20, 23, T2)
     return cv
 
 
@@ -573,27 +564,11 @@ def plugs():
     """A spark plug maker's: a bolt splitting the trunk, the name across it."""
     cv = np.full((40, 80), T0)
     cv[:, :2] = cv[:, 78:] = T1
-    bolt = poly((40, 80), [(52, -2), (24, 20), (38, 20), (22, 42), (62, 15), (46, 15), (72, -2)])
+    bolt = poly((40, 80), [(54, -2), (26, 16), (38, 16), (14, 36), (50, 14), (46, 14), (76, -2)])
     edged(cv, bolt, 0, 0, T2, T4)
-    m = fitted('VOLTAK', 'impact.ttf', 70, 19)
-    edged(cv, m, 5, 7, T3, T4, 2)
-    small_on(cv, 'PLUGS', 58, 31, T4)
-    return cv
-
-
-def oil():
-    """An oil company's: a band from edge to edge between two rules, the name knocked out of it."""
-    cv = np.full((40, 80), T0)
-    put(cv, poly((40, 80), [(0, 6), (40, 2), (80, 6), (80, 28), (40, 32), (0, 28)]), 0, 0, T4)
-    put(cv, poly((40, 80), [(0, 8), (40, 4), (80, 8), (80, 26), (40, 30), (0, 26)]), 0, 0, T2)
-    m = fitted('KRANZO', 'ROCKEB.TTF', 72, 15)
-    out = np.zeros((40, 80), bool)                  # the letters as tall as the band, tallest in its middle
-    for q in range(72):
-        tall = 15 + round(4 * (1 - abs(q - 35.5) / 36))
-        rows = (np.arange(tall) + 0.5) * 15 / tall
-        out[17 - tall // 2:17 - tall // 2 + tall, 4 + q] = m[rows.astype(int), q]
-    edged(cv, out, 0, 0, T3, T4)
-    small_on(cv, 'MOTOR OIL', 40, 33, T4)
+    m = fitted('VOLTAK', 'impact.ttf', 70, 15)
+    edged(cv, m, 5, 4, T3, T4, 2)
+    put(cv, fitted('PLUGS', 'ariblk.ttf', 36, 8), 40, 22, T4)
     return cv
 
 
@@ -601,15 +576,9 @@ def oil():
 COLA = ('#ffffa0', '#f8e830', '#e8c010', '#d08800', '#d00018')
 SALSA = ('#ffffa0', '#ffe020', '#e08800', '#ff7010', '#e81818', '#900008', '#ff9080', '#20a030')
 SYRUP = ('#fff4d0', '#ffd040', '#b06000', '#e01020', '#a04808', '#900010')
-GUM = ('#ffffff', '#ffe020', '#ff60b0', '#d00060')
+KERPLOW = ('#ffffff', '#ffe020', '#ff60b0', '#d00060')
 TOOLS = ('#f4f4f4', '#9090a0', '#e01020', '#ffffff', '#000000'), ('#18a0e8', '#084880', '#ff7010', '#ffffff', '#000000')
-TIRES = ('#ff7010', '#902800', '#ffffff', '#ffffff', '#000000'), ('#18a0e8', '#084880', '#ffffff', '#ffffff', '#000000')
 PLUGS = ('#ffd800', '#c07800', '#ffffff', '#e01020', '#000000'), ('#ff8010', '#a83800', '#ffd800', '#ffffff', '#000000')
-OIL = ('#ffd800', '#c07800', '#e01020', '#ffffff', '#000000'), ('#ff8010', '#a83800', '#1848c8', '#ffffff', '#000000')
-
-# the Balance's trunk and the Oriole's, two designs of each: (map, its colours on the automatic and the manual car)
-BALANCE_TRUNK = ((tools, TOOLS), (tires, TIRES))[1]
-ORIOLE_TRUNK = ((plugs, PLUGS), (oil, OIL))[0]
 
 
 FIREBALL = ['#c01010', '#f04010', '#ff8020', '#ffc040', '#fff080']
@@ -627,17 +596,17 @@ CARS = {
     3: ("Max '95", maximum, [
         Livery(('#ffd800', '#c08000'), ('#009088', '#003838'), ['#ffd800', '#fff090', '#ffffff'], '#e01020',
                ('#e01020', '#900010', '#000000'), ('#f01828', '#a00018'), '#ffffff',
-               sponsor=(gum, GUM)),
+               sponsor=(kerplow, KERPLOW)),
         Livery(('#00a8a0', '#004848'), ('#f03090', '#700038'), ['#00a8a0', '#60d8c8', '#ffffff'], '#ffe020',
                ('#ffe020', '#d08000', '#000000'), ('#f03090', '#a00858'), '#ffe020',
-               sponsor=(gum, GUM))]),
+               sponsor=(kerplow, KERPLOW))]),
     5: ("Oriole '95", oriole, [
         Livery(('#ffd800', '#c07800'), ('#202024', '#000000'), ['#ffffff', '#ff8010', '#e01020'], '#ff8010',
                ('#e01020', '#900010', '#000000'), ('#000000', '#000000'), '#ffd800',
-               sponsor=(ORIOLE_TRUNK[0], ORIOLE_TRUNK[1][0])),
+               sponsor=(plugs, PLUGS[0])),
         Livery(('#ff8010', '#a83800'), ('#1848c8', '#081848'), ['#000000', '#ffd800', '#ffffff'], '#ffe020',
                ('#ffffff', '#8890b0', '#000000'), ('#ffffff', '#ffffff'), '#ffffff',
-               sponsor=(ORIOLE_TRUNK[0], ORIOLE_TRUNK[1][1]))]),
+               sponsor=(plugs, PLUGS[1]))]),
     4: ("Phoenix '95", phoenix, [
         Livery(('#202028', '#000000'), ('#f02010', '#700000'), FIREBALL, '#ffe020', ('#ffe020', '#e08000', '#000000'),
                ('#f01028', '#f01028'), '#ffffff', sponsor=(salsa, SALSA)),
@@ -656,10 +625,10 @@ CARS = {
     8: ("Balance '95", balance, [
         Livery(('#f4f4f4', '#9090a0'), ('#ff7010', '#902800'), ['#ff7010', '#c03800', '#ffc080', '#000000'], '#e01020',
                ('#e01020', '#900010', '#000000'), ('#000000', '#000000'), '#ffffff',
-               sponsor=(BALANCE_TRUNK[0], BALANCE_TRUNK[1][0])),
+               sponsor=(tools, TOOLS[0])),
         Livery(('#18a0e8', '#084880'), ('#f0f0f4', '#707088'), ['#ff7010', '#c03800', '#ffc080', '#ffffff'], '#ff7010',
                ('#ff7010', '#b03800', '#ffffff'), ('#000000', '#000000'), '#000000', '#ff7010',
-               sponsor=(BALANCE_TRUNK[0], BALANCE_TRUNK[1][1]))]),
+               sponsor=(tools, TOOLS[1]))]),
 }
 
 

@@ -261,15 +261,17 @@ def digit(ch, w, h, s):
     if ch == '7':
         return poly((h, w), [(0, 0), (w, 0), (w, s * 1.35), (w * 0.62, h), (w * 0.62 - s * 1.12, h), (w - s * 1.1, s), (0, s)],
                     [(0, 0), (s * 0.7, 0), (s * 0.7, s * 1.5), (0, s * 1.5)])
-    if ch in '23689':
+    if ch == '2':                                   # a straight slant and a flat foot, open on both sides
+        foot = h - s
+        return poly((h, w), [(c, 0), (w - c, 0), (w, c), (w, h * 0.42), (s * 1.25, foot), (w, foot), (w, h), (0, h),
+                             (0, foot - s * 0.35), (w - s, h * 0.36), (w - s, s), (s, s), (s, s * 1.75), (0, s * 1.75),
+                             (0, c)])
+    if ch in '3689':
         m = ring(0, t + half) | ring(t - half, h)
         gap = np.zeros((h, w), bool)
         hook = s * 0.55
         if ch in '35':
             gap |= poly((h, w), [(0, s + hook), (s + 1, s + hook), (s + 1, h - s - hook), (0, h - s - hook)])
-        if ch == '2':
-            gap |= poly((h, w), [(0, s + hook), (s + 1, s + hook), (s + 1, t - half), (0, t - half)],
-                        [(w - s - 1, t + half), (w + 1, t + half), (w + 1, h - s), (w - s - 1, h - s)])
         if ch == '6':
             gap |= poly((h, w), [(w - s - 1, s + hook), (w, s + hook), (w, t - half), (w - s - 1, t - half)])
         if ch == '9':
