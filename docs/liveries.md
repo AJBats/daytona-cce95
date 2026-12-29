@@ -221,7 +221,7 @@ Balance as before. PICS95.BIN is 134,696 bytes for the seven.
 
 ## The computer's cars (tools/drone_paint.py)
 
-SHARED_DRONES (002FD761) at 1 races DUSA's cars: their own shape, in 50 polygons as CCE's have, in their 39 paint jobs, with
+SHARED_DRONES (002FD764) at 1 races CCE's cars, at 0, the default, DUSA's: their own shape, in 50 polygons as CCE's have, in their 39 paint jobs, with
 their clouds in the windows. The disc carries both: CCE's EMCARnn files and, at the end of the disc, DUCAR39, 19 and 29 (.MDL
 and .TEX, 331 KB together), which `make disc` makes from the DUSA disc. load_ai_cars picks the names. EMCAR01, the car of a
 race without computer's cars, stays CCE's.

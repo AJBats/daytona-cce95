@@ -43,7 +43,7 @@ f8ffd260d89f9b912d379ff7bb30b76f41d59dca src/race/draw/link_commands_two_player.
 675f74fe41ab08a5fb74b1e365d1ff934d81bdf9 src/race/draw/link_commands_two_player_slave.s faster drawing and sorting, room for variables, the arcade's computer cars, contacts, or the VDP1 list's copy (test disc)
 0ce6ffc8d99efb7c1851de3eeaad1e5897894a4e src/race/draw/link_last_command.s faster drawing and sorting, room for variables, the arcade's computer cars, contacts, or the VDP1 list's copy (test disc)
 f4c15e8f62e52e907c3dae2aa3631c5bc84cc021 src/race/draw/list_copy.s faster drawing and sorting, room for variables, the arcade's computer cars, contacts, or the VDP1 list's copy (test disc)
-145d5b09e86ea64eec2782b4b0091f7ec6efe528 src/race/draw/load_ai_cars.s DUSA's computer's cars: which files it loads, and whose picture their windows have
+78a81da1575e7547c1c79152c117a7ad9bbf6679 src/race/draw/load_ai_cars.s DUSA's computer's cars: which files it loads, and whose picture their windows have
 9e10d2903783ae2a7159c49917fe1ee989eeaedc src/race/draw/quad_inline.s faster drawing and sorting, room for variables, the arcade's computer cars, contacts, or the VDP1 list's copy (test disc)
 8c5953e03daa3be09da216a6ed25ba91155f9ee1 src/race/draw/render_context_slave.s faster drawing and sorting, room for variables, the arcade's computer cars, contacts, or the VDP1 list's copy (test disc)
 6f9bbd47f7d8cfebacef8d90f907e4225a0fc6e8 src/race/draw/transform_points_clipped.s faster drawing and sorting, room for variables, the arcade's computer cars, contacts, or the VDP1 list's copy (test disc)

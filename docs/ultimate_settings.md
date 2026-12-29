@@ -9,7 +9,7 @@ kph, and the coach, and room for more; and Daytona USA's drone liveries as an op
 | ATTRACT MODE | ORIGINAL, CCE, RANDOM | SHARED_ATTRACT; SHARED_ATTRACT_RANDOM is 1 for RANDOM | the attract (docs/attract.md) |
 | SPEED | KPH, MPH | SHARED_SPEED_UNIT | the race's speedometer |
 | COACH | ORIGINAL, CCE | SHARED_COACH | the race's coach |
-| DRONES | CCE, ORIGINAL | SHARED_DRONES | the race as it loads the drones: their shape and paint |
+| DRONES | ORIGINAL, CCE | SHARED_DRONES | the race as it loads the drones: their shape and paint |
 
 The first value of each is what a save from before the page has: all these bytes read 0 there.
 
@@ -57,3 +57,8 @@ With the coach's and the drones' branches merged in, the same day:
 - COACH to CCE, an arcade race, back to ORIGINAL, another, to CCE again, a time attack: each loaded the chosen sound file.
 - A linked race on Three Seven with another coach and other drones on each console, 400 ticks: each loaded its own, and the
   players' and the computer's cars were in the same places on both.
+
+After Alan's play test, the same day: the row on the main page says "Press A or C button", as SOUND's and KEY CONFIG's do.
+DRONES starts on ORIGINAL, in a byte of its own, so that a test disc's save has ORIGINAL too, whatever it had. The words' plates
+are made anew round their letters (outline): the L, cut from HANDLING, had brought a hole in the plate along. Checked: A and C
+both open the page; a fresh save and one with the old byte at 1 race DUSA's drones; CCE stays after a power cycle and races CCE's.
