@@ -44,6 +44,10 @@ leave_sound_page:
     mov.l .L_copy_bytes_06032F6C, r3
     jsr @r3
     mov.l @r1, r6
+    /* == Ultimate: ultimate_settings == */
+    mov.l .L_load_ultimate_chars_2_at, r2
+    jsr @r2
+    nop
     mov.l .L_light_option_rows_06032F70, r2
     jmp @r2
     lds.l @r15+, pr
@@ -94,3 +98,5 @@ leave_sound_page:
     .4byte copy_bytes
 .L_light_option_rows_06032F70:
     .4byte light_option_rows
+.L_load_ultimate_chars_2_at:
+    .4byte load_ultimate_chars

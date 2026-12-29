@@ -150,6 +150,7 @@
     .set OPT_OUR_SONG_TRACKS, OPT + 0x5D5F0  /* its songs' tracks, a byte a song */
     .set OPT_OUR_KEYS_CODE, OPT + 0x61000  /* tools/options_keys.py's, two ways in */
     .set OPT_OUR_KEYS_CODE_2, OPT + 0x61004  /* the second */
+    .set OPT_ULTIMATE, OPT + 0x63000  /* tools/options_ultimate.py's: the ULTIMATE SETTINGS page's rows and words */
 
 /* ARC.DAT, TA.DAT, TWO_P.DAT, LINK.DAT and XBANDISE.DAT: the select screens. Up to 002C25EB the five are laid out alike. */
     .set SELECT, MODE_FILE

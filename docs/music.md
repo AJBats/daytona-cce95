@@ -53,32 +53,36 @@ song as DUSA's (chroma 0.86), another recording (r 0.23).
 
 ## Our disc
 
-Makefile DUSA_TRACKS (by MUSIC), tools/mkdisc.py --from:
+Makefile DUSA_TRACKS (by MUSIC) and CCE_TRACKS, tools/mkdisc.py --from:
 
 | Track | From | Plays |
 |---|---|---|
 | 2-18, 20 | CCE's own | as CCE |
 | 19 | DUSA 13, Sweat | Pounding Pavement '95's goal |
 | 21 | DUSA 19, David Goes To Victory Lane | name entry and two-player result, looped (no code change: they play 21) |
-| 22 | DUSA 9, Pounding Pavement '95 | race, the replay (patches/music_tracks.patch) and the staff roll (CCE's own 22) |
+| 22 | DUSA 9, Pounding Pavement '95 | race and the replay (src/race/race/race_start.s) |
 | 23-25 | DUSA 6-8, or CCE's arcade originals (MUSIC=original) | race: The King of Speed, Let's Go Away, Sky High |
 | 26-28 | DUSA 10-12, or CCE's | their goals |
 | 29-31 | DUSA 14-16, or CCE's | their endings |
 | 32 | DUSA 3 | the attract (patches/attract.s) |
 | 33 | DUSA 2 | the attract's credits jingle |
 | 34 | DUSA 17, Pounding Pavement (reprise) | Pounding Pavement '95's ending |
+| 35 | CCE's own 22, Crash & Burrn | the staff roll, once (src/ending/ending/ending_frame.s) |
+
+The staff roll played Pounding Pavement '95 (22) until 2026-12-28, when Alan
+had CCE's own song back. It runs 1:48, and the roll 1:45.
 
 With MUSIC=original, 23-31 are CCE's own tracks in their own places. Pounding
 Pavement '95 in 22, right before the other three, lets a range of tracks
 play the four in turn as DUSA's long races do (Endurance, below). Lack of
 Speed stays in 20 until DUSA's GAME OVER comes with its on-screen letters.
 
-The disc runs 62:37 with '95's songs and 61:51 with the originals. It has
+The disc runs 64:30 with '95's songs and 63:44 with the originals. It has
 to end well before 66:28 (LBA 299,150), where the Saturn's CD block starts
 looking for the security ring: drive emulators (MiSTer, the Fenrir) answer
 with ring data only past the image's end, so beta 2's 78-minute disc, both
 versions of the three songs on it, booted as a music CD on a MiSTer.
-mkdisc refuses a disc past 66:13.
+mkdisc refuses a disc past 66:00.
 
 ## The BGM choices
 
@@ -112,7 +116,8 @@ on a course row step through the disc's version first, then CCE's (6 7 8
 
 ## The sound test
 
-Options > Sound's BGM TEST plays every track the game plays: 34 entries,
+Options > Sound's BGM TEST plays every track the game plays but the attract's
+two (32, 33) and the staff roll's Crash & Burrn (35): 34 entries,
 31 shown (tools/options_sound.py, src/menu):
 
 | Entries | What | Tracks |
@@ -126,8 +131,9 @@ Options > Sound's BGM TEST plays every track the game plays: 34 entries,
 
 The names of the disc's version are '95's or the originals' (CCE's own
 pictures), whichever the disc carries. CCE's entries for The American
-Dream, Sunset on the DAYTONA Beach and Crash & Burrn are gone with their
-tracks. The page's names are pictures;
+Dream, Sunset on the DAYTONA Beach and Crash & Burrn are gone: the first two
+with their tracks, the last since its track went (it is back, as 35, without
+an entry). The page's names are pictures;
 DUSA's titles are drawn in CCE's lettering (tools/sound_names.py): letters
 cut from CCE's own names, five made from others (I, V, F, !, ?), CCE's
 spacing, and the dark plate drawn as CCE drew its plain-style names, each

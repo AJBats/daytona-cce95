@@ -219,6 +219,56 @@ manual; the Oriole raced in automatic (Nightjar); left on the Wolf gives
 CCE's picture and races CCE's Wolf; up from the Hornet wraps to the
 Balance as before. PICS95.BIN is 134,696 bytes for the seven.
 
+## The computer's cars (tools/drone_paint.py)
+
+SHARED_DRONES (002FD761) at 1 races DUSA's cars: their own shape, in 50 polygons as CCE's have, in their 39 paint jobs, with
+their clouds in the windows. The disc carries both: CCE's EMCARnn files and, at the end of the disc, DUCAR39, 19 and 29 (.MDL
+and .TEX, 331 KB together), which `make disc` makes from the DUSA disc. load_ai_cars picks the names. EMCAR01, the car of a
+race without computer's cars, stays CCE's.
+
+Until 2026-12-28 the option was DUSA's paint on CCE's shape (188c127). The user: CCE's shape doesn't wear it well; can DUSA's
+cars go on a diet?
+
+- **DUSA's paint jobs.** Three Seven has 39; Dinosaur Canyon's 19 and Sea-Side's 29 are among them. That is
+  how many drones CCE races there too. APROG.BIN has a list a course (06054380, 06056940, 06060A48): 12 bytes a drone, a pointer to its
+  new textures, one to its aliases, how many of each. New: 12 bytes, id (bank * 64 + texture), size, colour table, offset in TEX_Cn.
+  Alias: 6 bytes, id, the id whose picture it is, colour table. CCE's own two courses take Dinosaur Canyon's 19, as with CCE's files.
+  Read this way, Three Seven's 1,872 textures are the ones the real game had in VDP1's memory (a dump of the attract), but for
+  8 pixels of an underbody piece.
+- **Why not DUSA's cars as they are.** Near 79 polygons, mid 49, far 11, for CCE's 50, 17 and 6; and their pictures, colour
+  tables included: 169,820 bytes for Three Seven's 39 (CCE's 82,212), 92,604 for the 19 (48,084). A linked race on Desert City has 2.1 KB
+  free with CCE's.
+- **The diet, near car.** Gone are the 18 slivers round the wheel arches, the 10 polygons inside them (both are in the sides' pictures
+  now, see-through where the wheel shows, dark round it), the roof's six corner pieces (one strip a side instead), two of the five
+  floors. The hood keeps its crease, the nose, tail, deck and pillars their polygons. 62 corners (CCE's 58, DUSA's 101).
+- **Mid and far** are CCE's 17 and 6 polygons with their corners on DUSA's outline. CCE changes over at 25 and 50 units, DUSA at 12 and 35.
+- **The wheels** are CCE's, a little narrower, for DUSA's sides are.
+- **Pictures** are DUSA's car seen straight on, through the quad each polygon covers there, in 16 colours, at about CCE's sizes: a
+  car's hood is 32 x 32 where DUSA's is 64 x 64. The user (2026-12-28): fine, "a pixelated mess on the saturn anyways".
+- **The windows.** In DUSA one picture, 80 x 40, serves the player's car and all 39 drones (their banks' slots all point at
+  25C13E98 in the dump), and the scroll follows the player. CCE has one for its drones too, 32 x 32 in a strip of 62 rows
+  (WHEEL_PICTURE, in CAREFC.TEX): draw_ai_car moves the picture's address by how far that car has driven, 16 places two rows apart. So
+  DUCAR's own strip, DUSA's clouds at 32 x 32, needs no code but its address (AI_GLASS_PICTURE). It is on the windshield, the rear window
+  and the sides but for the driver's, which has the net. The player's clouds can't serve: they are there only with a car on DUSA's body.
+- **Memory:**
+
+| file | models, CCE | models, 95 | pictures, CCE | pictures, 95 |
+|---|---|---|---|---|
+| 39: Three Seven | 43,372 | 52,472 | 82,212 | 92,804 |
+| 19: Dinosaur Canyon, National Park, Desert City | 22,332 | 26,336 | 48,084 | 49,028 |
+| 29: Sea-Side | 32,852 | 39,408 | 65,180 | 70,884 |
+
+  VDP1's memory is tightest on Desert City in a linked race with the computer's cars: 2.1 KB free with CCE's cars
+  (docs/ram_map.md). 19's pictures must not outgrow CCE's by more than that. drone_paint.py stops the build if one does (ROOM).
+- **A linked race with another choice on each console** stays in step: raced with the paint alone (2026-12-28), the players' and the
+  computer's cars were in the same places on all 326 ticks compared on Desert City and all 700 on Three Seven. Compare it with a sample
+  every frame: one a tick can catch a console between the players' step and the computer's cars', which looks like a tick's lead.
+  With DUSA's cars on both consoles (2026-12-28, Desert City): the same on all 825 ticks compared, no list late, and the cars'
+  pictures in VDP1's memory untouched over the race.
+- **Speed.** The same drive with each, in Mednafen with the Saturn's timing (tools/cpu_med.py): Three Seven 400 ticks, Desert City
+  and Sea-Side 250 each. VDP1's share of a frame, CCE's cars then DUSA's: 80.4 and 80.2%, 71.7 and 71.7%, 61.0 and 61.0%. No tick was late
+  with either. Lists drawn late on Three Seven: 10 and 11. The Saturn hasn't run it.
+
 ## Car-select pictures (tools/car_art.py, tools/car_pictures.py, src/menu)
 
 Each '95 car has a picture rendered as the Gallop's is (both liveries,

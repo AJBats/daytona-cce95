@@ -696,6 +696,9 @@ PIT_CREW:  /* three men, 100 bytes each, a player */
 START_LIGHTS:  /* the start lights, 56 bytes a player */
     .space 0x70
     .balign 4
+    .global AI_GLASS_PICTURE
+AI_GLASS_PICTURE:  /* the first of the 16 pictures of the computer's cars' windows: CCE's WHEEL_PICTURE, or DUSA's clouds */
+    .space 0x4
     .global race_far_ram_end
 race_far_ram_end:
 /* The course's models stand behind them, on their own: only clear_more_memory clears them, as in CCE. Nothing else
@@ -1208,13 +1211,13 @@ PLAYER_CAR_MODELS:  /* 8 pointers to models a player: body, wheels and more */
 AI_CARS_WITH_BODY:  /* the computer's cars from this number on use the first body */
     .space 0x4
     .global PLAYER_WHEEL_TEXTURES
-PLAYER_WHEEL_TEXTURES:  /* a pointer per player to the texture record of the wheels, whose picture turns */
+PLAYER_WHEEL_TEXTURES:  /* a pointer per player to the texture record of the car's windows (not its wheels), whose picture scrolls */
     .space 0x8
     .global AI_WHEEL_TEXTURE
 AI_WHEEL_TEXTURE:  /* the same for the computer's cars */
     .space 0x4
     .global WHEEL_PICTURE
-WHEEL_PICTURE:  /* the first of the wheel's 16 pictures */
+WHEEL_PICTURE:  /* the first of the windows' 16 pictures, 2 rows apart in one of 62 rows */
     .space 0x2
     .global SHARED_CAR_PICTURES
 SHARED_CAR_PICTURES:  /* three pictures that course_objects_step goes through, for a texture of the cars' shared models */

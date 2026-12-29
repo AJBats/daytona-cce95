@@ -17,6 +17,7 @@ import time
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, 'tools'))
 import disk_cap  # noqa: E402
+import emulators  # noqa: E402
 import logcap  # noqa: E402
 import record_replay  # noqa: E402
 
@@ -76,8 +77,8 @@ class Mednafen:
         args += ['--automation', self.ipc, os.path.abspath(cue)]
         env = dict(os.environ, MEDNAFEN_HOME=HOME, MEDNAFEN_ALLOWMULTI='1')
         self.err = open(os.path.join(out, 'stderr.txt'), 'w')
-        self.proc = subprocess.Popen(args, stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=self.err,
-                                     env=env)
+        self.proc = emulators.start(args, os.path.basename(os.path.normpath(out)), stdin=subprocess.DEVNULL,
+                                    stdout=subprocess.DEVNULL, stderr=self.err, env=env)
         logcap.watch(self.proc, self.err.name)
         record_replay.seq = int.from_bytes(os.urandom(3), 'big')
         time.sleep(4)

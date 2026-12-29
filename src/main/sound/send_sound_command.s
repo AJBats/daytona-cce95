@@ -60,6 +60,8 @@ send_sound_command:
     .balign 4
 .L_goal_snd_name_060078A4:
     .4byte goal_snd_name
+.L_letters_snd_name:
+    .4byte letters_snd_name
 .L_pool_060078A8:
     .4byte SOUND_TEST_RESULT
 .L_pool_060078AC:

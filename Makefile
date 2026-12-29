@@ -26,6 +26,8 @@ DUSA_TRACKS := 19=13 21=19 22=9 32=3 33=2 34=17
 ifeq ($(MUSIC),95)
 DUSA_TRACKS += 23=6 24=7 25=8 26=10 27=11 28=12 29=14 30=15 31=16
 endif
+# CCE's own staff roll song, Crash & Burrn, whose place (22) Pounding Pavement '95 took: after them all.
+CCE_TRACKS := 35=cce22
 CCE     := $(ER)/Daytona USA - Circuit Edition (Japan)/Daytona USA - Circuit Edition (Japan) (Track 01).bin
 
 # The programs are built side by side, each into a folder of its own; a recipe's steps still go in order.
@@ -147,7 +149,7 @@ endif
 # test discs and the options that have one (patches/probe, patches/options), course quads turned for VDP1 (tools/turn_quads.py) and turned or cut
 # as the race draws them (tools/vdp1x.py, a block of SCREEN.BIN), the
 # two-player window reflection in another (tools/race_block.py), the player car
-# rebuilt from DUSA's (tools/car_convert.py), its
+# rebuilt from DUSA's (tools/car_convert.py), the computer's cars a second time in DUSA's paint (tools/drone_paint.py), its
 # car-select picture rendered from it (tools/car_art.py, tools/car_pictures.py),
 # DUSA's engine and tyre sounds in the 1P race sound files (tools/engine_convert.py),
 # DUSA's ground (or ground made DUSA's way) under every course (tools/col_convert.py), its
@@ -155,7 +157,7 @@ endif
 # and DUSA's title, camera work and cars in the attract (tools/build_attract.py,
 # tools/title_convert.py), with CCE's own attract as a choice in Options and
 # the BGM list with DUSA's '95 songs (tools/options_sound.py), the KEY CONFIG page's
-# STEERING row (tools/options_keys.py), DUSA's title on the main menu's press-start
+# STEERING row (tools/options_keys.py), the ULTIMATE SETTINGS page (tools/options_ultimate.py), DUSA's title on the main menu's press-start
 # page too (tools/menu_title.py), ULTIMATE in place of CIRCUIT EDITION under
 # the main menu's logo (tools/menu_subtitle.py), the name entry's pictures of the cars
 # on DUSA's body (tools/name_art.py, tools/name_pictures.py) and their hoods in the in-car
@@ -169,7 +171,7 @@ endif
 # (car_pictures.py, name_pictures.py) are apart from it, and quick.
 # tools/steps.py runs them all in one process, for starting Python 27 times took longer than most.
 # No test runs here, so none holds a disc up: they are in make check.
-# First, tools/housekeep.py clears old named discs and test output, and tools/disk_cap.py stops the build when
+# First, tools/housekeep.py has what old tests left cleared in the background, and tools/disk_cap.py stops the build when
 # Daytona is near its 50 GB on this PC (docs/disk.md).
 disc: extract build/attract/dusa_cars.npz build/attract/course_vis.npz $(MAIN) $(RACE) $(MENU) $(NAME_BIN) $(BACKUP_BIN) $(RESULT2P_BIN) $(ENDING_BIN) $(TUNING) $(SOUND)
 	@$(PY) tools/steps.py tools/housekeep.py --if-due \
@@ -182,15 +184,18 @@ disc: extract build/attract/dusa_cars.npz build/attract/course_vis.npz $(MAIN) $
 		+ tools/crash.py $(FILES) \
 		$(if $(BOT),+ tools/bot_build.py $(FILES)) \
 		+ tools/cached.py tools/car_convert.py extracted/dusa extracted/cce $(FILES) \
+		+ tools/cached.py tools/drone_paint.py extracted/dusa extracted/cce $(FILES) \
 		+ tools/cached.py tools/car_art.py extracted/dusa extracted/cce $(ART) \
 		+ tools/car_pictures.py $(ART) extracted/cce $(FILES) \
 		+ tools/cached.py tools/engine_convert.py extracted/dusa extracted/cce $(FILES) \
+		+ tools/letters_convert.py extracted/dusa extracted/cce $(FILES) \
 		+ tools/cached.py tools/col_convert.py extracted/dusa extracted/cce $(FILES) \
 		+ tools/cached.py tools/ground_split.py $(FILES) \
 		+ tools/build_attract.py extracted/dusa build/attract $(FILES) \
 		+ tools/title_convert.py extracted/dusa extracted/cce $(FILES) build/attract/attract.bin build/attract/cars.blk \
 		+ tools/options_sound.py extracted/cce $(FILES) $(MUSIC) \
 		+ tools/options_keys.py extracted/cce $(FILES) \
+		+ tools/options_ultimate.py extracted/cce $(FILES) \
 		+ tools/menu_title.py extracted/dusa extracted/cce $(FILES) \
 		+ tools/cached.py tools/menu_subtitle.py extracted/cce $(FILES) \
 		+ tools/cached.py tools/name_art.py extracted/dusa extracted/cce $(ART) \
@@ -201,7 +206,7 @@ disc: extract build/attract/dusa_cars.npz build/attract/course_vis.npz $(MAIN) $
 		$(if $(TRACE),+ tools/cpu_trace_build.py $(FILES)) \
 		$(if $(REPLAY),+ tools/replay_build.py $(FILES)) \
 		$(if $(FULL),+ tools/files_test.py fill $(FILES)) \
-		+ tools/mkdisc.py "$(CCE_CUE)" $(FILES) $(DISC_OUT) --from "$(DUSA_CUE)" $(DUSA_TRACKS)
+		+ tools/mkdisc.py "$(CCE_CUE)" $(FILES) $(DISC_OUT) --from "$(DUSA_CUE)" $(DUSA_TRACKS) $(CCE_TRACKS)
 
 # What can be checked once the disc is there, without an emulator: CCE's live code reaches no bytes
 # we changed (a literal pool under new code, or a cave something still calls or points at), and the

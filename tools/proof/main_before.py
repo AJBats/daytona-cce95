@@ -39,17 +39,20 @@ CHANGED = {
     'asm/DAT_06008D88.s': (ALIGNED, '62d84de802c5ec7b2f3340a97d5320e3f6ed7465'),
     'asm/DAT_06008EDC.s': (ALIGNED, '3679a70d7e2458c7038c449cfea3ac1ff654bc7b'),
     'asm/DAT_06010AB8.s': ('the same data, with DAT_06011AC4.s and DAT_0601315C.s, which stood behind it, joined to it, and '
-                           'the control of the coach\'s song 24, in the place of a byte of filler',
-                           'b2fb7d55842ad4c583e7732c43defdac1d922636'),
+                           'the control of the coach\'s song 24, in the place of a byte of filler; a label on '
+                           'the last two bytes of smpc_console_info, which nothing used; and the name of LETTERS.SND',
+                           '34852f63ee66f3d1c45ae617f425a5aa3515435d'),
     'asm/DAT_06013D20.s': (ALIGNED, '08cc7bfb59dc736997fdeff9e44bad956b97c97f'),
-    'asm/DAT_06019788.s': ('the same data, with DAT_06019794.s, which stood behind it, joined to it',
-                           '5013826cde9be2476fb84448418beb1935a90e0a'),
+    'asm/DAT_06019788.s': ('the same data, with DAT_06019794.s, which stood behind it, joined to it; and the '
+                           'map of sound set 8, the name entry\'s', '721e270aa633d0e3855b8fd056f0e251939915b9'),
     'gfs/unused_gfs_amount_in.s': ('two constants that stood behind load_attract_half are here now',
                                    'b3bdb0486229459c84043bae865baadc96b7383e'),
     'load/init_files.s': ('the list of the disc\'s files holds 432, not 256; it runs at the start only',
                           'f5552ef2ebcafbc5103a8c5d983099733cad2bfb'),
     'load/load_attract_half.s': ('what was left of CCE\'s constants behind it is gone, and an address got a label; it is '
                                  'the attract\'s load', 'ddf2cd2df8d8df104e8c905f975160d6da9f000d'),
+    'sound/load_sounds.s': ('the race\'s sound file by the coach the player chose, DUSA\'s or CCE\'s, and sound set 8, the name '
+                            'entry\'s, beside the others; the rest is the same', '52baa5706e2fb7ff926ffaf5481b475e9c920841'),
     'slave/slave_loop.s': ('the slave\'s interrupts are off: their handler only returned; the jobs it runs are the same',
                            'b229e41d6b5bf672841ff353b5f814e9e3db549f'),
     'timer/timer_start.s': ('timer_read.s, whose first instruction is timer_start\'s last, joined to it',
@@ -58,6 +61,16 @@ CHANGED = {
                                 'db64c649bf6dabd852208101520c717459c2ac78'),
     'main/print_exception.s': ('CCE\'s own again; the crash screen takes its place',
                                '8d5665aaf49ae318d31c7c3bb71e8c2c56ff7ea8'),
+    'padport/pad_port_interrupt.s': ('the first answer\'s minute and second are kept too, for pick_attract; once, at the start',
+        '2cb0424d388137132bd7c08e78dd255171aff0ae'),
+    'program/next_program.s': ('the attract\'s next demo calls pick_attract, before the race program is loaded, and the name '
+                               'entry loads sound set 8, not 2', '673625252254f099e138bd3b2737bfe0aa845fce'),
+    'program/pick_attract.s': ('new: the attract\'s choice at ATTRACT MODE : RANDOM; no race calls it',
+        'd228f5750ec1cf1c9969e32cb440559ae54d197f'),
+    'sound/play_sound.s': ('sound set 8 has set 2\'s controls; the others are as they were',
+                           '827be9c1a73d985e343f9fa4969529dbe7246efe'),
+    'sound/send_sound_command.s': ('the address of LETTERS.SND\'s name beside GOAL.SND\'s; the code is the same',
+                                   'f9c2bf3a17c415aae3692ec85505b7ac8c8e60c5'),
 }
 
 

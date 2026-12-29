@@ -14,6 +14,11 @@ draw_speed_two_player:
     sts.l pr, @-r15
     sts.l macl, @-r15
     add #-0x4, r15
+    /* == Ultimate: speed_unit == */
+    bsr speed_in_unit
+    nop
+    mov r0, r13
+    mov r13, r1
     jsr @r3
     mov #0x64, r0
     mov.l .L_pool_0602DD94, r11

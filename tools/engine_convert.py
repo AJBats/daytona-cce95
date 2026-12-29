@@ -350,6 +350,11 @@ def convert(name, snd, gamed, layers, tyres, src):
     return snd, report, tables
 
 
+def with_cce_coach(name):
+    """The same sound file with CCE's own coach, for who chooses him (load_sound_file in src/main/sound/load_sounds.s)."""
+    return name.removesuffix('.SND') + '.CCE'
+
+
 def main():
     dusa, cce, dst = sys.argv[1], sys.argv[2], sys.argv[3]
     gamed = open(os.path.join(dusa, 'GAMED.BIN'), 'rb').read()
@@ -372,14 +377,16 @@ def main():
                 tl = lambda k, i: tables[BLOCK * k + 7 + i]
                 assert all(tl(4, i) == 0xFF for i in range(SWITCH_STEP, STEPS)), 'layer 4 past the switch'
                 assert all(tl(3, i) == 0xFF for i in range(SWITCH_STEP + 1)), 'layer 3 before the switch'
-            voices = coach_convert.convert(name, snd, gamed)
             out = os.path.join(dst, name)
             os.makedirs(os.path.dirname(out), exist_ok=True)
+            open(with_cce_coach(out), 'wb').write(snd)
+            voices = coach_convert.convert(name, snd, gamed)
             open(out, 'wb').write(snd)
 
     listing = os.path.join(dst, 'PATCHED.txt')
     have = open(listing).read().split() if os.path.exists(listing) else []
-    have += [n for n in FILES + FILES_2P if n not in have]
+    both = [f(n) for n in FILES + FILES_2P for f in (str, with_cce_coach)]
+    have += [n for n in both if n not in have]
     open(listing, 'w').write(''.join(n + '\n' for n in sorted(have)))
     print(f'engine: {len(layers)} DUSA layers; 1P tyres: slip, brake (half rate), peel-out x2, woosh; '
           f'{reports[FILES]}; woosh in tone bank 1: {", ".join(reports["woosh"])}; 2P: {reports[FILES_2P]}; '
