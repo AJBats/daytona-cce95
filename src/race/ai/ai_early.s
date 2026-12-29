@@ -246,7 +246,7 @@ ai_early_cars_done:
 .L_ai_early_last_job:
     .4byte draw_sector_list_slave
 .L_ai_early_step:
-    .4byte ai_cars_step
+    .4byte tween_ai_cars_step
 .L_ai_early_first:
     .4byte AI_CARS_FIRST
 .L_ai_early_count:

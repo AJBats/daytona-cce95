@@ -75,6 +75,13 @@ main:
     jsr @r2
     nop
 .L_06005264:
+    /* == Ultimate: a step more every fifth picture at 50 Hz == */
+    mov.l .L_pal_step, r3
+    jsr @r3
+    nop
+    tst r0, r0
+    bf/s .L_stepped  /* it ended the program: that was this pass's step */
+    mov r0, r14
     mov.l .L_call_r5_060052E4, r3
     mov r13, r5
     jsr @r3
@@ -88,6 +95,7 @@ main:
     mov.l .L_cd_fade_step_060052F8, r2
     jsr @r2
     nop
+.L_stepped:
     mov.l .L_ring_sound_driver_060052FC, r3
     jsr @r3
     nop
@@ -146,6 +154,8 @@ count_a_frame:
     .4byte 0x06028000
 .L_next_program_060052E0:
     .4byte next_program
+.L_pal_step:
+    .4byte pal_step
 .L_call_r5_060052E4:
     .4byte call_r5
 .L_xband_step_060052E8:

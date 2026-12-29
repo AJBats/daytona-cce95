@@ -110,7 +110,7 @@ car_job_cars_body:
 .L_pool_0603E50C:
     .4byte AI_CARS_FIRST
 .L_draw_ai_car_0603E510:
-    .4byte draw_ai_car
+    .4byte tween_draw_ai_car  /* draw_ai_car, between two steps at 50 Hz */
 .L_0603E514:
     mov.l .L_pool_0603E530, r1
     mov.b @r1, r1
@@ -253,4 +253,4 @@ car_job_cars_body:
 .L_ai_wheels_turn_0603E654:
     .4byte ai_wheels_turn
 .L_draw_ai_car_0603E658:
-    .4byte draw_ai_car
+    .4byte tween_draw_ai_car  /* draw_ai_car, between two steps at 50 Hz */

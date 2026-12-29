@@ -1,5 +1,8 @@
 /* link_exchange_settings: CCE's 06034AA0-06034BA1
- * Swaps cars and gearboxes with the other console. r0 = 0 when both have come. */
+ * Swaps cars and gearboxes with the other console. r0 = 0 when both have come.
+ *
+ * Ultimate: bit 2, which CCE leaves 0, says that this is a 50 Hz Saturn. When both say so, link_pal is 1 and both take the
+ * extra steps (src/race/ai/ai_split.s). */
     .global link_exchange_settings
 link_exchange_settings:
     mov.l r14, @-r15
@@ -15,6 +18,11 @@ link_exchange_settings:
     mov.w .L_wpool_06034B5C, r4
     shll2 r7
     or r2, r7
+    mov.l .L_link_settings_tvstat, r0
+    mov.w @r0, r0
+    and #0x1, r0  /* PAL */
+    shll2 r0
+    or r0, r7
     mov r7, r6
     mov.l .L_pool_06034B6C, r2
     mov.b @r2, r0
@@ -48,6 +56,13 @@ link_exchange_settings:
     and r6, r0
     cmp/eq r4, r0
     bf .L_06034B94
+    mov.w @r5, r1
+    mov.w @(2, r5), r0
+    and r1, r0
+    and #0x4, r0
+    shlr2 r0
+    mov.l .L_link_settings_pal, r1
+    mov.b r0, @r1
     mov.l .L_pool_06034B8C, r14
     mov #0x0, r4
     mov.l .L_pool_06034B90, r7
@@ -126,6 +141,10 @@ link_exchange_settings:
     .4byte main_link_send_value
 .L_pool_06034B88:
     .4byte 0x0000F000
+.L_link_settings_tvstat:
+    .4byte VDP2_TVSTAT
+.L_link_settings_pal:
+    .4byte main_link_pal
 .L_pool_06034B8C:
     .4byte LINK_PAD_TYPES
 .L_pool_06034B90:

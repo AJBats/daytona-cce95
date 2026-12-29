@@ -1567,6 +1567,27 @@ OBJECT_MODEL_30:
     .global OBJECT_MODEL_31
 OBJECT_MODEL_31:
     .space 0x4
+    .global TWEEN_SEEN
+TWEEN_SEEN:  /* ours, src/race/race/tween.s: the first camera, the players' cars and the second camera before this step, 20 bytes each */
+    .space 0x50
+    .global TWEEN_BEFORE
+TWEEN_BEFORE:  /* the same before the step before it; right behind TWEEN_SEEN */
+    .space 0x50
+    .global TWEEN_OWN
+TWEEN_OWN:  /* their own places while the view is drawn. With two players the cameras' as they were drawn, after it */
+    .space 0x50
+    .global TWEEN_CAMERA_AWAY
+TWEEN_CAMERA_AWAY:  /* 1: the camera isn't in its own place */
+    .space 0x1
+    .global TWEEN_AI_STEPPED
+TWEEN_AI_STEPPED:  /* 1: the computer's cars have been noted and stepped since this step began */
+    .space 0x1
+    .global TWEEN_AI_NEW
+TWEEN_AI_NEW:  /* right behind it. 1: they were in the step before this one, so their notes are of their last step */
+    .space 0x2
+    .global TWEEN_AI_SEEN
+TWEEN_AI_SEEN:  /* the angles of the computer's cars before their last step, 8 bytes each */
+    .space 0x13C
     .global race_ram_end
 race_ram_end:
     .text

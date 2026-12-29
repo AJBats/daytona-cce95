@@ -688,6 +688,8 @@
     .include "src/race/car/tow_check_car.s"
     .include "src/race/car/two_player_catch_up.s"
     .include "src/race/ai/ai_early.s"
+    .include "src/race/race/undrawn_step.s"
+    .include "src/race/race/tween.s"
     .include "src/race/ai/arcade_ai_calls.s"
     .include "build/race/arcade_ai.s"
     .include "build/race/coach.s"

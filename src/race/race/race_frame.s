@@ -1172,7 +1172,7 @@ race_frame:
 .L_course_objects_step_060287E8:
     .4byte course_objects_step
 .L_draw_view_060287EC:
-    .4byte draw_view
+    .4byte undrawn_step_view  /* draw_view, but for the extra steps at 50 Hz */
 .L_RACE_DRAW_OFF_060287F0:
     .4byte RACE_DRAW_OFF
 .L_hud_step_060287F4:
@@ -1296,13 +1296,13 @@ race_frame:
 .L_CAMERA_2_060288D0:
     .4byte CAMERA_2
 .L_draw_view_two_player_start_060288D4:
-    .4byte draw_view_two_player_start
+    .4byte undrawn_step_view_two_player_start  /* the same */
 .L_CARS_060288D8:
     .4byte CARS
 .L_CAMERAS_060288DC:
     .4byte CAMERAS
 .L_draw_view_two_player_060288E0:
-    .4byte draw_view_two_player
+    .4byte undrawn_step_view_two_player
 .L_PAUSED_060288E4:
     .4byte PAUSED
 .L_PAUSED_BY_060288E8:

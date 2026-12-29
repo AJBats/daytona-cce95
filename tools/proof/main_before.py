@@ -61,6 +61,8 @@ CHANGED = {
                             '60cc19bb10f9de78f96f8be0863f683b7d8c80c4'),
     'main/check_soft_reset.s': ('the constant behind it that says how much init_all clears at the start',
                                 'db64c649bf6dabd852208101520c717459c2ac78'),
+    'main/pal_step.s': ('new: the race\'s extra step on a 50 Hz Saturn. The race only names its bytes',
+                        'ab3427fec53727d0950badc5706e42b6b1ffc54f'),
     'main/print_exception.s': ('CCE\'s own again; the crash screen takes its place',
                                '8d5665aaf49ae318d31c7c3bb71e8c2c56ff7ea8'),
     'padport/pad_port_interrupt.s': ('the first answer\'s minute and second are kept too, for pick_attract; once, at the start',
@@ -78,8 +80,9 @@ CHANGED = {
 }
 
 # The main program's labels that are new since, and where the before's gets them: bytes that nothing uses, 0 in every memory
-# the drives start from
-NEW = {'racing_lines': 0x06019A24, 'line_speeds': 0x0601A418}
+# the drives start from. PAL's are 0 at 60 Hz, where the race takes a step a picture (src/main/main/pal_step.s)
+NEW = {'extra_step_allowed': 0x0601AFF0, 'extra_step': 0x0601AFF1, 'tween': 0x0601AFF2, 'pal_pictures': 0x0601AFF3,
+       'link_pal': 0x0601AFF4, 'racing_lines': 0x06019A24, 'line_speeds': 0x0601A418}
 # Those of them that are tables, and their bytes: the drives' memory gets them there (tools/proof/drive.py)
 TABLES = {'racing_lines': 2546, 'line_speeds': 2546}
 
