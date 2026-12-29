@@ -624,7 +624,8 @@ cut CCE's song off (Alan, 2026-12-28: no mixing).
 
 The title after CCE's demo stays up as long as DUSA's, 10 s (2026-12-29). From 2026-10-30 it was gone after
 3 s, with the song cut off: CCE's title comes at tick 2310, and the race's timeout at tick 2400, set for
-DUSA's demo, had been left in place. CCE's half of DEMOTTL.BIN now puts CCE's timeout (0xAC8) back too, so
+DUSA's demo, had been left in place. CCE's half of DEMOTTL.BIN now puts a timeout as many ticks after the title as our attract's
+(CCE's own 0xAC8 is only 450 ticks later, and the title's ticks can come 60 a second: 8.7 s on Dinosaur Canyon), so
 title_tick ends the title. CCE's song fades out as it does. Measured from boot, frames from the title's tick
 to the next program: 208 before, 632 now, 640 after DUSA's demo. Seaside Galaxy's 3 s more are for DUSA's
 demo only, which is that much shorter there.

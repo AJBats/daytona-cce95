@@ -74,8 +74,9 @@ SWITCH = [(0x060294E8, 4),          # the attract's song: track 32 (DUSA's) or 1
 CCE_TITLE_BLOCKS = (STAGE, CODE, CRAM)  # CCE's CIRCUIT EDITION title: chars, map, palettes
 CCE_SWITCH = [(0x060294E8, 4),      # CCE's attract: its song (track 18),
               (0x060285AC, 4),      # its demo's tick (06031DFA),
-              (0x06031EB4, 8)]      # and its title at its tick 0x906 (77 s, 06031EB6), with its timeout 15 s later
-                                    # (0xAC8, 06031EBA), past the 10 s that title_tick gives DUSA's title
+              (0x06031EB4, 8)]      # and its title at its tick 0x906 (77 s, 06031EB6), with a timeout (06031EBA) as
+                                    # many ticks later as in our attract: past the 10 s title_tick gives DUSA's title
+                                    # at any tick rate, where CCE's own 450 ticks can be 7.5 s
 
 
 def title_map(scroll, at, palette):
@@ -123,6 +124,9 @@ def cce_half(original, vanilla, ours, title):
             data = struct.pack('>I', race_syms.at(struct.unpack('>I', data)[0]))
         if addr == 0x060294E8:      # the first of its two instructions reads a constant, where ours has it
             data = race_bytes(ours, race_syms.at(addr), 2) + data[2:]
+        if addr == 0x06031EB4:
+            start, late = (struct.unpack_from('>H', race_bytes(ours, race_syms.at(addr), n), k)[0] for k in (2, 6))
+            data = data[:6] + struct.pack('>H', struct.unpack_from('>H', data, 2)[0] + late - start)
         blocks.append((data, race_syms.at(addr)))
     out = block_file(blocks)
     assert len(out) <= CCE_SECTORS * 2048, f"CCE's half is {len(out)} bytes, more than {CCE_SECTORS} sectors"
