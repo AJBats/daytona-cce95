@@ -114,6 +114,40 @@ songs by their bare names, the remixes' pictures cut before " (remix)";
 on a course row step through the disc's version first, then CCE's (6 7 8
 12 0 1 2 3 4 5, around; 9-11 step as 6-8).
 
+## On the course select
+
+L and R step the course's song there too (tk1sbiglove's wish), in the same
+order and in the same setting: Options > Sound shows the pick, and it stays
+until it is changed again. The name, after a music note, stands under the
+courses, between a left arrow with an L in it and a right arrow with an R.
+The first press stops the menu's tune, and the song plays 20 ticks after the
+last press, so a run of presses moves the drive once; from then on another
+course plays its own song. Leaving the page, forward or back, stops the song
+and brings the menu's tune back, and saves the pick. With the music's volume
+at 0 only the name changes.
+
+In linked play each console's own player picks for their own console, as
+their Options do; nothing about songs goes over the cable, and the pick is
+not saved then, as a write to the backup memory would hold up the other
+console. In two-player on one console, player 1 picks, as for the course.
+L and R with X, Y or Z held do nothing: those are the hidden combinations'
+(mirrored courses, a linked race without rivals). The Arcade Racer has no L
+and R, so with it the songs are in Options only.
+
+The code is src/menu/select/ open_course_song, draw_course_song,
+course_song_step, close_course_song and clear_course_song. The names'
+pictures follow the cars' in PICS95.BIN (tools/song_pictures.py). They are in the course names' lettering
+(tools/course_lettering.py): most letters are cut from CCE's own words on the
+select screens; K, R, Y, A, the apostrophe and the brackets, which none of them
+has, are drawn to match, and so are the arrows and the note. A name too long
+for the 34 cells between L and R is narrowed to them: The Noisy Roars of Wilderness and the long remix names.
+
+Checked 2026-12-28 in Mednafen, on the default disc: arcade, time attack and
+two-player, forward and back; the pick there after a restart and its track
+played by the race; two linked consoles with a song each, in step into the
+car select. Not checked: the modem, a MUSIC=original disc, and the Saturn,
+where the drive's seek and the save take their own time.
+
 ## The sound test
 
 Options > Sound's BGM TEST plays every track the game plays but the attract's

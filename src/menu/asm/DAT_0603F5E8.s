@@ -964,6 +964,11 @@ yes_no_ticks:
     .2byte 0x0000
 countdown_ticks:
     .byte 0x00, 0x00, 0x00, 0x00
+    /* == Ultimate: course_song == */
+    /* The song on the course select: ticks until it plays, 0 for none coming; 1 once one has been
+     * heard; 1 once one has been changed; the course whose song is drawn. */
+course_song_wait:
+    .byte 0x00, 0x00, 0x00, 0x00
 link_error_ticks:
     .byte 0x00, 0x00, 0x00, 0x00
     /* The other player's cursor in the list of courses. */

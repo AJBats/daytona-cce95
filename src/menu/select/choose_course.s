@@ -112,6 +112,10 @@ choose_course:
     mov.l .L_select_substep_0602E14C, r2
     mov.b r0, @r2
     mov.l r3, @r10
+    /* == Ultimate: course_song == */
+    mov.l .L_open_course_song, r3
+    jsr @r3
+    nop
     mov.b @r8, r0
     cmp/eq #0x4, r0
     bt .L_0602E11C
@@ -184,6 +188,9 @@ choose_course:
     .4byte blink_rival_course_cursor
 .L_pool_0602E198:
     .4byte main_add_vblank_routine
+    /* == Ultimate: course_song == */
+.L_open_course_song:
+    .4byte open_course_song
 .L_0602E19C:
     mov.b @r8, r0
     cmp/eq #0x4, r0
@@ -309,6 +316,10 @@ choose_course:
 .L_rival_cursor_end_0602E27C:
     .4byte rival_cursor_end
 .L_0602E280:
+    /* == Ultimate: course_song == */
+    mov.l .L_course_song_step_2, r3
+    jsr @r3
+    nop
     mov.l .L_pool_0602E354, r4
     mov.w @(2, r4), r0
     mov.w .L_wpool_0602E34E, r2
@@ -385,6 +396,10 @@ choose_course:
     bf .L_0602E312
     mov.b r14, @r7
 .L_0602E312:
+    /* == Ultimate: course_song == */
+    mov.l .L_close_course_song, r3
+    jsr @r3
+    nop
     mov #0x3, r6
     mov #0x1, r5
     jsr @r10
@@ -450,6 +465,11 @@ choose_course:
     .4byte blink_rival_course_cursor
 .L_pool_0602E388:
     .4byte main_remove_vblank_routine
+    /* == Ultimate: course_song == */
+.L_course_song_step_2:
+    .4byte course_song_step
+.L_close_course_song:
+    .4byte close_course_song
 .L_0602E38C:
     mov.l .L_pool_0602E43C, r3
     mov.w @(2, r3), r0
@@ -472,6 +492,10 @@ choose_course:
     jsr @r2
     nop
 .L_0602E3B4:
+    /* == Ultimate: course_song == */
+    mov.l .L_close_course_song_2, r3
+    jsr @r3
+    nop
     mov.l .L_start_fade_out_0602E448, r3
     jsr @r3
     nop
@@ -568,6 +592,9 @@ choose_course:
     .4byte main_pad_2
 .L_rival_cursor_ticks_0602E460:
     .4byte rival_cursor_ticks
+    /* == Ultimate: course_song == */
+.L_close_course_song_2:
+    .4byte close_course_song
 .L_0602E464:
     mov.l @(4, r15), r4
     mov.w @r4, r4
