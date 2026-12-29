@@ -53,7 +53,8 @@ grid's speeds, classes and paths, and the eight racing lines (where two are the 
 
 What differs from the arcade:
 
-- **National Park and Desert City** aren't in the arcade. Their speeds are our test driver's laps, scaled so that the leader laps about as CCE's does on normal, and each car takes the share of them it has in CCE, but no less than 0.65. Their lines lie 1 m apart.
+- **National Park and Desert City** aren't in the arcade. Their speeds are our test driver's laps, scaled (`SCALES`, `TOP`), and the field is the arcade's of Dinosaur Canyon, which has 19 cars too: each
+  car's share of the path's speed, its class, the engine, the catch-up and the cars in view. Their lines lie 1 m apart, and cars far from the player pass through each other there (`touch_far` is the arcade's courses').
   The test driver goes into six corners at full speed, meets the wall on the way out and gets its speed back from 110 km/h, so there the cars brake before the
   corner instead, are slowest in the middle of it, at the arcade's speed for its radius, and speed up from there (`new_speeds` in the tool).
 - **The racing lines' speeds** (`line_speeds`): each of the eight has its own along the lap, as in the arcade, kept at every second point of our path with the
@@ -61,8 +62,7 @@ What differs from the arcade:
   the 0.4 to 0.55% by which the arcade's cars took longer for a lap than ours at the same speeds: neither game's drive just the length of their path (`DRIVEN`). It isn't measured for the other two courses.
 - **The start:** on Three Seven and Dinosaur Canyon each car stands where the arcade's is when the player gets to the start line, measured in the arcade's
   program in MAME; on Three Seven with the catch-up it has by then. CCE's front car started 95 m farther ahead there. Sea-Side has the arcade's places too, from its own measurement.
-- **The catch-up's gaps and the engine** (`arcade_speed`) are the arcade's on its three courses, two of its ticks in one of ours. On National Park and Desert City the
-  catch-up always counts and the cars gain speed as CCE's do, but for a car that spins or flips.
+- **The catch-up's gaps and the engine** (`arcade_speed`) are the arcade's, two of its ticks in one of ours.
 - **Seaside's road** isn't quite where CCE's is, so its lines are taken from the middle of the eight.
 - **A lane near the player is clamped** to the width CCE's path gives: the narrowest of the next six points counts. The arcade clamps to its 8 lanes everywhere.
 - **The difficulty:** the arcade's is a setting in its test menu (backup byte 0x1D00020, copied to 0x5FE59C) that changes the time limits only, not its cars. Ours has normal's time limit.
@@ -163,6 +163,25 @@ The mean speed of the 19 cars in a whole race, km/h, by point of the path. Until
 
 Before, the cars were slowest after the corner: 175 km/h at National Park's point 108, where they now do 209. With the player moved along the path to finish
 at 3:36.06, the first car took 3:37.5 on National Park before and 3:38.0 now; on Desert City 3:36.7 and 3:35.5, the player at 3:36.0.
+
+## How fast the player passes the computer's cars, December 28, 2026
+
+Whole races, the player moved along the path to a schedule. The speed over a car at the moment the player goes by it, km/h, from 10 s after the start, cars that crashed
+left out; and how often a car goes by the player. National Park and Desert City have Dinosaur Canyon's field since that day; before, their cars had CCE's spread of speeds.
+
+| | the player | the first computer's car | passed at, median | the player is passed |
+|---|---|---|---|---|
+| Three Seven, ARCADE | 2:23.0 | 2:23.0 | 24 | 0 |
+| Dinosaur Canyon, ARCADE | 3:10.0 | 3:08.5 | 33 | 2 |
+| Sea-Side, ARCADE | 3:26 and 3:34 | | 24 and 17 | 0 and 4 |
+| National Park, ARCADE | 3:36.1 | 3:36.0 | 13 | 7 |
+| | 3:39.0 | 3:38.9 | 11 | 2 |
+| National Park, hard | 3:36.1 | 3:34.0 | 59 | 12 |
+| Desert City, ARCADE | 3:28.0 | 3:28.5 | 11 | 0 |
+| | 3:32.0 | 3:31.2 | 16 | 9 |
+| Desert City, hard | 3:28.0 | 3:28.6 | 70 | 6 |
+
+Hard's first car on Desert City came in at 3:18 to 3:20 in two other races: CCE's cars lose time only when the player is in their way.
 
 ## Dinosaur Canyon's leader against the arcade's, December 27, 2026
 

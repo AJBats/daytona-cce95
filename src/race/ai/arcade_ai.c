@@ -158,8 +158,8 @@ static const u8 spacing[5] = {24, 25, 45, 44, 31};
  * the player has in view, the less of it there is, so that a pack comes apart: the arcade's 0x8298, 0x95A0. */
 static const s8 limits[6][2] = {{-63, 63}, {-32, 32}, {-16, 8}, {-8, 2}, {-2, 0}, {0, 0}};
 /* Cars in view to a step of the limits: the arcade's 4 on Three Seven and Dinosaur Canyon (0x8410), 2 on
- * Sea-Side. The arcade hasn't got the last two. */
-static const u8 view_step[5] = {4, 4, 2, 2, 2};
+ * Sea-Side. The arcade hasn't got the last two: their field is Dinosaur Canyon's. */
+static const u8 view_step[5] = {4, 4, 2, 4, 4};
 #define VIEW FIXED(256)         /* how far ahead a car counts as in view */
 /* km/h to add by place: the car just ahead of the player, the player, the six behind (0x230DB6) */
 static const s8 by_place[8] = {8, 0, 8, 2, -8, -8, -8, -6};
@@ -221,12 +221,12 @@ static void follow_player(s32 points)
         }
         d = i - last->point;
         ARCADE_AI.lap = last->lap - (d > points / 2) + (d < -points / 2);
-        for (k = 0; COURSE < 3 && k < AI_CAR_COUNT; k++)
+        for (k = 0; k < AI_CAR_COUNT; k++)
             AI_CARS_FIRST[k].gains = GAINS_MOST;
         for (k = 0; k < AI_CAR_COUNT; k++)
             along_lap[k] = k;
         for (k = 0; k < AI_CAR_COUNT; k++)
-            own_share[k] = COURSE < 3 ? grid_speeds[k] * path_shares[COURSE][grid_path[k]] : other_speeds[COURSE - 3][k] * 32768;
+            own_share[k] = COURSE < 3 ? grid_speeds[k] * path_shares[COURSE][grid_path[k]] : other_speeds[k] * 32768;
         ARCADE_AI.found = 1;
     }
     for (tries = 4; tries; tries--) {
@@ -269,10 +269,7 @@ static s32 lane(Car *car)
 /* The arcade's: 0 its four slow cars, 1 or 2 the others */
 static s32 class_of(Car *car)
 {
-    s32 number = car - AI_CARS_FIRST;
-    if (COURSE >= 3)            /* there the grid's slow cars are its last ones */
-        return number < 4 ? 0 : number < 12 ? 1 : 2;
-    return grid_class[number];
+    return grid_class[car - AI_CARS_FIRST];
 }
 
 static s32 kmh(Car *car)
@@ -738,14 +735,7 @@ void arcade_ai(void)
             add = clamp(add + by_place[place], -63, 63);
         /* the speed on its path is the arcade's, or for the two courses it hasn't got, the bot's: 2 km/h x 1/256 x 64 */
         own = course < 3 ? line_speed(car, course, own_share[number]) : path_speeds[path_start[course - 3] + car->point] * own_share[number] >> 16;
-        if (course < 3 || car->spin || car->flip || car->slowed)
-            arcade_speed(car, &aims[number], own, add);
-        else {
-            add = (add << 8) - car->catch_up;
-            car->catch_up += clamp(add, -77, 77);
-            add = own + (car->catch_up >> 2);
-            car->wanted = add < 40 * 64 ? 40 * 64 : add;
-        }
+        arcade_speed(car, &aims[number], own, add);
         if (car->shoved) {
             car->shoved--;
             arcade_shove(car, car->shove_x << 4, car->shove_z << 4);
