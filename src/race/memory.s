@@ -26,7 +26,8 @@
     .set SIGN_POSITION_SLASH, SIGNS + 0x14A  /* 2 x 3 */
     .set SIGN_CLOCK_DIGITS, SIGNS + 0x156  /* 2 x 2 a digit */
     .set SIGN_SPEED_DIGITS, SIGNS + 0x1A6  /* 2 x 2 a digit */
-    .set SIGN_KMH, SIGNS + 0x1F6  /* 3 x 2: km/h. mph follows, unused */
+    .set SIGN_KMH, SIGNS + 0x1F6  /* 3 x 2: km/h */
+    .set SIGN_MPH, SIGNS + 0x202  /* 3 x 2: mph (speed_unit.s) */
     .set SIGN_LIST_DIGITS, SIGNS + 0x20E  /* 1 x 1 a digit, white */
     .set SIGN_TIME_DIGITS_YELLOW, SIGNS + 0x222  /* 1 x 1 a digit */
     .set SIGN_TIME_DIGITS_RED, SIGNS + 0x236  /* 1 x 1 a digit */

@@ -58,7 +58,8 @@ from proof import breaks, changed, cleanup, drive, main_before, on_purpose, race
 
 # What the driving reads besides the race program, at the before
 DATA = {
-    'CMVDATA.BIN': 'df1f139ad888a108623880cc548f226166813f26',      # the cars' tuning
+    # the cars' tuning: the before's (df1f139a...) but for the top of Max's and the Wolf's automatic curve (src/tuning/cars.s)
+    'CMVDATA.BIN': 'aaa0cab19d79be1af783675536a216c148190806',
     'CS0_COL.BIN': '01a88ff7ac64f8a76319192a3515a70be7f06f50',      # each course's ground and walls
     'CS1_COL.BIN': '5610d10a2e3987b4083cef063ea2964823384a47',
     'CS12_COL.BIN': 'aa57add244baf98d10aa2c4ca994edcd3a9370e3',

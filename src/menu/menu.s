@@ -152,6 +152,7 @@
     .include "src/menu/options/play_course_song.s"
     .include "src/menu/options/is_skipped_test.s"
     .include "src/menu/options/leave_sound_page.s"
+    .include "src/menu/options/ultimate_page.s"
     .include "src/menu/options/pad_layout_group.s"
     .include "src/menu/options/set_race_layouts.s"
     .include "src/menu/records/set_records_page.s"

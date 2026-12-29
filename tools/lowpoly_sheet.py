@@ -18,6 +18,7 @@ import car_convert as cc  # noqa: E402
 import car_art as cp  # noqa: E402
 import car_sheet as cs  # noqa: E402
 import liveries  # noqa: E402
+import team_liveries  # noqa: E402
 import rebake  # noqa: E402
 
 
@@ -66,7 +67,7 @@ def main():
              ('front 3/4', 50, 25, 190, 110), ('rear 3/4', 230, 25, 190, 110))
     rows = []
     for car in cars:
-        paint = liveries.gallop(texpl) if car == 9 else liveries.NINETY_FIVE[car](sources)
+        paint = liveries.gallop(texpl) if car == 9 else team_liveries.paint(car, sources)
         old = cc.build(poly, paint, (cc.BODY,), (0,) * 6, 'used', count, mdl_size, tex_size, False,
                        {cc.FLOOR_TEX: 4, cc.GRILLE_TEX: 2})
         new = rebake.build_2p(poly, paint, count, mdl_size, tex_size)

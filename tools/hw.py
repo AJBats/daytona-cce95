@@ -423,6 +423,16 @@ class Obs:
         return reply.get('responseData', {})
 
 
+def from_saturn(path):
+    """Lists a picture or recording under build/ in the FROM_SATURN.txt beside it, so tools/housekeep.py never clears it."""
+    folder, name = os.path.split(os.path.abspath(path))
+    if 'build' in folder.split(os.sep):
+        with open(os.path.join(folder, 'FROM_SATURN.txt'), 'a+', encoding='utf-8') as f:
+            f.seek(0)
+            if name not in f.read().splitlines():
+                f.write(name + '\n')
+
+
 def shot(out):
     obs = Obs()
     inputs = obs.request('GetInputList', inputKind=OBS_CAPTURE_KIND)['inputs']
@@ -431,6 +441,7 @@ def shot(out):
     image = obs.request('GetSourceScreenshot', sourceName=inputs[0]['inputName'], imageFormat='png')['imageData']
     with open(out, 'wb') as f:
         f.write(base64.b64decode(image.split(',', 1)[1]))
+    from_saturn(out)
     print(out)
 
 
@@ -458,6 +469,7 @@ def record(seconds, out):
             if time.monotonic() > deadline:
                 fail(f'OBS still holds {path}')
             time.sleep(0.25)
+    from_saturn(out)
     print(out)
 
 

@@ -57,8 +57,8 @@
  * (RESULT2P.BIN 0602801E) already loop, so they need nothing here;
  * Pounding Pavement's goal in 19, and Pounding Pavement '95 itself in 22,
  * right before the other '95 songs (23-25), so a range of tracks plays
- * them in turn. The staff roll (ENDING.BIN 06028092, played once) plays
- * track 22 as it did CCE's Crash & Burrn: Pounding Pavement '95 now.
+ * them in turn. The staff roll keeps CCE's Crash & Burrn, in track 35
+ * (src/ending/ending/ending_frame.s).
  *
  * The replay (RACE.BIN 0602950A, at the race start, looped through
  * 06030C5A) played track 19, CCE's The American Dream: now 22, Pounding

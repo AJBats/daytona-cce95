@@ -37,8 +37,6 @@ ai_car_sounds_two_player:
     .balign 4
 .L_CARS_0603DD4C:
     .4byte CARS
-.L_pool_0603DD50:
-    .4byte AI_PLACE_WAS
 .L_pool_0603DD54:
     .4byte AI_SOUND_CAR
 .L_0603DD58:
@@ -56,8 +54,15 @@ ai_car_sounds_two_player:
     bsr ai_car_pass_sound
     mov r14, r4
 .L_0603DD72:
-.L_0603DDA6:
+    mov.l @r13, r5
+    mov r14, r4
+    mov.l .L_coach_near_two_player, r3
+    jsr @r3
+    mov #1, r6
     lds.l @r15+, pr
     mov.l @r15+, r13
     rts
     mov.l @r15+, r14
+    .balign 4
+.L_coach_near_two_player:
+    .4byte coach_near

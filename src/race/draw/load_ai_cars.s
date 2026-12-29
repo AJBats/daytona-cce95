@@ -1,8 +1,19 @@
 /* load_ai_cars: CCE's 06040480-060405CB
- * Loads the course's computer's cars, r4 which set: their models and pictures. */
+ * Loads the course's computer's cars, r4 which set: their models and pictures. With SHARED_DRONES at 1, DUSA's
+ * cars (tools/drone_paint.py), whose windows have a picture of their own; the single car of a race without computer's cars stays CCE's. */
     .global load_ai_cars
 load_ai_cars:
     mov.l r14, @-r15
+    mov.l r11, @-r15
+    mov.l .L_SHARED_DRONES, r1
+    mov.b @r1, r0
+    cmp/eq #0x1, r0
+    bf/s .L_paint_known
+    mov #0x0, r11
+    mov.l .L_dusa_names_at, r11
+    mov.l .L_pool_0604053C, r1
+    sub r1, r11         /* from CCE's names to DUSA's */
+.L_paint_known:
     mov r4, r0
     mov.l .L_pool_06040538, r5
     cmp/eq #0x0, r0
@@ -26,28 +37,34 @@ load_ai_cars:
 .L_060404AA:
     mov #0x27, r3
     mov.l .L_pool_0604053C, r4
+    add r11, r4
     mov.b r3, @r5
     jsr @r12
     mov r14, r5
     mov.l .L_pool_06040540, r4
+    add r11, r4
     bra .L_06040562
     mov r14, r5
 .L_060404BA:
     mov #0x13, r3
     mov.l .L_pool_06040544, r4
+    add r11, r4
     mov.b r3, @r5
     jsr @r12
     mov r14, r5
     mov.l .L_pool_06040548, r4
+    add r11, r4
     bra .L_06040562
     mov r14, r5
 .L_060404CA:
     mov #0x1D, r3
     mov.l .L_pool_0604054C, r4
+    add r11, r4
     mov.b r3, @r5
     jsr @r12
     mov r14, r5
     mov.l .L_pool_06040550, r4
+    add r11, r4
     bra .L_06040562
     mov r14, r5
 .L_wpool_060404DA:
@@ -113,9 +130,17 @@ load_ai_cars:
     .4byte DAT_06050BC0
 .L_pool_06040550:
     .4byte DAT_06050BCC
+.L_SHARED_DRONES:
+    .4byte SHARED_DRONES
+.L_dusa_names_at:
+    .4byte .L_dusa_names
+/* DUSA's paint: the files' names, 12 bytes each, in CCE's order from DAT_06050B90 on. */
+.L_dusa_names:
+    .ascii "DUCAR39.MDL\0DUCAR39.TEX\0DUCAR19.MDL\0DUCAR19.TEX\0DUCAR29.MDL\0DUCAR29.TEX\0"
 .L_06040554:
     mov.l .L_pool_060405A4, r4
     mov #0x1, r3
+    mov #0x0, r11       /* always CCE's */
     mov.b r3, @r5
     jsr @r12
     mov r14, r5
@@ -137,6 +162,9 @@ load_ai_cars:
     mov.l @r2, r4
     mov.w .L_wpool_0604059E, r1
     mov.l r4, @r3
+    tst r11, r11
+    bf/s .L_glass_known  /* DUSA's: the file has the windows' picture */
+    mov.w @(4, r4), r0
     mov.w r1, @r4
     mov.l .L_pool_060405C4, r1
     mov.l .L_pool_060405C8, r2
@@ -147,9 +175,14 @@ load_ai_cars:
     mov.w r0, @(4, r4)
     mov.w .L_wpool_060405A0, r0
     mov.w r0, @(6, r4)
+    mov.w @(4, r4), r0
+.L_glass_known:
+    mov.l .L_AI_GLASS_PICTURE, r1
+    mov.w r0, @r1
     lds.l @r15+, pr
     mov.l @r15+, r12
     mov.l @r15+, r13
+    mov.l @r15+, r11
     rts
     mov.l @r15+, r14
 .L_wpool_0604059E:
@@ -163,6 +196,8 @@ load_ai_cars:
     .4byte DAT_06050BD8
 .L_pool_060405A8:
     .4byte DAT_06050BE4
+.L_AI_GLASS_PICTURE:
+    .4byte AI_GLASS_PICTURE
 .L_pool_060405AC:
     .4byte CAR_MODEL_BB
 .L_pool_060405B0:
