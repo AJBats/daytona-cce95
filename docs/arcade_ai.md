@@ -50,6 +50,7 @@ rest: it follows its path, steers, moves the car across and works out the contac
 
 `tools/arcade_speeds.py` writes `src/race/ai/arcade_speeds.h` from the ROM: the speed at each point of CCE's paths, the
 grid's speeds, classes and paths, and the eight racing lines (where two are the same line at another speed, once).
+The lines and their speeds, 5 KB, are in the main program, `src/main/tables/racing_lines.s`: the race program has no room for them.
 
 What differs from the arcade:
 

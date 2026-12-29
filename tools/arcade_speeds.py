@@ -1,4 +1,5 @@
-"""How fast the computer's cars run where, for src/race/ai/arcade_ai.c: writes src/race/ai/arcade_speeds.h.
+"""How fast the computer's cars run where, for src/race/ai/arcade_ai.c: writes src/race/ai/arcade_speeds.h
+and, for the main program, src/main/tables/racing_lines.s.
 
     python tools/arcade_speeds.py [ARCADE_DIR] [LINES_DIR]
 
@@ -8,7 +9,7 @@ by how long a lap of it takes. The lines differ by up to 6%, which is what strin
 off, so the search keeps to the same share of the lap). National Park and Desert City aren't in the arcade: they get the speeds of the bot's
 laps, braking into the corners where the bot hit the wall (new_speeds), times SCALES, and each car's share of that is what it has of the
 quickest car's on Dinosaur Canyon (field), which has as many cars. LINES_DIR (build/ai_scripts/laps) has those as x, z, km/h, a row a point.
-ARCADE_DIR has the ROM's chips put together (docs/arcade_ai.md). The build reads the .h only."""
+ARCADE_DIR has the ROM's chips put together (docs/arcade_ai.md). The build reads those two files only."""
 import csv
 import math
 import os
@@ -237,10 +238,10 @@ def main():
     out[-1:] = ['/* The engine at each 4 km/h: its pull, km/h a tick for each km/h the car wants, 1/2^22, and the drag, km/h a tick, 1/4096 */',
                 'static const u16 engine_pull[88] = {', rows([round(v) for v in pull]), '};',
                 'static const s16 engine_drag[88] = {', rows([round(v) for v in drag]), '};', '']
-    out[-1:] = ['/* The arcade\'s racing lines, at every second point of the path: metres from its middle, 1/8 */',
-                'static const s8 racing_lines[] = {', *flat, '};',
+    out[-1:] = ['/* In the main program, src/main/tables/racing_lines.s: the arcade\'s racing lines, at every second point of the path: metres from its middle, 1/8 */',
+                'extern const s8 racing_lines[] asm("main_racing_lines");',
                 f'/* and their speeds there, km/h over {SLOWEST_POINT} */', f'#define SLOWEST_POINT {SLOWEST_POINT}',
-                'static const u8 line_speeds[] = {', *flat_speeds, '};',
+                'extern const u8 line_speeds[] asm("main_line_speeds");',
                 'static const u16 lines_start[3] = {' + ', '.join(map(str, line_starts)) + '};',
                 '/* How many of them each course has, and which one each of the eight is */',
                 'static const u8 lines_kept[3] = {' + ', '.join(str(len(LINES_KEPT[c])) for c in range(3)) + '};',
@@ -251,6 +252,16 @@ def main():
                 '/* Which of the eight each car of the grid has */', 'static const u8 grid_path[] = {',
                 rows(grid_paths), '};', '']
     open(os.path.join(ROOT, 'src', 'race', 'ai', 'arcade_speeds.h'), 'w', newline='\n').write('\n'.join(out))
+
+    def table(label, values):
+        lines = '\n'.join(values).split('\n')
+        return [f'    .global {label}', f'{label}:', *(v if '/*' in v else '    .byte ' + v.strip().rstrip(',') for v in lines)]
+
+    out = ['/* Written by tools/arcade_speeds.py for src/race/ai/arcade_ai.c. In the main program, where there is room */',
+           '/* The arcade\'s racing lines, at every second point of the path: metres from its middle, 1/8 */',
+           *table('racing_lines', flat), f'/* and their speeds there, km/h over {SLOWEST_POINT} */',
+           *table('line_speeds', flat_speeds), '    .balign 4', '']
+    open(os.path.join(ROOT, 'src', 'main', 'tables', 'racing_lines.s'), 'w', newline='\n').write('\n'.join(out))
 
 
 main()

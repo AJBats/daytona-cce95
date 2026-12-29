@@ -14,7 +14,7 @@ import struct
 import numpy as np
 
 import ground_split
-from proof import race
+from proof import main_before, race
 from proof.sh2run import CPU, Stuck
 
 CAR, CONFIG = 0x0605224C, 0x060540B4
@@ -129,6 +129,8 @@ class Side:
         for a, v in zip(places, values):
             if a is not None:
                 high[a & 0xFFFFF] = v
+        for a, data in main_before.tables():
+            high[a & 0xFFFFF:(a & 0xFFFFF) + len(data)] = data
 
     def at(self, a):
         """Where this build has a place of the before's."""

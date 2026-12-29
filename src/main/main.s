@@ -708,6 +708,7 @@
     .include "src/main/link/xband_step.s"
     .include "src/main/link/xband_say_goodbye.s"
     .include "src/main/asm/DAT_06019788.s"
+    .include "src/main/tables/racing_lines.s"
     .ifdef VDP1_LATE
     .include "src/main/main/vdp1_late.s"
     .endif

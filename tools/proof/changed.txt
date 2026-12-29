@@ -1,24 +1,27 @@
 # Files of src/race that a branch changes on purpose, where the change can't be held to the before (docs/driving_proof.md,
 # "A branch that changes the race on purpose"). tools/proof/changed.py --add writes the lines. None on race-source.
 at fd93a780d49f
-21672a95dfe42739939b104a4a0dd4953757847b build/race/arcade_ai.s the arcade's computer cars
+bc7b047efd2628abea160104ff9fe77315ef1fdf build/race/arcade_ai.s the arcade's computer cars
 fe552d80252632882c8b3f08e783af72800ed3cb build/race/coach.s DUSA's coach: sound/coach.c speaks, not CCE's moments
 deb0f57fbc700ed65fe85e33bd456788939a415a build/race/game_over_letters.s DUSA's GAME OVER letters, on the beat of its jingle, and the results without a silence
+240e104aaa93ee5d348e18887ae4c74dd2398354 src/race/ai/ai_car_detail_for.s how a hit computer's car is drawn, in every race
 c4be8c05d133dd44e7c115029c2ee575b22ec853 src/race/ai/ai_car_far_step.s faster drawing and sorting, room for variables, the arcade's computer cars, contacts, or the VDP1 list's copy (test disc)
 a1bc760d28874a5f88c182d37a93936736c5a6a9 src/race/ai/ai_cars_contact.s faster drawing and sorting, room for variables, the arcade's computer cars, contacts, or the VDP1 list's copy (test disc)
 99f19a80ec105cf68ff12b279f13f0585c747dd5 src/race/ai/ai_cars_master.s faster drawing and sorting, room for variables, the arcade's computer cars, contacts, or the VDP1 list's copy (test disc)
 745eaca8834b5ace18acfb55074b2f854bde6312 src/race/ai/ai_cars_place.s the arcade's computer cars: their places at the start line at ARCADE
 9bc95bfecfb76b378956b9b41a08233b5fb6ba51 src/race/ai/ai_cars_setup.s faster drawing and sorting, room for variables, the arcade's computer cars, contacts, or the VDP1 list's copy (test disc)
 e34e359573758bb0c4c1b681c22844bc1b9bf319 src/race/ai/ai_cars_slave.s faster drawing and sorting, room for variables, the arcade's computer cars, contacts, or the VDP1 list's copy (test disc)
-8ba903d678408d6060f1bca53d223a5bdcb3a0ba src/race/ai/ai_cars_step.s faster drawing and sorting, room for variables, the arcade's computer cars, contacts, or the VDP1 list's copy (test disc)
+554a847c2bb968f9a23f63cc5cd42425a607f47a src/race/ai/ai_cars_step.s faster drawing and sorting, room for variables, the arcade's computer cars, contacts, or the VDP1 list's copy (test disc)
+8c217397744ebf524d68c6c40d68831f892d366c src/race/ai/ai_cars_step_two_player.s how a hit computer's car is drawn, in every race
 685594017591c72a11bedc8e77143b609f1f0e60 src/race/ai/ai_early.s faster drawing and sorting, room for variables, the arcade's computer cars, contacts, or the VDP1 list's copy (test disc)
 631148eab8ea79684a810f200f82bc26df995b95 src/race/ai/ai_on_ground.s faster drawing and sorting, room for variables, the arcade's computer cars, contacts, or the VDP1 list's copy (test disc)
 2f0d7d873398b27f846218b6e5a50bd391cf6d27 src/race/ai/ai_speed_step.s faster drawing and sorting, room for variables, the arcade's computer cars, contacts, or the VDP1 list's copy (test disc)
-15cbeee6dc3d6ab7f15cc5f8c399da2b2360f7b6 src/race/ai/arcade_ai.c the arcade's computer cars
+889e5108edc1e441dc93d888712ac76b4265fff8 src/race/ai/arcade_ai.c the arcade's computer cars
 02c0421255824a04d8ccae917010f20fec4676e8 src/race/ai/arcade_ai_calls.s faster drawing and sorting, room for variables, the arcade's computer cars, contacts, or the VDP1 list's copy (test disc)
-c019e99b98ea9ea6b2e37f328cd29a82f3f447f8 src/race/ai/arcade_speeds.h the arcade's computer cars
+c206da56d8271cdf951f81896dd3c7142e4ad6f8 src/race/ai/arcade_speeds.h the arcade's computer cars
 b973893ec79fbb7ebf2965c84799a4431522cdbe src/race/attract/attract_fade.s the attract's cut to the picture waits for six ticks in the dark
 895e4e83c23e671c7cee4b5ddffb77d80c87b461 src/race/attract/title.s Seaside Galaxy's longer title is for DUSA's demo only
+3021ad74a3e605c919f4078e8fde06d1c90bde62 src/race/camera/chase_camera.s DUSA's view on a banked road: the order of its turns
 4d00fd13698a89a1ac77f2b572b8afd9f73f8be0 src/race/car/ai_car_contacts.s faster drawing and sorting, room for variables, the arcade's computer cars, contacts, or the VDP1 list's copy (test disc)
 9075ac90cbc81d5d2a0f432ea9562b4f221be1b7 src/race/car/car_contact_slower.s faster drawing and sorting, room for variables, the arcade's computer cars, contacts, or the VDP1 list's copy (test disc)
 a6d55a9fa63760427ee6b80c7a5ce9d7a24b23f7 src/race/car/car_course_position.s its call of car_sound is a far one, the same otherwise
@@ -26,6 +29,9 @@ a6d55a9fa63760427ee6b80c7a5ce9d7a24b23f7 src/race/car/car_course_position.s its 
 7d49f1460f36783ea830003f6dc8fbf17cd53cf0 src/race/car/note_contact_side.s faster drawing and sorting, room for variables, the arcade's computer cars, contacts, or the VDP1 list's copy (test disc)
 2e6ba52a2eadcc2f9869092d8aa662ac3fde5eb0 src/race/car/one_player_cars_step.s the coach's and the arcade cars' calls after the cars' steps
 2d3b3ace0144bd55396b8b8e9f646bad94e054aa src/race/car/two_player_cars_step.s DUSA's coach: sound/coach.c speaks, not CCE's moments
+fc8555126a7eb2b3ace5c950f40ea71913bcc3bc src/race/course/course_objects_setup.s the slot machine by DUSA's rules
+dde3176d5249aa2985f2203a3026b8d3936bed5b src/race/course/course_objects_step.s the slot machine and Jeffry's statue by DUSA's rules
+c6c98d28157a901517aafdd0092f18b6de42c5c4 src/race/course/draw_course_2_statue.s Jeffry's statue by DUSA's rules
 42168bc796d4f09e75ba2ee1eb4ec7a17276e7a6 src/race/draw/bucket_add.s faster drawing and sorting, room for variables, the arcade's computer cars, contacts, or the VDP1 list's copy (test disc)
 05438a4a6d2e583df6c0e0f1de5f5898edf5e1a0 src/race/draw/bucket_add_inline.s faster drawing and sorting, room for variables, the arcade's computer cars, contacts, or the VDP1 list's copy (test disc)
 ca0af098587c7645f6d1e047a2e9f08a5db11e86 src/race/draw/bucket_scan.s faster drawing and sorting, room for variables, the arcade's computer cars, contacts, or the VDP1 list's copy (test disc)
@@ -75,7 +81,7 @@ c2e1a533c3adcb6c55ed5ce3237ad0d998a49734 src/race/race/lap_done.s DUSA's coach: 
 3162c0179a89ba4a8bd0605114526baa75a79bd3 src/race/race/race_time_step.s DUSA's coach: sound/coach.c speaks, not CCE's moments
 23c33f48f281b76cf42f0cdeebc3db4367d9e9e9 src/race/race/results_screen_start.s DUSA's GAME OVER letters, on the beat of its jingle, and the results without a silence
 347cf092cdb42bc3f24fe3500d854aea9882f72e src/race/race/results_screen_step.s DUSA's GAME OVER letters, on the beat of its jingle, and the results without a silence
-4ea9f6d9dbe5599d02cbecf268bb49c3d4d82d06 src/race/ram.s DUSA's GAME OVER letters, on the beat of its jingle, and the results without a silence
+cb409d34bbd5933471f85a104567badd2466bb1f src/race/ram.s room for variables; the slot machine's and Jeffry's by DUSA's rules
 555861c8dfe9716da4066b7325cb3558bbf778ff src/race/sound/ai_car_near_sound.s DUSA's coach: sound/coach.c speaks, not CCE's moments
 237e7bfed3500b1bbf2174161e584321cfe4933b src/race/sound/ai_car_sounds.s DUSA's coach: sound/coach.c speaks, not CCE's moments
 1a60255e41f0d6d9b6b8b112df0c03bbc7a4f73e src/race/sound/ai_car_sounds_two_player.s DUSA's coach: sound/coach.c speaks, not CCE's moments
