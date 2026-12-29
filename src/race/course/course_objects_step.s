@@ -68,67 +68,86 @@ course_objects_step:
     mov.w @(r0, r3), r0
     mov.w r0, @(4, r2)
 .L_060417F2:
+    /* The slot machine by DUSA's rule (its 06017814): X stops the next reel */
+    /* anywhere on the lap while the race runs, a fourth press starts them */
+    /* again. The reels turn in 2.4, 1.2 and 0.8 s and stop at the nearest */
+    /* half picture, eight places a turn: three 7s add 7 seconds, three BARs */
+    /* 5, once a race. */
     mov.l .L_PAD_COPIES_06041888, r4
-    mov.l .L_CARS_0604188C, r5
     mov.l .L_pool_06041890, r14
+    mov.l .L_RACE_STATE_slot, r0
+    mov.b @r0, r0
+    cmp/eq #0x1, r0
+    bf slot_turn
     mov.l .L_pool_06041894, r2
     mov.b @r2, r6
     extu.b r6, r6
     tst r6, r6
-    bt .L_06041832
-.L_06041802:
+    bt slot_turn
+slot_press:
     mov.w @(2, r4), r0
-    extu.w r0, r0
     tst #0x40, r0
-    bt .L_06041828
-    mov #0x21, r1
-    mov.l .L_pool_06041898, r3
-    mov.w .L_wpool_0604185A, r0
-    mov.w @(r0, r5), r2
-    add r3, r2
-    extu.w r2, r2
-    cmp/ge r1, r2
-    bt .L_06041828
+    bt slot_not_pressed
     mov.b @(3, r14), r0
     add #0x1, r0
     and #0x3, r0
     mov.b r0, @(3, r14)
     mov.b @(4, r14), r0
-    bra .L_06041832
+    bra slot_turn
     mov.b r0, @(5, r14)
-.L_06041828:
-    mov.w .L_wpool_0604185C, r2
+slot_not_pressed:
     dt r6
-    add r2, r5
-    bf/s .L_06041802
+    bf/s slot_press
     add #0xC, r4
-.L_06041832:
+slot_turn:
     mov #0xF, r10
-    mov.b @r14, r4
     mov.b @(3, r14), r0
-    cmp/eq #0x0, r0
-    bt/s .L_0604184E
-    and r10, r4
-    cmp/eq #0x1, r0
-    bt .L_0604189C
-    cmp/eq #0x2, r0
-    bt .L_060418B4
-    cmp/eq #0x3, r0
-    bt .L_060418F2
-    bra .L_0604195A
+    mov r0, r7  /* reels stopped */
+    mov r14, r5
+    mov.l .L_pool_slot_speeds, r6
+    mov #0x0, r4
+slot_reel:
+    mov.b @r5, r1
+    extu.b r1, r1
+    shll8 r1
+    mov.b @(6, r5), r0  /* the reel's 256ths */
+    extu.b r0, r0
+    add r0, r1
+    mov.w @r6+, r2
+    cmp/gt r4, r7
+    bt/s slot_reel_stops
+    sub r2, r1
+    bra slot_reel_set
     nop
-.L_0604184E:
-    mov.b @r14, r3
-    add #-0x4, r3
-    mov.b r3, @r14
-    bra .L_060418A6
+slot_reel_stops:
+    add r2, r1
+    mov.w .L_wpool_slot_half, r2
+    add r2, r1
+    mov.w .L_wpool_slot_stops, r2
+    and r2, r1
+slot_reel_set:
+    mov r1, r0
+    mov.b r0, @(6, r5)
+    shlr8 r1
+    mov.b r1, @r5
+    add #0x1, r4
+    mov #0x3, r0
+    cmp/ge r0, r4
+    bf/s slot_reel
+    add #0x1, r5
+    mov r7, r0
+    cmp/eq #0x2, r0
+    bt slot_two
+    cmp/eq #0x3, r0
+    bt slot_three
+    bra .L_0604195A
     nop
 .L_wpool_06041858:
     .2byte 0x0168
-.L_wpool_0604185A:
-    .2byte 0x0192
-.L_wpool_0604185C:
-    .2byte 0x01D8
+.L_wpool_slot_half:
+    .2byte 0x0FFF
+.L_wpool_slot_stops:
+    .2byte 0xE000
 .L_wpool_0604185E:
     .2byte 0xFFFF
     .balign 4
@@ -154,45 +173,20 @@ course_objects_step:
     .4byte COURSE_0_BLINK_PICTURES
 .L_PAD_COPIES_06041888:
     .4byte PAD_COPIES
-.L_CARS_0604188C:
-    .4byte CARS
 .L_pool_06041890:
     .4byte SLOT_MACHINE
 .L_pool_06041894:
     .4byte CARS_PLAYED
-.L_pool_06041898:
-    .4byte 0x0000FF84
-.L_0604189C:
-    tst r4, r4
-    bt .L_060418A6
-    mov.b @r14, r3
-    add #-0x4, r3
-    mov.b r3, @r14
-.L_060418A6:
-    mov.b @(1, r14), r0
-    add #-0x8, r0
-    mov.b r0, @(1, r14)
-    mov.b @(2, r14), r0
-    add #-0x10, r0
-    bra .L_0604195A
-    mov.b r0, @(2, r14)
-.L_060418B4:
-    tst r4, r4
-    bt .L_060418BE
-    mov.b @r14, r3
-    add #-0x4, r3
-    mov.b r3, @r14
-.L_060418BE:
-    mov.b @(1, r14), r0
-    tst r10, r0
-    bt .L_060418CA
-    mov.b @(1, r14), r0
-    add #-0x8, r0
-    mov.b r0, @(1, r14)
-.L_060418CA:
-    mov.b @(2, r14), r0
-    add #-0x10, r0
-    mov.b r0, @(2, r14)
+.L_RACE_STATE_slot:
+    .4byte RACE_STATE
+.L_pool_slot_speeds:
+    .4byte slot_speeds
+slot_speeds:  /* 256ths of 1/256 turn a tick: DUSA's 1, 2 and 3 of 48 at 20 a second */
+    .2byte 0x038E
+    .2byte 0x071C
+    .2byte 0x0AAB
+    .balign 4
+slot_two:
     mov.b @(5, r14), r0
     tst r0, r0
     bf .L_0604195A
@@ -210,20 +204,7 @@ course_objects_step:
     mov r5, r4
     bra .L_0604195A
     nop
-.L_060418F2:
-    tst r4, r4
-    bt .L_060418FC
-    mov.b @r14, r3
-    add #-0x4, r3
-    mov.b r3, @r14
-.L_060418FC:
-    mov.b @(1, r14), r0
-    tst r10, r0
-    bt .L_06041908
-    mov.b @(1, r14), r0
-    add #-0x8, r0
-    mov.b r0, @(1, r14)
-.L_06041908:
+slot_three:
     mov.b @(4, r14), r0
     tst r0, r0
     bf .L_0604195A
@@ -595,19 +576,24 @@ course_objects_step:
     bra .L_06041FF2
     nop
 .L_06041BB6:
-    mov r13, r6
+    /* The Jeffry statue by DUSA's rule (its 06018320): a player stopped by it */
+    /* presses X. In a race each press turns him a sixteenth; after a full turn */
+    /* he stands on his head, and after another he is upright and done. In Time */
+    /* Attack one press starts a slow turn, a tip onto his head, another turn */
+    /* and a tip upright: DUSA's show in its SATURN MODE, whatever the race */
+    /* (06085FF4; its ARCADE MODE has the presses). Now and then he is on his */
+    /* head when a player comes by. With nobody near he starts afresh. */
+    mov r0, r9  /* the mode */
+    mov r13, r6  /* 1: a player is near */
+    mov r13, r14  /* 1: and stopped, and presses X */
     mov.l .L_PAD_COPIES_06041C8C, r5
     mov.l .L_CARS_06041C90, r4
     mov.l .L_pool_06041C94, r1
     mov.b @r1, r7
     extu.b r7, r7
     tst r7, r7
-    bt/s .L_06041BEE
-    mov r13, r14
-.L_06041BC8:
-    mov.l @(52, r4), r2
-    tst r2, r2
-    bf .L_06041BE4
+    bt statue_players_done
+statue_player:
     mov #0x23, r1
     mov.l .L_pool_06041C98, r3
     mov.w .L_wpool_06041C76, r0
@@ -615,109 +601,126 @@ course_objects_step:
     add r3, r2
     extu.w r2, r2
     cmp/ge r1, r2
-    bt .L_06041BE4
+    bt statue_next_player
+    mov r12, r6
+    mov.l @(52, r4), r2
+    tst r2, r2
+    bf statue_next_player
+    mov.w @(2, r5), r0
+    tst #0x40, r0
+    bt statue_next_player
     mov r12, r14
-    mov.w @r5, r3
-    or r3, r6
-.L_06041BE4:
+statue_next_player:
     mov.w .L_wpool_06041C78, r2
     dt r7
     add r2, r4
-    bf/s .L_06041BC8
+    bf/s statue_player
     add #0xC, r5
-.L_06041BEE:
-    mov #0x11, r0
+statue_players_done:
     mov.l .L_pool_06041C9C, r4
-    mov.b @(r0, r4), r1
-    tst r1, r1
-    bf .L_06041CA8
+    mov r4, r5
+    tst r6, r6
+    bf/s statue_near
+    add #0x14, r5  /* his step, 1 on his head, 1 a player was near */
+    mov.l r13, @(12, r4)
+    bra .L_06041FF2
+    mov.l r13, @r5
+statue_near:
+    mov.b @(2, r5), r0
+    tst r0, r0
+    bf statue_go_on
+    mov r12, r0
+    mov.b r0, @(2, r5)
+    mov.l @r11, r0
+    tst #0x3F, r0
+    bf statue_go_on
+    mov r12, r0
+    mov.b r0, @(1, r5)
+statue_go_on:
+    mov.b @r5, r3
+    mov r9, r0
+    cmp/eq #0x1, r0
+    bt/s statue_time_attack
+    mov r3, r0
     tst r14, r14
-    bf .L_06041C02
+    bt statue_done
+    cmp/eq #0x2, r0
+    bt statue_done
+    mov.w @(14, r4), r0
+    mov.w .L_wpool_statue_press, r2
+    add r2, r0
+    mov.w r0, @(14, r4)
+    extu.w r0, r0
+    tst r3, r3
+    bf statue_second_turn
+    tst r0, r0
+    bf statue_done
+    mov r8, r0
+    mov.w r0, @(12, r4)
+    mov.w r0, @(14, r4)
+    bra statue_done
+    mov.b r12, @r5
+statue_second_turn:
+    cmp/eq r8, r0
+    bf statue_done
+    mov.l r13, @(12, r4)
+    mov #0x2, r0
+    bra statue_done
+    mov.b r0, @r5
+statue_time_attack:
+    tst r0, r0
+    bf statue_show
+    tst r14, r14
+    bt statue_done
+    bra statue_done
+    mov.b r12, @r5
+statue_show:
+    cmp/eq #0x5, r0
+    bt statue_done
+    tst #0x1, r0
+    bt statue_tip
+    mov.w @(14, r4), r0
+    extu.w r0, r0
+    mov.w .L_wpool_statue_turn, r2
+    add r2, r0
+    mov.l .L_pool_statue_whole, r1
+    cmp/ge r1, r0
+    bf/s statue_done
+    mov.w r0, @(14, r4)
     mov r13, r0
-    bra .L_06041FF2
-    mov.w r0, @(18, r4)
-.L_06041C02:
-    exts.w r6, r5
-    mov.w @(18, r4), r0
-    mov #0x40, r3
-    mov r0, r7
-    tst r5, r3
-    bt .L_06041C20
-    mov #0x20, r2
-    cmp/ge r2, r7
-    bf .L_06041C18
+    bra statue_next_step
+    mov.w r0, @(14, r4)
+statue_tip:
+    mov.w @(12, r4), r0
+    extu.w r0, r0
+    mov r8, r1
+    cmp/ge r8, r0
+    bf statue_tip_on
+    mov.l .L_pool_statue_whole, r1
+statue_tip_on:
+    mov.w .L_wpool_statue_tip, r2
+    add r2, r0
+    cmp/ge r1, r0
+    bf/s statue_done
+    mov.w r0, @(12, r4)
+    mov r1, r0
+    mov.w r0, @(12, r4)
+statue_next_step:
+    add #0x1, r3
+    mov.b r3, @r5
+statue_done:
     bra .L_06041FF2
     nop
-.L_06041C18:
-    mov.w @(18, r4), r0
-    add #0x1, r0
-    bra .L_06041FF2
-    mov.w r0, @(18, r4)
-.L_06041C20:
-    cmp/pl r7
-    bt .L_06041C28
-    bra .L_06041FF2
-    nop
-.L_06041C28:
-    mov.w @(18, r4), r0
-    add #0x10, r0
-    mov.w r0, @(18, r4)
-    mov #0x11, r0
-    mov.w .L_wpool_06041C7A, r7
-    mov.w .L_wpool_06041C7C, r3
-    tst r5, r3
-    bt/s .L_06041C40
-    mov.b r12, @(r0, r4)
-    mov.l .L_pool_06041CA0, r6
-    bra .L_06041C4C
-    nop
-.L_06041C40:
-    mov.w .L_wpool_06041C7E, r2
-    tst r5, r2
-    bt .L_06041C4A
-    bra .L_06041C4C
-    mov r7, r6
-.L_06041C4A:
-    mov r8, r6
-.L_06041C4C:
-    mov.w @(18, r4), r0
-    mov.l .L_pool_06041CA4, r3
-    jsr @r3
-    mov r6, r1
-    mov.w r0, @(20, r4)
-    mov.w .L_wpool_06041C80, r2
-    tst r5, r2
-    bt .L_06041C60
-    bra .L_06041C6A
-    mov r7, r5
-.L_06041C60:
-    tst r8, r5
-    bt .L_06041C68
-    bra .L_06041C6A
-    mov r8, r5
-.L_06041C68:
-    mov r13, r5
-.L_06041C6A:
-    mov.w @(18, r4), r0
-    mov.l .L_pool_06041CA4, r3
-    jsr @r3
-    mov r5, r1
-    bra .L_06041FF2
-    mov.w r0, @(22, r4)
 .L_wpool_06041C76:
     .2byte 0x0192
 .L_wpool_06041C78:
     .2byte 0x01D8
-.L_wpool_06041C7A:
-    .2byte 0x8000
-.L_wpool_06041C7C:
+.L_wpool_statue_press:
     .2byte 0x1000
-.L_wpool_06041C7E:
-    .2byte 0x2000
-.L_wpool_06041C80:
-    .2byte 0x4000
-.L_wpool_06041C82:
-    .2byte 0xFFFF
+.L_wpool_statue_turn:
+    .2byte 0x00AB  /* DUSA's 0x100 at 20 a second */
+.L_wpool_statue_tip:
+    .2byte 0x0155  /* DUSA's 0x200 */
     .balign 4
 .L_course_2_animals_step_06041C84:
     .4byte course_2_animals_step
@@ -733,52 +736,8 @@ course_objects_step:
     .4byte 0x0000FF77
 .L_pool_06041C9C:
     .4byte STATUE
-.L_pool_06041CA0:
+.L_pool_statue_whole:
     .4byte 0x00010000
-.L_pool_06041CA4:
-    .4byte main_divide_long
-.L_06041CA8:
-    mov.w @(18, r4), r0
-    add #-0x1, r0
-    mov.w r0, @(18, r4)
-    mov.w @(18, r4), r0
-    mov.l @(4, r4), r3
-    shll8 r0
-    mov.l .L_pool_06041CF0, r2
-    shll2 r0
-    shll2 r0
-    add r0, r3
-    mov.l r3, @(4, r4)
-    mov.w @(20, r4), r0
-    mov r0, r3
-    mov.w @(12, r4), r0
-    add r3, r0
-    mov.w r0, @(12, r4)
-    mov.w @(22, r4), r0
-    mov r0, r3
-    mov.w @(14, r4), r0
-    add r3, r0
-    mov.w r0, @(14, r4)
-    mov.l @r2, r5
-    mov.l @(4, r4), r3
-    cmp/gt r5, r3
-    bf .L_06041CDE
-    bra .L_06041FF2
-    nop
-.L_06041CDE:
-    mov #0x11, r0
-    mov.l r5, @(4, r4)
-    mov.b r13, @(r0, r4)
-    mov r13, r0
-    mov.w r0, @(18, r4)
-    mov.w r0, @(14, r4)
-    bra .L_06041FF2
-    mov.w r0, @(12, r4)
-.L_wpool_06041CEE:
-    .2byte 0xFFFF
-    .balign 4
-.L_pool_06041CF0:
-    .4byte DAT_06050C58
 .L_06041CF4:
     bsr course_picture_step
     nop
