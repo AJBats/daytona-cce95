@@ -37,8 +37,15 @@ ai_car_sounds:
     bsr ai_car_pass_sound
     mov r14, r4
 .L_0603DCDC:
-.L_0603DD10:
+    mov.l .L_CARS_0603DD4C, r5
+    mov r14, r4
+    mov.l .L_coach_near, r3
+    jsr @r3
+    mov #0, r6
     add #0x4, r15
     lds.l @r15+, pr
     rts
     mov.l @r15+, r14
+    .balign 4
+.L_coach_near:
+    .4byte coach_near

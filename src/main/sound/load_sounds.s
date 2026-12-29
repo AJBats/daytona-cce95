@@ -2,6 +2,50 @@
  * Loads the sound file for r4 and tells the driver: 0 and 1 DAYTONA, 2 SELECT, 3 and 4 DAY3, 5 and
  * 6 DAY4, 7 GOAL; 1, 4 and 6 are the two-player files, one or the other by a flag. */
     .global load_sounds
+
+/* Ultimate, both coaches: load_file for a sound file. The race's nine, DAY..., are on the disc twice, with DUSA's coach
+ * and as .CCE with CCE's: SHARED_COACH says which. */
+load_sound_file:
+    mov.l .L_SHARED_COACH_load, r1
+    mov.b @r1, r0
+    tst r0, r0
+    bt .L_load_as_named
+    mov.b @r4, r0
+    cmp/eq #0x44, r0  /* D */
+    bf .L_load_as_named
+    sts.l pr, @-r15
+    add #-0x10, r15
+    mov r15, r1
+.L_name_to_the_dot:
+    mov.b @r4+, r0
+    mov.b r0, @r1
+    cmp/eq #0x2E, r0
+    bf/s .L_name_to_the_dot
+    add #0x1, r1
+    mov #0x43, r0  /* CCE */
+    mov.b r0, @r1
+    mov.b r0, @(1, r1)
+    mov #0x45, r0
+    mov.b r0, @(2, r1)
+    mov #0x0, r0
+    mov.b r0, @(3, r1)
+    mov.l .L_load_file_real, r3
+    jsr @r3
+    mov r15, r4
+    add #0x10, r15
+    lds.l @r15+, pr
+    rts
+    nop
+.L_load_as_named:
+    mov.l .L_load_file_real, r3
+    jmp @r3
+    nop
+    .balign 4
+.L_SHARED_COACH_load:
+    .4byte SHARED_COACH
+.L_load_file_real:
+    .4byte load_file
+
 load_sounds:
     mov.l r14, @-r15
     mov #0x10, r0
@@ -160,7 +204,7 @@ load_sounds:
 .L_pool_06007770:
     .4byte SOUND_FILE
 .L_load_file_06007774:
-    .4byte load_file
+    .4byte load_sound_file
 .L_daytona_snd_name_06007778:
     .4byte daytona_snd_name
 .L_dayt2pm_snd_name_0600777C:

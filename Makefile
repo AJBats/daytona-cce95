@@ -149,7 +149,7 @@ endif
 # test discs and the options that have one (patches/probe, patches/options), course quads turned for VDP1 (tools/turn_quads.py) and turned or cut
 # as the race draws them (tools/vdp1x.py, a block of SCREEN.BIN), the
 # two-player window reflection in another (tools/race_block.py), the player car
-# rebuilt from DUSA's (tools/car_convert.py), its
+# rebuilt from DUSA's (tools/car_convert.py), the computer's cars a second time in DUSA's paint (tools/drone_paint.py), its
 # car-select picture rendered from it (tools/car_art.py, tools/car_pictures.py),
 # DUSA's engine and tyre sounds in the 1P race sound files (tools/engine_convert.py),
 # DUSA's ground (or ground made DUSA's way) under every course (tools/col_convert.py), its
@@ -157,7 +157,7 @@ endif
 # and DUSA's title, camera work and cars in the attract (tools/build_attract.py,
 # tools/title_convert.py), with CCE's own attract as a choice in Options and
 # the BGM list with DUSA's '95 songs (tools/options_sound.py), the KEY CONFIG page's
-# STEERING row (tools/options_keys.py), DUSA's title on the main menu's press-start
+# STEERING row (tools/options_keys.py), the ULTIMATE SETTINGS page (tools/options_ultimate.py), DUSA's title on the main menu's press-start
 # page too (tools/menu_title.py), ULTIMATE in place of CIRCUIT EDITION under
 # the main menu's logo (tools/menu_subtitle.py), the name entry's pictures of the cars
 # on DUSA's body (tools/name_art.py, tools/name_pictures.py) and their hoods in the in-car
@@ -184,6 +184,7 @@ disc: extract build/attract/dusa_cars.npz build/attract/course_vis.npz $(MAIN) $
 		+ tools/crash.py $(FILES) \
 		$(if $(BOT),+ tools/bot_build.py $(FILES)) \
 		+ tools/cached.py tools/car_convert.py extracted/dusa extracted/cce $(FILES) \
+		+ tools/cached.py tools/drone_paint.py extracted/dusa extracted/cce $(FILES) \
 		+ tools/cached.py tools/car_art.py extracted/dusa extracted/cce $(ART) \
 		+ tools/car_pictures.py $(ART) extracted/cce $(FILES) \
 		+ tools/cached.py tools/engine_convert.py extracted/dusa extracted/cce $(FILES) \
@@ -193,6 +194,7 @@ disc: extract build/attract/dusa_cars.npz build/attract/course_vis.npz $(MAIN) $
 		+ tools/title_convert.py extracted/dusa extracted/cce $(FILES) build/attract/attract.bin build/attract/cars.blk \
 		+ tools/options_sound.py extracted/cce $(FILES) $(MUSIC) \
 		+ tools/options_keys.py extracted/cce $(FILES) \
+		+ tools/options_ultimate.py extracted/cce $(FILES) \
 		+ tools/menu_title.py extracted/dusa extracted/cce $(FILES) \
 		+ tools/cached.py tools/menu_subtitle.py extracted/cce $(FILES) \
 		+ tools/cached.py tools/name_art.py extracted/dusa extracted/cce $(ART) \

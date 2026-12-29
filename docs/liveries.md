@@ -188,6 +188,41 @@ manual; the Oriole raced in automatic (Nightjar); left on the Wolf gives
 CCE's picture and races CCE's Wolf; up from the Hornet wraps to the
 Balance as before. PICS95.BIN is 134,696 bytes for the seven.
 
+## The computer's cars (tools/drone_paint.py)
+
+SHARED_DRONES (002FD761) at 1 puts DUSA's drone paint on CCE's drones. The disc carries both: CCE's EMCARnn files and, at the
+end of the disc, DUCAR39, 19 and 29 (.MDL and .TEX, 332 KB together), which `make disc` paints from the DUSA disc. load_ai_cars
+picks the names. EMCAR01, the car of a race without computer's cars, stays CCE's.
+
+- **DUSA's paint jobs.** Three Seven has 39; Dinosaur Canyon's 19 and Sea-Side's 29 are among them. That is
+  how many drones CCE races there too. APROG.BIN has a list a course (06054380, 06056940, 06060A48): 12 bytes a drone, a pointer to its
+  new textures, one to its aliases, how many of each. New: 12 bytes, id (bank * 64 + texture), size, colour table, offset in TEX_Cn.
+  Alias: 6 bytes, id, the id whose picture it is, colour table. CCE's own two courses take Dinosaur Canyon's 19, as with CCE's files.
+  Read this way, Three Seven's 1,872 textures are the ones the real game had in VDP1's memory (a dump of the attract), but for
+  8 pixels of an underbody piece.
+- **How it gets onto CCE's shape.** The corners, polygons and drawing modes are CCE's, all three details, so the race draws the same.
+  A picture is 95's car seen straight on, through the quad CCE's polygon covers there, in 16 colours. The pictures keep CCE's
+  sizes but for the deck (16 x 16 on the near car, CCE's is 8 x 7) and the tail (16 x 16 for 32 x 16).
+- **The numbers on the right door** read the right way. CCE's read mirrored: it turns the left side's picture round.
+- **Memory.** The files are bigger than CCE's, since hood, deck and lettering are each car's own:
+
+| file | models, CCE | models, 95 | pictures, CCE | pictures, 95 |
+|---|---|---|---|---|
+| 39: Three Seven | 43,372 | 52,540 | 82,212 | 93,020 |
+| 19: Dinosaur Canyon, National Park, Desert City | 22,332 | 26,380 | 48,084 | 49,180 |
+| 29: Sea-Side | 32,852 | 39,460 | 65,180 | 71,100 |
+
+  VDP1's memory is tightest on Desert City in a linked race with the computer's cars: 2.1 KB free with CCE's paint, 1.1 KB with
+  DUSA's (docs/ram_map.md). 19's pictures must not outgrow CCE's by more than that. drone_paint.py stops the build if one does (ROOM).
+  Raced on two linked Mednafens (2026-12-28) with two of the biggest player's cars: 1,092 bytes free, none of the cars' textures
+  overwritten, no late lists.
+- **A linked race with another paint on each console** stays in step: the players' and the computer's cars are in the same places on
+  all 326 ticks compared on Desert City and all 700 on Three Seven. Compare it with a sample every frame: one a tick can
+  catch a console between the players' step and the computer's cars', which looks like a tick's lead.
+- **Speed.** The same drive with each paint, in Mednafen with the Saturn's timing (tools/cpu_med.py): Three Seven 400 ticks, Sea-Side
+  and Desert City 250 each. VDP1's share of a frame, CCE's paint then DUSA's: 80.6 and 80.6%, 61.0 and 61.0%, 71.8 and 71.7%. No tick was
+  late with either. One list was drawn late on Three Seven, the same one with both. The Saturn hasn't run it.
+
 ## Car-select pictures (tools/car_art.py, tools/car_pictures.py, src/menu)
 
 Each '95 car has a picture rendered as the Gallop's is (both liveries,

@@ -606,18 +606,17 @@ Checked from boot with no input:
   from that backup: the choice back, the other settings as saved, and the
   attract plays track 18.
 
-The Options row (2026-10-27): Sound page, ATTRACT : ORIGINAL / CCE
-between S.E. TEST and EXIT (EXIT a row down). The page has no font, only
-pre-drawn word boxes in OPT.DAT, so tools/options_sound.py puts the
-three words together from letters of the page's own labels (and the main
-page's: ARCADE, TIME ATTACK, GAME MODE, HANDLING, SOUND, EXIT) and appends
-them, with the row's code, to OPT.DAT (work RAM 0x2AD468 while Options is
-up; nothing there is read or written in Options). src/menu (attract_menu)
-sends the page's draw (060312D0) and input (0603182E) there. The row
-follows the page's colours: the label in the cursor's highlight, the
-chosen value as STEREO / MONO show theirs. Checked in Mednafen: the
-cursor's path down and up through the row, left and right flipping
-002FC3AB, the colours of every box on each move.
+The row was on the Sound page from 2026-10-27; since 2026-12-28 it is ATTRACT MODE on
+Options > ULTIMATE SETTINGS (docs/ultimate_settings.md), with a third value, RANDOM.
+
+RANDOM (Alan, 2026-12-28): each demo is ORIGINAL's or CCE's, picked as it is about to load.
+next_program calls pick_attract (src/main/program/pick_attract.s), which writes the pick to 002FC3AB, so
+all that reads the choice reads it as before. It has to be there and not at the load of DEMOTTL.BIN: the
+race's setup of the camera comes first (below). The next demo always loads RACE.BIN afresh and each half
+of DEMOTTL.BIN puts in its own song, tick and title, so nothing of one attract is left for the other.
+RANDOM itself is a byte of its own, 002FD763: the choice's place in the save is a single bit.
+The seed is the minute and second of the console's clock at power-on, and the CPU's free timer goes into
+it at each pick.
 
 ## CCE's camera in CCE's demos (2026-11-01)
 
@@ -689,7 +688,7 @@ to below 0x250000, where the menu reads its other screens; until now that
 work RAM held whatever the attract left there. The three hooked calls are
 each the only use of their literal in SLCT.BIN.
 
-With CCE's attract chosen (Options > Sound > ATTRACT : CCE), Start in
+With CCE's attract chosen (ATTRACT MODE : CCE), Start in
 CCE's demo goes to this page too, and it is DUSA's title there as well:
 the choice is the attract's music and camera, not the title (the user,
 2026-10-30).

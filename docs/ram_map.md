@@ -46,7 +46,7 @@ and that no two things share a place without saying when.
 | 00220000 | 002AA575 | 553 KB | the race | The ground, CSn_COL.BIN: the grid of the lower level (GROUND), of the upper one (+4000h, GROUND_UPPER) and the pieces of road (+8000h, GROUND_PIECES, 52 bytes each). Course 2 has the most, 566,646 bytes; the others end between 0023B603 and 0025F93F. *While a race runs.* |
 | 00240000 | 00252C93 | 75 KB | the backup check | MESn.DAT: the message (the MESn_ names). MES13.DAT is the longest. *With a message.* |
 | 002488D8 | 0024FFFF | 30 KB | the menu | **Free:** between the title and the page of a mode. |
-| 00250000 | 002F408B | 656 KB | the menu | The chosen page's file (MODE_FILE): ARC.DAT to 002D972F, TA.DAT to 002DDB2F, TWO_P.DAT to 002D9AEF, OPT.DAT to 002B2E0F, REC.DAT to 0027EBB3, XBANDISE.DAT to 002E327F, LINK.DAT to the end. The ARC_, TA_, TWO_P_, OPT_, REC_, XBAND_ and LINK_ names go down to each picture. |
+| 00250000 | 002F408B | 656 KB | the menu | The chosen page's file (MODE_FILE): ARC.DAT to 002D972F, TA.DAT to 002DDB2F, TWO_P.DAT to 002D9AEF, OPT.DAT to 002B6133, REC.DAT to 0027EBB3, XBANDISE.DAT to 002E327F, LINK.DAT to the end. The ARC_, TA_, TWO_P_, OPT_, REC_, XBAND_ and LINK_ names go down to each picture. |
 | 00252C94 | 002FBFFF | 677 KB | the backup check | **Free:** behind the files. |
 | 0025E800 | 002FBFFF | 630 KB | the staff roll | **Free:** behind the file. |
 | 00278B90 | 00278FFF | 1.1 KB | the name entry | **Free:** before the picture. |
@@ -75,7 +75,7 @@ and that no two things share a place without saying when.
 | 002FA388 | 002FBFFF | 7.1 KB | the race | **Free:** behind that. |
 | 002FC000 | 002FD731 | 5.8 KB | all | The settings, results and records that the programs hand to each other: src/shared.s has each by name. Nothing uses 002FC08B, 002FC209 to 002FC20B, 002FC222 to 002FC22E and 002FC239 to 002FC23B, 20 bytes between them. |
 | 002FD732 | 002FD73F | 14 | all | **Free:** in the middle of the shared block. The main program clears it at the start, so it stays 0. |
-| 002FD740 | 002FD77F | 64 | all | The save's extra part, 64 bytes that go with the records file: the steering models and the EDIT layouts (SHARED_STEERING, SHARED_EDIT_LAYOUTS), to 002FD75F. The other 32 are saved too and have no use yet. |
+| 002FD740 | 002FD77F | 64 | all | The save's extra part, 64 bytes that go with the records file: the steering models and the EDIT layouts (SHARED_STEERING, SHARED_EDIT_LAYOUTS), to 002FD75F, and Options > ULTIMATE SETTINGS' coach, drones, speed unit and random attract (SHARED_COACH, SHARED_DRONES, SHARED_SPEED_UNIT, SHARED_ATTRACT_RANDOM), to 002FD763. The other 28 are saved too and have no use yet. |
 | 002FD780 | 002FFFFF | 10 KB | all | The disc's directory for the file library, 432 entries of 24 bytes (DISC_DIRECTORY). |
 
 ## Work RAM high, 06000000 to 060FFFFF
@@ -92,8 +92,8 @@ and that no two things share a place without saying when.
 | 06003F0C | 060050FF | 4.5 KB | all | The rest of the modem library, to 060050C5. Nothing else in our source uses it. |
 | 06005100 | 06005117 | 24 | all | What the slave CPU is to do: the routine (SLAVE_ROUTINE), and what the race hands to it. |
 | 06005118 | 060051FF | 232 | all | **Free:** before the main program. |
-| 06005200 | 06018E51 | 79 KB | all | The main program, src/main, with its variables. It stays while the others come and go. In it lie our blocks: vdp1x_block, race_block, crash_screen. |
-| 06018E52 | 0601AFFF | 8.4 KB | all | **Free:** the room the main program can grow in. |
+| 06005200 | 06018F01 | 79 KB | all | The main program, src/main, with its variables. It stays while the others come and go. In it lie our blocks: vdp1x_block, race_block, crash_screen. |
+| 06018F02 | 0601AFFF | 8.2 KB | all | **Free:** the room the main program can grow in. |
 | 0601B000 | 0601BCFF | 3.2 KB | all | The VDP1's command list: its first commands (COMMANDS), the screen's clipping and the player's signs. |
 | 0601BD00 | 0601BEFF | 512 | all | Its two views, with two players (COMMANDS_VIEW_1, COMMANDS_VIEW_2). |
 | 0601BF00 | 0601BFFF | 256 | all | The grey gouraud tables (GREY_SHADES). |
@@ -101,17 +101,17 @@ and that no two things share a place without saying when.
 | 06021000 | 06025FFF | 20 KB | all | The slave CPU's, up to 06025EFF (COMMANDS_SLAVE). |
 | 06026000 | 06026FFF | 4.0 KB | all | The master's gouraud tables, 8 bytes each (SHADES_MASTER). No model asked for one in the recording. |
 | 06027000 | 06027FFF | 4.0 KB | all | The slave's (SHADES_SLAVE). The same. |
-| 06028000 | 0602FE07 | 32 KB | the staff roll | The program that is loaded, with its variables (OVERLAY). |
+| 06028000 | 0602FE5B | 32 KB | the staff roll | The program that is loaded, with its variables (OVERLAY). |
 | 06028000 | 06035F53 | 56 KB | the backup check | The program that is loaded, with its variables (OVERLAY). |
 | 06028000 | 0603D61B | 86 KB | the name entry | The program that is loaded, with its variables (OVERLAY). |
-| 06028000 | 06052F03 | 172 KB | the menu | The program that is loaded, with its variables (OVERLAY). |
-| 06028000 | 0605643F | 185 KB | the race | The program that is loaded, with its variables (OVERLAY). |
+| 06028000 | 06053217 | 173 KB | the menu | The program that is loaded, with its variables (OVERLAY). |
+| 06028000 | 06056D4F | 187 KB | the race | The program that is loaded, with its variables (OVERLAY). |
 | 06028000 | 060920AF | 424 KB | the two-player result | The program that is loaded, with its variables (OVERLAY). |
-| 0602FE08 | 060FFBFF | 831 KB | the staff roll | **Free:** behind the program. |
+| 0602FE5C | 060FFBFF | 831 KB | the staff roll | **Free:** behind the program. |
 | 06035F54 | 0609FFFF | 424 KB | the backup check | **Free:** the room it can grow in. |
 | 0603D61C | 060577FF | 104 KB | the name entry | **Free:** the room it can grow in. |
-| 06052F04 | 0609FFFF | 308 KB | the menu | **Free:** the room the menu can grow in. |
-| 06056440 | 060577FF | 4.9 KB | the race | **Free:** the room the race can grow in, code and variables together. |
+| 06053218 | 0609FFFF | 307 KB | the menu | **Free:** the room the menu can grow in. |
+| 06056D50 | 060577FF | 2.7 KB | the race | **Free:** the room the race can grow in, code and variables together. |
 | 06057800 | 060578BF | 192 | the race | What the drawing needs, the master CPU's: the lens, the light, the clipping, where the next commands go (RENDER_MASTER). |
 | 06057800 | 06057CBF | 1.2 KB | the name entry | What the drawing needs, as in the race: this program draws its letters in 3D (RENDER_MASTER, RENDER_SLAVE, the cut corners between). |
 | 060578C0 | 060578FF | 64 | the race | **Free:** behind it. |
@@ -133,11 +133,11 @@ and that no two things share a place without saying when.
 | 06065000 | 06068FFF | 16 KB | the name entry | Whether a depth has anything (BUCKET_FLAGS). Not seen used here. |
 | 0606500C | 0606500F | 4 | the race | Never 0: it stops the search for noted depths (src/race/draw/bucket_scan.s). |
 | 06065010 | 06065A0F | 2.5 KB | the race | A note for each of the 2560 depths, 1 if it has a command, from either CPU (BUCKET_NOTES). |
-| 06065A10 | 06065FFF | 1.5 KB | the race | **Free:** some of what CCE kept for flags of the depths (BUCKET_FLAGS). |
-| 06066000 | 06068D13 | 11 KB | the race | Variables of the race that stand apart from its others (`.far` of src/race/race.ld): the arcade AI's and, from race_model_ram, the places of the course's models. |
-| 06068D14 | 06068FFF | 748 | the race | **Free:** behind them. |
+| 06065A10 | 06065FFF | 1.5 KB | the race | **Free:** the rest of what CCE kept for flags of the depths (BUCKET_FLAGS), up to 06068FFF. |
+| 06066000 | 06066FEF | 4.0 KB | the race | Variables that stand apart from the race's others (.far, src/race/ram.s): what a car can knock over, Seaside Galaxy's animals, the pit crew, the start lights. |
+| 06066FF0 | 06068FFF | 8.0 KB | the race | **Free:** room for more of them. |
 | 06069000 | 0609FFFF | 220 KB | the name entry | **Free:** behind it. |
-| 06069000 | 060E8EE7 | 512 KB | the race | The models (MODELS), file after file: the course's, its objects', the men of the pit crew, each player's car, the computer's cars. The course's own come to 060E8EE7 on course 2; the other courses end between 060A17C4 and 060C1EA4. |
+| 06069000 | 060EA8B7 | 518 KB | the race | The models (MODELS), file after file: the course's, its objects', the men of the pit crew, each player's car, the computer's cars. They come to 060EA8B7 on course 2 with DUSA's paint on the computer's cars (tools/drone_paint.py), 060E8EE7 with CCE's; the other courses end far before. |
 | 060920B0 | 0609AFFF | 36 KB | the two-player result | **Free:** the room it can grow in. The file fills it with zeros. |
 | 0609B000 | 0609B30F | 784 | the two-player result | Our code and tables for the pictures of the cars (OUR_PICTURES_CODE), at the end of the file. From 0609B300 the name of the picture file. |
 | 0609B310 | 060FFBFF | 402 KB | the two-player result | **Free:** behind the program. |
@@ -146,7 +146,7 @@ and that no two things share a place without saying when.
 | 060A4000 | 060FFBFF | 367 KB | the name entry, the backup check | **Free:** behind the library. |
 | 060B0000 | 060D8C97 | 163 KB | the menu | PICS95.BIN (PICS95): the pictures of the cars on DAYTONA USA's bodies, and of src/menu_title.c. |
 | 060D8C98 | 060FFBFF | 156 KB | the menu | **Free:** behind them. |
-| 060E8EE8 | 060ED0FF | 17 KB | the race | **Free:** behind the models of the largest course. On the others there is far more. |
+| 060EA8B8 | 060ED0FF | 10 KB | the race | **Free:** behind the models of the largest course. On the others there is far more. |
 | 060ED100 | 060FD273 | 64 KB | the race | Which parts of the course are seen from where, CSn_BLK.BIN (SECTOR_MAP_FILE). Course 2 has the most; the others end before 060F7BB3. *Up to the end of the course at hand.* |
 | 060FC000 | 060FD3FF | 5.0 KB | the race | The practice cars of our driving bot, 512 bytes each (src/bot). *In test builds only, on the short maps.* |
 | 060FD274 | 060FD3FF | 396 | the race | **Free:** behind the largest map. *On course 2.* |
@@ -183,8 +183,8 @@ and that no two things share a place without saying when.
 | 25C0D100 | 25C0E63F | 5.3 KB | the race | The needles of the rev counter, from SCREEN.BIN; the letters of GAME OVER once RESULT.BIN brings them, to 25C0DCFF (GAME_OVER_PICTURES). |
 | 25C0D100 | 25C7FFFF | 460 KB | all but the race | **Free:** these programs draw with the VDP2 alone, but for the name entry's letters, which have no textures. What the race left there is still in it. |
 | 25C0E640 | 25C100FF | 6.7 KB | the race | **Free:** before the textures. |
-| 25C10100 | 25C7DF73 | 440 KB | the race | The textures (TEXTURES), file after file as the models are. Course 4 in a linked race with the computer's cars has the most. |
-| 25C7DF74 | 25C7E7FF | 2.1 KB | the race | **Free:** behind the most textures. |
+| 25C10100 | 25C7E3BB | 441 KB | the race | The textures (TEXTURES), file after file as the models are. Course 4 in a linked race with the computer's cars, in DUSA's paint, has the most. |
+| 25C7E3BC | 25C7E7FF | 1.1 KB | the race | **Free:** behind the most textures. |
 | 25C7E800 | 25C7F29F | 2.7 KB | the race | The cars on the map of the course, and pictures of the pit stop, from SCREEN.BIN. |
 | 25C7F2A0 | 25C7FFFF | 3.3 KB | the race | **Free:** behind them. |
 
@@ -301,12 +301,12 @@ Nothing in the source uses these, and the recording saw nothing use them. A plac
 | 002FA388 | 002FBFFF | 7.1 KB | the race | behind that. |
 | 002FD732 | 002FD73F | 14 | all | in the middle of the shared block. The main program clears it at the start, so it stays 0. |
 | 06005118 | 060051FF | 232 | all | before the main program. |
-| 06018E52 | 0601AFFF | 8.4 KB | all | the room the main program can grow in. |
-| 0602FE08 | 060FFBFF | 831 KB | the staff roll | behind the program. |
+| 06018F02 | 0601AFFF | 8.2 KB | all | the room the main program can grow in. |
+| 0602FE5C | 060FFBFF | 831 KB | the staff roll | behind the program. |
 | 06035F54 | 0609FFFF | 424 KB | the backup check | the room it can grow in. |
 | 0603D61C | 060577FF | 104 KB | the name entry | the room it can grow in. |
-| 06052F04 | 0609FFFF | 308 KB | the menu | the room the menu can grow in. |
-| 06056440 | 060577FF | 4.9 KB | the race | the room the race can grow in, code and variables together. |
+| 06053218 | 0609FFFF | 307 KB | the menu | the room the menu can grow in. |
+| 06056D50 | 060577FF | 2.7 KB | the race | the room the race can grow in, code and variables together. |
 | 060578C0 | 060578FF | 64 | the race | behind it. |
 | 06057A30 | 06057BFF | 464 | the race | behind them. |
 | 06057CC0 | 06057CFF | 64 | the race | behind it. |
@@ -314,22 +314,22 @@ Nothing in the source uses these, and the recording saw nothing use them. A plac
 | 06057E30 | 06057FFF | 464 | the race | behind them. |
 | 06057E30 | 06057FFF | 464 | the name entry | behind them. |
 | 06065000 | 0606500B | 12 | the race | between the drawing order and its notes. |
-| 06065A10 | 06065FFF | 1.5 KB | the race | some of what CCE kept for flags of the depths (BUCKET_FLAGS). |
-| 06068D14 | 06068FFF | 748 | the race | behind the variables that stand apart. |
+| 06065A10 | 06065FFF | 1.5 KB | the race | the rest of what CCE kept for flags of the depths (BUCKET_FLAGS), up to 06068FFF. |
+| 06066FF0 | 06068FFF | 8.0 KB | the race | room for more of them. |
 | 06069000 | 0609FFFF | 220 KB | the name entry | behind it. |
 | 060920B0 | 0609AFFF | 36 KB | the two-player result | the room it can grow in. The file fills it with zeros. |
 | 0609B310 | 060FFBFF | 402 KB | the two-player result | behind the program. |
 | 060A4000 | 060AFFFF | 48 KB | the menu | between the library and the pictures. |
 | 060A4000 | 060FFBFF | 367 KB | the name entry, the backup check | behind the library. |
 | 060D8C98 | 060FFBFF | 156 KB | the menu | behind them. |
-| 060E8EE8 | 060ED0FF | 17 KB | the race | behind the models of the largest course. On the others there is far more. |
+| 060EA8B8 | 060ED0FF | 10 KB | the race | behind the models of the largest course. On the others there is far more. |
 | 060FD274 | 060FD3FF | 396 | the race | behind the largest map. *On course 2.* |
 | 060FFC10 | 060FFFFF | 1008 | all | behind it, to the end of work RAM. |
 | 25A7FE94 | 25A7FFFF | 364 | all | behind the largest sound file. |
 | 25C0D000 | 25C0D0FF | 256 | all | behind the list. |
 | 25C0D100 | 25C7FFFF | 460 KB | all but the race | these programs draw with the VDP2 alone, but for the name entry's letters, which have no textures. What the race left there is still in it. |
 | 25C0E640 | 25C100FF | 6.7 KB | the race | before the textures. |
-| 25C7DF74 | 25C7E7FF | 2.1 KB | the race | behind the most textures. |
+| 25C7E3BC | 25C7E7FF | 1.1 KB | the race | behind the most textures. |
 | 25C7F2A0 | 25C7FFFF | 3.3 KB | the race | behind them. |
 | 25E00000 | 25E1FFFF | 128 KB | the staff roll | before them. |
 | 25E28000 | 25E3FFFF | 96 KB | the two-player result | behind it. |
@@ -352,8 +352,8 @@ Empty stretches in a program's own file. The code behind them can move up if the
 
 | From | To | Bytes | Program | Behind | |
 |---|---|---|---|---|---|
-| 06052318 | 06052317 | 0 | the race | program_end | Free: room for code. The variables behind it stay where they are until it is full (src/race/race.ld). |
-| 0603DAD8 | 0604DC2F | 64 KB | the menu | records_window_bottom | Nothing leads here. The recording saw it cleared when the menu starts and never read. |
-| 0603CE70 | 0603D64C | 2.0 KB | the menu | course_ticks_unused | The same. |
+| 06054528 | 06054527 | 0 | the race | program_end | Free: room for code. The variables behind it stay where they are until it is full (src/race/race.ld). |
+| 0603DDEC | 0604DF43 | 64 KB | the menu | records_window_bottom | Nothing leads here. The recording saw it cleared when the menu starts and never read. |
+| 0603D184 | 0603D960 | 2.0 KB | the menu | course_ticks_unused | The same. |
 | 060317E8 | 060353AB | 15 KB | the backup check | colour_cycles_1 | Colour cycles that only unused functions fill. |
-| 060131D8 | 060135D7 | 1.0 KB | the main program | free_blocks | The list of free blocks. tasks_init fills it, and nothing takes a block. |
+| 06013228 | 06013627 | 1.0 KB | the main program | free_blocks | The list of free blocks. tasks_init fills it, and nothing takes a block. |
