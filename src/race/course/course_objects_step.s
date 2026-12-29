@@ -579,9 +579,10 @@ slot_three:
     /* The Jeffry statue by DUSA's rule (its 06018320): a player stopped by it */
     /* presses X. In a race each press turns him a sixteenth; after a full turn */
     /* he stands on his head, and after another he is upright and done. In Time */
-    /* Attack, DUSA's Time Lap, one press starts a slow turn, a tip onto his */
-    /* head, another turn and a tip upright. Now and then he is on his head */
-    /* when a player comes by. With nobody near he starts afresh. */
+    /* Attack one press starts a slow turn, a tip onto his head, another turn */
+    /* and a tip upright: DUSA's show in its SATURN MODE, whatever the race */
+    /* (06085FF4; its ARCADE MODE has the presses). Now and then he is on his */
+    /* head when a player comes by. With nobody near he starts afresh. */
     mov r0, r9  /* the mode */
     mov r13, r6  /* 1: a player is near */
     mov r13, r14  /* 1: and stopped, and presses X */

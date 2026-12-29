@@ -2244,5 +2244,8 @@ Both by DUSA's code, in src/race/course/course_objects_step.s.
   sixteenth, once round; then it stands on its head and goes round again the
   same way, and starts over when nobody is near. In Time Attack the first
   press starts it and it does the whole show by itself, 13 and 3 seconds a
-  part. CCE's stretch of the course for it, sectors 137-171, is kept: DUSA
+  part. In DUSA that show is SATURN MODE's (the flag at 06085FF4), and
+  ARCADE MODE, Time Lap too, has the presses. Ultimate has no such modes, and
+  Alan kept the show in Time Attack (2026-12-29). While it tips, it is sorted
+  16 units farther, so that the stand hides the foot that dips into it. CCE's stretch of the course for it, sectors 137-171, is kept: DUSA
   numbers its sectors another way.
