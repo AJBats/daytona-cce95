@@ -27,7 +27,7 @@ at fixed places (the change bgm_menu in src/menu points the page at them): the 1
 choices of patches/bgm_tables.s first, so a choice is its own entry in
 both, then the sound test's 21 others: the goal jingles and the endings,
 CCE's and those of the disc's King of Speed, Let's Go Away and Sky High
-(and Pounding Pavement '95's), then Sons of Angels, Lack of Speed and David
+(and Pounding Pavement '95's), then Sons of Angels, G,A,M,E,O,V,E,R and David
 Goes To Victory Lane. The disc carries one version of those three songs,
 '95's or CCE's arcade originals, in tracks 23-31: choices 6-8 are that
 version, and 9-11 (beta 2's originals) the same again under the same
@@ -85,7 +85,7 @@ NAME_X, SCREEN_CELLS = 54, 88       # the BGM test's name box starts at cell 54 
 # made, in this order, whichever version of the songs the disc has.
 BARE = (0, 1, 2, 4)                 # The King of Speed, Let's Go Away, Sky High, Pounding Pavement
 NEW = ('Breakdown', "Raggin'", 'Check It Out!', 'Sweat', 'Rolling Start', 'The Dream of Daytona',
-       'Can You Fly?', (4, '(reprise)'), 'David Goes To Victory Lane')
+       'Can You Fly?', (4, '(reprise)'), 'David Goes To Victory Lane', 'G,A,M,E,O,V,E,R')
 # Tracks 23-31 of the disc, in either version (docs/music.md): the songs, goals and endings of
 # The King of Speed, Let's Go Away and Sky High, each as a picture: ('bare', i), ('new', what)
 # or CCE's name entry ('cce', i)
@@ -106,7 +106,7 @@ def bgm_list(music):
             + list(zip(v['goals'], (26, 27, 28))) + [(('new', 'Sweat'), 19)]
             + [(('cce', 17 + k), 13 + k) for k in range(5)]                        # CCE's endings
             + list(zip(v['endings'], (29, 30, 31))) + [(('new', (4, '(reprise)')), 34)]
-            + [(('cce', 25), 18), (('cce', 27), 20), (('new', 'David Goes To Victory Lane'), 21)])
+            + [(('cce', 25), 18), (('new', 'G,A,M,E,O,V,E,R'), 20), (('new', 'David Goes To Victory Lane'), 21)])
     return list(zip(choices, tracks)) + test
 
 

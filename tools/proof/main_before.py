@@ -17,6 +17,7 @@ usage: main_before.py [--renamed <tree>]
   --renamed adds the names: <tree> is a checkout from before them with its main program built. The files that are the before's
   there are the before's here if the two programs are the same, and only then is it written.
 """
+import functools
 import glob
 import hashlib
 import json
@@ -28,6 +29,7 @@ import sys
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 sys.path.insert(0, os.path.join(ROOT, 'tools'))
 import build_race  # noqa: E402
+import main_syms  # noqa: E402
 import race_syms  # noqa: E402
 import tuning_syms  # noqa: E402
 
@@ -44,7 +46,7 @@ CHANGED = {
                            '5c84a48e0ed4735677865333bf66fbec78ec8536'),
     'asm/DAT_06013D20.s': (ALIGNED, '08cc7bfb59dc736997fdeff9e44bad956b97c97f'),
     'asm/DAT_06019788.s': ('the same data, with DAT_06019794.s, which stood behind it, joined to it; and the '
-                           'map of sound set 8, the name entry\'s', '721e270aa633d0e3855b8fd056f0e251939915b9'),
+                           'map of sound set 8, the name entry\'s; and that of set 7, a file for each place', '420b2d826486944118db2601bbe3331c1276b9ac'),
     'gfs/unused_gfs_amount_in.s': ('two constants that stood behind load_attract_half are here now',
                                    'b3bdb0486229459c84043bae865baadc96b7383e'),
     'load/init_files.s': ('the list of the disc\'s files holds 432, not 256; it runs at the start only',
@@ -69,6 +71,8 @@ CHANGED = {
                                'entry loads sound set 8, not 2', '673625252254f099e138bd3b2737bfe0aa845fce'),
     'program/pick_attract.s': ('new: the attract\'s choice at ATTRACT MODE : RANDOM; no race calls it',
         'a227940707f43e814421f448718e5eb9a25fd3ff'),
+    'tables/racing_lines.s': ('new: two tables of the arcade\'s computer cars, from src/race/ai/arcade_speeds.h; the drives have '
+                              'them in their memory (TABLES)', 'a9cc27fa542ae222bb139922786f8e89944adcec'),
     'sound/play_sound.s': ('sound set 8 has set 2\'s controls; the others are as they were',
                            '827be9c1a73d985e343f9fa4969529dbe7246efe'),
     'sound/send_sound_command.s': ('the address of LETTERS.SND\'s name beside GOAL.SND\'s; the code is the same',
@@ -76,9 +80,18 @@ CHANGED = {
 }
 
 # The main program's labels that are new since, and where the before's gets them: bytes that nothing uses, 0 in every memory
-# the drives start from. 0 is what they are at 60 Hz, where the race takes a step a picture (src/main/main/pal_step.s)
-NEW = {'extra_step_allowed': 0x0601A000, 'extra_step': 0x0601A001, 'tween': 0x0601A002, 'pal_pictures': 0x0601A003,
-       'link_pal': 0x0601A004}
+# the drives start from. PAL's are 0 at 60 Hz, where the race takes a step a picture (src/main/main/pal_step.s)
+NEW = {'extra_step_allowed': 0x0601AFF0, 'extra_step': 0x0601AFF1, 'tween': 0x0601AFF2, 'pal_pictures': 0x0601AFF3,
+       'link_pal': 0x0601AFF4, 'racing_lines': 0x06019A24, 'line_speeds': 0x0601A418}
+# Those of them that are tables, and their bytes: the drives' memory gets them there (tools/proof/drive.py)
+TABLES = {'racing_lines': 2546, 'line_speeds': 2546}
+
+
+@functools.lru_cache(None)
+def tables():
+    """[(where NEW has it, the bytes the main program has)] of each of TABLES."""
+    data, base = open(main_syms.MAIN, 'rb').read(), main_syms.at('program_base')
+    return [(NEW[n], data[main_syms.at(n) - base:][:size]) for n, size in TABLES.items()]
 
 
 def sources(src=SRC):

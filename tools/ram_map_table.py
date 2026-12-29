@@ -98,9 +98,9 @@ HIGH = [
     (0x06065000, 0x0606500B, RACE, 'FREE: between the drawing order and its notes.'),
     (0x0606500C, 0x0606500F, RACE, 'Never 0: it stops the search for noted depths (src/race/draw/bucket_scan.s).'),
     (0x06065010, 0x06065A0F, RACE, 'A note for each of the 2560 depths, 1 if it has a command, from either CPU (BUCKET_NOTES).'),
-    (0x06065A10, 0x06065FFF, RACE, 'FREE: the rest of what CCE kept for flags of the depths (BUCKET_FLAGS), up to 06068FFF.'),
-    (0x06066000, 0x06066FF3, RACE, "Variables that stand apart from the race's others (.far, src/race/ram.s): what a car can knock over, Seaside Galaxy's animals, the pit crew, the start lights, the computer's cars' windows (AI_GLASS_PICTURE)."),
-    (0x06066FF4, 0x06068FFF, RACE, 'FREE: room for more of them.'),
+    (0x06065A10, 0x06065FFF, RACE, 'FREE: some of what CCE kept for flags of the depths (BUCKET_FLAGS).'),
+    (0x06066000, 0x06068D17, RACE, "Variables of the race that stand apart from its others (`.far` of src/race/race.ld): what a car can knock over, Seaside Galaxy's animals, the pit crew, the start lights, the computer's cars' windows (AI_GLASS_PICTURE), the arcade AI's and, from race_model_ram, the places of the course's models."),
+    (0x06068D18, 0x06068FFF, RACE, 'FREE: behind them.'),
     (0x06069000, 0x060EA8B7, RACE, "The models (MODELS), file after file: the course's, its objects', the men of the pit crew, each player's car, the computer's cars. They come to 060EA8B7 on course 2 with DUSA's computer's cars (tools/drone_paint.py), 060E8EE7 with CCE's; the other courses end far before."),
     (0x060EA8B8, 0x060ED0FF, RACE, 'FREE: behind the models of the largest course. On the others there is far more.'),
     (0x060ED100, 0x060FD273, RACE, "Which parts of the course are seen from where, CSn_BLK.BIN (SECTOR_MAP_FILE). Course 2 has the most; the others end before 060F7BB3.", 'up to the end of the course at hand'),
@@ -142,7 +142,7 @@ SOUND = [
     (0x25A07000, 0x25A07FFF, ALL, "The driver's sequences: 8 of 16 channels of 32 bytes."),
     (0x25A08000, 0x25A09FFF, ALL, "The 32 slots of the chip (8000), the queue of MIDI messages (8A00), what goes out (9000), the sequences (9800) and the notes due to end (9C00). The sound CPU's stack goes down from A000, seen as far as 9F00."),
     (0x25A0A000, 0x25A0AFFF, ALL, "The area map of the sound file, which load_sounds writes (SOUND_MAPS), 66 bytes at most. Nothing else is seen to use the rest."),
-    (0x25A0B000, 0x25A7FE93, ALL, 'The sound file (SOUND_FILE): DAYTONA.SND and the others for the race, SELECT.SND in the menu, GOAL.SND. 478,868 bytes each at most.'),
+    (0x25A0B000, 0x25A7FE93, ALL, 'The sound file (SOUND_FILE): DAYTONA.SND and the others for the race, SELECT.SND in the menu, G01.SND to G40.SND, the words for a place. 478,868 bytes each at most.'),
     (0x25A7FE94, 0x25A7FFFF, ALL, 'FREE: behind the largest sound file.'),
 ]
 

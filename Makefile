@@ -22,7 +22,7 @@ endif
 # song, the credits jingle and Pounding Pavement's ending after CCE's tracks (32-34); with
 # MUSIC=95 the '95 songs (23-25), goals (26-28) and endings (29-31) in place of CCE's
 # arcade originals.
-DUSA_TRACKS := 19=13 21=19 22=9 32=3 33=2 34=17
+DUSA_TRACKS := 19=13 20=18 21=19 22=9 32=3 33=2 34=17
 ifeq ($(MUSIC),95)
 DUSA_TRACKS += 23=6 24=7 25=8 26=10 27=11 28=12 29=14 30=15 31=16
 endif
@@ -190,6 +190,7 @@ disc: extract build/attract/dusa_cars.npz build/attract/course_vis.npz $(MAIN) $
 		+ tools/car_pictures.py $(ART) extracted/cce $(FILES) \
 		+ tools/cached.py tools/engine_convert.py extracted/dusa extracted/cce $(FILES) \
 		+ tools/letters_convert.py extracted/dusa extracted/cce $(FILES) \
+		+ tools/place_voices.py extracted/cce $(FILES) \
 		+ tools/cached.py tools/col_convert.py extracted/dusa extracted/cce $(FILES) \
 		+ tools/cached.py tools/ground_split.py $(FILES) \
 		+ tools/build_attract.py extracted/dusa build/attract $(FILES) \

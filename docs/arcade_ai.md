@@ -50,10 +50,12 @@ rest: it follows its path, steers, moves the car across and works out the contac
 
 `tools/arcade_speeds.py` writes `src/race/ai/arcade_speeds.h` from the ROM: the speed at each point of CCE's paths, the
 grid's speeds, classes and paths, and the eight racing lines (where two are the same line at another speed, once).
+The lines and their speeds, 5 KB, are in the main program, `src/main/tables/racing_lines.s`: the race program has no room for them.
 
 What differs from the arcade:
 
-- **National Park and Desert City** aren't in the arcade. Their speeds are our test driver's laps, scaled so that the leader laps about as CCE's does on normal, and each car takes the share of them it has in CCE, but no less than 0.65. Their lines lie 1 m apart.
+- **National Park and Desert City** aren't in the arcade. Their speeds are our test driver's laps, scaled (`SCALES`, `TOP`), and the field is the arcade's of Dinosaur Canyon, which has 19 cars too: each
+  car's share of the path's speed, its class, the engine, the catch-up and the cars in view. Their lines lie 1 m apart, and cars far from the player pass through each other there (`touch_far` is the arcade's courses').
   The test driver goes into six corners at full speed, meets the wall on the way out and gets its speed back from 110 km/h, so there the cars brake before the
   corner instead, are slowest in the middle of it, at the arcade's speed for its radius, and speed up from there (`new_speeds` in the tool).
 - **The racing lines' speeds** (`line_speeds`): each of the eight has its own along the lap, as in the arcade, kept at every second point of our path with the
@@ -61,8 +63,7 @@ What differs from the arcade:
   the 0.4 to 0.55% by which the arcade's cars took longer for a lap than ours at the same speeds: neither game's drive just the length of their path (`DRIVEN`). It isn't measured for the other two courses.
 - **The start:** on Three Seven and Dinosaur Canyon each car stands where the arcade's is when the player gets to the start line, measured in the arcade's
   program in MAME; on Three Seven with the catch-up it has by then. CCE's front car started 95 m farther ahead there. Sea-Side has the arcade's places too, from its own measurement.
-- **The catch-up's gaps and the engine** (`arcade_speed`) are the arcade's on its three courses, two of its ticks in one of ours. On National Park and Desert City the
-  catch-up always counts and the cars gain speed as CCE's do, but for a car that spins or flips.
+- **The catch-up's gaps and the engine** (`arcade_speed`) are the arcade's, two of its ticks in one of ours.
 - **Seaside's road** isn't quite where CCE's is, so its lines are taken from the middle of the eight.
 - **A lane near the player is clamped** to the width CCE's path gives: the narrowest of the next six points counts. The arcade clamps to its 8 lanes everywhere.
 - **The difficulty:** the arcade's is a setting in its test menu (backup byte 0x1D00020, copied to 0x5FE59C) that changes the time limits only, not its cars. Ours has normal's time limit.
@@ -83,7 +84,8 @@ It runs only in one player's race against the computer with Options > DIFFICULTY
 two bits). EASY, NORMAL and HARD have CCE's cars as they were. To the rest of the game ARCADE is normal: ai_cars_setup makes AI_LEVEL 1 of it
 and race_records_setup takes normal's time; a win counts as one on normal, since only 2 counts as hard. Two players on one console have no computer's cars. In Link Battle
 and XBAND each console works out every car by itself and nothing corrects a difference, and the arcade's own cars
-don't do this when machines are linked either, so there the cars stay exactly CCE's. The attract and the ending are CCE's too.
+don't do this when machines are linked either, so there the cars drive exactly as CCE's. The attract and the ending are CCE's too. One thing
+is for every race with computer's cars, on every difficulty and linked: how a hit car is drawn (below).
 
 Everything comes from the race's own state, so a replay goes as the race did. Checked on Three Seven on December 27, 2026, in Mednafen: a whole race of the test driver's, then the records' REPLAY?, had the player's car in the same place in all 4,455 ticks, and every car ended the race where it had.
 
@@ -146,9 +148,27 @@ With the player sliding sideways through Three Seven's turn 3 the drone snapped 
 after tick, and on the banking it also tipped by up to 27 degrees, its pitch and roll being measured at the wrong heading. The
 arcade turns a hit car by 0x40 a tick for 24 ticks, about 8 degrees, and lets it straighten up (0x15954).
 
-An Arcade race now draws it that way (`lean_cars`, `unlean`). Only the drawing changes: the yaw, pitch and roll CCE left are put
+It is now drawn that way (`lean_cars`, `unlean`). Only the drawing changes: the yaw, pitch and roll CCE left are put
 back before the next step or contact reads them. Over 26 staged hits in Mednafen, the turns of more than 10 degrees in a
-tick went from 70 to 0. Easy, normal, hard and linked races are drawn as before.
+tick went from 70 to 0.
+
+That was for Arcade races only. Since December 28, 2026, it is for every race with computer's cars: every difficulty, Link Battle
+and XBAND, whose race is the same loop (not the attract, whose cars are placed). `unlean_cars` begins each step of the
+computer's cars, for one player and for two, and puts all of them back. Linked consoles work out every car by themselves, so nothing may drive
+differently for it:
+
+- **The game's own code, run twice from the same memory,** as built and with `lean_cars` switched off, contacts staged every 25 ticks: after
+  each step of the cars Work RAM from 0604F000 on is the same to the byte, but for the lean's own 16 bytes a car. One player's races on all four difficulties and a
+  Link Battle's.
+- **Two linked Mednafens** (docs/link_cable.md), three races of 1,200 ticks on Three Seven, one with the pads alone and two with 32 and 28 hits staged:
+  both players' cars and all 8 of the computer's in the same place on both consoles in every tick.
+
+- **The same linked race on AI 13's disc and on this one,** with the emulator timed like a Saturn: all cars in the same place in all 1,200 ticks,
+  and no tick longer than two frames on either.
+
+24 hits staged mid-drift in turn 3 on Normal: turns of more than 10 degrees in a tick went from 32 to 0, the largest from 109 degrees to 8.
+
+XBAND itself can't be run here, there is no modem in the emulator.
 
 ## Corners of National Park and Desert City, December 27, 2026
 
@@ -163,6 +183,25 @@ The mean speed of the 19 cars in a whole race, km/h, by point of the path. Until
 
 Before, the cars were slowest after the corner: 175 km/h at National Park's point 108, where they now do 209. With the player moved along the path to finish
 at 3:36.06, the first car took 3:37.5 on National Park before and 3:38.0 now; on Desert City 3:36.7 and 3:35.5, the player at 3:36.0.
+
+## How fast the player passes the computer's cars, December 28, 2026
+
+Whole races, the player moved along the path to a schedule. The speed over a car at the moment the player goes by it, km/h, from 10 s after the start, cars that crashed
+left out; and how often a car goes by the player. National Park and Desert City have Dinosaur Canyon's field since that day; before, their cars had CCE's spread of speeds.
+
+| | the player | the first computer's car | passed at, median | the player is passed |
+|---|---|---|---|---|
+| Three Seven, ARCADE | 2:23.0 | 2:23.0 | 24 | 0 |
+| Dinosaur Canyon, ARCADE | 3:10.0 | 3:08.5 | 33 | 2 |
+| Sea-Side, ARCADE | 3:26 and 3:34 | | 24 and 17 | 0 and 4 |
+| National Park, ARCADE | 3:36.1 | 3:36.0 | 13 | 7 |
+| | 3:39.0 | 3:38.9 | 11 | 2 |
+| National Park, hard | 3:36.1 | 3:34.0 | 59 | 12 |
+| Desert City, ARCADE | 3:28.0 | 3:28.5 | 11 | 0 |
+| | 3:32.0 | 3:31.2 | 16 | 9 |
+| Desert City, hard | 3:28.0 | 3:28.6 | 70 | 6 |
+
+Hard's first car on Desert City came in at 3:18 to 3:20 in two other races: CCE's cars lose time only when the player is in their way.
 
 ## Dinosaur Canyon's leader against the arcade's, December 27, 2026
 

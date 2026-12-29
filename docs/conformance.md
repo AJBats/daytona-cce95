@@ -718,6 +718,17 @@ tools/hotpatch.py: triggers added at 0604D39C and 0604D3A8. Cave state
 words (SKIP) are written once after a state loads (`once` line; handled by
 tools/record_replay.py) instead of never.
 
+**The order of the turns (2026-12-28).** DUSA turns the view by yaw, then
+roll, then pitch (Rx Rz Ry); CCE's draw_view by yaw, pitch, roll (Rz Rx Ry).
+On the flat it is the same, but with the car on a bank the same three angles
+gave another view: up to 4.5 deg off, the road leaning and the car pushed
+aside. camera_turn in src/race/camera/chase_camera.s works out CCE's angles
+for DUSA's view: roll = atan2(sin r, cos p cos r), pitch = asin(sin p cos r),
+yaw += atan2(-sin p sin r, cos p). Run on the built program over random cars
+the two agree within 0.13 deg, the step of the sine table. The smoothing
+still runs on DUSA's own pitch, kept beside. Split screen and replays have
+CCE's camera and are as they were.
+
 ## Car model size (research, not patched)
 
 Model-to-world scale was read from each game's matrix while it draws the
@@ -2219,3 +2230,22 @@ Left over:
   shift 2 frames earlier ours passes it too (86048). Marginal and tied to
   where the ticks fall; not known whether ours fires more often in
   general (other upshifts in these passes go both ways).
+
+## The slot machine and Jeffry's statue (2026-12-28)
+
+Both by DUSA's code, in src/race/course/course_objects_step.s.
+
+- **Three Seven's slot machine** (DUSA 06017814). X stops the next reel, from
+  anywhere on the lap; a fourth press starts them again. The reels turn in
+  2.4, 1.2 and 0.8 s and stop at the nearest half picture, eight places a
+  turn. Of the 512 ways they can stop, one is 777, 7 seconds, and one is
+  three BARs, 5 seconds; once a race. CCE's was for a stretch of the course only.
+- **Seaside's statue.** In a race each press beside it, standing, turns it a
+  sixteenth, once round; then it stands on its head and goes round again the
+  same way, and starts over when nobody is near. In Time Attack the first
+  press starts it and it does the whole show by itself, 13 and 3 seconds a
+  part. In DUSA that show is SATURN MODE's (the flag at 06085FF4), and
+  ARCADE MODE, Time Lap too, has the presses. Ultimate has no such modes, and
+  Alan kept the show in Time Attack (2026-12-29). While it tips, it is sorted
+  16 units farther, so that the stand hides the foot that dips into it. CCE's stretch of the course for it, sectors 137-171, is kept: DUSA
+  numbers its sectors another way.

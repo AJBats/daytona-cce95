@@ -4,6 +4,10 @@
     .global ai_cars_step
 ai_cars_step:
     sts.l pr, @-r15
+    /* == Ultimate: arcade_ai == */
+    mov.l .L_pool_arcade_unlean, r0
+    jsr @r0
+    nop
     mov.l .L_pool_0603E2E4, r0
     add r0, r15
     mov r15, r13
@@ -305,3 +309,5 @@ ai_cars_step:
     .4byte ai_early_start_slave  /* starts the slave; src/race/ai/ai_early.s */
 .L_pool_arcade_ai_tick:
     .4byte arcade_ai_tick
+.L_pool_arcade_unlean:
+    .4byte arcade_unlean_cars

@@ -20,7 +20,8 @@
  *   9-11  the same: beta 2's choices of CCE's originals, kept so its saves
  *         play the disc's version
  *   12    Pounding Pavement '95 (22, goal 19, ending 34)
- * The goal word is the originals' 150 for all of them. The ending scene
+ * The goal word is 90 for all of them: the results follow when GOAL leaves the
+ * screen, as in '95, where the originals had 150. The ending scene
  * runs about 30 ticks a second of its song: DUSA's endings run 33.4, 37.1,
  * 36.3 and 36.3 s; CCE's originals' 33 s take CCE's 990, which
  * patches/options/music_original.patch puts in 6-11.
@@ -51,13 +52,13 @@ bgm_tables_bgm_endings:
     .2byte 0x00D2
     .2byte 0x00B4
     .2byte 0x0078
-    .2byte 0x0096
-    .2byte 0x0096
-    .2byte 0x0096
-    .2byte 0x0096
-    .2byte 0x0096
-    .2byte 0x0096
-    .2byte 0x0096
+    .2byte 0x005A
+    .2byte 0x005A
+    .2byte 0x005A
+    .2byte 0x005A
+    .2byte 0x005A
+    .2byte 0x005A
+    .2byte 0x005A
 .L_wpool_bgm_tables_bgm_ending_ticks:
     .2byte 0x0474
     .2byte 0x03DE

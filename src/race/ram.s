@@ -421,8 +421,11 @@ GOAL_LETTER_TICKS:  /* ticks of the goal's letters */
 GOAL_LETTERS:  /* the four pictures that fly over the screen at the goal, 20 bytes each; guess */
     .space 0x50
     .global GAME_OVER_LETTERS
-GAME_OVER_LETTERS:  /* game_over_letters_start's records */
-    .space 0xF2
+GAME_OVER_LETTERS:  /* CCE's letters had their records from here. Nothing uses the first two bytes */
+    .space 0x2
+    .global LETTER_DANCE
+LETTER_DANCE:  /* where the dance is, src/race/hud/game_over_letters.c */
+    .space 0xF0
     .global RESULTS_STEP
 RESULTS_STEP:  /* the results screen's: 0 waits, 1 fades out */
     .space 0x4
@@ -610,8 +613,8 @@ COURSE_TICKS:  /* ticks since the race began: everything that turns or blinks go
 COURSE_OBJECT_TICKS:  /* course_objects_step's own count of the ticks it ran */
     .space 0x4
     .global SLOT_MACHINE
-SLOT_MACHINE:  /* Three Seven's: three reels, reels stopped, 1 the 777 has been paid, 1 the stop has sounded */
-    .space 0x6
+SLOT_MACHINE:  /* Three Seven's: three reels, reels stopped, 1 the 777 has been paid, 1 the stop has sounded, the reels' 256ths */
+    .space 0xA
     .global COURSE_0_WHEEL_SECTOR
 COURSE_0_WHEEL_SECTOR:  /* the sector of Three Seven's turning wheel */
     .space 0x1
@@ -625,7 +628,7 @@ COURSE_PICTURE_TICKS:  /* course_picture_step's, 0 to 11 */
 COURSE_1_WHEEL_SECTORS:  /* a byte for each of Dinosaur Canyon's 14 turning things */
     .space 0xF
     .global STATUE
-STATUE:  /* Seaside Galaxy's thing that turns with a player's button: x y z, sector, state */
+STATUE:  /* Seaside Galaxy's statue: x y z, its angles about x and y, sector; at +14 its step, 1 on its head, 1 a player was near */
     .space 0x10
     .global STATUE_SECTOR
 STATUE_SECTOR:  /* STATUE + 10: its sector */
