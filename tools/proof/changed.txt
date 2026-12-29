@@ -13,10 +13,11 @@ e34e359573758bb0c4c1b681c22844bc1b9bf319 src/race/ai/ai_cars_slave.s faster draw
 77a3aa1a67dfbdb6ebbc4f20545bdc0e9aa9b700 src/race/ai/ai_early.s full speed at 50 Hz: a step more every fifth picture, and the view between two steps
 631148eab8ea79684a810f200f82bc26df995b95 src/race/ai/ai_on_ground.s faster drawing and sorting, room for variables, the arcade's computer cars, contacts, or the VDP1 list's copy (test disc)
 2f0d7d873398b27f846218b6e5a50bd391cf6d27 src/race/ai/ai_speed_step.s faster drawing and sorting, room for variables, the arcade's computer cars, contacts, or the VDP1 list's copy (test disc)
-30a046c2b6c22f1f557e1d82339ac4e74ad0db51 src/race/ai/ai_split.s full speed at 50 Hz: a step more every fifth picture, and the view between two steps
+2d177fe9fc144d4eff568fa0f433ac72fcafbc04 src/race/ai/ai_split.s full speed at 50 Hz: a step more every fifth picture, and the view between two steps
 15cbeee6dc3d6ab7f15cc5f8c399da2b2360f7b6 src/race/ai/arcade_ai.c the arcade's computer cars
 02c0421255824a04d8ccae917010f20fec4676e8 src/race/ai/arcade_ai_calls.s faster drawing and sorting, room for variables, the arcade's computer cars, contacts, or the VDP1 list's copy (test disc)
 c019e99b98ea9ea6b2e37f328cd29a82f3f447f8 src/race/ai/arcade_speeds.h the arcade's computer cars
+69ade5ba8ed6a1b987a42b6c63ab57778b6e679f src/race/ai/quick_distance.s full speed at 50 Hz: a step more every fifth picture, and the view between two steps
 b973893ec79fbb7ebf2965c84799a4431522cdbe src/race/attract/attract_fade.s the attract's cut to the picture waits for six ticks in the dark
 4d00fd13698a89a1ac77f2b572b8afd9f73f8be0 src/race/car/ai_car_contacts.s faster drawing and sorting, room for variables, the arcade's computer cars, contacts, or the VDP1 list's copy (test disc)
 9075ac90cbc81d5d2a0f432ea9562b4f221be1b7 src/race/car/car_contact_slower.s faster drawing and sorting, room for variables, the arcade's computer cars, contacts, or the VDP1 list's copy (test disc)
@@ -49,6 +50,7 @@ f4c15e8f62e52e907c3dae2aa3631c5bc84cc021 src/race/draw/list_copy.s faster drawin
 3b68c91f0582819f40fd9cff862caa65915e8b86 src/race/draw/triangle_depth.s faster drawing and sorting, room for variables, the arcade's computer cars, contacts, or the VDP1 list's copy (test disc)
 13550b19386e8e72c7f772684e782fd17de19475 src/race/hud/hud_step.s full speed at 50 Hz: a step more every fifth picture, and the view between two steps
 909c65cc22f9bcbd558499c0e5bd4c880e47ca97 src/race/hud/wrong_way_step.s full speed at 50 Hz: a step more every fifth picture, and the view between two steps
+6788463d92e6cf2d6313e0d695b0fd810a84f9e6 src/race/link/link_exchange_settings.s full speed at 50 Hz: a step more every fifth picture, and the view between two steps
 bf132c0366cc547b8b693936a552a68bcefbef5f src/race/math/double_multiply_special.s CAR_SLIDE_KIND of Max and the secret car, two bytes, which on_purpose.py and the drives check
 043929dea40a59f861e536c9eab9e6b9e8f60e20 src/race/names.s faster drawing and sorting, room for variables, the arcade's computer cars, contacts, or the VDP1 list's copy (test disc)
 ddd0150a3c2e3287f39dd2e29de391a86e893683 src/race/race.ld faster drawing and sorting, room for variables, the arcade's computer cars, contacts, or the VDP1 list's copy (test disc)
@@ -58,10 +60,11 @@ ddd0150a3c2e3287f39dd2e29de391a86e893683 src/race/race.ld faster drawing and sor
 3be47ed464647c97fdb071131fbdff9e95d15055 src/race/race/clear_race_memory.s faster drawing and sorting, room for variables, the arcade's computer cars, contacts, or the VDP1 list's copy (test disc)
 ce08fe605e27f2796335afd9e8a3a6590696f181 src/race/race/lap_done.s DUSA's coach: sound/coach.c speaks, not CCE's moments
 1ed4850d461c749de1a094cdbd0b9ae12b6bc8ca src/race/race/race_frame.s full speed at 50 Hz: a step more every fifth picture, and the view between two steps
+d664ad35e73b1eefec60539646e0a2a1c52c3293 src/race/race/race_frame_two_player.s full speed at 50 Hz: a step more every fifth picture, and the view between two steps
 92eaa0b1e2d016fd1183025aecc677857f8b0de5 src/race/race/race_load.s full speed at 50 Hz: a step more every fifth picture, and the view between two steps
 2b757efe3c11834508e981c8a70323f771c1d3d4 src/race/race/race_records_setup.s faster drawing and sorting, room for variables, the arcade's computer cars, contacts, or the VDP1 list's copy (test disc)
 3162c0179a89ba4a8bd0605114526baa75a79bd3 src/race/race/race_time_step.s DUSA's coach: sound/coach.c speaks, not CCE's moments
-66ed57b35af908c956dd348b8e825085afa4ae61 src/race/race/tween.s full speed at 50 Hz: a step more every fifth picture, and the view between two steps
+9cf585f5a2f875eed2ca732c5c5ccab5d17367aa src/race/race/tween.s full speed at 50 Hz: a step more every fifth picture, and the view between two steps
 72af36f792dd6fa676f8006517d70b943a6c22cd src/race/race/undrawn_step.s full speed at 50 Hz: a step more every fifth picture, and the view between two steps
 ad0ce065f7b822ee0e257f4752310909ccabf8dc src/race/ram.s full speed at 50 Hz: a step more every fifth picture, and the view between two steps
 555861c8dfe9716da4066b7325cb3558bbf778ff src/race/sound/ai_car_near_sound.s DUSA's coach: sound/coach.c speaks, not CCE's moments

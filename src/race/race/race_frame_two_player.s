@@ -927,7 +927,7 @@ race_frame_two_player:
 .L_PLAYER_RECORD_06034468:
     .4byte PLAYER_RECORD
 .L_draw_view_0603446C:
-    .4byte draw_view
+    .4byte undrawn_step_view  /* draw_view, but for the extra steps at 50 Hz */
 .L_place_lap_step_06034470:
     .4byte place_lap_step
 .L_RACE_DRAW_OFF_06034474:

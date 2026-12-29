@@ -65,6 +65,22 @@ tween_note:  /* before each step: the cameras and the players' cars. Uses r0-r7 
     nop
 
 tween_ai_cars_step:  /* ai_cars_step, with the computer's cars noted before it */
+    sts.l pr, @-r15
+    bsr tween_ai_note
+    nop
+    mov.l .L_tween_ai_cars_step, r0
+    jmp @r0
+    lds.l @r15+, pr
+
+tween_ai_cars_step_two_player:  /* the same for a linked race's */
+    sts.l pr, @-r15
+    bsr tween_ai_note
+    nop
+    mov.l .L_tween_ai_cars_step_two_player, r0
+    jmp @r0
+    lds.l @r15+, pr
+
+tween_ai_note:  /* the computer's cars. Uses r0-r3 */
     mov.l .L_tween_at, r0
     mov.b @r0, r0
     tst r0, r0
@@ -106,8 +122,7 @@ tween_ai_cars_step:  /* ai_cars_step, with the computer's cars noted before it *
     tst r2, r2
     bf .L_tween_ai_next
 .L_tween_ai_go:
-    mov.l .L_tween_ai_cars_step, r0
-    jmp @r0
+    rts
     nop
 .L_tween_ai_place:
     .2byte 0x00D4
@@ -331,6 +346,8 @@ tween_camera_back:  /* before the commands are linked, the slave done: the camer
     .4byte draw_ai_car
 .L_tween_ai_cars_step:
     .4byte ai_cars_step
+.L_tween_ai_cars_step_two_player:
+    .4byte ai_cars_step_two_player
 .L_tween_ai_first:
     .4byte AI_CARS_FIRST
 .L_tween_ai_count:

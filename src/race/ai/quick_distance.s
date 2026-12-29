@@ -32,7 +32,7 @@ quick_distance:
 .L_ai_cars_step_0603FC38:
     .4byte ai_early_task_step  /* ai_cars_step, or what ai_early.s left of it */
 .L_ai_cars_step_two_player_0603FC3C:
-    .4byte ai_cars_step_two_player
+    .4byte tween_ai_cars_step_two_player  /* ai_cars_step_two_player, with the cars noted for 50 Hz */
 .L_pool_0603FC40:
     .4byte AI_CARS_DONE
 .L_AI_CAR_COUNT_0603FC44:

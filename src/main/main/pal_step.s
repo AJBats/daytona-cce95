@@ -7,7 +7,8 @@
  *
  * The program that runs says each time that it can take one (extra_step_allowed: src/race/ai/ai_split.s, for a race
  * that has begun) and looks at extra_step for what to leave out (src/race/race/undrawn_step.s). Over the link cable
- * both consoles have to take the same steps, so there are none.
+ * both consoles take it at the same step or not at all. It drives on the pads they have just swapped, as one console's
+ * extra step does on the pads it has just read, so nothing more crosses the cable.
  *
  * tween says where the picture of this pass stands between the last two steps, for the race to draw it there
  * (src/race/race/tween.s): the pictures are 1.2 steps apart, the steps 1, 1, 1, 1 and 2.
@@ -23,10 +24,6 @@ pal_step:
     mov.b r2, @r3
     tst r0, r0
     bt .L_pal_step_none
-    mov.l .L_pal_step_link_mode_on, r1
-    mov.b @r1, r0
-    tst r0, r0
-    bf .L_pal_step_none
     mov.l .L_pal_step_tvstat, r1
     mov.w @r1, r0
     tst #0x1, r0  /* PAL */
@@ -74,6 +71,12 @@ pal_step:
     dt r3
     bf/s .L_pal_step_pad
     add #0xC, r1
+    mov.l .L_pal_step_link_records, r1
+    mov.w r0, @(2, r1)
+    mov.w r0, @(4, r1)
+    add #0x14, r1
+    mov.w r0, @(2, r1)
+    mov.w r0, @(4, r1)
     mov.l .L_pal_step_extra, r1
     mov.b r0, @r1
     mov.l @r15+, r0
@@ -83,8 +86,6 @@ pal_step:
     .balign 4
 .L_pal_step_allowed:
     .4byte extra_step_allowed
-.L_pal_step_link_mode_on:
-    .4byte link_mode_on
 .L_pal_step_tvstat:
     .4byte VDP2_TVSTAT
 .L_pal_step_pictures:
@@ -103,6 +104,8 @@ pal_step:
     .4byte fade_step
 .L_pal_step_cd_fade_step:
     .4byte cd_fade_step
+.L_pal_step_link_records:
+    .4byte link_records
 .L_pal_step_pads:
     .4byte pads
     /* 1: the program can take an extra step. It says so in each of its steps. */
@@ -120,5 +123,9 @@ tween:
     /* Pictures since the last extra step. */
     .global pal_pictures
 pal_pictures:
+    .byte 0x00
+    /* 1: both consoles of a linked race are 50 Hz ones. */
+    .global link_pal
+link_pal:
     .byte 0x00
     .balign 4
