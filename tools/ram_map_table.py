@@ -142,7 +142,7 @@ SOUND = [
     (0x25A07000, 0x25A07FFF, ALL, "The driver's sequences: 8 of 16 channels of 32 bytes."),
     (0x25A08000, 0x25A09FFF, ALL, "The 32 slots of the chip (8000), the queue of MIDI messages (8A00), what goes out (9000), the sequences (9800) and the notes due to end (9C00). The sound CPU's stack goes down from A000, seen as far as 9F00."),
     (0x25A0A000, 0x25A0AFFF, ALL, "The area map of the sound file, which load_sounds writes (SOUND_MAPS), 66 bytes at most. Nothing else is seen to use the rest."),
-    (0x25A0B000, 0x25A7FE93, ALL, 'The sound file (SOUND_FILE): DAYTONA.SND and the others for the race, SELECT.SND in the menu, GOAL.SND. 478,868 bytes each at most.'),
+    (0x25A0B000, 0x25A7FE93, ALL, 'The sound file (SOUND_FILE): DAYTONA.SND and the others for the race, SELECT.SND in the menu, G01.SND to G40.SND, the words for a place. 478,868 bytes each at most.'),
     (0x25A7FE94, 0x25A7FFFF, ALL, 'FREE: behind the largest sound file.'),
 ]
 

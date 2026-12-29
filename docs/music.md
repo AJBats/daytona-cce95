@@ -57,8 +57,9 @@ Makefile DUSA_TRACKS (by MUSIC) and CCE_TRACKS, tools/mkdisc.py --from:
 
 | Track | From | Plays |
 |---|---|---|
-| 2-18, 20 | CCE's own | as CCE |
+| 2-18 | CCE's own | as CCE |
 | 19 | DUSA 13, Sweat | Pounding Pavement '95's goal |
+| 20 | DUSA 18, G,A,M,E,O,V,E,R | the results and time up, with 95's dance of the letters (src/race/hud/game_over_letters.c) |
 | 21 | DUSA 19, David Goes To Victory Lane | name entry and two-player result, looped (no code change: they play 21) |
 | 22 | DUSA 9, Pounding Pavement '95 | race and the replay (src/race/race/race_start.s) |
 | 23-25 | DUSA 6-8, or CCE's arcade originals (MUSIC=original) | race: The King of Speed, Let's Go Away, Sky High |
@@ -74,8 +75,7 @@ had CCE's own song back. It runs 1:48, and the roll 1:45.
 
 With MUSIC=original, 23-31 are CCE's own tracks in their own places. Pounding
 Pavement '95 in 22, right before the other three, lets a range of tracks
-play the four in turn as DUSA's long races do (Endurance, below). Lack of
-Speed stays in 20 until DUSA's GAME OVER comes with its on-screen letters.
+play the four in turn as DUSA's long races do (Endurance, below).
 
 The disc runs 64:30 with '95's songs and 63:44 with the originals. It has
 to end well before 66:28 (LBA 299,150), where the Saturn's CD block starts
@@ -127,7 +127,7 @@ two (32, 33) and the staff roll's Crash & Burrn (35): 34 entries,
 | 18-21 | the disc's three goals ('95: Breakdown, Raggin', Check It Out!), then Sweat | 26, 27, 28, 19 |
 | 22-26 | CCE's endings | 13-17 |
 | 27-30 | the disc's three endings ('95: Rolling Start, The Dream of Daytona, Can You Fly?), then Pounding Pavement (reprise) | 29, 30, 31, 34 |
-| 31-33 | Sons of Angels, Lack of Speed, David Goes To Victory Lane | 18, 20, 21 |
+| 31-33 | Sons of Angels, G,A,M,E,O,V,E,R, David Goes To Victory Lane | 18, 20, 21 |
 
 The names of the disc's version are '95's or the originals' (CCE's own
 pictures), whichever the disc carries. CCE's entries for The American

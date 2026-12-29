@@ -12,10 +12,10 @@ from them:
   Noisy Roars of Wilderness) falls into exactly as many column runs as the
   name has letters: each letter's own ink only, the ink joined to its run.
   Let's Go Away gives the apostrophe, G and w by hand.
-- Five letters CCE never shows are made from others: I from High's H, its
+- Letters CCE never shows are made from others: I from High's H, its
   left stem and serifs; V from DAYTONA's A upside down, its bar out, with
   the lowercase v's point, mirrored so the heavy stroke is on the left; F
-  drawn on Pounding's P; ! an l cut short over an i's dot; ? an S's top half
+  drawn on Pounding's P; E the F on L's foot; the comma an apostrophe; ! an l cut short over an i's dot; ? an S's top half
   mirrored over a stem and the dot.
 - Spacing as CCE's plain names have it: one empty column between letters,
   five between words, seven before a bracket.
@@ -176,6 +176,11 @@ def letters(opt, slct):
         ".3111117", ".1111111", ".711771.", "..11..7.", "..11....", "..117.7.", "..11111.",
         "..11117.", "..11....", "..11....", "..11....", ".7116...", "11115...", "31116...",
         "........", "........", "........", "........", "........", "........", "........"])
+    e = np.zeros((24, 9), np.uint8)                 # E: the F, with the foot of Let's Go Away's L, two columns shorter
+    e[:, :8] = lt['F']
+    e[11:17] = np.pad(np.delete(lt['L'][11:17], (4, 5), 1), ((0, 0), (0, 1)))
+    lt['E'] = e
+    lt[','] = np.roll(lt["'"], 12, 0)                # the comma: the apostrophe at the line's foot
     dot = lt['i'][1:6].copy()                       # the i's dot, cropped to its ink
     cols = np.where(dot.any(0))[0]
     dot = dot[:, cols[0]:cols[-1] + 1]

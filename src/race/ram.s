@@ -421,8 +421,11 @@ GOAL_LETTER_TICKS:  /* ticks of the goal's letters */
 GOAL_LETTERS:  /* the four pictures that fly over the screen at the goal, 20 bytes each; guess */
     .space 0x50
     .global GAME_OVER_LETTERS
-GAME_OVER_LETTERS:  /* game_over_letters_start's records */
-    .space 0xF2
+GAME_OVER_LETTERS:  /* CCE's letters had their records from here. Nothing uses the first two bytes */
+    .space 0x2
+    .global LETTER_DANCE
+LETTER_DANCE:  /* where the dance is, src/race/hud/game_over_letters.c */
+    .space 0xF0
     .global RESULTS_STEP
 RESULTS_STEP:  /* the results screen's: 0 waits, 1 fades out */
     .space 0x4

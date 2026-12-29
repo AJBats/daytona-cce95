@@ -105,13 +105,13 @@ and that no two things share a place without saying when.
 | 06028000 | 06035F53 | 56 KB | the backup check | The program that is loaded, with its variables (OVERLAY). |
 | 06028000 | 0603D64B | 86 KB | the name entry | The program that is loaded, with its variables (OVERLAY). |
 | 06028000 | 06053217 | 173 KB | the menu | The program that is loaded, with its variables (OVERLAY). |
-| 06028000 | 06056D5F | 187 KB | the race | The program that is loaded, with its variables (OVERLAY). |
+| 06028000 | 0605732F | 189 KB | the race | The program that is loaded, with its variables (OVERLAY). |
 | 06028000 | 060920AF | 424 KB | the two-player result | The program that is loaded, with its variables (OVERLAY). |
 | 0602FE5C | 060FFBFF | 831 KB | the staff roll | **Free:** behind the program. |
 | 06035F54 | 0609FFFF | 424 KB | the backup check | **Free:** the room it can grow in. |
 | 0603D64C | 060577FF | 104 KB | the name entry | **Free:** the room it can grow in. |
 | 06053218 | 0609FFFF | 307 KB | the menu | **Free:** the room the menu can grow in. |
-| 06056D60 | 060577FF | 2.7 KB | the race | **Free:** the room the race can grow in, code and variables together. |
+| 06057330 | 060577FF | 1.2 KB | the race | **Free:** the room the race can grow in, code and variables together. |
 | 06057800 | 060578BF | 192 | the race | What the drawing needs, the master CPU's: the lens, the light, the clipping, where the next commands go (RENDER_MASTER). |
 | 06057800 | 06057CBF | 1.2 KB | the name entry | What the drawing needs, as in the race: this program draws its letters in 3D (RENDER_MASTER, RENDER_SLAVE, the cut corners between). |
 | 060578C0 | 060578FF | 64 | the race | **Free:** behind it. |
@@ -169,7 +169,7 @@ and that no two things share a place without saying when.
 | 25A07000 | 25A07FFF | 4.0 KB | all | The driver's sequences: 8 of 16 channels of 32 bytes. |
 | 25A08000 | 25A09FFF | 8.0 KB | all | The 32 slots of the chip (8000), the queue of MIDI messages (8A00), what goes out (9000), the sequences (9800) and the notes due to end (9C00). The sound CPU's stack goes down from A000, seen as far as 9F00. |
 | 25A0A000 | 25A0AFFF | 4.0 KB | all | The area map of the sound file, which load_sounds writes (SOUND_MAPS), 66 bytes at most. Nothing else is seen to use the rest. |
-| 25A0B000 | 25A7FE93 | 468 KB | all | The sound file (SOUND_FILE): DAYTONA.SND and the others for the race, SELECT.SND in the menu, GOAL.SND. 478,868 bytes each at most. |
+| 25A0B000 | 25A7FE93 | 468 KB | all | The sound file (SOUND_FILE): DAYTONA.SND and the others for the race, SELECT.SND in the menu, G01.SND to G40.SND, the words for a place. 478,868 bytes each at most. |
 | 25A7FE94 | 25A7FFFF | 364 | all | **Free:** behind the largest sound file. |
 
 ## The VDP1's memory, 25C00000 to 25C7FFFF
@@ -306,7 +306,7 @@ Nothing in the source uses these, and the recording saw nothing use them. A plac
 | 06035F54 | 0609FFFF | 424 KB | the backup check | the room it can grow in. |
 | 0603D64C | 060577FF | 104 KB | the name entry | the room it can grow in. |
 | 06053218 | 0609FFFF | 307 KB | the menu | the room the menu can grow in. |
-| 06056D60 | 060577FF | 2.7 KB | the race | the room the race can grow in, code and variables together. |
+| 06057330 | 060577FF | 1.2 KB | the race | the room the race can grow in, code and variables together. |
 | 060578C0 | 060578FF | 64 | the race | behind it. |
 | 06057A30 | 06057BFF | 464 | the race | behind them. |
 | 06057CC0 | 06057CFF | 64 | the race | behind it. |
@@ -352,7 +352,7 @@ Empty stretches in a program's own file. The code behind them can move up if the
 
 | From | To | Bytes | Program | Behind | |
 |---|---|---|---|---|---|
-| 06054538 | 06054537 | 0 | the race | program_end | Free: room for code. The variables behind it stay where they are until it is full (src/race/race.ld). |
+| 06054B08 | 06054B07 | 0 | the race | program_end | Free: room for code. The variables behind it stay where they are until it is full (src/race/race.ld). |
 | 0603DDEC | 0604DF43 | 64 KB | the menu | records_window_bottom | Nothing leads here. The recording saw it cleared when the menu starts and never read. |
 | 0603D184 | 0603D960 | 2.0 KB | the menu | course_ticks_unused | The same. |
 | 060317E8 | 060353AB | 15 KB | the backup check | colour_cycles_1 | Colour cycles that only unused functions fill. |

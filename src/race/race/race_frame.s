@@ -659,9 +659,6 @@ race_frame:
     mov.l .L_results_screen_start_06028594, r1
     jsr @r1
     nop
-    mov.l .L_play_song_other_way_06028598, r3
-    jsr @r3
-    mov #0x14, r4
     mov.l .L_COURSE_OBJECTS_ON_0602859C, r3
     mov #0x6, r2
     mov.b r2, @r11
@@ -696,12 +693,8 @@ race_frame:
     mov #0x6, r1
     mov.l .L_COURSE_OBJECTS_ON_0602859C, r3
     mov.b r1, @r11
-    mov.b r12, @r3
-    mov.l .L_play_song_other_way_06028598, r2
-    jsr @r2
-    mov #0x14, r4
     bra .L_06028620
-    nop
+    mov.b r12, @r3
 .L_060284A4:
     mov.l .L_ENGINE_SOUND_ON_06028588, r2
     mov.b r12, @r2
