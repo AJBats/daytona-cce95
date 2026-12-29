@@ -61,9 +61,9 @@ ce08fe605e27f2796335afd9e8a3a6590696f181 src/race/race/lap_done.s DUSA's coach: 
 92eaa0b1e2d016fd1183025aecc677857f8b0de5 src/race/race/race_load.s full speed at 50 Hz: a step more every fifth picture, and the view between two steps
 2b757efe3c11834508e981c8a70323f771c1d3d4 src/race/race/race_records_setup.s faster drawing and sorting, room for variables, the arcade's computer cars, contacts, or the VDP1 list's copy (test disc)
 3162c0179a89ba4a8bd0605114526baa75a79bd3 src/race/race/race_time_step.s DUSA's coach: sound/coach.c speaks, not CCE's moments
-0c04ad325793c70cd37ff884efb130971a037242 src/race/race/tween.s full speed at 50 Hz: a step more every fifth picture, and the view between two steps
+66ed57b35af908c956dd348b8e825085afa4ae61 src/race/race/tween.s full speed at 50 Hz: a step more every fifth picture, and the view between two steps
 72af36f792dd6fa676f8006517d70b943a6c22cd src/race/race/undrawn_step.s full speed at 50 Hz: a step more every fifth picture, and the view between two steps
-c59a267c1a6cb3d3d0e57068cee2ce61dc7c7b2e src/race/ram.s full speed at 50 Hz: a step more every fifth picture, and the view between two steps
+ad0ce065f7b822ee0e257f4752310909ccabf8dc src/race/ram.s full speed at 50 Hz: a step more every fifth picture, and the view between two steps
 555861c8dfe9716da4066b7325cb3558bbf778ff src/race/sound/ai_car_near_sound.s DUSA's coach: sound/coach.c speaks, not CCE's moments
 1ce483b8bc9313750fe52dd9d11900a5ed86acfb src/race/sound/ai_car_sounds.s DUSA's coach: sound/coach.c speaks, not CCE's moments
 644dc813ff39eef903e575c697aa275d03e436da src/race/sound/ai_car_sounds_two_player.s DUSA's coach: sound/coach.c speaks, not CCE's moments

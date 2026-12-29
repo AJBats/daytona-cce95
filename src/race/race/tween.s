@@ -7,6 +7,8 @@
  * and the new ones, and then they get their own back, so nothing that drives, times or records sees the difference. The
  * sky goes with the camera, which keeps its place between until the commands are linked. A computer's car stands
  * there only as it is drawn, by the CPU that draws it. That is for one-player races, the replay and CCE's attract.
+ * The computer's cars step after the view is drawn, and not at all while the game is paused. Then their notes stay the
+ * ones before their last step, so a car that hasn't stepped since the last picture is drawn where it is (TWEEN_AI_NEW).
  *
  * With two players the views are drawn before the step, so the last step is the one before it, and its notes are
  * TWEEN_BEFORE. The cars drive as soon as both views are drawn, so there the cameras get their own places back too, and the
@@ -21,6 +23,11 @@
 
     .balign 4
 tween_note:  /* before each step: the cameras and the players' cars. Uses r0-r7 */
+    mov.l .L_tween_ai_stepped, r1  /* the cars' steps since the step before this one */
+    mov.b @r1, r0
+    mov.b r0, @(1, r1)
+    mov #0x0, r0
+    mov.b r0, @r1
     mov.l .L_tween_at, r0
     mov.b @r0, r0
     tst r0, r0
@@ -62,6 +69,9 @@ tween_ai_cars_step:  /* ai_cars_step, with the computer's cars noted before it *
     mov.b @r0, r0
     tst r0, r0
     bt .L_tween_ai_go
+    mov.l .L_tween_ai_stepped, r1
+    mov #0x1, r0
+    mov.b r0, @r1
     mov.l .L_tween_ai_first, r1
     mov.l @r1, r1
     mov.l .L_tween_ai_count, r2
@@ -109,7 +119,12 @@ tween_draw_ai_car:  /* draw_ai_car, r4 and r5 its own; r4 is as it leaves it */
     mov.l .L_tween_at, r0
     mov.b @r0, r0
     tst r0, r0
+    bt .L_tween_draw_own
+    mov.l .L_tween_ai_new, r0
+    mov.b @r0, r0
+    tst r0, r0
     bf .L_tween_draw
+.L_tween_draw_own:
     mov.l .L_tween_draw_ai_car, r0
     jmp @r0
     nop
@@ -322,6 +337,10 @@ tween_camera_back:  /* before the commands are linked, the slave done: the camer
     .4byte AI_CAR_COUNT
 .L_tween_ai_cars:
     .4byte AI_CARS
+.L_tween_ai_stepped:
+    .4byte TWEEN_AI_STEPPED
+.L_tween_ai_new:
+    .4byte THROUGH + TWEEN_AI_NEW
 .L_tween_ai_seen:
     .4byte TWEEN_AI_SEEN
 

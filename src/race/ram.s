@@ -1572,7 +1572,13 @@ TWEEN_OWN:  /* their own places while the view is drawn. With two players the ca
     .space 0x50
     .global TWEEN_CAMERA_AWAY
 TWEEN_CAMERA_AWAY:  /* 1: the camera isn't in its own place */
-    .space 0x4
+    .space 0x1
+    .global TWEEN_AI_STEPPED
+TWEEN_AI_STEPPED:  /* 1: the computer's cars have been noted and stepped since this step began */
+    .space 0x1
+    .global TWEEN_AI_NEW
+TWEEN_AI_NEW:  /* right behind it. 1: they were in the step before this one, so their notes are of their last step */
+    .space 0x2
     .global TWEEN_AI_SEEN
 TWEEN_AI_SEEN:  /* the angles of the computer's cars before their last step, 8 bytes each */
     .space 0x13C
