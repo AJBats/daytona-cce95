@@ -83,7 +83,8 @@ It runs only in one player's race against the computer with Options > DIFFICULTY
 two bits). EASY, NORMAL and HARD have CCE's cars as they were. To the rest of the game ARCADE is normal: ai_cars_setup makes AI_LEVEL 1 of it
 and race_records_setup takes normal's time; a win counts as one on normal, since only 2 counts as hard. Two players on one console have no computer's cars. In Link Battle
 and XBAND each console works out every car by itself and nothing corrects a difference, and the arcade's own cars
-don't do this when machines are linked either, so there the cars stay exactly CCE's. The attract and the ending are CCE's too.
+don't do this when machines are linked either, so there the cars drive exactly as CCE's. The attract and the ending are CCE's too. One thing
+is for every race with computer's cars, on every difficulty and linked: how a hit car is drawn (below).
 
 Everything comes from the race's own state, so a replay goes as the race did. Checked on Three Seven on December 27, 2026, in Mednafen: a whole race of the test driver's, then the records' REPLAY?, had the player's car in the same place in all 4,455 ticks, and every car ended the race where it had.
 
@@ -146,9 +147,27 @@ With the player sliding sideways through Three Seven's turn 3 the drone snapped 
 after tick, and on the banking it also tipped by up to 27 degrees, its pitch and roll being measured at the wrong heading. The
 arcade turns a hit car by 0x40 a tick for 24 ticks, about 8 degrees, and lets it straighten up (0x15954).
 
-An Arcade race now draws it that way (`lean_cars`, `unlean`). Only the drawing changes: the yaw, pitch and roll CCE left are put
+It is now drawn that way (`lean_cars`, `unlean`). Only the drawing changes: the yaw, pitch and roll CCE left are put
 back before the next step or contact reads them. Over 26 staged hits in Mednafen, the turns of more than 10 degrees in a
-tick went from 70 to 0. Easy, normal, hard and linked races are drawn as before.
+tick went from 70 to 0.
+
+That was for Arcade races only. Since December 28, 2026, it is for every race with computer's cars: every difficulty, Link Battle
+and XBAND, whose race is the same loop (not the attract, whose cars are placed). `unlean_cars` begins each step of the
+computer's cars, for one player and for two, and puts all of them back. Linked consoles work out every car by themselves, so nothing may drive
+differently for it:
+
+- **The game's own code, run twice from the same memory,** as built and with `lean_cars` switched off, contacts staged every 25 ticks: after
+  each step of the cars Work RAM from 0604F000 on is the same to the byte, but for the lean's own 16 bytes a car. One player's races on all four difficulties and a
+  Link Battle's.
+- **Two linked Mednafens** (docs/link_cable.md), three races of 1,200 ticks on Three Seven, one with the pads alone and two with 32 and 28 hits staged:
+  both players' cars and all 8 of the computer's in the same place on both consoles in every tick.
+
+- **The same linked race on AI 13's disc and on this one,** with the emulator timed like a Saturn: all cars in the same place in all 1,200 ticks,
+  and no tick longer than two frames on either.
+
+24 hits staged mid-drift in turn 3 on Normal: turns of more than 10 degrees in a tick went from 32 to 0, the largest from 109 degrees to 8.
+
+XBAND itself can't be run here, there is no modem in the emulator.
 
 ## Corners of National Park and Desert City, December 27, 2026
 

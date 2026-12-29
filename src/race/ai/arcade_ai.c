@@ -16,6 +16,7 @@
  * One player's races with DIFFICULTY at ARCADE only; at the other three CCE's cars are as they were. In a linked
  * race each console works out every car by itself, and the arcade leaves its cars' lanes alone too when
  * consoles are linked (0x129F4), so there CCE's cars are as they were. Everything here comes from the race's own state, so a replay should go as the race did.
+ * Only how a hit car is drawn (lean_cars) is for every race with computer's cars, linked ones too.
  *
  * tools/build_race.py compiles this into build/race/arcade_ai.s, which race.s includes. */
 
@@ -47,7 +48,8 @@ typedef struct {
     u8 pad7c[0x80 - 0x7C];
     s16 point;                  /* +0x80 */
     s16 points;                 /* +0x82 */
-    u8 pad84[0x8C - 0x84];
+    void *next;                 /* +0x84, the next car */
+    u8 pad88[0x8C - 0x88];
     s32 in_wall;                /* +0x8C, a bit for each wheel */
     u8 pad90[0x94 - 0x90];
     s8 waiting;                 /* +0x94 */
@@ -69,7 +71,8 @@ typedef struct {
     s16 kept;                   /* +0xCC, ours: its yaw after them, while its yaw is lean_cars' */
     s16 kept_pitch, kept_roll;  /* +0xCE, ours: the same for those */
     s16 tilt_yaw;               /* +0xD2, ours: its yaw before its step, which ai_on_ground measures the ground under its wheels at */
-    u8 padd4[0xE0 - 0xD4];
+    u8 lean_ticks;              /* +0xD4, ours: ticks left since a hit, as shoved, in every race */
+    u8 padd5[0xE0 - 0xD5];
     s16 catch_up;               /* +0xE0, km/h to add to the speed it wants, 8.8 */
     u8 avoiding;                /* +0xE2, the car it is going round: its number + 1, 255 the player, 0 none */
     u8 on_grass;                /* +0xE3, a wheel is: ai_on_ground says so, near the player only */
@@ -112,6 +115,7 @@ extern s8 AI_CAR_COUNT asm("AI_CAR_COUNT"), AI_CARS_DONE asm("AI_CARS_DONE");
 extern u8 AI_CARS_ORDER[] asm("AI_CARS_ORDER");
 extern const Point *AI_PATH_1 asm("AI_PATH_1");
 extern s8 COURSE asm("COURSE");
+extern s8 IS_ATTRACT asm("IS_ATTRACT");
 extern s32 sine(s32) asm("sine"), cosine(s32) asm("cosine");
 extern void arcade_start_spin(Car *, s32 side) asm("arcade_start_spin");
 extern void arcade_start_flip(Car *) asm("arcade_start_flip");
@@ -131,7 +135,7 @@ extern struct {
     s8 ahead;                   /* how many cars were ahead of the player last tick */
     u8 pad[0x100 - 16];
     u8 crash_wait;              /* in the second car's record: ticks before a contact may crash the player again */
-    u8 stepped;                 /* the cars have moved since lean_cars */
+    u8 stepped;                 /* unlean_cars has run since lean_cars: the cars have moved, or are about to */
     s32 heading;                /* the player's before this tick's contacts */
     s32 speed;                  /* and speed, metres a tick */
     s32 change;                 /* what the hardest of them does to it */
@@ -606,7 +610,9 @@ static void touch_far(s32 count, s32 points, s32 course)
  * the player slides into it, and its next step gives it its own back: it was seen to snap round and back, over and over
  * while the two touched. In the arcade a hit turns it toward the other's heading by 0x40 a tick, 8 degrees in 24 ticks, and it
  * straightens up as it goes back to its lane (0x15954). So it is drawn that way: lean_cars, after the contacts, puts that
- * in its yaw, and unlean takes it out before anything else reads it. The contacts and its driving are as they were. */
+ * in its yaw, and unlean takes it out before anything else reads it. The contacts and its driving are as they were.
+ * So in every race with computer's cars, whatever the difficulty, and on linked consoles too: each works out every car by
+ * itself there, and what the cars drive by is to the byte what it is without this. Not in the attract, whose cars are placed. */
 #define LEAN_STEP 123
 #define LEAN_MOST 1472
 #define TURN_MOST 819           /* 4.5 degrees a tick: a path turns less. More is the car aiming at it anew after a shove */
@@ -614,14 +620,35 @@ static void lean_to(Car *car, s32 heading)      /* a contact with a car of that 
 {
     s32 lean;
 
+    if (IS_ATTRACT)
+        return;
     if (!car->hit) {
-        if (!car->lean && !car->shoved)
+        if (!car->lean && !car->lean_ticks)
             car->way = car->yaw;
         car->hit = 1;
         car->kept = car->yaw;
     }
     lean = (s16)(heading - car->kept);
     car->lean_to = clamp(lean, -LEAN_MOST, LEAN_MOST);
+    car->lean_ticks = TICKS(24);
+}
+
+/* The first of ai_cars_step and ai_cars_step_two_player: every car as it drives again */
+void unlean_cars(void) asm("arcade_unlean_cars");
+void unlean_cars(void)
+{
+    Car *car = AI_CARS_FIRST;
+    s32 k = AI_CAR_COUNT;
+
+    if (!k)
+        return;
+    for (; k; k--, car = car->next) {
+        unlean(car);
+        car->tilt_yaw = car->yaw;
+        if (car->lean_ticks)
+            car->lean_ticks--;
+    }
+    ARCADE_AI.stepped = 1;
 }
 
 /* The last of one_player_cars_step */
@@ -629,20 +656,20 @@ void lean_cars(void) asm("arcade_lean_cars");
 void lean_cars(void)
 {
     Car *car = AI_CARS_FIRST;
-    s32 k;
+    s32 k = AI_CAR_COUNT;
 
-    if (!ARCADE_AI.found)
+    if (!k)
         return;
-    for (k = AI_CAR_COUNT; k; k--, car++) {
+    for (; k; k--, car = car->next) {
         s32 lean = car->lean, way, turn, pitch, roll, sin, cos;
 
-        if (!lean && !car->shoved)
+        if (!lean && !car->lean_ticks)
             continue;
         if (ARCADE_AI.stepped) {
             way = car->hit ? car->kept : car->yaw;
             turn = (s16)(way - car->way);
             car->way = way;
-            if (car->spin || car->flip || car->shoved <= 4)
+            if (car->spin || car->flip || car->lean_ticks <= 4)
                 car->lean_to = 0;
             else
                 lean -= turn - clamp(turn, -TURN_MOST, TURN_MOST);
@@ -708,9 +735,6 @@ void arcade_ai(void)
         Car *car = AI_CARS_FIRST + number;
         s32 way = car->point - point, place, add, x, z;
 
-        unlean(car);
-        car->tilt_yaw = car->yaw;
-
         /* its speed, by how far ahead of or behind the player it is: the arcade's 0x1140C */
         add = (((lap - car->lap) * points - way) * gap) >> 4;
         if (add < 0)
@@ -769,7 +793,6 @@ void arcade_ai(void)
         n->car = car;
         n->ahead = way;
     }
-    ARCADE_AI.stepped = 1;
     ARCADE_AI.ahead = ahead;
     ARCADE_AI.in_view = in_view;
 
@@ -816,9 +839,9 @@ typedef struct {
 void arcade_shoved(const Contact *) asm("arcade_shoved");
 void arcade_shoved(const Contact *c)
 {
+    lean_to(c->car, c->new_yaw);
     if (!ARCADE_AI.found)
         return;
-    lean_to(c->car, c->new_yaw);
     c->car->shoved = TICKS(24);
     c->car->shove_x = clamp((c->x >> 4) * 21 >> 4, -SHOVE_MOST, SHOVE_MOST);
     c->car->shove_z = clamp((c->z >> 4) * 21 >> 4, -SHOVE_MOST, SHOVE_MOST);
@@ -873,11 +896,11 @@ void arcade_player_contacts(void)
 {
     s32 *p = PLAYER, x, z, push_x, push_z;
 
-    if (ARCADE_AI.found && !ARCADE_AI.stepped) {        /* paused */
+    if (AI_CAR_COUNT && !ARCADE_AI.stepped) {           /* paused */
         Car *car = AI_CARS_FIRST;
         s32 k;
 
-        for (k = AI_CAR_COUNT; k; k--, car++)
+        for (k = AI_CAR_COUNT; k; k--, car = car->next)
             unlean(car);
     } else if (ARCADE_AI.found && ARCADE_AI.slide_ticks) {
         ARCADE_AI.slide_ticks--;
@@ -915,9 +938,9 @@ void arcade_player_contact(Contact *c)
     Car *car = c->car;
     s32 turn, closing, sin, cos, x, z, front, side;
 
+    arcade_shoved(c);
     if (!ARCADE_AI.found)
         return;
-    arcade_shoved(c);
     lean_to(car, ARCADE_AI.heading);
     c->what = 0;
 

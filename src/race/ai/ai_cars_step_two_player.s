@@ -3,6 +3,10 @@
     .global ai_cars_step_two_player
 ai_cars_step_two_player:
     sts.l pr, @-r15
+    /* == Ultimate: arcade_ai == */
+    mov.l .L_pool_arcade_unlean_two, r0
+    jsr @r0
+    nop
     mov.l .L_pool_0603E100, r0
     add r0, r15
     mov r15, r13
