@@ -6,7 +6,7 @@ usage: song_pictures.py <cce extracted dir> <out dir> [95|original]
   version of The King of Speed, Let's Go Away and Sky High, as for tools/options_sound.py.
 
 The names are the ones Options > Sound shows, bare of "(remix)" where that page shows them so, in the
-lettering of the course names above them (tools/course_lettering.py), with an arrow for either side of
+lettering of the course names above them (tools/course_lettering.py), each after a music note, with an arrow for either side of
 them, L and R built in. One too long for its place is narrowed to it. The colours are laid out as the course names'
 are, so the course select's palettes fit them.
 
@@ -28,8 +28,8 @@ from sound_names import TEXT  # noqa: E402
 
 SONG_TAG = 0x534F4E47               # 'SONG'
 SONGS, MARKS = 13, 'LR'
-NAME_CELLS, MARK_CELLS = 33, 3      # the most the page has room for (draw_course_song.s)
-BLOCK = 0x8000
+NAME_CELLS, MARK_CELLS = 34, 3      # the most the page has room for (draw_course_song.s)
+BLOCK = 0x8400
 
 
 def text_of(kind, i):
@@ -47,7 +47,7 @@ def chars_of(img):
 def block(cce, music, at):
     """The block for the disc's version of the songs, to be loaded at `at`."""
     lettering = Lettering(cce)
-    names = [lettering.name(text_of(*what), NAME_CELLS) for what, _ in bgm_list(music)[:SONGS]]
+    names = [lettering.name(text_of(*what), NAME_CELLS, note=True) for what, _ in bgm_list(music)[:SONGS]]
     marks = [lettering.arrow(m, m == 'L') for m in MARKS]
     assert max(n.shape[1] for n in names) <= 8 * NAME_CELLS
     assert max(m.shape[1] for m in marks) <= 8 * MARK_CELLS, [m.shape for m in marks]

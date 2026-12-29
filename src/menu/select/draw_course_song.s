@@ -38,7 +38,7 @@ draw_course_song:
     mov.w .L_palette_draw, r6
     mov.w .L_chars_r_draw, r7
     bsr draw_song_picture
-    mov #0x51, r5
+    mov #0x52, r5
     mov.l .L_shared_course_draw, r1
     mov.b @r1, r0
     mov.l .L_shared_songs_draw, r1
@@ -51,8 +51,8 @@ draw_course_song:
     shll2 r0
     shll r0
     add r14, r0
-    mov.w @(10, r0), r0  /* the name's width: it goes in the middle of the 33 columns between the marks */
-    mov #0x21, r5
+    mov.w @(10, r0), r0  /* the name's width: it goes in the middle of the 34 columns between the marks */
+    mov #0x22, r5
     sub r0, r5
     shlr r5
     mov.w .L_palette_draw, r6

@@ -79,6 +79,11 @@ ARROW_LETTERS = {'L': """###....
                          ###.###"""}
 ARROW_LIGHT = (1, 17 / 31)              # its ink at the top and at the bottom
 ARROW_PLATE = 2.0
+# the music note: its columns, the top left of each head, the beam across the stems
+NOTE_WIDTH = 18
+NOTE_HEADS = ((0, 14.5), (10, 12.5))
+NOTE_BEAM = ((5, 4.5), (17.5, 2), (17.5, 6), (5, 8.5))
+NOTE_GAP = 7                            # empty columns between it and the name
 EDGE = {0: 0, 9: .18, 10: .36, 12: .55, 13: .73, 14: .91, 15: 1}
 
 
@@ -174,6 +179,18 @@ class Lettering:
         return cls.plated(ink, 0, ARROW_PLATE, shape)
 
     @staticmethod
+    def note():
+        """Two notes joined by a beam, shaded as the arrows are: the ink, and the shape it fills."""
+        im = Image.new('L', (NOTE_WIDTH * FINE, 24 * FINE))
+        d = ImageDraw.Draw(im)
+        for x, y in NOTE_HEADS:
+            d.ellipse([x * FINE, y * FINE, (x + 7.5) * FINE, (y + 5.5) * FINE], fill=255)
+            d.rectangle([(x + 5) * FINE, (y - 9.5) * FINE, (x + 7.5) * FINE, (y + 3) * FINE], fill=255)
+        d.polygon([(x * FINE, y * FINE) for x, y in NOTE_BEAM], fill=255)
+        shape = resized(np.asarray(im) / 255, NOTE_WIDTH, 24)
+        return shape * np.linspace(*ARROW_LIGHT, 24)[:, None], shape
+
+    @staticmethod
     def plated(ink, sides=4, plate=PLATE, shape=None):
         """The ink on its plate, as palette entries, `sides` columns either side; the plate goes round
         `shape` where the ink itself is shaded or has something cut out of it."""
@@ -192,13 +209,18 @@ class Lettering:
         cover = cover.reshape(h, s, w, s).mean((1, 3))
         return np.where(ink > 2 / 31, nearest(ink, INK), nearest(cover, EDGE)).astype(np.uint8)
 
-    def name(self, text, most=None):
-        """The text's picture, padded to whole cells; narrowed to be at most `most` cells wide."""
+    def name(self, text, most=None, note=False):
+        """The text's picture, padded to whole cells, with the music note before it if asked; the text is
+        narrowed for the whole to be at most `most` cells wide."""
         ink = self.line(text)
-        if most and ink.shape[1] + 8 > 8 * most:
+        room = 8 * most - 8 - (NOTE_WIDTH + NOTE_GAP if note else 0) if most else ink.shape[1]
+        if ink.shape[1] > room:
             fine = np.repeat(np.repeat(ink, 4, 0), 16, 1)
-            ink = resized(fine, 8 * most - 8, 24)
-        img = self.plated(ink)
+            ink = resized(fine, room, 24)
+        shape = ink
+        if note:
+            ink, shape = (np.hstack([part, np.zeros((24, NOTE_GAP)), ink]) for part in self.note())
+        img = self.plated(ink, shape=shape)
         return np.pad(img, ((0, 0), (0, -img.shape[1] % 8)))
 
 
