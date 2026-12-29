@@ -131,8 +131,8 @@ Started 2026-11-10 from one session's notes. Other sessions add theirs.
 - **The Hornet's DUSA/CCE picker is hidden.** Left/right in car select works, but nothing on screen says so. Parked, because there's no place for a hint yet; arrows would clash with car select's own.
 - **The hood's nose lettering reads as a red/yellow band when seen edge-on.** The user was offered dropping it from the hood only. See docs/hoods.md.
 - **DUSA's voice lines missing at the finish:** "A new winner!" when you win, and the letters called out ("A! B! C!") as you enter your initials. tk1sbiglove, Reddit, about 2026-11-23, beta 2. The letters are in since 2026-12-28 (docs/spoken_initials.md); "A new winner!" isn't checked.
-- **Small differences from DUSA on the courses:** DUSA's 777 slot machine on Three Seven pays out more easily, and the Jeffry statue on Seaside (Expert) turns differently. tk1sbiglove, Reddit, about 2026-11-23, beta 2. Not checked.
-- **The chase camera on banked curves "drifts to the side"** of the car. tk1sbiglove, Reddit, about 2026-11-23, beta 2. Maybe the car rocking against the camera on Three Seven's turns 1-2 (docs/conformance.md, "Turns 1-2 banks"). Not checked.
+- **Fixed 2026-12-28, waiting on a Saturn (docs/conformance.md, "The slot machine and Jeffry's statue").** **Small differences from DUSA on the courses:** DUSA's 777 slot machine on Three Seven pays out more easily, and the Jeffry statue on Seaside (Expert) turns differently. tk1sbiglove, Reddit, about 2026-11-23, beta 2. Not checked.
+- **Fixed 2026-12-28, waiting on a Saturn: DUSA's order of the turns (docs/conformance.md).** **The chase camera on banked curves "drifts to the side"** of the car. tk1sbiglove, Reddit, about 2026-11-23, beta 2. Maybe the car rocking against the camera on Three Seven's turns 1-2 (docs/conformance.md, "Turns 1-2 banks"). Not checked.
 
 ## Disc builder and release
 
