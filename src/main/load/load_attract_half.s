@@ -3,8 +3,8 @@
  * options chose. */
 
 /* Ultimate, attract_load:
- * Options > Sound > ATTRACT: ORIGINAL (DUSA's attract, docs/attract.md) or
- * CCE (CCE's own, as it shipped). patches/attract_choice.s sends the attract's load
+ * Options > ULTIMATE SETTINGS > ATTRACT MODE: ORIGINAL (DUSA's attract, docs/attract.md) or
+ * CCE (CCE's own, as it shipped); at RANDOM pick_attract has just picked one. patches/attract_choice.s sends the attract's load
  * here.
  *
  * DEMOTTL.BIN holds both (tools/title_convert.py): CCE's original file in

@@ -4,6 +4,7 @@
     .include "src/name/memory.s"
     .text
     .include "src/name/name/name_frame.s"
+    .include "src/name/name/say_letter.s"
     .include "src/name/name/enter_initials.s"
     .include "src/name/screen/load_pictures.s"
     .include "src/name/results/arcade_list_step.s"

@@ -13,6 +13,6 @@ clear_variables:
     nop
     .balign 4
 .L_pool_06034D90:
-    .4byte 0x000160B4
+    .4byte 0x000160B8
 .L_backup_init_06034D94:
     .4byte backup_init

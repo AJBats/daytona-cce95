@@ -39,7 +39,7 @@ LOW = [
     (0x00220000, 0x002488D7, MENU, 'TITLED.BIN: the title, the six modes, the letters (the TITLED_ names), and from 00242300 src/menu_title.c.', 'at the title'),
     (0x00220000, 0x00233F63, MENU, 'STARTn.BIN: the picture of the course before its race (the STARTn_ names).', 'as a race is about to load'),
     (0x002488D8, 0x0024FFFF, MENU, 'FREE: between the title and the page of a mode.'),
-    (0x00250000, 0x002F408B, MENU, "The chosen page's file (MODE_FILE): ARC.DAT to 002D972F, TA.DAT to 002DDB2F, TWO_P.DAT to 002D9AEF, OPT.DAT to 002B2E0F, REC.DAT to 0027EBB3, XBANDISE.DAT to 002E327F, LINK.DAT to the end. The ARC_, TA_, TWO_P_, OPT_, REC_, XBAND_ and LINK_ names go down to each picture."),
+    (0x00250000, 0x002F408B, MENU, "The chosen page's file (MODE_FILE): ARC.DAT to 002D972F, TA.DAT to 002DDB2F, TWO_P.DAT to 002D9AEF, OPT.DAT to 002B6133, REC.DAT to 0027EBB3, XBANDISE.DAT to 002E327F, LINK.DAT to the end. The ARC_, TA_, TWO_P_, OPT_, REC_, XBAND_ and LINK_ names go down to each picture."),
     (0x002F408C, 0x002FBFFF, MENU, "FREE: behind the longest page. What the race left there is still in it."),
     # name
     (0x00220000, 0x00278B8F, NAME, 'NAMED.BIN: the name entry and the records after a race (the NAMED_ names).'),
@@ -59,7 +59,7 @@ LOW = [
     (0x0025E800, 0x002FBFFF, ENDING, 'FREE: behind the file.'),
     (0x002FC000, 0x002FD731, ALL, 'The settings, results and records that the programs hand to each other: src/shared.s has each by name. Nothing uses 002FC08B, 002FC209 to 002FC20B, 002FC222 to 002FC22E and 002FC239 to 002FC23B, 20 bytes between them.'),
     (0x002FD732, 0x002FD73F, ALL, 'FREE: in the middle of the shared block. The main program clears it at the start, so it stays 0.'),
-    (0x002FD740, 0x002FD77F, ALL, "The save's extra part, 64 bytes that go with the records file: the steering models and the EDIT layouts (SHARED_STEERING, SHARED_EDIT_LAYOUTS), to 002FD75F. The other 32 are saved too and have no use yet."),
+    (0x002FD740, 0x002FD77F, ALL, "The save's extra part, 64 bytes that go with the records file: the steering models and the EDIT layouts (SHARED_STEERING, SHARED_EDIT_LAYOUTS), to 002FD75F, and Options > ULTIMATE SETTINGS' coach, speed unit, random attract and drones (SHARED_COACH, SHARED_SPEED_UNIT, SHARED_ATTRACT_RANDOM, SHARED_DRONES), to 002FD764. The other 27 are saved too and have no use yet."),
     (0x002FD780, 0x002FFFFF, ALL, "The disc's directory for the file library, 432 entries of 24 bytes (DISC_DIRECTORY)."),
 ]
 
@@ -99,10 +99,10 @@ HIGH = [
     (0x0606500C, 0x0606500F, RACE, 'Never 0: it stops the search for noted depths (src/race/draw/bucket_scan.s).'),
     (0x06065010, 0x06065A0F, RACE, 'A note for each of the 2560 depths, 1 if it has a command, from either CPU (BUCKET_NOTES).'),
     (0x06065A10, 0x06065FFF, RACE, 'FREE: the rest of what CCE kept for flags of the depths (BUCKET_FLAGS), up to 06068FFF.'),
-    (0x06066000, 0x06066FEF, RACE, "Variables that stand apart from the race's others (.far, src/race/ram.s): what a car can knock over, Seaside Galaxy's animals, the pit crew, the start lights."),
-    (0x06066FF0, 0x06068FFF, RACE, 'FREE: room for more of them.'),
-    (0x06069000, 0x060E8EE7, RACE, "The models (MODELS), file after file: the course's, its objects', the men of the pit crew, each player's car, the computer's cars. The course's own come to 060E8EE7 on course 2; the other courses end between 060A17C4 and 060C1EA4."),
-    (0x060E8EE8, 0x060ED0FF, RACE, 'FREE: behind the models of the largest course. On the others there is far more.'),
+    (0x06066000, 0x06066FF3, RACE, "Variables that stand apart from the race's others (.far, src/race/ram.s): what a car can knock over, Seaside Galaxy's animals, the pit crew, the start lights, the computer's cars' windows (AI_GLASS_PICTURE)."),
+    (0x06066FF4, 0x06068FFF, RACE, 'FREE: room for more of them.'),
+    (0x06069000, 0x060EA8B7, RACE, "The models (MODELS), file after file: the course's, its objects', the men of the pit crew, each player's car, the computer's cars. They come to 060EA8B7 on course 2 with DUSA's computer's cars (tools/drone_paint.py), 060E8EE7 with CCE's; the other courses end far before."),
+    (0x060EA8B8, 0x060ED0FF, RACE, 'FREE: behind the models of the largest course. On the others there is far more.'),
     (0x060ED100, 0x060FD273, RACE, "Which parts of the course are seen from where, CSn_BLK.BIN (SECTOR_MAP_FILE). Course 2 has the most; the others end before 060F7BB3.", 'up to the end of the course at hand'),
     (0x060FC000, 0x060FD3FF, RACE, "The practice cars of our driving bot, 512 bytes each (src/bot).", "in test builds only, on the short maps"),
     (0x060FD274, 0x060FD3FF, RACE, "FREE: behind the largest map.", 'on course 2'),
@@ -123,8 +123,8 @@ HIGH = [
     (PROGRAM_END, 0x0609FFFF, BACKUP, 'FREE: the room it can grow in.'),
     (0x060A0000, 0x060A3FFF, MENUS, "The BIOS's backup library, unpacked (BACKUP_LIBRARY). The 16 KB are from Sega's manual."),
     (0x060A4000, 0x060AFFFF, MENU, 'FREE: between the library and the pictures.'),
-    (0x060B0000, 0x060D8C97, MENU, "PICS95.BIN (PICS95): the pictures of the cars on DAYTONA USA's bodies, and of src/menu_title.c."),
-    (0x060D8C98, 0x060FFBFF, MENU, 'FREE: behind them.'),
+    (0x060B0000, 0x060E13D7, MENU, "PICS95.BIN (PICS95): the pictures of the cars on DAYTONA USA's bodies, and of src/menu_title.c, then the songs' names for the course select."),
+    (0x060E13D8, 0x060FFBFF, MENU, 'FREE: behind them.'),
     (0x060A4000, 0x060FFBFF, ('name', 'backup'), 'FREE: behind the library.'),
     (PROGRAM_END, 0x0609AFFF, RESULT, 'FREE: the room it can grow in. The file fills it with zeros.'),
     (0x0609B000, 0x0609B30F, RESULT, 'Our code and tables for the pictures of the cars (OUR_PICTURES_CODE), at the end of the file. From 0609B300 the name of the picture file.'),
@@ -151,8 +151,8 @@ VDP1 = [
     (0x25C0D000, 0x25C0D0FF, ALL, 'FREE: behind the list.'),
     (0x25C0D100, 0x25C0E63F, RACE, "The needles of the rev counter, from SCREEN.BIN; the letters of GAME OVER once RESULT.BIN brings them, to 25C0DCFF (GAME_OVER_PICTURES)."),
     (0x25C0E640, 0x25C100FF, RACE, 'FREE: before the textures.'),
-    (0x25C10100, 0x25C7DF73, RACE, "The textures (TEXTURES), file after file as the models are. Course 4 in a linked race with the computer's cars has the most."),
-    (0x25C7DF74, 0x25C7E7FF, RACE, 'FREE: behind the most textures.'),
+    (0x25C10100, 0x25C7E3BB, RACE, "The textures (TEXTURES), file after file as the models are. Course 4 in a linked race with the computer's cars, in DUSA's paint, has the most."),
+    (0x25C7E3BC, 0x25C7E7FF, RACE, 'FREE: behind the most textures.'),
     (0x25C7E800, 0x25C7F29F, RACE, "The cars on the map of the course, and pictures of the pit stop, from SCREEN.BIN."),
     (0x25C7F2A0, 0x25C7FFFF, RACE, 'FREE: behind them.'),
     (0x25C0D100, 0x25C7FFFF, NOT_RACE, "FREE: these programs draw with the VDP2 alone, but for the name entry's letters, which have no textures. What the race left there is still in it."),
@@ -249,7 +249,7 @@ FILES = {'CS2_COL.BIN': (0x00220000, 0x002AA575), 'CS1_COL.BIN': (0x00220000, 0x
          'LINK.DAT': (0x00250000, 0x002F408B), 'XBANDISE.DAT': (0x00250000, 0x002F408B),
          'NAMED.BIN': (0x00220000, 0x00278B8F), 'LOGO2.DAT': (0x00220000, 0x00252433),
          'MES_BG.DAT': (0x00220000, 0x00221AE9), 'MES13.DAT': (0x00240000, 0x00252C93),
-         'END_DATA.BIN': (0x00220000, 0x0025C33B), 'PICS95.BIN': (0x060B0000, 0x060D8C97),
+         'END_DATA.BIN': (0x00220000, 0x0025C33B), 'PICS95.BIN': (0x060B0000, 0x060E13D7),
          'DAYTONA.SND': (0x25A0B000, 0x25A7FE93)}
 
 # Room inside the programs' own files: a label, and what lies between it and the next one.

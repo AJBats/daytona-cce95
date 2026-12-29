@@ -1,7 +1,7 @@
 /* options_step: CCE's 060306FC-06030D0F
- * The options by select_state: loads the page, twelve rows (cursor 0A-15), left and right change a
- * value, the last three rows open the sound page, the controller page and the exit. Saves on
- * leaving. */
+ * The options by select_state: loads the page, thirteen rows (cursor 0A-16), left and right change a
+ * value, the last four rows open the sound page, the controller page and our ultimate_page, and
+ * leave. Saves on leaving. */
     .global options_step
 options_step:
     mov.l r14, @-r15
@@ -50,12 +50,18 @@ options_step:
     bra .L_06030C74
     nop
 .L_0603074E:
+    /* == Ultimate: ultimate_settings == */
     cmp/eq #0x15, r0
+    bf .L_not_ultimate_page
+    bra .L_ultimate_page
+    nop
+.L_not_ultimate_page:
+    cmp/eq #0x16, r0
     bf .L_06030756
     bra .L_06030C88
     nop
 .L_06030756:
-    cmp/eq #0x16, r0
+    cmp/eq #0x17, r0
     bf .L_0603075E
     bra .L_06030CA8
     nop
@@ -417,6 +423,10 @@ options_step:
     mov.l .L_copy_bytes_06030A9C, r2
     jsr @r2
     mov.l @r3, r6
+    /* == Ultimate: ultimate_settings == */
+    mov.l .L_load_ultimate_chars_at, r2
+    jsr @r2
+    nop
     mov.l .L_menu_ticks_06030AA0, r2
     mov #0x0, r3
     mov.l .L_option_colours_06030AA4, r4
@@ -514,6 +524,8 @@ options_step:
     .4byte select_state
 .L_find_save_devices_06030ABC:
     .4byte find_save_devices
+.L_load_ultimate_chars_at:
+    .4byte load_ultimate_chars
 .L_06030AC0:
     mov.l .L_option_values_06030BA8, r12
     mov.w .L_wpool_06030B9A, r2
@@ -530,7 +542,7 @@ options_step:
     mov.b @r14, r2
     cmp/ge r3, r2
     bt .L_06030B06
-    mov #0x15, r1
+    mov #0x16, r1  /* EXIT */
     mov.b r1, @r14
     bra .L_06030B06
     nop
@@ -545,7 +557,7 @@ options_step:
     mov.b @r14, r3
     add #0x1, r3
     mov.b r3, @r14
-    mov #0x15, r3
+    mov #0x16, r3
     mov.b @r14, r2
     cmp/gt r3, r2
     bf .L_06030B06
@@ -582,7 +594,7 @@ options_step:
     cmp/ge r1, r3
     bf .L_06030B62
     mov.b @r14, r0
-    cmp/eq #0x15, r0
+    cmp/eq #0x16, r0
     bf .L_06030B4A
     mov #0x0, r6
     mov #0x1, r5
@@ -735,7 +747,7 @@ options_step:
     cmp/eq #0x55, r0
     bf .L_06030CCE
     mov.l .L_select_state_06030CEC, r2
-    mov #0x16, r1
+    mov #0x17, r1
     mov.b r1, @r2
     mov.l .L_rows_to_settings_06030CF0, r1
     jsr @r1
@@ -765,6 +777,18 @@ options_step:
     mov.l @r15+, r12
     mov.l @r15+, r13
     bra controller_page
+    mov.l @r15+, r14
+.L_ultimate_page:
+    add #0x14, r15
+    lds.l @r15+, pr
+    mov.l @r15+, r8
+    mov.l @r15+, r9
+    mov.l @r15+, r10
+    mov.l @r15+, r11
+    mov.l @r15+, r12
+    mov.l .L_ultimate_page_at, r1
+    mov.l @r15+, r13
+    jmp @r1
     mov.l @r15+, r14
 .L_06030C88:
     mov.l .L_select_state_06030CEC, r0
@@ -839,3 +863,5 @@ options_step:
     .4byte main_remove_vblank_routine
 .L_pool_06030D0C:
     .4byte main_stop_sound
+.L_ultimate_page_at:
+    .4byte ultimate_page

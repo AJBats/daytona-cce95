@@ -438,8 +438,11 @@ torque_curve_2:
     .4byte 0x012D6FEB, 0x012DDBD7, 0x012CDB6D, 0x012BA560
     .4byte 0x01284924, 0x0125B6DB, 0x01240000, 0x01224924
     .4byte 0x01209249, 0x011DB6DB, 0x011C1284, 0x01164924
-    .4byte 0x010EC4BF, 0x00FC9249, 0x00E49249, 0x008EDB6D
-    .4byte 0x0055B6DB, 0x00392492, 0x002ADB6D, 0x00000000
+    /* == Ultimate: from 6912 rpm to 7679, the numbers of the same engine in DUSA (its car 2, 0604633C). DUSA's automatic
+     * goes up at 7400 (upshift_rpm), and CCE, which went up at 7144, had cut the curve there to 229, 143, 86, 57, 43, 0:
+     * in 3rd Max and the Wolf stopped short of 7400. == */
+    .4byte 0x010EC4BF, 0x00FC9249, 0x00F7B84C, 0x00CABF14
+    .4byte 0x00810737, 0x0081A2F8, 0x0065C473, 0x002ADB6D
     .4byte 0x00000000, 0x00000000, 0x00000000, 0x00000000
     .4byte 0x00000000, 0x00000000, 0x00000000, 0x00000000
     .4byte 0x00000000, 0x00000000, 0x00000000, 0x00000000

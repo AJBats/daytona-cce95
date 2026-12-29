@@ -23,6 +23,8 @@ KERNEL_AT = 0x06005200
 NAMES = {
     0x060285AC: ('RACE_DEMO_TICK_AT', '.L_pool_060285AC'),
     0x06029280: ('RACE_LOADED', 'race_start_loaded'),
+    0x06029F20: ('RACE_COURSE_NEAR', '.L_pool_06029F20'),
+    0x0602A100: ('RACE_COURSE_NEAR_SLAVE', '.L_pool_0602A100'),
     0x060294E8: ('RACE_ATTRACT_SONG_AT', 'race_start_attract_song'),
     0x06030B7C: ('RACE_SONG_START', 'play_course_song'),
     0x06031DFA: ('RACE_CCE_DEMO', 'cce_attract_tick'),
@@ -38,6 +40,7 @@ NAMES = {
     0x0603CB30: ('RACE_BGM_SONGS', 'bgm_tables_bgm_songs'),
     0x0603CD34: ('RACE_AI_HOLD', '.L_pool_attract_ai_hold'),
     0x06043C20: ('RACE_COURSE_LIST', '.L_pool_course_list_list_at'),
+    0x06043CAC: ('RACE_COURSE_NEAR_LIST', '.L_pool_course_list_k_14000'),
     0x06045E06: ('RACE_POLYGON_TAIL', 'bucket_add'),
     0x06047B90: ('RACE_LIST_COPY', 'copy_commands_to_vram'),
     0x06047E0C: ('RACE_ATAN2', 'atan2'),

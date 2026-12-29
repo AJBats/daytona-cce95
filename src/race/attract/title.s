@@ -354,7 +354,11 @@ title_title_tick:
     mov.b @r0, r0
     cmp/eq #2, r0
     bf title_tick_limit
-    mov.w .L_wpool_title_k_seaside, r0  /* Seaside Galaxy: the demo is 180 frames shorter */
+    mov.l .L_pool_title_choice_at, r0
+    mov.b @r0, r0
+    tst r0, r0
+    bf title_tick_limit
+    mov.w .L_wpool_title_k_seaside, r0  /* Seaside Galaxy: DUSA's demo is 180 frames shorter, CCE's isn't */
     add r0, r2
 title_tick_limit:
     mov.l .L_pool_title_cut_at, r0  /* title_vbl cuts to black at the same t */
@@ -377,6 +381,8 @@ title_tick_ret:
     .balign 4
 .L_pool_title_course_at:
     .4byte COURSE
+.L_pool_title_choice_at:
+    .4byte SHARED_ATTRACT
 .L_pool_title_cut_at:
     .4byte .L_wpool_title_k_600
 .L_wpool_title_k_600b:

@@ -49,6 +49,7 @@ import sys
 import time
 
 sys.path.insert(0, os.path.dirname(__file__))
+import emulators  # noqa: E402
 import record_replay  # noqa: E402
 from record_replay import send  # noqa: E402
 
@@ -244,10 +245,10 @@ def replay(dusa, state, lap, down, phase, out, lead=60, home=DEFAULT_HOME, frame
     shutil.copytree(home, own, ignore=shutil.ignore_patterns('mcs', 'sav', 'snaps', '*.lck'))
     ipc = os.path.join(run_dir, 'ipc')
     os.makedirs(ipc)
-    proc = subprocess.Popen([EXE, '--sound', '0', '-video.frameskip', '0', '--automation', ipc, GAMES['ult']['cue']],
-                            env=dict(os.environ, MEDNAFEN_HOME=own, MEDNAFEN_ALLOWMULTI='1'), cwd=PROJ,
-                            stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL,
-                            stderr=open(os.path.join(run_dir, 'stderr.txt'), 'w'))
+    proc = emulators.start([EXE, '--sound', '0', '-video.frameskip', '0', '--automation', ipc, GAMES['ult']['cue']],
+                           'corner_lab', env=dict(os.environ, MEDNAFEN_HOME=own, MEDNAFEN_ALLOWMULTI='1'), cwd=PROJ,
+                           stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL,
+                           stderr=open(os.path.join(run_dir, 'stderr.txt'), 'w'))
     ack = os.path.join(ipc, 'mednafen_ack.txt')
     deadline = time.time() + 60
     while not (os.path.exists(ack) and 'ready' in open(ack).read()):

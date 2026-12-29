@@ -999,8 +999,11 @@ DAT_0602B748:
     mov #0xC, r5
     jsr @r1
     mov #0x0, r4
-    mov.l .L_pool_0602BEC4, r3
+    /* == Ultimate: course_song == */
+    mov.l .L_clear_course_song, r3
+    jsr @r3
     add #0x10, r15
+    mov.l .L_pool_0602BEC4, r3
     mov.l .L_pool_0602BEC8, r5
     mov.l .L_pool_0602BECC, r4
     jsr @r10
@@ -1174,6 +1177,8 @@ DAT_0602B748:
     .4byte SELECT_TYPES_CHARS
 .L_clear_nbg2_0602BF0C:
     .4byte clear_nbg2
+.L_clear_course_song:
+    .4byte clear_course_song
 .L_0602BF10:
     mov.l .L_clear_nbg2_0602C008, r3
     jsr @r3

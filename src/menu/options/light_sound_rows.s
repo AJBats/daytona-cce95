@@ -1,18 +1,15 @@
 /* light_sound_rows: CCE's 060312D0-0603176B
  * light_option_rows for the sound page (0603FB20). */
 
-/* Ultimate, attract_menu:
- * Options > Sound > ATTRACT : ORIGINAL / CCE (docs/attract.md).
- *
- * The Sound page (SLCT.BIN) keeps the cursor's row in 06053954, 10 for
- * SOUND MODE to 19 for EXIT; 060312D0 draws the page's text for a row and
- * 0603182E takes the page's input. Both jump to tools/options_sound.py's
- * code, which OPT.DAT carries to 0x2AD468 while Options is up: ATTRACT is
- * row 20, between S.E. TEST and EXIT, which goes a row down to make room.
+/* Ultimate, bgm_menu:
+ * The page's own rows are SOUND MODE, 10, to EXIT, 19. The draw and the input
+ * jump to tools/options_sound.py's code, which OPT.DAT carries to 0x2AD468
+ * while Options is up, for the characters of our songs' names and the order
+ * they are stepped through (docs/music.md).
  */
 
     .global light_sound_rows
-    /* == Ultimate: attract_menu == */
+    /* == Ultimate: bgm_menu == */
 light_sound_rows:
     mov.l .L_pool_060312D8, r0  /* was the draw's first steps, done there */
     jmp @r0

@@ -1,6 +1,6 @@
 """Car select's pictures of the cars on DUSA's body, rendered from its
 model in both liveries: the Gallop for the Hornet (car 1) and the secret
-car 9, and each '95 car's own (tools/liveries.py); and the choice of DUSA's
+car 9, and each '95 car's own (tools/team_liveries.py); and the choice of DUSA's
 body or CCE's car (docs/car_select.md, docs/liveries.md).
 
 usage: car_pictures.py <art dir> <cce extracted dir> <out dir>
@@ -60,7 +60,7 @@ import menu_syms  # noqa: E402
 import sh2asm  # noqa: E402
 from car_art import (CHARS_AT, CODE_AT, LOADED_AT, MAP_AT, MAX_CHARS, OWN, PALETTE, PICS_AT, PICS_TAG,  # noqa: E402
                      SLOT_END)
-from liveries import NINETY_FIVE  # noqa: E402
+from team_liveries import CARS as NINETY_FIVE  # noqa: E402
 
 SCREENS = ('ARC.DAT', 'TA.DAT', 'TWO_P.DAT', 'LINK.DAT', 'XBANDISE.DAT')
 SWITCH, SWITCH_BASE = 0x0602F900, 0x0602F8E8    # the picture switch's words (braf base), as CCE had them

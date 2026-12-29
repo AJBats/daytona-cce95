@@ -40,8 +40,9 @@ out, so each must end before any block it carries begins):
   sectors 0-55  CCE's attract: CCE's own blocks but its CIRCUIT EDITION
                 title's (VRAM 0x40040, LWRAM 2E2780, CRAM 0x600), DUSA's
                 title as above in their place, and blocks that put back in
-                RACE.BIN its song, its demo's tick and the tick its title
-                comes at. The choice is the attract's music and camera:
+                RACE.BIN its song, its demo's tick (by way of a few
+                instructions at 2E2780, desert_city_tick) and the tick its
+                title comes at. The choice is the attract's music and camera:
                 either ends on DUSA's title (the user, 2026-10-30).
   sector 56-    ours, and blocks that put our attract's RACE.BIN back.
 """
@@ -74,7 +75,15 @@ SWITCH = [(0x060294E8, 4),          # the attract's song: track 32 (DUSA's) or 1
 CCE_TITLE_BLOCKS = (STAGE, CODE, CRAM)  # CCE's CIRCUIT EDITION title: chars, map, palettes
 CCE_SWITCH = [(0x060294E8, 4),      # CCE's attract: its song (track 18),
               (0x060285AC, 4),      # its demo's tick (06031DFA),
-              (0x06031EB4, 4)]      # and its title at its tick 0x906 (77 s, 06031EB6)
+              (0x06031EB4, 8)]      # and its title at its tick 0x906 (77 s, 06031EB6), with a timeout (06031EBA) as
+                                    # many ticks later as in our attract: past the 10 s title_tick gives DUSA's title
+                                    # at any tick rate, where CCE's own 450 ticks can be 7.5 s
+# How near the camera the course's polygons are cut: 1.25 units in a race. CCE's demo on Desert City goes lower
+# for a moment and showed the ground layer in a corner. Its Three Seven one keeps 1.25: it leaves VDP1 no time for
+# more road. DUSA's shots have their own (tools/build_attract.py's NEARS)
+DESERT_CITY = 4
+NEAR_AT = (0x06029F20, 0x0602A100)  # the drawing's, and the slave's
+RACE_NEAR, DEMO_NEAR = 0x00014000, 0x00010000
 
 
 def title_map(scroll, at, palette):
@@ -104,11 +113,34 @@ def race_bytes(race, at, n):
     return race[at - RACE_AT:at - RACE_AT + n]
 
 
+def near_blocks(ours):
+    """Desert City's near distance over the race's, in RACE.BIN's memory, in our half: a race loads it afresh. Of
+    CCE's demos it plays Desert City's and National Park's, which has the time."""
+    for addr in NEAR_AT:
+        assert race_bytes(ours, race_syms.at(addr), 4) == struct.pack('>I', RACE_NEAR), f'{addr:08X}'
+    return [(struct.pack('>I', DEMO_NEAR), race_syms.at(addr)) for addr in NEAR_AT]
+
+
+def desert_city_tick(tick):
+    """CCE's half plays all five courses: a demo's tick that sets the near distance on Desert City, then goes to tick."""
+    return struct.pack('>12H5I',
+                       0xD005,          # mov.l course, r0
+                       0x6000,          # mov.b @r0, r0
+                       0x8800 | DESERT_CITY,    # cmp/eq #DESERT_CITY, r0
+                       0x8B04,          # bf 1f
+                       0xD104,          # mov.l DEMO_NEAR, r1
+                       0xD005, 0x2012,  # mov.l near, r0; mov.l r1, @r0
+                       0xD005, 0x2012,  # the slave's: the same
+                       0xD005,          # 1: mov.l tick, r0
+                       0x402B, 0x0009,  # jmp @r0; nop
+                       race_syms.var('COURSE'), DEMO_NEAR, *map(race_syms.at, NEAR_AT), tick)
+
+
 def cce_half(original, vanilla, ours, title):
     """CCE's attract: CCE's own blocks but its title's (CCE_TITLE_BLOCKS), DUSA's
     title (blocks title) in their place, which shows after either attract,
-    and blocks that put CCE's song, demo tick and the tick its title comes
-    at back in RACE.BIN."""
+    and blocks that put CCE's song, demo tick, the tick its title comes at
+    and its timeout back in RACE.BIN."""
     count = struct.unpack_from('>I', original, 0)[0]
     pairs = [struct.unpack_from('>II', original, 4 + 8 * k) for k in range(count)]
     blocks, at = list(title), 4 + 8 * count
@@ -119,9 +151,13 @@ def cce_half(original, vanilla, ours, title):
     for addr, n in CCE_SWITCH:
         data = race_bytes(vanilla, addr, n)
         if addr == 0x060285AC:
-            data = struct.pack('>I', race_syms.at(struct.unpack('>I', data)[0]))
+            blocks.append((desert_city_tick(race_syms.at(struct.unpack('>I', data)[0])), CODE))
+            data = struct.pack('>I', CODE)
         if addr == 0x060294E8:      # the first of its two instructions reads a constant, where ours has it
             data = race_bytes(ours, race_syms.at(addr), 2) + data[2:]
+        if addr == 0x06031EB4:
+            start, late = (struct.unpack_from('>H', race_bytes(ours, race_syms.at(addr), n), k)[0] for k in (2, 6))
+            data = data[:6] + struct.pack('>H', struct.unpack_from('>H', data, 2)[0] + late - start)
         blocks.append((data, race_syms.at(addr)))
     out = block_file(blocks)
     assert len(out) <= CCE_SECTORS * 2048, f"CCE's half is {len(out)} bytes, more than {CCE_SECTORS} sectors"
@@ -148,7 +184,7 @@ def build(title, code, cars, ours):
     cars = cars[4:] + bytes(-len(cars[4:]) % 4)
     blocks = title + [(code, CODE), (cars, cars_at)]
     blocks += [(race_bytes(ours, race_syms.at(addr), n), race_syms.at(addr)) for addr, n in SWITCH]
-    return block_file(blocks)
+    return block_file(blocks + near_blocks(ours))
 
 
 def main():

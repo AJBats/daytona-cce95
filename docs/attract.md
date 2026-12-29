@@ -469,6 +469,33 @@ draw the wall (tried by CCE's own fixed count, 06051614 = 1 and
 06051610 = N, a debug switch at 060297AA). The user judged CCE's reach
 fine as it is (2026-10-26); more blocks cost frame rate on the Saturn.
 
+### Under the road (2026-12-29)
+
+Alan saw the blue sky under the track in DUSA's demos. CCE cuts the course's polygons 1.25 units from the
+camera (the literals at 06029F20 and, for the slave, 0602A100), where all else is cut at half a unit. DUSA's
+cameras skim the road, so the road nearest the camera was missing, and VDP2's sky or ground showed in the hole. Every
+picture of both games' demos was searched, with VDP2's screens off and a magenta back colour (screens_setup patched in
+memory), at the same frames before and after. The moments, in frames from the cut:
+
+- Three Seven 1928-1984, low beside the red car, bottom right (green there), and slivers at 1600, 2004, 2072 and 2700
+- Dinosaur Canyon 412-450 (a strip), 538-636 (the largest) and 2490-2512
+- Sea-Side 1570-1614, passing the car: about 20 pictures
+- Desert City, CCE's own demo: 2574-2576, a corner
+- Dinosaur Canyon 914-940 and 942-972: not the cut. CCE's course has no polygons between its cliff and the road's wall,
+  nor past the road's edge at the tunnel mouth, where DUSA's has rock. DUSA's own disc has no hole in any of these.
+
+A shot has its own near distance in its keyframe (tools/build_attract.py's NEARS; kf_t's jump, src/attract.c), and
+CCE's demo on Desert City has 1 unit from DEMOTTL.BIN (tools/title_convert.py). CCE's own Three Seven demo can't have
+it: VDP1 is out of time at 1870 already, and a closer cut opened a corner there. Both go into RACE.BIN's memory, which a race
+loads afresh: the file is the same byte for byte. One short distance for every shot is no good. The road's nearest
+polygons run far past the screen and cost VDP1 up to 17% of a frame each, and on Three Seven the red car, drawn last,
+lost its side. So a shot is cut no nearer than it has to be, and in the two tightest, Three Seven's and Sea-Side's
+beside the red car, the camera also looks a little further up, which takes the nearest road out of view (on Three Seven
+the eye is 0.15 units higher too). At Dinosaur Canyon's tunnel mouth the eye is 3.25 units nearer the car's line, on the
+crane before it up to 2 units along (all in SHOTS).
+
+The sea beside Dinosaur Canyon's cliff wall (814-880) and under Sea-Side's bridge is meant to be there: DUSA shows it too.
+
 ### Course blocks (patches/course_list.s, tools/attract_vis.py)
 
 CCE's choice of course blocks by the camera's sector suits a camera on the
@@ -606,18 +633,29 @@ Checked from boot with no input:
   from that backup: the choice back, the other settings as saved, and the
   attract plays track 18.
 
-The Options row (2026-10-27): Sound page, ATTRACT : ORIGINAL / CCE
-between S.E. TEST and EXIT (EXIT a row down). The page has no font, only
-pre-drawn word boxes in OPT.DAT, so tools/options_sound.py puts the
-three words together from letters of the page's own labels (and the main
-page's: ARCADE, TIME ATTACK, GAME MODE, HANDLING, SOUND, EXIT) and appends
-them, with the row's code, to OPT.DAT (work RAM 0x2AD468 while Options is
-up; nothing there is read or written in Options). src/menu (attract_menu)
-sends the page's draw (060312D0) and input (0603182E) there. The row
-follows the page's colours: the label in the cursor's highlight, the
-chosen value as STEREO / MONO show theirs. Checked in Mednafen: the
-cursor's path down and up through the row, left and right flipping
-002FC3AB, the colours of every box on each move.
+The row was on the Sound page from 2026-10-27; since 2026-12-28 it is ATTRACT MODE on
+Options > ULTIMATE SETTINGS (docs/ultimate_settings.md), with a third value, RANDOM.
+
+RANDOM (Alan, 2026-12-28): each demo is ORIGINAL's or CCE's, picked as it is about to load.
+next_program calls pick_attract (src/main/program/pick_attract.s), which writes the pick to 002FC3AB, so
+all that reads the choice reads it as before. It has to be there and not at the load of DEMOTTL.BIN: the
+race's setup of the camera comes first (below). The next demo always loads RACE.BIN afresh and each half
+of DEMOTTL.BIN puts in its own song, tick and title, so nothing of one attract is left for the other.
+RANDOM itself is a byte of its own, 002FD763: the choice's place in the save is a single bit.
+The seed is the minute and second of the console's clock at power-on, and the CPU's free timer goes into
+it at each pick. The odds are even: over every minute and second, half the first picks are each one's. But
+even odds give streaks, five or more of one in a third of all sittings of 14 demos (Alan had two in a row,
+2026-12-28), so the same one never comes more than twice in a row (attract_run keeps the last pick and its
+run). The demo and its song stay together: CCE's demo is 25 s longer than DUSA's song, and DUSA's demo would
+cut CCE's song off (Alan, 2026-12-28: no mixing).
+
+The title after CCE's demo stays up as long as DUSA's, 10 s (2026-12-29). From 2026-10-30 it was gone after
+3 s, with the song cut off: CCE's title comes at tick 2310, and the race's timeout at tick 2400, set for
+DUSA's demo, had been left in place. CCE's half of DEMOTTL.BIN now puts a timeout as many ticks after the title as our attract's
+(CCE's own 0xAC8 is only 450 ticks later, and the title's ticks can come 60 a second: 8.7 s on Dinosaur Canyon), so
+title_tick ends the title. CCE's song fades out as it does. Measured from boot, frames from the title's tick
+to the next program: 208 before, 632 now, 640 after DUSA's demo. Seaside Galaxy's 3 s more are for DUSA's
+demo only, which is that much shorter there.
 
 ## CCE's camera in CCE's demos (2026-11-01)
 
@@ -689,7 +727,7 @@ to below 0x250000, where the menu reads its other screens; until now that
 work RAM held whatever the attract left there. The three hooked calls are
 each the only use of their literal in SLCT.BIN.
 
-With CCE's attract chosen (Options > Sound > ATTRACT : CCE), Start in
+With CCE's attract chosen (ATTRACT MODE : CCE), Start in
 CCE's demo goes to this page too, and it is DUSA's title there as well:
 the choice is the attract's music and camera, not the title (the user,
 2026-10-30).

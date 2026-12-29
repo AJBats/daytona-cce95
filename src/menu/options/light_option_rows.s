@@ -269,7 +269,7 @@ light_option_rows:
 .L_06030EFE:
     mov.b @r12, r0
     add #-0xA, r0
-    mov #0xC, r1
+    mov #0xD, r1
     cmp/hs r1, r0
     bf .L_06030F0C
     bra .L_060312A8
@@ -295,6 +295,7 @@ DAT_06030F18:
     .2byte .L_060311DA - .L_base_06030F18
     .2byte .L_0603122C - .L_base_06030F18
     .2byte .L_0603125E - .L_base_06030F18
+    .2byte .L_060312A8 - .L_base_06030F18  /* == Ultimate: ultimate_settings ==: its words are lit below */
     .2byte .L_06031290 - .L_base_06030F18
 .L_06030F30:
     tst r4, r4
@@ -804,6 +805,20 @@ DAT_06030F18:
     mov r14, r1
 .L_arcade_skill_light:
     mov #0x43, r0
+    shll2 r0
+    shll r0
+    mov.w r1, @(r0, r5)
+    add #0xC, r0
+    mov.w r1, @(r0, r5)
+    /* == Ultimate: ultimate_settings == */
+    /* ULTIMATE SETTINGS and its prompt, the table's last two entries. */
+    mov r7, r1
+    mov.b @r12, r0
+    cmp/eq #0x15, r0
+    bf .L_ultimate_settings_light
+    mov r6, r1
+.L_ultimate_settings_light:
+    mov #0x46, r0
     shll2 r0
     shll r0
     mov.w r1, @(r0, r5)

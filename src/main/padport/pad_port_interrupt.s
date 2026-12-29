@@ -90,6 +90,11 @@ pad_port_interrupt:
     mov.l .L_console_time_read_0600BED0, r2
     mov.b @r3, r0
     mov.b r0, @(8, r1)
+    /* == Ultimate: attract_random == */
+    mov.b @(12, r3), r0  /* the clock's minute */
+    mov.b r0, @(10, r1)
+    mov.b @(14, r3), r0  /* and second */
+    mov.b r0, @(11, r1)
     bra .L_0600C37E
     mov.b r13, @r2
     .2byte 0xFFFF

@@ -75,7 +75,8 @@ https://github.com/user-attachments/assets/2fed5d19-1d48-43ca-b55b-60a1d5fdcb87
 Daytona USA's title screen is back, and so is its attract mode! Leave the
 game alone and the original demo plays, song and camera work included,
 across all three of Daytona USA's courses. You can switch back to Circuit
-Edition's attract mode any time with Options > Sound > ATTRACT.
+Edition's attract mode any time with Options > Ultimate Settings, or have the
+game pick one at random each time.
 
 https://github.com/user-attachments/assets/d05e6607-a084-4dff-b7e8-08b329be97cb
 

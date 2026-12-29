@@ -368,17 +368,10 @@ lap_done:
     bf .L_0602BD7A
     mov #0x2, r5
 .L_0602BD7A:
-    /* In the arcade mode the coach called the lap with the time it gave (coach_time) */
-    mov.l .L_SHARED_MODE_lap_voice, r3
-    mov.b @r3, r0
-    tst r0, r0
-    bt .L_0602BDA0
     extu.b r5, r4
-    tst r4, r4
-    bt .L_0602BDA0
     mov.l .L_coach_lap, r2
     jsr @r2
-    nop
+    mov r14, r5
 .L_0602BDA0:
     add #0xC, r15
     lds.l @r15+, macl
@@ -410,5 +403,3 @@ lap_done:
     .4byte HUD_ON
 .L_coach_lap:
     .4byte coach_lap
-.L_SHARED_MODE_lap_voice:
-    .4byte SHARED_MODE

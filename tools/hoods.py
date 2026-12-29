@@ -48,6 +48,7 @@ import car_art as cp  # noqa: E402
 import car_convert as cc  # noqa: E402
 import jobs  # noqa: E402
 import liveries  # noqa: E402
+import team_liveries  # noqa: E402
 
 # CCE's hood files, by car from 0 (the secret car's last)
 CCE_FILES = ['HORNET', 'GALLOP', 'MAX', 'PHENIX', 'ORIOLE', 'MAGIC', 'WOLF', 'BALANCE', 'OLD_DAYT']
@@ -77,7 +78,6 @@ SS = 4                                  # rays a pixel, each way
 # the four pictures: the sides crumpled, each with its folds' seed (the
 # right's alone the left's mirrored)
 DAMAGE = ((), (('left', 1), ('right', 3)), (('left', 2),), (('right', 2),))
-ART_SCALE = 4                           # the '95 art drawn this many times finer
 
 
 # ---------------------------------------------------------------- CCE's files
@@ -508,9 +508,8 @@ def car_files(job):
     if car == DUSA_CAR:
         texes = [cp.textures(src.texpl, manual) for manual in (0, 1)]
     else:
-        art = liveries.ninety_five_art(car, src, ART_SCALE, smooth=True)
-        paint = liveries.NINETY_FIVE[car](src)
-        texes = [cp.paint_textures(paint, manual, art[manual]) for manual in (0, 1)]
+        paint = team_liveries.paint(car, src)
+        texes = [cp.paint_textures(paint, manual, team_liveries.smooth(paint, manual)) for manual in (0, 1)]
     dash = DASH.get(car, CCE_FILES[car - 1])
     out = []
     for gear, hoods in zip('AM', hood_pictures(poly, texes)):

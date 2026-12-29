@@ -42,6 +42,7 @@ import numpy as np
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, 'tools'))
+import emulators  # noqa: E402
 import logcap  # noqa: E402
 import record_replay  # noqa: E402
 
@@ -78,9 +79,9 @@ class Mednafen:
                 open(os.path.join(HOME, 'firmware', n), 'wb').write(open(os.path.join(src, 'firmware', n), 'rb').read())
         env = dict(os.environ, MEDNAFEN_HOME=HOME, MEDNAFEN_ALLOWMULTI='1')
         self.err = open(os.path.join(IPC, 'stderr.txt'), 'w')
-        self.proc = subprocess.Popen([EXE, '--sound', '0', '-cd.image_memcache', '1'] + CALIBRATED +
-                                     ['--automation', IPC, os.path.abspath(cue)],
-                                     stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=self.err, env=env)
+        self.proc = emulators.start([EXE, '--sound', '0', '-cd.image_memcache', '1'] + CALIBRATED +
+                                    ['--automation', IPC, os.path.abspath(cue)], 'vdp1_lap',
+                                    stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=self.err, env=env)
         logcap.watch(self.proc, self.err.name)
         record_replay.seq = int.from_bytes(os.urandom(3), 'big')
         time.sleep(4)

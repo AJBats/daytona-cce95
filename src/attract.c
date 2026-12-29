@@ -22,7 +22,7 @@
 typedef struct {
     short time;
     signed char pcar, tcar;
-    int jump;
+    int jump;       /* time -1: the keyframe to go to; else the course's near distance until the next one, 0 a race's */
     int pos[3], tgt[3];
 } kf_t;
 
@@ -58,6 +58,12 @@ typedef struct {
 #define CCE_TICK (*(volatile unsigned short *)RACE_VAR_ATTRACT_TICKS)   /* CCE's attract tick: the title at 1407 */
 #define AI_HOLD (*(volatile int *)(RACE_AI_HOLD | 0x20000000))   /* patches/attract.s: CCE's AI update keeps the placed cars */
 #define COURSE_LIST (*(short *volatile *)(RACE_COURSE_LIST | 0x20000000))    /* patches/course_list.s: the course blocks to draw */
+/* where a race's near distance is, how close to the camera the course's polygons are cut: the drawing's, on
+ * the slave too (which purges its cache first), and patches/course_list.s's */
+#define NEAR (*(int *)RACE_COURSE_NEAR)
+#define NEAR_SLAVE (*(int *)RACE_COURSE_NEAR_SLAVE)
+#define NEAR_LIST (*(int *)RACE_COURSE_NEAR_LIST)
+#define RACE_NEAR 0x00014000    /* 1.25 units: DUSA's cameras skim the road, and see the sky where it is cut there */
 #define PAD_PRESSED (*(volatile unsigned short *)MAIN_pads_pressed)  /* player 1's buttons pressed this frame */
 #define MUSIC_FADE (*(volatile unsigned char *)MAIN_cd_fade_state)    /* the kernel's CD audio fade: 0 none */
 #define cd_volume ((void (*)(int level))MAIN_set_cd_volume)          /* CD audio volume, level 0 (silent) to 7 */
@@ -432,6 +438,7 @@ static void camera(void)
         dusa_tick();
     cars_place(frac(frames % 3, 3));
     k0 = &kfs[kf];
+    NEAR = NEAR_SLAVE = NEAR_LIST = k0->jump ? k0->jump : RACE_NEAR;
     k1 = next_kf(kf);
     span = 3 * (k1->time - k0->time);
     f = span > 0 ? frac(3 * (dtime - k0->time) + frames % 3, span) : 0;

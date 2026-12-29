@@ -48,6 +48,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(__file__))
 import liveries  # noqa: E402
+import team_liveries  # noqa: E402
 import jobs  # noqa: E402
 import rebake  # noqa: E402
 
@@ -235,9 +236,9 @@ def check_bodies():
             break
         table += int(line.split()[1], 16).to_bytes(2, 'big')
     chosen = {car + 1 for car, kind in enumerate(table) if kind == 1}
-    if chosen != {1} | set(liveries.NINETY_FIVE):
+    if chosen != {1} | set(team_liveries.CARS):
         sys.exit(f'{label} cars {sorted(chosen)} have a choice of body, '
-                 f'tools/liveries.py paints {sorted(liveries.NINETY_FIVE)} and the Hornet')
+                 f'tools/team_liveries.py paints {sorted(team_liveries.CARS)} and the Hornet')
 
 
 # 1P: the body, and the damaged body in damage states 1-3
@@ -252,7 +253,7 @@ def car_files(job):
     src, cce, car = job
     sources = liveries.Sources(src, cce)
     poly = open(os.path.join(src, 'POLYGON.BIN'), 'rb').read()
-    paint = liveries.NINETY_FIVE[car](sources) if car else liveries.gallop(sources.texpl)
+    paint = team_liveries.paint(car, sources) if car else liveries.gallop(sources.texpl)
     out = []
     for base, sized_as in KINDS:
         orig = open(os.path.join(cce, 'DAYTONA', sized_as + '.MDL'), 'rb').read()
@@ -272,7 +273,7 @@ def main():
     src, cce, dst = sys.argv[1], sys.argv[2], sys.argv[3]
     os.makedirs(os.path.join(dst, 'DAYTONA'), exist_ok=True)
     names = []
-    cars = [0, *liveries.NINETY_FIVE]
+    cars = [0, *team_liveries.CARS]
     made = jobs.run(car_files, [(src, cce, car) for car in cars])
     # every paint gives the same MDL, so only the Gallop's is written
     for kind, (base, _) in enumerate(KINDS):
