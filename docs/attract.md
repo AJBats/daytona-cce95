@@ -616,7 +616,18 @@ race's setup of the camera comes first (below). The next demo always loads RACE.
 of DEMOTTL.BIN puts in its own song, tick and title, so nothing of one attract is left for the other.
 RANDOM itself is a byte of its own, 002FD763: the choice's place in the save is a single bit.
 The seed is the minute and second of the console's clock at power-on, and the CPU's free timer goes into
-it at each pick.
+it at each pick. The odds are even: over every minute and second, half the first picks are each one's. But
+even odds give streaks, five or more of one in a third of all sittings of 14 demos (Alan had two in a row,
+2026-12-28), so the same one never comes more than twice in a row (attract_run keeps the last pick and its
+run). The demo and its song stay together: CCE's demo is 25 s longer than DUSA's song, and DUSA's demo would
+cut CCE's song off (Alan, 2026-12-28: no mixing).
+
+The title after CCE's demo stays up as long as DUSA's, 10 s (2026-12-29). From 2026-10-30 it was gone after
+3 s, with the song cut off: CCE's title comes at tick 2310, and the race's timeout at tick 2400, set for
+DUSA's demo, had been left in place. CCE's half of DEMOTTL.BIN now puts CCE's timeout (0xAC8) back too, so
+title_tick ends the title. CCE's song fades out as it does. Measured from boot, frames from the title's tick
+to the next program: 208 before, 632 now, 640 after DUSA's demo. Seaside Galaxy's 3 s more are for DUSA's
+demo only, which is that much shorter there.
 
 ## CCE's camera in CCE's demos (2026-11-01)
 

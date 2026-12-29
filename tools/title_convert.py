@@ -74,7 +74,8 @@ SWITCH = [(0x060294E8, 4),          # the attract's song: track 32 (DUSA's) or 1
 CCE_TITLE_BLOCKS = (STAGE, CODE, CRAM)  # CCE's CIRCUIT EDITION title: chars, map, palettes
 CCE_SWITCH = [(0x060294E8, 4),      # CCE's attract: its song (track 18),
               (0x060285AC, 4),      # its demo's tick (06031DFA),
-              (0x06031EB4, 4)]      # and its title at its tick 0x906 (77 s, 06031EB6)
+              (0x06031EB4, 8)]      # and its title at its tick 0x906 (77 s, 06031EB6), with its timeout 15 s later
+                                    # (0xAC8, 06031EBA), past the 10 s that title_tick gives DUSA's title
 
 
 def title_map(scroll, at, palette):
@@ -107,8 +108,8 @@ def race_bytes(race, at, n):
 def cce_half(original, vanilla, ours, title):
     """CCE's attract: CCE's own blocks but its title's (CCE_TITLE_BLOCKS), DUSA's
     title (blocks title) in their place, which shows after either attract,
-    and blocks that put CCE's song, demo tick and the tick its title comes
-    at back in RACE.BIN."""
+    and blocks that put CCE's song, demo tick, the tick its title comes at
+    and its timeout back in RACE.BIN."""
     count = struct.unpack_from('>I', original, 0)[0]
     pairs = [struct.unpack_from('>II', original, 4 + 8 * k) for k in range(count)]
     blocks, at = list(title), 4 + 8 * count
