@@ -6,8 +6,8 @@ usage: song_pictures.py <cce extracted dir> <out dir> [95|original]
   version of The King of Speed, Let's Go Away and Sky High, as for tools/options_sound.py.
 
 The names are the ones Options > Sound shows, bare of "(remix)" where that page shows them so, in the
-lettering of the course names above them (tools/course_lettering.py), with an L and an R for the marks
-beside them. One too long for its place is narrowed to it. The colours are laid out as the course names'
+lettering of the course names above them (tools/course_lettering.py), with an arrow for either side of
+them, L and R built in. One too long for its place is narrowed to it. The colours are laid out as the course names'
 are, so the course select's palettes fit them.
 
 The block follows the cars' end tag, which the word at PICS95.BIN +48 points at:
@@ -48,7 +48,7 @@ def block(cce, music, at):
     """The block for the disc's version of the songs, to be loaded at `at`."""
     lettering = Lettering(cce)
     names = [lettering.name(text_of(*what), NAME_CELLS) for what, _ in bgm_list(music)[:SONGS]]
-    marks = [lettering.name(m) for m in MARKS]
+    marks = [lettering.arrow(m, m == 'L') for m in MARKS]
     assert max(n.shape[1] for n in names) <= 8 * NAME_CELLS
     assert max(m.shape[1] for m in marks) <= 8 * MARK_CELLS, [m.shape for m in marks]
     pictures = names + marks

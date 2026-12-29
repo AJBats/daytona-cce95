@@ -57,6 +57,28 @@ PLATE = 3.0                             # how far the plate reaches from the ink
 FINE = 8                                # the drawing's steps in a pixel
 # palette entry: how light the ink is; how much of the plate covers the page
 INK = {1: 1, 2: 26 / 31, 3: 23 / 31, 4: 19 / 31, 5: 14 / 31, 6: 10 / 31, 7: 7 / 31, 11: 4 / 31}
+# an arrow's triangle in its 24x24 picture, pointing left: tip and base columns, top and bottom lines
+ARROW = (2, 22, 2, 22)
+ARROW_LETTERS = {'L': """###....
+                         ###....
+                         ###....
+                         ###....
+                         ###....
+                         ###....
+                         ###....
+                         #######
+                         #######""",
+                 'R': """######.
+                         #######
+                         ###.###
+                         ###.###
+                         ######.
+                         ######.
+                         ###.###
+                         ###.###
+                         ###.###"""}
+ARROW_LIGHT = (1, 17 / 31)              # its ink at the top and at the bottom
+ARROW_PLATE = 2.0
 EDGE = {0: 0, 9: .18, 10: .36, 12: .55, 13: .73, 14: .91, 15: 1}
 
 
@@ -134,17 +156,36 @@ class Lettering:
                 out = new
         return out
 
+    @classmethod
+    def arrow(cls, letter, left):
+        """A shaded triangle pointing left or right with the letter cut out of it, 3 cells wide."""
+        tip, base, top, bottom = ARROW
+        im = Image.new('L', (24 * FINE, 24 * FINE))
+        ImageDraw.Draw(im).polygon([(tip * FINE, (top + bottom) / 2 * FINE), (base * FINE, top * FINE),
+                                    (base * FINE, bottom * FINE)], fill=255)
+        ink = resized(np.asarray(im) / 255, 24, 24)
+        shape = ink if left else ink[:, ::-1]
+        cut = np.array([[ch == '#' for ch in row.strip()] for row in ARROW_LETTERS[letter].split('\n')])
+        h, w = cut.shape
+        x = base - 2 - w if left else 24 - base + 2
+        y = (top + bottom - h) // 2
+        ink = shape * np.linspace(*ARROW_LIGHT, 24)[:, None]
+        ink[y:y + h, x:x + w][cut] = 0
+        return cls.plated(ink, 0, ARROW_PLATE, shape)
+
     @staticmethod
-    def plated(ink):
-        """The ink on its plate, as palette entries, 4 columns either side."""
-        ink = np.pad(ink, ((0, 0), (4, 4)))
+    def plated(ink, sides=4, plate=PLATE, shape=None):
+        """The ink on its plate, as palette entries, `sides` columns either side; the plate goes round
+        `shape` where the ink itself is shaded or has something cut out of it."""
+        ink = np.pad(ink, ((0, 0), (sides, sides)))
+        shape = ink if shape is None else np.pad(shape, ((0, 0), (sides, sides)))
         h, w = ink.shape
         s = 4
-        fine = np.pad(resized(ink, w * s, h * s) > .5, s * 4)
+        fine = np.pad(resized(shape, w * s, h * s) > .5, s * 4)
         cover = np.zeros((h * s, w * s))
         for dy in range(-4 * s, 4 * s + 1):
             for dx in range(-4 * s, 4 * s + 1):
-                a = PLATE + .5 - np.hypot(dx, dy) / s
+                a = plate + .5 - np.hypot(dx, dy) / s
                 if a > 0:
                     part = fine[4 * s + dy:][:h * s, 4 * s + dx:4 * s + dx + w * s]
                     np.maximum(cover, part * min(1, a), out=cover)
@@ -166,6 +207,7 @@ def main():
     texts = sys.argv[3:]
     imgs = [lettering.words['national'], np.roll(lettering.name('National Park Speedway'), -1, 0),
             lettering.words['three'], lettering.name('Three Seven Speedway')]
+    imgs += [lettering.arrow('L', True), lettering.arrow('R', False)]
     for t in texts:
         imgs.append(lettering.name(t))
         print(f'{imgs[-1].shape[1] // 8:3} cells  {t}')

@@ -1,5 +1,6 @@
     /* == Ultimate: course_song == */
-/* draw_course_song: the name of the course's song under the list of courses, between L and R. Its
+/* draw_course_song: the name of the course's song under the list of courses, between the L and R
+ * arrows. Its
  * pictures follow the cars' in PICS95.BIN (tools/song_pictures.py); without them it draws nothing. */
     .global draw_course_song
 draw_course_song:
@@ -29,12 +30,12 @@ draw_course_song:
     mov #0x34, r7
     add #0x8, r15
     mov #0xD, r4
-    mov.w .L_dim_draw, r6
+    mov.w .L_palette_draw, r6
     mov.w .L_chars_l_draw, r7
     bsr draw_song_picture
     mov #0x2D, r5
     mov #0xE, r4
-    mov.w .L_dim_draw, r6
+    mov.w .L_palette_draw, r6
     mov.w .L_chars_r_draw, r7
     bsr draw_song_picture
     mov #0x51, r5
@@ -54,7 +55,7 @@ draw_course_song:
     mov #0x21, r5
     sub r0, r5
     shlr r5
-    mov.w .L_name_palette_draw, r6
+    mov.w .L_palette_draw, r6
     mov.w .L_chars_name_draw, r7
     bsr draw_song_picture
     add #0x30, r5
@@ -103,9 +104,7 @@ draw_song_picture:
     mov.l @r15+, r12
     rts
     mov.l @r15+, r13
-.L_dim_draw:
-    .2byte 0x0090
-.L_name_palette_draw:
+.L_palette_draw:
     .2byte 0x00B0
 .L_chars_l_draw:
     .2byte 0x5000

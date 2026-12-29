@@ -99,6 +99,7 @@
     .include "src/menu/select/draw_course_song.s"
     .include "src/menu/select/course_song_step.s"
     .include "src/menu/select/close_course_song.s"
+    .include "src/menu/select/clear_course_song.s"
     .include "src/menu/select/draw_course_times.s"
     .include "src/menu/select/draw_course_names.s"
     .include "src/menu/select/load_course_picture.s"
