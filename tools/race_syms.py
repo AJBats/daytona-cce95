@@ -54,7 +54,7 @@ NAMES = {
 # from source: (its label in src/race, how far past it). tools/apply_patches.py goes by these.
 PATCHED = {
     0x060320AA: ('ending_start', 0xE),
-    0x06032EB6: ('results_screen_start', 0x72),
+    0x06032EB6: ('results_screen_start', 0x78),
     0x06033434: ('.L_06033422', 0x12),
     0x06033660: ('check_all_courses_won', 0xA),
     0x06033678: ('check_all_courses_won', 0x22),

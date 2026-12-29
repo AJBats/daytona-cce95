@@ -107,7 +107,7 @@ results_screen_step:
     jsr @r3
     nop
     mov.w @r14, r0
-    cmp/eq #0x28, r0
+    cmp/eq #0x33, r0  /* ours: the place comes when 95 says it, 1.7 s after "You placed" began. CCE had tick 40 */
     bf .L_0603343E
     mov #0x0, r5
     mov.l .L_pool_06033590, r2

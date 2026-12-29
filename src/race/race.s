@@ -229,10 +229,6 @@
     .include "src/race/hud/goal_letters_start.s"
     .include "src/race/hud/goal_letters_step.s"
     .include "src/race/hud/goal_letters_draw.s"
-    .include "src/race/hud/game_over_letters_start.s"
-    .include "src/race/hud/game_over_letters_step.s"
-    .include "src/race/hud/game_over_letters_finish.s"
-    .include "src/race/hud/letter_corners.s"
     .include "src/race/race/results_screen_start.s"
     .include "src/race/race/save_result.s"
     .include "src/race/race/save_result_and_record.s"
@@ -695,6 +691,7 @@
     .include "src/race/ai/arcade_ai_calls.s"
     .include "build/race/arcade_ai.s"
     .include "build/race/coach.s"
+    .include "build/race/game_over_letters.s"
 
 /* The tables stand right behind the code. The race's variables stay at 06051608, as CCE's did, as long as code and
  * tables leave room (src/race/race.ld). */

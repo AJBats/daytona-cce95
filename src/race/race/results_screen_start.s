@@ -24,6 +24,11 @@ results_screen_start:
     mov.l .L_pool_06032F5C, r2
     jsr @r2
     nop
+    /* == Ultimate: game_over_letters == */
+    /* All that comes from the disc comes before the page shows */
+    mov.l .L_results_sounds_at, r2
+    jsr @r2
+    nop
     mov #0x4, r7
     mov.l .L_pool_06032F68, r5
     mov.l .L_SCENE_TICKS_06032F60, r4
@@ -289,9 +294,6 @@ results_screen_start:
     mov #0x3, r2
     mov.b r2, @r4
 .L_06033064:
-    mov.l .L_pool_060330A8, r2
-    jsr @r2
-    mov #0x7, r4
     mov #0x4, r6
     lds.l @r15+, macl
     mov #0x0, r5
@@ -326,7 +328,7 @@ results_screen_start:
     .4byte SHARED_CAR_1
 .L_pool_060330A4:
     .4byte SHARED_WON_CAR_9
-.L_pool_060330A8:
-    .4byte main_load_sounds
+.L_results_sounds_at:
+    .4byte results_sounds
 .L_pool_060330AC:
     .4byte main_start_song
