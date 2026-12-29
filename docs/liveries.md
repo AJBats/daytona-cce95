@@ -232,6 +232,8 @@ cars go on a diet?
 - **A linked race with another choice on each console** stays in step: raced with the paint alone (2026-12-28), the players' and the
   computer's cars were in the same places on all 326 ticks compared on Desert City and all 700 on Three Seven. Compare it with a sample
   every frame: one a tick can catch a console between the players' step and the computer's cars', which looks like a tick's lead.
+  With DUSA's cars on both consoles (2026-12-28, Desert City): the same on all 825 ticks compared, no list late, and the cars'
+  pictures in VDP1's memory untouched over the race.
 - **Speed.** The same drive with each, in Mednafen with the Saturn's timing (tools/cpu_med.py): Three Seven 400 ticks, Desert City
   and Sea-Side 250 each. VDP1's share of a frame, CCE's cars then DUSA's: 80.4 and 80.2%, 71.7 and 71.7%, 61.0 and 61.0%. No tick was late
   with either. Lists drawn late on Three Seven: 10 and 11. The Saturn hasn't run it.
