@@ -37,6 +37,7 @@ TABLES = [(0x06035314, 0x0603533C), (0x0604D1CC, 0x0604D380), (0x0604D3C0, 0x060
           (0x0603631C, 0x06036354)]     # the wheel's gains, over the core step 0604D434 still names
 # Where two blocks of data meet that may be moved apart
 SPLITS = (0x06043C20, 0x0604F684,
+          0x06043CC0,       # course_list's constants end, one of which the attract writes; the next patch's follow
           0x06034D6C,       # the lens the camera writes ends (its own word, before the first car's constants)
           0x0602F7BE,       # the title's shake ends; a word of CCE's nothing loads follows
           0x06032AAC,       # the gas pedal's count of ticks ends; a pointer nothing loads follows
