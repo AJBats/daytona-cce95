@@ -133,7 +133,7 @@ draw_ai_car:
 .L_pool_06040C7C:
     .4byte AI_WHEEL_TEXTURE
 .L_pool_06040C80:
-    .4byte WHEEL_PICTURE
+    .4byte AI_GLASS_PICTURE
 .L_06040C84:
     mov #0x32, r0
     swap.w r0, r0
