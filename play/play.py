@@ -4,7 +4,8 @@ usage: play.py eu|na [--check]
 
 Mednafen gets a home of its own, build/play/REGION, with the settings and the BIOS of ~/.mednafen copied in at each
 start: it keeps the region it was given, and that must not end up in the usual settings. Records and options
-saved in the game stay in that home. --check starts it unseen and silent, prints what the console says, and quits.
+saved in the game stay in that home. --check starts it unseen and silent, prints what the console says, and quits: a test, so only with ONPRIME=here
+(tools/emulators.py).
 """
 import ctypes
 import os
@@ -15,6 +16,7 @@ import time
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, 'tools'))
+import emulators  # noqa: E402
 import record_replay  # noqa: E402
 
 EXE = os.path.join(ROOT, 'tools', 'mednafen', 'mednafen_gcc494.exe')
@@ -23,6 +25,8 @@ CUE = os.path.join(ROOT, 'build', 'disc', 'cce.cue')
 
 def main():
     region, check = sys.argv[1], '--check' in sys.argv
+    if check:
+        emulators.only_with_leave('play.py --check')
     usual = os.path.expanduser('~/.mednafen')
     home = os.path.join(ROOT, 'build', 'play', region)
     ipc = os.path.join(home, f'ipc{os.getpid()}')

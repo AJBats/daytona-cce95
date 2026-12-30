@@ -22,6 +22,9 @@ class Case(unittest.TestCase):
             p = mock.patch.object(em, name, value)
             p.start()
             self.addCleanup(p.stop)
+        here = mock.patch.dict(os.environ, ONPRIME='here')
+        here.start()
+        self.addCleanup(here.stop)
         em._mine.running = []
         self.procs, self.threads = [], []
         self.addCleanup(self.end)
@@ -59,6 +62,18 @@ class Case(unittest.TestCase):
         while not what() and time.time() < end:
             time.sleep(0.05)
         self.assertTrue(what())
+
+    def test_none_starts_here_without_leave(self):
+        for value in ('', 'no'):
+            with mock.patch.dict(os.environ, ONPRIME=value), mock.patch.object(em.subprocess, 'Popen') as popen:
+                for begin in (lambda: em.start(SLEEP, 'x'), lambda: em.together(2, 'x').__enter__()):
+                    with self.assertRaises(SystemExit) as e:
+                        begin()
+                    self.assertEqual(e.exception.code, em.NO_RESULT)
+                popen.assert_not_called()
+                em.start(SLEEP, 'a window', played=True)
+                popen.assert_called_once()
+        self.assertEqual(self.held(), (0, 0))
 
     def test_a_worktree_has_three(self):
         first = [self.start(f'n{i}') for i in range(3)]

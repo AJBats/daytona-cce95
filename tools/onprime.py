@@ -1,17 +1,17 @@
 """Runs an emulator test on Prime, the testing PC, instead of here, and lays its results in this checkout as
 if it had run here (docs/prime.md). The long tools do it by themselves: their last lines call
 
-    onprime.run(main, places=2, ...)        what the command line asks for, on Prime; main() here when that isn't possible
+    onprime.run(main, places=2, ...)        what the command line asks for, on Prime
 
 and any other script of the checkout goes there with
 
     onprime.py [--places N] [--minutes N] [--ram MB] [--results MB] [--with PATH ...] SCRIPT [ARGS ...]
 
-It runs here instead, and says why, when Prime is off, has no room for WAIT minutes or can't run the job, when the script lacked a
-file there, and when an argument names a place outside this checkout to write to. A test that fails on Prime has failed: it doesn't run again here. The last
-line says which PC ran it, and build/onprime.log keeps that line for every run.
+It never runs here by itself: this is the PC Alan plays on. It waits for a place on Prime, up to WAIT minutes, and when there is none by
+then, or Prime is off or can't run the job, or the script lacked a file there, it says so and ends with exit code 75: no result, not a
+failed test. A test that fails on Prime has failed. The last line says how it went, and build/onprime.log keeps that line for every run.
 
-In the environment: ONPRIME=no runs here without asking, ONPRIME=only never does, ONPRIME_WAIT=MINUTES another wait.
+In the environment: ONPRIME=here runs it on this PC, only when Alan has said yes to that; ONPRIME_WAIT=MINUTES another wait.
 ONPRIME_LOG=FILE is another file for that line: the tests' own.
 
 What is sent: the tools, src, the programs built (their labels), the bot's lines, the emulators, Mednafen's settings and BIOS,
@@ -34,9 +34,10 @@ import zipfile
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import homerig  # noqa: E402
+from emulators import NO_RESULT  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-WAIT = 10                       # minutes in Prime's queue before the test runs here
+WAIT = 240                      # minutes in Prime's queue before it gives up
 LOG = os.environ.get('ONPRIME_LOG') or os.path.join(ROOT, 'build', 'onprime.log')
 LOOK, MISSES = 5, 60            # seconds between looks for a result whose client stopped, and the looks in a row that may fail
 CANNOT = {75: 'it had no room', 77: 'it had trouble of its own', 78: 'it refused the job'}
@@ -53,8 +54,8 @@ WORDS = ('CPU_MED_SLOW', 'BOT_MDFN_ARGS', 'COURSE_LISTS')      # and the others
 FOLDER_MB = 300                 # the largest folder an argument sends
 
 
-class Here(Exception):
-    """Why a test has to run on this PC."""
+class NotRun(Exception):
+    """Why Prime gave no result."""
 
 
 def rel(path):
@@ -99,7 +100,7 @@ class Parcel:
         if os.path.isdir(path):
             found = list(under(path))
             if sum(os.path.getsize(p) for p in found) > FOLDER_MB * 1e6 and not any(p.endswith('.cue') for p in found):
-                raise Here(f'{path} is a large folder')
+                raise NotRun(f'{path} is a large folder')
             for p in found:
                 self.add(p, to + '/' + os.path.relpath(p, path).replace(os.sep, '/'))
         elif path.lower().endswith('.cue'):
@@ -129,13 +130,13 @@ def argument(parcel, arg):
     if os.path.exists(arg):
         r = rel(arg)
         if os.path.isdir(arg) and r is None and not any(p.endswith('.cue') for p in os.listdir(arg)):
-            raise Here(f'{arg} is outside this checkout')      # to write to, more likely than to read
+            raise NotRun(f'{arg} is outside this checkout')      # to write to, more likely than to read
         if r == '.':
             return arg
         return parcel.give(arg)
     r = rel(arg)
     if r is None:
-        raise Here(f'{arg} is outside this checkout')
+        raise NotRun(f'{arg} is outside this checkout')
     return r
 
 
@@ -177,7 +178,7 @@ def job(script, args, folder, places, minutes, ram, disk, results, extra=()):
         if os.environ.get(k):
             there = os.path.exists(os.environ[k])       # if not, a home the test makes itself
             if not there and not rel(os.environ[k]):
-                raise Here(f'{k} names no file')
+                raise NotRun(f'{k} names no file')
             env[k] = '{work}/' + (parcel.give if there else rel)(os.environ[k])
     for e in EMULATORS:
         if os.path.exists(os.path.join(ROOT, e)):
@@ -242,7 +243,7 @@ def send(prime, path, out, wait, minutes):
             return r.returncode
         missed = 0 if 'that job is' in r.stderr else missed + 1         # it still waits or runs
         time.sleep(LOOK)
-    subprocess.run([sys.executable, '-I', prime, 'cancel', job_id])     # it is to run here instead
+    subprocess.run([sys.executable, '-I', prime, 'cancel', job_id])     # nobody waits for it any more
     return 77
 
 
@@ -268,25 +269,25 @@ def bring(out):
 
 
 def there(script, args, **limits):
-    """The script's exit code from Prime. Here, when it couldn't run there."""
+    """The script's exit code from Prime. NotRun, when it couldn't run there."""
     share = os.environ.get('PRIME_SHARE')
     if not share:
         try:
             share = homerig.setting('prime_share')
         except SystemExit as e:
-            raise Here(e) from None
+            raise NotRun(e) from None
     prime = os.path.join(share, 'prime.py')
     if not answers(share):
-        raise Here('Prime is off')
+        raise NotRun('Prime is off')
     if not os.path.exists(prime):
-        raise Here('Prime\'s share does not open: is this PC signed in to it?')
+        raise NotRun('Prime\'s share does not open: is this PC signed in to it?')
     what = ' '.join([rel(script)] + args)
     wait = float(os.environ.get('ONPRIME_WAIT') or WAIT)
     with tempfile.TemporaryDirectory(prefix='onprime_') as folder:
         try:
             spec = job(script, args, folder, **limits)
         except OSError as e:
-            raise Here(f'a file it needs isn\'t there: {e}') from None
+            raise NotRun(f'a file it needs isn\'t there: {e}') from None
         out = os.path.join(ROOT, 'build', 'scratch', 'onprime', f'{spec["name"]}_{time.strftime("%m%d_%H%M%S")}_{os.getpid()}')
         os.makedirs(out)
         path = os.path.join(folder, 'job.json')
@@ -294,15 +295,15 @@ def there(script, args, **limits):
             json.dump(spec, f, indent=1)
         code = send(prime, path, out, wait, limits['minutes'])
     if code in CANNOT:
-        raise Here(f'Prime can\'t: {CANNOT[code]}')
+        raise NotRun(f'Prime can\'t: {CANNOT[code]}')
     printed = os.path.join(out, 'output.txt')
     if os.path.exists(printed):
         with open(printed, encoding='utf-8', errors='replace') as f:
             text = f.read()
         print(text, end='', flush=True)
         lacked = re.search('.*(FileNotFoundError|ModuleNotFoundError|not unpacked).*', text)
-        if code == 1 and lacked:            # if the test itself is at fault, it says the same here
-            raise Here(f'it lacked something there: {lacked.group().strip()}')
+        if code == 1 and lacked:            # or the test itself is at fault: the text above shows which
+            raise NotRun(f'it lacked something there: {lacked.group().strip()}')
     if code == 130:
         note(f'cancelled on Prime: {what}')
         return code
@@ -318,6 +319,15 @@ def there(script, args, **limits):
     return code
 
 
+def sent(script, args, **limits):
+    """The script's exit code from Prime, or NO_RESULT when it gave none."""
+    try:
+        return there(script, args, **limits)
+    except NotRun as why:
+        note(f'did not run ({why}): {" ".join([rel(script)] + args)}. No result, and it doesn\'t run on this PC by itself (docs/prime.md)')
+        return NO_RESULT
+
+
 def run(main, only=(), places=1, minutes=120, ram=1000, disk=600, results=150, extra=()):
     """main(), or this script with its command line on Prime. only: the first arguments that mean a long run (others stay
     here). places: the emulators it runs at once, or a function of the arguments. ram: MB for each. extra: what else it reads of
@@ -325,22 +335,10 @@ def run(main, only=(), places=1, minutes=120, ram=1000, disk=600, results=150, e
     script, args = os.path.abspath(sys.argv[0]), sys.argv[1:]
     how = os.environ.get('ONPRIME', '')
     asked = not args or {'-h', '--help'} & set(args) or only and args[0] not in only
-    if 'PRIME_JOB' in os.environ or how == 'no' or asked:
+    if 'PRIME_JOB' in os.environ or how == 'here' or asked:
         return main()
-    try:
-        n = places(args) if callable(places) else places
-        code = there(script, args, places=n, minutes=minutes, ram=ram, disk=disk, results=results, extra=extra)
-    except Here as why:
-        if how == 'only':
-            sys.exit(f'onprime: {why}, and ONPRIME=only')
-        what = f'on {socket.gethostname()}, not on Prime ({why}): {" ".join([rel(script)] + args)}'
-        note('runs ' + what)
-        try:
-            return main()
-        except SystemExit as e:
-            note(f'ran {what}: exit {e.code or 0}')
-            raise
-    sys.exit(code)
+    n = places(args) if callable(places) else places
+    sys.exit(sent(script, args, places=n, minutes=minutes, ram=ram, disk=disk, results=results, extra=extra))
 
 
 def command():
@@ -356,17 +354,11 @@ def command():
     a = ap.parse_args()
     if not rel(a.script):
         ap.error('the script has to lie in this checkout, build/scratch for one')
-    try:
-        sys.exit(there(os.path.abspath(a.script), a.args, places=a.places, minutes=a.minutes, ram=a.ram, disk=a.disk,
-                       results=a.results, extra=[os.path.abspath(p) for p in a.extra]))
-    except Here as why:
-        if os.environ.get('ONPRIME') == 'only':
-            sys.exit(f'onprime: {why}, and ONPRIME=only')
-        what = f'on {socket.gethostname()}, not on Prime ({why}): {" ".join([rel(a.script)] + a.args)}'
-        note('runs ' + what)
-        code = subprocess.run([sys.executable, a.script] + a.args, env=dict(os.environ, ONPRIME='no')).returncode
-        note(f'ran {what}: exit {code}')
-        sys.exit(code)
+    script = os.path.abspath(a.script)
+    if os.environ.get('ONPRIME') == 'here':
+        sys.exit(subprocess.run([sys.executable, script] + a.args).returncode)
+    sys.exit(sent(script, a.args, places=a.places, minutes=a.minutes, ram=a.ram, disk=a.disk, results=a.results,
+                  extra=[os.path.abspath(p) for p in a.extra]))
 
 
 if __name__ == '__main__':
