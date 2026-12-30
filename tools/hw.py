@@ -51,7 +51,8 @@ needs the lock held under that name, unless test does it all for you:
 Exits with 1 if the plug doesn't answer or the reading isn't what it should
 be. The plug is a Shelly Plug US Gen4 on the home network. Windows finds its
 name (mDNS) only most of the time, so its address is kept beside the lock
-(tomb_hw_plug.json in %LOCALAPPDATA%) and checked by the plug's own id; when
+(tomb_hw_plug.json in %LOCALAPPDATA%) and checked by the plug's own id, which
+~/.saturn-rig.json gives (tools/homerig.py: never in the repository); when
 neither that address nor the name answers, the home network is searched for it,
 and a call that fails is tried again before giving up.
 OBS holds the capture card, so pictures come through its WebSocket server
@@ -81,8 +82,9 @@ import urllib.error
 import urllib.parse
 import urllib.request
 
-PLUG = 'shellyplugusg4-e8f60a7d5608.local'
-PLUG_ID = 'shellyplugusg4-e8f60a7d5608'     # what the plug says it is (Shelly.GetDeviceInfo)
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import homerig  # noqa: E402
+
 PLUG_CACHE = os.path.expandvars(r'%LOCALAPPDATA%\tomb_hw_plug.json')   # its last address, for every project
 PLUG_TRIES = 4      # calls before giving up; from the third on, the plug is looked for again
 
@@ -95,8 +97,6 @@ OBS_CONFIG = os.path.expandvars(r'%APPDATA%\obs-studio\plugin_config\obs-websock
 OBS_CAPTURE_KIND = 'dshow_input'    # OBS's Video Capture Device
 RELEASE_S = 30      # how long a stopped recording's file gets to be let go
 
-MUX_SERIAL = b'DP04I386'        # the SD mux's FTDI chip
-CARD_READER = '000000264001'    # the serial Windows shows for the mux's card reader
 FT_OPEN_BY_SERIAL = 1
 FT_CBUS_BITBANG = 0x20
 CARD_MOVE_S = 15    # how long Windows gets to see the card arrive or leave
@@ -216,7 +216,7 @@ def plug_get(host, method, query='', timeout=5):
 
 def plug_is_ours(host, timeout=5):
     try:
-        return plug_get(host, 'Shelly.GetDeviceInfo', timeout=timeout).get('id') == PLUG_ID
+        return plug_get(host, 'Shelly.GetDeviceInfo', timeout=timeout).get('id') == homerig.setting('plug_id')
     except (urllib.error.URLError, OSError, ValueError):
         return False
 
@@ -232,7 +232,7 @@ def plug_remembered():
 def plug_remember(ip):
     try:
         with open(PLUG_CACHE + '.tmp', 'w') as f:
-            json.dump({'ip': ip, 'id': PLUG_ID, 'seen': time.time()}, f)
+            json.dump({'ip': ip, 'id': homerig.setting('plug_id'), 'seen': time.time()}, f)
         os.replace(PLUG_CACHE + '.tmp', PLUG_CACHE)
     except OSError:
         pass
@@ -240,7 +240,7 @@ def plug_remember(ip):
 
 def plug_by_name():
     try:
-        return socket.getaddrinfo(PLUG, 80, socket.AF_INET)[0][4][0]
+        return socket.getaddrinfo(homerig.setting('plug_id') + '.local', 80, socket.AF_INET)[0][4][0]
     except OSError:
         return None
 
@@ -300,7 +300,7 @@ def plug(method, **params):
                 errors.append(f'{host}: {e}')
                 plug_known = None
         time.sleep(1 + attempt)
-    fail(f'the plug {PLUG_ID} did not answer, {PLUG_TRIES} tries: ' + '; '.join(errors))
+    fail(f"the plug {homerig.setting('plug_id')} did not answer, {PLUG_TRIES} tries: " + '; '.join(errors))
 
 
 def status():
@@ -477,7 +477,7 @@ def mux_pin(high):
     """Drives the mux's control pin: high puts the card on the PC, low on the Saturn."""
     ftd2xx = ctypes.WinDLL('ftd2xx.dll')
     handle = ctypes.c_void_p()
-    if ftd2xx.FT_OpenEx(MUX_SERIAL, FT_OPEN_BY_SERIAL, ctypes.byref(handle)):
+    if ftd2xx.FT_OpenEx(homerig.setting('sd_mux').encode(), FT_OPEN_BY_SERIAL, ctypes.byref(handle)):
         fail('the SD mux is not on USB')
     try:
         if ftd2xx.FT_SetBitMode(handle, 0xF0 | high, FT_CBUS_BITBANG):
@@ -494,13 +494,13 @@ def powershell(script):
 def card_side():
     """Where Windows sees the card: 'pc', 'saturn' (its reader is empty, as with an empty
     socket too), or None with the mux off USB."""
-    return powershell(f"$d = Get-Disk | Where-Object SerialNumber -eq '{CARD_READER}';"
+    return powershell("$d = Get-Disk | Where-Object SerialNumber -eq '" + homerig.setting('sd_mux_reader') + "';"
                       "if ($d) { if ($d.Size) { 'pc' } else { 'saturn' } }") or None
 
 
 def card_letter():
     """The card's drive letter, empty while Windows hasn't mounted it."""
-    return powershell(f"$d = Get-Disk | Where-Object SerialNumber -eq '{CARD_READER}';"
+    return powershell("$d = Get-Disk | Where-Object SerialNumber -eq '" + homerig.setting('sd_mux_reader') + "';"
                       "if ($d.Size) { (Get-Partition -DiskNumber $d.Number -ErrorAction SilentlyContinue"
                       " | Where-Object DriveLetter).DriveLetter }")
 

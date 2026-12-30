@@ -1,6 +1,6 @@
 # Disk space
 
-Everything Daytona, all worktrees included, stays under 50 GB on Alan's PC (`C:\Users\albat\Projects\daytona`). What a
+Everything Daytona, all worktrees included, stays under 50 GB on Alan's PC (the folder that holds this checkout). What a
 build or a test can make again clears itself, so nobody has to be asked, and nobody has to remember.
 
 Builds are not what fills the disk: one built again into the same folder takes no more room, and a disc of its own is

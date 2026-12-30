@@ -1,5 +1,5 @@
 """Keeps everything Daytona under 50 GB on this PC: the folder that holds this repo, its worktrees and
-saturn-daytona-cce-re, C:\\Users\\albat\\Projects\\daytona (Alan's rule, 2026-12-22). It counts, and has
+saturn-daytona-cce-re (Alan's rule, 2026-12-22). It counts, and has
 tools/housekeep.py clear what tests left behind: every hour, and before anything is refused.
 
     disk_cap.py               what each folder really uses, and the largest folders under build/
