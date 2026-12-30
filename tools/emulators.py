@@ -1,5 +1,8 @@
-"""At most TOTAL emulators run at once for all of Daytona's worktrees together, and PER_TREE for one, so that the PC
-stays usable with many tests at once. The tools that start a Mednafen of their own do it through here:
+"""Tests' emulators run on Prime, the testing PC (tools/onprime.py), not on the PC Alan plays on: a start here ends the script and says
+how to send it, unless ONPRIME=here is in the environment. That is for when Alan has said yes to it. A window a person plays in opens as ever.
+
+With ONPRIME=here, at most TOTAL run at once for all of Daytona's worktrees together, and PER_TREE for one, so that the PC
+stays usable. The tools that start a Mednafen of their own do it through here:
 
     proc = emulators.start(args, name, **popen)     waits for room, then subprocess.Popen(args, **popen)
     with emulators.together(2, name):               two that play one race: both get room before the first starts
@@ -12,7 +15,7 @@ PATIENCE: then it starts all the same and says so, for a test must not fail for 
 thread has an emulator running already, because that one might never end: a tool that needs several says so with together().
 A window a person plays in isn't counted.
 
-On Prime, the testing PC (tools/onprime.py), Prime does the counting: a job may run as many as it asked places for. Many run there at
+On Prime, Prime does the counting: a job may run as many as it asked places for. Many run there at
 once and each goes slower, so a time limit around one is patience(seconds): that many here, SLOWER times as many there.
 
 Who holds the room is in build/emulators.json in the main checkout: an entry is a process, the emulator or, until that
@@ -35,6 +38,7 @@ ON_PRIME = 'PRIME_JOB' in os.environ
 TOTAL = int(os.environ.get('PRIME_PLACES', 1)) if ON_PRIME else 8
 PER_TREE = TOTAL if ON_PRIME else 3
 SLOWER = 3
+NO_RESULT = 75                  # the exit code of a test that didn't run
 PATIENCE = 30 * 60
 LOOK_S = 2
 SAY_S = 60
@@ -48,6 +52,15 @@ _kept_lock = threading.Lock()
 def patience(seconds):
     """A time limit for something an emulator does, where it runs. It starts once the emulator has: waiting for room isn't in it."""
     return seconds * SLOWER if ON_PRIME else seconds
+
+
+def only_with_leave(name):
+    """Ends the script when it is about to start an emulator on this PC without ONPRIME=here."""
+    if ON_PRIME or os.environ.get('ONPRIME') == 'here':
+        return
+    print(f'emulators: {name} did not start: tests\' emulators run on Prime, not on this PC. Send the script there: tools/onprime.py '
+          'SCRIPT ARGS (docs/prime.md). ONPRIME=here runs it here, only when Alan has said yes to that', file=sys.stderr, flush=True)
+    sys.exit(NO_RESULT)
 
 
 def ready(proc, ipc, seconds=60):
@@ -184,6 +197,7 @@ def give_back(keys):
 @contextlib.contextmanager
 def together(n, name):
     """Room for n emulators of this process, taken at once. What of it wasn't used goes back at the end."""
+    only_with_leave(name)
     if n > PER_TREE:
         raise ValueError(f'{n} emulators at once, and a worktree may have {PER_TREE}')
     keys = []
@@ -205,9 +219,10 @@ def together(n, name):
 
 
 def start(args, name, played=False, **popen):
-    """subprocess.Popen once there is room; at once, and not counted, for a window a person plays in."""
+    """subprocess.Popen once there is room, on Prime or with ONPRIME=here; at once, anywhere and not counted, for a window a person plays in."""
     if played:
         return subprocess.Popen(args, **popen)
+    only_with_leave(name)
     key = None
     running = _mine.running = [p for p in getattr(_mine, 'running', []) if p.poll() is None]
     try:

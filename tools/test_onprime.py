@@ -3,7 +3,6 @@ Prime would, or ends as Prime does when it can't. No emulator starts and nothing
 import json
 import os
 import shutil
-import socket
 import subprocess
 import sys
 import tempfile
@@ -109,6 +108,10 @@ class Case(unittest.TestCase):
         with open(os.path.join(out or self.out, 'made.txt')) as f:
             return f.read()
 
+    def did_not_run(self, code, text, why=''):
+        self.assertEqual((code, os.path.exists(self.out)), (75, False), text)
+        self.assertIn('did not run (' + why, text)
+
     def test_runs_there_and_brings_back(self):
         code, text = self.go()
         self.assertEqual((code, self.made()), (0, 'True 2 30 hello'), text)
@@ -120,13 +123,10 @@ class Case(unittest.TestCase):
         self.assertEqual((code, self.made()), (1, 'True 2 30 hello'), text)
         self.assertNotIn('not on Prime', text)
 
-    def test_runs_here_when_prime_cannot(self):
+    def test_never_runs_here_when_prime_cannot(self):
         for says in (75, 77, 78):
             self.put(self.share, 'says.txt', str(says))
-            code, text = self.go(code=3)
-            self.assertEqual((code, self.made()), (3, 'False 8 10 hello'), text)
-            self.assertIn(f'ran on {socket.gethostname()}, not on Prime', text)
-
+            self.did_not_run(*self.go(code=3), "Prime can't")
     def test_a_client_that_stops_loses_no_result(self):
         for code in (0, 1):
             self.setUp()                        # a share of its own
@@ -137,9 +137,7 @@ class Case(unittest.TestCase):
 
     def test_a_client_that_crashes_is_no_failed_test(self):
         self.put(self.share, 'says.txt', '1')
-        code, text = self.go()
-        self.assertEqual((code, self.made()), (0, 'False 8 10 hello'), text)
-
+        self.did_not_run(*self.go())
     def test_a_program_named_in_the_environment(self):
         race = os.path.join(ROOT, 'build', 'race', 'race.bin')          # make names it: sent by itself and with the tools
         if not os.path.exists(race):
@@ -147,44 +145,34 @@ class Case(unittest.TestCase):
         code, text = self.go(RACE=race)
         self.assertEqual((code, self.made()), (0, 'True 2 30 hello'), text)
 
-    def test_lacking_a_file_there_runs_here(self):
+    def test_lacking_a_file_there_is_no_result(self):
         self.put(self.dir, 'a_test.py', TEST.replace("    given, out", "    if 'PRIME_JOB' in os.environ:\n        open('none.bin')\n    given, out"))
-        code, text = self.go()
-        self.assertEqual((code, self.made()), (0, 'False 8 10 hello'), text)
-        self.assertIn('it lacked something there', text)
-
+        self.did_not_run(*self.go(), 'it lacked something there')
     def test_a_limit_there_is_no_reason_to_run_again(self):
         self.put(self.share, 'says.txt', '76')
         code, text = self.go()
         self.assertEqual((code, os.path.exists(self.out)), (76, False), text)
         self.assertIn('no result', text)
 
-    def test_runs_here_when_prime_is_off(self):
-        code, text = self.go(PRIME_SHARE=os.path.join(self.share, 'none'))
-        self.assertEqual((code, self.made()), (0, 'False 8 10 hello'), text)
-
+    def test_never_runs_here_when_prime_is_off(self):
+        self.did_not_run(*self.go(PRIME_SHARE=os.path.join(self.share, 'none')), 'Prime is off')
     def test_the_settings_file_names_the_share(self):
         rig = self.put(self.dir, 'rig.json', json.dumps({'prime_share': self.share}))
         code, text = self.go(PRIME_SHARE='', SATURN_RIG=rig)
         self.assertEqual((code, self.made()), (0, 'True 2 30 hello'), text)
 
-    def test_no_settings_file_runs_here(self):
+    def test_no_settings_file_is_no_reason_to_run_here(self):
         code, text = self.go(PRIME_SHARE='', SATURN_RIG=os.path.join(self.dir, 'none.json'))
-        self.assertEqual((code, self.made()), (0, 'False 8 10 hello'), text)
+        self.did_not_run(code, text)
         self.assertIn('none.json is missing', text)
-
-    def test_only_and_no(self):
-        code, text = self.go(ONPRIME='no')
+    def test_here_when_told_so(self):
+        code, text = self.go(ONPRIME='here')
         self.assertEqual((code, self.made()), (0, 'False 8 10 hello'), text)
         self.assertFalse(os.path.exists(os.path.join(self.share, 'got.json')))
-        self.put(self.share, 'says.txt', '75')
-        code, text = self.go(ONPRIME='only')
-        self.assertEqual(code, 1, text)
-
-    def test_a_place_outside_to_write_to_keeps_it_here(self):
-        code, text = self.go(out=os.path.join(self.share, 'out'))
-        self.assertEqual((code, self.made(os.path.join(self.share, 'out'))), (0, 'False 8 10 hello'), text)
-
+    def test_a_place_outside_to_write_to_is_refused(self):
+        out = os.path.join(self.share, 'out')
+        self.did_not_run(*self.go(out=out), out)
+        self.assertFalse(os.path.exists(out))
     def test_a_file_from_outside_goes_along(self):
         code, text = self.go(given=self.put(self.share, 'far.txt', 'from afar'))
         self.assertEqual((code, self.made()), (0, 'True 2 30 from afar'), text)

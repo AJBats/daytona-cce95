@@ -1,6 +1,7 @@
 # How many emulators run at once
 
-Long tests run on Prime, the testing PC, and take no room here (docs/prime.md). This is for those that run on this PC.
+Tests' emulators run on Prime, the testing PC (docs/prime.md). `tools/emulators.py` starts none on this PC, unless `ONPRIME=here` is in
+the environment, for a run that Alan has said yes to. The rest of this page is for those.
 
 At most 8 for all of Daytona's worktrees together and 3 for one worktree, so that the PC stays usable while several
 threads test. `tools/emulators.py` counts them, and the tools that start a Mednafen (`bot_med.py`, `cpu_med.py`,

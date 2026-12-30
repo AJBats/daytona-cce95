@@ -11,9 +11,9 @@ The fast ones, under 10 minutes together with room to spare, need no emulator:
   disc image   test_cdimage.py: the error correction we write into a disc's sectors is what real sectors have
   housekeeping test_housekeep.py: what clears old test output leaves everything else alone, and the disk cap stops a build
   emulators    test_emulators.py: only so many emulators run at once, and two for one race start together
-  on prime     test_onprime.py: a long test goes to the testing PC, its results come back, and it runs here when that can't be
+  on prime     test_onprime.py: a long test goes to the testing PC, its results come back, and it never runs here by itself
 
-The long ones play for as long as the game takes, on Prime when it has room (docs/prime.md):
+The long ones play for as long as the game takes, on Prime (docs/prime.md):
   every program  files_test.py walk: from boot through each program and course, and all of the disc's files are found
   ghost          ghost_check.py: the developers' recorded lap on Three Seven
 
