@@ -1,6 +1,6 @@
 """The self-playing test disc on the rig's Saturn: deploy (it boots), record OBS for <seconds> with a
 screenshot every 10 s beside it, then power off. Run from PowerShell in the repo, with the lock held
-(hw.py lock daytona, and the real lock file by hand). usage: hw_selftest.py <out dir> <seconds> [disc]"""
+(hw.py lock daytona). usage: hw_selftest.py <out dir> <seconds> [disc]"""
 import os
 import subprocess
 import sys
