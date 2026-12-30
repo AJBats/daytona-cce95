@@ -12,6 +12,8 @@ The fast ones, under 10 minutes together with room to spare, need no emulator:
   housekeeping test_housekeep.py: what clears old test output leaves everything else alone, and the disk cap stops a build
   emulators    test_emulators.py: only so many emulators run at once, and two for one race start together
   on prime     test_onprime.py: a long test goes to the testing PC, its results come back, and it never runs here by itself
+  saturn hold  test_hw.py: a run holds the real Saturn from its start to its power-off (no Saturn is touched)
+  saturn line  test_turns.py: every project's runs on the Saturn wait in one line, one at a time (nor here)
 
 The long ones play for as long as the game takes, on Prime (docs/prime.md):
   every program  files_test.py walk: from boot through each program and course, and all of the disc's files are found
@@ -79,7 +81,9 @@ def main():
                  ('car bodies', tool('car_convert.py', '--check')),
                  ('housekeeping', tool('test_housekeep.py')),
                  ('emulators', tool('test_emulators.py')),
-                 ('on prime', tool('test_onprime.py'))]
+                 ('on prime', tool('test_onprime.py')),
+                 ('saturn hold', tool('test_hw.py')),
+                 ('saturn line', tool('test_turns.py'))]
         if a.cce:
             parts.append(('disc image', tool('test_cdimage.py', a.cce)))
         else:
