@@ -7,6 +7,9 @@ __pycache__/
 *.mcs
 *.mc0
 
+# This home's machines (tools/homerig.py). It belongs in the user's own folder, outside every checkout
+.saturn-rig.json
+
 # tools/mednafen is a submodule (the mednafen-saturn-debug fork). Its builds,
 # settings folder and logs stay in it untracked (ignore = dirty in .gitmodules).
 # The prebuilt copy it replaced (2026-11-14):

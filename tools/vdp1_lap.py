@@ -36,7 +36,6 @@ import os
 import struct
 import subprocess
 import sys
-import time
 
 import numpy as np
 
@@ -84,12 +83,12 @@ class Mednafen:
                                     stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=self.err, env=env)
         logcap.watch(self.proc, self.err.name)
         record_replay.seq = int.from_bytes(os.urandom(3), 'big')
-        time.sleep(4)
+        emulators.ready(self.proc, IPC)
 
     def send(self, cmd, key, timeout=600):
         if self.proc.poll() is not None:
             sys.exit(f'Mednafen exited: see {self.err.name}')
-        return record_replay.send(IPC, cmd, key, timeout)
+        return record_replay.send(IPC, cmd, key, emulators.patience(timeout))
 
     def frames(self, n):
         self.send(f'frame_advance {n}', 'done frame_advance')
@@ -201,4 +200,5 @@ def main():
 
 
 if __name__ == '__main__':
-    main()
+    import onprime
+    onprime.run(main, disk=1500, results=400, extra=['build/vdp1cost/path_*.csv'])

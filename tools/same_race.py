@@ -205,4 +205,5 @@ def main():
 
 
 if __name__ == '__main__':
-    sys.exit(main())
+    import onprime
+    sys.exit(onprime.run(main, places=2))

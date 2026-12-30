@@ -308,7 +308,8 @@ attract-vis:
 test: $(RACE)
 	$(PY) tools/test_all.py $(RACE) --files $(FILES) --cce "$(CCE)"
 
-# The ones that play a disc in Mednafen for as long as it takes, one after the other: make test-long CUE=<disc .cue>
+# The ones that play a disc in Mednafen for as long as it takes, on Prime when it has room (docs/prime.md):
+# make test-long CUE=<disc .cue>
 test-long:
 	$(PY) tools/test_all.py --long "$(or $(CUE),$(DISC_OUT)/cce.cue)"
 

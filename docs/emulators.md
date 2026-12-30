@@ -1,5 +1,7 @@
 # How many emulators run at once
 
+Long tests run on Prime, the testing PC, and take no room here (docs/prime.md). This is for those that run on this PC.
+
 At most 8 for all of Daytona's worktrees together and 3 for one worktree, so that the PC stays usable while several
 threads test. `tools/emulators.py` counts them, and the tools that start a Mednafen (`bot_med.py`, `cpu_med.py`,
 `vdp1_lap.py`, `soundlab.py`, `corner_lab.py`, and all that use these) go through it. There is nothing to do for a tool
@@ -14,6 +16,8 @@ built on one of them.
           a, b = Mednafen(...), Mednafen(...)
 
   Without that the second starts at once if the same thread started both, and waits by itself if another thread did.
+- A time limit around an emulator is `emulators.patience(seconds)`: three times as long on Prime, where many share the processor.
+  `emulators.ready(proc, folder)` waits until one just started takes commands.
 - An emulator counts while its process runs. One whose tool died is counted until it ends.
 - A window a person plays in isn't counted: `emulators.start(..., played=True)`.
 - `python tools/emulators.py` shows who holds the room and who waits.

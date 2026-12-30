@@ -2,7 +2,7 @@
 """Runs the tests, side by side, and prints how long each took.
 
 usage: test_all.py [race.bin] [--files DIR] [--cce BIN] [--extracted DIR] [--all]     the fast ones: make test
-       test_all.py --long CUE                  the ones that play the disc in Mednafen, one after the other: make test-long
+       test_all.py --long CUE                  the ones that play the disc in Mednafen: make test-long
 
 The fast ones, under 10 minutes together with room to spare, need no emulator:
   driving      driving_test.py --break: the race drives as it did before our cleanups, and the test notices mistakes
@@ -11,8 +11,9 @@ The fast ones, under 10 minutes together with room to spare, need no emulator:
   disc image   test_cdimage.py: the error correction we write into a disc's sectors is what real sectors have
   housekeeping test_housekeep.py: what clears old test output leaves everything else alone, and the disk cap stops a build
   emulators    test_emulators.py: only so many emulators run at once, and two for one race start together
+  on prime     test_onprime.py: a long test goes to the testing PC, its results come back, and it runs here when that can't be
 
-The long ones play for as long as the game takes:
+The long ones play for as long as the game takes, on Prime when it has room (docs/prime.md):
   every program  files_test.py walk: from boot through each program and course, and all of the disc's files are found
   ghost          ghost_check.py: the developers' recorded lap on Three Seven
 
@@ -68,9 +69,8 @@ def main():
     began, ok = time.time(), True
     if a.long:
         cue = os.path.abspath(a.long)
-        for name, command in (('every program', tool('files_test.py', 'walk', cue)),
-                              ('ghost', tool('ghost_check.py', cue, os.path.join(OUT, 'ghost')))):
-            ok = finish([begin(name, command)], ok)
+        ok = finish([begin('every program', tool('files_test.py', 'walk', cue)),
+                     begin('ghost', tool('ghost_check.py', cue, os.path.join(OUT, 'ghost')))], ok)
     else:
         if not os.path.isdir(os.path.join(a.files, 'DAYTONA')):
             raise SystemExit(f'{a.files} has no files of a disc: make disc once, or --files')
@@ -78,7 +78,8 @@ def main():
                  ('caves', tool('cave_check.py', 'check', a.extracted, a.files)),
                  ('car bodies', tool('car_convert.py', '--check')),
                  ('housekeeping', tool('test_housekeep.py')),
-                 ('emulators', tool('test_emulators.py'))]
+                 ('emulators', tool('test_emulators.py')),
+                 ('on prime', tool('test_onprime.py'))]
         if a.cce:
             parts.append(('disc image', tool('test_cdimage.py', a.cce)))
         else:

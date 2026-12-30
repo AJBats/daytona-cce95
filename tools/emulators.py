@@ -12,6 +12,9 @@ PATIENCE: then it starts all the same and says so, for a test must not fail for 
 thread has an emulator running already, because that one might never end: a tool that needs several says so with together().
 A window a person plays in isn't counted.
 
+On Prime, the testing PC (tools/onprime.py), Prime does the counting: a job may run as many as it asked places for. Many run there at
+once and each goes slower, so a time limit around one is patience(seconds): that many here, SLOWER times as many there.
+
 Who holds the room is in build/emulators.json in the main checkout: an entry is a process, the emulator or, until that
 runs, the script that starts it, and counts for as long as that process lives. EMULATORS=FILE in the environment: another.
 """
@@ -28,8 +31,10 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, 'tools'))
 from cached import main_checkout  # noqa: E402
 
-TOTAL = 8
-PER_TREE = 3
+ON_PRIME = 'PRIME_JOB' in os.environ
+TOTAL = int(os.environ.get('PRIME_PLACES', 1)) if ON_PRIME else 8
+PER_TREE = TOTAL if ON_PRIME else 3
+SLOWER = 3
 PATIENCE = 30 * 60
 LOOK_S = 2
 SAY_S = 60
@@ -38,6 +43,21 @@ TREE = os.path.basename(ROOT)
 _mine = threading.local()       # .running: this thread's emulators
 _kept = []                      # room taken by together() for this process and not used yet
 _kept_lock = threading.Lock()
+
+
+def patience(seconds):
+    """A time limit for something an emulator does, where it runs. It starts once the emulator has: waiting for room isn't in it."""
+    return seconds * SLOWER if ON_PRIME else seconds
+
+
+def ready(proc, ipc, seconds=60):
+    """Waits until a Mednafen just started takes commands (its automation folder's first acknowledgement says ready), or has ended."""
+    ack, end = os.path.join(ipc, 'mednafen_ack.txt'), time.time() + patience(seconds)
+    while proc.poll() is None and time.time() < end:
+        with contextlib.suppress(OSError), open(ack) as f:
+            if 'ready' in f.read():
+                return
+        time.sleep(0.05)
 
 
 def born(pid):
