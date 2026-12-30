@@ -12,7 +12,6 @@ import os
 import shutil
 import subprocess
 import sys
-import time
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, 'tools'))
@@ -33,7 +32,7 @@ _checked = False
 def check_disk():
     """Once a process: no emulator starts, and no test writes its pictures and dumps, with Daytona at its limit."""
     global _checked
-    if not _checked and not disk_cap.room():
+    if not _checked and not emulators.ON_PRIME and not disk_cap.room():
         sys.exit('no room for a test\'s output under Daytona\'s disk limit')
     _checked = True
 
@@ -81,14 +80,14 @@ class Mednafen:
                                     stdout=subprocess.DEVNULL, stderr=self.err, env=env)
         logcap.watch(self.proc, self.err.name)
         record_replay.seq = int.from_bytes(os.urandom(3), 'big')
-        time.sleep(4)
+        emulators.ready(self.proc, self.ipc)
         self.send('hide_window', 'hide')
         self.send('deterministic', 'deterministic')
 
     def send(self, cmd, key, timeout=900):
         if self.proc.poll() is not None:
             sys.exit(f'Mednafen exited: see {self.err.name}')
-        return record_replay.send(self.ipc, cmd, key, timeout)
+        return record_replay.send(self.ipc, cmd, key, emulators.patience(timeout))
 
     def frames(self, n):
         self.send(f'frame_advance {n}', 'done frame_advance')

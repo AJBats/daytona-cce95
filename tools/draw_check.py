@@ -202,4 +202,5 @@ def main():
 
 
 if __name__ == '__main__':
-    main()
+    import onprime
+    onprime.run(main, only=('capture',))

@@ -58,10 +58,10 @@ class Mednafen:
             [EXE, '--sound', '0', '-cd.image_memcache', '1', '-video.frameskip', '0'] + CALIBRATED
             + ['-ss.sh2.cost.slow', SLOW[0], '-ss.sh2.cost.slow_slave', SLOW[1], '--automation', self.ipc,
                os.path.abspath(cue)], name, stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=self.err, env=env)
-        medguard.guard(self.proc, name, life)
+        medguard.guard(self.proc, name, emulators.patience(life))
         logcap.watch(self.proc, self.err.name)
         self.seq = int.from_bytes(os.urandom(3), 'big')
-        time.sleep(4)
+        emulators.ready(self.proc, self.ipc)
 
     def send(self, cmd, key, timeout=600):
         """cmd, and its answer: the acknowledgement that has key in it."""
@@ -70,7 +70,7 @@ class Mednafen:
         self.seq += 1
         with open(action + '.tmp', 'w', newline='\n') as f:
             f.write(f'# {self.seq}{"." * (self.seq % 16)}\n{cmd}\n')
-        end = time.time() + timeout
+        end = time.time() + emulators.patience(timeout)
         while True:
             try:
                 os.replace(action + '.tmp', action)

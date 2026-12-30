@@ -18,6 +18,7 @@ import threading
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, 'tools'))
 import cpu_med  # noqa: E402
+import emulators  # noqa: E402
 import replay_build  # noqa: E402
 from cpu_med import Driver, Mednafen, symbols  # noqa: E402
 
@@ -58,7 +59,7 @@ def run(a):
     if getattr(a, 'slow', None):
         cpu_med.SLOW = [str(v) for v in a.slow]
     m = Mednafen(a.cue, 'replay_' + (a.name if not recording else 'record'))
-    limit = threading.Timer(60 * MINUTES[a.do], m.proc.kill)        # a game that hangs would run for ever
+    limit = threading.Timer(emulators.patience(60 * MINUTES[a.do]), m.proc.kill)        # a game that hangs would run for ever
     limit.daemon = True
     limit.start()
     try:
@@ -157,4 +158,5 @@ def main():
 
 
 if __name__ == '__main__':
-    main()
+    import onprime
+    onprime.run(main, only=('run', 'record'))

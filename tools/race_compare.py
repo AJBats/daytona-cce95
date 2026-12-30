@@ -540,4 +540,5 @@ def main():
 
 
 if __name__ == '__main__':
-    main()
+    import onprime
+    onprime.run(main, places=2, disk=1500, results=300, extra=['build/ml/t7_arcade/pass1/buttons.npy'])
