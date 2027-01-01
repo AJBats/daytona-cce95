@@ -105,7 +105,7 @@ class Case(unittest.TestCase):
         return path
 
     def go(self, code=0, out=None, given=None, **env):
-        keep = {k: v for k, v in os.environ.items() if not k.startswith(('ONPRIME', 'PRIME_'))}
+        keep = {k: v for k, v in os.environ.items() if not k.startswith(('ONPRIME', 'PRIME_', 'MEDNAFEN_'))}
         r = subprocess.run([sys.executable, self.script, given or self.given, out or self.out, str(code)], capture_output=True,
                            text=True, env={**keep, 'PRIME_SHARE': self.share, 'USERPROFILE': self.user,
                                       'ONPRIME_LOG': os.path.join(self.dir, 'onprime.log'), **env})

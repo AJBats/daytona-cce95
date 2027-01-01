@@ -128,7 +128,7 @@ def order(lines):
 
 
 # first come, first served
-running = [job('A', 15)]         # until the others stand in line, on a busy PC too
+running = [job('A', 5)]
 until(lambda: log() == ['+A'])
 for i, name in enumerate('BCD'):
     running.append(job(name, 0.5))
@@ -136,7 +136,8 @@ for i, name in enumerate('BCD'):
 code, text = cli('status')
 check('lock status shows the holder and the line', code == 0 and text.startswith('A holds') and 'in line: B, C, D' in text, text)
 code, text = cli('E', '--why', 'no wait')
-check('one that will not wait is told and leaves no trace', code == 1 and [w['who'] for w in state()['line']] == ['B', 'C', 'D'], text)
+check('one that will not wait is told and leaves no trace', code == 1 and [w['who'] for w in hw.line_of(state())] == ['B', 'C', 'D'],
+      f'{code} {state()} {text}')
 for p in running:
     p.wait()
 lines = log(fresh=True)
