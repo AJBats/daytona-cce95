@@ -23,7 +23,7 @@ import sys
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 
-FONT = 'C:/Windows/Fonts/segoeui.ttf'
+FONT = os.path.join(os.environ.get('WINDIR', 'C:/Windows'), 'Fonts', 'segoeui.ttf')
 SIZE = 24                 # pixels a em: capitals 17 tall, as the Japanese text's latin letters
 LINE, PITCH = 24, 40
 SS = 4                    # drawn this many times finer, then averaged

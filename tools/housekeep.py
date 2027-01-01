@@ -67,7 +67,7 @@ DAY = 24 * HOUR
 SINCE = time.mktime((2026, 12, 25, 19, 0, 0, 0, 0, -1))
 GOING = '.housekeep-del'
 PRODUCTS = set('art attract backup bot bot_lines cache cce_files crash disc ending ground hoods main made_discs menu menu_title '
-               'name race release result2p scratch sound steps stickviz tuning vdp1x video'.split())
+               'name onprime race release result2p scratch sound steps stickviz tuning vdp1x video'.split())
 MAIN_ONLY = {'proof'}         # the main checkout's stays, a worktree's is its test's output
 SCRIPTS = set('.py .sh .ps1 .bat .c .h .ld .md .patch .diff .mbox .bundle .exe .dll'.split())
 WRITTEN = set('.py .sh .ps1 .bat .md .patch .diff .mbox .bundle'.split())      # small, and perhaps in no commit
