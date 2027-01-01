@@ -2,7 +2,8 @@
 # "A branch that changes the race on purpose"). tools/proof/changed.py --add writes the lines. None on race-source.
 at fd93a780d49f
 bc7b047efd2628abea160104ff9fe77315ef1fdf build/race/arcade_ai.s the arcade's computer cars
-00119e2003bdbd9c75d4835fcb5b137f1d1fa117 build/race/coach.s DUSA's coach: sound/coach.c speaks, not CCE's moments
+445d5eef62e7b75705375c99bc95e2f4abfb7f0e build/race/arcade_lines.s the arcade's own coach lines, from the player's ROM
+3c02350adde583ffc8bc1ad15723cd1f3ff8c5a0 build/race/coach.s DUSA's coach: sound/coach.c speaks, not CCE's moments
 deb0f57fbc700ed65fe85e33bd456788939a415a build/race/game_over_letters.s DUSA's GAME OVER letters, on the beat of its jingle, and the results without a silence
 240e104aaa93ee5d348e18887ae4c74dd2398354 src/race/ai/ai_car_detail_for.s how a hit computer's car is drawn, in every race
 c4be8c05d133dd44e7c115029c2ee575b22ec853 src/race/ai/ai_car_far_step.s faster drawing and sorting, room for variables, the arcade's computer cars, contacts, or the VDP1 list's copy (test disc)
@@ -76,14 +77,14 @@ bf132c0366cc547b8b693936a552a68bcefbef5f src/race/math/double_multiply_special.s
 113a3446c2d995e93f355c7d9b7bc9f2dc56dc7f src/race/memory.s Options > ULTIMATE SETTINGS > SPEED: km/h or mph
 043929dea40a59f861e536c9eab9e6b9e8f60e20 src/race/names.s faster drawing and sorting, room for variables, the arcade's computer cars, contacts, or the VDP1 list's copy (test disc)
 ddd0150a3c2e3287f39dd2e29de391a86e893683 src/race/race.ld faster drawing and sorting, room for variables, the arcade's computer cars, contacts, or the VDP1 list's copy (test disc)
-6ef5ab147725f2f22ac305e7c837807ab4ca1508 src/race/race.s full speed at 50 Hz: a step more every fifth picture, and the view between two steps
+38af34c8e82c43416f060b2f36686a587ae2d503 src/race/race.s full speed at 50 Hz: a step more every fifth picture, and the view between two steps; the arcade's own coach lines
 774c185731abbf5b0c08c9510e5b021877dde767 src/race/race/clear_far_memory.s faster drawing and sorting, room for variables, the arcade's computer cars, contacts, or the VDP1 list's copy (test disc)
 69d356ce88f4e0358901e175576896743646b552 src/race/race/clear_more_memory.s faster drawing and sorting, room for variables, the arcade's computer cars, contacts, or the VDP1 list's copy (test disc)
 3be47ed464647c97fdb071131fbdff9e95d15055 src/race/race/clear_race_memory.s faster drawing and sorting, room for variables, the arcade's computer cars, contacts, or the VDP1 list's copy (test disc)
 c2e1a533c3adcb6c55ed5ce3237ad0d998a49734 src/race/race/lap_done.s DUSA's coach: sound/coach.c speaks, not CCE's moments
 f4abc0685ae173a1e3abc5067ac6dfa7e6436646 src/race/race/race_frame.s full speed at 50 Hz: a step more every fifth picture, and the view between two steps
 d664ad35e73b1eefec60539646e0a2a1c52c3293 src/race/race/race_frame_two_player.s full speed at 50 Hz: a step more every fifth picture, and the view between two steps
-92eaa0b1e2d016fd1183025aecc677857f8b0de5 src/race/race/race_load.s full speed at 50 Hz: a step more every fifth picture, and the view between two steps
+dfff6dd4e778987354ef504c015b1c30075733c1 src/race/race/race_load.s full speed at 50 Hz: a step more every fifth picture, and the view between two steps; the arcade's own coach lines
 2b757efe3c11834508e981c8a70323f771c1d3d4 src/race/race/race_records_setup.s faster drawing and sorting, room for variables, the arcade's computer cars, contacts, or the VDP1 list's copy (test disc)
 3162c0179a89ba4a8bd0605114526baa75a79bd3 src/race/race/race_time_step.s DUSA's coach: sound/coach.c speaks, not CCE's moments
 23c33f48f281b76cf42f0cdeebc3db4367d9e9e9 src/race/race/results_screen_start.s DUSA's GAME OVER letters, on the beat of its jingle, and the results without a silence
@@ -94,6 +95,7 @@ d664ad35e73b1eefec60539646e0a2a1c52c3293 src/race/race/race_frame_two_player.s f
 555861c8dfe9716da4066b7325cb3558bbf778ff src/race/sound/ai_car_near_sound.s DUSA's coach: sound/coach.c speaks, not CCE's moments
 237e7bfed3500b1bbf2174161e584321cfe4933b src/race/sound/ai_car_sounds.s DUSA's coach: sound/coach.c speaks, not CCE's moments
 1a60255e41f0d6d9b6b8b112df0c03bbc7a4f73e src/race/sound/ai_car_sounds_two_player.s DUSA's coach: sound/coach.c speaks, not CCE's moments
+107470a343d1af1952d6eca31fec1b413b1bfb62 src/race/sound/arcade_lines.c the arcade's own coach lines, from the player's ROM
 ac2ea51bd5540e98335b20bd440eb9f0b2297b0c src/race/sound/bgm_tables.s DUSA's GAME OVER letters, on the beat of its jingle, and the results without a silence
 f345193c201315b13f67d9a987e6968c70de1d26 src/race/sound/car_sound.s DUSA's coach: sound/coach.c speaks, not CCE's moments
-04d86db79ca2c585104b72f25d78e4a437ae8d2c src/race/sound/coach.c DUSA's coach: sound/coach.c speaks, not CCE's moments
+816f86b9f569973aeb11575b110da84c9c9ca05a src/race/sound/coach.c DUSA's coach: sound/coach.c speaks, not CCE's moments

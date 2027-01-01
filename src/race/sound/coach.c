@@ -34,6 +34,8 @@ enum {
     LOOKING_GOOD = 12, TAKE_HIM = 13, TIME_EXTENDED = 14, TERRIFIC = 15, UNDER_WAY = 16, FINAL_LAP = 17,
     TIME_EXTENSION = 22, TIME_EXTENSION_2 = 23
 };
+/* The arcade's lines, by their number in ARC0.BIN (tools/arcade_voices.py) */
+enum { CRASH_AT_TURN_THREE = 0 };
 
 /* The player's car (src/race/names.s) */
 typedef struct {
@@ -126,6 +128,8 @@ extern s8 SHARED_COACH asm("SHARED_COACH");             /* 0 DUSA's, 1 CCE's */
 extern u8 AI_PLACE_WAS asm("AI_PLACE_WAS");
 extern void play_voice(s32 voice) asm("play_voice");
 extern void main_play_sound(s32 control, s32 bank, s32 song) asm("main_play_sound");
+extern s32 arcade_line(s32 line) asm("arcade_line");
+extern void arcade_lines_step(void) asm("arcade_lines_step");
 void coach_start(void) asm("coach_start");
 void coach_step(s32 player) asm("coach_step");
 void coach_touch(void) asm("coach_touch");
@@ -162,6 +166,17 @@ static const u8 ADDS[3][8] = {
     {SEVEN_LAPS, TIME_EXTENDED, FIVE_LAPS, TIME_EXTENDED, GREAT_DRIVING, TIME_EXTENDED},
     {TIME_EXTENDED, 0, TIME_EXTENDED, 0, 0, TERRIFIC},
     {0, 0, 0, 0, 0, 0, 0, LOOKING_GOOD},
+};
+
+/* The arcade's own lines by place (0x2332AC), on a disc that has them (arcade_lines.c): its segment of 8 metres as our sector,
+ * and the laps left after this one, a bit each. It asks once as the player comes there, and a line it asks for while he
+ * speaks is lost. One player's races only */
+typedef struct {
+    u8 course, sector, line;
+    u16 laps_left;
+} ArcadePlace;
+static const ArcadePlace ARCADE_PLACES[] = {
+    {0, 78, CRASH_AT_TURN_THREE, 1 << 3 | 1 << 7 | 1 << 10 | 1 << 12},
 };
 
 /* CCE's coach: his lines as CCE has them, by its own songs where they differ from DUSA's */
@@ -287,6 +302,22 @@ static s32 place(const Car *me, s32 player)
     return -1;
 }
 
+/* 1 if he begins a line of the arcade's for the place the player has come to */
+static s32 arcade_place(const Car *me)
+{
+    const ArcadePlace *p;
+    s32 left = RACE_LAPS - PLAYER_RECORDS[me - CARS].lap, lap = 1;
+
+    if (TWO_PLAYER || !RIVALS_ON || left < 0 || left > 15)
+        return 0;
+    while (left--)
+        lap += lap;
+    for (p = ARCADE_PLACES; p != ARCADE_PLACES + sizeof ARCADE_PLACES / sizeof *ARCADE_PLACES; p++)
+        if (p->course == COURSE && p->sector == me->sector && p->laps_left & lap)
+            return arcade_line(p->line);
+    return 0;
+}
+
 void coach_start(void)
 {
     s32 n;
@@ -339,6 +370,8 @@ void coach_step(s32 player)
 
     if (SHARED_COACH || (linked && player != SHARED_LINK_PLAYER))
         return;
+    if (linked || !player)
+        arcade_lines_step();
     if ((linked || !player) && follow_up())
         return;
 
@@ -371,6 +404,10 @@ void coach_step(s32 player)
     /* the arcade's coach is silent for the last 4 seconds of the clock */
     if (!STEERING_ALLOWED[player] || me->events & 8 || (u16)(RACE_CLOCK - 1) < 3)
         return;
+    if (came && !main_coach_speaking() && arcade_place(me)) {
+        COACH.quiet = TICKS(60);
+        return;
+    }
     if (song && !COACH.hold && !main_coach_speaking()) {
         coach_says(song, TICKS(60));
         COACH.hold = song == EASY_ON_THE_CAR ? ARCADE_TICKS(121) : ARCADE_TICKS(91);

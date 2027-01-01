@@ -25,6 +25,7 @@ TOOLS = os.path.join(ROOT, 'tools', 'sh-gcc', 'bin', 'sh2eb-elf-')
 # C files of src/race, compiled to assembly that race.s includes, so that it still assembles as one
 C_FILES = {'src/race/ai/arcade_ai.c': 'build/race/arcade_ai.s',
            'src/race/sound/coach.c': 'build/race/coach.s',
+           'src/race/sound/arcade_lines.c': 'build/race/arcade_lines.s',
            'src/race/hud/game_over_letters.c': 'build/race/game_over_letters.s'}
 
 

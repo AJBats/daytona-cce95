@@ -352,13 +352,14 @@ const dialog = name => call(name).catch(e => { throw e === 'nodialog' ? NO_DIALO
 const backend = TAURI ? {
   drops: true,
   pick: () => TAURI.core.invoke('pick'),
+  pickRom: () => TAURI.core.invoke('pick_rom'),
   inspect: path => TAURI.core.invoke('inspect', { path }),
   outDir: () => TAURI.core.invoke('out_dir'),
   pickOutDir: () => TAURI.core.invoke('pick_out_dir'),
-  build(cce, dusa, out, options, onProgress) {
+  build(cce, dusa, arcade, out, options, onProgress) {
     let unlisten = null;
     return TAURI.event.listen('build-progress', e => onProgress(e.payload))
-      .then(u => { unlisten = u; return TAURI.core.invoke('build', { cce, dusa, out, options }); })
+      .then(u => { unlisten = u; return TAURI.core.invoke('build', { cce, dusa, arcade, out, options }); })
       .finally(() => unlisten && unlisten());
   },
   reveal: path => TAURI.core.invoke('reveal', { path }),
@@ -368,11 +369,12 @@ const backend = TAURI ? {
 } : TOKEN ? {
   drops: false,
   pick: () => dialog('pick'),
+  pickRom: () => dialog('pick_rom'),
   inspect: path => call('inspect', { path }),
   outDir: () => call('out_dir'),
   pickOutDir: () => dialog('pick_out_dir'),
   // the progress comes a line at a time, the result last
-  async build(cce, dusa, out, options, onProgress) {
+  async build(cce, dusa, arcade, out, options, onProgress) {
     const r = await fetch('api/build', {
       method: 'POST',
       headers: { 'X-Token': TOKEN, 'Content-Type': 'application/json' },
@@ -404,8 +406,9 @@ const backend = TAURI ? {
 } : {
   drops: true,
   pick: key => Promise.resolve(`demo:${key}`),
+  pickRom: () => Promise.resolve('demo/daytona.zip'),
   inspect: path => new Promise(res => setTimeout(() => res({
-    game: path.endsWith('cce') ? 'cce' : 'dusa', name: path, path,
+    game: path.endsWith('cce') ? 'cce' : path.endsWith('daytona.zip') ? 'arcade' : 'dusa', name: path, path,
   }), 600)),
   outDir: () => Promise.resolve('Daytona USA Ultimate'),
   pickOutDir: () => Promise.resolve('Daytona USA Ultimate'),
@@ -509,11 +512,68 @@ const configEl = document.getElementById('config');
   }
 })();
 
+// The arcade's ROM, the player's to give or not: the 95 coach's lines that only the arcade has come from it. Asked for
+// each time the builder is opened, like the discs
+const rom = { path: null, row: null, state: null, button: null };
+(function buildRomRow() {
+  const rows = document.getElementById('config-rows');
+  const h = document.createElement('h3');
+  h.textContent = 'Coach';
+  const row = document.createElement('div');
+  row.className = 'row';
+  const text = document.createElement('span');
+  text.className = 'text';
+  const part = (cls, words) => {
+    const e = document.createElement('span');
+    e.className = cls;
+    e.textContent = words;
+    text.appendChild(e);
+    return e;
+  };
+  part('name', 'Arcade ROM (optional)');
+  part('help', "Add your own Daytona USA arcade ROM, and the Saturn '95 coach also says the lines that only the arcade has.");
+  rom.state = part('help', '');
+  rom.button = document.createElement('button');
+  rom.button.className = 'choose';
+  rom.button.addEventListener('click', () => (rom.path ? setRom(null) : chooseRom()));
+  row.append(text, rom.button);
+  rows.append(h, row);
+})();
+
+function setRom(path, words = '', bad = false) {
+  rom.path = path;
+  rom.state.textContent = path ? `Added: ${path.split(/[\\/]/).pop()}` : words;
+  rom.state.className = bad ? 'help bad' : path ? 'help good' : 'help';
+  rom.button.textContent = path ? 'REMOVE' : 'CHOOSE';
+  showOptions();
+}
+
+async function chooseRom() {
+  if (picking) return;
+  picking = true;
+  try {
+    const path = await backend.pickRom();
+    if (!path) return;
+    setRom(null, 'Checking…');
+    const r = await backend.inspect(path);
+    if (r.game === 'arcade') {
+      click(0.7, 1.4);
+      setRom(r.path);
+    } else {
+      setRom(null, `That's ${r.name}, not the arcade game.`, true);
+    }
+  } catch (e) {
+    setRom(null, e && e.cmd ? `${e.text} ${e.cmd}` : String(e), true);
+  } finally {
+    picking = false;
+  }
+}
+
 // the button says how many options are off their defaults; the panel shows each one's value
 function showOptions() {
   const n = OPTIONS.filter(o => options[o.id] !== defaultOf(o)).length;
-  document.getElementById('configure-now').textContent =
-    n === 0 ? 'All defaults' : `${n} option${n === 1 ? '' : 's'} changed`;
+  const said = [n && `${n} option${n === 1 ? '' : 's'} changed`, rom.path && 'arcade ROM added'].filter(Boolean).join(', ');
+  document.getElementById('configure-now').textContent = said ? said[0].toUpperCase() + said.slice(1) : 'All defaults';
   configEl.querySelectorAll('select').forEach(sel => { sel.value = options[sel.dataset.option]; });
 }
 
@@ -532,7 +592,6 @@ function closeConfig() {
 configBtn.addEventListener('click', openConfig);
 document.getElementById('config-done').addEventListener('click', closeConfig);
 configEl.addEventListener('click', e => { if (e.target === configEl) closeConfig(); });
-showOptions();
 
 // ---------------------------------------------------------------- the two discs
 
@@ -543,6 +602,7 @@ const slots = {
 };
 const ready = () => slots.dusa.state === 'ok' && slots.cce.state === 'ok';
 let picking = false, hover = null;
+setRom(null);
 
 // the status line, and under it a path (with a link to change or show it), if given
 function setStatus(text, kind = '', path = null, change = null, label = 'change') {
@@ -634,6 +694,13 @@ async function check(path, key) {
   setStatus(`Checking ${path.split(/[\\/]/).pop()}…`);
   try {
     const r = await backend.inspect(path);
+    if (r.game === 'arcade') {                 // dropped on the window, or chosen for a cover
+      if (slot) Object.assign(slot, before);
+      setRom(r.path);
+      refresh();
+      setStatus("That's your arcade ROM: the coach's arcade lines will be on the disc.", 'good');
+      return;
+    }
     const target = slots[r.game];
     if (slot && target !== slot) Object.assign(slot, before);
     Object.assign(target, { state: 'ok', path: r.path, flash: 1 });
@@ -1422,7 +1489,7 @@ function play() {
   header.style.opacity = '0';
   setStatus('');
   if (!muted) audio().resume();
-  backend.build(slots.cce.path, slots.dusa.path, outDir, { ...options }, onProgress)
+  backend.build(slots.cce.path, slots.dusa.path, rom.path, outDir, { ...options }, onProgress)
     .then(res => { work.done = true; work.result = res; })
     .catch(fail);
 }

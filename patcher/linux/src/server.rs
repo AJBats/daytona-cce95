@@ -1,7 +1,7 @@
 //! The page and its calls, over HTTP on 127.0.0.1 only.
 //!
 //! The calls are the Windows app's commands (src-tauri/src/main.rs): out_dir,
-//! pick, pick_out_dir, inspect, build, reveal, log_path and note, each a POST of its arguments
+//! pick, pick_rom, pick_out_dir, inspect, build, reveal, log_path and note, each a POST of its arguments
 //! as JSON answered with {"ok": value} or {"err": message}. build answers line
 //! by line as it goes, {"progress": ...} until the last. alive is held open by
 //! the page while it's there, a newline every two seconds, so the builder knows
@@ -208,6 +208,7 @@ fn handle(stream: TcpStream, host: &str, token: &str, state: &State) -> io::Resu
             ("POST", "build") => return build(&stream, &args, state),
             ("POST", "out_dir") => json!({ "ok": builder::default_out_dir() }),
             ("POST", "pick") => result(dialog::pick_disc()),
+            ("POST", "pick_rom") => result(dialog::pick_rom()),
             ("POST", "pick_out_dir") => {
                 result(dialog::pick_folder().map(|d| d.map(|d| Path::new(&d).join(builder::OUT_NAME).display().to_string())))
             }
@@ -268,12 +269,13 @@ fn build(stream: &TcpStream, args: &Value, state: &State) -> io::Result<()> {
             }
         },
     };
+    let rom = args.get("arcade").and_then(Value::as_str).map(Path::new);
     if state.building.swap(true, Ordering::SeqCst) {
         let e = json!({ "err": "A disc is being built already." });
         return respond(stream, "200 OK", "application/json", e.to_string().as_bytes());
     }
     let mut c = Chunked::start(stream).ok();
-    let r = builder::build(Path::new(&cce), Path::new(&dusa), Path::new(&out), &choices, |p| {
+    let r = builder::build(Path::new(&cce), Path::new(&dusa), rom, Path::new(&out), &choices, |p| {
         if let Some(w) = c.as_mut() {
             if w.line(&json!({ "progress": p })).is_err() {
                 c = None;

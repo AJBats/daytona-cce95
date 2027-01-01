@@ -7,6 +7,7 @@ use std::path::{Path, PathBuf};
 use serde::Serialize;
 use sha1::{Digest, Sha1};
 
+use crate::arcade;
 use crate::cdrom::{self, SECTOR, USER};
 use crate::disc::{self, Bin};
 use crate::log;
@@ -26,7 +27,7 @@ pub struct Progress {
 
 #[derive(Serialize)]
 pub struct Report {
-    /// "cce" or "dusa"
+    /// "cce", "dusa" or "arcade"
     pub game: String,
     pub name: String,
     pub path: String,
@@ -82,19 +83,24 @@ fn choose(h: &'static Header, choices: &Choices) -> Result<Chosen<'static>, Stri
     Ok(chosen)
 }
 
-/// The command line's `--option <id>=<value>` pairs.
-pub fn parse_options(args: &[String]) -> Result<Choices, String> {
+/// The command line's `--option <id>=<value>` pairs, and `--arcade <ROM>`, if it's there.
+pub fn parse_options(args: &[String]) -> Result<(Choices, Option<PathBuf>), String> {
     let mut choices = Choices::new();
+    let mut rom = None;
     let mut it = args.iter();
     while let Some(a) = it.next() {
         let pair = match a.as_str() {
+            "--arcade" => {
+                rom = Some(PathBuf::from(it.next().ok_or("--arcade needs the arcade ROM's .zip or folder")?));
+                continue;
+            }
             "--option" => it.next().ok_or("--option needs <id>=<value>")?,
-            _ => return Err(format!("Unknown argument {a}: give options as --option <id>=<value>.")),
+            _ => return Err(format!("Unknown argument {a}: give options as --option <id>=<value>, and the arcade ROM as --arcade <zip>.")),
         };
         let (id, value) = pair.split_once('=').ok_or_else(|| format!("--option {pair}: give it as <id>=<value>."))?;
         choices.insert(id.to_string(), value.to_string());
     }
-    Ok(choices)
+    Ok((choices, rom))
 }
 
 /// The choices as the log says them: each option's value, the defaults marked.
@@ -187,7 +193,8 @@ fn open(path: &Path, verbose: bool) -> Result<Disc<'static>, String> {
         });
     }
     if bins.is_empty() {
-        return Err("There are no .bin track files there.".into());
+        let roms: Vec<&str> = patch::header().arcade.roms.iter().map(|r| r.name.as_str()).collect();
+        return Err(format!("There are no .bin track files there, nor the arcade's {}.", roms.join(" and ")));
     }
     // every game or dump whose tracks are all there by size; else the nearest, to say what's missing
     let mut found = Vec::new();
@@ -300,7 +307,28 @@ pub fn inspect(path: &Path) -> Result<Report, String> {
     r
 }
 
+/// What the arcade ROM is called, to the player.
+const ARCADE: &str = "the arcade's Daytona USA";
+
+/// The arcade's voice recordings at path, or what's wrong with it.
+fn arcade_rom(path: &Path) -> Result<Vec<u8>, String> {
+    let a = &patch::header().arcade;
+    arcade::find(a, path)?.ok_or_else(|| {
+        let names: Vec<&str> = a.roms.iter().map(|r| r.name.as_str()).collect();
+        format!("That isn't a ROM of {ARCADE} this can use. It needs the one with {}.", names.join(" and "))
+    })
+}
+
 fn inspect_disc(path: &Path) -> Result<Report, String> {
+    // a cue sheet or a track is a disc; anything else may be the arcade's ROM
+    let kind = path.extension().map(|e| e.to_string_lossy().to_lowercase()).unwrap_or_default();
+    if kind != "cue" && kind != "bin" {
+        match arcade::find(&patch::header().arcade, path) {
+            Ok(Some(_)) => return Ok(Report { game: "arcade".into(), name: ARCADE.into(), path: path.display().to_string() }),
+            Ok(None) if kind != "zip" && !path.is_dir() => return Err(arcade_rom(path).unwrap_err()),
+            _ => {}
+        }
+    }
     let d = open(path, true)?;
     let numbers = if d.key == "dusa" { d.game.numbers() } else { vec![1] };
     // every track checked, so the log shows all that differ; the first is the answer
@@ -320,10 +348,11 @@ fn inspect_disc(path: &Path) -> Result<Report, String> {
 }
 
 /// Build our disc into out_dir from the two discs, given either way round, with the
-/// options chosen; -> the cue sheet's path. The log gets each step and the answer.
+/// options chosen, and the arcade's own coach lines if its ROM is given; -> the cue sheet's path. The log gets each step and the answer.
 pub fn build(
     cce_path: &Path,
     dusa_path: &Path,
+    rom_path: Option<&Path>,
     out_dir: &Path,
     choices: &Choices,
     progress: impl FnMut(Progress),
@@ -332,7 +361,11 @@ pub fn build(
     log::line(&format!("  from {}", cce_path.display()));
     log::line(&format!("  and {}", dusa_path.display()));
     log::line(&format!("  options: {}", choices_line(patch::header(), choices)));
-    let r = build_disc(cce_path, dusa_path, out_dir, choices, progress);
+    log::line(&match rom_path {
+        Some(p) => format!("  arcade ROM: {}", p.display()),
+        None => "  arcade ROM: none".into(),
+    });
+    let r = build_disc(cce_path, dusa_path, rom_path, out_dir, choices, progress);
     log::line(&match &r {
         Ok(d) => format!("  → built: {}", d.cue),
         Err(e) => format!("  → failed: {e}"),
@@ -343,6 +376,7 @@ pub fn build(
 fn build_disc(
     cce_path: &Path,
     dusa_path: &Path,
+    rom_path: Option<&Path>,
     out_dir: &Path,
     choices: &Choices,
     mut progress: impl FnMut(Progress),
@@ -354,6 +388,8 @@ fn build_disc(
         (a, b) if a.key == "dusa" && b.key == "cce" => (b, a),
         _ => return Err("Those are the same game twice: one of each disc, please.".into()),
     };
+    // before the long work, so that a wrong ROM is known at once
+    let rom = rom_path.map(arcade_rom).transpose()?;
     let disc_of = |k: &str| if k == "cce" { &cce } else { &dusa };
 
     // work, in bytes: every track read, track 01 rebuilt and checked
@@ -451,6 +487,27 @@ fn build_disc(
         } else {
             say("Rebuilding track 01", String::new(), done, Some(line));
         }
+    }
+
+    // the arcade's lines: their files, blank till now, and the byte that says they're there
+    if let Some(rom) = rom {
+        let a = &h.arcade;
+        let mut put = |lba: usize, off: usize, bytes: &[u8]| -> Result<(), String> {
+            let sector = track.get_mut(lba * SECTOR..(lba + 1) * SECTOR).ok_or("The patch's arcade lines run past track 01. Please report this.")?;
+            let mut user = sector[cdrom::HDR..cdrom::HDR + USER].to_vec();
+            user[off..off + bytes.len()].copy_from_slice(bytes);
+            cdrom::mode1_sector(lba, &user, sector);
+            Ok(())
+        };
+        for file in &a.files {
+            for (k, part) in arcade::build(a, &rom, file)?.chunks(USER).enumerate() {
+                put(file.lba + k, 0, part)?;
+            }
+        }
+        let (lba, off, value) = a.flag;
+        put(lba, off, &[value])?;
+        sha = sha1_hex(&track);
+        say("Rebuilding track 01", String::new(), done, Some(format!("Track 01 · {} of the arcade's coach lines added, from your ROM ✓", a.lines.len())));
     }
 
     fs::create_dir_all(out_dir).map_err(|e| format!("Can't make {}: {e}", out_dir.display()))?;

@@ -4,7 +4,7 @@ Ultimate has the voices of the first Daytona USA on the Saturn (DUSA). He speaks
 behind and the wrong way when the arcade's coach does (docs/arcade_coach.md). CCE's own coach is a
 setting away, with his own lines and moments (below). DUSA's is the default.
 
-- `tools/coach_convert.py` puts 34 of DUSA's recordings and 25 songs in CCE's nine race sound files, in place of CCE's. The
+- `tools/coach_convert.py` puts 34 of DUSA's recordings and 26 songs in CCE's nine race sound files, in place of CCE's. The
   files keep their sizes. `tools/engine_convert.py` calls it, and first writes each file with CCE's coach beside it, as .CCE.
 - `src/race/sound/coach.c` decides what he says and when. `tools/build_race.py` compiles it to `build/race/coach.s`.
 - **National Park and Desert City** aren't in DUSA. Their places and checkpoints are ours, in the manner of its three courses.
@@ -25,11 +25,26 @@ setting away, with his own lines and moments (below). DUSA's is the default.
   in split-screen, as in CCE.
 - The race reads the setting all along, but only the Options can change it, so a race keeps the coach it was loaded with.
 
+The two are never mixed: with DUSA's he has no line of CCE's, with CCE's none of DUSA's or the arcade's.
+
+## The arcade's own lines
+
+Only on a disc built with the player's arcade ROM (docs/options.md), and only for DUSA's coach. So far one: "There's a crash
+coming out of turn three, so watch yourself!", Three Seven, sector 78 (the arcade's segment 120), with 3 or 7 laps left after
+this one: laps 1 and 5 of 8. Lost if he is speaking. Not with two players, and not without the computer's cars.
+
+- `tools/arcade_voices.py` makes them sound like DUSA's recordings: the filter is measured on six lines that both games have
+  from the same takes. Its header has the format.
+- `src/race/sound/arcade_lines.c` loads the course's file with the race, and unpacks the line that plays into the last 26,880
+  bytes of tone bank 2, ahead of the sound chip: 720 samples at once, then 336 a tick, where the chip plays 238. Song 25
+  plays that place, and is stopped when the line ends.
+- `arcade_place` in `coach.c` has the places.
+
 ## The songs of sequence bank 1
 
 This table is DUSA's coach.
 
-The numbers are CCE's where it has the line. Songs 0-17 and 24 play on control 6, 18-21 on 5 and 22-23 on 7. A line for control 6
+The numbers are CCE's where it has the line. Songs 0-17, 24 and 25 play on control 6, 18-21 on 5 and 22-23 on 7. A line for control 6
 or 7 is left out while either still speaks (`src/main/sound/play_sound.s`).
 
 | song | line | when | whose moment |
@@ -55,6 +70,7 @@ or 7 is left out while either still speaks (`src/main/sound/play_sound.s`).
 | 18-21 | One, Two, Three, Go! | the start | DUSA |
 | 22, 23 | Time extension | each checkpoint, 22 in the first half of the race and 23 in the second | DUSA |
 | 24 | Better keep an eye on your time | 6 s left on the clock | arcade |
+| 25 | the arcade's own lines (above) | | arcade |
 
 The checkpoints are counted over the last 8, 4 and 2 laps of DUSA's three courses, so a longer race ends as a short one does.
 In the last 4 seconds of the clock he says nothing about the driving, as in the arcade.

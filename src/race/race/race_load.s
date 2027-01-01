@@ -476,6 +476,9 @@ race_load:
     mov.l .L_pool_060291B4, r2
     jsr @r2
     extu.b r13, r4
+    mov.l .L_arcade_lines_load, r2
+    jsr @r2
+    nop
     mov.l .L_vdp1x_list_copy_060291B8, r4
     mov.l .L_pool_060291BC, r3
     jsr @r3
@@ -556,6 +559,8 @@ race_load:
     .4byte SMPC_COMREG
 .L_pool_060291B4:
     .4byte main_load_sounds
+.L_arcade_lines_load:
+    .4byte arcade_lines_load
 .L_vdp1x_list_copy_060291B8:
     /* == Ultimate: vdp1x == */
     /* Whether VDP1 drew each list to its end: the race registers its list copy */

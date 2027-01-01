@@ -14,36 +14,60 @@ use zbus::MatchRule;
 /// The answer when there's no dialog to show: the page points to --build.
 pub const NO_DIALOG: &str = "nodialog";
 
-const DISC_TITLE: &str = "Choose a disc: its .cue sheet, or a .zip of it";
-const FOLDER_TITLE: &str = "Choose where to write Daytona USA Ultimate";
-const DISC_NAME: &str = "Disc image (.cue, .zip)";
+/// What a dialog asks for: a file by its filter's name and patterns, or a folder, which has none.
+struct Ask {
+    title: &'static str,
+    name: &'static str,
+    globs: &'static [&'static str],
+}
+
 // Linux file names are case-sensitive, and rips come either way
-const DISC_GLOBS: &[&str] = &["*.cue", "*.CUE", "*.zip", "*.ZIP", "*.bin", "*.BIN"];
+const DISC: Ask = Ask {
+    title: "Choose a disc: its .cue sheet, or a .zip of it",
+    name: "Disc image (.cue, .zip)",
+    globs: &["*.cue", "*.CUE", "*.zip", "*.ZIP", "*.bin", "*.BIN"],
+};
+const ROM: Ask = Ask {
+    title: "Choose your Daytona USA arcade ROM: its .zip",
+    name: "Arcade ROM (.zip)",
+    globs: &["*.zip", "*.ZIP"],
+};
+const FOLDER: Ask = Ask { title: "Choose where to write Daytona USA Ultimate", name: "", globs: &[] };
+
+impl Ask {
+    fn folder(&self) -> bool {
+        self.globs.is_empty()
+    }
+}
 
 pub fn pick_disc() -> Result<Option<String>, String> {
-    choose(false)
+    choose(&DISC)
+}
+
+pub fn pick_rom() -> Result<Option<String>, String> {
+    choose(&ROM)
 }
 
 pub fn pick_folder() -> Result<Option<String>, String> {
-    choose(true)
+    choose(&FOLDER)
 }
 
 /// Some(path), None if the player cancelled, NO_DIALOG if no dialog could be shown.
-fn choose(folder: bool) -> Result<Option<String>, String> {
-    if let Ok(r) = portal(folder) {
+fn choose(ask: &Ask) -> Result<Option<String>, String> {
+    if let Ok(r) = portal(ask) {
         return Ok(r);
     }
-    if let Some(r) = zenity(folder) {
+    if let Some(r) = zenity(ask) {
         return Ok(r);
     }
-    if let Some(r) = kdialog(folder) {
+    if let Some(r) = kdialog(ask) {
         return Ok(r);
     }
     Err(NO_DIALOG.into())
 }
 
 /// org.freedesktop.portal.FileChooser.OpenFile, and the Response signal it ends with.
-fn portal(folder: bool) -> zbus::Result<Option<String>> {
+fn portal(ask: &Ask) -> zbus::Result<Option<String>> {
     let conn = Connection::session()?;
     let token = format!(
         "daytona{}",
@@ -64,11 +88,11 @@ fn portal(folder: bool) -> zbus::Result<Option<String>> {
     let mut options: HashMap<&str, Value> = HashMap::new();
     options.insert("handle_token", Value::from(token.as_str()));
     options.insert("modal", Value::from(true));
-    if folder {
+    if ask.folder() {
         options.insert("directory", Value::from(true));
     } else {
-        let globs: Vec<(u32, &str)> = DISC_GLOBS.iter().map(|g| (0u32, *g)).collect();
-        options.insert("filters", Value::from(vec![(DISC_NAME, globs)]));
+        let globs: Vec<(u32, &str)> = ask.globs.iter().map(|g| (0u32, *g)).collect();
+        options.insert("filters", Value::from(vec![(ask.name, globs)]));
     }
     let proxy = Proxy::new(
         &conn,
@@ -76,8 +100,7 @@ fn portal(folder: bool) -> zbus::Result<Option<String>> {
         "/org/freedesktop/portal/desktop",
         "org.freedesktop.portal.FileChooser",
     )?;
-    let title = if folder { FOLDER_TITLE } else { DISC_TITLE };
-    let _: OwnedObjectPath = proxy.call("OpenFile", &("", title, options))?;
+    let _: OwnedObjectPath = proxy.call("OpenFile", &("", ask.title, options))?;
 
     for msg in answers {
         let msg = msg?;
@@ -131,31 +154,31 @@ fn run(program: &str, args: &[String]) -> Option<Option<String>> {
     }
 }
 
-fn zenity(folder: bool) -> Option<Option<String>> {
+fn zenity(ask: &Ask) -> Option<Option<String>> {
     let mut args = vec!["--file-selection".to_string()];
-    if folder {
-        args.extend(["--directory".into(), format!("--title={FOLDER_TITLE}")]);
+    if ask.folder() {
+        args.extend(["--directory".into(), format!("--title={}", ask.title)]);
     } else {
         args.extend([
-            format!("--title={DISC_TITLE}"),
-            format!("--file-filter={DISC_NAME} | {}", DISC_GLOBS.join(" ")),
+            format!("--title={}", ask.title),
+            format!("--file-filter={} | {}", ask.name, ask.globs.join(" ")),
             "--file-filter=All files | *".into(),
         ]);
     }
     run("zenity", &args)
 }
 
-fn kdialog(folder: bool) -> Option<Option<String>> {
+fn kdialog(ask: &Ask) -> Option<Option<String>> {
     let home = std::env::var("HOME").unwrap_or_else(|_| "/".into());
-    let args = if folder {
-        vec!["--title".into(), FOLDER_TITLE.into(), "--getexistingdirectory".into(), home]
+    let args = if ask.folder() {
+        vec!["--title".into(), ask.title.into(), "--getexistingdirectory".into(), home]
     } else {
         vec![
             "--title".into(),
-            DISC_TITLE.into(),
+            ask.title.into(),
             "--getopenfilename".into(),
             home,
-            format!("{}|{DISC_NAME}", DISC_GLOBS.join(" ")),
+            format!("{}|{}", ask.globs.join(" "), ask.name),
         ]
     };
     run("kdialog", &args)

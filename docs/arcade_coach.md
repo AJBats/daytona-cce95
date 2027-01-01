@@ -1,8 +1,7 @@
 # The arcade's coach: his lines, and when he says them
 
 Notes from Sega's arcade game (Daytona USA, Revision A, 1994; docs/arcade_ai.md says how to read its ROM). It has about 30
-lines that neither DUSA nor CCE has. They aren't in Ultimate (Alan, 2026-12-27: "don't worry about the arcade exclusive
-lines"). From here come the moments of "Better keep an eye on your time", of the wall, of the touch from behind and of the wrong
+lines that neither DUSA nor CCE has. Ultimate has them only for a player who adds the arcade's ROM (below). From here come the moments of "Better keep an eye on your time", of the wall, of the touch from behind and of the wrong
 way (docs/coach.md).
 
 ## How it works
@@ -20,6 +19,9 @@ while the countdown is 0, otherwise it is lost.
   The recordings are in the second MultiPCM's ROM (mpr-16493.4, mpr-16494.5), signed 8-bit, about 14.85 kHz.
 
 ## Lines by place
+
+0x197F8, when the player's segment (8 m) changes. 0x2332AC has a table a course (0 the beginner's, 1 Seaside, 2 Dinosaur
+Canyon) of 16 pointers, by the laps left after this one; a table's rows are 16 bytes: segment, line, condition function, 0.
 
 | speech | line | condition |
 |---|---|---|
@@ -73,9 +75,15 @@ The program in MAME, the player driven by a script, 225 s each; every line that 
 | Seaside | 7, 0 | 10 | look out behind you 3, easy on the car 2 |
 | the same, clumsy | 14, 0 | 17 | easy on the car 8, look out behind you 3 |
 
-## If they are ever wanted
+## In Ultimate
 
-The extra lines are 67 seconds. At the coach's 6.9 kHz, 4 bits a sample, that is about 230 KB; sound RAM has some 26 KB
-free, so they would wait in low work RAM (Seaside has about 200 KB free in a race, 002AA576-002AFFFF and
-002B0000-002DBFFF, the other courses more) and be unpacked into sound RAM as he speaks. Worked out, not built. A release would
-also carry the arcade's recordings, which no player's Saturn disc has.
+A player who gives the disc builder their own arcade ROM gets them with the 95 coach (docs/options.md; Alan, 2027-01-01), if
+there is room and the moment can be read in the arcade's code and shown to be the same in races of both games. The lines that
+the arcade never asks for stay out. docs/coach.md says which are in.
+
+They go to low work RAM with the race, a course's own lines only, and are unpacked into sound RAM as he speaks. At 5 bits a
+sample all 27 that it asks for are 47 seconds and 240 KB. Three Seven's are 198 KB, with some 650 KB free behind its ground;
+Dinosaur Canyon's at most 157 KB of some 500; Seaside's at most 88 KB, of 203 KB free in a race.
+
+**The crash line** is asked for with 3 or 7 laps left after this one, so on laps 1 and 5 of 8, and no crash is looked
+for. In four whole races in MAME it was said both times in each. It is lost if he is speaking as the player comes there.

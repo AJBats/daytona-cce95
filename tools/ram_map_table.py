@@ -17,6 +17,7 @@ LOW = [
     # race
     (0x00220000, 0x002AA575, RACE, "The ground, CSn_COL.BIN: the grid of the lower level (GROUND), of the upper one (+4000h, GROUND_UPPER) and the pieces of road (+8000h, GROUND_PIECES, 52 bytes each). Course 2 has the most, 566,646 bytes; the others end between 0023B603 and 0025F93F.", 'while a race runs'),
     (0x00220000, 0x0027893F, RACE, 'Where the race reads SCREEN.BIN, or RANK.BIN and DEMOTTL.BIN, the far background and the hoods, to hand them out to video memory (LOAD_PLACE).', 'before the ground is read'),
+    (0x00240000, 0x0024407B, RACE, "ARC0.BIN, the coach's lines that only the arcade has (src/race/sound/arcade_lines.c): behind Three Seven's ground, and only there.", 'on Three Seven, on a disc built with the arcade ROM'),
     (0x002AA576, 0x002AFFFF, RACE, 'FREE: between the largest ground and the next file.', 'in a race'),
     (0x002A8680, 0x002DBFFF, RACE, "What our attract plays: how the cars drive and which blocks show, a piece a course from the top down (tools/build_attract.py), brought by load_attract_half. On course 2 the ground covers the first bytes, which are another course's.", 'in our attract'),
     (0x002B0000, 0x002BAE5F, RACE, 'RESULT.BIN on its way to video memory (SCREEN_FILE).', 'after the race, or at GAME OVER'),

@@ -284,6 +284,24 @@ footer > * { pointer-events: auto; }
   cursor: pointer;
 }
 
+#config .help:empty { display: none; }
+#config .help.good { color: var(--ok); }
+#config .help.bad { color: var(--bad); }
+
+#config .choose {
+  flex: none;
+  padding: 6px 14px;
+  color: var(--ink);
+  font: 700 13px "Segoe UI", sans-serif;
+  letter-spacing: 1px;
+  background: #1e1b36;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+#config .choose:hover { border-color: #fff; }
+
 #config select option { background: #1e1b36; }
 
 #config-done {

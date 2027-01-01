@@ -6,6 +6,8 @@ use std::io::Read;
 
 use serde::Deserialize;
 
+use crate::arcade::Arcade;
+
 static PATCH: &[u8] = include_bytes!(concat!(env!("CARGO_MANIFEST_DIR"), "/../../build/release/ultimate.patch"));
 
 /// A zlib stream after the header: [offset, length], counted from the header's end.
@@ -113,11 +115,12 @@ pub struct Header {
     pub track01: Track01,
     pub layout: Vec<Layout>,
     pub options: Vec<DiscOption>,
+    pub arcade: Arcade,
     pub cue: String,
 }
 
 fn split() -> (&'static [u8], &'static [u8]) {
-    assert_eq!(&PATCH[..8], b"DUSAULT\x03", "not a release patch");
+    assert_eq!(&PATCH[..8], b"DUSAULT\x04", "not a release patch");
     let n = u32::from_le_bytes(PATCH[8..12].try_into().unwrap()) as usize;
     (&PATCH[12..12 + n], &PATCH[12 + n..])
 }
@@ -126,7 +129,7 @@ pub fn header() -> &'static Header {
     static H: std::sync::OnceLock<Header> = std::sync::OnceLock::new();
     H.get_or_init(|| {
         let h: Header = serde_json::from_slice(split().0).expect("the patch's header");
-        assert_eq!(h.format, 3, "a patch made for another version of the builder");
+        assert_eq!(h.format, 4, "a patch made for another version of the builder");
         h
     })
 }

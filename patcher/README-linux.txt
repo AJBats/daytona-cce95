@@ -28,6 +28,9 @@ WHAT YOU NEED
   discs, and it will refuse a rip that's off by a few samples. To get one
   that passes, use a ripper that corrects for your drive's read offset,
   such as redumper.
+- Optional: your own arcade ROM of Daytona USA, as a .zip. With it, the
+  Saturn '95 coach says lines that only the arcade has. Everything else is
+  the same without it.
 - About 700 MB of free space for the disc.
 
 
@@ -40,7 +43,8 @@ HOW TO USE IT
 3. Click each cover to pick the rip for that game, then press COMBINE.
    CONFIGURE, next to COMBINE, chooses the race music: Saturn Daytona
    USA's versions of The King of Speed, Let's Go Away and Sky High (the
-   default), or Circuit Edition's arcade originals.
+   default), or Circuit Edition's arcade originals. It's also where the
+   arcade ROM goes, if you have one.
 4. The disc is written to a "Daytona USA Ultimate" folder next to the
    builder, as a .cue file and its tracks. You can play it in an emulator,
    or on a real Saturn with an ODE such as the Satiator.
@@ -78,6 +82,8 @@ spaces. For example:
       "$HOME/Games/Daytona USA - Circuit Edition (Japan)/Daytona USA - Circuit Edition (Japan).cue" \
       "$HOME/Games/Daytona USA (USA)/Daytona USA (USA).cue" \
       "$HOME/Games"
+
+To add your arcade ROM, put --arcade "<its .zip>" at the end.
 
 The disc goes in a "Daytona USA Ultimate" folder inside the output
 folder. To check a single disc first:
