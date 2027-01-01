@@ -260,6 +260,8 @@ cars go on a diet?
 
   VDP1's memory is tightest on Desert City in a linked race with the computer's cars: 2.1 KB free with CCE's cars
   (docs/ram_map.md). 19's pictures must not outgrow CCE's by more than that. drone_paint.py stops the build if one does (ROOM).
+  What the race puts behind the last file has to go by TEXTURE_SPACE, not by CCE's sizes: National Park's road strips
+  (src/vdp1x.c) had a fixed place there and overwrote the last 940 bytes of 19, so the near wheels' disc was a grey square.
 - **A linked race with another choice on each console** stays in step: raced with the paint alone (2026-12-28), the players' and the
   computer's cars were in the same places on all 326 ticks compared on Desert City and all 700 on Three Seven. Compare it with a sample
   every frame: one a tick can catch a console between the players' step and the computer's cars', which looks like a tick's lead.
