@@ -128,7 +128,7 @@ def order(lines):
 
 
 # first come, first served
-running = [job('A', 5)]
+running = [job('A', 15)]         # until the others stand in line, on a busy PC too
 until(lambda: log() == ['+A'])
 for i, name in enumerate('BCD'):
     running.append(job(name, 0.5))

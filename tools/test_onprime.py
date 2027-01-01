@@ -88,6 +88,9 @@ class Case(unittest.TestCase):
         self.script = self.put(self.dir, 'a_test.py', TEST)
         self.given = self.put(self.dir, 'given.txt', 'hello')
         self.out = os.path.join(self.dir, 'out')
+        self.user = os.path.join(self.share, 'user')            # a PC without a Mednafen of its own has none to send
+        os.makedirs(os.path.join(self.user, '.mednafen', 'firmware'))
+        self.put(os.path.join(self.user, '.mednafen'), 'mednafen.cfg', '')
 
     def clear(self, folder):
         for d, _, names in os.walk(folder):
@@ -104,7 +107,7 @@ class Case(unittest.TestCase):
     def go(self, code=0, out=None, given=None, **env):
         keep = {k: v for k, v in os.environ.items() if not k.startswith(('ONPRIME', 'PRIME_'))}
         r = subprocess.run([sys.executable, self.script, given or self.given, out or self.out, str(code)], capture_output=True,
-                           text=True, env={**keep, 'PRIME_SHARE': self.share,
+                           text=True, env={**keep, 'PRIME_SHARE': self.share, 'USERPROFILE': self.user,
                                       'ONPRIME_LOG': os.path.join(self.dir, 'onprime.log'), **env})
         return r.returncode, r.stdout + r.stderr
 
