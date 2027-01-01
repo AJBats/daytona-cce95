@@ -35,8 +35,8 @@ each when the arcade does, by its code (docs/arcade_coach.md). Most belong to a 
 
 | line | when |
 |---|---|
-| This is your crew chief. You're in a rolling start. Good luck! | before the race of Three Seven, while its files are read; not at a restart. The arcade has 11.0 s from there to "Go!" |
-| This is your crew chief. The course is tough, so good luck! | the same on Dinosaur Canyon and Seaside; 6.7 s in the arcade |
+| This is your crew chief. You're in a rolling start. Good luck! | before the race of Three Seven, while its files are read; not at a restart. 10.0 s from there to "Go!", in the arcade 11.0 |
+| This is your crew chief. The course is tough, so good luck! | the same on Dinosaur Canyon and Seaside; 5.7 s, in the arcade 6.7 |
 | There's a crash coming out of turn three, so watch yourself! | Three Seven, laps 1 and 5 of 8 |
 | You're running first ... ninth | Three Seven, laps 3, 5 and 2 of 8; Dinosaur Canyon, laps 3 (twice) and 4 of 4 |
 | You're falling way behind; You're running last | Three Seven, when last |
@@ -45,7 +45,7 @@ each when the arcade does, by its code (docs/arcade_coach.md). Most belong to a 
 | What's your speed in the turns?; Try to stay low in them turns; You're running a good race | at 260 km/h or more |
 | Better pick it up a little | at 100 km/h or less |
 | You're slipping and sliding | Dinosaur Canyon, in a slide |
-| You got plenty of gas | Three Seven, lap 6 of 8; Dinosaur Canyon, the last lap; Seaside, the third checkpoint of the last 2 laps |
+| You got plenty of gas | 1.7 s after a place, as in the arcade: Three Seven, lap 6 of 8; Dinosaur Canyon, the last lap; Seaside, the third checkpoint of the last 2 laps |
 | Coming down to the finish line; You're in the final stretch | the last lap: Three Seven; the other two |
 | Two laps to go | Three Seven, the checkpoint with two laps left, for DUSA's "Your time has been extended" |
 | You're all over the track! | after a flip, by chance this or "Are you all right?" |
@@ -59,6 +59,11 @@ each when the arcade does, by its code (docs/arcade_coach.md). Most belong to a 
   plays that place, and is stopped when the line ends. The crew chief's line is unpacked whole, as no ticks come while files are read.
 - The places are the arcade's segments, which are its path's points, found in our sectors.
 - Lines there that DUSA's coach has too come when they do in DUSA.
+- The unpacking costs at most 1% of a frame, only while he speaks.
+
+Checked in Mednafen and MAME, 2027-01-01: the places, laps and conditions against logs of 12 arcade races on the three courses, each
+kind of condition at least once, and against the same of ours. The sound memory has each line as the tool built it, and the
+files stay whole to the end of a race. Not run on a Saturn.
 
 ## The songs of sequence bank 1
 
