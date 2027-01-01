@@ -28,9 +28,10 @@
  * (tools/turn_quads.py).
  *
  * The copies are made on the race's first frame from the textures in VRAM,
- * each checked against its sum first, in VRAM nothing in the race uses: the
+ * each checked against its sum, in VRAM nothing in the race uses: the
  * tail of the player car's texture file, all zero then (or off), and on
- * National Park a run the attract may have left its pictures in.
+ * National Park a run behind the race's last texture file, wherever that
+ * ends with the cars loaded.
  * A sign at the free VRAM's start, checked each frame, finds VRAM loaded
  * again under the copies (they're made again). Off in two-player races
  * (CCE's camera and split screen) and in the attract. */
@@ -50,6 +51,7 @@
 #define REPLAY (*(volatile unsigned char *)RACE_VAR_IS_REPLAY)  /* 1 in a replay (from 06013360 at the race start) */
 #define FRC_HI (*(volatile unsigned char *)0xFFFFFE12)  /* the free-running timer, phi/128: its high byte latches its low */
 #define FRC_LO (*(volatile unsigned char *)0xFFFFFE13)
+#define TEXTURES_END (*(volatile unsigned int *)RACE_VAR_TEXTURE_SPACE & 0x7FFFF)   /* behind the race's last texture file */
 #define SIGN 0x5658
 
 typedef struct {
@@ -72,21 +74,18 @@ static unsigned short vx_seen = 0;      /* off: the word at the sign's place the
 static vx_tex vx_texs[VX_MAX_TEX];
 static vx_cutting vx_cutting_list[VX_MAX_TEX];
 static unsigned char vx_hit[1024];      /* by srca & 1023: 0 none, the texture's index + 1, or 255 several */
-static unsigned char vx_buf[VX_BUF] __attribute__((aligned(4)));
 static vx_piece vx_pieces[VX_MAX_PIECES] __attribute__((aligned(4)));
 
-/* the strips: each a texture sw wide and h high, one after the other */
-static void vx_strip_copy(unsigned int at, int w, int h, int sw)
+/* A texture's strips, each a texture sw wide and h high, one after the other; the sum of its words */
+static unsigned int vx_strip_copy(unsigned int from, unsigned int at, int w, int h, int sw)
 {
+    unsigned int sum = 0, p;
     int k, y, i;
     for (k = 0; k < w; k += sw)
-        for (y = 0; y < h; y++) {
-            const unsigned short *p = (const unsigned short *)(vx_buf + y * (w >> 1) + (k >> 1));
-            for (i = 0; i < sw >> 2; i++) {
-                VRAM16(at) = p[i];
-                at += 2;
-            }
-        }
+        for (y = 0; y < h; y++)
+            for (i = 0, p = from + y * (w >> 1) + (k >> 1); i < sw >> 2; i++, p += 2, at += 2)
+                sum += VRAM16(at) = VRAM16(p);
+    return sum & 0xFFFF;
 }
 
 /* The copies for the course, from its textures in VRAM, into its free VRAM (all zero, or off) */
@@ -94,7 +93,7 @@ static void vx_setup(void)
 {
     const unsigned int *f;
     const unsigned short *e;
-    unsigned int a, i, sum;
+    unsigned int a, i, on = 0;
     vx_course = COURSE;
     vx_count = 0;
     for (i = 0; i < sizeof vx_hit; i++) vx_hit[i] = 0;
@@ -105,8 +104,9 @@ static void vx_setup(void)
     f = vx_free[vx_course];
     /* The first run is the tail of the player car's texture file, all zero when the race loaded it
        (another car's file, CCE's Hornet's, fills it); this course's copies there already will do. The
-       second (National Park's) nothing in a race loads or draws, but the attract leaves its pictures
-       there, so it isn't checked. */
+       second (National Park's) is placed behind CCE's computer's cars, and moves on when the race's files
+       end later (DUSA's cars, a second player's or the ghost's). Nothing in a race loads or draws
+       there, but the attract leaves its pictures there, so it isn't checked. */
     if (VRAM16(f[0]) != SIGN || VRAM16(f[0] + 2) != vx_course)
         for (a = f[0]; a < f[0] + f[1]; a += 4)
             if (VRAM32(a)) {
@@ -114,19 +114,17 @@ static void vx_setup(void)
                 vx_seen = VRAM16(f[0]);
                 return;
             }
+    if (f[2] && TEXTURES_END > f[2]) on = (TEXTURES_END - f[2] + 7) >> 3;
     for (e = vx_list + 4 * vx_first[vx_course]; e < vx_list + 4 * vx_first[vx_course + 1]; e += 4) {
-        int w = (e[1] >> 8) * 8, h = e[1] & 0xFF, n = w * h / 2, sw = w & 15 ? 8 : 16;  /* tools/vdp1x_eval.py */
+        int w = (e[1] >> 8) * 8, h = e[1] & 0xFF, sw = w & 15 ? 8 : 16;  /* tools/vdp1x_eval.py */
+        unsigned int strips = e[2];
         vx_tex *t = vx_texs + vx_count;
-        for (a = 0, sum = 0; a < (unsigned int)n; a += 2) {
-            unsigned short v = VRAM16(e[0] * 8 + a);
-            *(unsigned short *)(vx_buf + a) = v;
-            sum += v;
-        }
-        if ((sum & 0xFFFF) != e[3] || !vx_cutting_of(vx_cutting_list + vx_count, w, h, sw, VX_BAND))
+        if (strips * 8 >= f[2]) strips += on;
+        if (vx_strip_copy(e[0] * 8, strips * 8, w, h, sw) != e[3]
+            || !vx_cutting_of(vx_cutting_list + vx_count, w, h, sw, VX_BAND))
             continue;                           /* not the texture the list was made for */
-        t->srca = e[0], t->size = e[1], t->strips = e[2], t->sw = (unsigned short)sw;
+        t->srca = e[0], t->size = e[1], t->strips = (unsigned short)strips, t->sw = (unsigned short)sw;
         t->step = (unsigned short)(sw * h >> 4), t->cut = (unsigned short)vx_count;
-        vx_strip_copy(t->strips * 8, w, h, t->sw);
         vx_hit[e[0] & 1023] = vx_hit[e[0] & 1023] ? 255 : (unsigned char)(vx_count + 1);
         vx_count++;
     }

@@ -20,8 +20,8 @@ choose): per course, the textures given strips, by texture record. Each
 texture's strips get their place here in the course's free VDP1 VRAM
 (vdp1x_eval.FREE, the first 8 bytes a sign), and each texture its place in
 VRAM as the race loads the course (the course's TEX at 0x10100, its colour
-tables first) and the sum of its words, which the block checks before
-copying it.
+tables first) and the sum of its words, which the block checks as
+it copies it.
 
 The block cuts quads as CCE builds them, polygon by polygon, but only the
 course's polygons drawn with a texture that has strips come to it
@@ -135,7 +135,6 @@ def header(tables):
     lines = ['/* tools/vdp1x.py from tools/vdp1x_choices.json */',
              f'#define VX_COURSES {len(tables)}',
              f'#define VX_MAX_TEX {max(len(t) for t in tables)}',
-             f'#define VX_BUF {max((r[1] >> 8) * 8 * (r[1] & 0xFF) // 2 for r in rows)}  /* the largest texture */',
              f'#define VX_BAND {BAND}',
              f'#define VX_MIN_CUT {MIN_CUT}',
              f'#define VX_MAX_PIECES {MAX_PIECES}',

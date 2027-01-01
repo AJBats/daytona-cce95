@@ -163,7 +163,7 @@ are the biggest quads of all.
 
 A quad is cut when its texture has strips (copies of its columns, 8 or 16
 wide, made from VRAM at the race's first frame into the course's free VRAM
-after a check of each texture's sum), it is estimated over 50,000 cycles
+with a check of each texture's sum), it is estimated over 50,000 cycles
 (26 a line plus its pixels, from the corners) and it isn't wholly on the
 screen: pieces by strip and band of 32 rows, corners bilinear across the
 quad and shared between neighbours, mirrored quads' pieces keeping their
@@ -173,6 +173,9 @@ where the quad went. tools/vdp1x_eval.py builds src/vdp1x_core.c (the
 decisions) for the PC and runs it over lap logs, costing every quad as
 drawn and as cut, and chooses each course's textures by frame time saved
 over 85% of a frame, a byte of VRAM at a time (tools/vdp1x_choices.json).
+National Park's last 5 KB of strips lie behind the race's last texture file,
+wherever that ends (TEXTURE_SPACE): at the fixed place behind CCE's drones
+they overwrote the end of DUSA's, the wheel's disc among it (to 2026-12-31).
 
 Laps against the static turned quads' (final runs), frame for frame:
 
