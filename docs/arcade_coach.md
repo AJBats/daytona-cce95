@@ -50,7 +50,7 @@ while the countdown is 0, otherwise it is lost.
 | 11 | Turn around, you're heading the wrong way | 0xBC20; again after 151 ticks |
 | 14 | Try to go easy on the car | any touch of a wall for 2 ticks (0x16B84); again after 121 |
 | 0F, 2B | Are you all right?; You're all over the track! Let's see some control! | after a flip, one or the other (0x162BC) |
-| 17, 15 | Guard that rear bumper (beginner); Look out behind you | a car touches the player's rear (0x14E00); again after 91 ticks |
+| 17, 15 | Guard that rear bumper (beginner); Look out behind you | a rear corner of the player's car is inside another car's outline, 1.7 by 4.88 m, and no front corner is (0x14BC4, 0x14E00), and 0xD2 of the player is 0; on the coach's channel, so lost while he speaks; again after 91 ticks |
 | 24 | A new winner! | the finish, with a time that beats the record (0x4290) |
 
 ## Recorded, but nothing in the program was found to ask for them

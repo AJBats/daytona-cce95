@@ -38,7 +38,9 @@ enum {
 /* The player's car (src/race/names.s) */
 typedef struct {
     s32 x, y, z;
-    u8 pad0c[0x24 - 0x0C];
+    u8 pad0c[0x0E - 0x0C];
+    s16 heading;                /* +0x0E, 65536 to the turn */
+    u8 pad10[0x24 - 0x10];
     s32 speed;                  /* +0x24, metres a tick, 16.16 */
     u8 pad28[0x30 - 0x28];
     s32 events;                 /* +0x30, what the tick did: see TOUCH_CAR */
@@ -61,7 +63,9 @@ typedef struct {
 /* A computer's car */
 typedef struct {
     s32 x, y, z;
-    u8 pad0c[0x48 - 0x0C];
+    u8 pad0c[0x0E - 0x0C];
+    s16 heading;                /* +0x0E */
+    u8 pad10[0x48 - 0x10];
     s16 kmh;                    /* +0x48, and its fraction */
     u8 pad4a[0x100 - 0x4A];
 } AiCar;
@@ -94,11 +98,13 @@ extern struct {
     u8 last_lap;                /* the last lap call's song in coach_lap; in coach_time 1 once the last lap was called */
     u8 hold;                    /* ticks before he speaks of what just happened again */
     u8 next;                    /* the line that waits for the one he says, plus 1 */
-    u8 pad1f;
+    u8 extended;                /* 1 once a checkpoint gave time */
 } COACH asm("COACH");
 enum { FLIP = 1, SPIN = 2, WALL = 4 };
 /* Car.events: the corners that touched something in the tick, and whether that was a car or a wall */
-enum { TOUCH_SIDES = 0x3C0, TOUCH_REAR = 0x300, TOUCH_CAR = 0x08000000 };
+enum { TOUCH_SIDES = 0x3C0, TOUCH_CAR = 0x08000000 };
+/* Half the arcade's outline of a car, 1.7 by 4.88 metres, in 256ths of a metre */
+enum { HALF_WIDTH = 218, HALF_LENGTH = 625 };
 
 /* The arcade counts 57.5 ticks a second */
 #define ARCADE_TICKS(n) ((n) * 60 / 115)
@@ -114,6 +120,7 @@ extern AiCar *AI_CARS_FIRST asm("AI_CARS_FIRST");
 extern Record PLAYER_RECORDS[2] asm("PLAYER_RECORDS");
 extern u16 RACE_CLOCK asm("RACE_CLOCK");
 extern u16 RACE_LAPS asm("RACE_LAPS");               /* the race's laps less 1 */
+extern s32 sine(s32) asm("sine"), cosine(s32) asm("cosine");       /* 16.16 */
 extern s32 main_coach_speaking(void) asm("main_coach_speaking");
 extern s8 SHARED_COACH asm("SHARED_COACH");             /* 0 DUSA's, 1 CCE's */
 extern u8 AI_PLACE_WAS asm("AI_PLACE_WAS");
@@ -137,9 +144,9 @@ static const Place PLACES[] = {
     {1, 95, MELT_THE_TYRES}, {1, 115, MELT_THE_TYRES}, {1, 117, OFF_THE_TRACK}, {1, 118, OFF_THE_TRACK},
     {2, 63, GREAT_DRIVING}, {2, 82, MELT_THE_TYRES}, {2, 110, GREAT_DRIVING}, {2, 207, LOOKING_GOOD},
     {2, 239, MELT_THE_TYRES},
-    {3, 28, GREAT_DRIVING}, {3, 56, LOOKING_GOOD}, {3, 62, MELT_THE_TYRES}, {3, 91, MELT_THE_TYRES},
+    {3, 56, LOOKING_GOOD}, {3, 62, MELT_THE_TYRES}, {3, 91, MELT_THE_TYRES},
     {4, 25, MELT_THE_TYRES}, {4, 31, MELT_THE_TYRES}, {4, 86, MELT_THE_TYRES}, {4, 93, MELT_THE_TYRES},
-    {4, 105, LOOKING_GOOD}, {4, 119, GREAT_DRIVING},
+    {4, 105, LOOKING_GOOD},
 };
 
 /* Where he looks for a car to pass, once as the player comes there. On Three Seven the arcade's places by the laps left, the
@@ -205,13 +212,49 @@ static s32 can_take_him(const Car *me, s32 player)
     return 0;
 }
 
+/* The arcade's test (0x14BC4): 1 if one of the player's rear corners is inside that car's outline. It looks at the front ones
+ * first, and the first corner inside decides */
+static s32 rear_touched(const Car *me, s32 x, s32 z, s32 heading)
+{
+    s32 dx = me->x - x, dz = me->z - z, across, along, sin, cos, a, b, n;
+
+    if ((unsigned)(dx + METRES(6)) > METRES(12) || (unsigned)(dz + METRES(6)) > METRES(12))
+        return 0;
+    dx >>= 8;
+    dz >>= 8;
+    sin = sine(heading) >> 2;
+    cos = cosine(heading) >> 2;
+    across = dx * cos + dz * sin;
+    along = dz * cos - dx * sin;
+    sin = sine(heading - me->heading) >> 2;
+    cos = cosine(heading - me->heading) >> 2;
+    for (n = 0; n < 4; n++) {
+        a = n & 1 ? HALF_WIDTH : -HALF_WIDTH;
+        b = n < 2 ? HALF_LENGTH : -HALF_LENGTH;
+        dx = across + a * cos + b * sin;
+        dz = along - a * sin + b * cos;
+        if ((dx < 0 ? -dx : dx) < HALF_WIDTH << 14 && (dz < 0 ? -dz : dz) < HALF_LENGTH << 14)
+            return n >= 2;
+    }
+    return 0;
+}
+
 void coach_touch(void)
 {
-    s32 n;
+    const AiCar *car;
+    const Car *me;
+    s32 n, i, rear;
 
-    for (n = 0; n <= TWO_PLAYER; n++)
-        if (CARS[n].events & TOUCH_CAR && CARS[n].events & TOUCH_REAR && !CARS[n].flip)
+    for (n = 0; n <= TWO_PLAYER; n++) {
+        me = &CARS[n];
+        if (SHARED_COACH || !(me->events & TOUCH_CAR) || me->flip)
+            continue;
+        rear = TWO_PLAYER && rear_touched(me, CARS[!n].x, CARS[!n].z, CARS[!n].heading);
+        for (i = RIVALS_ON ? AI_CAR_COUNT : 0, car = AI_CARS_FIRST; i > 0 && !rear; i--, car++)
+            rear = rear_touched(me, car->x, car->z, car->heading);
+        if (rear)
             COACH.of[n].touched = 1;
+    }
 }
 
 /* The arcade's: what there is to say of a wall or a car that touched the player's, or 0. Any touch of a wall counts,
@@ -226,7 +269,8 @@ static s32 touched(const Car *me, Follow *of)
     return me->events & TOUCH_SIDES && !(me->events & TOUCH_CAR) ? EASY_ON_THE_CAR : 0;
 }
 
-/* What there is to say of the place on the course and how the car goes there, or -1 */
+/* What there is to say of the place on the course and how the car goes there, or -1. "Great driving" only until the first time
+ * extension: DUSA keeps him quiet for a minute after each at Seaside, the one course with such a place */
 static s32 place(const Car *me, s32 player)
 {
     const Place *p;
@@ -235,7 +279,7 @@ static s32 place(const Car *me, s32 player)
         if (p->sector != me->sector || p->course != COURSE)
             continue;
         if (p->song == MELT_THE_TYRES ? me->kmh >= 200 && me->rear_slip >= 0x1800
-            : p->song == GREAT_DRIVING ? me->kmh >= 240 && (COURSE < 3 || !(PLAYER_RECORDS[player].lap & 1))
+            : p->song == GREAT_DRIVING ? me->kmh >= 240 && !COACH.extended
             : p->song == LOOKING_GOOD ? !COACH.of[player].was && !me->scrape_ticks && PLAYER_RECORDS[player].lap & 1
             : me->y > METRES(10))
             return p->song;
@@ -256,7 +300,7 @@ void coach_start(void)
         COACH.of[n].sector = 0;
     }
     COACH.add = UNDER_WAY;
-    COACH.next = COACH.count = COACH.last_lap = COACH.hold = 0;
+    COACH.next = COACH.count = COACH.last_lap = COACH.hold = COACH.extended = 0;
     COACH.quiet = TICKS(80);
     COACH.adds = TICKS(20);
 }
@@ -382,13 +426,14 @@ void coach_time(Record *record)
     done = record->lap + !record->section;
     left = RACE_LAPS + 1 - done;
     COACH.add = 0;
+    COACH.extended = 1;
     if (COURSE < 3) {
         COACH.count = left > LAST_LAPS[COURSE] ? -1 : COACH.count + 1;
         if ((u8)(COACH.count - 1) < 8)
             COACH.add = ADDS[COURSE][COACH.count - 1];
     } else if (!record->section) {
         COACH.count = 0;
-        COACH.add = left == 7 ? SEVEN_LAPS : left == 5 ? FIVE_LAPS : 0;
+        COACH.add = left == 7 ? SEVEN_LAPS : left == 5 ? FIVE_LAPS : left == 3 ? GREAT_DRIVING : 0;
     } else if (++COACH.count == 1)
         COACH.add = record->lap & 1 ? TERRIFIC : TIME_EXTENDED;
     if (left == 1 && !COACH.last_lap) {

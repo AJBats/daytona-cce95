@@ -42,7 +42,7 @@ or 7 is left out while either still speaks (`src/main/sound/play_sound.s`).
 | 5 | Turn around, you're going the wrong way | the wrong way sign starts, and every 2.6 s | arcade |
 | 6 | Try to go easy on the car | any touch of a wall; again after 2.1 s | arcade |
 | 7 | Nice recovery | a spin-out is over, above 180 km/h | DUSA |
-| 8 | Great driving | Three Seven, checkpoint 5; at 240 km/h or more at Seaside, sectors 63 and 110, National Park 28 and Desert City 119, there on every other lap | DUSA; ours |
+| 8 | Great driving | Three Seven, checkpoint 5 of the last 8, so once a race with three laps to go; National Park and Desert City, the same at the line; at 240 km/h or more at Seaside, sectors 63 and 110, until the first time extension | DUSA, arcade; ours |
 | 9 | Careful, you'll melt the tires | sliding at 200 km/h or more at one of the course's corners (`PLACES`) | DUSA; ours |
 | 10 | Check your position | 10 s left on the clock | DUSA, arcade |
 | 11 | Look out behind you | a car touches the player's rear: Dinosaur Canyon, Seaside; again after 1.6 s | arcade |
@@ -91,15 +91,17 @@ After a line he keeps quiet about the driving for 60 of DUSA's ticks.
 ## Where it differs from DUSA, on purpose
 
 - **"Look out behind you" and "Guard that rear bumper".** By its code DUSA never says them: it asks for two marks of
-  nearness at once, and a car only ever gets one (0600D50C). The arcade says them when a car touches the player's rear, and so
-  does he here. The contacts are worked out behind coach_step and cleared before the next one, so `coach_touch` keeps them.
+  nearness at once, and a car only ever gets one (0600D50C). The arcade says them when one of the
+  player's rear corners is inside the outline of another car, 1.7 by 4.88 m, and no front corner is (0x14BC4), and so does he
+  here (`rear_touched`), in a tick in which CCE's contact found a car. CCE's own sides won't do: by them a car that leans on the
+  player's door is behind as soon as its middle is. The contacts are worked out behind coach_step, so `coach_touch` keeps them for the next.
 - **"Try to go easy on the car".** DUSA wants a hard hit. The arcade says it at any touch of a wall, and so does he here.
 - **"You can take him".** DUSA looks for two cars ahead all along the lap, and so he said it up to 17 times in a race of Three Seven.
   Here it is the arcade's: one place on some of the laps, none on Dinosaur Canyon. The arcade says it at Seaside even with no car
   near; here there has to be one.
 - **A wall, a touch and the wrong way break his quiet spell,** as the arcade has none. He still doesn't talk over himself.
 - **Seaside's silence.** There DUSA keeps the 60 seconds of quiet after "Time extension" to the end. Here it is 5 seconds, as
-  on the other two courses.
+  on the other two courses, but "Great driving" stays as rare as there: not after the first time extension.
 - **A flip, a wall or a spin-out isn't passed over.** DUSA drops what happens while he keeps quiet, and speaks of the cars
   around first. Here the line about a mishap waits until he may speak, and comes before the others.
 - **He finishes his sentence.** A lap call or "Check your position" waits for the line he is on instead of being lost.
