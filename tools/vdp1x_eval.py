@@ -46,7 +46,8 @@ BUDGET = 0.927
 CHOICES = os.path.join(ROOT, 'tools', 'vdp1x_choices.json')
 
 # free VDP1 VRAM in races, by course (byte address, length): the zero tail of the player car's
-# texture file (CARn.TEX loads after the course's textures), and on National Park a run after that
+# texture file (CARn.TEX loads after the course's textures), and on National Park a run behind CCE's
+# computer's cars, which src/vdp1x.c moves on when the files loaded end later
 FREE = {0: [(0x577A0, 19288)], 1: [(0x5C760, 19288)], 2: [(0x5A320, 19288)],
         3: [(0x482C0, 19288), (0x589F8, 14592)], 4: [(0x63560, 19288)]}
 
