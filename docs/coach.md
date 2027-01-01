@@ -42,7 +42,7 @@ or 7 is left out while either still speaks (`src/main/sound/play_sound.s`).
 | 5 | Turn around, you're going the wrong way | the wrong way sign starts, and every 2.6 s | arcade |
 | 6 | Try to go easy on the car | any touch of a wall; again after 2.1 s | arcade |
 | 7 | Nice recovery | a spin-out is over, above 180 km/h | DUSA |
-| 8 | Great driving | Three Seven, checkpoint 5 of the last 8, so once a race with three laps to go; National Park and Desert City, the same at the line; at 240 km/h or more at Seaside, sectors 63 and 110, until the first time extension | DUSA, arcade; ours |
+| 8 | Great driving | Three Seven, checkpoint 5 of the last 8, so once a race with three laps to go, as in the arcade; at 240 km/h or more at Seaside, sectors 63 and 110, until the first time extension; Dinosaur Canyon, National Park and Desert City never | DUSA, arcade |
 | 9 | Careful, you'll melt the tires | sliding at 200 km/h or more at one of the course's corners (`PLACES`) | DUSA; ours |
 | 10 | Check your position | 10 s left on the clock | DUSA, arcade |
 | 11 | Look out behind you | a car touches the player's rear: Dinosaur Canyon, Seaside; again after 1.6 s | arcade |

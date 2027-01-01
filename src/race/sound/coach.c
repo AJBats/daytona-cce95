@@ -433,7 +433,7 @@ void coach_time(Record *record)
             COACH.add = ADDS[COURSE][COACH.count - 1];
     } else if (!record->section) {
         COACH.count = 0;
-        COACH.add = left == 7 ? SEVEN_LAPS : left == 5 ? FIVE_LAPS : left == 3 ? GREAT_DRIVING : 0;
+        COACH.add = left == 7 ? SEVEN_LAPS : left == 5 ? FIVE_LAPS : 0;
     } else if (++COACH.count == 1)
         COACH.add = record->lap & 1 ? TERRIFIC : TIME_EXTENDED;
     if (left == 1 && !COACH.last_lap) {

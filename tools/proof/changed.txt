@@ -2,7 +2,7 @@
 # "A branch that changes the race on purpose"). tools/proof/changed.py --add writes the lines. None on race-source.
 at fd93a780d49f
 bc7b047efd2628abea160104ff9fe77315ef1fdf build/race/arcade_ai.s the arcade's computer cars
-3edea7663655c812a7dc1c0c1faa0c9869ce3e1c build/race/coach.s DUSA's coach: sound/coach.c speaks, not CCE's moments
+00119e2003bdbd9c75d4835fcb5b137f1d1fa117 build/race/coach.s DUSA's coach: sound/coach.c speaks, not CCE's moments
 deb0f57fbc700ed65fe85e33bd456788939a415a build/race/game_over_letters.s DUSA's GAME OVER letters, on the beat of its jingle, and the results without a silence
 240e104aaa93ee5d348e18887ae4c74dd2398354 src/race/ai/ai_car_detail_for.s how a hit computer's car is drawn, in every race
 c4be8c05d133dd44e7c115029c2ee575b22ec853 src/race/ai/ai_car_far_step.s faster drawing and sorting, room for variables, the arcade's computer cars, contacts, or the VDP1 list's copy (test disc)
@@ -96,4 +96,4 @@ d664ad35e73b1eefec60539646e0a2a1c52c3293 src/race/race/race_frame_two_player.s f
 1a60255e41f0d6d9b6b8b112df0c03bbc7a4f73e src/race/sound/ai_car_sounds_two_player.s DUSA's coach: sound/coach.c speaks, not CCE's moments
 ac2ea51bd5540e98335b20bd440eb9f0b2297b0c src/race/sound/bgm_tables.s DUSA's GAME OVER letters, on the beat of its jingle, and the results without a silence
 f345193c201315b13f67d9a987e6968c70de1d26 src/race/sound/car_sound.s DUSA's coach: sound/coach.c speaks, not CCE's moments
-b7d40531e02e936a71f007492684d56b0fa2eede src/race/sound/coach.c DUSA's coach: sound/coach.c speaks, not CCE's moments
+04d86db79ca2c585104b72f25d78e4a437ae8d2c src/race/sound/coach.c DUSA's coach: sound/coach.c speaks, not CCE's moments
