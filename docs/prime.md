@@ -16,7 +16,7 @@ anyone else's, make builds as ever.
 - `make check` and `make test` build the disc there first, so they never look at an old one. `make test check disc` is one job; the disc
   comes back when `disc` is among the goals. `make disc` also brings the programs with their labels, and what the slow steps made.
 - What it is built with goes along: this PC's Python with its packages, the compiler, make and git. Prime has none of them. They are
-  packed once into the main folder's `build/onprime` (130 MB) and sent once. After that a build sends 12 MB, and brings back 80 MB.
+  packed once into the main folder's `build/onprime` (120 MB) and sent once. After that a build sends 12 MB, and brings back 90 MB.
 - The fonts that the tools name go along too, for the cars' liveries: Prime has no Office.
 - The audio tracks don't go: files that hold their sizes stand in, and the disc here gets links to this PC's own.
 - `make race`, `make main` and the other single programs take a second and run here. So does everything else make has:
