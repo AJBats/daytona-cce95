@@ -268,8 +268,9 @@ def bring(out):
     return n
 
 
-def there(script, args, **limits):
-    """The script's exit code from Prime. NotRun, when it couldn't run there."""
+def there(what, make, minutes, put):
+    """The exit code from Prime of the job that make(folder) describes; put(out) puts its results in their place and says how
+    many files they were. NotRun, when it couldn't run there."""
     share = os.environ.get('PRIME_SHARE')
     if not share:
         try:
@@ -281,11 +282,10 @@ def there(script, args, **limits):
         raise NotRun('Prime is off')
     if not os.path.exists(prime):
         raise NotRun('Prime\'s share does not open: is this PC signed in to it?')
-    what = ' '.join([rel(script)] + args)
     wait = float(os.environ.get('ONPRIME_WAIT') or WAIT)
     with tempfile.TemporaryDirectory(prefix='onprime_') as folder:
         try:
-            spec = job(script, args, folder, **limits)
+            spec = make(folder)
         except OSError as e:
             raise NotRun(f'a file it needs isn\'t there: {e}') from None
         out = os.path.join(ROOT, 'build', 'scratch', 'onprime', f'{spec["name"]}_{time.strftime("%m%d_%H%M%S")}_{os.getpid()}')
@@ -293,7 +293,7 @@ def there(script, args, **limits):
         path = os.path.join(folder, 'job.json')
         with open(path, 'w', encoding='utf-8') as f:
             json.dump(spec, f, indent=1)
-        code = send(prime, path, out, wait, limits['minutes'])
+        code = send(prime, path, out, wait, minutes)
     if code in CANNOT:
         raise NotRun(f'Prime can\'t: {CANNOT[code]}')
     printed = os.path.join(out, 'output.txt')
@@ -307,7 +307,7 @@ def there(script, args, **limits):
     if code == 130:
         note(f'cancelled on Prime: {what}')
         return code
-    n = bring(out)
+    n = put(out)
     r = {}
     if os.path.exists(os.path.join(out, 'prime_result.json')):
         with open(os.path.join(out, 'prime_result.json'), encoding='utf-8') as f:
@@ -319,13 +319,18 @@ def there(script, args, **limits):
     return code
 
 
+def delivered(what, make, minutes, put=bring):
+    """there(), or NO_RESULT when it gave none."""
+    try:
+        return there(what, make, minutes, put)
+    except NotRun as why:
+        note(f'did not run ({why}): {what}. No result, and it doesn\'t run on this PC by itself (docs/prime.md)')
+        return NO_RESULT
+
+
 def sent(script, args, **limits):
     """The script's exit code from Prime, or NO_RESULT when it gave none."""
-    try:
-        return there(script, args, **limits)
-    except NotRun as why:
-        note(f'did not run ({why}): {" ".join([rel(script)] + args)}. No result, and it doesn\'t run on this PC by itself (docs/prime.md)')
-        return NO_RESULT
+    return delivered(' '.join([rel(script)] + args), lambda folder: job(script, args, folder, **limits), limits['minutes'])
 
 
 def run(main, only=(), places=1, minutes=120, ram=1000, disk=600, results=150, extra=()):

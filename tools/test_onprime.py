@@ -8,6 +8,10 @@ import sys
 import tempfile
 import unittest
 from concurrent.futures import ThreadPoolExecutor
+from unittest import mock
+
+import mkdisc
+import onprime_make
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
@@ -84,6 +88,9 @@ class Case(unittest.TestCase):
         self.script = self.put(self.dir, 'a_test.py', TEST)
         self.given = self.put(self.dir, 'given.txt', 'hello')
         self.out = os.path.join(self.dir, 'out')
+        self.user = os.path.join(self.share, 'user')            # a PC without a Mednafen of its own has none to send
+        os.makedirs(os.path.join(self.user, '.mednafen', 'firmware'))
+        self.put(os.path.join(self.user, '.mednafen'), 'mednafen.cfg', '')
 
     def clear(self, folder):
         for d, _, names in os.walk(folder):
@@ -98,9 +105,9 @@ class Case(unittest.TestCase):
         return path
 
     def go(self, code=0, out=None, given=None, **env):
-        keep = {k: v for k, v in os.environ.items() if not k.startswith(('ONPRIME', 'PRIME_'))}
+        keep = {k: v for k, v in os.environ.items() if not k.startswith(('ONPRIME', 'PRIME_', 'MEDNAFEN_'))}
         r = subprocess.run([sys.executable, self.script, given or self.given, out or self.out, str(code)], capture_output=True,
-                           text=True, env={**keep, 'PRIME_SHARE': self.share,
+                           text=True, env={**keep, 'PRIME_SHARE': self.share, 'USERPROFILE': self.user,
                                       'ONPRIME_LOG': os.path.join(self.dir, 'onprime.log'), **env})
         return r.returncode, r.stdout + r.stderr
 
@@ -176,6 +183,38 @@ class Case(unittest.TestCase):
     def test_a_file_from_outside_goes_along(self):
         code, text = self.go(given=self.put(self.share, 'far.txt', 'from afar'))
         self.assertEqual((code, self.made()), (0, 'True 2 30 from afar'), text)
+
+    def make(self, *args, **env):
+        keep = {k: v for k, v in os.environ.items() if not k.startswith(('ONPRIME', 'PRIME_', 'MAKE', 'MFLAGS'))}
+        r = subprocess.run(['make', '-n', *args], cwd=ROOT, capture_output=True, text=True, env={**keep, **env})
+        return r.stdout + r.stderr
+
+    def test_make_sends_its_long_goals(self):
+        rig = self.put(self.dir, 'rig.json', '{}')
+        text = self.make('test', 'check', 'MUSIC=original', SATURN_RIG=rig)
+        self.assertEqual(text.splitlines()[0].split(), '.venv/Scripts/python.exe tools/onprime_make.py test check MUSIC=original'.split())
+        for args, env in ((['check'], {'SATURN_RIG': os.path.join(self.dir, 'none.json')}),         # anyone else's PC
+                          (['check'], {'SATURN_RIG': rig, 'ONPRIME': 'here'}), (['race'], {'SATURN_RIG': rig})):
+            text = self.make(*args, **env)
+            self.assertIn('car_convert.py' if 'check' in args else 'race', text)
+            self.assertNotIn('onprime_make', text)
+
+    def test_only_a_whole_build_is_brought_back(self):
+        here, out, track = (os.path.join(self.dir, n) for n in ('here', 'out', 'here/rips/two.bin'))
+        for p, text in ((track, 'two'), (os.path.join(out, 'checkout/build/disc/track01.bin'), 'one')):
+            os.makedirs(os.path.dirname(p), exist_ok=True)
+            self.put(os.path.dirname(p), os.path.basename(p), text)
+        with mock.patch.multiple(onprime_make, ROOT=here, CACHE=os.path.join(here, 'steps')):
+            self.assertEqual(onprime_make.bring(out, 1e9), 0)               # Prime stopped it on the way
+            self.assertFalse(os.path.exists(os.path.join(here, 'build')))
+            self.put(out, 'links.json', json.dumps({'build/disc/track02.bin': 'rips/two.bin'}))
+            self.assertEqual(onprime_make.bring(out, 1e9), 1)
+        self.assertEqual(os.path.getmtime(os.path.join(here, 'build/disc/track01.bin')), 1e9)
+        self.assertTrue(os.path.samefile(os.path.join(here, 'build/disc/track02.bin'), track))
+
+    def test_a_small_file_stands_in_for_a_track(self):
+        self.assertEqual(mkdisc.sectors(self.put(self.dir, 'a.bin', str(5000 * 2352))), 5000)
+        self.assertEqual(mkdisc.sectors(self.put(self.dir, 'b.bin', 'x' * 3 * 2352)), 3)
 
     def test_a_disc_goes_with_its_tracks(self):
         self.put(self.dir, 'track01.bin', 'one')

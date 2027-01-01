@@ -1,7 +1,32 @@
-# Long tests run on Prime
+# Builds and long tests run on Prime
 
 Prime is the testing PC. One emulator plays the game there exactly as here (below), so the long emulator runs go there
-and this PC stays free. Builds, the real Saturn and every window a person plays in stay here.
+and this PC stays free. So do the builds. The real Saturn and every window a person plays in stay here.
+
+## Builds
+
+    make disc               the disc comes back to build/disc, as if it had been built here (make check, make test, make moved too)
+    make disc MUSIC=original BOT=1 ...      any of make's settings, as ever
+
+From any worktree, with its files as they are at that moment, committed or not. `GNUmakefile` sends these goals with
+`tools/onprime_make.py`, and its last line says how it went. Exit code 75 means that Prime gave no result: nothing was built, and nothing
+here has changed. Here it is only built with `ONPRIME=here`, when Alan has said yes to that. On a PC without `~/.saturn-rig.json`,
+anyone else's, make builds as ever.
+
+- `make check` and `make test` build the disc there first, so they never look at an old one. `make test check disc` is one job; the disc
+  comes back when `disc` is among the goals. `make disc` also brings the programs with their labels, and what the slow steps made.
+- What it is built with goes along: this PC's Python with its packages, the compiler, make and git. Prime has none of them. They are
+  packed once into the main folder's `build/onprime` (120 MB) and sent once. After that a build sends 12 MB, and brings back 90 MB.
+- The fonts that the tools name go along too, for the cars' liveries: Prime has no Office.
+- The audio tracks don't go: files that hold their sizes stand in, and the disc here gets links to this PC's own.
+- `make race`, `make main` and the other single programs take a second and run here. So does everything else make has:
+  `make release`'s program for players (Rust), `make probe-cce`, `make stickviz`.
+
+**No build waits behind the tests.** `make disc`, `make check` and `make moved` are marked `"fast"`: Prime starts them before every waiting
+test of any project, two builds at once, for 30 minutes at most. That mark is for builds only, so `make test` and `make driving-test`
+wait their turn.
+
+## Long tests
 
 These tools send themselves, wait, and put their results where they would have put them here:
 
