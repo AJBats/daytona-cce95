@@ -31,8 +31,8 @@ BASE = '9be9283'                # the history up to here is packed once; a job b
 THERE = 'onprime_make_there.py'
 DISCS = 'external_resources'
 CUES = ('Daytona USA - Circuit Edition (Japan)', 'Daytona USA (USA)')
-SETTINGS = ('MUSIC', 'PROBE', 'STAFF_ROLL', 'AUTOTEST', 'BOT', 'CRASH_TEST', 'TRACE', 'REPLAY', 'FULL', 'COURSE_LISTS', 'TUNING',
-            'VDP1X_CFLAGS', 'VX_MARK_ALL', 'TURNED_QUADS', 'FILES', 'DISC_OUT', *PROGRAMS)
+SETTINGS = ('MUSIC', 'PROBE', 'STAFF_ROLL', 'AUTOTEST', 'BOT', 'CRASH_TEST', 'TRACE', 'REPLAY', 'FULL', 'ARCADE', 'COURSE_LISTS',
+            'TUNING', 'VDP1X_CFLAGS', 'VX_MARK_ALL', 'TURNED_QUADS', 'FILES', 'DISC_OUT', *PROGRAMS)
 PACKAGES = ('numpy', 'numpy.libs', 'PIL', 'cv2', 'capstone')
 NOT_LIB = {'test', 'idlelib', 'tkinter', 'turtledemo', 'ensurepip', 'site-packages', '__pycache__'}
 NOT_GCC = re.compile(r'share/|.*/?(cc1plus|lto1|lto-wrapper|sh2eb-elf-(lto-dump|c\+\+|g\+\+|gcov.*|gfortran))\.exe$|.*/c\+\+/|.*libstdc\+\+\.a$')
@@ -218,6 +218,8 @@ def job(goals, said, folder):
         cue = os.path.join(ROOT, DISCS, name, name + '.cue')
         for p in onprime.tracks(cue)[:2]:
             files[f'{DISCS}/{name}/{os.path.basename(p)}'] = p
+    if settings.get('ARCADE'):
+        files[f'{DISCS}/daytona.zip'] = os.path.join(ROOT, DISCS, 'daytona.zip')
     files.update({f'steps/{to}': p for to, p in steps().items()})
     if {'test', 'driving-test'} & set(goals):
         for n in ('ram', 'ram_rivals'):
