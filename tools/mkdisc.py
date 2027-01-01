@@ -111,6 +111,15 @@ def index01(block):
     return (m * 60 + s) * 75 + f
 
 
+def sectors(path):
+    """An audio track's length. A file shorter than a sector stands in for a track (tools/onprime_make_there.py) and holds its size."""
+    size = os.path.getsize(path)
+    if size < SECTOR:
+        with open(path) as f:
+            size = int(f.read())
+    return size // SECTOR
+
+
 def link(src, dst):
     """dst becomes a hard link to src, replacing what was there (a link from an earlier build)."""
     if os.path.exists(dst) and os.path.samefile(src, dst):
@@ -215,7 +224,7 @@ def main():
             if slot < 2 or slot > max(audio) + 1:
                 sys.exit(f'error: track slot {slot}: the slots past the last track come in order')
             audio[slot] = (os.path.join(folder, name), block)
-    sectors = {n: os.path.getsize(path) // SECTOR for n, (path, _) in audio.items()}
+    lengths = {n: sectors(path) for n, (path, _) in audio.items()}
 
     # CCE's CDDA records follow their tracks; the volume ends with track 31
     new_track = len(img.raw) // SECTOR
@@ -223,24 +232,24 @@ def main():
     start, at_ = {}, new_track
     for n in sorted(audio):
         start[n] = at_ + index01(audio[n][1])
-        at_ += sectors[n]
+        at_ += lengths[n]
     total = at_
     old_start, at_ = {}, track
     for n in sorted(cce_tracks):
         if n > 1:
             old_start[n] = at_ + index01(cce_tracks[n][2])
-            at_ += os.path.getsize(os.path.join(srcdir, cce_tracks[n][0])) // SECTOR
+            at_ += sectors(os.path.join(srcdir, cce_tracks[n][0]))
     old_end = at_
     last = max(old_start)
     for rel, (lba, size, at) in records.items():
         m = re.fullmatch(r'CDDA(\d+)', rel)
         if m and int(m.group(1)) in start and lba == old_start[int(m.group(1))]:
             n = int(m.group(1))
-            end = start[n] - index01(audio[n][1]) + sectors[n]
+            end = start[n] - index01(audio[n][1]) + lengths[n]
             img.set_extent(at, start[n], (end - start[n]) * USER)
         elif lba >= track:
             sys.exit(f'error: {rel} lies past the data track but is no CDDA record of a track')
-    end_31 = start[last] - index01(audio[last][1]) + sectors[last]
+    end_31 = start[last] - index01(audio[last][1]) + lengths[last]
     img.volume_size(img.volume_size() + end_31 - old_end)
     region_free(img)
 
