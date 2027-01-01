@@ -31,12 +31,36 @@ ROM_RATE, TAPS, PHASES = 14850, 96, 64
 RATE = 44100 / 8 * (1 + 303 / 1024)     # the 95 coach's (coach_convert.DUSA_FNS)
 ENTRIES, BLOCK, SHIFTS = 32, 48, 9
 # The line's number in the file: (its place in the ROM's list of recordings, as at its start; its words)
-LINES = {0: (67, 'There\'s a crash coming out of turn three, so watch yourself!')}
+LINES = {
+    0: (67, 'There\'s a crash coming out of turn three, so watch yourself!'),
+    1: (54, 'Two laps to go'),
+    2: (78, 'Coming down to the finish line'),
+    3: (79, 'You\'re in the final stretch'),
+    4: (80, 'Try to make a hole through there'),
+    5: (94, 'Watch that red line on the tach'),
+    6: (95, 'You\'re falling way behind'),
+    7: (97, 'You\'re running last'),
+    8: (83, 'You\'re running a good race'),
+    9: (85, 'What\'s your speed in the turns?'),
+    10: (88, 'Try to stay low in them turns'),
+    11: (90, 'Better pick it up a little'),
+    12: (91, 'You\'re slipping and sliding'),
+    13: (86, 'You got plenty of gas'),
+    14: (89, 'You\'re all over the track! Let\'s see some control!'),
+    15: (81, 'A new winner!'),
+    16: (63, 'This is your crew chief. You\'re in a rolling start. Good luck!'),
+    17: (64, 'This is your crew chief. The course is tough, so good luck!'),
+    **{18 + n: (100 + n, f'You\'re running {w}') for n, w in enumerate(
+        ('first', 'second', 'third', 'fourth', 'fifth', 'sixth', 'seventh', 'eighth', 'ninth'))},
+}
 # Both games' takes: (number in the ROM's list, DUSA's key)
 PAIRS = ((66, 0x22), (93, 0x1C), (68, 0x17), (65, 0x1F), (50, 0x18), (77, 0x1A))
 MAIN_BASE = 0x06005200          # where DAYTONA/0 is loaded
 # The files on the disc, by the course's number, and the lines each has
-FILES = {'ARC0.BIN': (0,)}
+PLACES = tuple(range(18, 27))
+FILES = {'ARC0.BIN': (0, 1, 2, 4, 5, 6, 7, 9, 10, 11, 13, 14, 15, 16, *PLACES),
+         'ARC1.BIN': (3, 8, 9, 10, 11, 12, 13, 14, 15, 17, *PLACES),
+         'ARC2.BIN': (3, 8, 9, 10, 11, 13, 14, 15, 17)}
 ROM_FILES = ('mpr-16493.4', 'mpr-16494.5')
 
 

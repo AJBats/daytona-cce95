@@ -381,6 +381,9 @@ race_frame:
     mov r14, r0
     mov.b r0, @(8, r15)
 .L_0602825C:
+    mov.l .L_arcade_lines_step, r3
+    jsr @r3
+    nop
     mov.l .L_PAUSED_060282D4, r3
     mov.b @r3, r1
     tst r1, r1
@@ -447,6 +450,8 @@ race_frame:
     .4byte HUD_ON
 .L_PAUSED_060282D4:
     .4byte PAUSED
+.L_arcade_lines_step:
+    .4byte arcade_lines_step
 .L_PAUSED_BY_060282D8:
     .4byte PAUSED_BY
 .L_PADS_060282DC:

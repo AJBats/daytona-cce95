@@ -29,16 +29,36 @@ The two are never mixed: with DUSA's he has no line of CCE's, with CCE's none of
 
 ## The arcade's own lines
 
-Only on a disc built with the player's arcade ROM (docs/options.md), and only for DUSA's coach. So far one: "There's a crash
-coming out of turn three, so watch yourself!", Three Seven, sector 78 (the arcade's segment 120), with 3 or 7 laps left after
-this one: laps 1 and 5 of 8. Lost if he is speaking. Not with two players, and not without the computer's cars.
+Only on a disc built with the player's arcade ROM (docs/options.md), and only for DUSA's coach, in a race of one player. He says
+each when the arcade does, by its code (docs/arcade_coach.md). Most belong to a place on some of the laps (`ARCADE_PLACES` in
+`coach.c`), and the arcade asks once, as the player comes there: a line is lost if he is speaking.
+
+| line | when |
+|---|---|
+| This is your crew chief. You're in a rolling start. Good luck! | before the race of Three Seven, while its files are read; not at a restart. The arcade has 11.0 s from there to "Go!" |
+| This is your crew chief. The course is tough, so good luck! | the same on Dinosaur Canyon and Seaside; 6.7 s in the arcade |
+| There's a crash coming out of turn three, so watch yourself! | Three Seven, laps 1 and 5 of 8 |
+| You're running first ... ninth | Three Seven, laps 3, 5 and 2 of 8; Dinosaur Canyon, laps 3 (twice) and 4 of 4 |
+| You're falling way behind; You're running last | Three Seven, when last |
+| Try to make a hole through there | Three Seven, when the car two places ahead is within 2 segments (16 m), or in the first two places |
+| Watch that red line on the tach | Three Seven, at 180 km/h and 7,800 rpm or more |
+| What's your speed in the turns?; Try to stay low in them turns; You're running a good race | at 260 km/h or more |
+| Better pick it up a little | at 100 km/h or less |
+| You're slipping and sliding | Dinosaur Canyon, in a slide |
+| You got plenty of gas | Three Seven, lap 6 of 8; Dinosaur Canyon, the last lap; Seaside, the third checkpoint of the last 2 laps |
+| Coming down to the finish line; You're in the final stretch | the last lap: Three Seven; the other two |
+| Two laps to go | Three Seven, the checkpoint with two laps left, for DUSA's "Your time has been extended" |
+| You're all over the track! | after a flip, by chance this or "Are you all right?" |
+| A new winner! | at the goal in first place |
 
 - `tools/arcade_voices.py` makes them sound like DUSA's recordings: the filter is measured on six lines that both games have
   from the same takes. Its header has the format.
-- `src/race/sound/arcade_lines.c` loads the course's file with the race, and unpacks the line that plays into the last 26,880
+- `src/race/sound/arcade_lines.c` loads the course's file with the race (199, 158 and 88 KB behind its ground, and behind the files
+  that `race_start` reads to the ground's place first), and unpacks the line that plays into the last 26,880
   bytes of tone bank 2, ahead of the sound chip: 720 samples at once, then 336 a tick, where the chip plays 238. Song 25
-  plays that place, and is stopped when the line ends.
-- `arcade_place` in `coach.c` has the places.
+  plays that place, and is stopped when the line ends. The crew chief's line is unpacked whole, as no ticks come while files are read.
+- The places are the arcade's segments, which are its path's points, found in our sectors.
+- Lines there that DUSA's coach has too come when they do in DUSA.
 
 ## The songs of sequence bank 1
 
