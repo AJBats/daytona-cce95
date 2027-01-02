@@ -189,6 +189,7 @@ What the user wants in beta 3 (the user, 2026-12-01). None of it started yet. Ea
 
 New features players have asked for, with the user's answer where there is one.
 
+- **The crash line only when there is a crash at turn 3** (Alan, 2027-01-01), once the drones crash as the arcade's do. The arcade says "There's a crash coming out of turn three" halfway down Three Seven's back straight on laps 1 and 5 of 8 whether or not cars have crashed there, and so do we; in Alan's own arcade races a crash there was fairly rare.
 - [wishlist] **Custom music, chosen in the disc builder.** Two players asked for it in different words:
   - tk1sbiglove, Reddit, 2026-11-09: the music choice at build time.
   - OlivusPrime, Reddit, 2026-11-07: western CCE's songs. Western CCE plays Funk Fair on National Park and Noisy Roars on Desert City, where the Japan disc has Noisy Roars and the Pounding Pavement remix.
