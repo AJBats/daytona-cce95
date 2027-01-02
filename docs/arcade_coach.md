@@ -88,6 +88,20 @@ The program in MAME, the player driven by a script, 225 s each; every line that 
 | Seaside | 7, 0 | 10 | look out behind you 3, easy on the car 2 |
 | the same, clumsy | 14, 0 | 17 | easy on the car 8, look out behind you 3 |
 
+## Heard in races
+
+All 26 lines that Ultimate takes were said in a race of the program in MAME 0.221, with its sound recorded (17 races,
+2027-01-02), and in that sound each request is followed by the recording that the ROM's table gives: matched by computer,
+the right one fits at 0.33 to 0.76, any other of the coach's at about 0.1. Running first to ninth, and the slide, came in races where
+a script slowed the other cars to give the player a place; the rest need no such help. A script drove throughout.
+
+The rule above, worked out from the logs of 28 different races, agrees with what was said at 206 of 220 places. The others:
+
+- seven "You can take him": the program also wants the byte 0x162 of the player's car set, which the check left out (and ours does).
+- three places in a race where the script wrote the place into memory.
+- four where another request came in the same tick, or the check was a tick off. A front corner that touches a car asks for line 17, which
+  is silent, and so takes the line that was due in that tick. Ours says it.
+
 ## In Ultimate
 
 A player who gives the disc builder their own arcade ROM gets them with the 95 coach (docs/options.md; Alan, 2027-01-01), if
