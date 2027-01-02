@@ -38,6 +38,8 @@ def compile_c(tools=TOOLS):
         # GCC numbers its labels from .L1 in every file, and race.s takes them all in
         with open(out) as f:
             text = f.read()
+        # It names the source with its folder where the C has asm in it. The file is to be the same wherever it is compiled
+        text = text.replace(os.path.join(ROOT, source), source)
         with open(out, 'w') as f:
             f.write(re.sub(r'\.L(?=\d)', '.L_%s_' % os.path.basename(out)[:-2], text))
 
