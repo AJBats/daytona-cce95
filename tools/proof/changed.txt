@@ -4,7 +4,7 @@ at fd93a780d49f
 bc7b047efd2628abea160104ff9fe77315ef1fdf build/race/arcade_ai.s the arcade's computer cars
 50dd399934b64d270c4a0daeaa27691c65687bc1 build/race/arcade_lines.s the arcade's own coach lines, from the player's ROM
 8dbdf38968561ef1c3d7a80c4f1b314e6601175c build/race/coach.s DUSA's coach: sound/coach.c speaks, not CCE's moments
-deb0f57fbc700ed65fe85e33bd456788939a415a build/race/game_over_letters.s DUSA's GAME OVER letters, on the beat of its jingle, and the results without a silence
+fafe24d6502526db9fa81dd9182e23314df41e86 build/race/game_over_letters.s The arcade's GAME OVER letters, each there on its beat
 240e104aaa93ee5d348e18887ae4c74dd2398354 src/race/ai/ai_car_detail_for.s how a hit computer's car is drawn, in every race
 c4be8c05d133dd44e7c115029c2ee575b22ec853 src/race/ai/ai_car_far_step.s faster drawing and sorting, room for variables, the arcade's computer cars, contacts, or the VDP1 list's copy (test disc)
 a1bc760d28874a5f88c182d37a93936736c5a6a9 src/race/ai/ai_cars_contact.s faster drawing and sorting, room for variables, the arcade's computer cars, contacts, or the VDP1 list's copy (test disc)
@@ -61,7 +61,7 @@ f4c15e8f62e52e907c3dae2aa3631c5bc84cc021 src/race/draw/list_copy.s faster drawin
 3b68c91f0582819f40fd9cff862caa65915e8b86 src/race/draw/triangle_depth.s faster drawing and sorting, room for variables, the arcade's computer cars, contacts, or the VDP1 list's copy (test disc)
 21a29a2be3884bc6dd9db02718cb492a5d035f01 src/race/hud/draw_speed.s Options > ULTIMATE SETTINGS > SPEED: km/h or mph
 0b17c55fbfde8ceca37aed8da8ba0435ba9b41ca src/race/hud/draw_speed_two_player.s Options > ULTIMATE SETTINGS > SPEED: km/h or mph
-4d5c455bc8197e08e4f83cba4b7c7f6a6081e9bb src/race/hud/game_over_letters.c DUSA's GAME OVER letters, on the beat of its jingle, and the results without a silence
+9c41c932c8a7d420341d9b3fdbf56ee0dc36f6f8 src/race/hud/game_over_letters.c The arcade's GAME OVER letters, each there on its beat
 1f795e438a80315756914a0bd08adcbb9c21b775 src/race/hud/game_over_letters_data.h DUSA's GAME OVER letters, on the beat of its jingle, and the results without a silence
 2d5882e8ad1268c866f7d0a776ef0f6a02e88a12 src/race/hud/game_over_letters_finish.s DUSA's GAME OVER letters, on the beat of its jingle, and the results without a silence
 f2bd7ecd3137d723ce6990f73a8ec94445c9093a src/race/hud/game_over_letters_start.s DUSA's GAME OVER letters, on the beat of its jingle, and the results without a silence
