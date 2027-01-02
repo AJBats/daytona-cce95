@@ -1,7 +1,7 @@
-# 95's GAME OVER letters
+# The GAME OVER letters
 
 Built 2026-12-28, src/race/hud/game_over_letters.c, in place of CCE's swinging letters. The jingle is 95's track 18,
-"G,A,M,E,O,V,E,R", on CD track 20 in Lack of Speed's place. Addresses are 95's (APROG.BIN at 06003000) unless said.
+"G,A,M,E,O,V,E,R", on CD track 20 in Lack of Speed's place. Since 2027-01-01 they move as the arcade's.
 
 Alan on the first version (test disc AI 15, a Saturn, 2026-12-28): "i think it looks good but its not quite right yet, also the
 timing is a little off", "there is a long delay before the game over jingle starts", and "as the jingle says each letter each
@@ -24,42 +24,40 @@ When time runs out 95 goes from state 17 to 24, and all from RESULTS on is the s
   to the jingle. Now each place has its file, 34 to 50 KB (the first three 100 KB, with the ending's two lines), G01.SND to G40.SND,
   made by tools/place_voices.py. They are 1.8 MB together, 12 seconds of the disc.
 - results_sounds reads it before RESULTS shows, then sends the drive to the jingle, where it waits while the announcer talks. The
-  jingle is asked for at tick 96 of the results (30 a second), so a slow drive has 3 seconds to get there.
+  jingle is asked for at tick 84 of the results (30 a second), so a slow drive has 3 seconds to get there.
 - The results follow when GOAL leaves the screen (90 ticks in bgm_tables.s, where CCE had 150), as in 95. The word of the place
   comes 1.7 s after "You placed", as in 95; CCE had 1.3.
 
 ## The dance
 
-95 keeps the corners of its eight pictures at 06085490, 24 bytes a letter, x and y from +8, and moves them 20 times a
-second. tools/game_over_letters.py records them from 95 and writes the tables (game_over_letters_data.h, about 700 bytes);
-it checks that they give back every corner of the 165 ticks. A second recording, from the attract instead of a race,
-gave the same tables.
+It is the arcade's, by its own rule. Alan, 2027-01-01, on the version that copied 95's: "i think ours our behind, and i think DUSA 95's
+are behind too, so basing them on that is whats burning us", "Letter seems to *arrive* on the the beat, not appear on the beat like
+we have it." Both are so. Measured in MAME (`daytona`, Revision A, time run out and a finish) and in Mednafen:
 
-| Tick (20 a second) | What |
-|---|---|
-| 10n | letter n comes: a point at the edge, far too large, then in its place at 10n + 3, settling for 12 more |
-| 77 + 5n | it turns, each letter to an angle of its own, the last one mirrored |
-| 118 to 150 | all spin together round their upright middle, twice, to rest |
-| 165 | 95 takes them away with the end of the song; ours stay until the screen fades |
+| | arcade | 95, and ours until then |
+|---|---|---|
+| the G is seen first | 0.10 s before the first beat | 0.42 s after it |
+| sung as it lands | "G" | "A" |
+| how it comes | slowing down over 0.4 s, from 1.6 times its size | in its place within 0.1 s, still large |
 
-That is the dance when time runs out. **When the race is done 95 has another one** (it tests bit 0 of 0607EBF4, which it sets once the
-laps are done):
+The arcade's code is at 00223EC8 to 00224200 (tools/i960dis.py). 57.5 times a second each letter goes an eighth of the way to its
+target and a quarter of the way to its angles. Targets by step, and tools/game_over_letters.py checks ours against the ROM's:
 
-| Tick | What |
-|---|---|
-| 10n | letter n comes, from the other side and as in a mirror, to the place across: the word reads from the right |
-| 77 + 5n | it turns the right way round and crosses to its own place, in 9 ticks |
-| 116 to 151 | they spin in groups and change places, twice, to rest |
+| Step | Time ran out | The race is done |
+|---|---|---|
+| 27n | letter n sets off for its place, from the middle | for the place across, and mirrored |
+| 215 + 15n | it turns, each to an angle of its own | it crosses to its own place, and turns the right way round |
+| 337, 362, 387 | all spin round their upright middle: on edge, mirrored, on edge | they change places in threes and twos, turned |
+| 412 | all upright | all in their places |
 
-Ours asks laps_done which one it is. The first version, on AI 15, had only the dance for time running out. A button pressed in 95 while
-its letters come does something of its own (06014D46); ours leaves the buttons as CCE has them, and the two aren't compared.
+- **The beat.** The arcade's is 0.4805 s, and its first comes 0.155 s after the jingle is asked for. Ours, 95's recording, has one every
+  0.4915 s, and its first is the start of the track. So STEP_AT makes the steps by that much slower, and every one falls on the
+  same place in the song as in the arcade. Letters set off 0.10 s before their beat, the last 0.18 s, and have some 8 of 320 dots
+  left to go on it. Measured in Mednafen, in both dances: each is first seen 0.10 to 0.19 s before its beat, within 0.02 s of
+  where the arcade's is. The same when the jingle is asked for 2.3 s early.
+- **The clock** is the drive's place on the disc, each tick. The G sets off before there is music, so the jingle is started 30
+  sectors before the track, in the silence between the tracks (LEAD). It sounds when it did before.
+- With no music (the CD's off, or the drive doesn't answer for 2 s) they dance by the race's ticks, the G some 1.7 s later than with music.
 
-**Each letter lands on a beat.** The jingle has a beat every 0.4987 s, and letter n is in its place on beat n + 1: G 0.5 s after the
-music starts, R after 4.0 s. 95 is within a frame of it (its ten ticks are 0.501 s, so it falls behind by 1.1 frames over the eight).
-Ours is within 1.5 frames in three runs, one of them with the drive left at track 2, so that the jingle came 23 frames later. Not yet
-measured on a Saturn.
-
-A drive takes its own time to start a track, so the CD block's place in the track is the clock, each tick. The track's start is from
-the disc's table of contents. With no music (the CD's off, or the drive doesn't answer for 2 s) they dance by the race's ticks.
-
-The pictures of the letters and their place on the screen are CCE's, as RESULTS over them is; 95 has its own, thinner and yellow.
+The pictures of the letters and their place on the screen are CCE's, as RESULTS over them is. 95's dance, which ours was until
+2027-01-01, is in the history: 20 steps a second, letter n in its place at step 10n + 3, on beat n + 1.

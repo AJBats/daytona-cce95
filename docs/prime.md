@@ -65,7 +65,7 @@ When only the wait here stops and the job goes on there, its result is collected
 |---|---|
 | `race_ml.py`, `human_seed.py`, `bot_opt.py` | A search can take longer than the 2 hours a job there may take |
 | `soundlab.py record`, `corner_lab.py replay` | They start from a save state and a Mednafen home kept on this PC, and nobody has tried them there |
-| `attract_record.py`, `dusa2cce.py place`, `game_over_letters.py record` | They play Daytona USA, whose disc isn't sent (`--with` could name it), and nobody has tried them there |
+| `attract_record.py`, `dusa2cce.py place` | They play Daytona USA, whose disc isn't sent (`--with` could name it), and nobody has tried them there |
 | `play/play.py --check` | It starts its Mednafen itself |
 | the debugger over MCP (`.mcp.json`) | Mednafen stays open between commands. It doesn't go through `emulators.py`, so nothing stops it: ask Alan first |
 
