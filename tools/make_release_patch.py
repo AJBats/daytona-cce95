@@ -3,14 +3,15 @@ Daytona USA and Daytona USA - Circuit Edition (Japan) discs into ours, without t
 patch carrying either disc.
 
 usage: make_release_patch.py <cce.cue> <dusa.cue> <built disc dir> <out.patch> [<dump.zip>...]
-                             [--option <id>=<default> <value>:<built disc dir>...]...
+                             [--option <id>=<default> <value>:<built disc dir>...]... --arcade <built disc dir>
 
 <dusa.cue> is Daytona USA (USA), the disc ours is built from. Each zip is a rip
 of another region's Daytona USA the builder should take too, read without
 unpacking. The built disc is the one with every option at its default; each
 --option names one of the disc's options (docs/options.md), its default, and
 for each other value the disc built with that value and the other options at
-their defaults (Makefile release-patch).
+their defaults (Makefile release-patch). --arcade is the disc with the arcade's
+lines (make disc ARCADE=1), for a player who gives the builder that ROM too.
 
 The built disc (tools/mkdisc.py) is CCE's data track with some sectors rewritten
 or added, and audio tracks each the same as one of CCE's or DUSA's (DUSA's in
@@ -36,9 +37,12 @@ So the patch holds:
     data track's changed bytes (in the 2048 data bytes of its sectors; the
     builder writes the sectors' EDC and ECC again) and its SHA-1 with only
     that option changed, and the tracks that come from elsewhere. Options
-    change different bytes and tracks, so the builder can take any mix.
+    change different bytes and tracks, so the builder can take any mix;
+  - for the arcade's lines (tools/arcade_voices.py), where their files are on the
+    disc, blank in the patch, and the byte that says they are there; and how to
+    make them from the player's ROM, without any of it.
 
-File: b'DUSAULT\\x03', a little-endian u32 header length, the header (JSON), then
+File: b'DUSAULT\\x04', a little-endian u32 header length, the header (JSON), then
 zlib streams one after another: the copy list, then each other dump's fixup. The
 header gives each stream's place as [offset, length] from the end of the header.
 Each stream is repeated [varint n, n literal bytes, varint m, varint offset if m]
@@ -56,7 +60,8 @@ import zlib
 import numpy as np
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from cdimage import SECTOR, USER, HDR, fix_sector  # noqa: E402
+import arcade_voices  # noqa: E402
+from cdimage import Image, SECTOR, USER, HDR, fix_sector  # noqa: E402
 from mkdisc import RING_CAP  # noqa: E402
 
 BLOCK = 32                                   # the shortest copy looked for
@@ -284,9 +289,37 @@ def apply_changes(track, changes):
     return bytes(out)
 
 
+def arcade_section(target, built, options):
+    """The header's part on the arcade's lines: what the disc built with them has that target, the default, hasn't."""
+    p = arcade_voices.params()
+    variant = Dump(os.path.join(built, 'cce.cue')).read(1)
+    places = {path: (lba, size) for path, lba, size in Image(os.path.join(built, 'track01.bin')).files()}
+    of_files = set()
+    for f in p['files']:
+        f['lba'], size = places['DAYTONA/' + f['name']]
+        if size != f['size'] or hashlib.sha1(user_data(variant[f['lba'] * SECTOR:(f['lba'] + -(-size // USER)) * SECTOR])[:size]).hexdigest() != f['sha1']:
+            sys.exit(f'error: {built} has another {f["name"]} than tools/arcade_voices.json')
+        here = range(f['lba'], f['lba'] + -(-size // USER))
+        if any(user_data(target[here.start * SECTOR:here.stop * SECTOR])):
+            sys.exit(f'error: {f["name"]} is not blank on the default disc')
+        of_files.update(here)
+    rest = [(lba, at, data) for lba, runs in track01_changes(target, variant) if lba not in of_files for at, data in runs]
+    if len(rest) != 1 or rest[0][2] != '01':
+        sys.exit(f'error: the disc with the arcade\'s lines differs in more than their files and their byte: {rest}')
+    lba, at, _ = rest[0]
+    for o in options:
+        for v in o['values']:
+            for sector, runs in v.get('track01', {}).get('changes', ()):
+                if sector in of_files or (sector == lba and any(a <= at < a + len(d) // 2 for a, d in runs)):
+                    sys.exit(f'error: option {o["id"]} and the arcade\'s lines both change sector {sector}')
+    for line in p['lines']:
+        del line['words']
+    return {**p, 'flag': [lba, at, 1]}
+
+
 def parse_args(args):
-    """(positional args, [(option id, default, [(value, built disc dir)])])"""
-    pos, options = [], []
+    """(positional args, [(option id, default, [(value, built disc dir)])], the disc with the arcade's lines)"""
+    pos, options, arcade = [], [], None
     i = 0
     while i < len(args):
         if args[i] == '--option':
@@ -298,17 +331,20 @@ def parse_args(args):
                 values.append((value, built))
                 i += 1
             options.append((oid, default, values))
+        elif args[i] == '--arcade':
+            arcade = args[i + 1]
+            i += 2
         else:
             pos.append(args[i])
             i += 1
-    return pos, options
+    return pos, options, arcade
 
 
 # ---------------------------------------------------------------- main
 
 def main():
-    pos, option_args = parse_args(sys.argv[1:])
-    if len(pos) < 4:
+    pos, option_args, arcade = parse_args(sys.argv[1:])
+    if len(pos) < 4 or not arcade:
         sys.exit(__doc__)
     cce_cue, dusa_cue, built, out = pos[:4]
     cce, dusa, made = Dump(cce_cue), Dump(dusa_cue), Dump(os.path.join(built, 'cce.cue'))
@@ -471,7 +507,7 @@ def main():
     literal = sum(len(lit) for lit, _, _ in ops)
     cce_index = cce.index()
     header = {
-        'format': 3,
+        'format': 4,
         'title': 'Daytona USA Ultimate',
         'cce': {'name': cce.name, 'product': cce.product(),
                 'tracks': {str(n): info[('cce', n)] for n in sorted(cce.files)},
@@ -483,12 +519,13 @@ def main():
                     'copied': copied, 'literal': literal, 'ops': copy_list},
         'layout': layout,
         'options': options,
+        'arcade': arcade_section(target, arcade, options),
         'cue': cue,
     }
     hj = json.dumps(header, indent=1).encode()
     os.makedirs(os.path.dirname(os.path.abspath(out)), exist_ok=True)
     with open(out, 'wb') as f:
-        f.write(b'DUSAULT\x03' + struct.pack('<I', len(hj)) + hj + bytes(streams))
+        f.write(b'DUSAULT\x04' + struct.pack('<I', len(hj)) + hj + bytes(streams))
     print(f'{len(dirty)} of {nt} sectors rebuilt ({len(t) // 1024} KB of data): '
           f'{copied // 1024} KB copied from the discs, {literal // 1024} KB new')
     print(f'{dusa.name}: {len(ranges)} ranges of its data track read, {len(wanted)} bytes')

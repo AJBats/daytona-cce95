@@ -42,6 +42,24 @@ async fn pick(app: AppHandle) -> Option<String> {
     .map(|p| p.display().to_string())
 }
 
+/// Ask for the arcade's ROM.
+#[tauri::command]
+async fn pick_rom(app: AppHandle) -> Option<String> {
+    tauri::async_runtime::spawn_blocking(move || {
+        app.dialog()
+            .file()
+            .set_title("Choose your Daytona USA arcade ROM: its .zip")
+            .add_filter("Arcade ROM (.zip)", &["zip"])
+            .add_filter("All files", &["*"])
+            .blocking_pick_file()
+    })
+    .await
+    .ok()
+    .flatten()
+    .and_then(|f| f.into_path().ok())
+    .map(|p| p.display().to_string())
+}
+
 #[tauri::command]
 async fn inspect(path: String) -> Result<builder::Report, String> {
     tauri::async_runtime::spawn_blocking(move || builder::inspect(Path::new(&path)))
@@ -54,11 +72,12 @@ async fn build(
     app: AppHandle,
     cce: String,
     dusa: String,
+    arcade: Option<String>,
     out: String,
     options: Option<builder::Choices>,
 ) -> Result<builder::Done, String> {
     tauri::async_runtime::spawn_blocking(move || {
-        builder::build(Path::new(&cce), Path::new(&dusa), Path::new(&out), &options.unwrap_or_default(), |p| {
+        builder::build(Path::new(&cce), Path::new(&dusa), arcade.as_deref().map(Path::new), Path::new(&out), &options.unwrap_or_default(), |p| {
             let _ = app.emit("build-progress", p);
         })
     })
@@ -102,8 +121,8 @@ fn version() -> &'static str {
     env!("CARGO_PKG_VERSION")
 }
 
-/// `--inspect <disc>` and `--build <cce> <dusa> <out dir> [--option <id>=<value>]...`, without
-/// the window.
+/// `--inspect <disc>` and `--build <cce> <dusa> <out dir> [--option <id>=<value>]...
+/// [--arcade <ROM>]`, without the window.
 fn cli(args: &[String]) -> Option<i32> {
     match args.first().map(String::as_str) {
         Some("--inspect") if args.len() == 2 => Some(match builder::inspect(Path::new(&args[1])) {
@@ -117,14 +136,14 @@ fn cli(args: &[String]) -> Option<i32> {
             }
         }),
         Some("--build") if args.len() >= 4 => {
-            let choices = match builder::parse_options(&args[4..]) {
+            let (choices, rom) = match builder::parse_options(&args[4..]) {
                 Ok(c) => c,
                 Err(e) => {
                     eprintln!("{e}");
                     return Some(2);
                 }
             };
-            let r = builder::build(Path::new(&args[1]), Path::new(&args[2]), Path::new(&args[3]), &choices, |p| {
+            let r = builder::build(Path::new(&args[1]), Path::new(&args[2]), rom.as_deref(), Path::new(&args[3]), &choices, |p| {
                 if let Some(l) = p.log {
                     println!("{:5.1}%  {l}", p.fraction * 100.0);
                 }
@@ -152,7 +171,7 @@ fn main() {
     }
     tauri::Builder::default()
         .plugin(tauri_plugin_dialog::init())
-        .invoke_handler(tauri::generate_handler![pick, inspect, out_dir, pick_out_dir, build, reveal, log_path, note, version])
+        .invoke_handler(tauri::generate_handler![pick, pick_rom, inspect, out_dir, pick_out_dir, build, reveal, log_path, note, version])
         .run(tauri::generate_context!())
         .expect("the app failed to start");
 }

@@ -34,6 +34,14 @@ enum {
     LOOKING_GOOD = 12, TAKE_HIM = 13, TIME_EXTENDED = 14, TERRIFIC = 15, UNDER_WAY = 16, FINAL_LAP = 17,
     TIME_EXTENSION = 22, TIME_EXTENSION_2 = 23
 };
+/* The arcade's lines, by their number in ARCn.BIN (tools/arcade_voices.py) */
+enum {
+    CRASH_AT_TURN_THREE = 0, TWO_LAPS_TO_GO = 1, FINISH_LINE = 2, FINAL_STRETCH = 3, MAKE_A_HOLE = 4, RED_LINE_ON_THE_TACH = 5,
+    FALLING_BEHIND = 6, RUNNING_LAST = 7, GOOD_RACE = 8, SPEED_IN_THE_TURNS = 9, STAY_LOW = 10, PICK_IT_UP = 11, SLIPPING = 12,
+    PLENTY_OF_GAS = 13, ALL_OVER_THE_TRACK = 14, ROLLING_START = 16, TOUGH_COURSE = 17, RUNNING = 18
+};
+/* Among the songs: with this, one of the arcade's lines */
+enum { ARCADE = 0x40 };
 
 /* The player's car (src/race/names.s) */
 typedef struct {
@@ -49,15 +57,21 @@ typedef struct {
     s32 rear_slip;              /* +0x68 */
     u8 pad6c[0xB0 - 0x6C];
     s32 spin_out, flip;         /* +0xB0, ticks left */
-    u8 padb8[0x108 - 0xB8];
+    u8 padb8[0xD4 - 0xB8];
+    s32 rpm;                    /* +0xD4, as shown */
+    u8 padd8[0x108 - 0xD8];
     s32 move_x, move_z;         /* +0x108, what the tick moved it by */
     u8 pad110[0x170 - 0x110];
     s16 impact_ticks;           /* +0x170, after hitting a wall */
-    u8 pad172[0x190 - 0x172];
+    u8 pad172[0x176 - 0x172];
+    s16 wheelspin_ticks;        /* +0x176 */
+    u8 pad178[0x190 - 0x178];
     s16 scrape_ticks;           /* +0x190 */
     u8 pad192[0x1A4 - 0x192];
     u16 sector;                 /* +0x1A4 */
-    u8 pad1a6[0x1D8 - 0x1A6];
+    u8 pad1a6[0x1CA - 0x1A6];
+    s8 place;                   /* +0x1CA, from 1 */
+    u8 pad1cb[0x1D8 - 0x1CB];
 } Car;
 
 /* A computer's car */
@@ -67,7 +81,9 @@ typedef struct {
     s16 heading;                /* +0x0E */
     u8 pad10[0x48 - 0x10];
     s16 kmh;                    /* +0x48, and its fraction */
-    u8 pad4a[0x100 - 0x4A];
+    u8 pad4a[0x95 - 0x4A];
+    s8 lap;                     /* +0x95, from 1 */
+    u8 pad96[0x100 - 0x96];
 } AiCar;
 
 typedef struct {
@@ -119,6 +135,7 @@ extern Car CARS[2] asm("CARS");
 extern AiCar *AI_CARS_FIRST asm("AI_CARS_FIRST");
 extern Record PLAYER_RECORDS[2] asm("PLAYER_RECORDS");
 extern u16 RACE_CLOCK asm("RACE_CLOCK");
+extern u8 CLOCK_TICKS asm("CLOCK_TICKS");
 extern u16 RACE_LAPS asm("RACE_LAPS");               /* the race's laps less 1 */
 extern s32 sine(s32) asm("sine"), cosine(s32) asm("cosine");       /* 16.16 */
 extern s32 main_coach_speaking(void) asm("main_coach_speaking");
@@ -126,6 +143,8 @@ extern s8 SHARED_COACH asm("SHARED_COACH");             /* 0 DUSA's, 1 CCE's */
 extern u8 AI_PLACE_WAS asm("AI_PLACE_WAS");
 extern void play_voice(s32 voice) asm("play_voice");
 extern void main_play_sound(s32 control, s32 bank, s32 song) asm("main_play_sound");
+extern s32 arcade_has(s32 line) asm("arcade_has");
+extern void arcade_line(s32 line) asm("arcade_line");
 void coach_start(void) asm("coach_start");
 void coach_step(s32 player) asm("coach_step");
 void coach_touch(void) asm("coach_touch");
@@ -164,8 +183,48 @@ static const u8 ADDS[3][8] = {
     {0, 0, 0, 0, 0, 0, 0, LOOKING_GOOD},
 };
 
+/* The arcade's own lines by place (0x2332AC), on a disc that has them (arcade_lines.c): its segment as our sector, when he says
+ * it there, and the laps left after this one, a bit each (15 for more). It asks once as the player comes there, and a line it
+ * asks for while he speaks is lost. Its lines there that DUSA's coach has too come when they do in DUSA. One player's races
+ * only */
+enum { ALWAYS, FAST, SLOW, SLIDING, TWO_AHEAD, RED_LINE, LAST, PLACE };
+typedef struct {
+    u8 course, sector, line, when;
+    u16 laps_left;
+} ArcadePlace;
+static const ArcadePlace ARCADE_PLACES[] = {
+    {0, 28, MAKE_A_HOLE, TWO_AHEAD, 0xDA6C}, {0, 47, RUNNING, PLACE, 0xD268}, {0, 48, FALLING_BEHIND, LAST, 0x1028},
+    {0, 48, RUNNING_LAST, LAST, 0xC6C0}, {0, 73, MAKE_A_HOLE, TWO_AHEAD, 0x2110},
+    {0, 79, CRASH_AT_TURN_THREE, ALWAYS, 0x1488}, {0, 86, RED_LINE_ON_THE_TACH, RED_LINE, 0xC260},
+    {0, 93, FINISH_LINE, ALWAYS, 0x0001}, {0, 93, PLENTY_OF_GAS, ALWAYS, 0x0804}, {0, 100, MAKE_A_HOLE, TWO_AHEAD, 0x0020},
+    {0, 100, SPEED_IN_THE_TURNS, FAST, 0x0480}, {0, 100, STAY_LOW, FAST, 0xC240}, {0, 100, PICK_IT_UP, SLOW, 0xC6C0},
+    {0, 110, RED_LINE_ON_THE_TACH, RED_LINE, 0xFB5C},
+    {1, 13, PICK_IT_UP, SLOW, 0x9549}, {1, 13, GOOD_RACE, FAST, 0x0001}, {1, 19, RUNNING, PLACE, 0x4822},
+    {1, 21, STAY_LOW, FAST, 0x0001}, {1, 21, PICK_IT_UP, SLOW, 0x0001}, {1, 33, PLENTY_OF_GAS, ALWAYS, 0x0001},
+    {1, 33, STAY_LOW, FAST, 0x9548}, {1, 33, PICK_IT_UP, SLOW, 0x9548}, {1, 44, STAY_LOW, FAST, 0x4822},
+    {1, 44, PICK_IT_UP, SLOW, 0x4822}, {1, 52, PICK_IT_UP, SLOW, 0x2294}, {1, 52, GOOD_RACE, FAST, 0x2294},
+    {1, 54, GOOD_RACE, FAST, 0x9548}, {1, 55, PICK_IT_UP, SLOW, 0x9548}, {1, 60, STAY_LOW, FAST, 0x2294},
+    {1, 60, PICK_IT_UP, SLOW, 0x2294}, {1, 62, RUNNING, PLACE, 0x4822}, {1, 62, SLIPPING, SLIDING, 0x0001},
+    {1, 80, SPEED_IN_THE_TURNS, FAST, 0x4822}, {1, 80, PICK_IT_UP, SLOW, 0x4822}, {1, 93, SPEED_IN_THE_TURNS, FAST, 0x9549},
+    {1, 94, PICK_IT_UP, SLOW, 0x9549}, {1, 105, RUNNING, PLACE, 0x0001}, {1, 111, SLIPPING, SLIDING, 0xDD6A},
+    {1, 115, SPEED_IN_THE_TURNS, FAST, 0x2294}, {1, 116, PICK_IT_UP, SLOW, 0x2294}, {1, 118, FINAL_STRETCH, ALWAYS, 0x0001},
+    {1, 121, PICK_IT_UP, SLOW, 0x9548},
+    {2, 13, PICK_IT_UP, SLOW, 0xFFFE}, {2, 53, GOOD_RACE, FAST, 0xFFFE}, {2, 53, PICK_IT_UP, SLOW, 0xFFFF},
+    {2, 91, PICK_IT_UP, SLOW, 0xFFFF}, {2, 107, SPEED_IN_THE_TURNS, FAST, 0xFFFE}, {2, 107, STAY_LOW, FAST, 0x0001},
+    {2, 201, SPEED_IN_THE_TURNS, FAST, 0xFFFE}, {2, 201, STAY_LOW, FAST, 0x0001},
+    {2, 238, SPEED_IN_THE_TURNS, FAST, 0x0001}, {2, 238, STAY_LOW, FAST, 0xFFFE}, {2, 240, FINAL_STRETCH, ALWAYS, 0x0001},
+};
+
 /* CCE's coach: his lines as CCE has them, by its own songs where they differ from DUSA's */
 enum { CCE_TWO_LAPS = 3, CHECK_POSITION = 10 };
+
+static void begin(s32 song)
+{
+    if (song & ARCADE)
+        arcade_line(song - ARCADE);
+    else
+        main_play_sound(0, 1, song);
+}
 
 void coach_says(s32 song, s32 quiet)
 {
@@ -179,7 +238,7 @@ void coach_says(s32 song, s32 quiet)
     if (main_coach_speaking())
         COACH.next = song + 1;
     else
-        main_play_sound(0, 1, song);
+        begin(song);
 }
 
 /* 1 if that place is close ahead, by the way the player moves. The arcade asks for 16 metres along the course; the sum of
@@ -287,6 +346,68 @@ static s32 place(const Car *me, s32 player)
     return -1;
 }
 
+/* 1 if the car two places ahead is near: 2 of the arcade's segments of 8 metres at most, and the player has just come to one.
+ * The arcade's list of places goes round, so for the first two it is one behind, which passes too */
+static s32 two_ahead(const Car *me)
+{
+    const AiCar *car = AI_CARS_FIRST;
+    s32 n, dx, dz, found = 0;
+
+    if (me->place <= 2)
+        return 1;
+    for (n = AI_CAR_COUNT; n > 0; n--, car++) {
+        dx = car->x - me->x;
+        dz = car->z - me->z;
+        if ((unsigned)(dx + METRES(23)) > METRES(46) || (unsigned)(dz + METRES(23)) > METRES(46)
+            || car->lap <= PLAYER_RECORDS[0].lap)
+            continue;
+        dx >>= 8;
+        dz >>= 8;
+        if (dx * dx + dz * dz < (23 << 8) * (23 << 8) && dx * MIDDLE(me->move_x) + dz * MIDDLE(me->move_z) > 0)
+            found++;
+    }
+    return found >= 2;
+}
+
+/* The arcade's conditions (0x19910-0x19A80) */
+static s32 arcade_when(const Car *me, s32 when)
+{
+    switch (when) {
+    case FAST: return me->kmh >= 260;
+    case SLOW: return me->kmh <= 100;
+    case SLIDING: return me->wheelspin_ticks;
+    case TWO_AHEAD: return two_ahead(me);
+    case RED_LINE: return me->kmh >= 180 && me->rpm >= 7800;
+    case LAST: return me->place > AI_CAR_COUNT;
+    case PLACE: return me->place <= 9;
+    }
+    return 1;
+}
+
+/* 1 if he begins a line of the arcade's for the place the player has come to. Behind "You're slipping and sliding" he keeps quiet
+ * for longer, so that "Careful, you'll melt the tires" doesn't come for the same slide */
+static s32 arcade_place(const Car *me)
+{
+    const ArcadePlace *p;
+    s32 left = RACE_LAPS - PLAYER_RECORDS[0].lap, lap = 1;
+
+    if (!arcade_has(STAY_LOW) || !RIVALS_ON || left < 0 || COACH.adds)
+        return 0;
+    for (left = left > 15 ? 15 : left; left; left--)
+        lap += lap;
+    for (p = ARCADE_PLACES; p != ARCADE_PLACES + sizeof ARCADE_PLACES / sizeof *ARCADE_PLACES; p++)
+        if (p->course == COURSE && p->sector == me->sector && p->laps_left & lap && arcade_when(me, p->when)) {
+            COACH.quiet = p->line == SLIPPING ? TICKS(120) : TICKS(60);
+            if (p->line == PLENTY_OF_GAS) {             /* the arcade begins this one 100 of its ticks late */
+                COACH.add = ARCADE + PLENTY_OF_GAS;
+                COACH.adds = COACH.hold = ARCADE_TICKS(100);
+            } else
+                arcade_line(p->line == RUNNING ? RUNNING + me->place - 1 : p->line);
+            return 1;
+        }
+    return 0;
+}
+
 void coach_start(void)
 {
     s32 n;
@@ -315,7 +436,7 @@ static s32 follow_up(void)
     if (COACH.hold)
         COACH.hold--;
     if (COACH.next && !main_coach_speaking()) {
-        main_play_sound(0, 1, COACH.next - 1);
+        begin(COACH.next - 1);
         COACH.next = 0;
         COACH.hold = 4;
     }
@@ -356,7 +477,7 @@ void coach_step(s32 player)
     if (over & SPIN && me->speed > 0x1AAAA)             /* 180 km/h */
         of->mishap = NICE_RECOVERY;
     if (over & FLIP)
-        of->mishap = ARE_YOU_ALL_RIGHT;
+        of->mishap = CLOCK_TICKS & 1 && arcade_has(ALL_OVER_THE_TRACK) ? ARCADE + ALL_OVER_THE_TRACK : ARE_YOU_ALL_RIGHT;
 
     /* As often as the arcade. With one player wrong_way_step says it the first time */
     if (!WRONG_WAY_SIGN[player][0])
@@ -370,6 +491,8 @@ void coach_step(s32 player)
     song = touched(me, of);
     /* the arcade's coach is silent for the last 4 seconds of the clock */
     if (!STEERING_ALLOWED[player] || me->events & 8 || (u16)(RACE_CLOCK - 1) < 3)
+        return;
+    if (came && !main_coach_speaking() && arcade_place(me))
         return;
     if (song && !COACH.hold && !main_coach_speaking()) {
         coach_says(song, TICKS(60));
@@ -431,6 +554,11 @@ void coach_time(Record *record)
         COACH.count = left > LAST_LAPS[COURSE] ? -1 : COACH.count + 1;
         if ((u8)(COACH.count - 1) < 8)
             COACH.add = ADDS[COURSE][COACH.count - 1];
+        /* the arcade's (0x280538C), where DUSA has another line or none */
+        if (!COURSE && left == 2 && arcade_has(TWO_LAPS_TO_GO))
+            COACH.add = ARCADE + TWO_LAPS_TO_GO;
+        if ((COURSE ? COURSE == 2 && COACH.count == 3 : left == 8) && arcade_has(PLENTY_OF_GAS))
+            COACH.add = ARCADE + PLENTY_OF_GAS;
     } else if (!record->section) {
         COACH.count = 0;
         COACH.add = left == 7 ? SEVEN_LAPS : left == 5 ? FIVE_LAPS : 0;

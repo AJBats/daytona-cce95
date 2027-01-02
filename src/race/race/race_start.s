@@ -314,7 +314,7 @@ race_start_loaded:  /* load_attract_half in src/main comes back here */
 .L_clear_screens_060293A0:
     .4byte clear_screens
 .L_screen_off_060293A4:
-    .4byte screen_off
+    .4byte arcade_crew_chief  /* screen_off, and the crew chief */
 .L_pool_060293A8:
     .4byte RIVALS_ON
 .L_pool_060293AC:

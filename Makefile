@@ -108,14 +108,22 @@ ifdef FULL
 FILES := build/cce_files_full
 DISC_OUT := build/disc_full
 endif
+# make disc ARCADE=1 builds the disc of a player who gave the disc builder the arcade's ROM too, in build/disc_arcade: the
+# coach has lines that only the arcade's has (tools/arcade_voices.py). Without it their file is blank and nothing reads it.
+ARCADE_ROM := $(ER)/daytona.zip
+ifdef ARCADE
+FILES := build/cce_files_arcade
+DISC_OUT := build/disc_arcade
+endif
 # The race program (DAYTONA/RACE.BIN) is built from src/race (docs/race_source.md).
 # make disc RACE=<race.bin> takes another build of it (tools/check_moves.py's, with its
 # .elf beside it), in build/disc_race.
-ifdef RACE
+# A make run by another (release-patch) has it too, as our own.
+RACE ?= build/race/race.bin
+ifneq ($(RACE),build/race/race.bin)
 FILES := build/cce_files_race
 DISC_OUT := build/disc_race
 endif
-RACE ?= build/race/race.bin
 export RACE
 # The menu (DAYTONA/SLCT.BIN) is built from src/menu.
 MENU ?= build/menu/menu.bin
@@ -190,6 +198,7 @@ disc: extract build/attract/dusa_cars.npz build/attract/course_vis.npz $(MAIN) $
 		+ tools/car_pictures.py $(ART) extracted/cce $(FILES) \
 		+ tools/cached.py tools/engine_convert.py extracted/dusa extracted/cce $(FILES) \
 		+ tools/letters_convert.py extracted/dusa extracted/cce $(FILES) \
+		+ tools/arcade_voices.py $(FILES) $(if $(ARCADE),"$(ARCADE_ROM)") \
 		+ tools/place_voices.py extracted/cce $(FILES) \
 		+ tools/cached.py tools/col_convert.py extracted/dusa extracted/cce $(FILES) \
 		+ tools/cached.py tools/ground_split.py $(FILES) \
@@ -343,7 +352,9 @@ release-patch:
 	$(MAKE) check MUSIC=95
 	$(MAKE) disc MUSIC=original
 	$(MAKE) check MUSIC=original
-	$(PY) tools/make_release_patch.py "$(CCE_CUE)" "$(DUSA_CUE)" build/disc build/release/ultimate.patch $(foreach z,$(DUSA_DUMPS),"$(z)") --option music=95 original:build/disc_music_original
+	$(MAKE) disc MUSIC=95 ARCADE=1
+	$(MAKE) check MUSIC=95 ARCADE=1
+	$(PY) tools/make_release_patch.py "$(CCE_CUE)" "$(DUSA_CUE)" build/disc build/release/ultimate.patch $(foreach z,$(DUSA_DUMPS),"$(z)") --option music=95 original:build/disc_music_original --arcade build/disc_arcade
 
 # Windows's builder (Tauri) and Linux's (one static file; its cargo config sets the target)
 release: release-patch

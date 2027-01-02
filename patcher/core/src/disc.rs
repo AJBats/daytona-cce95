@@ -151,6 +151,30 @@ pub fn bins(path: &Path, verbose: bool) -> Result<Vec<Bin>, String> {
     }
 }
 
+/// The files of one of these sizes that path stands for, whatever they're called: in a zip, in a folder, or beside the file.
+pub fn files_of_size(path: &Path, sizes: &[u64]) -> Result<Vec<Bin>, String> {
+    let mut out = Vec::new();
+    if ext(path) == "zip" && path.is_file() {
+        let mut z = open_zip(path)?;
+        for i in 0..z.len() {
+            let f = z.by_index(i).map_err(|e| e.to_string())?;
+            if f.is_file() && sizes.contains(&f.size()) {
+                out.push(Bin { name: f.name().into(), size: f.size(), loc: Loc::Zip { archive: path.into(), index: i } });
+            }
+        }
+        return Ok(out);
+    }
+    let dir = if path.is_dir() { path } else { path.parent().unwrap_or(Path::new(".")) };
+    for e in std::fs::read_dir(dir).map_err(|e| format!("{}: {e}", dir.display()))?.flatten() {
+        if let Ok(m) = e.metadata() {
+            if m.is_file() && sizes.contains(&m.len()) {
+                out.push(Bin { name: e.file_name().to_string_lossy().into(), size: m.len(), loc: Loc::File(e.path()) });
+            }
+        }
+    }
+    Ok(out)
+}
+
 /// For each of the game's tracks, the file of that size, if any.
 pub fn match_tracks(bins: &[Bin], game: &Game) -> BTreeMap<u32, Bin> {
     let mut out = BTreeMap::new();

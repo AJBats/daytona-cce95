@@ -32,7 +32,12 @@ NOTE = 0x20                     # key 0's note in our bank
 BANK2 = {'DAY3': 0x3CF66, 'DAY4': 0x3D000}      # by the file's name; 3CE00 in DAYTONA.SND and DAYT2P
 BANK2_SIZE = {'DAY3': 0x38A9C, 'DAY4': 0x38A9C}
 SONGS_AT, SONGS_SIZE = 0x7F800, 0x800
-SONG_COUNT = 25                 # play_sound has a control for each of 25 (bank_1_song_controls)
+SONG_COUNT = 26                 # play_sound has a control for each of 26 (bank_1_song_controls)
+# Song 25 plays what the game has written at the end of tone bank 2: a line of the arcade's, unpacked as it plays
+# (src/race/sound/arcade_lines.c, which has ARCADE_AT in DAYTONA.SND and DAYT2P.SND). Zeros until then
+ARCADE_KEY, ARCADE_SIZE, ARCADE_AT = 0x23, 0x6900, 0x6F196
+# The arcade's recordings have higher peaks, so they are stored 3 dB softer, and their tone is this much louder
+ARCADE_LOUDER = 8
 
 # CCE's records the announcer's level is held to: (voice, its recordings are 8-bit, 12 kHz)
 CCE_PA = (16, 18, 19, 20, 21)
@@ -76,6 +81,7 @@ SONGS = {
     22: ('Time extension', [(0, 0x09), (128, 0x09, ECHO_2)]),
     23: ('Time extension, the other take', [(0, 0x0A), (128, 0x0A, ECHO_2)]),
     24: ('Better keep an eye on your time', [(0, 0x1A)]),
+    25: ('The arcade\'s lines', [(0, ARCADE_KEY)]),
 }
 
 
@@ -163,6 +169,7 @@ def convert(name, snd, gamed):
     base = BANK2.get(kind, 0x3CE00) - BANK0_AT
     size = BANK2_SIZE.get(kind, 0x38C96)
     lines = {k: dusa_line(gamed, k) for k in range(KEYS) if k not in UNUSED_KEYS}
+    lines[ARCADE_KEY] = bytes(ARCADE_SIZE), lines[FIRST_COACH_KEY][1]
     used = {n[1] for _, notes in SONGS.values() for n in notes}
     # two keys may name one recording, but every one we take has a song
     assert used == set(lines), f'keys without a song: {sorted(set(lines) - used)}'
@@ -188,17 +195,20 @@ def convert(name, snd, gamed):
         bank += bytes([2, 0, len(keys) - 1, 0])
         for k in keys:
             data, down = lines[k]
-            sa = samples_at + len(samples)
+            sa = samples_at + len(samples) if k != ARCADE_KEY else size - ARCADE_SIZE
             r = bytearray(record)
             r[0:2] = bytes([NOTE + k] * 2)
             struct.pack_into('>4H', r, 2, 0x0010 | sa >> 16, sa & 0xFFFF, 0, len(data) - 1)
-            r[0x0F] = level
+            r[0x0F] = level if k != ARCADE_KEY else level - ARCADE_LOUDER
             r[0x19] = NOTE + k + round(down)
             r[0x1A] = round((round(down) - down) * 256) & 0xFF      # the key's fine tuning, 256ths of a semitone
             bank += r
-            samples += data + bytes(2)
+            if k != ARCADE_KEY:
+                samples += data + bytes(2)
     bank += samples
-    assert len(bank) <= size, f'{name}: the voices need {len(bank) - size} more bytes'
+    room = size - ARCADE_SIZE - len(bank)
+    assert room >= 0, f'{name}: the voices need {-room} more bytes'
+    assert kind != 'DAYT' or BANK0_AT + base + size - ARCADE_SIZE == ARCADE_AT, name
     snd[base:base + size] = bank + bytes(size - len(bank))
     coach_reverb.convert(snd, base + size)
 
@@ -216,5 +226,5 @@ def convert(name, snd, gamed):
     end = min(at + SONGS_SIZE, len(snd))
     assert at + len(songs) <= end, f'{name}: the songs run past the file'
     snd[at:end] = songs + bytes(end - at - len(songs))
-    return (f'{len(lines)} recordings, {size - len(bank)} bytes free in tone bank 2; {SONG_COUNT} songs, '
+    return (f'{len(lines) - 1} recordings, {room} bytes free in tone bank 2; {SONG_COUNT} songs, '
             f'{len(songs)} bytes; levels {voices[0][2]} (announcer) and {voices[1][2]} (coach)')

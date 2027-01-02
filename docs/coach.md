@@ -4,7 +4,7 @@ Ultimate has the voices of the first Daytona USA on the Saturn (DUSA). He speaks
 behind and the wrong way when the arcade's coach does (docs/arcade_coach.md). CCE's own coach is a
 setting away, with his own lines and moments (below). DUSA's is the default.
 
-- `tools/coach_convert.py` puts 34 of DUSA's recordings and 25 songs in CCE's nine race sound files, in place of CCE's. The
+- `tools/coach_convert.py` puts 34 of DUSA's recordings and 26 songs in CCE's nine race sound files, in place of CCE's. The
   files keep their sizes. `tools/engine_convert.py` calls it, and first writes each file with CCE's coach beside it, as .CCE.
 - `src/race/sound/coach.c` decides what he says and when. `tools/build_race.py` compiles it to `build/race/coach.s`.
 - **National Park and Desert City** aren't in DUSA. Their places and checkpoints are ours, in the manner of its three courses.
@@ -25,11 +25,50 @@ setting away, with his own lines and moments (below). DUSA's is the default.
   in split-screen, as in CCE.
 - The race reads the setting all along, but only the Options can change it, so a race keeps the coach it was loaded with.
 
+The two are never mixed: with DUSA's he has no line of CCE's, with CCE's none of DUSA's or the arcade's.
+
+## The arcade's own lines
+
+Only on a disc built with the player's arcade ROM (docs/options.md), and only for DUSA's coach, in a race of one player. He says
+each when the arcade does, by its code (docs/arcade_coach.md). Most belong to a place on some of the laps (`ARCADE_PLACES` in
+`coach.c`), and the arcade asks once, as the player comes there: a line is lost if he is speaking.
+
+| line | when |
+|---|---|
+| This is your crew chief. You're in a rolling start. Good luck! | before the race of Three Seven, while its files are read; not at a restart. 10.0 s from there to "Go!", in the arcade 11.0 |
+| This is your crew chief. The course is tough, so good luck! | the same on Dinosaur Canyon and Seaside; 5.7 s, in the arcade 6.7 |
+| There's a crash coming out of turn three, so watch yourself! | Three Seven, laps 1 and 5 of 8 |
+| You're running first ... ninth | Three Seven, laps 3, 5 and 2 of 8; Dinosaur Canyon, laps 3 (twice) and 4 of 4 |
+| You're falling way behind; You're running last | Three Seven, when last |
+| Try to make a hole through there | Three Seven, when the car two places ahead is within 2 segments (16 m), or in the first two places |
+| Watch that red line on the tach | Three Seven, at 180 km/h and 7,800 rpm or more |
+| What's your speed in the turns?; Try to stay low in them turns; You're running a good race | at 260 km/h or more |
+| Better pick it up a little | at 100 km/h or less |
+| You're slipping and sliding | Dinosaur Canyon, in a slide; "Careful, you'll melt the tires" doesn't follow for 6 s |
+| You got plenty of gas | 1.7 s after a place, as in the arcade: Three Seven, lap 6 of 8; Dinosaur Canyon, the last lap; Seaside, the third checkpoint of the last 2 laps |
+| Coming down to the finish line; You're in the final stretch | the last lap: Three Seven; the other two |
+| Two laps to go | Three Seven, the checkpoint with two laps left, for DUSA's "Your time has been extended" |
+| You're all over the track! | after a flip, by chance this or "Are you all right?" |
+
+- `tools/arcade_voices.py` makes them sound like DUSA's recordings: the filter is measured on six lines that both games have
+  from the same takes. Its header has the format.
+- `src/race/sound/arcade_lines.c` loads the course's file with the race (193, 152 and 82 KB behind its ground, and behind the files
+  that `race_start` reads to the ground's place first), and unpacks the line that plays into the last 26,880
+  bytes of tone bank 2, ahead of the sound chip: 720 samples at once, then 336 a tick, where the chip plays 238. Song 25
+  plays that place, and is stopped when the line ends. The crew chief's line is unpacked whole, as no ticks come while files are read.
+- The places are the arcade's segments, which are its path's points, found in our sectors.
+- Lines there that DUSA's coach has too come when they do in DUSA.
+- The unpacking costs at most 1% of a frame, only while he speaks.
+
+Checked in Mednafen and MAME, 2027-01-01: the places, laps and conditions against logs of 12 arcade races on the three courses, each
+kind of condition at least once, and against the same of ours. The sound memory has each line as the tool built it, and the
+files stay whole to the end of a race. Not run on a Saturn.
+
 ## The songs of sequence bank 1
 
 This table is DUSA's coach.
 
-The numbers are CCE's where it has the line. Songs 0-17 and 24 play on control 6, 18-21 on 5 and 22-23 on 7. A line for control 6
+The numbers are CCE's where it has the line. Songs 0-17, 24 and 25 play on control 6, 18-21 on 5 and 22-23 on 7. A line for control 6
 or 7 is left out while either still speaks (`src/main/sound/play_sound.s`).
 
 | song | line | when | whose moment |
@@ -55,6 +94,7 @@ or 7 is left out while either still speaks (`src/main/sound/play_sound.s`).
 | 18-21 | One, Two, Three, Go! | the start | DUSA |
 | 22, 23 | Time extension | each checkpoint, 22 in the first half of the race and 23 in the second | DUSA |
 | 24 | Better keep an eye on your time | 6 s left on the clock | arcade |
+| 25 | the arcade's own lines (above) | | arcade |
 
 The checkpoints are counted over the last 8, 4 and 2 laps of DUSA's three courses, so a longer race ends as a short one does.
 In the last 4 seconds of the clock he says nothing about the driving, as in the arcade.

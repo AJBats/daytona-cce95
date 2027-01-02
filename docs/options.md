@@ -18,6 +18,26 @@ emulators answer only past the image's end (tools/mkdisc.py). One version fits
 with room to spare: 64:30 with '95's, 63:44 with the originals. CCE's remixes
 stay on the disc either way.
 
+## The arcade ROM, which a player may add
+
+The builder needs the two Saturn discs and nothing else. A player who also has the arcade's Daytona USA may give its ROM, and
+the 95 coach gets lines that only the arcade has (docs/coach.md). The rules (Alan, 2027-01-01):
+
+- **It is never required.** Without it the builder asks for nothing, and the disc plays as if the lines didn't exist.
+- **The recordings come from the player's ROM.** The patch and the repository have none of them, only where they are in the
+  ROM and how to convert them (tools/arcade_voices.json).
+- **Only the 95 coach says them.** CCE's coach keeps to CCE's lines.
+
+On the disc their files (DAYTONA/ARC*.BIN) are always there, blank without the ROM, so that both discs have the same layout. A
+byte of the main program, `arcade_lines`, tells the game that they are filled in. `make disc ARCADE=1` builds that disc, in
+build/disc_arcade, from external_resources/daytona.zip. `make release-patch` builds it too, to find where the files and the
+byte are, and stops if the two discs differ in anything else.
+
+The builder knows the ROM by two files in it, mpr-16493.4 and mpr-16494.5, by their SHA-1 and not their names: in a zip, in a
+folder, or beside the file chosen. patcher/core/src/arcade.rs converts the lines as the tool does, in whole numbers, and
+checks the result's SHA-1. In the window it is a row of CONFIGURE, or a drop on the window; in a terminal
+`--arcade <zip or folder>`. It is asked for anew each time the builder opens.
+
 ## Building one
 
 `make disc MUSIC=original` builds into build/cce_files_music_original and
@@ -56,6 +76,10 @@ remembers the choices between runs. Without the window:
 `--build <cce> <dusa> <folder> --option music=original`.
 
 ## Checked
+
+2027-01-01, the arcade ROM: the builder's data track is `make disc`'s byte for byte without the ROM, and `make disc ARCADE=1`'s
+with it. It took the ROM as a zip and as a folder with the files renamed, and together with `music=original`. It turned down a
+ROM with one of the two files. The Linux builder was only compiled.
 
 2026-11-24, both discs in Mednafen: the race on Three Seven asks for track 23,
 on Sea-Side 25, on National Park 5; the replay 22; beta 2's choices 9 and 11

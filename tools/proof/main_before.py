@@ -42,8 +42,9 @@ CHANGED = {
     'asm/DAT_06008EDC.s': (ALIGNED, '3679a70d7e2458c7038c449cfea3ac1ff654bc7b'),
     'asm/DAT_06010AB8.s': ('the same data, with DAT_06011AC4.s and DAT_0601315C.s, which stood behind it, joined to it, and '
                            'the control of the coach\'s song 24, in the place of a byte of filler; a label on '
-                           'the last two bytes of smpc_console_info, which nothing used; pick_attract\'s last pick; and the name of LETTERS.SND',
-                           '5c84a48e0ed4735677865333bf66fbec78ec8536'),
+                           'the last two bytes of smpc_console_info, which nothing used; pick_attract\'s last pick; the name of LETTERS.SND; and '
+                           'the control of song 25 and arcade_lines, a byte, for the arcade\'s own coach lines',
+                           '6cbfb4d015e921ad2d940202d3459e545ab387c4'),
     'asm/DAT_06013D20.s': (ALIGNED, '08cc7bfb59dc736997fdeff9e44bad956b97c97f'),
     'asm/DAT_06019788.s': ('the same data, with DAT_06019794.s, which stood behind it, joined to it; and the '
                            'map of sound set 8, the name entry\'s; and that of set 7, a file for each place', '420b2d826486944118db2601bbe3331c1276b9ac'),
@@ -80,9 +81,10 @@ CHANGED = {
 }
 
 # The main program's labels that are new since, and where the before's gets them: bytes that nothing uses, 0 in every memory
-# the drives start from. PAL's are 0 at 60 Hz, where the race takes a step a picture (src/main/main/pal_step.s)
+# the drives start from. arcade_lines is 0 without the arcade's ROM. PAL's are 0 at 60 Hz, where the race takes a step a
+# picture (src/main/main/pal_step.s)
 NEW = {'extra_step_allowed': 0x0601AFF0, 'extra_step': 0x0601AFF1, 'tween': 0x0601AFF2, 'pal_pictures': 0x0601AFF3,
-       'link_pal': 0x0601AFF4, 'racing_lines': 0x06019A24, 'line_speeds': 0x0601A418}
+       'link_pal': 0x0601AFF4, 'racing_lines': 0x06019A24, 'line_speeds': 0x0601A418, 'arcade_lines': 0x0601AFF5}
 # Those of them that are tables, and their bytes: the drives' memory gets them there (tools/proof/drive.py)
 TABLES = {'racing_lines': 2546, 'line_speeds': 2546}
 

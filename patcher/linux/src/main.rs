@@ -22,8 +22,8 @@ use daytona_ultimate_core::builder;
 /// sound switch) from one run to the next.
 const PORT: u16 = 29095;
 
-/// `--build <disc> <disc> <folder> [--option <id>=<value>]...` and `--inspect <disc>`, without
-/// the page.
+/// `--build <disc> <disc> <folder> [--option <id>=<value>]... [--arcade <ROM>]` and
+/// `--inspect <disc>`, without the page.
 fn cli(args: &[String]) -> Option<i32> {
     match args.first().map(String::as_str) {
         Some("--inspect") if args.len() == 2 => Some(match builder::inspect(Path::new(&args[1])) {
@@ -37,7 +37,7 @@ fn cli(args: &[String]) -> Option<i32> {
             }
         }),
         Some("--build") if args.len() >= 4 => {
-            let choices = match builder::parse_options(&args[4..]) {
+            let (choices, rom) = match builder::parse_options(&args[4..]) {
                 Ok(c) => c,
                 Err(e) => {
                     eprintln!("{e}");
@@ -46,7 +46,7 @@ fn cli(args: &[String]) -> Option<i32> {
             };
             // a folder of its own in the one given, as the window does it
             let out = Path::new(&args[3]).join(builder::OUT_NAME);
-            let r = builder::build(Path::new(&args[1]), Path::new(&args[2]), &out, &choices, |p| {
+            let r = builder::build(Path::new(&args[1]), Path::new(&args[2]), rom.as_deref(), &out, &choices, |p| {
                 if let Some(l) = p.log {
                     println!("{:5.1}%  {l}", p.fraction * 100.0);
                 }
@@ -73,6 +73,8 @@ fn cli(args: &[String]) -> Option<i32> {
                  \x20 --option music=original         with --build: Circuit Edition's arcade\n\
                  \x20                                originals of The King of Speed, Let's Go\n\
                  \x20                                Away and Sky High, not Daytona USA '95's\n\
+                 \x20 --arcade <zip>                with --build: your Daytona USA arcade ROM, for
+                 \x20                                the coach's lines that only the arcade has
                  --inspect <disc>                 say which game a disc is, and check it\n\
                  --no-browser                     print the window's address instead of opening it\n\n\
                  A disc is its .cue sheet, a .zip of it, or the folder its tracks are in.",
