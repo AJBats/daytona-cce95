@@ -153,7 +153,7 @@ goal_step:
 .L_play_goal_music_06031958:
     .4byte play_goal_music
 .L_stop_sounds_0603195C:
-    .4byte coach_goal  /* stop_sounds, and what the coach has to say */
+    .4byte stop_sounds
 .L_hud_off_06031960:
     .4byte hud_off
 .L_pool_06031964:

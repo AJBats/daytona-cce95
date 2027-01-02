@@ -47,7 +47,6 @@ LINES = {
     12: (91, 'You\'re slipping and sliding'),
     13: (86, 'You got plenty of gas'),
     14: (89, 'You\'re all over the track! Let\'s see some control!'),
-    15: (81, 'A new winner!'),
     16: (63, 'This is your crew chief. You\'re in a rolling start. Good luck!'),
     17: (64, 'This is your crew chief. The course is tough, so good luck!'),
     **{18 + n: (100 + n, f'You\'re running {w}') for n, w in enumerate(
@@ -58,9 +57,9 @@ PAIRS = ((66, 0x22), (93, 0x1C), (68, 0x17), (65, 0x1F), (50, 0x18), (77, 0x1A))
 MAIN_BASE = 0x06005200          # where DAYTONA/0 is loaded
 # The files on the disc, by the course's number, and the lines each has
 PLACES = tuple(range(18, 27))
-FILES = {'ARC0.BIN': (0, 1, 2, 4, 5, 6, 7, 9, 10, 11, 13, 14, 15, 16, *PLACES),
-         'ARC1.BIN': (3, 8, 9, 10, 11, 12, 13, 14, 15, 17, *PLACES),
-         'ARC2.BIN': (3, 8, 9, 10, 11, 13, 14, 15, 17)}
+FILES = {'ARC0.BIN': (0, 1, 2, 4, 5, 6, 7, 9, 10, 11, 13, 14, 16, *PLACES),
+         'ARC1.BIN': (3, 8, 9, 10, 11, 12, 13, 14, 17, *PLACES),
+         'ARC2.BIN': (3, 8, 9, 10, 11, 13, 14, 17)}
 ROM_FILES = ('mpr-16493.4', 'mpr-16494.5')
 
 

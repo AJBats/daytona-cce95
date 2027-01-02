@@ -44,16 +44,15 @@ each when the arcade does, by its code (docs/arcade_coach.md). Most belong to a 
 | Watch that red line on the tach | Three Seven, at 180 km/h and 7,800 rpm or more |
 | What's your speed in the turns?; Try to stay low in them turns; You're running a good race | at 260 km/h or more |
 | Better pick it up a little | at 100 km/h or less |
-| You're slipping and sliding | Dinosaur Canyon, in a slide |
+| You're slipping and sliding | Dinosaur Canyon, in a slide; "Careful, you'll melt the tires" doesn't follow for 6 s |
 | You got plenty of gas | 1.7 s after a place, as in the arcade: Three Seven, lap 6 of 8; Dinosaur Canyon, the last lap; Seaside, the third checkpoint of the last 2 laps |
 | Coming down to the finish line; You're in the final stretch | the last lap: Three Seven; the other two |
 | Two laps to go | Three Seven, the checkpoint with two laps left, for DUSA's "Your time has been extended" |
 | You're all over the track! | after a flip, by chance this or "Are you all right?" |
-| A new winner! | at the goal in first place |
 
 - `tools/arcade_voices.py` makes them sound like DUSA's recordings: the filter is measured on six lines that both games have
   from the same takes. Its header has the format.
-- `src/race/sound/arcade_lines.c` loads the course's file with the race (199, 158 and 88 KB behind its ground, and behind the files
+- `src/race/sound/arcade_lines.c` loads the course's file with the race (193, 152 and 82 KB behind its ground, and behind the files
   that `race_start` reads to the ground's place first), and unpacks the line that plays into the last 26,880
   bytes of tone bank 2, ahead of the sound chip: 720 samples at once, then 336 a tick, where the chip plays 238. Song 25
   plays that place, and is stopped when the line ends. The crew chief's line is unpacked whole, as no ticks come while files are read.

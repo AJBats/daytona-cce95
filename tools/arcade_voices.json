@@ -120,13 +120,6 @@
    "gain": 2233
   },
   {
-   "id": 15,
-   "words": "A new winner!",
-   "at": 1939387,
-   "length": 17348,
-   "gain": 1377
-  },
-  {
    "id": 16,
    "words": "This is your crew chief. You're in a rolling start. Good luck!",
    "at": 1384731,
@@ -220,7 +213,6 @@
     11,
     13,
     14,
-    15,
     16,
     18,
     19,
@@ -232,8 +224,8 @@
     25,
     26
    ],
-   "size": 198612,
-   "sha1": "f0f4b759c10040860036d24fff1117a932a4411f"
+   "size": 192696,
+   "sha1": "4ac59dfc907f6d5fb1356fa48b61a8299320ba53"
   },
   {
    "name": "ARC1.BIN",
@@ -246,7 +238,6 @@
     12,
     13,
     14,
-    15,
     17,
     18,
     19,
@@ -258,8 +249,8 @@
     25,
     26
    ],
-   "size": 157506,
-   "sha1": "352d27b05e443436b1083b7d047bc1508f4ec788"
+   "size": 151590,
+   "sha1": "a9c98ee9a96208b7fe76a260e50f0b9cc8882b3d"
   },
   {
    "name": "ARC2.BIN",
@@ -271,11 +262,10 @@
     11,
     13,
     14,
-    15,
     17
    ],
-   "size": 87908,
-   "sha1": "9a4cec8cc418d81e112fcfb8c88ad7a34ddce4f0"
+   "size": 81992,
+   "sha1": "9e35eea59c769f225159555a878522de92a4dd30"
   }
  ]
 }

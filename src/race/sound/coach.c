@@ -8,7 +8,6 @@
  * coach_touch  after a tick's contacts between cars, which come behind coach_step: it keeps them for the next
  * coach_lap    the lap calls where no checkpoint gives time: two players and time attack
  * coach_time   at each checkpoint that gives time: the announcer, and what the coach adds a second later
- * coach_goal   the race is over: the arcade's "A new winner!"
  * coach_says   any line, and how long he then keeps quiet about the driving. While he still speaks it waits
  *
  * National Park and Desert City aren't in DUSA: their places and checkpoints are ours. With two players on a console he
@@ -39,7 +38,7 @@ enum {
 enum {
     CRASH_AT_TURN_THREE = 0, TWO_LAPS_TO_GO = 1, FINISH_LINE = 2, FINAL_STRETCH = 3, MAKE_A_HOLE = 4, RED_LINE_ON_THE_TACH = 5,
     FALLING_BEHIND = 6, RUNNING_LAST = 7, GOOD_RACE = 8, SPEED_IN_THE_TURNS = 9, STAY_LOW = 10, PICK_IT_UP = 11, SLIPPING = 12,
-    PLENTY_OF_GAS = 13, ALL_OVER_THE_TRACK = 14, NEW_WINNER = 15, ROLLING_START = 16, TOUGH_COURSE = 17, RUNNING = 18
+    PLENTY_OF_GAS = 13, ALL_OVER_THE_TRACK = 14, ROLLING_START = 16, TOUGH_COURSE = 17, RUNNING = 18
 };
 /* Among the songs: with this, one of the arcade's lines */
 enum { ARCADE = 0x40 };
@@ -146,7 +145,6 @@ extern void play_voice(s32 voice) asm("play_voice");
 extern void main_play_sound(s32 control, s32 bank, s32 song) asm("main_play_sound");
 extern s32 arcade_has(s32 line) asm("arcade_has");
 extern void arcade_line(s32 line) asm("arcade_line");
-extern void stop_sounds(void) asm("stop_sounds");
 void coach_start(void) asm("coach_start");
 void coach_step(s32 player) asm("coach_step");
 void coach_touch(void) asm("coach_touch");
@@ -154,7 +152,6 @@ void coach_lap(s32 song, const Record *) asm("coach_lap");
 void coach_near(const u8 *, const Car *, s32) asm("coach_near");
 void coach_time(Record *) asm("coach_time");
 void coach_says(s32 song, s32 quiet) asm("coach_says");
-void coach_goal(void) asm("coach_goal");
 
 /* The places, in this game's sectors, and what may be said there: DUSA's on its three courses, ours on the other two */
 typedef struct {
@@ -387,7 +384,8 @@ static s32 arcade_when(const Car *me, s32 when)
     return 1;
 }
 
-/* 1 if he begins a line of the arcade's for the place the player has come to */
+/* 1 if he begins a line of the arcade's for the place the player has come to. Behind "You're slipping and sliding" he keeps quiet
+ * for longer, so that "Careful, you'll melt the tires" doesn't come for the same slide */
 static s32 arcade_place(const Car *me)
 {
     const ArcadePlace *p;
@@ -399,6 +397,7 @@ static s32 arcade_place(const Car *me)
         lap += lap;
     for (p = ARCADE_PLACES; p != ARCADE_PLACES + sizeof ARCADE_PLACES / sizeof *ARCADE_PLACES; p++)
         if (p->course == COURSE && p->sector == me->sector && p->laps_left & lap && arcade_when(me, p->when)) {
+            COACH.quiet = p->line == SLIPPING ? TICKS(120) : TICKS(60);
             if (p->line == PLENTY_OF_GAS) {             /* the arcade begins this one 100 of its ticks late */
                 COACH.add = ARCADE + PLENTY_OF_GAS;
                 COACH.adds = COACH.hold = ARCADE_TICKS(100);
@@ -407,13 +406,6 @@ static s32 arcade_place(const Car *me)
             return 1;
         }
     return 0;
-}
-
-void coach_goal(void)
-{
-    stop_sounds();
-    if (CARS[0].place == 1 && arcade_has(NEW_WINNER))
-        arcade_line(NEW_WINNER);
 }
 
 void coach_start(void)
@@ -500,10 +492,8 @@ void coach_step(s32 player)
     /* the arcade's coach is silent for the last 4 seconds of the clock */
     if (!STEERING_ALLOWED[player] || me->events & 8 || (u16)(RACE_CLOCK - 1) < 3)
         return;
-    if (came && !main_coach_speaking() && arcade_place(me)) {
-        COACH.quiet = TICKS(60);
+    if (came && !main_coach_speaking() && arcade_place(me))
         return;
-    }
     if (song && !COACH.hold && !main_coach_speaking()) {
         coach_says(song, TICKS(60));
         COACH.hold = song == EASY_ON_THE_CAR ? ARCADE_TICKS(121) : ARCADE_TICKS(91);

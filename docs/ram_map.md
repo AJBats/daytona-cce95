@@ -52,8 +52,8 @@ and that no two things share a place without saying when.
 | 00278B90 | 00278FFF | 1.1 KB | the name entry | **Free:** before the picture. |
 | 00279000 | 00280FFF | 32 KB | the name entry | Our picture of the car, from NAME95.BIN. Our code at the end of NAMED.BIN, 00278780 on, reads it here (tools/name_pictures.py). |
 | 00279000 | 00288FFF | 64 KB | the two-player result | Our two pictures of cars, from NAME95.BIN, on their way to video memory (tools/name_pictures.py). |
-| 00279000 | 0029F741 | 154 KB | the race | ARC1.BIN, the same for Dinosaur Canyon. *On Dinosaur Canyon, on a disc built with the arcade ROM.* |
-| 00279000 | 002A97D3 | 194 KB | the race | ARC0.BIN, the coach's lines that only the arcade has (src/race/sound/arcade_lines.c): behind Three Seven's ground and what LOAD_PLACE takes before it, and only there. *On Three Seven, on a disc built with the arcade ROM.* |
+| 00279000 | 0029E025 | 148 KB | the race | ARC1.BIN, the same for Dinosaur Canyon. *On Dinosaur Canyon, on a disc built with the arcade ROM.* |
+| 00279000 | 002A80B7 | 188 KB | the race | ARC0.BIN, the coach's lines that only the arcade has (src/race/sound/arcade_lines.c): behind Three Seven's ground and what LOAD_PLACE takes before it, and only there. *On Three Seven, on a disc built with the arcade ROM.* |
 | 00281000 | 002FBFFF | 492 KB | the name entry | **Free:** what the race left there is still in it. |
 | 00289000 | 002FBFFF | 460 KB | the two-player result | **Free:** behind them. |
 | 002A8680 | 002DBFFF | 206 KB | the race | What our attract plays: how the cars drive and which blocks show, a piece a course from the top down (tools/build_attract.py), brought by load_attract_half. On course 2 the ground covers the first bytes, which are another course's. *In our attract.* |
@@ -62,7 +62,7 @@ and that no two things share a place without saying when.
 | 002B0000 | 002C0477 | 65 KB | the race | S_END.BIN, the same, for the credits over the scene after the race. *For the credits.* |
 | 002BB000 | 002C0DB3 | 23 KB | the race | XBERR.BIN, the messages of a link that broke (LINK_ERROR_PICTURES). *With the modem.* |
 | 002C0DB4 | 002DBFFF | 109 KB | the race | **Free:** between the last of these files and the tuning. *In a race.* |
-| 002C1000 | 002D6763 | 86 KB | the race | ARC2.BIN, the same for Seaside Street Galaxy. *On Seaside, on a disc built with the arcade ROM.* |
+| 002C1000 | 002D5047 | 80 KB | the race | ARC2.BIN, the same for Seaside Street Galaxy. *On Seaside, on a disc built with the arcade ROM.* |
 | 002DC000 | 002E0FFF | 20 KB | the race | CMVDATA.BIN, the tuning: src/tuning. |
 | 002E1000 | 002E23A7 | 4.9 KB | the race | The signs' maps from SCREEN.BIN (SIGNS and the SIGN_ names): every word, digit and box of the driving screen. RANK.BIN and S_END.BIN bring theirs to the same place. |
 | 002E23A8 | 002E277F | 984 | the race | **Free:** behind the signs. |
@@ -108,13 +108,13 @@ and that no two things share a place without saying when.
 | 06028000 | 06035F53 | 56 KB | the backup check | The program that is loaded, with its variables (OVERLAY). |
 | 06028000 | 0603D64B | 86 KB | the name entry | The program that is loaded, with its variables (OVERLAY). |
 | 06028000 | 0605352F | 173 KB | the menu | The program that is loaded, with its variables (OVERLAY). |
-| 06028000 | 06056F73 | 188 KB | the race | The program that is loaded, with its variables (OVERLAY). |
+| 06028000 | 06057023 | 188 KB | the race | The program that is loaded, with its variables (OVERLAY). |
 | 06028000 | 060920AF | 424 KB | the two-player result | The program that is loaded, with its variables (OVERLAY). |
 | 0602FE5C | 060FFBFF | 831 KB | the staff roll | **Free:** behind the program. |
 | 06035F54 | 0609FFFF | 424 KB | the backup check | **Free:** the room it can grow in. |
 | 0603D64C | 060577FF | 104 KB | the name entry | **Free:** the room it can grow in. |
 | 06053530 | 0609FFFF | 307 KB | the menu | **Free:** the room the menu can grow in. |
-| 06056F74 | 060577FF | 2.1 KB | the race | **Free:** the room the race can grow in, code and variables together. |
+| 06057024 | 060577FF | 2.0 KB | the race | **Free:** the room the race can grow in, code and variables together. |
 | 06057800 | 060578BF | 192 | the race | What the drawing needs, the master CPU's: the lens, the light, the clipping, where the next commands go (RENDER_MASTER). |
 | 06057800 | 06057CBF | 1.2 KB | the name entry | What the drawing needs, as in the race: this program draws its letters in 3D (RENDER_MASTER, RENDER_SLAVE, the cut corners between). |
 | 060578C0 | 060578FF | 64 | the race | **Free:** behind it. |
@@ -309,7 +309,7 @@ Nothing in the source uses these, and the recording saw nothing use them. A plac
 | 06035F54 | 0609FFFF | 424 KB | the backup check | the room it can grow in. |
 | 0603D64C | 060577FF | 104 KB | the name entry | the room it can grow in. |
 | 06053530 | 0609FFFF | 307 KB | the menu | the room the menu can grow in. |
-| 06056F74 | 060577FF | 2.1 KB | the race | the room the race can grow in, code and variables together. |
+| 06057024 | 060577FF | 2.0 KB | the race | the room the race can grow in, code and variables together. |
 | 060578C0 | 060578FF | 64 | the race | behind it. |
 | 06057A30 | 06057BFF | 464 | the race | behind them. |
 | 06057CC0 | 06057CFF | 64 | the race | behind it. |
@@ -355,7 +355,7 @@ Empty stretches in a program's own file. The code behind them can move up if the
 
 | From | To | Bytes | Program | Behind | |
 |---|---|---|---|---|---|
-| 06054518 | 06054517 | 0 | the race | program_end | Free: room for code. The variables behind it stay where they are until it is full (src/race/race.ld). |
+| 060545C8 | 060545C7 | 0 | the race | program_end | Free: room for code. The variables behind it stay where they are until it is full (src/race/race.ld). |
 | 0603E100 | 0604E257 | 64 KB | the menu | records_window_bottom | Nothing leads here. The recording saw it cleared when the menu starts and never read. |
 | 0603D498 | 0603DC74 | 2.0 KB | the menu | course_ticks_unused | The same. |
 | 060317E8 | 060353AB | 15 KB | the backup check | colour_cycles_1 | Colour cycles that only unused functions fill. |

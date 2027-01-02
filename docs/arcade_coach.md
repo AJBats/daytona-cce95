@@ -53,13 +53,26 @@ Canyon) of 16 pointers, by the laps left after this one; a table's rows are 16 b
 | 14 | Try to go easy on the car | any touch of a wall for 2 ticks (0x16B84); again after 121 |
 | 0F, 2B | Are you all right?; You're all over the track! Let's see some control! | after a flip, one or the other (0x162BC) |
 | 17, 15 | Guard that rear bumper (beginner); Look out behind you | a rear corner of the player's car is inside another car's outline, 1.7 by 4.88 m, and no front corner is (0x14BC4, 0x14E00), and 0xD2 of the player is 0; on the coach's channel, so lost while he speaks; again after 91 ticks |
-| 24 | A new winner! | the finish of a race in first place (0x5290); in time attack, a total time that beats the record (0x4290) |
+| 24 | A new winner! (the announcer) | the finish of a race in first place (0x5290); in time attack, a total time that beats the record (0x4290) |
 
 ## Recorded, but nothing in the program was found to ask for them
 
 And we're underway here at Daytona. Nice recovery. There's somebody coming up behind you. Someone is drafting you! Careful,
 he's gonna slingshot past you! Way to maneuver that car! You're burning up the tires! You're almost a lap off the pace.
 You've just been lapped. You're almost out of time! Turn around!
+
+## Whose voice, and the same takes
+
+Measured on the recordings (2027-01-01): their words, their spectrum and pitch against the announcer's and the coach's, and each
+95 and CCE recording matched to the arcade's.
+
+- **The announcer** says "Gentlemen, start your engines", both "underway" lines, the white flag, the count and "Go!", "Welcome to
+  Victory Lane", **"A new winner!"** and, it seems, the short "Turn around!". All the others are the coach, the crew chief and the
+  last lap's two lines included.
+- All 17 lines of the 95 coach are the arcade's own takes. So are CCE's, with two that 95 lacks: "Two laps to go" and "You're
+  burning up the tires!", which CCE says in a slide.
+- None of the lines that only the arcade has is on either Saturn disc, in the race's, menu's, name entry's or results' voices.
+  "A new winner!" isn't either: at the results both say "Congratulations! You placed ... first".
 
 ## Counted in races
 
@@ -82,8 +95,8 @@ there is room and the moment can be read in the arcade's code and shown to be th
 the arcade never asks for stay out. docs/coach.md says which are in.
 
 They go to low work RAM with the race, a course's own lines only, and are unpacked into sound RAM as he speaks. At 5 bits a
-sample all 27 that it asks for are 47 seconds and 240 KB. Three Seven's are 198 KB, with some 650 KB free behind its ground;
-Dinosaur Canyon's at most 157 KB of some 500; Seaside's at most 88 KB, of 203 KB free in a race.
+sample the 26 that are in are 46 seconds and 234 KB. Three Seven's are 193 KB, with some 650 KB free behind its ground;
+Dinosaur Canyon's 152 KB of some 500; Seaside's 82 KB, of 203 KB free in a race.
 
 **The crash line** is asked for with 3 or 7 laps left after this one, so on laps 1 and 5 of 8, and no crash is looked
 for. In four whole races in MAME it was said both times in each. It is lost if he is speaking as the player comes there.
